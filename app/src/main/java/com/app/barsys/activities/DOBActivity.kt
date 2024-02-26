@@ -1,0 +1,198 @@
+package com.app.barsys.activities
+
+import android.content.Intent
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.View
+import android.widget.ImageView
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.app.barsys.R
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Commons.hideKeyboard
+import com.app.barsys.utils.EditTextBackEvent
+import com.app.barsys.utils.EditTextImeBackListener
+import java.text.ParseException
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+
+class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
+
+    lateinit var bottomLayout: RelativeLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_dobactivity)
+
+        bottomLayout = findViewById(R.id.bottomLayout)
+        val backImageView: ImageView = findViewById(R.id.back_btn)
+        backImageView.setOnClickListener { v: View? -> finish() }
+        val editText1: EditTextBackEvent = findViewById(R.id.editText1)
+        val editText2: EditTextBackEvent = findViewById(R.id.editText2)
+        val editText3: EditTextBackEvent = findViewById(R.id.editText3)
+        val editText4: EditTextBackEvent = findViewById(R.id.editText4)
+        val editText5: EditTextBackEvent = findViewById(R.id.editText5)
+        val editText6: EditTextBackEvent = findViewById(R.id.editText6)
+        val editText7: EditTextBackEvent = findViewById(R.id.editText7)
+        val editText8: EditTextBackEvent = findViewById(R.id.editText8)
+        val continueTv: TextView = findViewById(R.id.continueTv)
+
+        textWatcher(editText1, editText2, editText1)
+        textWatcher(editText2, editText3, editText1)
+        textWatcher(editText3, editText4, editText2)
+        textWatcher(editText4, editText5, editText3)
+        textWatcher(editText5, editText6, editText4)
+        textWatcher(editText6, editText7, editText5)
+        textWatcher(editText7, editText8, editText6)
+        textWatcher(editText8, editText8, editText7)
+
+        continueTv.setOnClickListener {
+            hideKeyboard(this)
+
+            val view = currentFocus
+            view?.clearFocus()
+
+            val editText1Str = editText1.text.toString().trim()
+            val editText2Str = editText2.text.toString().trim()
+            val editText3Str = editText3.text.toString().trim()
+            val editText4Str = editText4.text.toString().trim()
+            val editText5Str = editText5.text.toString().trim()
+            val editText6Str = editText6.text.toString().trim()
+            val editText7Str = editText7.text.toString().trim()
+            val editText8Str = editText8.text.toString().trim()
+
+            val finalStr =
+                editText1Str + editText2Str + editText3Str + editText4Str + editText5Str + editText6Str + editText7Str + editText8Str
+
+            if (finalStr.length < 8) {
+                Commons.showMessage(this,"Invalid date")
+                return@setOnClickListener
+            }
+
+            val dayDate = editText1Str + editText2Str
+            val month = editText3Str + editText4Str
+            val year = editText5Str + editText6Str + editText7Str + editText8Str
+            if (month.toInt() > 12) {
+                Commons.showMessage(this,"Please enter valid month.")
+                return@setOnClickListener
+            }
+
+            val invalid: Boolean = checkForMonth(month, year, dayDate)
+
+            if (invalid) {
+                Commons.showMessage(this,"Please enter a valid date.")
+                return@setOnClickListener
+            }
+
+            val date =
+                "$editText1Str$editText2Str/$editText3Str$editText4Str/$editText5Str$editText6Str$editText7Str$editText8Str"
+            if (getAge(date) > 120) {
+                Commons.showMessage(this,"Please enter a valid year.")
+                return@setOnClickListener
+            }
+
+            if (getAge(date) < 25) {
+                val intent = Intent(this, DobFailActivity::class.java)
+                startActivity(intent)
+                return@setOnClickListener
+            }
+
+            val intent = Intent(this, LoginActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    private fun getAge(dobString: String): Int {
+        var date: Date? = null
+        val sdf = SimpleDateFormat("dd/MM/yyyy")
+        try {
+            date = sdf.parse(dobString)
+        } catch (e: ParseException) {
+            e.printStackTrace()
+        }
+        if (date == null) return 0
+        val dob = Calendar.getInstance()
+        val today = Calendar.getInstance()
+        dob.time = date
+        val year = dob[Calendar.YEAR]
+        val month = dob[Calendar.MONTH]
+        val day = dob[Calendar.DAY_OF_MONTH]
+        dob[year, month + 1] = day
+        var age = today[Calendar.YEAR] - dob[Calendar.YEAR]
+        if (today[Calendar.DAY_OF_YEAR] < dob[Calendar.DAY_OF_YEAR]) {
+            age--
+        }
+        return age
+    }
+
+    private fun textWatcher(
+        editText: EditTextBackEvent,
+        nextEditText: EditTextBackEvent,
+        previousEditText: EditTextBackEvent
+    ) {
+        editText.setOnEditTextImeBackListener(this)
+        editText.setOnFocusChangeListener { v, hasFocus ->
+            if (hasFocus) {
+                bottomLayout.setMinimumHeight(
+                    Commons().dpToPx(370, this))
+                bottomLayout.requestLayout()
+            } else {
+                bottomLayout.setMinimumHeight(
+                    Commons().dpToPx(270, this))
+                bottomLayout.requestLayout()
+            }
+        }
+        editText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                if (s.length == 1) {
+                    nextEditText.requestFocus()
+                } else {
+                    previousEditText.requestFocus()
+                }
+            }
+
+            override fun afterTextChanged(s: Editable) {}
+        })
+    }
+
+    override fun onImeBack(ctrl: EditTextBackEvent?, text: String?) {
+        if (text.equals("keyboard", ignoreCase = true)) {
+            hideKeyboard(this)
+        }
+
+        val view = currentFocus
+        view?.clearFocus()
+    }
+
+    private fun checkForMonth(month: String, year: String, dayDate: String): Boolean {
+        val thirtyOnedays = ArrayList<Int>()
+        thirtyOnedays.add(1)
+        thirtyOnedays.add(3)
+        thirtyOnedays.add(5)
+        thirtyOnedays.add(7)
+        thirtyOnedays.add(8)
+        thirtyOnedays.add(10)
+        thirtyOnedays.add(12)
+        val thirtyDays = ArrayList<Int>()
+        thirtyDays.add(4)
+        thirtyDays.add(6)
+        thirtyDays.add(9)
+        thirtyDays.add(11)
+        val mth = month.toInt()
+        val yr = year.toInt()
+        if (mth == 2 && yr % 4 == 0 && dayDate.toInt() > 29) {
+            return true
+        } else if (mth == 2 && yr % 4 != 0 && dayDate.toInt() > 28) {
+            return true
+        } else if (thirtyOnedays.contains(mth) && dayDate.toInt() > 31) {
+            return true
+        } else if (thirtyDays.contains(mth) && dayDate.toInt() > 30) {
+            return true
+        }
+        return false
+    }
+}

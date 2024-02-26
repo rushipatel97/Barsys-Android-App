@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activity.DOBActivity">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/dob_bg">
+
+        <RelativeLayout
+            android:id="@+id/topLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/dob_top_filter">
+
+            <RelativeLayout
+                android:id="@+id/optionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="50dp">
+
+                <ImageView
+                    android:id="@+id/back_btn"
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="12dp"
+                    android:padding="19dp"
+                    android:src="@drawable/back_btn" />
+
+                <ImageView
+                    android:id="@+id/menu_btn"
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginEnd="10dp"
+                    android:padding="19dp"
+                    android:src="@drawable/menu_btn" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/optionLayout"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.01"
+                    android:text="Date of birth"
+                    android:textColor="@color/white"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/barlow_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="5sp"
+                    android:text="Please enter your date of birth."
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:translationY="-2.6sp" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/bottomLayout"
+            android:layout_width="match_parent"
+            android:layout_height="310dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/box_curve_black">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/dateLayout"
+                android:layout_width="match_parent"
+                android:layout_height="28.5dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="70dp"
+                android:layout_marginEnd="10dp"
+                android:weightSum="14">
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText1"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginEnd="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="D"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginStart="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="D"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginEnd="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="M"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText4"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginStart="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="M"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText5"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginEnd="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="Y"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText6"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginStart="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="Y"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText7"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginStart="2.5dp"
+                    android:layout_marginEnd="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="Y"
+                    android:imeOptions="actionNext"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <com.app.barsys.utils.EditTextBackEvent
+                    android:id="@+id/editText8"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/welcomeTextView"
+                    android:layout_marginStart="2.5dp"
+                    android:layout_weight="1.25"
+                    android:background="@drawable/rectangle_dob"
+                    android:fontFamily="@font/barlow_regular"
+                    android:gravity="center"
+                    android:hint="Y"
+                    android:imeOptions="actionDone"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/text_color_grey"
+                    android:textSize="15dp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <TextView
+                android:id="@+id/continueTv"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@+id/dateLayout"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="40dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/capsule_shape_round_corner"
+                android:clipToOutline="true"
+                android:fontFamily="@font/barlow_regular"
+                android:gravity="center"
+                android:text="Continue"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </RelativeLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

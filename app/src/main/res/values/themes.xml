@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.BarsysNewDesign" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/white</item>
+        <item name="colorPrimaryDark">@color/white</item>
+        <item name="colorAccent">@color/white</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="chipStyle">@style/Widget.MaterialComponents.Chip.Action</item>
+    </style>
+
+    <style name="ChipsStyle" parent="@style/Widget.MaterialComponents.Chip.Action">
+        <!-- Define your desired attributes -->
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:drawable">@drawable/capsule_shape_round_corner</item>
+        <item name="chipStrokeColor">@android:color/black</item>
+        <item name="chipStrokeWidth">1dp</item>
+        <!-- Add any other attributes you want to customize -->
+    </style>
+</resources>
