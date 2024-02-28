@@ -74,4 +74,6 @@ dependencies {
 
     implementation("com.robertlevonyan.view:MaterialChipView:3.0.8")
     implementation ("com.google.android.flexbox:flexbox:3.0.0")
+
+    implementation ("com.makeramen:roundedimageview:2.3.0")
 }

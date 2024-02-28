@@ -61,7 +61,9 @@ class QuestionOneActivity : AppCompatActivity() {
                 intent.putExtra("isForEmail", isForEmail)
                 startActivity(intent)
             } else {
-                Commons.showMessage(this, "Home Page Working...")
+                val intent = Intent(this, HomeActivity::class.java)
+                startActivity(intent)
+                finishAffinity()
             }
         }
     }

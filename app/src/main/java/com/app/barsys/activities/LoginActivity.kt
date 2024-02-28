@@ -75,7 +75,10 @@ class LoginActivity : AppCompatActivity(), EditTextImeBackListener {
         val editText4Str = editText4.text.toString().trim()
         val finalStr = editText1Str + editText2Str + editText3Str + editText4Str
         if (finalStr.length >= 4) {
-            Commons.showMessage(this, "Login Successfully!")
+            val intent = Intent(this, HomeActivity::class.java)
+            startActivity(intent)
+            finishAffinity()
+            Commons.showMessage(this, "Login Successfully")
         } else {
             if (finalStr.length >= 1) {
                 Commons.showMessage(this, "Please Enter Proper Otp")
