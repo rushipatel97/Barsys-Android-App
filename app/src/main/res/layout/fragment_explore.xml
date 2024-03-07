@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -55,23 +56,25 @@
 
                         <ImageView
                             android:id="@+id/heart_img"
-                            android:layout_width="14dp"
-                            android:layout_height="12dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:layout_centerVertical="true"
                             android:layout_marginEnd="15dp"
-                            android:layout_toLeftOf="@+id/profile_img"
+                            android:layout_toStartOf="@+id/profile_img"
                             android:contentDescription="@string/app_name"
                             android:src="@drawable/heart_header_icon" />
 
                         <ImageView
                             android:id="@+id/profile_img"
-                            android:layout_width="17dp"
-                            android:layout_height="15dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
-                            android:layout_marginEnd="25dp"
+                            android:layout_marginEnd="15dp"
+                            android:tint="@color/white"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/profile_img" />
+                            android:src="@drawable/user"
+                            app:tint="@color/white" />
                     </RelativeLayout>
                 </RelativeLayout>
 

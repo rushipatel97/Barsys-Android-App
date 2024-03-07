@@ -374,6 +374,8 @@ class ExploreFragment : Fragment() {
         imageList = arrayListOf()
         imageList.add(R.drawable.explore_top_bg)
         imageList.add(R.drawable.explore_top_bg)
+        imageList.add(R.drawable.explore_top_bg)
+        imageList.add(R.drawable.explore_top_bg)
 
         val headerItemAdapter = HeaderItemAdapter(
             imageList,
