@@ -9,11 +9,13 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.MixologistModel
+import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 
 class MixologistAdapter(
-    private val mixologistList: ArrayList<BlogPostModel>,
+    private val mixologistList: List<MixologistModel>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<MixologistAdapter.MixologistViewHolder>() {
@@ -33,9 +35,9 @@ class MixologistAdapter(
 
     override fun onBindViewHolder(holder: MixologistViewHolder, position: Int) {
         val crowdFavorite = mixologistList[position]
-        holder.mixologistIV.setImageResource(crowdFavorite.imageUrl)
-        holder.titleTv.text = crowdFavorite.title
-        holder.subTitleTv.text = crowdFavorite.readTime
+        Glide.with(mContext).load(crowdFavorite.userDisplayImage).into(holder.mixologistIV)
+        holder.titleTv.text = crowdFavorite.username
+        holder.subTitleTv.text = crowdFavorite.username
     }
 
     override fun getItemCount(): Int {

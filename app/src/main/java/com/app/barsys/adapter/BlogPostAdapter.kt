@@ -8,12 +8,13 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.BlogsModel
+import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 
 class BlogPostAdapter(
-    private val blogPostList: ArrayList<BlogPostModel>,
+    private val blogPostList: List<BlogsModel>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<BlogPostAdapter.BlogPostViewHolder>() {
@@ -34,9 +35,23 @@ class BlogPostAdapter(
 
     override fun onBindViewHolder(holder: BlogPostViewHolder, position: Int) {
         val blogPost = blogPostList[position]
-        holder.blogPostIV.setImageResource(blogPost.imageUrl)
+        Glide.with(mContext).load(blogPost.image_url).into(holder.blogPostIV)
         holder.blogTitleTv.text = blogPost.title
-        holder.readTimeTv.text = blogPost.readTime
+        holder.readTimeTv.text = blogPost.readtime
+        if (blogPost.likedByYou == 0) {
+            holder.likeBlogPost.setImageResource(R.drawable.heart_blog_post)
+        } else {
+            holder.likeBlogPost.setImageResource(R.drawable.heart_red_blog_post)
+        }
+        holder.likeBlogPost.setOnClickListener {
+            if (blogPost.likedByYou == 0) {
+                blogPost.likedByYou = 1
+                holder.likeBlogPost.setImageResource(R.drawable.heart_red_blog_post)
+            } else {
+                blogPost.likedByYou = 0
+                holder.likeBlogPost.setImageResource(R.drawable.heart_blog_post)
+            }
+        }
     }
 
     override fun getItemCount(): Int {

@@ -18,4 +18,5 @@
     <color name="transparant">#00000000</color>
     <color name="box_text_color">#E6E0E9</color>
     <color name="gray_cap_border">#49454F</color>
+    <color name="loginbuttoncolor">#744646</color>
 </resources>

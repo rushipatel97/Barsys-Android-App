@@ -2,23 +2,49 @@ package com.app.barsys.activities
 
 import android.content.res.ColorStateList
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.HomeFragment
 import com.app.barsys.fragments.MoreFragment
 import com.app.barsys.fragments.MyBarFragment
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.models.IngredientsBrand
+import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
+import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.PlayListCategoryModel
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.dismissCustomProgress
+import com.app.barsys.utils.Constants.GetBlogs
+import com.app.barsys.utils.Constants.GetExploreVideos
+import com.app.barsys.utils.Constants.IngredientsBrandCall
+import com.app.barsys.utils.Constants.PlayListApiCall
+import com.app.barsys.utils.Constants.RecipeApiCall
+import com.app.barsys.utils.Constants.UserMixlogists
+import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
+import com.devhoony.lottieproegressdialog.LottieProgressDialog
+import com.google.gson.JsonElement
 
-class HomeActivity : AppCompatActivity() {
+class HomeActivity : BaseActivity(), ResponseInterface {
     lateinit var viewPager: NonSwipeableViewPager
     lateinit var imageView1: ImageView
     lateinit var imageView2: ImageView
@@ -30,9 +56,38 @@ class HomeActivity : AppCompatActivity() {
     lateinit var tabTextView3: TextView
     lateinit var tabTextView4: TextView
     lateinit var tabTextView5: TextView
+    lateinit var fileProgressDialog: LottieProgressDialog
+    lateinit var myProgressDialog: MyProgressDialog
+    var isFromOpen: Boolean = false
+    var ifFromVersion: Boolean = false
+    var versionCount = 0
+    var apiCount = 0
+    var totalApisCalled = 20
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+        init()
+        if (!isNetworkConnected(this)) {
+            if (!isDestroyed) {
+                setTab(3)
+                setViewPager()
+            }
+        } else {
+            fileProgressDialog = Config.customProgressBar(this)
+
+            isFromOpen = true
+            versionCount = 6
+            getExploreVideos(this, GetExploreVideos)
+            getBlogs(this, GetBlogs)
+            getRecipeApicall(this, RecipeApiCall)
+            getAllplaylist(this, PlayListApiCall)
+            getMixologists(this, UserMixlogists)
+            brandApicall(this, IngredientsBrandCall)
+        }
+
+    }
+
+    private fun init() {
         viewPager = findViewById(R.id.viewPager)
 
         val homeView: View = findViewById(R.id.homeView)
@@ -86,19 +141,13 @@ class HomeActivity : AppCompatActivity() {
         tabTextView3.setText("Explore")
         tabTextView4.setText("MyBar")
         tabTextView5.setText("More")
-
-        if (!isDestroyed) {
-            setViewPager()
-        }
-        setTab(3)
-
     }
 
-    private fun setViewPager() {
-        val fragmentAdapter: ViewPagerAdapter =
-            ViewPagerAdapter(
-                supportFragmentManager
-            )
+
+    fun setViewPager() {
+        val fragmentAdapter: ViewPagerAdapter = ViewPagerAdapter(
+            supportFragmentManager
+        )
 
         fragmentAdapter.addFragment(HomeFragment())
         fragmentAdapter.addFragment(CreateFragment())
@@ -114,37 +163,27 @@ class HomeActivity : AppCompatActivity() {
     fun setTab(whichTab: Int) {
         imageView1!!.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources,
-                R.drawable.home_img,
-                null
+                resources, R.drawable.home_img, null
             )
         )
         imageView2!!.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources,
-                R.drawable.create_img,
-                null
+                resources, R.drawable.create_img, null
             )
         )
         imageView3!!.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources,
-                R.drawable.barsys_img,
-                null
+                resources, R.drawable.barsys_img, null
             )
         )
         imageView4!!.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources,
-                R.drawable.my_bar_img,
-                null
+                resources, R.drawable.my_bar_img, null
             )
         )
         imageView5!!.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources,
-                R.drawable.more_img,
-                null
+                resources, R.drawable.more_img, null
             )
         )
         tabTextView1!!.setTextColor(resources.getColor(R.color.white))
@@ -153,73 +192,64 @@ class HomeActivity : AppCompatActivity() {
         tabTextView4!!.setTextColor(resources.getColor(R.color.white))
         tabTextView5!!.setTextColor(resources.getColor(R.color.white))
 
-        imageView1!!.imageTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.white))
-        imageView3!!.imageTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.white))
-        imageView4!!.imageTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.white))
-        imageView5!!.imageTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView1!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView3!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView4!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView5!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
 
         if (whichTab == 1) {
             viewPager!!.setCurrentItem(0, false)
             imageView1!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
-                    resources,
-                    R.drawable.home_img,
-                    null
+                    resources, R.drawable.home_img, null
                 )
             )
             imageView1!!.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
             tabTextView1!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+            ExploreFragment().pauseVideo()
         } else if (whichTab == 2) {
             viewPager!!.setCurrentItem(1, false)
             imageView2!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
-                    resources,
-                    R.drawable.create_img_red,
-                    null
+                    resources, R.drawable.create_img_red, null
                 )
             )
             tabTextView2!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+            ExploreFragment().pauseVideo()
         } else if (whichTab == 3) {
             viewPager!!.setCurrentItem(2, false)
             imageView3!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
-                    resources,
-                    R.drawable.barsys_img,
-                    null
+                    resources, R.drawable.barsys_img, null
                 )
             )
             imageView3!!.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
             tabTextView3!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+            ExploreFragment().playAgainVideo()
         } else if (whichTab == 4) {
             viewPager!!.setCurrentItem(3, false)
             imageView4!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
-                    resources,
-                    R.drawable.my_bar_img,
-                    null
+                    resources, R.drawable.my_bar_img, null
                 )
             )
             imageView4!!.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
             tabTextView4!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+            ExploreFragment().pauseVideo()
         } else if (whichTab == 5) {
             viewPager!!.setCurrentItem(4, false)
             imageView5!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
-                    resources,
-                    R.drawable.more_img,
-                    null
+                    resources, R.drawable.more_img, null
                 )
             )
             imageView5!!.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
             tabTextView5!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+            ExploreFragment().pauseVideo()
         }
     }
 
@@ -240,6 +270,117 @@ class HomeActivity : AppCompatActivity() {
 
         override fun getPageTitle(position: Int): CharSequence? {
             return null
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(GetExploreVideos, ignoreCase = true)) {
+            val exploreVideoModels: ArrayList<ExploreVideoModel> =
+                ExploreVideoModel.getAllExploreVideos(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.insertAll(exploreVideoModels)
+            incrementApiCall()
+        } else if (tag.equals(GetBlogs, ignoreCase = true)) {
+            val blogsModels: ArrayList<BlogsModel> = BlogsModel.getBlogs(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.blogsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.blogsDao()!!.insertAll(blogsModels)
+
+            incrementApiCall()
+        } else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
+            val recipeModels: ArrayList<RecipeModel> =
+                RecipeModel.getAllRecipe(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.deleteAll()
+            val ingre: ArrayList<CuratedIngredientsBaseModel> =
+                ArrayList<CuratedIngredientsBaseModel>()
+            for (i in recipeModels.indices) {
+                ingre.addAll(recipeModels[i].curatedIngredientsBaseModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.insertAll(ingre)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.deleteAll()
+            val mixers: ArrayList<CuratedMixersBaseModel> =
+                ArrayList<CuratedMixersBaseModel>()
+            for (i in recipeModels.indices) {
+                mixers.addAll(recipeModels[i].curatedMixersBaseModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.insertAll(mixers)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.deleteAll()
+            val garni: ArrayList<CuratedIngredientsGarnishModel> =
+                ArrayList<CuratedIngredientsGarnishModel>()
+            for (i in recipeModels.indices) {
+                garni.addAll(recipeModels[i].curatedIngredientsGarnishModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.insertAll(garni)
+
+            val recipeModelss: List<RecipeModel> = Config.getRecipes(
+                this, AppDatabase.getDatabase(this)!!
+                    .recipeDao()!!.all
+            )
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
+
+            incrementApiCall()
+        } else if (tag.equals(PlayListApiCall, ignoreCase = true)) {
+            val playLists: ArrayList<PlayListsTable> =
+                PlayListsTable.getPlayLists(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.playlistDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.playlistDao()!!.insertAll(playLists)
+
+            AppDatabase.getDatabase(this)!!.playListRecipeDao()!!.deleteAll()
+
+            for (i in playLists.indices) {
+                val ingredients: ArrayList<PlayListCategoryModel> =
+                    ArrayList<PlayListCategoryModel>()
+                for (k in 0 until playLists[i].recipes.size) {
+                    val playListCategoryModel = PlayListCategoryModel()
+                    playListCategoryModel.fkPlayList = playLists[i].playListId
+                    playListCategoryModel.fkRecipeDisp = playLists[i].recipes.get(k)
+                    ingredients.add(playListCategoryModel)
+                }
+                AppDatabase.getDatabase(this)!!.playListRecipeDao()!!.insertAll(ingredients)
+            }
+
+            incrementApiCall()
+        } else if (tag.equals(UserMixlogists, ignoreCase = true)) {
+            val mixologistModels: ArrayList<MixologistModel> =
+                MixologistModel.getMixologists(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
+
+            incrementApiCall()
+        } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
+            val ingredients: ArrayList<IngredientsBrand> =
+                getIngredientsBrand(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
+
+            incrementApiCall()
+        }
+    }
+
+    fun incrementApiCall() {
+        apiCount += 1
+        if (isFromOpen && apiCount == versionCount) {
+            isFromOpen = false
+            if (!isDestroyed) {
+                setViewPager()
+                setTab(3)
+            }
+            if (fileProgressDialog != null) {
+                dismissCustomProgress(fileProgressDialog, this@HomeActivity)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    fileProgressDialog
+                }, 100)
+            } else {
+                if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog.isShowing) {
+                    myProgressDialog.dismiss()
+                }
+            }
+        } else if (ifFromVersion && apiCount == versionCount) {
+        } else if (apiCount == totalApisCalled) {
         }
     }
 

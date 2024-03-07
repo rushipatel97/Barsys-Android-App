@@ -8,6 +8,7 @@
     tools:context=".fragments.ExploreFragment">
 
     <ScrollView
+        android:id="@+id/mainScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
@@ -30,9 +31,9 @@
                     <androidx.viewpager2.widget.ViewPager2
                         android:id="@+id/imageViewPager"
                         android:layout_width="match_parent"
-                        android:overScrollMode="never"
+                        android:layout_height="match_parent"
                         android:nestedScrollingEnabled="false"
-                        android:layout_height="match_parent" />
+                        android:overScrollMode="never" />
 
                     <View
                         android:layout_width="match_parent"
@@ -68,12 +69,24 @@
                             android:id="@+id/profile_img"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="15dp"
+                            android:layout_toStartOf="@+id/sound_img"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/user"
+                            android:tint="@color/white"
+                            app:tint="@color/white" />
+
+                        <ImageView
+                            android:id="@+id/sound_img"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
                             android:layout_marginEnd="15dp"
-                            android:tint="@color/white"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/user"
+                            android:src="@drawable/ic_volume_up"
+                            android:tint="@color/white"
                             app:tint="@color/white" />
                     </RelativeLayout>
                 </RelativeLayout>
@@ -140,8 +153,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/topLayout"
-                android:paddingBottom="70dp"
-                android:background="@drawable/transparent_black_bg">
+                android:background="@drawable/transparent_black_bg"
+                android:paddingBottom="70dp">
 
                 <include
                     android:id="@+id/layout1"

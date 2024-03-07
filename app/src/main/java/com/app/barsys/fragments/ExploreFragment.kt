@@ -1,5 +1,7 @@
 package com.app.barsys.fragments
 
+import android.graphics.Rect
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,6 +9,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
@@ -19,14 +22,22 @@ import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.BrandRecipeAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ExploreRecipeAdapter
-import com.app.barsys.adapter.HeaderItemAdapter
 import com.app.barsys.adapter.MixologistAdapter
+import com.app.barsys.adapter.VideoCarouselAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.models.IngredientsBrand
+import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AudioFocusManager
+import com.app.barsys.utils.CustomPageTransformer
 
 
 class ExploreFragment : Fragment() {
-    lateinit var imageList: ArrayList<Int>
-    lateinit var imageViewPager: ViewPager2
+    lateinit var videoViewPager: ViewPager2
     lateinit var titleTextView: TextView
     lateinit var dots_indicator_layout: LinearLayout
     lateinit var optionlayoutOne: RelativeLayout
@@ -49,9 +60,19 @@ class ExploreFragment : Fragment() {
     lateinit var layoutTitleTextThree: TextView
     lateinit var layoutTitleTextFour: TextView
     lateinit var layoutTitleTextFive: TextView
+    lateinit var mainScrollView: ScrollView
+    private var exploreVideoModels: List<ExploreVideoModel> = ArrayList<ExploreVideoModel>()
+    private lateinit var sound_img: ImageView
+    var isSoundOn = true
+
+    companion object {
+        var lastPosition = 0
+        var isPlayingVideo1 = true
+        lateinit var videoCarouselAdapter: VideoCarouselAdapter
+    }
+
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
+        inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_explore, container, false)
@@ -59,9 +80,24 @@ class ExploreFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        imageViewPager = view.findViewById(R.id.imageViewPager)
+        init(view)
+
+        setVideoViewPager()
+        setupIndicator()
+        setBlogPostLayout()
+        setCrowdFavorites()
+        setExploreRecipes()
+        setBarsysMixologist()
+        setBrandRecipe()
+        playAndPauseVideoByScroll()
+    }
+
+    private fun init(view: View) {
+        videoViewPager = view.findViewById(R.id.imageViewPager)
         titleTextView = view.findViewById(R.id.titleTextView)
         dots_indicator_layout = view.findViewById(R.id.dots_indicator_layout)
+        mainScrollView = view.findViewById(R.id.mainScrollView)
+        sound_img = view.findViewById(R.id.sound_img)
         layout1 = view.findViewById(R.id.layout1)
         layout2 = view.findViewById(R.id.layout2)
         layout3 = view.findViewById(R.id.layout3)
@@ -82,61 +118,38 @@ class ExploreFragment : Fragment() {
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
-        setHeaderViewPager()
-        setupIndicator()
-        setBlogPostLayout()
-        setCrowdFavorites()
-        setExploreRecipes()
-        setBarsysMixologist()
-        setBrandRecipe()
+    }
+
+    private fun playAndPauseVideoByScroll() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            mainScrollView.setOnScrollChangeListener { v, scrollX, scrollY, oldScrollX, oldScrollY ->
+                val scrollBounds = Rect()
+                mainScrollView.getDrawingRect(scrollBounds)
+                val viewPagerBounds1 = Rect()
+                videoViewPager.getHitRect(viewPagerBounds1)
+                if (!Rect.intersects(scrollBounds, viewPagerBounds1)) {
+                    isPlayingVideo1 = false
+                    if (videoCarouselAdapter != null) {
+                        videoCarouselAdapter.pauseVideo(
+                            lastPosition
+                        )
+                    }
+                } else {
+                    isPlayingVideo1 = true
+                    playAgainVideo()
+                }
+            }
+        }
     }
 
     private fun setBrandRecipe() {
         layoutTitleTextFive.text = "Brand Recipe"
-        var brandRecipeList: ArrayList<BlogPostModel> = ArrayList()
-        brandRecipeList.add(
-            BlogPostModel(
-                R.drawable.gin_img,
-                "Gin",
-                false,
-                ""
-            )
-        )
-        brandRecipeList.add(
-            BlogPostModel(
-                R.drawable.rum_img,
-                "Rum",
-                false,
-                ""
-            )
-        )
-        brandRecipeList.add(
-            BlogPostModel(
-                R.drawable.tequila_img,
-                "Tequila",
-                false,
-                ""
-            )
-        )
-        brandRecipeList.add(
-            BlogPostModel(
-                R.drawable.vodka_img,
-                "Vodka",
-                false,
-                ""
-            )
-        )
-        brandRecipeList.add(
-            BlogPostModel(
-                R.drawable.whiskey_img,
-                "Whiskey",
-                false,
-                ""
-            )
-        )
+        val ingredientsBrandList: List<IngredientsBrand> = AppDatabase.getDatabase(requireActivity())!!
+            .ingredientsBrandDao()!!.all
+
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = BrandRecipeAdapter(brandRecipeList, requireContext())
+        val readyAdapter = BrandRecipeAdapter(ingredientsBrandList, requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewFive.setLayoutManager(layoutManager)
@@ -146,42 +159,12 @@ class ExploreFragment : Fragment() {
 
     private fun setBarsysMixologist() {
         layoutTitleTextFour.text = "Barsys Mixologist"
-        var mixologistList: ArrayList<BlogPostModel> = ArrayList()
-        mixologistList.add(
-            BlogPostModel(
-                R.drawable.mixologist_img,
-                "Yolanda",
-                false,
-                "@cocktail_circus"
-            )
-        )
-        mixologistList.add(
-            BlogPostModel(
-                R.drawable.mixologist_img,
-                "Maghan",
-                false,
-                "@garnishgirl"
-            )
-        )
-        mixologistList.add(
-            BlogPostModel(
-                R.drawable.mixologist_img,
-                "Trevor",
-                false,
-                "@themixologist"
-            )
-        )
-        mixologistList.add(
-            BlogPostModel(
-                R.drawable.mixologist_img,
-                "Noah",
-                false,
-                "@cocktail_sensei"
-            )
-        )
+        val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
+            .mixologistsDao()!!.all
+
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = MixologistAdapter(mixologistList, requireContext())
+        val readyAdapter = MixologistAdapter(mixologistModels, requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewFour.setLayoutManager(layoutManager)
@@ -191,42 +174,13 @@ class ExploreFragment : Fragment() {
 
     private fun setExploreRecipes() {
         layoutTitleTextThree.text = "Explore Recipes"
-        var exploreRecipeList: ArrayList<BlogPostModel> = ArrayList()
-        exploreRecipeList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_1,
-                "Community Favorites",
-                false,
-                "Explore what our community is making"
-            )
-        )
-        exploreRecipeList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_1,
-                "Populars This Week",
-                false,
-                "Explore the popular cocktails this week"
-            )
-        )
-        exploreRecipeList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_1,
-                "Winter Cocktails",
-                false,
-                "All our winter specials in one place"
-            )
-        )
-        exploreRecipeList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_1,
-                "Strong Cocktails",
-                false,
-                "Explore our strongest drinks here"
-            )
-        )
+        val playListCategoryModels: List<PlayListsTable> =
+            AppDatabase.getDatabase(requireActivity())!!
+                .playlistDao()!!.all
+
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = ExploreRecipeAdapter(exploreRecipeList, requireContext())
+        val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewThree.setLayoutManager(layoutManager)
@@ -234,44 +188,32 @@ class ExploreFragment : Fragment() {
         recyclerViewThree.setOnFlingListener(null)
     }
 
+    fun playAgainVideo() {
+        if (isPlayingVideo1) {
+            if (videoCarouselAdapter != null) {
+                videoCarouselAdapter.playAgainVideo(lastPosition)
+            }
+        }
+
+    }
+
+    fun pauseVideo() {
+        if (videoCarouselAdapter != null) {
+            videoCarouselAdapter.pauseVideo(lastPosition)
+        }
+
+    }
+
     private fun setCrowdFavorites() {
         layoutTitleTextTwo.text = "Crowd Favorites"
-        var crowdFavoriteList: ArrayList<BlogPostModel> = ArrayList()
-        crowdFavoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Classic Margarita",
-                false,
-                "20k"
-            )
-        )
-        crowdFavoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Jalisco Mule",
-                false,
-                "20k"
-            )
-        )
-        crowdFavoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Bloody Maria",
-                false,
-                "20k"
-            )
-        )
-        crowdFavoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Sangria",
-                false,
-                "20k"
-            )
-        )
+
+        val crwodFav: List<RecipeModel> = AppDatabase.getDatabase(
+            requireActivity()
+        )!!.recipeDao()!!.crowdFav
+
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = CrowdFavoriteAdapter(crowdFavoriteList, requireContext())
+        val readyAdapter = CrowdFavoriteAdapter(crwodFav, requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewTwo.setLayoutManager(layoutManager)
@@ -281,34 +223,12 @@ class ExploreFragment : Fragment() {
 
     private fun setBlogPostLayout() {
         layoutTitleTextOne.text = "Blog Posts"
-        var blogPostList: ArrayList<BlogPostModel> = ArrayList()
-        blogPostList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Raise a Glass on Hanukkahs: 8 Recipes for a Cheerful Celebration!",
-                false,
-                "5 MIN READ"
-            )
-        )
-        blogPostList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "The Ultimate starter Mix-list: Four Classic Cocktails to Master for any Newbie home Bartender!",
-                false,
-                "5 MIN READ"
-            )
-        )
-        blogPostList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Raise a Glass on Hanukkahs: 8 Recipes for a Cheerful Celebration!",
-                false,
-                "5 MIN READ"
-            )
-        )
+        val blogsModels: List<BlogsModel> = AppDatabase.getDatabase(requireActivity())!!
+            .blogsDao()!!.all
+
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = BlogPostAdapter(blogPostList, requireContext())
+        val readyAdapter = BlogPostAdapter(blogsModels, requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewOne.setLayoutManager(layoutManager)
@@ -317,7 +237,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setupIndicator() {
-        for (i in imageList.indices) {
+        for (i in exploreVideoModels.indices) {
             val indicator = ImageView(context)
             val layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
@@ -329,11 +249,9 @@ class ExploreFragment : Fragment() {
         }
 
         updateIndicator(0)
-        imageViewPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
+        videoViewPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
             override fun onPageScrolled(
-                position: Int,
-                positionOffset: Float,
-                positionOffsetPixels: Int
+                position: Int, positionOffset: Float, positionOffsetPixels: Int
             ) {
                 super.onPageScrolled(position, positionOffset, positionOffsetPixels)
                 animateIndicator(position, positionOffset)
@@ -370,21 +288,50 @@ class ExploreFragment : Fragment() {
         }
     }
 
-    private fun setHeaderViewPager() {
-        imageList = arrayListOf()
-        imageList.add(R.drawable.explore_top_bg)
-        imageList.add(R.drawable.explore_top_bg)
-        imageList.add(R.drawable.explore_top_bg)
-        imageList.add(R.drawable.explore_top_bg)
-
-        val headerItemAdapter = HeaderItemAdapter(
-            imageList,
-            requireActivity()
+    private fun setVideoViewPager() {
+        exploreVideoModels = AppDatabase.getDatabase(requireContext())!!.exploreVideosDao()!!.getAll
+        videoCarouselAdapter = VideoCarouselAdapter(
+            exploreVideoModels, requireContext()!!, isSoundOn
         )
-        imageViewPager.setAdapter(headerItemAdapter)
+        videoViewPager.adapter = videoCarouselAdapter
+        val viewPagerRect = Rect()
+        videoViewPager.getGlobalVisibleRect(viewPagerRect)
 
-        val child: View = imageViewPager.getChildAt(0)
+        val parentRect = Rect()
+        val parentLayout = videoViewPager.parent as ViewGroup
+        parentLayout.getGlobalVisibleRect(parentRect)
+        val child: View = videoViewPager.getChildAt(0)
         (child as? RecyclerView)?.overScrollMode = View.OVER_SCROLL_NEVER
+
+        videoViewPager.setPageTransformer(CustomPageTransformer())
+        titleTextView.setText(exploreVideoModels[0].name)
+        videoViewPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                super.onPageSelected(position)
+                val previousPosition: Int = lastPosition
+                lastPosition = position
+                videoCarouselAdapter.playVideo(position)
+                videoCarouselAdapter.stopVideo(
+                    previousPosition
+                )
+                titleTextView.setText(exploreVideoModels[position].name)
+            }
+        })
+        sound_img.setOnClickListener(View.OnClickListener { v: View? ->
+            if (isSoundOn) {
+                isSoundOn = false
+                sound_img.setImageDrawable(resources.getDrawable(R.drawable.ic_volume_down))
+            } else {
+                isSoundOn = true
+                sound_img.setImageDrawable(resources.getDrawable(R.drawable.ic_volume_up))
+
+                val audioFocusManager = AudioFocusManager(requireActivity())
+                audioFocusManager.stopOtherAppsAudio()
+            }
+            videoCarouselAdapter.updateSoundMode(
+                isSoundOn
+            )
+        })
 
     }
 

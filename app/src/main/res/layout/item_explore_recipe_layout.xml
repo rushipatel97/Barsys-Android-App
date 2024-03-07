@@ -15,7 +15,7 @@
             android:layout_height="match_parent"
             android:scaleType="fitXY"
             android:src="@drawable/explore_recipe_1"
-            app:riv_corner_radius="12dp" />
+            app:riv_corner_radius="16dp" />
 
         <RelativeLayout
             android:layout_width="match_parent"

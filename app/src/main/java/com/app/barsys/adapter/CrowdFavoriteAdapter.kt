@@ -9,11 +9,13 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.RecipeModel
+import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 
 class CrowdFavoriteAdapter(
-    private val crowdFavoriteList: ArrayList<BlogPostModel>,
+    private val crowdFavoriteList: List<RecipeModel>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<CrowdFavoriteAdapter.CrowdFavoriteViewHolder>() {
@@ -35,9 +37,30 @@ class CrowdFavoriteAdapter(
 
     override fun onBindViewHolder(holder: CrowdFavoriteViewHolder, position: Int) {
         val crowdFavorite = crowdFavoriteList[position]
-        holder.crowdFavIv.setImageResource(crowdFavorite.imageUrl)
-        holder.crowdFavTitleTv.text = crowdFavorite.title
-        holder.likeTv.text = crowdFavorite.readTime
+        Glide.with(mContext).load(crowdFavorite.image).into(holder.crowdFavIv)
+        holder.crowdFavTitleTv.text = crowdFavorite.name
+        holder.likeTv.text = crowdFavorite.likecount.toString()
+        if (crowdFavorite.likedByYou == 0) {
+            holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
+        } else {
+            holder.likeIv.setImageResource(R.drawable.heart_red_blog_post)
+        }
+        holder.likeIv.setOnClickListener {
+            var count = crowdFavorite.likecount
+            if (crowdFavorite.likedByYou == 0) {
+                count++
+                crowdFavorite.likedByYou = 1
+                crowdFavorite.likecount = count
+                holder.likeIv.setImageResource(R.drawable.heart_red_blog_post)
+
+            } else {
+                count--
+                crowdFavorite.likedByYou = 0
+                crowdFavorite.likecount = count
+                holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
+            }
+            holder.likeTv.text = count.toString()
+        }
     }
 
     override fun getItemCount(): Int {

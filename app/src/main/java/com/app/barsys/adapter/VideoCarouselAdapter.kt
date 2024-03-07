@@ -1,0 +1,251 @@
+package com.app.barsys.adapter
+
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
+import android.content.Context
+import android.content.Intent
+import android.graphics.drawable.Drawable
+import android.media.MediaPlayer
+import android.net.Uri
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.app.barsys.R
+import com.app.barsys.models.ExploreVideoModel
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.CustomTarget
+import com.bumptech.glide.request.transition.Transition
+import com.google.android.exoplayer2.C
+import com.google.android.exoplayer2.MediaItem
+import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.SimpleExoPlayer
+import com.google.android.exoplayer2.ui.AspectRatioFrameLayout
+import com.google.android.exoplayer2.ui.PlayerView
+import com.makeramen.roundedimageview.RoundedImageView
+
+class VideoCarouselAdapter(
+    private val videoUrls: List<ExploreVideoModel>,
+    private val mContext: Context,
+    private var isSoundOn: Boolean
+) :
+    RecyclerView.Adapter<VideoCarouselAdapter.VideoViewHolder>() {
+
+    // lateinit var mediaPlayer: MediaPlayer
+    private var isFirstCall = true
+
+    private val viewHolderMap = mutableMapOf<Int, VideoViewHolder>()
+    var mediaPlayer = MediaPlayer()
+    var videoViewHolder: VideoCarouselAdapter.VideoViewHolder? = null
+
+    inner class VideoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val thumbnail: RoundedImageView = itemView.findViewById(R.id.thumbnail)
+        val playerView: PlayerView = itemView.findViewById(R.id.playerView)
+        val player = SimpleExoPlayer.Builder(mContext).build()
+        val zoomIn = ObjectAnimator.ofPropertyValuesHolder(
+            thumbnail,
+            PropertyValuesHolder.ofFloat("scaleX", 1.1f),
+            PropertyValuesHolder.ofFloat("scaleY", 1.1f)
+        ).apply {
+            duration = 1200 // Set the duration of the animation in milliseconds
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+        }
+
+        // Zoom out animation
+        val zoomOut = ObjectAnimator.ofPropertyValuesHolder(
+            thumbnail,
+            PropertyValuesHolder.ofFloat("scaleX", 0.9f),
+            PropertyValuesHolder.ofFloat("scaleY", 0.9f)
+        ).apply {
+            duration = 1000 // Set the duration of the animation in milliseconds
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VideoViewHolder {
+
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.adapter_header_item, parent, false)
+        return VideoViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: VideoViewHolder, position: Int) {
+        val videoUrl = videoUrls[position]
+        val videoUri = Uri.parse(videoUrl.url)
+
+        viewHolderMap[position] = holder
+        holder.playerView.player = holder.player
+        holder.playerView.useController = false
+        holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
+        Glide.with(mContext)
+            .load(videoUrl.thumbimage) // Replace with your placeholder image resource
+            .into(object : CustomTarget<Drawable>() {
+                override fun onResourceReady(
+                    resource: Drawable,
+                    transition: Transition<in Drawable>?
+                ) {
+                    holder.playerView.setDefaultArtwork(resource)
+                }
+
+                override fun onLoadCleared(placeholder: Drawable?) {
+                    // Implementation if needed
+                }
+            })
+        val mediaItem = MediaItem.fromUri(videoUri)
+        holder.player.setMediaItem(mediaItem)
+        holder.playerView.setOnClickListener {
+            pauseVideo(position)
+           /* if (videoUrl.type.equals("0")) {
+                //Product
+                val intent = Intent(mContext, TermsConditionsScreen::class.java)
+                intent.putExtra("javaScript", true)
+                intent.putExtra("url", videoUrl.productLink)
+                intent.putExtra("terms", videoUrl.name)
+                mContext.startActivity(intent)
+            } else if (videoUrl.type.equals("1")) {
+                //Blog
+                val intent = Intent(mContext, BlogDetailsScreen::class.java)
+                intent.putExtra("blogid", videoUrl.fkPostId)
+                mContext.startActivity(intent)
+            } else if (videoUrl.type.equals("2")) {
+                //Recipe
+                val recipeModel = AppDatabase.getDatabase(mContext).recipeDao()
+                    .getFromId(videoUrl.fkPostId)
+                if (recipeModel != null) {
+                    val intent = Intent(mContext, DrinkDetailsScreen::class.java)
+                    if (recipeModel.isCustom == 1) {
+                        intent.putExtra("isCustom", true)
+                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                    } else if (recipeModel.isCustom == 2) {
+                        intent.putExtra("isCustom", true)
+                        intent.putExtra("isMixoLogist", true)
+                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                    } else {
+                        intent.putExtra("recipeModel", recipeModel)
+                    }
+                    mContext.startActivity(intent)
+                }
+            } else {
+                //Recipe
+                val recipeModel = AppDatabase.getDatabase(mContext).recipeDao()
+                    .getFromId(videoUrl.fkPostId)
+                if (recipeModel != null) {
+                    val intent = Intent(mContext, DrinkDetailsScreen::class.java)
+                    if (recipeModel.isCustom == 1) {
+                        intent.putExtra("isCustom", true)
+                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                    } else if (recipeModel.isCustom == 2) {
+                        intent.putExtra("isCustom", true)
+                        intent.putExtra("isMixoLogist", true)
+                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                    } else {
+                        intent.putExtra("recipeModel", recipeModel)
+                    }
+                    mContext.startActivity(intent)
+                }
+            }*/
+        }
+
+    }
+
+    fun stopVideo(position: Int) {
+        if (!isFirstCall) {
+            val viewHolder = getViewHolderForPosition(position)
+            Log.e("getVideoPosition", ": " + position)
+            if (viewHolder != null) {
+                viewHolder.player.stop()
+            }
+        } else {
+            isFirstCall = false
+        }
+    }
+
+    fun pauseVideo(position: Int) {
+        val viewHolder = getViewHolderForPosition(position)
+        Log.e("getVideoPosition", ": " + position)
+        if (viewHolder != null && viewHolder.player.isPlaying) {
+            viewHolder.player.pause()
+        }
+    }
+
+    fun playAgainVideo(position: Int) {
+        val viewHolder = getViewHolderForPosition(position)
+        Log.e("getVideoPosition", ": " + position)
+        if (viewHolder != null && !viewHolder.player.isPlaying) {
+            if (viewHolder.player.playbackState != Player.STATE_READY) {
+                playVideo(position)
+                return
+            }
+            viewHolder.player.play()
+        }
+    }
+
+    fun playVideo(position: Int) {
+        videoViewHolder = getViewHolderForPosition(position)
+        if (videoViewHolder != null) {
+            videoViewHolder!!.player.prepare()
+            videoViewHolder!!.player.play()
+
+            Glide.with(mContext).load(videoUrls[position].thumbimage).centerCrop()
+                .into(videoViewHolder!!.thumbnail)
+            val zoomInOutAnimatorSet = AnimatorSet()
+            zoomInOutAnimatorSet.playSequentially(
+                videoViewHolder!!.zoomIn,
+                videoViewHolder!!.zoomOut
+            )
+            videoViewHolder!!.thumbnail.visibility = View.VISIBLE
+            zoomInOutAnimatorSet.start()
+            videoViewHolder!!.player.seekTo(0)
+            videoViewHolder!!.player.addListener(object : Player.Listener {
+                override fun onPlaybackStateChanged(state: Int) {
+                    when (state) {
+                        Player.STATE_READY -> {
+                            videoViewHolder!!.thumbnail.visibility = View.GONE
+                            zoomInOutAnimatorSet.cancel()
+                        }
+
+                        Player.STATE_BUFFERING -> {
+
+                        }
+
+                        Player.STATE_ENDED -> {
+                            /* videoViewHolder!!.thumbnail.visibility = View.VISIBLE
+                             zoomInOutAnimatorSet.start()*/
+                            videoViewHolder!!.player.seekTo(0)
+                        }
+                    }
+                }
+            })
+            if (isSoundOn) {
+                videoViewHolder!!.player.volume = 1f
+            } else {
+                videoViewHolder!!.player.volume = 0f
+            }
+        }
+    }
+
+    fun getViewHolderForPosition(position: Int): VideoViewHolder? {
+        return viewHolderMap[position]
+    }
+
+    fun updateSoundMode(isSoundOn: Boolean) {
+        this.isSoundOn = isSoundOn
+        if (videoViewHolder != null) {
+            if (isSoundOn) {
+                videoViewHolder!!.player.volume = 1f
+
+            } else {
+                videoViewHolder!!.player.volume = 0f
+            }
+        }
+
+    }
+
+    override fun getItemCount(): Int {
+        return videoUrls.size
+    }
+}

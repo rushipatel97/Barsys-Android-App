@@ -11,7 +11,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Commons.hideKeyboard
+import com.app.barsys.utils.Config.hideKeyboard
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
 import java.text.ParseException

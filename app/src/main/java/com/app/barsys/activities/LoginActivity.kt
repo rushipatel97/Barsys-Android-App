@@ -11,8 +11,9 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Commons.isEmail
-import com.app.barsys.utils.Commons.isMobileNumber
+import com.app.barsys.utils.Commons.Companion.isEmail
+import com.app.barsys.utils.Commons.Companion.isMobileNumber
+import com.app.barsys.utils.Config.hideKeyboard
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
 
@@ -97,11 +98,13 @@ class LoginActivity : AppCompatActivity(), EditTextImeBackListener {
         editText.setOnFocusChangeListener { v, hasFocus ->
             if (hasFocus) {
                 bottomLayout.setMinimumHeight(
-                    Commons().dpToPx(370, this))
+                    Commons().dpToPx(370, this)
+                )
                 bottomLayout.requestLayout()
             } else {
                 bottomLayout.setMinimumHeight(
-                    Commons().dpToPx(270, this))
+                    Commons().dpToPx(270, this)
+                )
                 bottomLayout.requestLayout()
             }
         }
@@ -132,7 +135,7 @@ class LoginActivity : AppCompatActivity(), EditTextImeBackListener {
 
     override fun onImeBack(ctrl: EditTextBackEvent?, text: String?) {
         if (text.equals("keyboard", ignoreCase = true)) {
-            Commons.hideKeyboard(this)
+            hideKeyboard(this)
         }
 
         val view = currentFocus

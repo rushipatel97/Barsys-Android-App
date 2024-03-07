@@ -10,9 +10,9 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Commons.hideKeyboard
-import com.app.barsys.utils.Commons.isEmail
-import com.app.barsys.utils.Commons.isMobileNumber
+import com.app.barsys.utils.Commons.Companion.isEmail
+import com.app.barsys.utils.Commons.Companion.isMobileNumber
+import com.app.barsys.utils.Config.hideKeyboard
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
 

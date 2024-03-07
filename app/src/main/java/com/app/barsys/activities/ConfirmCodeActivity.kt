@@ -11,6 +11,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config.hideKeyboard
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
 
@@ -108,7 +109,7 @@ class ConfirmCodeActivity : AppCompatActivity(), EditTextImeBackListener {
 
     override fun onImeBack(ctrl: EditTextBackEvent?, text: String?) {
         if (text.equals("keyboard", ignoreCase = true)) {
-            Commons.hideKeyboard(this)
+            hideKeyboard(this)
         }
 
         val view = currentFocus

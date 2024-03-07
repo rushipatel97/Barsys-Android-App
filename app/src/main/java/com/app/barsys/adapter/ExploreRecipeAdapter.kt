@@ -8,12 +8,14 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
+import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 
 class ExploreRecipeAdapter(
-    private val exploreRecipeList: ArrayList<BlogPostModel>,
+    private val exploreRecipeList: List<PlayListsTable>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<ExploreRecipeAdapter.ExploreRecipeViewHolder>() {
@@ -33,9 +35,9 @@ class ExploreRecipeAdapter(
 
     override fun onBindViewHolder(holder: ExploreRecipeViewHolder, position: Int) {
         val crowdFavorite = exploreRecipeList[position]
-        holder.exploreRecipeIv.setImageResource(crowdFavorite.imageUrl)
-        holder.titleTv.text = crowdFavorite.title
-        holder.subTitleTv.text = crowdFavorite.readTime
+        Glide.with(mContext).load(crowdFavorite.playListImage).into(holder.exploreRecipeIv)
+        holder.titleTv.text = crowdFavorite.name
+        holder.subTitleTv.text = crowdFavorite.description
     }
 
     override fun getItemCount(): Int {
