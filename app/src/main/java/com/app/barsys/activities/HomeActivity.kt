@@ -67,23 +67,29 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-        if (!isNetworkConnected(this)) {
-            if (!isDestroyed) {
-                setTab(3)
-                setViewPager()
-            }
-        } else {
-            fileProgressDialog = Config.customProgressBar(this)
-
-            isFromOpen = true
-            versionCount = 6
-            getExploreVideos(this, GetExploreVideos)
-            getBlogs(this, GetBlogs)
-            getRecipeApicall(this, RecipeApiCall)
-            getAllplaylist(this, PlayListApiCall)
-            getMixologists(this, UserMixlogists)
-            brandApicall(this, IngredientsBrandCall)
+        if (!isDestroyed) {
+            setViewPager()
+            setTab(3)
         }
+
+        /* if (!isNetworkConnected(this)) {
+             if (!isDestroyed) {
+                 setViewPager()
+                 setTab(3)
+             }
+         } else {
+             fileProgressDialog = Config.customProgressBar(this)
+
+             isFromOpen = true
+             versionCount = 6
+             getExploreVideos(this, GetExploreVideos)
+             getBlogs(this, GetBlogs)
+             getRecipeApicall(this, RecipeApiCall)
+             getAllplaylist(this, PlayListApiCall)
+             getMixologists(this, UserMixlogists)
+             brandApicall(this, IngredientsBrandCall)
+              setTab(3)
+         }*/
 
     }
 

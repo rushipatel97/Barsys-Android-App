@@ -64,11 +64,13 @@ class ExploreFragment : Fragment() {
     private var exploreVideoModels: List<ExploreVideoModel> = ArrayList<ExploreVideoModel>()
     private lateinit var sound_img: ImageView
     var isSoundOn = true
+    lateinit var like_img: ImageView
+    var isLike = false
 
     companion object {
         var lastPosition = 0
         var isPlayingVideo1 = true
-        lateinit var videoCarouselAdapter: VideoCarouselAdapter
+        var videoCarouselAdapter: VideoCarouselAdapter? = null
     }
 
     override fun onCreateView(
@@ -103,6 +105,7 @@ class ExploreFragment : Fragment() {
         layout3 = view.findViewById(R.id.layout3)
         layout4 = view.findViewById(R.id.layout4)
         layout5 = view.findViewById(R.id.layout5)
+        like_img = view.findViewById(R.id.like_img)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionLayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionLayoutThree = layout3.findViewById(R.id.optionlayout)
@@ -118,6 +121,15 @@ class ExploreFragment : Fragment() {
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
+
+        like_img.setOnClickListener {
+            isLike = !isLike
+            if (isLike) {
+                like_img.setImageResource(R.drawable.heart_red_header_icon)
+            } else {
+                like_img.setImageResource(R.drawable.heart_header_icon)
+            }
+        }
     }
 
     private fun playAndPauseVideoByScroll() {
@@ -130,7 +142,7 @@ class ExploreFragment : Fragment() {
                 if (!Rect.intersects(scrollBounds, viewPagerBounds1)) {
                     isPlayingVideo1 = false
                     if (videoCarouselAdapter != null) {
-                        videoCarouselAdapter.pauseVideo(
+                        videoCarouselAdapter!!.pauseVideo(
                             lastPosition
                         )
                     }
@@ -144,8 +156,9 @@ class ExploreFragment : Fragment() {
 
     private fun setBrandRecipe() {
         layoutTitleTextFive.text = "Brand Recipe"
-        val ingredientsBrandList: List<IngredientsBrand> = AppDatabase.getDatabase(requireActivity())!!
-            .ingredientsBrandDao()!!.all
+        val ingredientsBrandList: List<IngredientsBrand> =
+            AppDatabase.getDatabase(requireActivity())!!
+                .ingredientsBrandDao()!!.allLimit
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -191,7 +204,7 @@ class ExploreFragment : Fragment() {
     fun playAgainVideo() {
         if (isPlayingVideo1) {
             if (videoCarouselAdapter != null) {
-                videoCarouselAdapter.playAgainVideo(lastPosition)
+                videoCarouselAdapter!!.playAgainVideo(lastPosition)
             }
         }
 
@@ -199,7 +212,7 @@ class ExploreFragment : Fragment() {
 
     fun pauseVideo() {
         if (videoCarouselAdapter != null) {
-            videoCarouselAdapter.pauseVideo(lastPosition)
+            videoCarouselAdapter!!.pauseVideo(lastPosition)
         }
 
     }
@@ -310,8 +323,8 @@ class ExploreFragment : Fragment() {
                 super.onPageSelected(position)
                 val previousPosition: Int = lastPosition
                 lastPosition = position
-                videoCarouselAdapter.playVideo(position)
-                videoCarouselAdapter.stopVideo(
+                videoCarouselAdapter!!.playVideo(position)
+                videoCarouselAdapter!!.stopVideo(
                     previousPosition
                 )
                 titleTextView.setText(exploreVideoModels[position].name)
@@ -328,7 +341,7 @@ class ExploreFragment : Fragment() {
                 val audioFocusManager = AudioFocusManager(requireActivity())
                 audioFocusManager.stopOtherAppsAudio()
             }
-            videoCarouselAdapter.updateSoundMode(
+            videoCarouselAdapter!!.updateSoundMode(
                 isSoundOn
             )
         })

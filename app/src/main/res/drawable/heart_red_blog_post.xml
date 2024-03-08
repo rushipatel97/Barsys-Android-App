@@ -7,7 +7,7 @@
       android:strokeWidth="1"
       android:pathData="M4,0.5C2.343,0.5 1,1.743 1,3.276C1,4.513 1.525,7.45 6.693,10.42C6.785,10.472 6.892,10.5 7,10.5C7.108,10.5 7.215,10.472 7.307,10.42C12.475,7.45 13,4.513 13,3.276C13,1.743 11.657,0.5 10,0.5C8.343,0.5 7,2.182 7,2.182C7,2.182 5.657,0.5 4,0.5Z"
       android:strokeLineJoin="round"
-      android:fillColor="#DD0337"
-      android:strokeColor="#DD0337"
+      android:fillColor="@color/like_color"
+      android:strokeColor="@color/like_color"
       android:strokeLineCap="round"/>
 </vector>

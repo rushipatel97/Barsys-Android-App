@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.RecipeModel
 import com.bumptech.glide.Glide
@@ -43,7 +45,7 @@ class CrowdFavoriteAdapter(
         if (crowdFavorite.likedByYou == 0) {
             holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
         } else {
-            holder.likeIv.setImageResource(R.drawable.heart_red_blog_post)
+            holder.likeIv.setImageResource(R.drawable.heart_red_header_icon)
         }
         holder.likeIv.setOnClickListener {
             var count = crowdFavorite.likecount
@@ -51,7 +53,7 @@ class CrowdFavoriteAdapter(
                 count++
                 crowdFavorite.likedByYou = 1
                 crowdFavorite.likecount = count
-                holder.likeIv.setImageResource(R.drawable.heart_red_blog_post)
+                holder.likeIv.setImageResource(R.drawable.heart_red_header_icon)
 
             } else {
                 count--
@@ -60,6 +62,10 @@ class CrowdFavoriteAdapter(
                 holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
             }
             holder.likeTv.text = count.toString()
+        }
+        holder.tryNowTv.setOnClickListener {
+            val intent = Intent(mContext, RecipeActivity::class.java)
+            mContext.startActivity(intent)
         }
     }
 

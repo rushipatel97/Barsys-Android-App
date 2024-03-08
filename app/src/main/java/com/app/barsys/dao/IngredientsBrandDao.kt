@@ -12,6 +12,9 @@ interface IngredientsBrandDao {
     @get:Query("SELECT * FROM ingredients_brand")
     val all: List<IngredientsBrand>
 
+    @get:Query("SELECT * FROM ingredients_brand LIMIT 5")
+    val allLimit: List<IngredientsBrand>
+
     @Query("SELECT * FROM ingredients_brand WHERE id IN (:ids)")
     fun getAll(ids: List<Int>): List<IngredientsBrand>
 
