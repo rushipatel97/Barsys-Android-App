@@ -67,12 +67,12 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-        if (!isDestroyed) {
+       /* if (!isDestroyed) {
             setViewPager()
             setTab(3)
-        }
+        }*/
 
-        /* if (!isNetworkConnected(this)) {
+         if (!isNetworkConnected(this)) {
              if (!isDestroyed) {
                  setViewPager()
                  setTab(3)
@@ -89,7 +89,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
              getMixologists(this, UserMixlogists)
              brandApicall(this, IngredientsBrandCall)
               setTab(3)
-         }*/
+         }
 
     }
 
