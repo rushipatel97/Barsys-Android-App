@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:overScrollMode="never"
+    tools:context=".fragments.RecipeDetailsFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="20dp">
+
+        <RelativeLayout
+            android:id="@+id/headerOptionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/recipeHeaderTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_regular"
+                android:letterSpacing="0.01"
+                android:text="Recipe (oz)"
+                android:textColor="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/ingredientCountTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@+id/arrowIngredientIV"
+                android:fontFamily="@font/barlow_regular"
+                android:text="3"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:id="@+id/arrowIngredientIV"
+                android:layout_width="13dp"
+                android:layout_height="8dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:rotation="180"
+                android:src="@drawable/down_arrow" />
+        </RelativeLayout>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/ingredientRv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/headerOptionLayout"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="3dp"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+        <TextView
+            android:id="@+id/additionalIngredientTitleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/ingredientRv"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_semibold"
+            android:letterSpacing="0.01"
+            android:text="Additional Ingredients"
+            android:textColor="@color/white2"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/additionalIngredientTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/additionalIngredientTitleTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_regular"
+            android:letterSpacing="0.01"
+            android:text="Lemon Slice , Mint Leaves"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+
+        <View
+            android:id="@+id/view1"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_below="@+id/additionalIngredientTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="3dp"
+            android:background="@color/white" />
+
+        <TextView
+            android:id="@+id/glassTitleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/view1"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_semibold"
+            android:letterSpacing="0.01"
+            android:text="Glass"
+            android:textColor="@color/white2"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/glassInfoTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/glassTitleTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_regular"
+            android:letterSpacing="0.01"
+            android:text="Wine / Old Fashioned Glass"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+
+        <View
+            android:id="@+id/view2"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_below="@+id/glassInfoTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="3dp"
+            android:background="@color/white" />
+
+        <TextView
+            android:id="@+id/garnishTitleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/view2"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_semibold"
+            android:letterSpacing="0.01"
+            android:text="Garnish"
+            android:textColor="@color/white2"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/garnishInfoTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/garnishTitleTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_regular"
+            android:letterSpacing="0.01"
+            android:text="Orange &amp; Mint Sprig"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+
+        <View
+            android:id="@+id/view3"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_below="@+id/garnishInfoTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="3dp"
+            android:background="@color/white" />
+
+        <TextView
+            android:id="@+id/recipeDetailsTitleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/view3"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginEnd="3dp"
+            android:fontFamily="@font/barlow_semibold"
+            android:letterSpacing="0.01"
+            android:text="Shake Tecnique"
+            android:textColor="@color/white3"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/recipeDetailsTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/recipeDetailsTitleTv"
+            android:layout_marginStart="3dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="3dp"
+            android:layout_marginBottom="144dp"
+            android:fontFamily="@font/barlow_regular"
+            android:letterSpacing="0.01"
+            android:text="Add all the ingredients (except tonic water) in a mixing glass, add ice stir well\n\nStrain in an ice filled wine glass and top up with tonic water\n\nGarnish with Grapefruit wheel &amp; Mint"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+    </RelativeLayout>
+
+</androidx.core.widget.NestedScrollView>

@@ -8,7 +8,9 @@
     <color name="black">#FF000000</color>
     <color name="black_full">#000000</color>
     <color name="transparant_black">#90000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white2">#F1F1F1</color>
+    <color name="white3">#DADADA</color>
     <color name="text_color_white">#FFFAFA</color>
     <color name="text_color_white_grey">#FFFBFB</color>
     <color name="text_color_grey">#BABABA</color>
@@ -21,4 +23,5 @@
     <color name="loginbuttoncolor">#744646</color>
     <color name="gray_capsule_bg">#514D4A</color>
     <color name="like_color">#FF8F7B</color>
+    <color name="text_color_dark_grey3">#EBECE9</color>
 </resources>
