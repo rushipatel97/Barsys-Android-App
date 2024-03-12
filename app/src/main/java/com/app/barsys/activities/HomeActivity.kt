@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
@@ -63,16 +64,17 @@ class HomeActivity : BaseActivity(), ResponseInterface {
     var versionCount = 0
     var apiCount = 0
     var totalApisCalled = 20
+    lateinit var bottomView: LinearLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-         if (!isDestroyed) {
+        /* if (!isDestroyed) {
              setViewPager()
              setTab(3)
-         }
+         }*/
 
-       /* if (!isNetworkConnected(this)) {
+        if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
                 setTab(3)
@@ -89,7 +91,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
             getMixologists(this, UserMixlogists)
             brandApicall(this, IngredientsBrandCall)
             setTab(3)
-        }*/
+        }
 
     }
 
@@ -101,6 +103,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         val exploreView: View = findViewById(R.id.exploreView)
         val myBarView: View = findViewById(R.id.myBarView)
         val moreView: View = findViewById(R.id.moreView)
+        bottomView = findViewById(R.id.bottomView)
 
         homeView.setOnClickListener { v: View? ->
             setTab(
