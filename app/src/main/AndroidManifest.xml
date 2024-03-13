@@ -20,6 +20,21 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".activities.MixListDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.AllMixListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.AddLiquorMixerInventoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
             android:name=".activities.SelectQuantityActivity"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -39,7 +54,11 @@
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".activities.ConfirmCodeActivity"
@@ -96,13 +115,7 @@
             android:name=".activities.WelcomeActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
+            android:theme="@style/AppTheme" />
     </application>
 
 </manifest>

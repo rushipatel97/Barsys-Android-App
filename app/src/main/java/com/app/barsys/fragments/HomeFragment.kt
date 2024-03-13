@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import androidx.viewpager2.widget.ViewPager2
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.adapter.ExploreMoreAdapter
 import com.app.barsys.adapter.FavoritesAdapter
 import com.app.barsys.adapter.HeaderItemAdapter
@@ -34,6 +36,7 @@ class HomeFragment : Fragment() {
     lateinit var layout2: View
     lateinit var layoutTitleTextOne: TextView
     lateinit var layoutTitleTextTwo: TextView
+    lateinit var seeAllLayout: RelativeLayout
     lateinit var like_img: ImageView
     var isLike = false
     override fun onCreateView(
@@ -136,6 +139,10 @@ class HomeFragment : Fragment() {
 
         recyclerViewTwo.setAdapter(readyAdapter)
         recyclerViewTwo.setOnFlingListener(null)
+        seeAllLayout.setOnClickListener {
+            val intent = Intent(context, AllMixListActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun setFavoriteLayout() {
@@ -198,6 +205,7 @@ class HomeFragment : Fragment() {
         optionlayoutTwo = layout2.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
+        seeAllLayout = layout2.findViewById(R.id.seeAllLayout)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         like_img.setOnClickListener {

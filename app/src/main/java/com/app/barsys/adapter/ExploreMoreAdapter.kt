@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.models.BlogPostModel
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -37,6 +39,10 @@ class ExploreMoreAdapter(
         holder.titleTv.text = crowdFavorite.title
         holder.subTitleTv.text = crowdFavorite.subTitle
         holder.count_tv.text = "(" + crowdFavorite.readTime + ")"
+        holder.exp_more_iv.setOnClickListener {
+            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+            mContext.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int {

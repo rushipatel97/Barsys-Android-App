@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.content.Intent
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
@@ -18,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.BrandRecipeAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
@@ -58,6 +60,7 @@ class ExploreFragment : Fragment() {
     lateinit var layoutTitleTextOne: TextView
     lateinit var layoutTitleTextTwo: TextView
     lateinit var layoutTitleTextThree: TextView
+    lateinit var seeAllLayout: RelativeLayout
     lateinit var layoutTitleTextFour: TextView
     lateinit var layoutTitleTextFive: TextView
     lateinit var mainScrollView: ScrollView
@@ -114,6 +117,7 @@ class ExploreFragment : Fragment() {
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
+        seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
@@ -199,6 +203,10 @@ class ExploreFragment : Fragment() {
         recyclerViewThree.setLayoutManager(layoutManager)
         recyclerViewThree.setAdapter(readyAdapter)
         recyclerViewThree.setOnFlingListener(null)
+        seeAllLayout.setOnClickListener {
+            val intent = Intent(context, AllMixListActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     fun playAgainVideo() {
