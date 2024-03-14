@@ -88,12 +88,13 @@ dependencies {
     implementation("com.github.bumptech.glide:glide:4.13.2")
 
     //room
-    implementation ("androidx.room:room-runtime:2.6.1")
-    kapt ("androidx.room:room-compiler:2.6.1")
+    implementation("androidx.room:room-runtime:2.6.1")
+    kapt("androidx.room:room-compiler:2.6.1")
 
     implementation("com.google.android.exoplayer:exoplayer-core:2.19.1")
     implementation("com.google.android.exoplayer:exoplayer-ui:2.19.1")
 
     implementation("com.github.welcome2c:LottieProgressDialog:1.0.1")
+    implementation("androidx.drawerlayout:drawerlayout:1.2.0")
 
 }

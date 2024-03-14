@@ -20,6 +20,21 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
+            android:name=".activities.MyFavoritesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PreferenceActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.MyDrinksActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
             android:name=".activities.MixListDetailsActivity"
             android:exported="false"
             android:screenOrientation="portrait"

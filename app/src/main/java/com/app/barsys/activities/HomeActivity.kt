@@ -1,14 +1,21 @@
 package com.app.barsys.activities
 
+import android.app.Dialog
+import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Gravity
 import android.view.View
+import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -45,18 +52,25 @@ import com.app.barsys.utils.NonSwipeableViewPager
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.gson.JsonElement
 
-class HomeActivity : BaseActivity(), ResponseInterface {
+class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener {
     lateinit var viewPager: NonSwipeableViewPager
     lateinit var imageView1: ImageView
     lateinit var imageView2: ImageView
     lateinit var imageView3: ImageView
     lateinit var imageView4: ImageView
     lateinit var imageView5: ImageView
+    lateinit var close_img: ImageView
     lateinit var tabTextView1: TextView
     lateinit var tabTextView2: TextView
     lateinit var tabTextView3: TextView
     lateinit var tabTextView4: TextView
     lateinit var tabTextView5: TextView
+    lateinit var device_layout: RelativeLayout
+    lateinit var settings_layout: RelativeLayout
+    lateinit var my_drink_layout: LinearLayout
+    lateinit var mixlist_layout: LinearLayout
+    lateinit var favorite_layout: LinearLayout
+    lateinit var myBar_layout: LinearLayout
     lateinit var fileProgressDialog: LottieProgressDialog
     lateinit var myProgressDialog: MyProgressDialog
     var isFromOpen: Boolean = false
@@ -65,38 +79,46 @@ class HomeActivity : BaseActivity(), ResponseInterface {
     var apiCount = 0
     var totalApisCalled = 20
     lateinit var bottomView: LinearLayout
+    private lateinit var drawerLayout: DrawerLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-         if (!isDestroyed) {
-             setViewPager()
-             setTab(3)
-         }
-
-       /* if (!isNetworkConnected(this)) {
-            if (!isDestroyed) {
-                setViewPager()
-                setTab(3)
-            }
-        } else {
-            fileProgressDialog = Config.customProgressBar(this)
-
-            isFromOpen = true
-            versionCount = 6
-            getExploreVideos(this, GetExploreVideos)
-            getBlogs(this, GetBlogs)
-            getRecipeApicall(this, RecipeApiCall)
-            getAllplaylist(this, PlayListApiCall)
-            getMixologists(this, UserMixlogists)
-            brandApicall(this, IngredientsBrandCall)
+        if (!isDestroyed) {
+            setViewPager()
             setTab(3)
-        }*/
+        }
+
+        /* if (!isNetworkConnected(this)) {
+             if (!isDestroyed) {
+                 setViewPager()
+                 setTab(3)
+             }
+         } else {
+             fileProgressDialog = Config.customProgressBar(this)
+
+             isFromOpen = true
+             versionCount = 6
+             getExploreVideos(this, GetExploreVideos)
+             getBlogs(this, GetBlogs)
+             getRecipeApicall(this, RecipeApiCall)
+             getAllplaylist(this, PlayListApiCall)
+             getMixologists(this, UserMixlogists)
+             brandApicall(this, IngredientsBrandCall)
+             setTab(3)
+         }*/
 
     }
 
     private fun init() {
         viewPager = findViewById(R.id.viewPager)
+        close_img = findViewById(R.id.close_img)
+        device_layout = findViewById(R.id.device_layout)
+        my_drink_layout = findViewById(R.id.my_drink_layout)
+        settings_layout = findViewById(R.id.settings_layout)
+        mixlist_layout = findViewById(R.id.mixlist_layout)
+        favorite_layout = findViewById(R.id.favorite_layout)
+        myBar_layout = findViewById(R.id.myBar_layout)
 
         val homeView: View = findViewById(R.id.homeView)
         val createView: View = findViewById(R.id.createView)
@@ -104,6 +126,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         val myBarView: View = findViewById(R.id.myBarView)
         val moreView: View = findViewById(R.id.moreView)
         bottomView = findViewById(R.id.bottomView)
+        drawerLayout = findViewById(R.id.drawer_layout)
 
         homeView.setOnClickListener { v: View? ->
             setTab(
@@ -126,9 +149,12 @@ class HomeActivity : BaseActivity(), ResponseInterface {
             )
         }
         moreView.setOnClickListener { v: View? ->
-            setTab(
-                5
-            )
+            if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
+                drawerLayout.closeDrawer(GravityCompat.END)
+                ExploreFragment().playAgainVideo()
+            } else {
+                drawerLayout.openDrawer(GravityCompat.END)
+            }
         }
         imageView1 = homeView.findViewById(R.id.imageView)
         tabTextView1 = homeView.findViewById(R.id.tabTextView)
@@ -150,8 +176,55 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         tabTextView3.setText("Explore")
         tabTextView4.setText("MyBar")
         tabTextView5.setText("More")
+
+        drawerLayout.addDrawerListener(this)
+        close_img.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+        }
+        device_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            openDialog()
+        }
+        my_drink_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, MyDrinksActivity::class.java)
+            startActivity(intent)
+        }
+        settings_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, PreferenceActivity::class.java)
+            startActivity(intent)
+        }
+        mixlist_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, AllMixListActivity::class.java)
+            startActivity(intent)
+        }
+        favorite_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, MyFavoritesActivity::class.java)
+            startActivity(intent)
+        }
+        myBar_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            setTab(4)
+        }
     }
 
+    private fun openDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_choose_device)
+
+        val close_img = dialog.findViewById<ImageView>(R.id.close_img)
+
+        close_img.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
 
     fun setViewPager() {
         val fragmentAdapter: ViewPagerAdapter = ViewPagerAdapter(
@@ -162,9 +235,9 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         fragmentAdapter.addFragment(CreateFragment())
         fragmentAdapter.addFragment(ExploreFragment())
         fragmentAdapter.addFragment(MyBarFragment())
-        fragmentAdapter.addFragment(MoreFragment())
+        //fragmentAdapter.addFragment(MoreFragment())
         viewPager!!.adapter = fragmentAdapter
-        viewPager!!.offscreenPageLimit = 5
+        viewPager!!.offscreenPageLimit = 4
 
         viewPager!!.setCurrentItem(0, false)
     }
@@ -249,7 +322,6 @@ class HomeActivity : BaseActivity(), ResponseInterface {
             tabTextView4!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
             ExploreFragment().pauseVideo()
         } else if (whichTab == 5) {
-            viewPager!!.setCurrentItem(4, false)
             imageView5!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
                     resources, R.drawable.more_img, null
@@ -258,7 +330,6 @@ class HomeActivity : BaseActivity(), ResponseInterface {
             imageView5!!.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
             tabTextView5!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
-            ExploreFragment().pauseVideo()
         }
     }
 
@@ -296,8 +367,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
 
             incrementApiCall()
         } else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
-            val recipeModels: ArrayList<RecipeModel> =
-                RecipeModel.getAllRecipe(jsonElement!!)
+            val recipeModels: ArrayList<RecipeModel> = RecipeModel.getAllRecipe(jsonElement!!)
             AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
 
@@ -310,8 +380,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.insertAll(ingre)
 
             AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.deleteAll()
-            val mixers: ArrayList<CuratedMixersBaseModel> =
-                ArrayList<CuratedMixersBaseModel>()
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList<CuratedMixersBaseModel>()
             for (i in recipeModels.indices) {
                 mixers.addAll(recipeModels[i].curatedMixersBaseModels)
             }
@@ -326,15 +395,13 @@ class HomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.insertAll(garni)
 
             val recipeModelss: List<RecipeModel> = Config.getRecipes(
-                this, AppDatabase.getDatabase(this)!!
-                    .recipeDao()!!.all
+                this, AppDatabase.getDatabase(this)!!.recipeDao()!!.all
             )
             AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
 
             incrementApiCall()
         } else if (tag.equals(PlayListApiCall, ignoreCase = true)) {
-            val playLists: ArrayList<PlayListsTable> =
-                PlayListsTable.getPlayLists(jsonElement!!)
+            val playLists: ArrayList<PlayListsTable> = PlayListsTable.getPlayLists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.playlistDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.playlistDao()!!.insertAll(playLists)
 
@@ -361,8 +428,7 @@ class HomeActivity : BaseActivity(), ResponseInterface {
 
             incrementApiCall()
         } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
-            val ingredients: ArrayList<IngredientsBrand> =
-                getIngredientsBrand(jsonElement!!)
+            val ingredients: ArrayList<IngredientsBrand> = getIngredientsBrand(jsonElement!!)
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
 
@@ -391,6 +457,21 @@ class HomeActivity : BaseActivity(), ResponseInterface {
         } else if (ifFromVersion && apiCount == versionCount) {
         } else if (apiCount == totalApisCalled) {
         }
+    }
+
+    override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+
+    }
+
+    override fun onDrawerOpened(drawerView: View) {
+        // ExploreFragment().pauseVideo()
+    }
+
+    override fun onDrawerClosed(drawerView: View) {
+        //ExploreFragment().playAgainVideo()
+    }
+
+    override fun onDrawerStateChanged(newState: Int) {
     }
 
 }

@@ -27,4 +27,5 @@
     <color name="gray_box_bg">#6E6E6E</color>
     <color name="text_color_dark_grey3">#EBECE9</color>
     <color name="bottom_sheet_bg">#383838</color>
+    <color name="dark_red">#FF3131</color>
 </resources>
