@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/drawer_bg">
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
@@ -13,7 +13,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content">
 
             <RelativeLayout
                 android:id="@+id/titleLayout"
@@ -115,6 +115,7 @@
                     android:visibility="gone" />
 
                 <ImageView
+                    android:id="@+id/deviceIcon"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_marginStart="15dp"
@@ -123,6 +124,7 @@
                     android:visibility="gone" />
 
                 <ImageView
+                    android:id="@+id/right_arrow_device"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_alignParentEnd="true"
@@ -288,6 +290,7 @@
                     android:src="@drawable/help_img" />
 
                 <TextView
+                    android:id="@+id/helpTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
@@ -299,7 +302,59 @@
                     android:textColor="@color/white"
                     android:textSize="14dp" />
 
+                <RelativeLayout
+                    android:id="@+id/helpDetailsLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/helpTv"
+                    android:layout_toRightOf="@id/helpImg"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/barsysGuidTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Barsys App guide"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/FAQTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/barsysGuidTv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="FAQs"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/contactUsTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/FAQTv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Contact Us"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+                </RelativeLayout>
+
+
                 <ImageView
+                    android:id="@+id/help_right_arrow"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_alignParentEnd="true"
@@ -326,6 +381,7 @@
                     android:src="@drawable/settings_img" />
 
                 <TextView
+                    android:id="@+id/settingsTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
@@ -337,7 +393,58 @@
                     android:textColor="@color/white"
                     android:textSize="14dp" />
 
+                <RelativeLayout
+                    android:id="@+id/settingsDetailsLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/settingsTv"
+                    android:layout_toRightOf="@id/settingsImg"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/yourProfileTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Your Profile"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/preferenceTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/yourProfileTv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Preference"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/logoutTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/preferenceTv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Log Out"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+                </RelativeLayout>
+
                 <ImageView
+                    android:id="@+id/settings_right_arrow"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_alignParentEnd="true"
@@ -364,6 +471,7 @@
                     android:src="@drawable/info_img" />
 
                 <TextView
+                    android:id="@+id/privacyTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
@@ -375,7 +483,45 @@
                     android:textColor="@color/white"
                     android:textSize="14dp" />
 
+                <RelativeLayout
+                    android:id="@+id/privacyDetailsLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/privacyTv"
+                    android:layout_toRightOf="@id/infoImg"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/privacy_policy_Tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Privacy Policy"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/terms_service_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/privacy_policy_Tv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Terms of Service"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                </RelativeLayout>
+
                 <ImageView
+                    android:id="@+id/privacy_right_arrow"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_alignParentEnd="true"
@@ -391,6 +537,7 @@
                 android:layout_below="@id/privacy_legal_layout"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="25dp"
+                android:layout_marginBottom="30dp"
                 android:layout_marginEnd="20dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
@@ -402,6 +549,7 @@
                     android:src="@drawable/barsys_drawer_img" />
 
                 <TextView
+                    android:id="@+id/aboutBarsysTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="25dp"
@@ -413,7 +561,45 @@
                     android:textColor="@color/white"
                     android:textSize="14dp" />
 
+                <RelativeLayout
+                    android:id="@+id/aboutBarsysDetailsLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/aboutBarsysTv"
+                    android:layout_toRightOf="@id/barsysImg"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/about_us_Tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="20dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="About Us"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/version_tv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/about_us_Tv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/barlow_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="Version 1.2"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+
+                </RelativeLayout>
+
                 <ImageView
+                    android:id="@+id/right_arrow_about"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:layout_alignParentEnd="true"
@@ -424,6 +610,6 @@
 
         </RelativeLayout>
 
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
 </RelativeLayout>

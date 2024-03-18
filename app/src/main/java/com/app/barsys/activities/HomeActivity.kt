@@ -60,11 +60,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     lateinit var imageView4: ImageView
     lateinit var imageView5: ImageView
     lateinit var close_img: ImageView
+    lateinit var right_arrow_device: ImageView
+    lateinit var bluetoothIv: ImageView
+    lateinit var deviceIcon: ImageView
     lateinit var tabTextView1: TextView
     lateinit var tabTextView2: TextView
     lateinit var tabTextView3: TextView
     lateinit var tabTextView4: TextView
     lateinit var tabTextView5: TextView
+    lateinit var deviceInfoTv: TextView
+    lateinit var deviceTv: TextView
     lateinit var device_layout: RelativeLayout
     lateinit var settings_layout: RelativeLayout
     lateinit var my_drink_layout: LinearLayout
@@ -111,14 +116,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun init() {
+        initDrawer()
         viewPager = findViewById(R.id.viewPager)
-        close_img = findViewById(R.id.close_img)
-        device_layout = findViewById(R.id.device_layout)
-        my_drink_layout = findViewById(R.id.my_drink_layout)
-        settings_layout = findViewById(R.id.settings_layout)
-        mixlist_layout = findViewById(R.id.mixlist_layout)
-        favorite_layout = findViewById(R.id.favorite_layout)
-        myBar_layout = findViewById(R.id.myBar_layout)
+
 
         val homeView: View = findViewById(R.id.homeView)
         val createView: View = findViewById(R.id.createView)
@@ -126,7 +126,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val myBarView: View = findViewById(R.id.myBarView)
         val moreView: View = findViewById(R.id.moreView)
         bottomView = findViewById(R.id.bottomView)
-        drawerLayout = findViewById(R.id.drawer_layout)
+
 
         homeView.setOnClickListener { v: View? ->
             setTab(
@@ -177,24 +177,175 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView4.setText("MyBar")
         tabTextView5.setText("More")
 
+    }
+
+    private fun initDrawer() {
+        val helpImg = findViewById<ImageView>(R.id.helpImg)
+        val help_right_arrow = findViewById<ImageView>(R.id.help_right_arrow)
+        val infoImg = findViewById<ImageView>(R.id.infoImg)
+        val settingsImg = findViewById<ImageView>(R.id.settingsImg)
+        val privacy_right_arrow = findViewById<ImageView>(R.id.privacy_right_arrow)
+        val settings_right_arrow = findViewById<ImageView>(R.id.settings_right_arrow)
+        val helpTv = findViewById<TextView>(R.id.helpTv)
+        val privacyTv = findViewById<TextView>(R.id.privacyTv)
+        val settingsTv = findViewById<TextView>(R.id.settingsTv)
+        val helpDetailsLayout = findViewById<RelativeLayout>(R.id.helpDetailsLayout)
+        val help_layout = findViewById<RelativeLayout>(R.id.help_layout)
+        val settingsDetailsLayout = findViewById<RelativeLayout>(R.id.settingsDetailsLayout)
+        val privacy_legal_layout = findViewById<RelativeLayout>(R.id.privacy_legal_layout)
+        val privacyDetailsLayout = findViewById<RelativeLayout>(R.id.privacyDetailsLayout)
+        val about_barsys_layout = findViewById<RelativeLayout>(R.id.about_barsys_layout)
+        val aboutBarsysDetailsLayout = findViewById<RelativeLayout>(R.id.aboutBarsysDetailsLayout)
+        val barsysImg = findViewById<ImageView>(R.id.barsysImg)
+        val right_arrow_about = findViewById<ImageView>(R.id.right_arrow_about)
+        val aboutBarsysTv = findViewById<TextView>(R.id.aboutBarsysTv)
+        val preferenceTv = findViewById<TextView>(R.id.preferenceTv)
+        val yourProfileTv = findViewById<TextView>(R.id.yourProfileTv)
+
+        close_img = findViewById(R.id.close_img)
+        deviceIcon = findViewById(R.id.deviceIcon)
+        bluetoothIv = findViewById(R.id.bluetoothIv)
+        right_arrow_device = findViewById(R.id.right_arrow_device)
+        device_layout = findViewById(R.id.device_layout)
+        my_drink_layout = findViewById(R.id.my_drink_layout)
+        settings_layout = findViewById(R.id.settings_layout)
+        mixlist_layout = findViewById(R.id.mixlist_layout)
+        favorite_layout = findViewById(R.id.favorite_layout)
+        myBar_layout = findViewById(R.id.myBar_layout)
+        drawerLayout = findViewById(R.id.drawer_layout)
+        deviceInfoTv = findViewById(R.id.deviceInfoTv)
+        deviceTv = findViewById(R.id.deviceTv)
+
         drawerLayout.addDrawerListener(this)
         close_img.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
         }
-        device_layout.setOnClickListener {
+        deviceInfoTv.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             openDialog()
+        }
+        preferenceTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, PreferenceActivity::class.java)
+            startActivity(intent)
+        }
+        yourProfileTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
+        }
+        device_layout.setOnClickListener {
+            if (deviceInfoTv.visibility == View.GONE) {
+                bluetoothIv!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                deviceIcon!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                right_arrow_device!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                right_arrow_device.rotation = 90f
+                deviceTv.setTextColor(getColor(R.color.like_color))
+                deviceInfoTv.visibility = View.VISIBLE
+                deviceIcon.visibility = View.VISIBLE
+            } else {
+                deviceInfoTv.visibility = View.GONE
+                deviceIcon.visibility = View.GONE
+                bluetoothIv!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                deviceIcon!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                right_arrow_device!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                right_arrow_device.rotation = 0f
+                deviceTv.setTextColor(getColor(R.color.white))
+            }
+
+        }
+        help_layout.setOnClickListener {
+            if (helpDetailsLayout.visibility == View.GONE) {
+                helpImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                help_right_arrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                help_right_arrow.rotation = 90f
+                helpTv.setTextColor(getColor(R.color.like_color))
+                helpDetailsLayout.visibility = View.VISIBLE
+            } else {
+                helpDetailsLayout.visibility = View.GONE
+                helpImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                help_right_arrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                help_right_arrow.rotation = 0f
+                helpTv.setTextColor(getColor(R.color.white))
+            }
+
+        }
+        settings_layout.setOnClickListener {
+            if (settingsDetailsLayout.visibility == View.GONE) {
+                settingsImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                settings_right_arrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                settings_right_arrow.rotation = 90f
+                settingsTv.setTextColor(getColor(R.color.like_color))
+                settingsDetailsLayout.visibility = View.VISIBLE
+            } else {
+                settingsDetailsLayout.visibility = View.GONE
+                settingsImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                settings_right_arrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                settings_right_arrow.rotation = 0f
+                settingsTv.setTextColor(getColor(R.color.white))
+            }
+
+        }
+        privacy_legal_layout.setOnClickListener {
+            if (privacyDetailsLayout.visibility == View.GONE) {
+                infoImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                privacy_right_arrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                privacy_right_arrow.rotation = 90f
+                privacyTv.setTextColor(getColor(R.color.like_color))
+                privacyDetailsLayout.visibility = View.VISIBLE
+            } else {
+                privacyDetailsLayout.visibility = View.GONE
+                infoImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                privacy_right_arrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                privacy_right_arrow.rotation = 0f
+                privacyTv.setTextColor(getColor(R.color.white))
+            }
+
+        }
+        about_barsys_layout.setOnClickListener {
+            if (aboutBarsysDetailsLayout.visibility == View.GONE) {
+                barsysImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                right_arrow_about!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                right_arrow_about.rotation = 90f
+                aboutBarsysTv.setTextColor(getColor(R.color.like_color))
+                aboutBarsysDetailsLayout.visibility = View.VISIBLE
+            } else {
+                aboutBarsysDetailsLayout.visibility = View.GONE
+                barsysImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                right_arrow_about!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                right_arrow_about.rotation = 0f
+                aboutBarsysTv.setTextColor(getColor(R.color.white))
+            }
+
         }
         my_drink_layout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, MyDrinksActivity::class.java)
             startActivity(intent)
         }
-        settings_layout.setOnClickListener {
-            drawerLayout.closeDrawer(GravityCompat.END)
-            val intent = Intent(this, PreferenceActivity::class.java)
-            startActivity(intent)
-        }
+
         mixlist_layout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, AllMixListActivity::class.java)
