@@ -203,6 +203,7 @@
             android:background="@drawable/capsule_red_shape_fill_round_corner"
             android:fontFamily="@font/barlow_regular"
             android:gravity="center"
+            android:letterSpacing="0.18"
             android:text="CRAFT"
             android:textColor="@color/black"
             android:textSize="15dp" />

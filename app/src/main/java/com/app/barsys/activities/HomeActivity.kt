@@ -75,7 +75,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     lateinit var my_drink_layout: LinearLayout
     lateinit var mixlist_layout: LinearLayout
     lateinit var favorite_layout: LinearLayout
-    lateinit var myBar_layout: LinearLayout
     lateinit var fileProgressDialog: LottieProgressDialog
     lateinit var myProgressDialog: MyProgressDialog
     var isFromOpen: Boolean = false
@@ -201,6 +200,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val aboutBarsysTv = findViewById<TextView>(R.id.aboutBarsysTv)
         val preferenceTv = findViewById<TextView>(R.id.preferenceTv)
         val yourProfileTv = findViewById<TextView>(R.id.yourProfileTv)
+        val userNameLayout = findViewById<RelativeLayout>(R.id.userNameLayout)
+        val store_layout = findViewById<LinearLayout>(R.id.store_layout)
 
         close_img = findViewById(R.id.close_img)
         deviceIcon = findViewById(R.id.deviceIcon)
@@ -211,7 +212,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         settings_layout = findViewById(R.id.settings_layout)
         mixlist_layout = findViewById(R.id.mixlist_layout)
         favorite_layout = findViewById(R.id.favorite_layout)
-        myBar_layout = findViewById(R.id.myBar_layout)
         drawerLayout = findViewById(R.id.drawer_layout)
         deviceInfoTv = findViewById(R.id.deviceInfoTv)
         deviceTv = findViewById(R.id.deviceTv)
@@ -234,6 +234,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
+        userNameLayout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
+        }
+
         device_layout.setOnClickListener {
             if (deviceInfoTv.visibility == View.GONE) {
                 bluetoothIv!!.imageTintList =
@@ -355,10 +361,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, MyFavoritesActivity::class.java)
             startActivity(intent)
-        }
-        myBar_layout.setOnClickListener {
-            drawerLayout.closeDrawer(GravityCompat.END)
-            setTab(4)
         }
     }
 

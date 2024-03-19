@@ -30,5 +30,9 @@ class ProfileActivity : AppCompatActivity() {
             val intent = Intent(this, SavedAddressActivity::class.java)
             startActivity(intent)
         }
+        payment_method_layout.setOnClickListener {
+            val intent = Intent(this, PaymentMethodActivity::class.java)
+            startActivity(intent)
+        }
     }
 }

@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.NewPaymentMethodActivity">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/profile_bg" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/profile_bg"
+        android:foreground="@drawable/profile_bg_filter" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:layout_marginTop="50dp">
+
+        <ImageView
+            android:id="@+id/back_img"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/left_arrow" />
+
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:fontFamily="@font/barlow_semibold"
+            android:letterSpacing="0.01"
+            android:lineSpacingExtra="0sp"
+            android:text="New Payment Method"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="40dp"
+        android:layout_marginEnd="20dp">
+
+        <LinearLayout
+            android:id="@+id/optionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <RelativeLayout
+                android:id="@+id/cardLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/selectionCardIv"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/select_round_2"
+                    android:tint="@color/like_color" />
+
+                <ImageView
+                    android:id="@+id/cardIv"
+                    android:layout_width="20dp"
+                    android:layout_height="16dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_toRightOf="@id/selectionCardIv"
+                    android:src="@drawable/card_payment_img"
+                    android:tint="@color/like_color" />
+
+                <TextView
+                    android:id="@+id/cardTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_toRightOf="@id/cardIv"
+                    android:fontFamily="@font/barlow_regular"
+                    android:letterSpacing="0.02"
+                    android:lineSpacingExtra="0dp"
+                    android:text="Credit/Debit Card"
+                    android:textColor="@color/like_color"
+                    android:textSize="12dp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/bankLayout"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/selectionBankIv"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/de_select_round_2" />
+
+                <ImageView
+                    android:id="@+id/bankIv"
+                    android:layout_width="20dp"
+                    android:layout_height="16dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_toRightOf="@id/selectionBankIv"
+                    android:src="@drawable/bank_img" />
+
+                <TextView
+                    android:id="@+id/bankTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_toRightOf="@id/bankIv"
+                    android:fontFamily="@font/barlow_regular"
+                    android:letterSpacing="0.02"
+                    android:lineSpacingExtra="0dp"
+                    android:text="Bank Account"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <RelativeLayout
+            android:id="@+id/cardDetailsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/optionLayout"
+            android:layout_marginTop="20dp">
+
+            <RelativeLayout
+                android:id="@+id/cardNumberLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp">
+
+                <TextView
+                    android:id="@+id/cardNoTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Card No."
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/cardNoTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/cardNoET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="XXXX XXXX XXXX XXXX"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:letterSpacing="0.01"
+                        android:maxLength="16"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/cvvLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/cardNumberLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/cvvTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="CVV"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/cvvTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/cvvET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="***"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="numberPassword"
+                        android:letterSpacing="0.01"
+                        android:maxLength="3"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/expireDateLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/cvvLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/expireDateTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Expiry Date"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/expireDateTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/expireDateET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="MM/YYYY"
+                        android:imeOptions="actionNext"
+                        android:maxLength="7"
+                        android:importantForAutofill="no"
+                        android:inputType="date"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/fullNameLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/expireDateLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/fullNameTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Name"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/fullNameTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/fullNameET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="Full Name"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/bankDetailsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/optionLayout"
+            android:visibility="gone"
+            android:layout_marginTop="20dp">
+
+            <RelativeLayout
+                android:id="@+id/accountNumberLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp">
+
+                <TextView
+                    android:id="@+id/accountNoTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Account No."
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/accountNoTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/accountNoET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="Type Here."
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="number"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/ifscLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/accountNumberLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/ifscTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="IFSC Code"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/ifscTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/ifscET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="Type Here"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="text"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/bankNameLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/ifscLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/bankNameTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Bank Name"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/bankNameTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/bankNameET"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="Type Here"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/fullNameLayout2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/bankNameLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/fullNameTv2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Name"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/fullNameTv2">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/fullNameET2"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/barlow_regular"
+                        android:hint="Full Name"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="textPersonName"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/saveTv"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="50dp"
+        android:background="@drawable/capsule_red_shape_fill_round_corner"
+        android:fontFamily="@font/barlow_regular"
+        android:gravity="center"
+        android:letterSpacing="0.18"
+        android:text="Save"
+        android:textColor="@color/black"
+        android:textSize="15dp" />
+</RelativeLayout>

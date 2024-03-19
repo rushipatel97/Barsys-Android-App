@@ -1,24 +1,27 @@
 package com.app.barsys.utils
 
+import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewTreeObserver
-import android.widget.RelativeLayout
+import android.widget.TextView
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.fragment.app.FragmentActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.EnterDrinkActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class CustomBottomSheetDialogFragment : BottomSheetDialogFragment() {
+class CustomBottomSheetDialogFragment() :
+    BottomSheetDialogFragment() {
     lateinit var bottomSheetRv: RecyclerView
+    lateinit var saveTv: TextView
+    lateinit var makeTv: TextView
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -30,6 +33,8 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         bottomSheetRv = view.findViewById(R.id.bottomSheetRv)
+        saveTv = view.findViewById(R.id.saveTv)
+        makeTv = view.findViewById(R.id.makeTv)
 
     }
 
@@ -55,13 +60,17 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment() {
                     val layoutParams = bottomSheet.layoutParams as CoordinatorLayout.LayoutParams
 
                     val behavior = BottomSheetBehavior.from(bottomSheet)
-                     behavior.peekHeight = 200
-
+                    behavior.peekHeight = 200
 
 
                 }
 
             true
+        }
+        saveTv.setOnClickListener {
+            dialog?.dismiss()
+            val intent = Intent(requireActivity(), EnterDrinkActivity::class.java)
+            startActivity(intent)
         }
 
 
