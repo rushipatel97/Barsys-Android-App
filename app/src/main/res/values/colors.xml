@@ -28,4 +28,5 @@
     <color name="text_color_dark_grey3">#EBECE9</color>
     <color name="bottom_sheet_bg">#383838</color>
     <color name="dark_red">#FF3131</color>
+    <color name="dark_yellow">#F2B348</color>
 </resources>

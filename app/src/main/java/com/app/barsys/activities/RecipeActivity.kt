@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -15,6 +16,7 @@ import com.app.barsys.fragments.RecipeDetailsFragment
 class RecipeActivity : AppCompatActivity() {
     lateinit var back_img: ImageView
     lateinit var like_img: ImageView
+    lateinit var craftTv: TextView
     lateinit var aboutTv: TextView
     lateinit var recipeTv: TextView
     lateinit var recipeViewPager: ViewPager
@@ -30,6 +32,7 @@ class RecipeActivity : AppCompatActivity() {
         like_img = findViewById(R.id.like_img)
         aboutTv = findViewById(R.id.aboutTv)
         recipeTv = findViewById(R.id.recipeTv)
+        craftTv = findViewById(R.id.craftTv)
         recipeViewPager = findViewById(R.id.recipeViewPager)
         back_img.setOnClickListener {
             finish()
@@ -41,6 +44,10 @@ class RecipeActivity : AppCompatActivity() {
             } else {
                 like_img.setImageResource(R.drawable.heart_header_icon)
             }
+        }
+        craftTv.setOnClickListener {
+            val intent = Intent(this, PouringActivity::class.java)
+            startActivity(intent)
         }
         val buttons = listOf<TextView>(aboutTv, recipeTv)
         setViewPager(recipeViewPager, buttons)

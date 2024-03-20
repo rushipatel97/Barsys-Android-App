@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -26,8 +27,11 @@ class PaymentMethodAdapter(
         val editIv: ImageView = itemView.findViewById(R.id.editIv)
         val cardNumberTv: TextView = itemView.findViewById(R.id.cardNumberTv)
         val cardNameTv: TextView = itemView.findViewById(R.id.cardNameTv)
-        val bankNameTv: TextView = itemView.findViewById(R.id.bankNameTv)
+        val nameTv: TextView = itemView.findViewById(R.id.nameTv)
         val addPaymentMethodTv: TextView = itemView.findViewById(R.id.addPaymentMethodTv)
+        val titleTv: TextView = itemView.findViewById(R.id.titleTv)
+        val addPaymentMethodLayout: RelativeLayout =
+            itemView.findViewById(R.id.addPaymentMethodLayout)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SavedAddressViewHolder {
@@ -42,16 +46,16 @@ class PaymentMethodAdapter(
         val paymentMethod = paymentList[position]
         holder.cardNumberTv.text = paymentMethod.title
         holder.cardNameTv.text = paymentMethod.subTitle
-        holder.bankNameTv.text = paymentMethod.readTime
+        holder.nameTv.text = paymentMethod.readTime
         if (paymentMethod.isLike) {
             holder.selectionIv.setImageResource(R.drawable.select_round_2)
         } else {
             holder.selectionIv.setImageResource(R.drawable.de_select_round_2)
         }
-        if (position == 0) {
-            holder.addPaymentMethodTv.visibility = View.VISIBLE
+        if (position == paymentList.size - 1) {
+            holder.addPaymentMethodLayout.visibility = View.VISIBLE
         } else {
-            holder.addPaymentMethodTv.visibility = View.GONE
+            holder.addPaymentMethodLayout.visibility = View.GONE
         }
         holder.selectionIv.setOnClickListener {
             paymentList.filter { it.isLike == true }.map { it.isLike = false }

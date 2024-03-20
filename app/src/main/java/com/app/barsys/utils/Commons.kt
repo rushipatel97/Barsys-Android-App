@@ -18,6 +18,12 @@ class Commons {
         return dp * (context.resources.displayMetrics.densityDpi.toFloat() / DisplayMetrics.DENSITY_DEFAULT)
     }
 
+    fun dpToPxForText(dp: Int, context: Context): Float {
+        val scale = context.resources.displayMetrics.density
+        val textSizeInPx = (24 * scale + 0.5f)
+        return textSizeInPx
+    }
+
     companion object {
 
         fun showMessage(context: Context?, msg: String?) {

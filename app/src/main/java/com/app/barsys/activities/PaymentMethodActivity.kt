@@ -30,7 +30,7 @@ class PaymentMethodActivity : AppCompatActivity() {
                 "XXXX XXXX XXXX 1234",
                 "Credit/Debit Card",
                 true,
-                "Name of the Bank"
+                "Test User"
             )
         )
         paymentMethodList.add(
@@ -39,7 +39,7 @@ class PaymentMethodActivity : AppCompatActivity() {
                 "XXXX XXXX XXXX 5678",
                 "Credit/Debit Card",
                 false,
-                "Name of the Bank"
+                "Test User2"
             )
         )
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
