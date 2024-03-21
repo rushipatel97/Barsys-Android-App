@@ -239,7 +239,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
-
+        store_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, ReadyToPourActivity::class.java)
+            startActivity(intent)
+        }
         device_layout.setOnClickListener {
             if (deviceInfoTv.visibility == View.GONE) {
                 bluetoothIv!!.imageTintList =

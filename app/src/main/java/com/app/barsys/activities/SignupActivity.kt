@@ -3,40 +3,94 @@ package com.app.barsys.activities
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.View
+import android.widget.CheckBox
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatCheckBox
 import com.app.barsys.R
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.EditTextBackEvent
+import com.yesterselga.countrypicker.CountryPicker
+import com.yesterselga.countrypicker.Theme
 
 class SignupActivity : AppCompatActivity() {
-    lateinit var signIn_tv: TextView
-    lateinit var email_signup_tv: TextView
-    lateinit var mobile_number_signup_tv: TextView
+    lateinit var next_tv: TextView
+    lateinit var back_btn: ImageView
+    lateinit var phoneEditText: EditTextBackEvent
+    lateinit var codeTextView: TextView
+    lateinit var flagImageView: ImageView
+    lateinit var termsOfServiceCb: AppCompatCheckBox
+    lateinit var privacyPolicyCb: AppCompatCheckBox
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        /*window.setFlags(
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
-        )*/
         setContentView(R.layout.activity_signup)
         val backImageView: ImageView = findViewById(R.id.back_btn)
         backImageView.setOnClickListener { v: View? -> finish() }
-        signIn_tv = findViewById(R.id.signIn_tv)
-        email_signup_tv = findViewById(R.id.email_signup_tv)
-        mobile_number_signup_tv = findViewById(R.id.mobile_number_signup_tv)
-        signIn_tv.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+        back_btn = findViewById(R.id.back_btn)
+        next_tv = findViewById(R.id.next_tv)
+        phoneEditText = findViewById(R.id.phoneEditText)
+        codeTextView = findViewById(R.id.codeTextView)
+        flagImageView = findViewById(R.id.flagImageView)
+        termsOfServiceCb = findViewById(R.id.termsOfServiceCb)
+        privacyPolicyCb = findViewById(R.id.privacyPolicyCb)
+
+        back_btn.setOnClickListener { finish() }
+        next_tv.setOnClickListener {
+            val phoneString = phoneEditText.text.toString()
+            if (phoneString.isNotEmpty()) {
+                if (Commons.isMobileNumber(phoneString)) {
+                    if (termsOfServiceCb.isChecked && privacyPolicyCb.isChecked) {
+                        val intent = Intent(this, ConfirmCodeActivity::class.java)
+                        intent.putExtra("isFromLogin", false)
+                        startActivity(intent)
+                    } else {
+                        if (!termsOfServiceCb.isChecked) {
+                            Commons.showMessage(this, "Please select Terms of Service")
+                        } else if (!privacyPolicyCb.isChecked) {
+                            Commons.showMessage(this, "Please Privacy Policy")
+                        }
+                    }
+
+                } else {
+                    Commons.showMessage(this, "Please enter proper Mobile Number")
+                }
+            } else {
+                Commons.showMessage(this, "Please enter Mobile Number")
+            }
         }
-        email_signup_tv.setOnClickListener {
-            val intent = Intent(this, EnterNameActivity::class.java)
-            intent.putExtra("isForEmail", true)
-            startActivity(intent)
+
+        flagImageView.setOnClickListener { v: View? ->
+            Config.hideKeyboard(this)
+            val view = currentFocus
+            view?.clearFocus()
+            val picker = CountryPicker.newInstance(
+                "Select Country", Theme.DARK
+            ) // dialog title and theme
+            picker.setListener { name: String?, code: String?, dialCode: String?, flagDrawableResID: Int ->
+                codeTextView.text = dialCode
+                flagImageView.setImageResource(flagDrawableResID)
+                picker.dismiss()
+            }
+            picker.show(supportFragmentManager, "COUNTRY_PICKER")
         }
-        mobile_number_signup_tv.setOnClickListener {
-            val intent = Intent(this, EnterNameActivity::class.java)
-            intent.putExtra("isForEmail", false)
-            startActivity(intent)
-        }
+        phoneEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+            }
+
+            override fun afterTextChanged(s: Editable) {
+                var phoneNumber = s.toString()
+                if (Commons.isMobileNumber(phoneNumber)) {
+                    next_tv.setText("Request Verification Code")
+                } else {
+                    next_tv.setText("Next")
+                }
+
+            }
+        })
     }
 }

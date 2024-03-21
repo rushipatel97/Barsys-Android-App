@@ -35,7 +35,7 @@ class RecipeIngredientAdapter(
     override fun onBindViewHolder(holder: RecipeIngredientViewHolder, position: Int) {
         val blogPost = recipeIngredientList[position]
         holder.ingredientItemTv.text = blogPost.title
-        holder.ingredientValueTv.text = blogPost.subTitle
+        holder.ingredientValueTv.text = blogPost.subTitle+" oz"
 
     }
 

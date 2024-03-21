@@ -19,12 +19,7 @@ class LastQuestionActivity : AppCompatActivity() {
     var selectedCategories = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        /* window.setFlags(
-             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
-         )*/
         setContentView(R.layout.activity_last_question)
-        val isForEmail = intent.getBooleanExtra("isForEmail", false)
         val backImageView: ImageView = findViewById(R.id.back_btn)
         option_layout = findViewById(R.id.option_layout)
         backImageView.setOnClickListener { v: View? -> finish() }
@@ -35,7 +30,6 @@ class LastQuestionActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
             val intent = Intent(this, InfoActivity::class.java)
-            intent.putExtra("isForEmail", isForEmail)
             startActivity(intent)
         }
 

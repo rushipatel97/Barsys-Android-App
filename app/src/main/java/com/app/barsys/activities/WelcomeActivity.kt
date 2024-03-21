@@ -1,27 +1,49 @@
 package com.app.barsys.activities
 
+
 import android.content.Intent
 import android.os.Bundle
-import android.widget.TextView
+import android.os.Handler
+import android.os.Looper
+import android.util.TypedValue
+import android.view.View
+import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.utils.Commons
+
 
 class WelcomeActivity : AppCompatActivity() {
 
-    private lateinit var nextTv: TextView
-
+    lateinit var progressBar: ProgressBar
+    private val handler = Handler(Looper.getMainLooper())
+    private val delayMillis: Long = 100
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        /*window.setFlags(
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
-        )*/
         setContentView(R.layout.welcome_screen_layout)
-        nextTv = findViewById(R.id.nextTv)
+        progressBar = findViewById(R.id.progressBar)
+        progressBar.progress = 0
+        handler.postDelayed(runnable, delayMillis)
 
-        nextTv.setOnClickListener {
-            val intent = Intent(this, DOBActivity::class.java)
-            startActivity(intent)
+    }
+
+    private val runnable = object : Runnable {
+        override fun run() {
+            handler.postDelayed(this, delayMillis)
+            var progress = progressBar.progress
+            progress += 10
+            progressBar.progress = progress
+            if (progress == 100) {
+                handler.removeCallbacks(this)
+                val intent = Intent(this@WelcomeActivity, DOBActivity::class.java)
+                this@WelcomeActivity.startActivity(intent)
+            }
+
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        handler.removeCallbacks(runnable)
     }
 }

@@ -22,33 +22,24 @@
             <RelativeLayout
                 android:id="@+id/optionLayout"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="50dp">
 
                 <ImageView
                     android:id="@+id/back_btn"
-                    android:layout_width="50dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="12dp"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="15dp"
                     android:contentDescription="@string/app_name"
-                    android:padding="19dp"
-                    android:src="@drawable/back_btn" />
-
-                <ImageView
-                    android:id="@+id/menu_btn"
-                    android:layout_width="50dp"
-                    android:layout_height="match_parent"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginEnd="10dp"
-                    android:contentDescription="@string/app_name"
-                    android:padding="19dp"
-                    android:src="@drawable/menu_btn" />
+                    android:src="@drawable/back_btn_2" />
             </RelativeLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/optionLayout"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -56,13 +47,13 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.01"
+                    android:letterSpacing="0.02"
                     android:text="Welcome to Barsys"
                     android:textColor="@color/white"
-                    android:textSize="28sp" />
+                    android:textSize="24sp" />
 
                 <TextView
-                    android:layout_width="258dp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="10dp"
@@ -71,7 +62,7 @@
                     android:lineSpacingExtra="3sp"
                     android:text="What are you looking to get from Barsys?"
                     android:textColor="@color/white"
-                    android:textSize="15sp" />
+                    android:textSize="14sp" />
             </LinearLayout>
         </RelativeLayout>
 
@@ -80,7 +71,8 @@
             android:layout_width="match_parent"
             android:layout_height="420dp"
             android:layout_alignParentBottom="true"
-            android:background="@drawable/box_curve_black">
+            android:background="@drawable/box_curve_black"
+            android:visibility="visible">
 
             <LinearLayout
                 android:id="@+id/que_1"
@@ -219,7 +211,7 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/continueTv"
+                android:id="@+id/nextTv"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_below="@+id/que_3"
@@ -231,9 +223,50 @@
                 android:fontFamily="@font/barlow_regular"
                 android:gravity="center"
                 android:lineSpacingExtra="6sp"
-                android:text="Skip"
+                android:text="Next"
                 android:textColor="@color/white"
                 android:textSize="12sp" />
         </RelativeLayout>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/alterDialog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_centerInParent="true"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:background="@drawable/rounded_rectangle"
+        android:gravity="center"
+        android:padding="25dp">
+
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:fontFamily="@font/barlow_regular"
+            android:gravity="center"
+            android:letterSpacing="0.02"
+            android:text="Please choose any of the options based on your choice."
+            android:textColor="@color/white"
+            android:textSize="24sp" />
+
+        <TextView
+            android:id="@+id/try_again_btn"
+            android:layout_width="240dp"
+            android:layout_height="50dp"
+            android:layout_below="@+id/textView1"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="25dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/capsule_shape_round_corner"
+            android:clipToOutline="true"
+            android:fontFamily="@font/barlow_regular"
+            android:gravity="center"
+            android:text="Try Again"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
     </RelativeLayout>
 </RelativeLayout>

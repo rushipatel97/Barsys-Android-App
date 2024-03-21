@@ -6,6 +6,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
         android:orientation="horizontal">
 
         <TextView
@@ -13,34 +14,27 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
-            android:layout_marginEnd="15dp"
             android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
             android:layout_toLeftOf="@+id/ingredientValueTv"
             android:fontFamily="@font/barlow_regular"
             android:letterSpacing="0.01"
             android:text="Recipe (oz)"
-            android:textColor="@color/white2"
+            android:textColor="@color/white4"
             android:textSize="14dp" />
 
         <TextView
             android:id="@+id/ingredientValueTv"
             android:layout_width="wrap_content"
-            android:layout_centerVertical="true"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
             android:layout_marginRight="15dp"
             android:fontFamily="@font/barlow_semibold"
             android:letterSpacing="0.01"
             android:text="0.75"
             android:textColor="@color/white"
             android:textSize="14dp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_below="@+id/ingredientValueTv"
-            android:layout_marginTop="40dp"
-            android:background="@color/white" />
     </RelativeLayout>
 
 </RelativeLayout>

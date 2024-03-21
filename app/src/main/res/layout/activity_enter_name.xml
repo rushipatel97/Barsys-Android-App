@@ -24,31 +24,25 @@
             <RelativeLayout
                 android:id="@+id/optionLayout"
                 android:layout_width="match_parent"
-                android:layout_height="55dp"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="50dp">
 
                 <ImageView
                     android:id="@+id/back_btn"
-                    android:layout_width="50dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="12dp"
-                    android:padding="19dp"
-                    android:src="@drawable/back_btn" />
-
-                <ImageView
-                    android:id="@+id/menu_btn"
-                    android:layout_width="50dp"
-                    android:layout_height="match_parent"
-                    android:layout_alignParentRight="true"
-                    android:layout_marginEnd="10dp"
-                    android:padding="19dp"
-                    android:src="@drawable/menu_btn" />
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="15dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/back_btn_2" />
             </RelativeLayout>
 
             <LinearLayout
+                android:id="@+id/titleLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/optionLayout"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -56,26 +50,23 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.01"
+                    android:letterSpacing="0.02"
                     android:text="What should we call you?"
                     android:textColor="@color/white"
-                    android:textSize="28sp" />
+                    android:textSize="24sp" />
 
                 <TextView
-                    android:layout_width="265dp"
+                    android:layout_width="244dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/barlow_regular"
                     android:letterSpacing="0.01"
-                    android:lineSpacingExtra="5sp"
+                    android:lineSpacingExtra="3sp"
                     android:text="Please enter your name below."
                     android:textColor="@color/white"
-                    android:textSize="14sp"
-                    android:translationY="-2.6sp" />
-
+                    android:textSize="14sp" />
             </LinearLayout>
-
         </RelativeLayout>
 
         <RelativeLayout
@@ -86,22 +77,22 @@
             android:background="@drawable/box_curve_black">
 
             <TextView
-                android:id="@+id/textView2"
+                android:id="@+id/firstNameTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="70dp"
+                android:layout_marginTop="50dp"
                 android:fontFamily="@font/barlow_regular"
                 android:letterSpacing="0.02"
-                android:text="FULL NAME"
+                android:text="First Name*"
                 android:textColor="@color/white"
-                android:textSize="10dp" />
+                android:textSize="12dp" />
 
             <com.app.barsys.utils.EditTextBackEvent
-                android:id="@+id/edittext1"
+                android:id="@+id/firstNameEt"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_below="@+id/textView2"
+                android:layout_below="@+id/firstNameTv"
                 android:layout_marginHorizontal="17dp"
                 android:backgroundTint="@color/white"
                 android:fontFamily="@font/barlow_regular"
@@ -112,10 +103,37 @@
                 android:textSize="16dp" />
 
             <TextView
-                android:id="@+id/confirm_tv"
+                android:id="@+id/lastNameTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/firstNameEt"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/barlow_regular"
+                android:letterSpacing="0.02"
+                android:text="Last Name"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <com.app.barsys.utils.EditTextBackEvent
+                android:id="@+id/lastNameEt"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_below="@+id/edittext1"
+                android:layout_below="@+id/lastNameTv"
+                android:layout_marginHorizontal="17dp"
+                android:backgroundTint="@color/white"
+                android:fontFamily="@font/barlow_regular"
+                android:letterSpacing="0.01"
+                android:paddingBottom="20dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/next_tv"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@+id/lastNameEt"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="30dp"
                 android:layout_marginEnd="20dp"
@@ -124,9 +142,9 @@
                 android:fontFamily="@font/barlow_regular"
                 android:gravity="center"
                 android:lineSpacingExtra="6sp"
-                android:text="Confirm"
+                android:text="Next"
                 android:textColor="@color/white"
-                android:textSize="12sp" />
+                android:textSize="16sp" />
         </RelativeLayout>
     </RelativeLayout>
 

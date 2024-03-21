@@ -97,4 +97,5 @@ dependencies {
     implementation("com.github.welcome2c:LottieProgressDialog:1.0.1")
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
 
+
 }

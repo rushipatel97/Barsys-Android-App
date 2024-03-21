@@ -16,25 +16,16 @@
         <RelativeLayout
             android:id="@+id/optionLayout"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
-            android:layout_marginTop="40dp">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="50dp">
 
             <ImageView
                 android:id="@+id/back_btn"
-                android:layout_width="50dp"
-                android:layout_height="match_parent"
-                android:layout_marginStart="12dp"
-                android:padding="19dp"
-                android:src="@drawable/back_btn" />
-
-            <ImageView
-                android:id="@+id/menu_btn"
-                android:layout_width="50dp"
-                android:layout_height="match_parent"
-                android:layout_alignParentRight="true"
-                android:layout_marginEnd="10dp"
-                android:padding="19dp"
-                android:src="@drawable/menu_btn" />
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="15dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/back_btn_2" />
         </RelativeLayout>
     </RelativeLayout>
 
@@ -42,8 +33,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
-        android:layout_marginStart="30dp"
-        android:layout_marginEnd="30dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
         android:background="@drawable/rounded_rectangle"
         android:gravity="center"
         android:padding="25dp">
@@ -52,21 +43,25 @@
             android:id="@+id/textView1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="5dp"
+            android:layout_marginEnd="10dp"
             android:fontFamily="@font/barlow_regular"
             android:gravity="center"
             android:letterSpacing="0.02"
             android:text="Oops! You need to be 25+ to enter the app."
             android:textColor="@color/white"
-            android:textSize="24sp" />
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/back_home_btn"
-            android:layout_width="200dp"
+            android:layout_width="match_parent"
             android:layout_height="50dp"
             android:layout_below="@+id/textView1"
             android:layout_centerInParent="true"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="25dp"
+            android:layout_marginEnd="10dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/capsule_shape_round_corner"
             android:clipToOutline="true"
@@ -74,6 +69,6 @@
             android:gravity="center"
             android:text="Back to home"
             android:textColor="@color/white"
-            android:textSize="12sp" />
+            android:textSize="16sp" />
     </RelativeLayout>
 </RelativeLayout>

@@ -6,6 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:overScrollMode="never"
+    android:background="@color/black"
     tools:context=".fragments.AboutRecipeFragment">
 
     <RelativeLayout
@@ -16,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginStart="20dp"
-            android:layout_marginTop="30dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp">
 
             <RelativeLayout
@@ -26,8 +27,8 @@
 
                 <com.makeramen.roundedimageview.RoundedImageView
                     android:id="@+id/person_img"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:src="@drawable/person_img_recipe"
                     app:riv_corner_radius="100dp" />
 
@@ -41,6 +42,7 @@
                     android:fontFamily="@font/barlow_regular"
                     android:letterSpacing="0"
                     android:lineSpacingExtra="0dp"
+                    android:textSize="14dp"
                     android:text="Patron"
                     android:textColor="@color/like_color" />
             </RelativeLayout>
@@ -50,7 +52,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/nameLayout"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/barlow_regular"
                 android:letterSpacing="0.01"
                 android:lineSpacingExtra="-3sp"
@@ -63,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_below="@+id/description_tv"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="30dp"
                 android:background="@color/white" />
 
             <LinearLayout
@@ -71,7 +73,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/view1"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="25dp"
                 android:orientation="horizontal">
 
                 <TextView

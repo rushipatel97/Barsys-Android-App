@@ -6,9 +6,9 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import com.app.barsys.R
-import com.app.barsys.utils.Commons
 
 class QuestionOneActivity : AppCompatActivity() {
     lateinit var que_1: LinearLayout
@@ -17,15 +17,14 @@ class QuestionOneActivity : AppCompatActivity() {
     lateinit var que_one_iv: ImageView
     lateinit var que_two_iv: ImageView
     lateinit var que_three_iv: ImageView
-    lateinit var continueTv: TextView
+    lateinit var nextTv: TextView
+    lateinit var try_again_btn: TextView
+    lateinit var bottomLayout: RelativeLayout
+    lateinit var alterDialog: RelativeLayout
+    var isSelectAnyOption: Boolean = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        /* window.setFlags(
-             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
-             WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS
-         )*/
         setContentView(R.layout.activity_question_one)
-        val isForEmail = intent.getBooleanExtra("isForEmail", false)
         val isFromConfirmCode = intent.getBooleanExtra("isFromConfirmCode", false)
         val backImageView: ImageView = findViewById(R.id.back_btn)
         backImageView.setOnClickListener { v: View? -> finish() }
@@ -35,31 +34,44 @@ class QuestionOneActivity : AppCompatActivity() {
         que_one_iv = findViewById(R.id.que_one_iv)
         que_two_iv = findViewById(R.id.que_two_iv)
         que_three_iv = findViewById(R.id.que_three_iv)
-        continueTv = findViewById(R.id.continueTv)
+        nextTv = findViewById(R.id.nextTv)
+        bottomLayout = findViewById(R.id.bottomLayout)
+        alterDialog = findViewById(R.id.alterDialog)
+        try_again_btn = findViewById(R.id.try_again_btn)
+        isSelectAnyOption = false
 
         que_1.setOnClickListener {
             que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round))
             que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
             que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
-            continueTv.text = "Continue"
+            isSelectAnyOption = true
         }
         que_2.setOnClickListener {
             que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
             que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round))
             que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
-            continueTv.text = "Continue"
+            isSelectAnyOption = true
         }
         que_3.setOnClickListener {
             que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
             que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
             que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round))
-            continueTv.text = "Continue"
+            isSelectAnyOption = true
         }
-        continueTv.setOnClickListener {
+        try_again_btn.setOnClickListener {
+            alterDialog.visibility = View.GONE
+            bottomLayout.visibility = View.VISIBLE
+        }
+        nextTv.setOnClickListener {
             if (!isFromConfirmCode) {
-                val intent = Intent(this, LastQuestionActivity::class.java)
-                intent.putExtra("isForEmail", isForEmail)
-                startActivity(intent)
+                if (isSelectAnyOption) {
+                    val intent = Intent(this, LastQuestionActivity::class.java)
+                    startActivity(intent)
+                } else {
+                    alterDialog.visibility = View.VISIBLE
+                    bottomLayout.visibility = View.GONE
+                }
+
             } else {
                 val intent = Intent(this, HomeActivity::class.java)
                 startActivity(intent)
