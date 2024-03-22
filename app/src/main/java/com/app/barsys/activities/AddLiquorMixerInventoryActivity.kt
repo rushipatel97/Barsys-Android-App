@@ -21,8 +21,6 @@ class AddLiquorMixerInventoryActivity : AppCompatActivity(),
     AddLiquorMixerInventoryAdapter.AdapterCallback {
     lateinit var back_img: ImageView
     lateinit var searchEdt: EditText
-    lateinit var liqourButtonTv: TextView
-    lateinit var mixerButtonTv: TextView
     lateinit var item_recyclerview: RecyclerView
     var isLiquorInventorySelect = true
 
@@ -92,35 +90,10 @@ class AddLiquorMixerInventoryActivity : AppCompatActivity(),
     private fun init() {
         back_img = findViewById(R.id.back_img)
         searchEdt = findViewById(R.id.searchEdt)
-        liqourButtonTv = findViewById(R.id.liqourButtonTv)
-        mixerButtonTv = findViewById(R.id.mixerButtonTv)
         item_recyclerview = findViewById(R.id.item_recyclerview)
         isLiquorInventorySelect = intent.getBooleanExtra("isLiquorSelect", true)
         back_img.setOnClickListener {
             finish()
-        }
-        selectOptions(isLiquorInventorySelect)
-        liqourButtonTv.setOnClickListener {
-            isLiquorInventorySelect = true
-            selectOptions(isLiquorInventorySelect)
-        }
-        mixerButtonTv.setOnClickListener {
-            isLiquorInventorySelect = false
-            selectOptions(isLiquorInventorySelect)
-
-        }
-    }
-
-    private fun selectOptions(isLiquorInventorySelect: Boolean) {
-        if (isLiquorInventorySelect) {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-        } else {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
         }
     }
 

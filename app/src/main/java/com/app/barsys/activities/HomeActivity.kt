@@ -88,12 +88,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-        if (!isDestroyed) {
+       /* if (!isDestroyed) {
             setViewPager()
             setTab(3)
-        }
+        }*/
 
-        /* if (!isNetworkConnected(this)) {
+         if (!isNetworkConnected(this)) {
              if (!isDestroyed) {
                  setViewPager()
                  setTab(3)
@@ -110,7 +110,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
              getMixologists(this, UserMixlogists)
              brandApicall(this, IngredientsBrandCall)
              setTab(3)
-         }*/
+         }
 
     }
 
@@ -170,7 +170,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         imageView5 = moreView.findViewById(R.id.imageView)
         tabTextView5 = moreView.findViewById(R.id.tabTextView)
 
-        tabTextView1.setText("Home")
+        tabTextView1.setText("Craft")
         tabTextView2.setText("Create")
         tabTextView3.setText("Explore")
         tabTextView4.setText("MyBar")
@@ -188,6 +188,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val helpTv = findViewById<TextView>(R.id.helpTv)
         val privacyTv = findViewById<TextView>(R.id.privacyTv)
         val settingsTv = findViewById<TextView>(R.id.settingsTv)
+        val systemResetTv = findViewById<TextView>(R.id.systemResetTv)
         val helpDetailsLayout = findViewById<RelativeLayout>(R.id.helpDetailsLayout)
         val help_layout = findViewById<RelativeLayout>(R.id.help_layout)
         val settingsDetailsLayout = findViewById<RelativeLayout>(R.id.settingsDetailsLayout)
@@ -256,9 +257,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 deviceTv.setTextColor(getColor(R.color.like_color))
                 deviceInfoTv.visibility = View.VISIBLE
                 deviceIcon.visibility = View.VISIBLE
+                systemResetTv.visibility = View.VISIBLE
             } else {
                 deviceInfoTv.visibility = View.GONE
                 deviceIcon.visibility = View.GONE
+                systemResetTv.visibility = View.GONE
                 bluetoothIv!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.white))
                 deviceIcon!!.imageTintList =

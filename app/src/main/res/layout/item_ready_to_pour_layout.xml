@@ -39,7 +39,6 @@
             android:layout_height="wrap_content"
             android:layout_above="@+id/bottomOptionLayout"
             android:layout_marginStart="15dp"
-            android:layout_marginBottom="10dp"
             android:fontFamily="@font/barlow_semibold"
             android:letterSpacing="0.03"
             android:lineSpacingExtra="-4dp"
@@ -54,6 +53,7 @@
             android:layout_alignParentBottom="true"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp"
+            android:layout_marginTop="5dp"
             android:layout_marginBottom="20dp"
             android:orientation="horizontal">
 

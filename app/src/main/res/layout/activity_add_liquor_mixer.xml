@@ -53,7 +53,7 @@
             android:singleLine="true"
             android:textColor="@color/white"
             android:textColorHint="@color/white"
-            android:textSize="18sp" />
+            android:textSize="16sp" />
 
         <ImageView
             android:id="@+id/searchIcon"
@@ -66,51 +66,12 @@
 
     </RelativeLayout>
 
-    <LinearLayout
-        android:id="@+id/optionLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/searchLayout"
-        android:layout_marginStart="22dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="22dp"
-        android:gravity="center"
-        android:orientation="horizontal"
-        android:weightSum="2">
-
-        <TextView
-            android:id="@+id/liqourButtonTv"
-            android:layout_width="0dp"
-            android:layout_height="26dp"
-            android:layout_marginEnd="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
-            android:fontFamily="@font/barlow_regular"
-            android:gravity="center"
-            android:text="Liquor"
-            android:textColor="@color/white"
-            android:textSize="13dp" />
-
-        <TextView
-            android:id="@+id/mixerButtonTv"
-            android:layout_width="0dp"
-            android:layout_height="26dp"
-            android:layout_marginStart="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/capsule_shape_round_corner_16"
-            android:fontFamily="@font/barlow_regular"
-            android:gravity="center"
-            android:text="Mixer"
-            android:textColor="@color/white"
-            android:textSize="13dp" />
-
-    </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/item_recyclerview"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@+id/optionLayout"
+        android:layout_below="@+id/searchLayout"
         android:layout_marginStart="20dp"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="20dp"

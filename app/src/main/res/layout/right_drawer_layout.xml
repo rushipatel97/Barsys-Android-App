@@ -145,6 +145,22 @@
                     android:textSize="14dp"
                     android:visibility="gone" />
 
+                <TextView
+                    android:id="@+id/systemResetTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/deviceInfoTv"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_toRightOf="@id/bluetoothIv"
+                    android:fontFamily="@font/barlow_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="9dp"
+                    android:text="System Reset"
+                    android:textColor="@color/white"
+                    android:textSize="14dp"
+                    android:visibility="gone" />
+
                 <ImageView
                     android:id="@+id/deviceIcon"
                     android:layout_width="18dp"

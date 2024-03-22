@@ -119,9 +119,9 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="10dp"
-                    android:letterSpacing="0.01"
                     android:layout_toRightOf="@id/addicon"
                     android:fontFamily="@font/barlow_semibold"
+                    android:letterSpacing="0.01"
                     android:text="Add Liquor"
                     android:textColor="@color/white"
                     android:textSize="16dp" />

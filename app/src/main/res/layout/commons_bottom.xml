@@ -23,5 +23,5 @@
         android:layout_marginTop="3dp"
         android:text="Home"
         android:textColor="@color/white"
-        android:textSize="8dp" />
+        android:textSize="10dp" />
 </RelativeLayout>

@@ -219,15 +219,15 @@
             android:letterSpacing="0.02"
             android:text="Oops! You have entered wrong code. Please try again"
             android:textColor="@color/white"
-            android:textSize="24sp" />
+            android:textSize="20sp" />
 
         <TextView
             android:id="@+id/try_again_btn"
-            android:layout_width="240dp"
+            android:layout_width="244dp"
             android:layout_height="50dp"
             android:layout_below="@+id/textView1"
             android:layout_centerInParent="true"
-            android:layout_marginTop="25dp"
+            android:layout_marginTop="35dp"
             android:layout_marginBottom="10dp"
             android:background="@drawable/capsule_shape_round_corner"
             android:clipToOutline="true"

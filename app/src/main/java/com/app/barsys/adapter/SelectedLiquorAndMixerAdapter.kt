@@ -11,8 +11,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 
 class SelectedLiquorAndMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>,
-    private val mContext: Context,
-    private val isFromBottomSheet: Boolean
+    private val mContext: Context
 ) :
     RecyclerView.Adapter<SelectedLiquorAndMixerAdapter.SelectedLiquorAndMixerViewHolder>() {
     inner class SelectedLiquorAndMixerViewHolder(itemView: View) :
@@ -25,15 +24,9 @@ class SelectedLiquorAndMixerAdapter(
         parent: ViewGroup,
         viewType: Int
     ): SelectedLiquorAndMixerAdapter.SelectedLiquorAndMixerViewHolder {
-        if (isFromBottomSheet) {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_liquor_mixer_bottom_sheet, parent, false)
-            return SelectedLiquorAndMixerViewHolder(view)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_selected_liquor_mixer, parent, false)
-            return SelectedLiquorAndMixerViewHolder(view)
-        }
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_selected_liquor_mixer, parent, false)
+        return SelectedLiquorAndMixerViewHolder(view)
 
     }
 

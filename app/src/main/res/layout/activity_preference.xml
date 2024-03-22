@@ -31,8 +31,9 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/back_img"
             android:fontFamily="@font/barlow_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
@@ -46,7 +47,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/topLayout"
-        android:layout_marginStart="30dp"
+        android:layout_marginStart="25dp"
         android:layout_marginTop="30dp"
         android:layout_marginEnd="30dp">
 
@@ -62,7 +63,7 @@
                 android:fontFamily="@font/barlow_semibold"
                 android:letterSpacing="0.02"
                 android:lineSpacingExtra="0sp"
-                android:text="Unit"
+                android:text="Units"
                 android:textColor="@color/white"
                 android:textSize="16sp" />
 

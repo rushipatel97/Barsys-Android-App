@@ -129,9 +129,9 @@ class ExploreFragment : Fragment() {
         like_img.setOnClickListener {
             isLike = !isLike
             if (isLike) {
-                like_img.setImageResource(R.drawable.heart_red_header_icon)
+                like_img.setImageResource(R.drawable.heart_create_red)
             } else {
-                like_img.setImageResource(R.drawable.heart_header_icon)
+                like_img.setImageResource(R.drawable.heart_create)
             }
         }
     }

@@ -47,8 +47,8 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_toRightOf="@id/iconIV"
             android:layout_centerVertical="true"
+            android:layout_toRightOf="@id/iconIV"
             android:gravity="center_vertical"
             android:orientation="vertical">
 
@@ -57,11 +57,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:lineSpacingExtra="4dp"
-                android:letterSpacing="0"
-                android:singleLine="true"
-                android:maxLines="1"
                 android:fontFamily="@font/barlow_regular"
+                android:letterSpacing="0"
+                android:lineSpacingExtra="4dp"
+                android:maxLines="1"
+                android:singleLine="true"
                 android:text="Liquor Option (alphabetical) …"
                 android:textColor="@color/text_color_dark_grey3"
                 android:textSize="20dp" />
@@ -71,12 +71,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
-                android:lineSpacingExtra="4dp"
-                android:singleLine="true"
-                android:maxLines="1"
                 android:layout_marginTop="3dp"
-                android:letterSpacing="0.01"
                 android:fontFamily="@font/barlow_regular"
+                android:letterSpacing="0.01"
+                android:lineSpacingExtra="4dp"
+                android:maxLines="1"
+                android:singleLine="true"
                 android:text="Liquor Option (alphabetical) …"
                 android:textColor="@color/text_color_dark_grey3"
                 android:textSize="16dp" />

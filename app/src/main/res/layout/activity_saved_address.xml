@@ -36,7 +36,8 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/back_img"
             android:layout_centerVertical="true"
             android:fontFamily="@font/barlow_semibold"
             android:letterSpacing="0.01"
@@ -52,9 +53,9 @@
         android:layout_height="match_parent"
         android:layout_above="@id/confirmTv"
         android:layout_below="@id/topLayout"
-        android:layout_marginTop="10dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp">
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/addressRv"
@@ -75,9 +76,9 @@
         android:background="@drawable/capsule_red_shape_fill_round_corner"
         android:fontFamily="@font/barlow_regular"
         android:gravity="center"
-        android:letterSpacing="0.18"
+        android:letterSpacing="0.17"
         android:text="Confirm"
         android:textColor="@color/black"
-        android:textSize="15dp" />
+        android:textSize="16dp" />
 
 </RelativeLayout>

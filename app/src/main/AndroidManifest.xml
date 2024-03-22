@@ -48,7 +48,8 @@
             android:name=".activities.EnterDrinkActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme" />
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activities.NewPaymentMethodActivity"
             android:exported="false"
@@ -63,7 +64,8 @@
             android:name=".activities.AddAddressActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme" />
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activities.SavedAddressActivity"
             android:exported="false"
@@ -129,11 +131,7 @@
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
         <activity
             android:name=".activities.ConfirmCodeActivity"
@@ -195,7 +193,11 @@
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
 
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
     </application>
 

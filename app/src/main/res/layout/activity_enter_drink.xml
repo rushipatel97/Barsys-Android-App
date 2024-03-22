@@ -31,7 +31,8 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/back_img"
             android:layout_centerVertical="true"
             android:fontFamily="@font/barlow_semibold"
             android:letterSpacing="0.01"
@@ -400,6 +401,7 @@
                     android:layout_marginStart="20dp"
                     android:letterSpacing="0.02"
                     android:text="About"
+                    android:fontFamily="@font/barlow_semibold"
                     android:textColor="@color/box_text_color"
                     android:textSize="16dp" />
 
@@ -444,14 +446,12 @@
 
                         <ImageView
                             android:id="@+id/downIceArrow"
-                            android:layout_width="14dp"
-                            android:layout_height="7dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:layout_marginRight="10dp"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/down_arrow"
-                            android:tint="@color/like_color" />
+                            android:src="@drawable/down_arrow_2" />
                     </RelativeLayout>
 
                     <View
@@ -498,13 +498,12 @@
 
                         <ImageView
                             android:id="@+id/downGlassArrow"
-                            android:layout_width="14dp"
-                            android:layout_height="7dp"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
                             android:layout_alignParentRight="true"
                             android:layout_centerVertical="true"
                             android:layout_marginRight="10dp"
-                            android:src="@drawable/down_arrow"
-                            android:tint="@color/like_color" />
+                            android:src="@drawable/down_arrow_2" />
                     </RelativeLayout>
 
                     <View
@@ -644,10 +643,10 @@
             android:background="@drawable/capsule_red_shape_fill_round_corner"
             android:fontFamily="@font/barlow_regular"
             android:gravity="center"
-            android:letterSpacing="0.18"
+            android:letterSpacing="0.17"
             android:text="Save"
             android:textColor="@color/black"
-            android:textSize="15dp" />
+            android:textSize="16dp" />
     </LinearLayout>
 
 </RelativeLayout>

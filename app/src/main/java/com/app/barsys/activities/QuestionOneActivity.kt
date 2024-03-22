@@ -41,21 +41,21 @@ class QuestionOneActivity : AppCompatActivity() {
         isSelectAnyOption = false
 
         que_1.setOnClickListener {
-            que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round))
-            que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
-            que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
+            que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round_2))
+            que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round_2))
+            que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round_2))
             isSelectAnyOption = true
         }
         que_2.setOnClickListener {
-            que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
-            que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round))
-            que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
+            que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round_2))
+            que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round_2))
+            que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round_2))
             isSelectAnyOption = true
         }
         que_3.setOnClickListener {
-            que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
-            que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round))
-            que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round))
+            que_one_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round_2))
+            que_two_iv.setImageDrawable(resources.getDrawable(R.drawable.de_select_round_2))
+            que_three_iv.setImageDrawable(resources.getDrawable(R.drawable.select_round_2))
             isSelectAnyOption = true
         }
         try_again_btn.setOnClickListener {

@@ -51,11 +51,12 @@
             android:id="@+id/qtyTv"
             android:layout_width="30dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp"
             android:layout_toLeftOf="@id/plusSignTv"
             android:fontFamily="@font/barlow_semibold"
+            android:gravity="center"
             android:text="0.75"
+            android:layout_marginStart="2dp"
+            android:layout_marginEnd="2dp"
             android:textColor="@color/white"
             android:textSize="14dp" />
 

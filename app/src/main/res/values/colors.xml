@@ -6,6 +6,7 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
+    <color name="devider_color">#1C1C1C</color>
     <color name="black_full">#000000</color>
     <color name="transparant_black">#90000000</color>
     <color name="white">#FFFFFF</color>

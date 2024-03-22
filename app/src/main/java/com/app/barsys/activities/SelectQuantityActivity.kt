@@ -13,18 +13,13 @@ import java.lang.reflect.Type
 
 class SelectQuantityActivity : AppCompatActivity() {
     lateinit var back_img: ImageView
-    lateinit var liqourButtonTv: TextView
-    lateinit var mixerButtonTv: TextView
     lateinit var mlTv: TextView
     lateinit var ozTv: TextView
     lateinit var itemNameTv: TextView
-    var isLiquorSelect = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_select_quantity)
         back_img = findViewById(R.id.back_img)
-        liqourButtonTv = findViewById(R.id.liqourButtonTv)
-        mixerButtonTv = findViewById(R.id.mixerButtonTv)
         mlTv = findViewById(R.id.mlTv)
         ozTv = findViewById(R.id.ozTv)
         itemNameTv = findViewById(R.id.itemNameTv)
@@ -39,11 +34,6 @@ class SelectQuantityActivity : AppCompatActivity() {
         val type: Type = object : TypeToken<LiquorAndMixerItemModel?>() {}.getType()
         val liqourAndMixerItemModel: LiquorAndMixerItemModel = gson.fromJson(jsonDataString, type)
         itemNameTv.text = liqourAndMixerItemModel.title
-        selectOptions(isLiquorSelect)
-        liqourButtonTv.setOnClickListener {
-            isLiquorSelect = true
-            selectOptions(isLiquorSelect)
-        }
 
         mlTv.setOnClickListener {
             mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
@@ -61,23 +51,7 @@ class SelectQuantityActivity : AppCompatActivity() {
             mlTv.setTextColor(resources.getColor(R.color.white))
 
         }
-        mixerButtonTv.setOnClickListener {
-            isLiquorSelect = false
-            selectOptions(isLiquorSelect)
 
-        }
     }
 
-    private fun selectOptions(isLiquorSelect: Boolean) {
-        if (isLiquorSelect) {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-        } else {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
-        }
-    }
 }

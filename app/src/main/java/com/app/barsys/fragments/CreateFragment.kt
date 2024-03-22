@@ -6,8 +6,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -16,6 +18,7 @@ import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
+import com.google.android.material.bottomsheet.BottomSheetBehavior
 
 class CreateFragment : Fragment() {
     lateinit var like_img: ImageView
@@ -27,7 +30,6 @@ class CreateFragment : Fragment() {
     lateinit var singleItemSelectRv: RecyclerView
     var isLike = false
     var isLiquorSelect = true
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -46,7 +48,7 @@ class CreateFragment : Fragment() {
     private fun setData() {
         var itemList = ArrayList<LiquorAndMixerItemModel>()
         itemList.add(LiquorAndMixerItemModel("Patron XO Cafe Liqueur", "", false, "", 0.50))
-        val readyAdapter = SelectedLiquorAndMixerAdapter(itemList, requireActivity(),false)
+        val readyAdapter = SelectedLiquorAndMixerAdapter(itemList, requireActivity())
         val layoutManager =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
         itemCountTv.text = "(" + itemList.size + ")"

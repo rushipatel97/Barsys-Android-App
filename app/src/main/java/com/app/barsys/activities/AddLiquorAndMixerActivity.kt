@@ -14,10 +14,9 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 class AddLiquorAndMixerActivity : AppCompatActivity() {
     lateinit var back_img: ImageView
     lateinit var searchEdt: EditText
-    lateinit var liqourButtonTv: TextView
-    lateinit var mixerButtonTv: TextView
     lateinit var item_recyclerview: RecyclerView
-    companion object{
+
+    companion object {
         var isLiquorSelect = true
     }
 
@@ -86,36 +85,12 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
     private fun init() {
         back_img = findViewById(R.id.back_img)
         searchEdt = findViewById(R.id.searchEdt)
-        liqourButtonTv = findViewById(R.id.liqourButtonTv)
-        mixerButtonTv = findViewById(R.id.mixerButtonTv)
         item_recyclerview = findViewById(R.id.item_recyclerview)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
         back_img.setOnClickListener {
             finish()
         }
-        selectOptions(isLiquorSelect)
-        liqourButtonTv.setOnClickListener {
-            isLiquorSelect = true
-            selectOptions(isLiquorSelect)
-        }
-        mixerButtonTv.setOnClickListener {
-            isLiquorSelect = false
-            selectOptions(isLiquorSelect)
 
-        }
-    }
-
-    private fun selectOptions(isLiquorSelect: Boolean) {
-        if (isLiquorSelect) {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-        } else {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
-        }
     }
 
 }

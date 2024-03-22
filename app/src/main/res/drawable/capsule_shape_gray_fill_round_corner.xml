@@ -20,7 +20,7 @@
                 android:width="1dp"
                 android:color="#393735" />
             <!-- Adjust the corner radius to match the background -->
-            <corners android:radius="20dp" />
+            <corners android:radius="60dp" />
         </shape>
     </item>
 </layer-list>

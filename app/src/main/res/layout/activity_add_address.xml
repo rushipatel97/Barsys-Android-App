@@ -35,8 +35,9 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
             android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/back_img"
             android:fontFamily="@font/barlow_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
@@ -56,14 +57,15 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_marginStart="17dp"
-            android:layout_marginEnd="20dp">
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="15dp">
 
             <RelativeLayout
                 android:id="@+id/addressOneLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="30dp">
+                android:layout_marginTop="20dp">
 
                 <TextView
                     android:id="@+id/addressOneTv"
@@ -71,7 +73,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="Address Line 1"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -114,7 +116,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="Address Line 2"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -157,7 +159,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="City"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -200,7 +202,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="State"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -243,7 +245,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="Zip Code"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -286,7 +288,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="Country"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -327,10 +329,10 @@
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:layout_marginBottom="50dp"
-        android:letterSpacing="0.18"
         android:background="@drawable/capsule_red_shape_fill_round_corner"
         android:fontFamily="@font/barlow_regular"
         android:gravity="center"
+        android:letterSpacing="0.18"
         android:text="Save"
         android:textColor="@color/black"
         android:textSize="15dp" />

@@ -13,6 +13,7 @@ import com.app.barsys.models.BlogPostModel
 class MyFavoritesActivity : AppCompatActivity() {
     var isLike = false
     lateinit var like_img: ImageView
+    lateinit var back_img: ImageView
     lateinit var myFavoritesRv: RecyclerView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +70,8 @@ class MyFavoritesActivity : AppCompatActivity() {
 
     private fun init() {
         like_img = findViewById(R.id.like_img)
+        back_img = findViewById(R.id.back_img)
+        back_img.setOnClickListener { finish() }
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
         like_img.setOnClickListener {
             isLike = !isLike
