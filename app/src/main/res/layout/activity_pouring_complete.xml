@@ -79,8 +79,9 @@
                 android:layout_marginEnd="60dp"
                 android:fontFamily="@font/barlow_regular"
                 android:gravity="center"
+                android:lineSpacingExtra="0sp"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.01"
+                android:letterSpacing="0.02"
                 android:text="A few additional ingredients are required to complete your drink. Please remove the glass and press next to continue."
                 android:textColor="@color/white"
                 android:textSize="16dp" />

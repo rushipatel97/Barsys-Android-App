@@ -95,6 +95,7 @@
                         android:inputType="text"
                         android:letterSpacing="0.01"
                         android:paddingBottom="15dp"
+                        android:alpha="0.95"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />
@@ -144,6 +145,7 @@
                         android:inputType="text"
                         android:letterSpacing="0.01"
                         android:paddingBottom="15dp"
+                        android:alpha="0.95"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />
@@ -172,7 +174,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/barlow_semibold"
-                    android:letterSpacing="0.02"
+                    android:letterSpacing="0.01"
                     android:text="Phone Number"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
@@ -192,17 +194,12 @@
                         android:importantForAutofill="no"
                         android:inputType="phone"
                         android:letterSpacing="0.01"
+                        android:alpha="0.5"
                         android:paddingBottom="15dp"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />
 
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_marginEnd="10dp"
-                        android:src="@drawable/edit" />
                 </RelativeLayout>
 
 
@@ -242,6 +239,7 @@
                         android:inputType="textEmailAddress"
                         android:letterSpacing="0.01"
                         android:paddingBottom="15dp"
+                        android:alpha="0.95"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />

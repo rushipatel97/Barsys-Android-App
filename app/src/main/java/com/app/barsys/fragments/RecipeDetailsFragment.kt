@@ -21,6 +21,7 @@ class RecipeDetailsFragment : Fragment() {
     lateinit var ingredientCountTv: TextView
     lateinit var arrowIngredientIV: ImageView
     lateinit var headerOptionLayout: RelativeLayout
+    lateinit var view4: View
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -35,6 +36,7 @@ class RecipeDetailsFragment : Fragment() {
         ingredientCountTv = view.findViewById(R.id.ingredientCountTv)
         arrowIngredientIV = view.findViewById(R.id.arrowIngredientIV)
         headerOptionLayout = view.findViewById(R.id.headerOptionLayout)
+        view4 = view.findViewById(R.id.view4)
         var exploreMoreList: ArrayList<BlogPostModel> = ArrayList()
         exploreMoreList.add(
             BlogPostModel(
@@ -75,9 +77,11 @@ class RecipeDetailsFragment : Fragment() {
 
             if (ingredientRv.visibility == View.VISIBLE) {
                 ingredientRv.visibility = View.GONE
+                view4.visibility = View.GONE
                 arrowIngredientIV.rotation = 0f
             } else {
                 ingredientRv.visibility = View.VISIBLE
+                view4.visibility = View.VISIBLE
                 arrowIngredientIV.rotation = 180f
             }
         }

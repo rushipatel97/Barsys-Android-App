@@ -266,6 +266,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:letterSpacing="0.01"
+                            android:alpha="0.5"
                             android:text="Update your personal information."
                             android:textColor="@color/white"
                             android:textSize="10dp" />
@@ -322,6 +323,7 @@
                             android:layout_marginTop="10dp"
                             android:letterSpacing="0.01"
                             android:text="Lorem Ipsum"
+                            android:alpha="0.5"
                             android:textColor="@color/white"
                             android:textSize="10dp" />
 
@@ -378,6 +380,7 @@
                             android:letterSpacing="0.01"
                             android:text="Update or Add new payment method."
                             android:textColor="@color/white"
+                            android:alpha="0.5"
                             android:textSize="10dp" />
 
                     </LinearLayout>
@@ -431,6 +434,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:letterSpacing="0.01"
+                            android:alpha="0.5"
                             android:text="Update or Add new address."
                             android:textColor="@color/white"
                             android:textSize="10dp" />

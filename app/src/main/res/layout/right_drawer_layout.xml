@@ -608,6 +608,7 @@
                         android:layout_below="@id/about_us_Tv"
                         android:layout_marginStart="25dp"
                         android:layout_marginTop="8dp"
+                        android:alpha="0.5"
                         android:fontFamily="@font/barlow_regular"
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="9dp"

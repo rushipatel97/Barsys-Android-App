@@ -43,9 +43,7 @@
             android:id="@+id/textView1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
             android:layout_marginTop="5dp"
-            android:layout_marginEnd="10dp"
             android:fontFamily="@font/barlow_regular"
             android:gravity="center"
             android:letterSpacing="0.02"
@@ -55,7 +53,7 @@
 
         <TextView
             android:id="@+id/back_home_btn"
-            android:layout_width="match_parent"
+            android:layout_width="244dp"
             android:layout_height="50dp"
             android:layout_below="@+id/textView1"
             android:layout_centerInParent="true"
@@ -67,7 +65,7 @@
             android:clipToOutline="true"
             android:fontFamily="@font/barlow_regular"
             android:gravity="center"
-            android:text="Back to home"
+            android:text="Back to Home"
             android:textColor="@color/white"
             android:textSize="16sp" />
     </RelativeLayout>

@@ -61,7 +61,7 @@
                     android:letterSpacing="0.01"
                     android:lineSpacingExtra="3sp"
                     android:text="Enter your phone number and we will send you a confirmation code."
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_color_white_grey"
                     android:textSize="14sp" />
             </LinearLayout>
         </RelativeLayout>

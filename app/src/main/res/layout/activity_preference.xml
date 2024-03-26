@@ -76,7 +76,7 @@
                 android:letterSpacing="0.02"
                 android:lineSpacingExtra="0sp"
                 android:text="Your preferred measuring unit."
-                android:textColor="#80FFFFFF"
+                android:textColor="@color/white_transparent"
                 android:textSize="12sp" />
         </LinearLayout>
 

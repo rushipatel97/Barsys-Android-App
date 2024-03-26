@@ -76,6 +76,7 @@
                 android:letterSpacing="0.01"
                 android:lineSpacingExtra="4dp"
                 android:maxLines="1"
+                android:alpha="0.5"
                 android:singleLine="true"
                 android:text="Liquor Option (alphabetical) …"
                 android:textColor="@color/text_color_dark_grey3"
