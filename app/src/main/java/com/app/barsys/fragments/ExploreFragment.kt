@@ -20,18 +20,19 @@ import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
+import com.app.barsys.activities.ExploreRecipeActivity
+import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
-import com.app.barsys.adapter.BrandRecipeAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ExploreRecipeAdapter
 import com.app.barsys.adapter.MixologistAdapter
+import com.app.barsys.adapter.ProductsAdapter
 import com.app.barsys.adapter.VideoCarouselAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.ExploreVideoModel
-import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AudioFocusManager
@@ -47,22 +48,26 @@ class ExploreFragment : Fragment() {
     lateinit var optionLayoutThree: RelativeLayout
     lateinit var optionLayoutFour: RelativeLayout
     lateinit var optionLayoutFive: RelativeLayout
+    lateinit var optionLayoutSix: RelativeLayout
     lateinit var recyclerViewOne: RecyclerView
     lateinit var recyclerViewTwo: RecyclerView
     lateinit var recyclerViewThree: RecyclerView
     lateinit var recyclerViewFour: RecyclerView
     lateinit var recyclerViewFive: RecyclerView
+    lateinit var recyclerViewSix: RecyclerView
     lateinit var layout1: View
     lateinit var layout2: View
     lateinit var layout3: View
     lateinit var layout4: View
     lateinit var layout5: View
+    lateinit var layout6: View
     lateinit var layoutTitleTextOne: TextView
     lateinit var layoutTitleTextTwo: TextView
     lateinit var layoutTitleTextThree: TextView
     lateinit var seeAllLayout: RelativeLayout
     lateinit var layoutTitleTextFour: TextView
     lateinit var layoutTitleTextFive: TextView
+    lateinit var layoutTitleTextSix: TextView
     lateinit var mainScrollView: ScrollView
     private var exploreVideoModels: List<ExploreVideoModel> = ArrayList<ExploreVideoModel>()
     private lateinit var sound_img: ImageView
@@ -94,7 +99,64 @@ class ExploreFragment : Fragment() {
         setExploreRecipes()
         setBarsysMixologist()
         setBrandRecipe()
+        setBars()
         playAndPauseVideoByScroll()
+    }
+
+    private fun setBars() {
+        layoutTitleTextSix.text = "Bars"
+        var barsList: ArrayList<BlogPostModel> = ArrayList()
+        barsList.add(
+            BlogPostModel(
+                R.drawable.bars_img_1,
+                "The Dead Rabbit",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        barsList.add(
+            BlogPostModel(
+                R.drawable.bars_img_2,
+                "Bathtub Gin",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        barsList.add(
+            BlogPostModel(
+                R.drawable.bars_img_3,
+                "Ciel Social Club",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        barsList.add(
+            BlogPostModel(
+                R.drawable.bars_img_4,
+                "Casta’s Rum Bar",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        barsList.add(
+            BlogPostModel(
+                R.drawable.bars_img_5,
+                "Morris American Bar",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+
+        val readyAdapter = BarsAdapter(barsList, requireContext())
+        recyclerViewSix.setLayoutManager(layoutManager)
+        recyclerViewSix.setAdapter(readyAdapter)
+        recyclerViewSix.setOnFlingListener(null)
     }
 
     private fun init(view: View) {
@@ -103,28 +165,32 @@ class ExploreFragment : Fragment() {
         dots_indicator_layout = view.findViewById(R.id.dots_indicator_layout)
         mainScrollView = view.findViewById(R.id.mainScrollView)
         sound_img = view.findViewById(R.id.sound_img)
-        layout1 = view.findViewById(R.id.layout1)
-        layout2 = view.findViewById(R.id.layout2)
-        layout3 = view.findViewById(R.id.layout3)
-        layout4 = view.findViewById(R.id.layout4)
-        layout5 = view.findViewById(R.id.layout5)
+        layout1 = view.findViewById(R.id.layout1) // BlogPost
+        layout2 = view.findViewById(R.id.layout2) // Crowd Favorites
+        layout3 = view.findViewById(R.id.layout3) // Explore Recipes
+        layout4 = view.findViewById(R.id.layout4) // Barsys Mixologist
+        layout5 = view.findViewById(R.id.layout5) // Products
+        layout6 = view.findViewById(R.id.layout6) // Bars
         like_img = view.findViewById(R.id.like_img)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionLayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionLayoutThree = layout3.findViewById(R.id.optionlayout)
         optionLayoutFour = layout4.findViewById(R.id.optionlayout)
         optionLayoutFive = layout5.findViewById(R.id.optionlayout)
+        optionLayoutSix = layout6.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
         seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
+        layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
+        recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
 
         like_img.setOnClickListener {
             isLike = !isLike
@@ -159,8 +225,51 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBrandRecipe() {
-        layoutTitleTextFive.text = "Brand Recipe"
-        val ingredientsBrandList: List<IngredientsBrand> =
+        layoutTitleTextFive.text = "Products"
+        var productsList: ArrayList<BlogPostModel> = ArrayList()
+        productsList.add(
+            BlogPostModel(
+                R.drawable.product_img_1,
+                "Barsys 360",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.product_img_2,
+                "Coaster 2.0",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.product_img_3,
+                "Barsys 2.0 +",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.product_img_4,
+                "Mixer Glass",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+
+        val readyAdapter = ProductsAdapter(productsList, requireContext())
+        recyclerViewFive.setLayoutManager(layoutManager)
+        recyclerViewFive.setAdapter(readyAdapter)
+        recyclerViewFive.setOnFlingListener(null)
+        /*val ingredientsBrandList: List<IngredientsBrand> =
             AppDatabase.getDatabase(requireActivity())!!
                 .ingredientsBrandDao()!!.allLimit
 
@@ -171,7 +280,7 @@ class ExploreFragment : Fragment() {
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewFive.setLayoutManager(layoutManager)
         recyclerViewFive.setAdapter(readyAdapter)
-        recyclerViewFive.setOnFlingListener(null)
+        recyclerViewFive.setOnFlingListener(null)*/
     }
 
     private fun setBarsysMixologist() {
@@ -204,7 +313,7 @@ class ExploreFragment : Fragment() {
         recyclerViewThree.setAdapter(readyAdapter)
         recyclerViewThree.setOnFlingListener(null)
         seeAllLayout.setOnClickListener {
-            val intent = Intent(context, AllMixListActivity::class.java)
+            val intent = Intent(context, ExploreRecipeActivity::class.java)
             startActivity(intent)
         }
     }

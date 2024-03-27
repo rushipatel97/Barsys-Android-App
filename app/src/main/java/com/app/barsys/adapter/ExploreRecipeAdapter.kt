@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -23,9 +24,8 @@ class ExploreRecipeAdapter(
     RecyclerView.Adapter<ExploreRecipeAdapter.ExploreRecipeViewHolder>() {
 
     inner class ExploreRecipeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val exploreRecipeIv: RoundedImageView = itemView.findViewById(R.id.exploreRecipeIv)
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
-        val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
+        val exploreRecipeLayout: RelativeLayout = itemView.findViewById(R.id.exploreRecipeLayout)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeViewHolder {
@@ -37,10 +37,8 @@ class ExploreRecipeAdapter(
 
     override fun onBindViewHolder(holder: ExploreRecipeViewHolder, position: Int) {
         val crowdFavorite = exploreRecipeList[position]
-        Glide.with(mContext).load(crowdFavorite.playListImage).into(holder.exploreRecipeIv)
         holder.titleTv.text = crowdFavorite.name
-        holder.subTitleTv.text = crowdFavorite.description
-        holder.exploreRecipeIv.setOnClickListener {
+        holder.exploreRecipeLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             mContext.startActivity(intent)
         }

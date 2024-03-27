@@ -1,23 +1,33 @@
-package com.app.barsys.activities
+package com.app.barsys.fragments
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.FavoritesAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.models.BlogPostModel
 
-class ReadyToPourActivity : AppCompatActivity() {
+class CraftFragment : Fragment() {
     var isLike = false
     lateinit var like_img: ImageView
     lateinit var readyToPourRv: RecyclerView
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_ready_to_pour)
-        init()
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_craft, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        init(view)
         setReadyToPourLayout()
     }
 
@@ -60,17 +70,18 @@ class ReadyToPourActivity : AppCompatActivity() {
             )
         )
 
-        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        val layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
 
-        val readyAdapter = ReadyToPourAdapter(readyToPourList, this)
+        val readyAdapter = ReadyToPourAdapter(readyToPourList, requireContext())
         readyToPourRv.setLayoutManager(layoutManager)
         readyToPourRv.setAdapter(readyAdapter)
         readyToPourRv.setOnFlingListener(null)
     }
 
-    private fun init() {
-        like_img = findViewById(R.id.like_img)
-        readyToPourRv = findViewById(R.id.readyToPourRv)
+    private fun init(view: View) {
+        like_img = view.findViewById(R.id.like_img)
+        readyToPourRv = view.findViewById(R.id.readyToPourRv)
         like_img.setOnClickListener {
             isLike = !isLike
             if (isLike) {

@@ -34,7 +34,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toRightOf="@id/back_img"
-            android:fontFamily="@font/barlow_semibold"
+            android:fontFamily="@font/sf_pro_display_semibold"
             android:text="Mixlist Name"
             android:textColor="@color/white"
             android:textSize="20dp" />

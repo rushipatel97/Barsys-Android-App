@@ -30,7 +30,7 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toRightOf="@id/back_img"
-            android:fontFamily="@font/barlow_semibold"
+            android:fontFamily="@font/sf_pro_display_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
             android:text="My Favorites"

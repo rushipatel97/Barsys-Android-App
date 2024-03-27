@@ -52,7 +52,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_toLeftOf="@id/like_iv"
                     android:lineSpacingExtra="1dp"
-                    android:fontFamily="@font/barlow_regular"
+                    android:fontFamily="@font/sf_pro_display_regular"
                     android:text="Lorem"
                     android:textColor="@color/white"
                     android:textSize="14dp" />
@@ -83,7 +83,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="10dp"
                     android:layout_toLeftOf="@id/count_tv"
-                    android:fontFamily="@font/barlow_regular"
+                    android:fontFamily="@font/sf_pro_display_regular"
                     android:shadowColor="#40000000"
                     android:shadowDx="0"
                     android:shadowDy="4"
@@ -98,7 +98,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:fontFamily="@font/barlow_regular"
+                    android:fontFamily="@font/sf_pro_display_regular"
                     android:text="(4)"
                     android:textColor="@color/white"
                     android:textSize="12dp" />

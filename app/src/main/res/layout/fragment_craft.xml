@@ -4,13 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/mixlist_details_bg"
+    android:background="@drawable/craft_main_bg"
     tools:context=".activities.MyDrinksActivity">
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/transparent_black_bg" />
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -55,8 +50,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout"
-        android:layout_marginTop="10dp"
-        android:background="@drawable/transparent_full_black_bg">
+        android:layout_marginTop="10dp">
 
         <RelativeLayout
             android:id="@+id/optionlayout"
@@ -69,9 +63,9 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                android:fontFamily="@font/barlow_semibold"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center|start"
                 android:letterSpacing="0.01"
                 android:lineSpacingExtra="0sp"
@@ -89,10 +83,42 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/optionlayout"
             android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
             android:layout_marginTop="8dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="70dp"
             android:nestedScrollingEnabled="false"
-            android:overScrollMode="never" />
+            android:overScrollMode="never"
+            android:visibility="gone" />
+
+
     </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/placeHolderLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center"
+        android:visibility="visible"
+        android:orientation="vertical">
+
+        <ImageView
+            android:layout_width="177dp"
+            android:layout_height="155dp"
+            android:src="@drawable/craft_placeholder_img" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="25dp"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="25dp"
+            android:gravity="center"
+            android:letterSpacing="-0.01"
+            android:text="Please add Liquor &amp; Mixer on My Bar to get recommendations"
+            android:textColor="@color/text_color_dark_grey3"
+            android:textSize="14dp" />
+
+    </LinearLayout>
 
 </RelativeLayout>

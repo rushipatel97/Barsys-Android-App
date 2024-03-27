@@ -6,7 +6,6 @@ import android.content.res.ColorStateList
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.view.Gravity
 import android.view.View
 import android.view.Window
 import android.widget.ImageView
@@ -23,10 +22,10 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.fragments.CraftFragment
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.HomeFragment
-import com.app.barsys.fragments.MoreFragment
 import com.app.barsys.fragments.MyBarFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
@@ -88,7 +87,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-       /* if (!isDestroyed) {
+        /*if (!isDestroyed) {
             setViewPager()
             setTab(3)
         }*/
@@ -240,11 +239,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val intent = Intent(this, ProfileActivity::class.java)
             startActivity(intent)
         }
-        store_layout.setOnClickListener {
-            drawerLayout.closeDrawer(GravityCompat.END)
-            val intent = Intent(this, ReadyToPourActivity::class.java)
-            startActivity(intent)
-        }
+
         device_layout.setOnClickListener {
             if (deviceInfoTv.visibility == View.GONE) {
                 bluetoothIv!!.imageTintList =
@@ -391,7 +386,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             supportFragmentManager
         )
 
-        fragmentAdapter.addFragment(HomeFragment())
+        fragmentAdapter.addFragment(CraftFragment())
         fragmentAdapter.addFragment(CreateFragment())
         fragmentAdapter.addFragment(ExploreFragment())
         fragmentAdapter.addFragment(MyBarFragment())
