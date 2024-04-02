@@ -6,7 +6,9 @@ import android.widget.ImageView
 import com.app.barsys.R
 
 class PouringDrinkCompletedActivity : AppCompatActivity() {
-    lateinit var close_img: ImageView
+
+    private lateinit var closeImg: ImageView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_drink_completed)
@@ -14,8 +16,7 @@ class PouringDrinkCompletedActivity : AppCompatActivity() {
     }
 
     private fun init() {
-        close_img = findViewById(R.id.close_img)
-        close_img.setOnClickListener { finish() }
+        closeImg = findViewById(R.id.close_img)
+        closeImg.setOnClickListener { finish() }
     }
-
 }

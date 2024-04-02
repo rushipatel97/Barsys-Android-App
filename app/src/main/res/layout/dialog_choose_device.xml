@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="290dp"
+    android:layout_width="match_parent"
     android:layout_height="400dp">
 
     <androidx.cardview.widget.CardView
@@ -33,11 +33,12 @@
                     android:textSize="20dp" />
 
                 <ImageView
-                    android:id="@+id/close_img"
+                    android:id="@+id/closeImageView"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_alignParentEnd="true"
-                    android:src="@drawable/close_img" />
+                    android:src="@drawable/close_img"
+                    android:contentDescription="@string/app_name" />
             </RelativeLayout>
 
             <LinearLayout

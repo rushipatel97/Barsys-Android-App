@@ -1,16 +1,14 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.app.barsys.R
 import com.app.barsys.adapter.AllMixListAdapter
-import com.app.barsys.adapter.ExploreMoreAdapter
 import com.app.barsys.models.BlogPostModel
 
 

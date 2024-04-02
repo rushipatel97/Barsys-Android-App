@@ -6,10 +6,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -18,23 +16,18 @@ import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
-import com.google.android.material.bottomsheet.BottomSheetBehavior
 
 class CreateFragment : Fragment() {
-    lateinit var like_img: ImageView
-    lateinit var liqourButtonTv: TextView
-    lateinit var mixerButtonTv: TextView
-    lateinit var selectionTextTv: TextView
-    lateinit var itemCountTv: TextView
-    lateinit var addItemLayout: RelativeLayout
-    lateinit var singleItemSelectRv: RecyclerView
+    private lateinit var like_img: ImageView
+    private lateinit var liqourButtonTv: TextView
+    private lateinit var mixerButtonTv: TextView
+    private lateinit var selectionTextTv: TextView
+    private lateinit var itemCountTv: TextView
+    private lateinit var addItemLayout: RelativeLayout
+    private lateinit var singleItemSelectRv: RecyclerView
     var isLike = false
     var isLiquorSelect = true
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_create, container, false)
     }
 
@@ -42,11 +35,10 @@ class CreateFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         init(view)
         setData()
-
     }
 
     private fun setData() {
-        var itemList = ArrayList<LiquorAndMixerItemModel>()
+        val itemList = ArrayList<LiquorAndMixerItemModel>()
         itemList.add(LiquorAndMixerItemModel("Patron XO Cafe Liqueur", "", false, "", 0.50))
         val readyAdapter = SelectedLiquorAndMixerAdapter(itemList, requireActivity())
         val layoutManager =

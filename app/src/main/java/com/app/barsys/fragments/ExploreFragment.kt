@@ -21,6 +21,7 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.ExploreRecipeActivity
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
@@ -40,46 +41,44 @@ import com.app.barsys.utils.CustomPageTransformer
 
 
 class ExploreFragment : Fragment() {
-    lateinit var videoViewPager: ViewPager2
-    lateinit var titleTextView: TextView
-    lateinit var dots_indicator_layout: LinearLayout
-    lateinit var optionlayoutOne: RelativeLayout
-    lateinit var optionLayoutTwo: RelativeLayout
-    lateinit var optionLayoutThree: RelativeLayout
-    lateinit var optionLayoutFour: RelativeLayout
-    lateinit var optionLayoutFive: RelativeLayout
-    lateinit var optionLayoutSix: RelativeLayout
-    lateinit var recyclerViewOne: RecyclerView
-    lateinit var recyclerViewTwo: RecyclerView
-    lateinit var recyclerViewThree: RecyclerView
-    lateinit var recyclerViewFour: RecyclerView
-    lateinit var recyclerViewFive: RecyclerView
-    lateinit var recyclerViewSix: RecyclerView
-    lateinit var layout1: View
-    lateinit var layout2: View
-    lateinit var layout3: View
-    lateinit var layout4: View
-    lateinit var layout5: View
-    lateinit var layout6: View
-    lateinit var layoutTitleTextOne: TextView
-    lateinit var layoutTitleTextTwo: TextView
-    lateinit var layoutTitleTextThree: TextView
-    lateinit var seeAllLayout: RelativeLayout
-    lateinit var layoutTitleTextFour: TextView
-    lateinit var layoutTitleTextFive: TextView
-    lateinit var layoutTitleTextSix: TextView
-    lateinit var mainScrollView: ScrollView
+    private lateinit var videoViewPager: ViewPager2
+    private lateinit var titleTextView: TextView
+    private lateinit var dots_indicator_layout: LinearLayout
+    private lateinit var optionlayoutOne: RelativeLayout
+    private lateinit var optionLayoutTwo: RelativeLayout
+    private lateinit var optionLayoutThree: RelativeLayout
+    private lateinit var optionLayoutFour: RelativeLayout
+    private lateinit var optionLayoutFive: RelativeLayout
+    private lateinit var optionLayoutSix: RelativeLayout
+    private lateinit var recyclerViewOne: RecyclerView
+    private lateinit var recyclerViewTwo: RecyclerView
+    private lateinit var recyclerViewThree: RecyclerView
+    private lateinit var recyclerViewFour: RecyclerView
+    private lateinit var recyclerViewFive: RecyclerView
+    private lateinit var recyclerViewSix: RecyclerView
+    private lateinit var layout1: View
+    private lateinit var layout2: View
+    private lateinit var layout3: View
+    private lateinit var layout4: View
+    private lateinit var layout5: View
+    private lateinit var layout6: View
+    private lateinit var layoutTitleTextOne: TextView
+    private lateinit var layoutTitleTextTwo: TextView
+    private lateinit var layoutTitleTextThree: TextView
+    private lateinit var seeAllLayout: RelativeLayout
+    private lateinit var layoutTitleTextFour: TextView
+    private lateinit var layoutTitleTextFive: TextView
+    private lateinit var layoutTitleTextSix: TextView
+    private lateinit var mainScrollView: ScrollView
     private var exploreVideoModels: List<ExploreVideoModel> = ArrayList<ExploreVideoModel>()
     private lateinit var sound_img: ImageView
     var isSoundOn = true
     lateinit var like_img: ImageView
+    lateinit var profile_img: ImageView
     var isLike = false
-
-    companion object {
-        var lastPosition = 0
-        var isPlayingVideo1 = true
-        var videoCarouselAdapter: VideoCarouselAdapter? = null
-    }
+    var lastPosition = 0
+    var isPlayingVideo1 = true
+    var videoCarouselAdapter: VideoCarouselAdapter? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -99,7 +98,7 @@ class ExploreFragment : Fragment() {
         setExploreRecipes()
         setBarsysMixologist()
         setBrandRecipe()
-        setBars()
+        //setBars()
         playAndPauseVideoByScroll()
     }
 
@@ -172,6 +171,7 @@ class ExploreFragment : Fragment() {
         layout5 = view.findViewById(R.id.layout5) // Products
         layout6 = view.findViewById(R.id.layout6) // Bars
         like_img = view.findViewById(R.id.like_img)
+        profile_img = view.findViewById(R.id.profile_img)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionLayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionLayoutThree = layout3.findViewById(R.id.optionlayout)
@@ -192,12 +192,20 @@ class ExploreFragment : Fragment() {
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
 
+        layout6.visibility = View.GONE
+
         like_img.setOnClickListener {
             isLike = !isLike
             if (isLike) {
                 like_img.setImageResource(R.drawable.heart_create_red)
             } else {
                 like_img.setImageResource(R.drawable.heart_create)
+            }
+        }
+
+        profile_img.setOnClickListener{
+            if (activity is HomeActivity){
+                (activity as HomeActivity).callDrawerMethod()
             }
         }
     }
@@ -284,7 +292,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBarsysMixologist() {
-        layoutTitleTextFour.text = "Barsys Mixologist"
+        layoutTitleTextFour.text = "Bars and Mixologists"
         val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
             .mixologistsDao()!!.all
 

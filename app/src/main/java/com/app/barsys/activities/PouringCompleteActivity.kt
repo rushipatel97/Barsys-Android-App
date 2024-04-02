@@ -8,9 +8,11 @@ import android.widget.TextView
 import com.app.barsys.R
 
 class PouringCompleteActivity : AppCompatActivity() {
-    lateinit var close_img: ImageView
-    lateinit var next_tv: TextView
-    lateinit var skip_tv: TextView
+
+    private lateinit var closeImg: ImageView
+    private lateinit var nextTv: TextView
+    private lateinit var skipTv: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_complete)
@@ -18,18 +20,20 @@ class PouringCompleteActivity : AppCompatActivity() {
     }
 
     private fun init() {
-        close_img = findViewById(R.id.close_img)
-        next_tv = findViewById(R.id.next_tv)
-        skip_tv = findViewById(R.id.skip_tv)
-        close_img.setOnClickListener { finish() }
-        next_tv.setOnClickListener {
+        closeImg = findViewById(R.id.close_img)
+        nextTv = findViewById(R.id.next_tv)
+        skipTv = findViewById(R.id.skip_tv)
+
+        closeImg.setOnClickListener { finish() }
+
+        nextTv.setOnClickListener {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
             startActivity(intent)
         }
-        skip_tv.setOnClickListener {
+
+        skipTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             startActivity(intent)
         }
     }
-
 }

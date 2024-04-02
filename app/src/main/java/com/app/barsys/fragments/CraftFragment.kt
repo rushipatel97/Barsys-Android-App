@@ -32,7 +32,7 @@ class CraftFragment : Fragment() {
     }
 
     private fun setReadyToPourLayout() {
-        var readyToPourList: ArrayList<BlogPostModel> = ArrayList()
+        val readyToPourList: ArrayList<BlogPostModel> = ArrayList()
         readyToPourList.add(
             BlogPostModel(
                 R.drawable.ready_to_pour_img_1,

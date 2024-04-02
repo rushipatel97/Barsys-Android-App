@@ -10,7 +10,6 @@ import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import java.lang.reflect.Type
 
-
 class SelectQuantityActivity : AppCompatActivity() {
     lateinit var back_img: ImageView
     lateinit var mlTv: TextView

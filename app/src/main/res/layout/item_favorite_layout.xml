@@ -20,7 +20,7 @@
         <com.makeramen.roundedimageview.RoundedImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="fitXY"
+            android:scaleType="centerCrop"
             android:src="@drawable/explore_top_filter"
             app:riv_corner_radius="15dp" />
 
@@ -81,5 +81,4 @@
                 android:textSize="12dp" />
         </RelativeLayout>
     </RelativeLayout>
-
 </RelativeLayout>

@@ -5,6 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.net.ConnectivityManager
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
@@ -82,37 +84,25 @@ import com.app.barsys.utils.Constants.noInternet
 import com.app.barsys.utils.Constants.userSessionId
 import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.JsonElement
+import com.app.barsys.otamodule.data.OTAUploadCode
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 open class BaseActivity : AppCompatActivity() {
-    val MULTIPART_FORM_DATA = "multipart/form-data"
-    lateinit var activity: Activity
-    private val filter = IntentFilter()
-    val SEND_DATA = "android-er.sendatat"
-    val READ_DATA = "android-er.readatat"
-    val ACTION_GATT_CONNECTED = "android-er.ACTION_GATT_CONNECTED"
-    val ACTION_GATT_DISCONNECTED = "android-er.ACTION_GATT_DISCONNECTED"
-    val ACTION_DEVICE_NOT_FOUND = "android-er.ACTION_DEVICE_NOT_FOUNT"
-    val ACTION_DEVICE_FOUND = "android-er.ACTION_DEVICE_FOUNT"
-    val ACTION_MACHINE_RESET = "firmwaremachinereset"
-    val RECONNECT_FOR_UPDATE = "android-er.reconnetforupdate"
-    private val isRegistered = false
-    var isCountRecipeApiCall = true
-    var isCountIngredientApiCall = true
-    var isCountPostApiCall = true
-    lateinit var bluetoothButton: ImageView
-
+    companion object {
+        lateinit var activity: Activity
+    }
 
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var context: Context
+
     fun getExploreVideos(context: Context, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call: Call<JsonElement> = apiService.allGetServiceCall("web/getvideoslink", accessToken)
-        callService(call, tag!!, context!!)
+        callService(call, tag!!, context)
     }
 
     fun getBlogs(context: Context, tag: String?) {
@@ -126,7 +116,7 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
-    open fun getRecipeApicall(context: Context?, tag: String?) {
+    open fun getRecipeApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =
             ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -134,10 +124,10 @@ open class BaseActivity : AppCompatActivity() {
             "recipe",
             accessToken!!
         )
-        callService(call, tag!!, context!!)
+        callService(call, tag!!, context)
     }
 
-    open fun getAllplaylist(context: Context?, tag: String?) {
+    open fun getAllplaylist(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =
             ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -145,10 +135,10 @@ open class BaseActivity : AppCompatActivity() {
             "allplaylistwithrecipeid",
             accessToken!!
         )
-        callService(call, tag!!, context!!)
+        callService(call, tag!!, context)
     }
 
-    open fun getMixologists(context: Context?, tag: String?) {
+    open fun getMixologists(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =
             ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -156,10 +146,10 @@ open class BaseActivity : AppCompatActivity() {
             "user/mixologist",
             accessToken!!
         )
-        callService(call, tag!!, context!!)
+        callService(call, tag!!, context)
     }
 
-    open fun brandApicall(context: Context?, tag: String?) {
+    open fun brandApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =
             ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -167,7 +157,7 @@ open class BaseActivity : AppCompatActivity() {
             "brand",
             accessToken!!
         )
-        callService(call, tag!!, context!!)
+        callService(call, tag!!, context)
     }
 
     private fun callService(call: Call<JsonElement>, tag: String, context: Context) {
@@ -181,33 +171,26 @@ open class BaseActivity : AppCompatActivity() {
         val strings = homePageTags()
 
         if (myProgressDialog == null || !myProgressDialog!!.isShowing) {
-            if (strings != null) {
-                if (context is Activity && !context.isDestroyed && tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
-                        tag
-                    ) && !tag.startsWith(PlayListApiCall)
-                ) {
-                    if (tag.startsWith("magentoUser") || context !is HomeActivity) {
-                        myProgressDialog = MyProgressDialog.show(context, "", "")
-                    }
+            if (context is Activity && !context.isDestroyed && tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
+                    tag
+                ) && !tag.startsWith(PlayListApiCall)
+            ) {
+                if (tag.startsWith("magentoUser") || context !is HomeActivity) {
+                    myProgressDialog = MyProgressDialog.show(context, "", "")
                 }
             }
         }
 
         this.context = context
-        call!!.enqueue(object : Callback<JsonElement> {
+        call.enqueue(object : Callback<JsonElement> {
             override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
                 if (context !is Activity || !context.isDestroyed) {
                     Log.d("Progreesss", "REACHED TAG $tag")
 
-                    if (strings != null) {
-                        if (tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
-                                tag
-                            ) && !tag.startsWith(PlayListApiCall) && (!(context is HomeActivity) || tag.startsWith(
-                                "magentoUser"
-                            ))
-                        ) {
-                            dismissProgressBar(context)
-                        }
+                    if (tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall
+                        && !strings.contains(tag) && !tag.startsWith(PlayListApiCall) && (context !is HomeActivity)
+                    ) {
+                        dismissProgressBar(context)
                     }
 
                     when (tag) {
@@ -220,109 +203,10 @@ open class BaseActivity : AppCompatActivity() {
                         "feedback", "pushNotification", "blogsReadModel" -> return
                     }
 
-                    if (response.isSuccessful) {/*when (tag) {
-                            ViewListForRecipe -> {
-                                isCountRecipeApiCall = true
-                                val recipeCountModels = getRecipeList(response.body())
-                                // Delete only data which is uploaded.
-                                if (recipeCountModels != null && recipeCountModels.isNotEmpty()) {
-                                    for (i in recipeCountModels.indices) {
-                                        AppDatabase.getDatabase(context).recipeCountDao()
-                                            .deleteForId(recipeCountModels[i].fkRecipeDisp)
-                                    }
-                                }
-                            }
-
-                            IngredientViewList -> {
-                                isCountIngredientApiCall = true
-                                val ingredientCountModelList = getIngredientList(response.body())
-                                // Delete only data which is uploaded.
-                                if (ingredientCountModelList != null && ingredientCountModelList.isNotEmpty()) {
-                                    for (i in ingredientCountModelList.indices) {
-                                        when {
-                                            ingredientCountModelList[i].fkIngredientBase != 0 -> {
-                                                val ingredientCountModel =
-                                                    AppDatabase.getDatabase(context)
-                                                        .ingredientCountDao()
-                                                        .getBase(ingredientCountModelList[i].fkIngredientBase)
-                                                if (ingredientCountModel != null) {
-                                                    AppDatabase.getDatabase(context)
-                                                        .ingredientCountDao()
-                                                        .delete(ingredientCountModel)
-                                                }
-                                            }
-
-                                            ingredientCountModelList[i].fkIngredientGarnish != 0 -> {
-                                                val ingredientCountModel =
-                                                    AppDatabase.getDatabase(context)
-                                                        .ingredientCountDao()
-                                                        .getGarnish(ingredientCountModelList[i].fkIngredientGarnish)
-                                                if (ingredientCountModel != null) {
-                                                    AppDatabase.getDatabase(context)
-                                                        .ingredientCountDao()
-                                                        .delete(ingredientCountModel)
-                                                }
-                                            }
-
-                                            ingredientCountModelList[i].fkIngredientMixer != 0 -> {
-                                                val ingredientCountModel =
-                                                    AppDatabase.getDatabase(context)
-                                                        .ingredientCountDao()
-                                                        .getMixer(ingredientCountModelList[i].fkIngredientMixer)
-                                                if (ingredientCountModel != null) {
-                                                    AppDatabase.getDatabase(context)
-                                                        .ingredientCountDao()
-                                                        .delete(ingredientCountModel)
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-
-                            PostViewList -> {
-                                isCountPostApiCall = true
-                                val postCountModelList = getPostCountList(response.body())
-                                // Delete only data which is uploaded.
-                                if (postCountModelList != null && postCountModelList.isNotEmpty()) {
-                                    for (i in postCountModelList.indices) {
-                                        val postCountModel =
-                                            AppDatabase.getDatabase(context).postCountDao()
-                                                .getPost(
-                                                    postCountModelList[i].fk_post_id,
-                                                    postCountModelList[i].post_type.toInt()
-                                                )
-                                        if (postCountModel != null) {
-                                            AppDatabase.getDatabase(context).postCountDao()
-                                                .delete(postCountModel)
-                                        }
-                                    }
-                                }
-                            }
-                        }*/
-
+                    if (response.isSuccessful) {
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)
                     } else {
-                        if (context is HomeActivity) {
-                            when {/* tag == GetUserFavoritesApiCall ||
-                                         tag == InterCuratedBase ||
-                                         tag == InterCuratedMixer ||
-                                         tag == UserRecipeGetApiCall ||
-                                         tag == UserInventoryBaseGetApiCallL ||
-                                         tag == UserInventoryMixerGetApiCallL -> (context as HomeActivity).incrementApiCallLibrary()*/
-
-                                /*  tag == UserInventoryBaseGetApiCall ||
-                                          tag == UserInventoryMixerGetApiCall ||
-                                          tag == GetUserBases ||
-                                          tag == GetUserMixers ||
-                                          tag == GetUserBrands -> (context as HomeActivity).incrementApiCallMyBar()*/
-
-                                /* tag == UserPopularDrinks -> (context as HomeActivity).incrementApiCallHomeDrinks()
-                                 else -> (context as HomeActivity).incrementApiCall()*/
-                            }
-                        }
-
                         val responseBody = response.errorBody()
                         try {
                             if (responseBody != null) {
@@ -339,10 +223,6 @@ open class BaseActivity : AppCompatActivity() {
                                             context, jObjError.getString("message")
                                         )
                                     }
-                                } else {
-                                    when (context) {/*is LoginActivity -> (context as LoginActivity).setInvalid()
-                                        is ChangePasswordNew -> (context as ChangePasswordNew).setInvalid()*/
-                                    }
                                 }
                             }
                         } catch (e: Exception) {
@@ -353,35 +233,9 @@ open class BaseActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<JsonElement>, t: Throwable) {
-                //showToast(apiFailed)
                 Log.d("Progreesss", "REACHED FAILED TAG $tag")
                 if (context !is HomeActivity) {
                     dismissProgressBar(context)
-                }
-
-                if (context is HomeActivity) {
-                    when {/* tag == GetUserFavoritesApiCall ||
-                                 tag == InterCuratedBase ||
-                                 tag == InterCuratedMixer ||
-                                 tag == UserRecipeGetApiCall ||
-                                 tag == UserInventoryBaseGetApiCallL ||
-                                 tag == UserInventoryMixerGetApiCallL -> (context as HomeActivity).incrementApiCallLibrary()
-
-                         tag == UserInventoryBaseGetApiCall ||
-                                 tag == UserInventoryMixerGetApiCall ||
-                                 tag == GetUserBases ||
-                                 tag == GetUserMixers ||
-                                 tag == GetUserBrands -> (context as HomeActivity).incrementApiCallMyBar()
-
-                         tag == UserPopularDrinks -> (context as HomeActivity).incrementApiCallHomeDrinks()
-                         else -> {
-                             if (tag == "firstRecipeApiCall") {
-                                 (context as HomeActivity).callAPI()
-                             } else {
-                                 (context as HomeActivity).incrementApiCall()
-                             }
-                         }*/
-                    }
                 }
             }
         })
@@ -389,12 +243,10 @@ open class BaseActivity : AppCompatActivity() {
 
     fun isNetworkConnected(context: Context): Boolean {
         val cm = context.getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
-        return if (cm != null) {
-            cm.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
-        } else false
+        return cm.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
     }
 
-    private fun homePageTags(): ArrayList<String>? {
+    private fun homePageTags(): ArrayList<String> {
         val strings = ArrayList<String>()
         strings.add(IngredientsApiCall)
         strings.add(IngredientsBrandCall)
@@ -467,9 +319,9 @@ open class BaseActivity : AppCompatActivity() {
         return strings
     }
 
-    fun dismissProgressBar(context: Context?) {
+    fun dismissProgressBar(context: Context) {
         try {
-            if (context != null && !(context as Activity).isDestroyed && !context.isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
+            if (!(context as Activity).isDestroyed && !context.isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
                 myProgressDialog!!.dismiss()
             }
         } catch (e: java.lang.Exception) {
@@ -490,5 +342,16 @@ open class BaseActivity : AppCompatActivity() {
     override fun onDestroy() {
         super.onDestroy()
         dismissProgressBar(context)
+    }
+
+    open fun startUplaod() {
+        Handler(Looper.getMainLooper()).postDelayed(
+            { OTAUploadCode().performCode(this@BaseActivity) },
+            5000
+        )
+    }
+
+    open fun logMessage(message: String?) {
+        Log.d("====GGGGGGGGG====", message!!)
     }
 }

@@ -11,8 +11,10 @@ import com.app.barsys.adapter.SavedAddressAdapter
 import com.app.barsys.models.BlogPostModel
 
 class SavedAddressActivity : AppCompatActivity() {
+
     lateinit var back_img: ImageView
     lateinit var addressRv: RecyclerView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_saved_address)

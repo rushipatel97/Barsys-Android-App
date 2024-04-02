@@ -14,7 +14,6 @@ import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.google.gson.Gson
 
-
 class AddLiquorMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>?,
     private val mContext: Context

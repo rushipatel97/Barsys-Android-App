@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/craft_main_bg"
-    tools:context=".activities.MyDrinksActivity">
+    android:background="#070707">
 
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_marginTop="50dp">
+        android:layout_height="65dp">
 
         <ImageView
             android:id="@+id/barsys_img"
@@ -31,7 +28,6 @@
             android:layout_toStartOf="@+id/user_img"
             android:contentDescription="@string/app_name"
             android:src="@drawable/heart_create" />
-
 
         <ImageView
             android:id="@+id/user_img"
@@ -72,10 +68,7 @@
                 android:text="Ready to Pour"
                 android:textColor="@color/box_text_color"
                 android:textSize="20dp" />
-
-
         </RelativeLayout>
-
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/readyToPourRv"
@@ -88,9 +81,7 @@
             android:layout_marginBottom="70dp"
             android:nestedScrollingEnabled="false"
             android:overScrollMode="never"
-            android:visibility="gone" />
-
-
+            android:visibility="visible" />
     </RelativeLayout>
 
     <LinearLayout
@@ -99,13 +90,14 @@
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
         android:gravity="center"
-        android:visibility="visible"
+        android:visibility="gone"
         android:orientation="vertical">
 
         <ImageView
             android:layout_width="177dp"
             android:layout_height="155dp"
-            android:src="@drawable/craft_placeholder_img" />
+            android:src="@drawable/craft_placeholder_img"
+            android:contentDescription="@string/app_name" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -118,7 +110,5 @@
             android:text="Please add Liquor &amp; Mixer on My Bar to get recommendations"
             android:textColor="@color/text_color_dark_grey3"
             android:textSize="14dp" />
-
     </LinearLayout>
-
 </RelativeLayout>

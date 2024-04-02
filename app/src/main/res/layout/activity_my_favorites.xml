@@ -1,18 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/pouring_screen_bg"
-    android:layout_marginTop="-15dp"
-    tools:context=".activities.MyDrinksActivity">
+    android:background="@drawable/pouring_screen_bg">
 
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_marginTop="65dp">
+        android:layout_height="65dp">
 
         <ImageView
             android:id="@+id/back_img"
@@ -29,7 +25,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
-            android:layout_toRightOf="@id/back_img"
+            android:layout_toEndOf="@id/back_img"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
@@ -66,7 +62,6 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout">
 
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/myFavoritesRv"
             android:layout_width="match_parent"
@@ -75,5 +70,4 @@
             android:nestedScrollingEnabled="false"
             android:overScrollMode="never" />
     </RelativeLayout>
-
 </RelativeLayout>

@@ -25,8 +25,8 @@ import com.app.barsys.database.PlayListsTable
 import com.app.barsys.fragments.CraftFragment
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
-import com.app.barsys.fragments.HomeFragment
 import com.app.barsys.fragments.MyBarFragment
+import com.app.barsys.fragments.SearchFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -52,36 +52,36 @@ import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.gson.JsonElement
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener {
-    lateinit var viewPager: NonSwipeableViewPager
-    lateinit var imageView1: ImageView
-    lateinit var imageView2: ImageView
-    lateinit var imageView3: ImageView
-    lateinit var imageView4: ImageView
-    lateinit var imageView5: ImageView
-    lateinit var close_img: ImageView
-    lateinit var right_arrow_device: ImageView
-    lateinit var bluetoothIv: ImageView
-    lateinit var deviceIcon: ImageView
-    lateinit var tabTextView1: TextView
-    lateinit var tabTextView2: TextView
-    lateinit var tabTextView3: TextView
-    lateinit var tabTextView4: TextView
-    lateinit var tabTextView5: TextView
-    lateinit var deviceInfoTv: TextView
-    lateinit var deviceTv: TextView
-    lateinit var device_layout: RelativeLayout
-    lateinit var settings_layout: RelativeLayout
-    lateinit var my_drink_layout: LinearLayout
-    lateinit var mixlist_layout: LinearLayout
-    lateinit var favorite_layout: LinearLayout
-    lateinit var fileProgressDialog: LottieProgressDialog
-    lateinit var myProgressDialog: MyProgressDialog
-    var isFromOpen: Boolean = false
-    var ifFromVersion: Boolean = false
-    var versionCount = 0
-    var apiCount = 0
-    var totalApisCalled = 20
-    lateinit var bottomView: LinearLayout
+    private lateinit var viewPager: NonSwipeableViewPager
+    private lateinit var imageView1: ImageView
+    private lateinit var imageView2: ImageView
+    private lateinit var imageView3: ImageView
+    private lateinit var imageView4: ImageView
+    private lateinit var imageView5: ImageView
+    private lateinit var close_img: ImageView
+    private lateinit var right_arrow_device: ImageView
+    private lateinit var bluetoothIv: ImageView
+    private lateinit var deviceIcon: ImageView
+    private lateinit var tabTextView1: TextView
+    private lateinit var tabTextView2: TextView
+    private lateinit var tabTextView3: TextView
+    private lateinit var tabTextView4: TextView
+    private lateinit var tabTextView5: TextView
+    private lateinit var deviceInfoTv: TextView
+    private lateinit var deviceTv: TextView
+    private lateinit var device_layout: RelativeLayout
+    private lateinit var settings_layout: RelativeLayout
+    private lateinit var my_drink_layout: LinearLayout
+    private lateinit var mixlist_layout: LinearLayout
+    private lateinit var favorite_layout: LinearLayout
+    private lateinit var fileProgressDialog: LottieProgressDialog
+    private lateinit var myProgressDialog: MyProgressDialog
+    private var isFromOpen: Boolean = false
+    private var ifFromVersion: Boolean = false
+    private var versionCount = 0
+    private var apiCount = 0
+    private var totalApisCalled = 20
+    private lateinit var bottomView: LinearLayout
     private lateinit var drawerLayout: DrawerLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -125,35 +125,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val moreView: View = findViewById(R.id.moreView)
         bottomView = findViewById(R.id.bottomView)
 
+        homeView.setOnClickListener {
+            setTab(1)
+        }
+        createView.setOnClickListener {
+            setTab(2)
+        }
+        exploreView.setOnClickListener {
+            setTab(3)
+        }
+        myBarView.setOnClickListener {
+            setTab(4)
+        }
+        moreView.setOnClickListener {
+            setTab(5)
+        }
 
-        homeView.setOnClickListener { v: View? ->
-            setTab(
-                1
-            )
-        }
-        createView.setOnClickListener { v: View? ->
-            setTab(
-                2
-            )
-        }
-        exploreView.setOnClickListener { v: View? ->
-            setTab(
-                3
-            )
-        }
-        myBarView.setOnClickListener { v: View? ->
-            setTab(
-                4
-            )
-        }
-        moreView.setOnClickListener { v: View? ->
-            if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
-                drawerLayout.closeDrawer(GravityCompat.END)
-                ExploreFragment().playAgainVideo()
-            } else {
-                drawerLayout.openDrawer(GravityCompat.END)
-            }
-        }
         imageView1 = homeView.findViewById(R.id.imageView)
         tabTextView1 = homeView.findViewById(R.id.tabTextView)
 
@@ -173,8 +160,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView2.setText("Create")
         tabTextView3.setText("Explore")
         tabTextView4.setText("MyBar")
-        tabTextView5.setText("More")
-
+        tabTextView5.setText("Search")
     }
 
     private fun initDrawer() {
@@ -242,11 +228,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         device_layout.setOnClickListener {
             if (deviceInfoTv.visibility == View.GONE) {
-                bluetoothIv!!.imageTintList =
+                bluetoothIv.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                deviceIcon!!.imageTintList =
+                deviceIcon.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                right_arrow_device!!.imageTintList =
+                right_arrow_device.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 right_arrow_device.rotation = 90f
                 deviceTv.setTextColor(getColor(R.color.like_color))
@@ -257,11 +243,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 deviceInfoTv.visibility = View.GONE
                 deviceIcon.visibility = View.GONE
                 systemResetTv.visibility = View.GONE
-                bluetoothIv!!.imageTintList =
+                bluetoothIv.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.white))
-                deviceIcon!!.imageTintList =
+                deviceIcon.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.white))
-                right_arrow_device!!.imageTintList =
+                right_arrow_device.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.white))
                 right_arrow_device.rotation = 0f
                 deviceTv.setTextColor(getColor(R.color.white))
@@ -372,9 +358,35 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.dialog_choose_device)
 
-        val close_img = dialog.findViewById<ImageView>(R.id.close_img)
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val barsys_coaster_layout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
 
-        close_img.setOnClickListener {
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        barsys_coaster_layout.setOnClickListener {
+            dialog.dismiss()
+            openDialog2()
+        }
+
+        dialog.show()
+    }
+
+    private fun openDialog2() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_device_listing)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val backImageView = dialog.findViewById<ImageView>(R.id.backImageView)
+
+        backImageView.setOnClickListener {
+            dialog.dismiss()
+            openDialog()
+        }
+        closeImageView.setOnClickListener {
             dialog.dismiss()
         }
 
@@ -382,7 +394,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun setViewPager() {
-        val fragmentAdapter: ViewPagerAdapter = ViewPagerAdapter(
+        val fragmentAdapter = ViewPagerAdapter(
             supportFragmentManager
         )
 
@@ -390,53 +402,53 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         fragmentAdapter.addFragment(CreateFragment())
         fragmentAdapter.addFragment(ExploreFragment())
         fragmentAdapter.addFragment(MyBarFragment())
-        //fragmentAdapter.addFragment(MoreFragment())
-        viewPager!!.adapter = fragmentAdapter
-        viewPager!!.offscreenPageLimit = 4
+        fragmentAdapter.addFragment(SearchFragment())
+        viewPager.adapter = fragmentAdapter
+        viewPager.offscreenPageLimit = 5
 
-        viewPager!!.setCurrentItem(0, false)
+        viewPager.setCurrentItem(0, false)
     }
 
     fun setTab(whichTab: Int) {
-        imageView1!!.setImageDrawable(
+        imageView1.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.home_img, null
             )
         )
-        imageView2!!.setImageDrawable(
+        imageView2.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.create_img, null
             )
         )
-        imageView3!!.setImageDrawable(
+        imageView3.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.barsys_img, null
             )
         )
-        imageView4!!.setImageDrawable(
+        imageView4.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.my_bar_img, null
             )
         )
-        imageView5!!.setImageDrawable(
+        imageView5.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.more_img, null
             )
         )
-        tabTextView1!!.setTextColor(resources.getColor(R.color.white))
-        tabTextView2!!.setTextColor(resources.getColor(R.color.white))
-        tabTextView3!!.setTextColor(resources.getColor(R.color.white))
-        tabTextView4!!.setTextColor(resources.getColor(R.color.white))
-        tabTextView5!!.setTextColor(resources.getColor(R.color.white))
+        tabTextView1.setTextColor(resources.getColor(R.color.white))
+        tabTextView2.setTextColor(resources.getColor(R.color.white))
+        tabTextView3.setTextColor(resources.getColor(R.color.white))
+        tabTextView4.setTextColor(resources.getColor(R.color.white))
+        tabTextView5.setTextColor(resources.getColor(R.color.white))
 
-        imageView1!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
-        imageView3!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
-        imageView4!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
-        imageView5!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView1.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView3.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView4.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView5.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
 
         if (whichTab == 1) {
-            viewPager!!.setCurrentItem(0, false)
-            imageView1!!.setImageDrawable(
+            viewPager.setCurrentItem(0, false)
+            imageView1.setImageDrawable(
                 ResourcesCompat.getDrawable(
                     resources, R.drawable.home_img, null
                 )
@@ -477,6 +489,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             tabTextView4!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
             ExploreFragment().pauseVideo()
         } else if (whichTab == 5) {
+            viewPager!!.setCurrentItem(4, false)
             imageView5!!.setImageDrawable(
                 ResourcesCompat.getDrawable(
                     resources, R.drawable.more_img, null
@@ -485,6 +498,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             imageView5!!.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
             tabTextView5!!.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+            ExploreFragment().pauseVideo()
         }
     }
 
@@ -629,4 +643,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onDrawerStateChanged(newState: Int) {
     }
 
+    public fun callDrawerMethod(){
+        if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
+                drawerLayout.closeDrawer(GravityCompat.END)
+                ExploreFragment().playAgainVideo()
+            } else {
+                drawerLayout.openDrawer(GravityCompat.END)
+            }
+    }
 }

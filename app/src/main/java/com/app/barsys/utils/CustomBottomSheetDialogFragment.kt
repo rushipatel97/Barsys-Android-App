@@ -71,8 +71,6 @@ class CustomBottomSheetDialogFragment() :
             val intent = Intent(requireActivity(), EnterDrinkActivity::class.java)
             startActivity(intent)
         }
-
-
     }
 
     override fun getTheme(): Int {

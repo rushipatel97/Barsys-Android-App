@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
 import com.app.barsys.R
 import com.app.barsys.adapter.ExploreMoreAdapter
+import com.app.barsys.adapter.ExploreRecipeDetailsAdapter
 import com.app.barsys.models.BlogPostModel
 
 class MyDrinksActivity : AppCompatActivity() {
@@ -24,7 +25,48 @@ class MyDrinksActivity : AppCompatActivity() {
     }
 
     private fun setMyDrinksData() {
-        var exploreMoreList: ArrayList<BlogPostModel> = ArrayList()
+        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
+        weeklyCocktailsList.add(
+            BlogPostModel(
+                R.drawable.explore_recipe_item_bg_img,
+                "Lorem ipsum dolor",
+                "Lorem ipsum, Lorem ipsum",
+                false,
+                "2"
+            )
+        )
+        weeklyCocktailsList.add(
+            BlogPostModel(
+                R.drawable.explore_recipe_item_bg_img,
+                "Lorem ipsum dolor",
+                "Lorem ipsum, Lorem ipsum",
+                false,
+                "2"
+            )
+        )
+        weeklyCocktailsList.add(
+            BlogPostModel(
+                R.drawable.explore_recipe_item_bg_img,
+                "Lorem ipsum dolor",
+                "Lorem ipsum, Lorem ipsum",
+                false,
+                "2"
+            )
+        )
+        weeklyCocktailsList.add(
+            BlogPostModel(
+                R.drawable.explore_recipe_item_bg_img,
+                "Lorem ipsum dolor",
+                "Lorem ipsum, Lorem ipsum",
+                false,
+                "2"
+            )
+        )
+        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
+        myDrinksRv.layoutManager = layoutManager
+        myDrinksRv.adapter = readyAdapter
+       /* var exploreMoreList: ArrayList<BlogPostModel> = ArrayList()
         exploreMoreList.add(
             BlogPostModel(
                 R.drawable.exp_more_item_1,
@@ -103,7 +145,7 @@ class MyDrinksActivity : AppCompatActivity() {
         myDrinksRv.setLayoutManager(staggeredGridLayoutManager)
 
         myDrinksRv.setAdapter(readyAdapter)
-        myDrinksRv.setOnFlingListener(null)
+        myDrinksRv.setOnFlingListener(null)*/
     }
 
     private fun init() {

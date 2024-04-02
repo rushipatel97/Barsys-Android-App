@@ -8,8 +8,10 @@ import android.widget.TextView
 import com.app.barsys.R
 
 class PouringAdditionalIngredientsActivity : AppCompatActivity() {
-    lateinit var close_img: ImageView
-    lateinit var next_tv: TextView
+
+    lateinit var closeImg: ImageView
+    lateinit var nextTv: TextView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_additional_ingredients)
@@ -17,13 +19,14 @@ class PouringAdditionalIngredientsActivity : AppCompatActivity() {
     }
 
     private fun init() {
-        close_img = findViewById(R.id.close_img)
-        next_tv = findViewById(R.id.next_tv)
-        close_img.setOnClickListener { finish() }
-        next_tv.setOnClickListener {
+        closeImg = findViewById(R.id.close_img)
+        nextTv = findViewById(R.id.next_tv)
+
+        closeImg.setOnClickListener { finish() }
+
+        nextTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             startActivity(intent)
         }
     }
-
 }

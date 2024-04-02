@@ -15,8 +15,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_marginTop="50dp">
+        android:layout_height="65dp">
 
         <ImageView
             android:id="@+id/back_img"
@@ -63,7 +62,6 @@
             android:src="@drawable/user_create"
             android:tint="@color/white"
             app:tint="@color/white" />
-
     </RelativeLayout>
 
     <ScrollView

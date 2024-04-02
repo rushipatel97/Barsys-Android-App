@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/mixlist_details_bg"
-    tools:context=".activities.EnterDrinkActivity">
+    android:background="@drawable/mixlist_details_bg">
 
     <View
         android:layout_width="match_parent"
@@ -15,8 +14,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:layout_marginTop="50dp">
+        android:layout_height="65dp">
 
         <ImageView
             android:id="@+id/back_img"
@@ -31,9 +29,9 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
             android:layout_toRightOf="@id/back_img"
-            android:layout_centerVertical="true"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
@@ -53,7 +51,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp">
 
@@ -392,16 +390,16 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="10dp"
-                android:layout_marginBottom="100dp">
+                android:layout_marginBottom="25dp">
 
                 <TextView
                     android:id="@+id/aboutTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0.02"
                     android:text="About"
-                    android:fontFamily="@font/sf_pro_display_semibold"
                     android:textColor="@color/box_text_color"
                     android:textSize="16dp" />
 
@@ -543,11 +541,11 @@
                             android:layout_marginStart="10dp"
                             android:layout_marginEnd="10dp"
                             android:layout_toRightOf="@+id/additionalIngredientTv"
+                            android:alpha="0.5"
                             android:background="@color/transparant"
                             android:fontFamily="@font/sf_pro_display_regular"
                             android:hint="Type here"
                             android:maxLines="1"
-                            android:alpha="0.5"
                             android:singleLine="true"
                             android:textColor="@color/white"
                             android:textColorHint="@color/white"
@@ -592,11 +590,11 @@
                             android:layout_marginStart="10dp"
                             android:layout_marginEnd="10dp"
                             android:layout_toRightOf="@+id/aboutItemTv"
+                            android:alpha="0.5"
                             android:background="@color/transparant"
                             android:fontFamily="@font/sf_pro_display_regular"
                             android:hint="Type here"
                             android:maxLines="1"
-                            android:alpha="0.5"
                             android:singleLine="true"
                             android:textColor="@color/white"
                             android:textColorHint="@color/white"
@@ -615,6 +613,47 @@
                         android:layout_marginBottom="30dp"
                         android:background="@color/white" />
                 </RelativeLayout>
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/addDrinkRelativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="50dp"
+                android:layout_below="@+id/aboutLayout"
+                android:background="@drawable/rounded_rectangle">
+
+                <ImageView
+                    android:id="@+id/drinkImageView"
+                    android:layout_width="40dp"
+                    android:layout_height="50dp"
+                    android:padding="5dp"
+                    android:src="@drawable/adddrinkimage"
+                    android:contentDescription="@string/app_name" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_toEndOf="@+id/drinkImageView"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:gravity="center"
+                    android:text="Add Drink Image"
+                    android:textColor="@color/white"
+                    android:textSize="15dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_alignParentEnd="true"
+                    android:fontFamily="@font/sf_pro_display_bold"
+                    android:gravity="center"
+                    android:text="Add"
+                    android:layout_marginEnd="15dp"
+                    android:textColor="@color/white"
+                    android:textSize="16dp" />
+
             </RelativeLayout>
 
         </RelativeLayout>

@@ -11,10 +11,12 @@ import com.app.barsys.adapter.FavoritesAdapter
 import com.app.barsys.models.BlogPostModel
 
 class MyFavoritesActivity : AppCompatActivity() {
+
     var isLike = false
     lateinit var like_img: ImageView
     lateinit var back_img: ImageView
-    lateinit var myFavoritesRv: RecyclerView
+    private lateinit var myFavoritesRv: RecyclerView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_favorites)
@@ -82,5 +84,4 @@ class MyFavoritesActivity : AppCompatActivity() {
             }
         }
     }
-
 }

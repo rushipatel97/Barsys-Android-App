@@ -20,7 +20,7 @@ class Commons {
 
     fun dpToPxForText(dp: Int, context: Context): Float {
         val scale = context.resources.displayMetrics.density
-        val textSizeInPx = (24 * scale + 0.5f)
+        val textSizeInPx = (dp * scale + 0.5f)
         return textSizeInPx
     }
 
