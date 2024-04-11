@@ -10,8 +10,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -39,32 +43,38 @@ class CrowdFavoriteAdapter(
 
     override fun onBindViewHolder(holder: CrowdFavoriteViewHolder, position: Int) {
         val crowdFavorite = crowdFavoriteList[position]
+
         Glide.with(mContext).load(crowdFavorite.image).into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
         holder.likeTv.text = crowdFavorite.likecount.toString()
+
         if (crowdFavorite.likedByYou == 0) {
             holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
         } else {
             holder.likeIv.setImageResource(R.drawable.heart_red_header_icon)
         }
-        holder.likeIv.setOnClickListener {
-            var count = crowdFavorite.likecount
-            if (crowdFavorite.likedByYou == 0) {
-                count++
-                crowdFavorite.likedByYou = 1
-                crowdFavorite.likecount = count
-                holder.likeIv.setImageResource(R.drawable.heart_red_header_icon)
 
-            } else {
-                count--
+        holder.likeIv.setOnClickListener {
+            val likeUnlikeModel: LikeUnlikeModel
+            if (crowdFavorite.likedByYou == 1) {
                 crowdFavorite.likedByYou = 0
-                crowdFavorite.likecount = count
-                holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
+                likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
+            } else {
+                crowdFavorite.likedByYou = 1
+                likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
             }
-            holder.likeTv.text = count.toString()
+
+            (mContext as BaseActivity).likeUnlike(
+                mContext,
+                likeUnlikeModel,
+                Constants.PostUserFavoritesApiCall
+            )
+            Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
         }
+
         holder.tryNowTv.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
+            intent.putExtra("recipeId", crowdFavorite.id)
             mContext.startActivity(intent)
         }
     }

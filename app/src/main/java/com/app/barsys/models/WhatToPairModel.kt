@@ -8,7 +8,6 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 
-
 @SuppressLint("ParcelCreator")
 class WhatToPairModel : Parcelable {
     var id = 0

@@ -1,20 +1,22 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AddLiquorMixerAdapter
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
 
 class AddLiquorAndMixerActivity : AppCompatActivity() {
-    lateinit var back_img: ImageView
-    lateinit var searchEdt: EditText
-    lateinit var item_recyclerview: RecyclerView
+
+    private lateinit var backImg: ImageView
+    private lateinit var searchEdt: EditText
+    private lateinit var itemRecyclerview: RecyclerView
 
     companion object {
         var isLiquorSelect = true
@@ -28,38 +30,37 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
     }
 
     private fun setData() {
-        var itemList = ArrayList<LiquorAndMixerItemModel>()
-        itemList.add(LiquorAndMixerItemModel("Guide", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("15Test1", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Car", "Brand Name", false, ""))
+        val itemList = ArrayList<LiquorAndMixerItemModel>()
 
-        itemList.add(LiquorAndMixerItemModel("Dust", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Cartoon", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Floor", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Test", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Cat", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Toronto", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Zoom", "Brand Name", false, ""))
-
-        itemList.add(LiquorAndMixerItemModel("Drum", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Desk", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("1Test2", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("American", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Traffic", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Apply", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Elephant", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Ear", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Ice", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Burn", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Best", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Answer", "Brand Name", false, ""))
-        itemList.add(LiquorAndMixerItemModel("Bike", "Brand Name", false, ""))
+        if (isLiquorSelect) {
+            val liquors = AppDatabase.getDatabase(this)?.ingredientsDao()?.all
+            for (lq in liquors!!) {
+                val brandName =
+                    AppDatabase.getDatabase(this)?.ingredientsBrandDao()?.getBrandName(lq.brand)
+                itemList.add(
+                    LiquorAndMixerItemModel(
+                        lq.name,
+                        brandName,
+                        false,
+                        "",
+                        0.0,
+                        lq.id,
+                        lq.brand
+                    )
+                )
+            }
+        } else {
+            val mixers = AppDatabase.getDatabase(this)?.mixersDao()?.all
+            for (lq in mixers!!) {
+                itemList.add(LiquorAndMixerItemModel(lq.name, "", false, "", 0.0, lq.id, 0))
+            }
+        }
 
         itemList.sortBy { it.title }
 
         var currentHeaderChar = '0'
         for (model in itemList) {
-            val titleFirstChar = model.title!!.firstOrNull()?.toUpperCase()
+            val titleFirstChar = model.title!!.firstOrNull()?.uppercaseChar()
 
             if (titleFirstChar != null && titleFirstChar.isLetter()) {
                 if (titleFirstChar != currentHeaderChar) {
@@ -74,23 +75,32 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         }
         val readyAdapter = AddLiquorMixerAdapter(itemList, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-
-        item_recyclerview.setLayoutManager(layoutManager)
-
-        item_recyclerview.setAdapter(readyAdapter)
-        item_recyclerview.setOnFlingListener(null)
+        itemRecyclerview.layoutManager = layoutManager
+        itemRecyclerview.adapter = readyAdapter
+        itemRecyclerview.onFlingListener = null
 
     }
 
     private fun init() {
-        back_img = findViewById(R.id.back_img)
+        backImg = findViewById(R.id.back_img)
         searchEdt = findViewById(R.id.searchEdt)
-        item_recyclerview = findViewById(R.id.item_recyclerview)
+        itemRecyclerview = findViewById(R.id.item_recyclerview)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
-        back_img.setOnClickListener {
+
+        backImg.setOnClickListener {
             finish()
         }
-
     }
 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == 111 && resultCode == RESULT_OK){
+            var item : LiquorAndMixerItemModel = data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+            val intent = Intent()
+            intent.putExtra("item", item)
+            setResult(RESULT_OK)
+            finish()
+        }
+    }
 }

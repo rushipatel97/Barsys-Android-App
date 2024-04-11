@@ -1,5 +1,6 @@
 package com.app.barsys.adapter
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -47,13 +48,9 @@ class AddLiquorMixerAdapter(
         holder.subTitle.text = item.subTitle
 
         holder.itemLayout.setOnClickListener {
-            val gson = Gson()
-
-            val jsonData = gson.toJson(item)
             val intent = Intent(mContext, SelectQuantityActivity::class.java)
-            intent.putExtra("isLiquorSelect", isLiquorSelect)
-            intent.putExtra("data", jsonData)
-            mContext.startActivity(intent)
+            intent.putExtra("item", item)
+            (mContext as Activity).startActivityForResult(intent, 111)
         }
 
     }

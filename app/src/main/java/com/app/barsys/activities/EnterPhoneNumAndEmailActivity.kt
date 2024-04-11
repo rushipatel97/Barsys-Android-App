@@ -12,26 +12,28 @@ import com.app.barsys.R
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isEmail
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
-import com.app.barsys.utils.Config.hideKeyboard
+import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
 
 class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
-    lateinit var titleTv: TextView
-    lateinit var subTitleTv: TextView
-    lateinit var headerTv: TextView
-    lateinit var codeTextView: TextView
-    lateinit var next_tx: TextView
-    lateinit var back_btn: ImageView
-    lateinit var flagImageView: ImageView
-    lateinit var phoneNumberLayout: RelativeLayout
-    lateinit var phoneEditText: EditText
-    lateinit var emailEditText: EditText
+
+   private lateinit var titleTv: TextView
+   private lateinit var subTitleTv: TextView
+   private lateinit var headerTv: TextView
+   private lateinit var codeTextView: TextView
+   private lateinit var nextTx: TextView
+   private lateinit var backBtn: ImageView
+   private lateinit var flagImageView: ImageView
+   private lateinit var phoneNumberLayout: RelativeLayout
+   private lateinit var phoneEditText: EditText
+   private lateinit var emailEditText: EditText
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter_phone_num_email)
 
-        back_btn = findViewById(R.id.back_btn)
+        backBtn = findViewById(R.id.back_btn)
         subTitleTv = findViewById(R.id.subTitleTv)
         titleTv = findViewById(R.id.titleTv)
         headerTv = findViewById(R.id.headerTv)
@@ -40,8 +42,9 @@ class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
         codeTextView = findViewById(R.id.codeTextView)
         flagImageView = findViewById(R.id.flagImageView)
         emailEditText = findViewById(R.id.emailEditText)
-        next_tx = findViewById(R.id.next_tx)
-        back_btn.setOnClickListener { finish() }
+        nextTx = findViewById(R.id.next_tx)
+
+        backBtn.setOnClickListener { finish() }
 
         val isForEmail = intent.getBooleanExtra("isForEmail", false)
         if (isForEmail) {
@@ -58,7 +61,7 @@ class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
             subTitleTv.text = "Enter your phone number and we will send you a confirmation code."
         }
 
-        flagImageView.setOnClickListener { v: View? ->
+        flagImageView.setOnClickListener {
             hideKeyboard(this)
             val view = currentFocus
             view?.clearFocus()
@@ -73,7 +76,7 @@ class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
             picker.show(supportFragmentManager, "COUNTRY_PICKER")
         }
 
-        next_tx.setOnClickListener {
+        nextTx.setOnClickListener {
             if (isForEmail) {
                 val emailString = emailEditText.text.toString()
                 if (emailString.isNotEmpty()) {

@@ -1,19 +1,52 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AddLiquorAndMixerActivity
+import com.app.barsys.adapter.AddLiquorMixerAdapter
+import com.app.barsys.adapter.AllMixListAdapter
+import com.app.barsys.adapter.RecipeAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.PlayListsTable
+import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.models.RecipeModel
 
 class SearchFragment : Fragment() {
 
+    private lateinit var recyclerView: RecyclerView
+    private lateinit var textView1: TextView
+    private lateinit var textView2: TextView
+    private lateinit var textView3: TextView
+    private lateinit var view1: View
+    private lateinit var view2: View
+    private lateinit var view3: View
+    private lateinit var searchEditText: EditText
+    private var which = 1
+    private lateinit var readyAdapter: RecipeAdapter
+    private var recipes: ArrayList<RecipeModel> = ArrayList()
+    private var filterRecipes: ArrayList<RecipeModel> = ArrayList()
+    private lateinit var liquorMixerAdapter : AddLiquorMixerAdapter
+    private var itemList : ArrayList<LiquorAndMixerItemModel> = ArrayList()
+    private var filterItemList : ArrayList<LiquorAndMixerItemModel> = ArrayList()
+    private lateinit var mixlistAdapter : AllMixListAdapter
+    private var playListCategoryModels: ArrayList<PlayListsTable> = ArrayList()
+    private var filterPlayListCategoryModels: ArrayList<PlayListsTable> = ArrayList()
+
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        // Inflate the layout for this fragment
         return inflater.inflate(R.layout.fragment_search, container, false)
     }
 
@@ -23,6 +56,157 @@ class SearchFragment : Fragment() {
     }
 
     private fun init(view: View) {
+        recyclerView = view.findViewById(R.id.recyclerView)
+        textView1 = view.findViewById(R.id.textView1)
+        textView2 = view.findViewById(R.id.textView2)
+        textView3 = view.findViewById(R.id.textView3)
+        view1 = view.findViewById(R.id.view1)
+        view2 = view.findViewById(R.id.view2)
+        view3 = view.findViewById(R.id.view3)
+        searchEditText = view.findViewById(R.id.searchEditText)
 
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                searchFilter(which, p0.toString())
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+        })
+
+        textView1.setOnClickListener {
+            setViews(1)
+        }
+
+        textView2.setOnClickListener {
+            setViews(2)
+        }
+
+        textView3.setOnClickListener {
+            setViews(3)
+        }
+
+        textView1.performClick()
+    }
+
+    private fun setViews(which: Int) {
+        view1.visibility = View.INVISIBLE
+        view2.visibility = View.INVISIBLE
+        view3.visibility = View.INVISIBLE
+
+        textView1.setTextColor(resources.getColor(R.color.white))
+        textView2.setTextColor(resources.getColor(R.color.white))
+        textView3.setTextColor(resources.getColor(R.color.white))
+        this.which = which
+
+        when (which) {
+            1 -> {
+                view1.visibility = View.VISIBLE
+                textView1.setTextColor(resources.getColor(R.color.like_color))
+
+                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                    ?.getAllLimit(100) as ArrayList<RecipeModel>
+                filterRecipes.addAll(recipes)
+
+                readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
+                recyclerView.layoutManager = LinearLayoutManager(requireActivity())
+                recyclerView.adapter = readyAdapter
+                recyclerView.onFlingListener = null
+            }
+
+            2 -> {
+                view2.visibility = View.VISIBLE
+                textView2.setTextColor(resources.getColor(R.color.like_color))
+
+                playListCategoryModels=
+                    (AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all as ArrayList<PlayListsTable>?)!!
+
+                filterPlayListCategoryModels.addAll(playListCategoryModels)
+
+                mixlistAdapter = AllMixListAdapter(filterPlayListCategoryModels, requireContext())
+                recyclerView.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+                recyclerView.adapter = mixlistAdapter
+                recyclerView.onFlingListener = null
+            }
+
+            else -> {
+                view3.visibility = View.VISIBLE
+                textView3.setTextColor(resources.getColor(R.color.like_color))
+
+                itemList = ArrayList()
+                if (AddLiquorAndMixerActivity.isLiquorSelect) {
+                    val liquors = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getAllLimitNoSearch(100)
+                    for (lq in liquors!!) {
+                        val brandName =
+                            AppDatabase.getDatabase(requireActivity())?.ingredientsBrandDao()
+                                ?.getBrandName(lq.brand)
+                        itemList.add(
+                            LiquorAndMixerItemModel(
+                                lq.name,
+                                brandName,
+                                false,
+                                "",
+                                0.0,
+                                lq.id,
+                                lq.brand
+                            )
+                        )
+                    }
+                }
+
+                filterItemList.addAll(itemList)
+                liquorMixerAdapter = AddLiquorMixerAdapter(filterItemList, requireActivity())
+                val layoutManager =
+                    LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+                recyclerView.layoutManager = layoutManager
+                recyclerView.adapter = liquorMixerAdapter
+                recyclerView.onFlingListener = null
+            }
+        }
+    }
+
+    fun searchFilter(which: Int, searchTerm: String) {
+        if (which == 1) {
+            filterRecipes.clear()
+            for (rec in recipes) {
+                if (rec.name?.contains(searchTerm, true) == true) {
+                    filterRecipes.add(rec)
+                }
+            }
+
+            if (this::readyAdapter.isInitialized) {
+                readyAdapter.notifyDataSetChanged()
+            }
+        } else if (which == 2) {
+
+            filterPlayListCategoryModels.clear()
+            for (lm in playListCategoryModels){
+                if (lm.name?.contains(searchTerm, true) == true){
+                    filterPlayListCategoryModels.add(lm)
+                }
+            }
+
+            if (this::mixlistAdapter.isInitialized){
+                mixlistAdapter.notifyDataSetChanged()
+            }
+
+        } else {
+            filterItemList.clear()
+            for (lm in itemList){
+                if (lm.title?.contains(searchTerm, true) == true){
+                    filterItemList.add(lm)
+                }
+            }
+
+            if (this::liquorMixerAdapter.isInitialized){
+                liquorMixerAdapter.notifyDataSetChanged()
+            }
+        }
     }
 }

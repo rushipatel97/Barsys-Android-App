@@ -3,7 +3,7 @@ package com.app.barsys.models
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.app.barsys.utils.Config.getJsonInt
+import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject

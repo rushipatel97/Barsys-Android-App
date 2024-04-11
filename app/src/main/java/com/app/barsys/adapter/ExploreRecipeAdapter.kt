@@ -5,16 +5,12 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.PlayListsTable
-import com.app.barsys.models.BlogPostModel
-import com.bumptech.glide.Glide
-import com.makeramen.roundedimageview.RoundedImageView
 
 
 class ExploreRecipeAdapter(
@@ -40,6 +36,7 @@ class ExploreRecipeAdapter(
         holder.titleTv.text = crowdFavorite.name
         holder.exploreRecipeLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
+            intent.putExtra("playListId", crowdFavorite.id)
             mContext.startActivity(intent)
         }
     }

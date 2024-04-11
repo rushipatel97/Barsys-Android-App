@@ -1,11 +1,11 @@
 package com.app.barsys.fragments
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -18,15 +18,20 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
 
 class CreateFragment : Fragment() {
-    private lateinit var like_img: ImageView
+
     private lateinit var liqourButtonTv: TextView
     private lateinit var mixerButtonTv: TextView
     private lateinit var selectionTextTv: TextView
     private lateinit var itemCountTv: TextView
     private lateinit var addItemLayout: RelativeLayout
     private lateinit var singleItemSelectRv: RecyclerView
-    var isLike = false
-    var isLiquorSelect = true
+    lateinit var bottomViewRelativeLayout: RelativeLayout
+    private var isLiquorSelect = true
+    private lateinit var bottomSheetFragment: CustomBottomSheetDialogFragment
+    private var currentTime = 0L
+    private lateinit var readyAdapter : SelectedLiquorAndMixerAdapter
+    private var itemList = ArrayList<LiquorAndMixerItemModel>()
+
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return inflater.inflate(R.layout.fragment_create, container, false)
     }
@@ -38,37 +43,22 @@ class CreateFragment : Fragment() {
     }
 
     private fun setData() {
-        val itemList = ArrayList<LiquorAndMixerItemModel>()
-        itemList.add(LiquorAndMixerItemModel("Patron XO Cafe Liqueur", "", false, "", 0.50))
-        val readyAdapter = SelectedLiquorAndMixerAdapter(itemList, requireActivity())
-        val layoutManager =
-            LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+        readyAdapter = SelectedLiquorAndMixerAdapter(itemList, requireActivity())
         itemCountTv.text = "(" + itemList.size + ")"
-        singleItemSelectRv.setLayoutManager(layoutManager)
-
-        singleItemSelectRv.setAdapter(readyAdapter)
-        singleItemSelectRv.setOnFlingListener(null)
-
+        singleItemSelectRv.layoutManager = LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+        singleItemSelectRv.adapter = readyAdapter
+        singleItemSelectRv.onFlingListener = null
     }
 
     private fun init(view: View) {
-        like_img = view.findViewById(R.id.like_img)
         liqourButtonTv = view.findViewById(R.id.liqourButtonTv)
         mixerButtonTv = view.findViewById(R.id.mixerButtonTv)
         addItemLayout = view.findViewById(R.id.addItemLayout)
         selectionTextTv = view.findViewById(R.id.selectionTextTv)
         itemCountTv = view.findViewById(R.id.itemCountTv)
         singleItemSelectRv = view.findViewById(R.id.singleItemSelectRv)
+        bottomViewRelativeLayout = view.findViewById(R.id.bottomViewRelativeLayout)
 
-
-        like_img.setOnClickListener {
-            isLike = !isLike
-            if (isLike) {
-                like_img.setImageResource(R.drawable.heart_create_red)
-            } else {
-                like_img.setImageResource(R.drawable.heart_create)
-            }
-        }
         liqourButtonTv.setOnClickListener {
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
 
@@ -76,6 +66,7 @@ class CreateFragment : Fragment() {
             isLiquorSelect = true
             selectionTextTv.text = "Add Liquor"
         }
+
         mixerButtonTv.setOnClickListener {
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
 
@@ -83,22 +74,35 @@ class CreateFragment : Fragment() {
             isLiquorSelect = false
             selectionTextTv.text = "Add Mixer"
         }
+
         addItemLayout.setOnClickListener {
             val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
             intent.putExtra("isLiquorSelect", isLiquorSelect)
-            startActivity(intent)
+            startActivityForResult(intent, 111)
+        }
+
+        bottomViewRelativeLayout.setOnTouchListener { view, motionEvent ->
+
+            if((currentTime + 3000) < System.currentTimeMillis()){
+                currentTime = System.currentTimeMillis()
+
+                bottomViewRelativeLayout.visibility = View.GONE
+                bottomSheetFragment = CustomBottomSheetDialogFragment(this)
+                bottomSheetFragment.show(requireFragmentManager(), bottomSheetFragment.tag)
+                return@setOnTouchListener true
+            }
+            return@setOnTouchListener false
         }
     }
 
-    override fun setMenuVisibility(menuVisible: Boolean) {
-        super.setMenuVisibility(menuVisible)
-        val bottomSheetFragment = CustomBottomSheetDialogFragment()
-
-        if (menuVisible) {
-            bottomSheetFragment.show(requireFragmentManager(), bottomSheetFragment.tag)
-        } else {
-            //bottomSheetFragment.dismiss()
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            if (isLiquorSelect) {
+                var item : LiquorAndMixerItemModel = data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                itemList.add(LiquorAndMixerItemModel(item.title, "", false, "", item.qty))
+            }
         }
     }
-
 }

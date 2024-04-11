@@ -1,11 +1,9 @@
 package com.app.barsys.activities
 
-import android.content.res.ColorStateList
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.RelativeLayout
@@ -13,28 +11,30 @@ import android.widget.TextView
 import com.app.barsys.R
 
 class NewPaymentMethodActivity : AppCompatActivity() {
-    lateinit var back_img: ImageView
-    lateinit var cardDetailsLayout: RelativeLayout
-    lateinit var expireDateET: EditText
-    lateinit var homeTv: TextView
-    lateinit var businessTv: TextView
-    lateinit var personalTv: TextView
+
+    private lateinit var backImg: ImageView
+    private lateinit var cardDetailsLayout: RelativeLayout
+    private lateinit var expireDateET: EditText
+    private lateinit var homeTv: TextView
+    private lateinit var businessTv: TextView
+    private lateinit var personalTv: TextView
     private var isDeleting: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_new_payment_method)
+
         init()
     }
 
     private fun init() {
-        back_img = findViewById(R.id.back_img)
+        backImg = findViewById(R.id.back_img)
         cardDetailsLayout = findViewById(R.id.cardDetailsLayout)
         expireDateET = findViewById(R.id.expireDateET)
         homeTv = findViewById(R.id.homeTv)
         businessTv = findViewById(R.id.businessTv)
         personalTv = findViewById(R.id.personalTv)
-        back_img.setOnClickListener { finish() }
+        backImg.setOnClickListener { finish() }
         homeTv.setOnClickListener {
             homeTv.setTextColor(resources.getColor(R.color.black))
             homeTv.background =
@@ -72,7 +72,6 @@ class NewPaymentMethodActivity : AppCompatActivity() {
 
         }
 
-
         expireDateET.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
                 isDeleting = count > after
@@ -88,5 +87,4 @@ class NewPaymentMethodActivity : AppCompatActivity() {
             }
         })
     }
-
 }

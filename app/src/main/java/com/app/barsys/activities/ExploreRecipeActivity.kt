@@ -11,38 +11,41 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.ExploreRecipeDetailsAdapter
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.UserRecipeModel
 
 class ExploreRecipeActivity : AppCompatActivity() {
-    lateinit var back_img: ImageView
-    lateinit var optionlayoutOne: RelativeLayout
-    lateinit var optionlayoutTwo: RelativeLayout
-    lateinit var optionlayoutThree: RelativeLayout
-    lateinit var optionlayoutFour: RelativeLayout
-    lateinit var optionlayoutFive: RelativeLayout
-    lateinit var optionlayoutSix: RelativeLayout
-    lateinit var recyclerViewOne: RecyclerView
-    lateinit var recyclerViewTwo: RecyclerView
-    lateinit var recyclerViewThree: RecyclerView
-    lateinit var recyclerViewFour: RecyclerView
-    lateinit var recyclerViewFive: RecyclerView
-    lateinit var recyclerViewSix: RecyclerView
-    lateinit var layout1: View
-    lateinit var layout2: View
-    lateinit var layout3: View
-    lateinit var layout4: View
-    lateinit var layout5: View
-    lateinit var layout6: View
-    lateinit var layoutTitleTextOne: TextView
-    lateinit var layoutTitleTextTwo: TextView
-    lateinit var layoutTitleTextThree: TextView
-    lateinit var layoutTitleTextFour: TextView
-    lateinit var layoutTitleTextFive: TextView
-    lateinit var layoutTitleTextSix: TextView
-    lateinit var like_img: ImageView
-    var isLike = false
+
+    private lateinit var back_img: ImageView
+    private lateinit var optionlayoutOne: RelativeLayout
+    private lateinit var optionlayoutTwo: RelativeLayout
+    private lateinit var optionlayoutThree: RelativeLayout
+    private lateinit var optionlayoutFour: RelativeLayout
+    private lateinit var optionlayoutFive: RelativeLayout
+    private lateinit var optionlayoutSix: RelativeLayout
+    private lateinit var recyclerViewOne: RecyclerView
+    private lateinit var recyclerViewTwo: RecyclerView
+    private lateinit var recyclerViewThree: RecyclerView
+    private lateinit var recyclerViewFour: RecyclerView
+    private lateinit var recyclerViewFive: RecyclerView
+    private lateinit var recyclerViewSix: RecyclerView
+    private lateinit var layout1: View
+    private lateinit var layout2: View
+    private lateinit var layout3: View
+    private lateinit var layout4: View
+    private lateinit var layout5: View
+    private lateinit var layout6: View
+    private lateinit var layoutTitleTextOne: TextView
+    private lateinit var layoutTitleTextTwo: TextView
+    private lateinit var layoutTitleTextThree: TextView
+    private lateinit var layoutTitleTextFour: TextView
+    private lateinit var layoutTitleTextFive: TextView
+    private lateinit var layoutTitleTextSix: TextView
+    private lateinit var likeImg: ImageView
+    private var isLike = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_explore_recipe)
+
         init()
         setWeeklyCocktail()
         setCocktailOfTheMonth()
@@ -54,43 +57,7 @@ class ExploreRecipeActivity : AppCompatActivity() {
 
     private fun setWeeklyCocktail() {
         layoutTitleTextOne.text = "Weekly Cocktail"
-        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
+        val weeklyCocktailsList: ArrayList<UserRecipeModel> = ArrayList()
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
@@ -100,245 +67,60 @@ class ExploreRecipeActivity : AppCompatActivity() {
 
     private fun setSeasonalCocktail() {
         layoutTitleTextThree.text = "Seasonal Cocktail"
-        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
+        val weeklyCocktailsList: ArrayList<UserRecipeModel> = ArrayList()
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
-        recyclerViewThree.setLayoutManager(layoutManager)
-        recyclerViewThree.setAdapter(readyAdapter)
+        recyclerViewThree.layoutManager = layoutManager
+        recyclerViewThree.adapter = readyAdapter
     }
 
     private fun setBars() {
         layoutTitleTextFour.text = "Bars"
-        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        val weeklyCocktailsList: ArrayList<UserRecipeModel> = ArrayList()
 
         val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
-        recyclerViewFour.setLayoutManager(layoutManager)
-        recyclerViewFour.setAdapter(readyAdapter)
+        recyclerViewFour.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        recyclerViewFour.adapter = readyAdapter
     }
 
     private fun setBrands() {
         layoutTitleTextFive.text = "Brands"
-        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        val weeklyCocktailsList: ArrayList<UserRecipeModel> = ArrayList()
 
         val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
-        recyclerViewFive.setLayoutManager(layoutManager)
-        recyclerViewFive.setAdapter(readyAdapter)
+        recyclerViewFive.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        recyclerViewFive.adapter = readyAdapter
     }
 
     private fun setMixologists() {
         layoutTitleTextSix.text = "Mixologists"
-        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        val weeklyCocktailsList: ArrayList<UserRecipeModel> = ArrayList()
 
         val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
-        recyclerViewSix.setLayoutManager(layoutManager)
-        recyclerViewSix.setAdapter(readyAdapter)
+        recyclerViewSix.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        recyclerViewSix.adapter = readyAdapter
     }
 
     private fun setCocktailOfTheMonth() {
         layoutTitleTextTwo.text = "Cocktail of the Month"
-        var weeklyCocktailsList: ArrayList<BlogPostModel> = ArrayList()
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        weeklyCocktailsList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        val weeklyCocktailsList: ArrayList<UserRecipeModel> = ArrayList()
 
         val readyAdapter = ExploreRecipeDetailsAdapter(weeklyCocktailsList, this)
-        recyclerViewTwo.setLayoutManager(layoutManager)
-        recyclerViewTwo.setAdapter(readyAdapter)
-        recyclerViewTwo.setOnFlingListener(null)
+        recyclerViewTwo.layoutManager = LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
+        recyclerViewTwo.adapter = readyAdapter
+        recyclerViewTwo.onFlingListener = null
     }
 
     private fun init() {
         back_img = findViewById(R.id.back_img)
-        like_img = findViewById(R.id.like_img)
+        likeImg = findViewById(R.id.like_img)
         layout1 = findViewById(R.id.layout1)
         layout2 = findViewById(R.id.layout2)
         layout3 = findViewById(R.id.layout3)
         layout4 = findViewById(R.id.layout4)
         layout5 = findViewById(R.id.layout5)
         layout6 = findViewById(R.id.layout6)
-        like_img = findViewById(R.id.like_img)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionlayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionlayoutThree = layout3.findViewById(R.id.optionlayout)
@@ -359,14 +141,14 @@ class ExploreRecipeActivity : AppCompatActivity() {
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
 
         back_img.setOnClickListener { finish() }
-        like_img.setOnClickListener {
+
+        likeImg.setOnClickListener {
             isLike = !isLike
             if (isLike) {
-                like_img.setImageResource(R.drawable.heart_create_red)
+                likeImg.setImageResource(R.drawable.heart_create_red)
             } else {
-                like_img.setImageResource(R.drawable.heart_create)
+                likeImg.setImageResource(R.drawable.heart_create)
             }
         }
     }
-
 }

@@ -17,7 +17,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content">
 
             <RelativeLayout
                 android:id="@+id/topLayout"
@@ -135,44 +135,7 @@
                 android:layout_marginBottom="80dp"
                 android:orientation="horizontal"
                 android:visibility="gone"
-                android:weightSum="4">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/view1"
-                    android:layout_width="0dp"
-                    android:layout_height="3dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="12dp" />
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/view2"
-                    android:layout_width="0dp"
-                    android:layout_height="3dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="12dp" />
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/view3"
-                    android:layout_width="0dp"
-                    android:layout_height="3dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="12dp" />
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/view4"
-                    android:layout_width="0dp"
-                    android:layout_height="3dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    app:cardBackgroundColor="@color/white"
-                    app:cardCornerRadius="12dp" />
-
-            </LinearLayout>
+                android:weightSum="4"/>
         </RelativeLayout>
     </ScrollView>
 

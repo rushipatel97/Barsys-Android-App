@@ -4,32 +4,35 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Config.hideKeyboard
+import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
+import java.util.Locale
 
 class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
 
-    lateinit var bottomLayout: RelativeLayout
+    private lateinit var bottomLayout: RelativeLayout
+    private var isFromLogin = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dobactivity)
 
+        isFromLogin = intent.getBooleanExtra("isFromLogin", false)
+
         bottomLayout = findViewById(R.id.bottomLayout)
         val backImageView: ImageView = findViewById(R.id.back_btn)
-        backImageView.setOnClickListener { v: View? -> finish() }
         val editText1: EditTextBackEvent = findViewById(R.id.editText1)
         val editText2: EditTextBackEvent = findViewById(R.id.editText2)
         val editText3: EditTextBackEvent = findViewById(R.id.editText3)
@@ -48,6 +51,8 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
         textWatcher(editText6, editText7, editText5)
         textWatcher(editText7, editText8, editText6)
         textWatcher(editText8, editText8, editText7)
+
+        backImageView.setOnClickListener { finish() }
 
         continueTv.setOnClickListener {
             hideKeyboard(this)
@@ -101,13 +106,19 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
             }
 
             val intent = Intent(this, LoginActivity::class.java)
+            intent.putExtra("isFromLogin", isFromLogin)
+            if (!isFromLogin) {
+                val userModel = UserModel("", "", "", 0,0)
+                userModel.dateOfBirth = finalStr
+                intent.putExtra("userModel", userModel)
+            }
             startActivity(intent)
         }
     }
 
     private fun getAge(dobString: String): Int {
         var date: Date? = null
-        val sdf = SimpleDateFormat("dd/MM/yyyy")
+        val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
         try {
             date = sdf.parse(dobString)
         } catch (e: ParseException) {
@@ -134,14 +145,12 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
         previousEditText: EditTextBackEvent
     ) {
         editText.setOnEditTextImeBackListener(this)
-        editText.setOnFocusChangeListener { v, hasFocus ->
+        editText.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
-                bottomLayout.setMinimumHeight(
-                    Commons().dpToPx(370, this))
+                bottomLayout.minimumHeight = Commons().dpToPx(370, this)
                 bottomLayout.requestLayout()
             } else {
-                bottomLayout.setMinimumHeight(
-                    Commons().dpToPx(270, this))
+                bottomLayout.minimumHeight = Commons().dpToPx(270, this)
                 bottomLayout.requestLayout()
             }
         }

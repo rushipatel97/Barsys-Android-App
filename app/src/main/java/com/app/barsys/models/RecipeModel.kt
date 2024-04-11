@@ -114,15 +114,15 @@ class RecipeModel : Parcelable {
 
     @Ignore
     var curatedIngredientsBaseModels: ArrayList<CuratedIngredientsBaseModel> =
-        ArrayList<CuratedIngredientsBaseModel>()
+        ArrayList()
 
     @Ignore
     var curatedIngredientsGarnishModels: ArrayList<CuratedIngredientsGarnishModel> =
-        ArrayList<CuratedIngredientsGarnishModel>()
+        ArrayList()
 
     @Ignore
     var curatedMixersBaseModels: ArrayList<CuratedMixersBaseModel> =
-        ArrayList<CuratedMixersBaseModel>()
+        ArrayList()
 
     @Ignore
     var isFromCreate = 0
@@ -130,8 +130,6 @@ class RecipeModel : Parcelable {
     @Ignore
     var isCustom = 0
 
-    @Ignore
-    lateinit var userRecipeModel: UserRecipeModel
     fun decodeJson(jsonObject: JsonObject?) {
         id = Config.getJsonInt(jsonObject, "id")
         name = Config.getJsonString(jsonObject, "name")
@@ -226,7 +224,6 @@ class RecipeModel : Parcelable {
         dest.writeTypedList(curatedMixersBaseModels)
         dest.writeInt(isFromCreate)
         dest.writeInt(isCustom)
-        dest.writeParcelable(userRecipeModel, flags)
     }
 
     fun readFromParcel(source: Parcel) {
@@ -272,7 +269,6 @@ class RecipeModel : Parcelable {
             source.createTypedArrayList<CuratedMixersBaseModel>(CuratedMixersBaseModel.CREATOR)!!
         isFromCreate = source.readInt()
         isCustom = source.readInt()
-        userRecipeModel = source.readParcelable(UserRecipeModel::class.java.getClassLoader())!!
     }
 
     protected constructor(`in`: Parcel) {
@@ -316,7 +312,6 @@ class RecipeModel : Parcelable {
             `in`.createTypedArrayList<CuratedMixersBaseModel>(CuratedMixersBaseModel.CREATOR)!!
         isFromCreate = `in`.readInt()
         isCustom = `in`.readInt()
-        userRecipeModel = `in`.readParcelable(UserRecipeModel::class.java.getClassLoader())!!
     }
 
     companion object CREATOR : Parcelable.Creator<RecipeModel> {

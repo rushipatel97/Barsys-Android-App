@@ -1,9 +1,7 @@
 package com.app.barsys.adapter
 
 import android.app.Activity
-import android.app.Activity.RESULT_OK
 import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,13 +9,21 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.google.gson.Gson
+import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants.AddUserInventoryBaseGetApiCall
+import com.app.barsys.utils.Constants.AddUserInventoryMixerGetApiCall
+import com.app.barsys.utils.Constants.userId
 
 
 class AddLiquorMixerInventoryAdapter(
     private val itemList: List<LiquorAndMixerItemModel>?,
-    private val mContext: Context
+    private val mContext: Context,
+    private val isLiquorInventorySelect: Boolean
 ) :
     RecyclerView.Adapter<AddLiquorMixerInventoryAdapter.AddLiquorMixerInventoryViewHolder>() {
     var adapterCallback: AdapterCallback? = null
@@ -57,9 +63,46 @@ class AddLiquorMixerInventoryAdapter(
         holder.subTitle.text = item.subTitle
 
         holder.itemLayout.setOnClickListener {
-            adapterCallback?.onResultSelected(Activity.RESULT_OK, item)
-        }
+            //adapterCallback?.onResultSelected(Activity.RESULT_OK, item)
 
+            if (!isLiquorInventorySelect) {
+                val brand: Int = AppDatabase.getDatabase(mContext)?.searchMappingDao()
+                    ?.getMixerBrandId(item.id)!!
+                val userInventoryMixerModel = UserInventoryMixerModel(
+                    0,
+                    1,
+                    0,
+                    brand,
+                    0,
+                    getPrefInt(userId),
+                    item.id,
+                    "0",
+                    750,
+                    750,
+                    ""
+                )
+                (mContext as BaseActivity).addUserInventoryMixer(
+                    mContext,
+                    userInventoryMixerModel,
+                    AddUserInventoryMixerGetApiCall
+                )
+            } else {
+                val userInventoryBaseModel = UserInventoryBaseModel(
+                    0,
+                    1,
+                    0,
+                    item.brandId,
+                    0,
+                    getPrefInt(userId),
+                    item.id,
+                    "0",
+                    750,
+                    750,
+                    ""
+                )
+                (mContext as BaseActivity).addUserInventoryBase(mContext, userInventoryBaseModel, AddUserInventoryBaseGetApiCall)
+            }
+        }
     }
 
     override fun getItemCount(): Int {

@@ -1,21 +1,29 @@
 package com.app.barsys.activities
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.RecipeModel
 
-class PouringCompleteActivity : AppCompatActivity() {
+class PouringCompleteActivity : BaseActivity() {
 
     private lateinit var closeImg: ImageView
     private lateinit var nextTv: TextView
     private lateinit var skipTv: TextView
+    private lateinit var recipeModel : RecipeModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_complete)
+
+        activity = this
+
+        recipeModel = intent.getParcelableExtra("recipeModel")!!
+
         init()
     }
 
@@ -23,17 +31,38 @@ class PouringCompleteActivity : AppCompatActivity() {
         closeImg = findViewById(R.id.close_img)
         nextTv = findViewById(R.id.next_tv)
         skipTv = findViewById(R.id.skip_tv)
+        val cocktailsName: TextView = findViewById(R.id.cocktails_name_tv)
+
+        cocktailsName.text = recipeModel.name
 
         closeImg.setOnClickListener { finish() }
 
+        var isAdditionalIngredient = false
+
+        for (additional in recipeModel.curatedIngredientsGarnishModels){
+            if (additional.requiredExtra == 1){
+                isAdditionalIngredient = true
+                break
+            }
+        }
+
+        if (!isAdditionalIngredient){
+            nextTv.visibility = View.GONE
+            skipTv.text = "Next"
+        }
+
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
+            intent.putExtra("recipeModel", recipeModel)
             startActivity(intent)
+            finish()
         }
 
         skipTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
+            intent.putExtra("recipeModel", recipeModel)
             startActivity(intent)
+            finish()
         }
     }
 }

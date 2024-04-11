@@ -11,9 +11,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddAddressActivity
-import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.models.BlogPostModel
-import com.makeramen.roundedimageview.RoundedImageView
 
 class SavedAddressAdapter(
     private val addressList: ArrayList<BlogPostModel>,

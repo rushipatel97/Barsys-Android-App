@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/mixlist_details_bg">
@@ -24,30 +23,6 @@
             android:layout_marginStart="10dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/left_arrow" />
-
-
-        <ImageView
-            android:id="@+id/like_img"
-            android:layout_width="24dp"
-            android:layout_height="21dp"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="15dp"
-            android:layout_toStartOf="@+id/user_img"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/heart_create" />
-
-
-        <ImageView
-            android:id="@+id/user_img"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="20dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/user_create"
-            android:tint="@color/white"
-            app:tint="@color/white" />
     </RelativeLayout>
 
     <RelativeLayout

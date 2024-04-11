@@ -1,0 +1,45 @@
+package com.app.barsys.dao;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+import com.app.barsys.database.UserPlayListsTable;
+
+import java.util.List;
+
+
+@Dao
+public interface UserPlaylistDao {
+    @Query("SELECT * FROM user_playlists where playListId = :playListId")
+    List<UserPlayListsTable> getAll(int playListId);
+
+    @Query("SELECT * FROM user_playlists where fkUserId = :userId")
+    List<UserPlayListsTable> getAllRecipe(int userId);
+
+    @Query("SELECT COUNT(*) FROM user_playlists")
+    int getCount();
+
+    @Query("SELECT name FROM user_playlists where playListId = :playListId")
+    String getName(int playListId);
+
+    @Insert
+    void insert(UserPlayListsTable recipeModel);
+
+    @Insert
+    void insertAll(List<UserPlayListsTable> playListsTable);
+
+    @Query("DELETE FROM user_playlists")
+    void deleteAll();
+
+    @Query("Delete FROM user_playlists where playListId = :playListId")
+    void delete(int playListId);
+
+    @Delete
+    void delete(UserPlayListsTable playListsTable);
+
+    @Update
+    void update(UserPlayListsTable playListsTable);
+}

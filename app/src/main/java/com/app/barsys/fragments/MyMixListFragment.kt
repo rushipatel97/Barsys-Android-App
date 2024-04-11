@@ -1,18 +1,23 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.AllMixListAdapter
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.adapter.MyMixListAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants.userId
 
 class MyMixListFragment : Fragment() {
-    lateinit var myMixListRv: RecyclerView
+
+    private lateinit var myMixListRv: RecyclerView
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -23,64 +28,19 @@ class MyMixListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         init(view)
         setData()
     }
 
     private fun setData() {
-        var allMixList: ArrayList<BlogPostModel> = ArrayList()
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_1,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_2,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_3,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_4,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
+        val userPlayListsTables = AppDatabase.getDatabase(requireActivity())?.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
 
-        val readyAdapter = AllMixListAdapter(allMixList, requireContext())
+        val readyAdapter = MyMixListAdapter(userPlayListsTables, requireContext())
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-        myMixListRv.setLayoutManager(layoutManager)
-
-        myMixListRv.setAdapter(readyAdapter)
-        myMixListRv.setOnFlingListener(null)
+        myMixListRv.layoutManager = layoutManager
+        myMixListRv.adapter = readyAdapter
+        myMixListRv.onFlingListener = null
     }
 
     private fun init(view: View) {

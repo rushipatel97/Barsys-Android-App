@@ -1,6 +1,7 @@
 package com.app.barsys.bluetooth;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -20,6 +21,7 @@ public class AvailableMachineAdapter extends RecyclerView.Adapter<AvailableMachi
     private final BLservice bLservice;
     private final Activity activity;
     private final AvailableMachinesDialog availableMachinesDialog;
+    public Dialog dialog = null;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -31,8 +33,8 @@ public class AvailableMachineAdapter extends RecyclerView.Adapter<AvailableMachi
         }
     }
 
-    AvailableMachineAdapter(ArrayList<BLEdevice> list, BLservice bLservice,
-                            Activity activity, AvailableMachinesDialog availableMachinesDialog) {
+    public AvailableMachineAdapter(ArrayList<BLEdevice> list, BLservice bLservice,
+                                   Activity activity, AvailableMachinesDialog availableMachinesDialog) {
         this.list = list;
         this.bLservice = bLservice;
         this.activity = activity;
@@ -62,11 +64,17 @@ public class AvailableMachineAdapter extends RecyclerView.Adapter<AvailableMachi
             if (bLservice.btConnect && list.get(holder.getAbsoluteAdapterPosition()).bluetoothDevice.getAddress().equals(Interchange.getMachineNumberConnected())) {
                 bLservice.disconnectble(activity);
             } else {
-                bLservice.deviceFinal = list.get(holder.getAbsoluteAdapterPosition()).bluetoothDevice;
+                BLservice.deviceFinal = list.get(holder.getAbsoluteAdapterPosition()).bluetoothDevice;
                 bLservice.connectToDevice(list.get(holder.getAbsoluteAdapterPosition()).bluetoothDevice, activity);
             }
 
-            availableMachinesDialog.dismiss();
+            if (availableMachinesDialog != null) {
+                availableMachinesDialog.dismiss();
+            }
+
+            if (dialog != null) {
+                dialog.dismiss();
+            }
         });
     }
 

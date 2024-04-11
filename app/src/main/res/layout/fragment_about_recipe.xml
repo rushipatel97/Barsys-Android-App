@@ -65,7 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:layout_below="@+id/description_tv"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="20dp"
                 android:background="@color/white" />
 
             <LinearLayout
@@ -89,6 +89,7 @@
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/iceTextView"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -123,6 +124,7 @@
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/glassTextView"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -157,6 +159,7 @@
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/garnishTextView"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -182,7 +185,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    android:layout_gravity="top"
                     android:layout_weight="0.2"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0"
@@ -192,6 +195,7 @@
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/extraTextView"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
@@ -199,7 +203,7 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:letterSpacing="0.01"
                     android:lineSpacingExtra="6dp"
-                    android:text="1 tsp mint liqueur"
+                    android:text="1 tsp mint liqueur "
                     android:textColor="@color/white"
                     android:textSize="14dp" />
 

@@ -11,9 +11,11 @@ class DobFailActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dob_fail)
+
         val backImageView: ImageView = findViewById(R.id.back_btn)
-        val back_home_btn: TextView = findViewById(R.id.back_home_btn)
+        val backHomeBtn: TextView = findViewById(R.id.back_home_btn)
+
         backImageView.setOnClickListener { v: View? -> finish() }
-        back_home_btn.setOnClickListener { v: View? -> finish() }
+        backHomeBtn.setOnClickListener { v: View? -> finish() }
     }
 }

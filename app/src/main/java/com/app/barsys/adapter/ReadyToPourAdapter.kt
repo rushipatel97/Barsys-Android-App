@@ -1,6 +1,8 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
+import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,11 +10,17 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.LikeUnlikeModel
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config.Companion.setLikeDislike
+import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
+import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 class ReadyToPourAdapter(
-    private val readyToPourList: ArrayList<BlogPostModel>,
+    private val readyToPourList: List<RecipeModel?>,
     private val mContext: Context
 ) :
     RecyclerView.Adapter<ReadyToPourAdapter.ReadyToPourViewHolder>() {
@@ -32,12 +40,37 @@ class ReadyToPourAdapter(
     }
 
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
-        val readyToPour = readyToPourList[position]
-        holder.readyToPourIv.setImageResource(readyToPour.imageUrl)
-        holder.readyToPourTitleTv.text = readyToPour.title
-        holder.infoTv.text = readyToPour.subTitle
-        holder.countTv.text = "(" + readyToPour.readTime + ")"
+        val readyToPour = readyToPourList[position]!!
 
+        Glide.with(mContext).load(readyToPour.image).into(holder.readyToPourIv)
+        holder.readyToPourTitleTv.text = readyToPour.name
+        holder.infoTv.text = Html.fromHtml(readyToPour.description)
+        holder.countTv.text = "(" + readyToPour.makecount + ")"
+        setLikeDislike(readyToPour.likedByYou, holder.likeIv)
+
+        holder.likeIv.setOnClickListener {
+            val likeUnlikeModel: LikeUnlikeModel
+            if (readyToPour.likedByYou == 1) {
+                readyToPour.likedByYou = 0
+                likeUnlikeModel = LikeUnlikeModel(readyToPour.id, 0, readyToPour.likedByYou)
+            } else {
+                readyToPour.likedByYou = 1
+                likeUnlikeModel = LikeUnlikeModel(readyToPour.id, 0, readyToPour.likedByYou)
+            }
+
+            (mContext as BaseActivity).likeUnlike(
+                mContext,
+                likeUnlikeModel,
+                PostUserFavoritesApiCall
+            )
+            setLikeDislike(readyToPour.likedByYou, holder.likeIv)
+        }
+
+        holder.itemView.setOnClickListener {
+            val intent = Intent(mContext, RecipeActivity::class.java)
+            intent.putExtra("recipeId", readyToPour.id)
+            mContext.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int {

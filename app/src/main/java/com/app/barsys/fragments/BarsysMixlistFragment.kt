@@ -9,6 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AllMixListAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
 
 
@@ -29,59 +31,14 @@ class BarsysMixlistFragment : Fragment() {
     }
 
     private fun setData() {
-        var allMixList: ArrayList<BlogPostModel> = ArrayList()
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_1,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_2,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_3,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_img_4,
-                "Lorem ipsum dolor",
-                "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod",
-                false,
-                "3"
-            )
-        )
+        val playListCategoryModels: List<PlayListsTable> =
+            AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all!!
 
-        val readyAdapter = AllMixListAdapter(allMixList, requireContext())
+        val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-        barsysMixListRv.setLayoutManager(layoutManager)
-
-        barsysMixListRv.setAdapter(readyAdapter)
-        barsysMixListRv.setOnFlingListener(null)
+        barsysMixListRv.layoutManager = layoutManager
+        barsysMixListRv.adapter = readyAdapter
+        barsysMixListRv.onFlingListener = null
     }
 
     private fun init(view: View) {

@@ -32,6 +32,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 
+import com.app.barsys.activities.HomeActivity;
+import com.app.barsys.activities.PouringActivity;
+import com.app.barsys.application.BarsysApplication;
 import com.app.barsys.utils.MyProgressDialog;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
 import com.app.barsys.otamodule.app.DataListener;
@@ -153,9 +156,12 @@ public class BLservice implements DataListener {
                             connectToDevice(list.get(0).bluetoothDevice, activity);
                         } else {
                             if (hashMap.size() > 1) {
-                                AvailableMachinesDialog availableMachinesDialog = new AvailableMachinesDialog(hashMap, activity, BLservice.this, activity);
+                                /*AvailableMachinesDialog availableMachinesDialog = new AvailableMachinesDialog(hashMap, activity, BLservice.this, activity);
                                 availableMachinesDialog.setCancelable(false);
-                                availableMachinesDialog.show(activity.getFragmentManager(), "");
+                                availableMachinesDialog.show(activity.getFragmentManager(), "");*/
+                                if (activity instanceof HomeActivity){
+                                    ((HomeActivity)activity).openDialog2(hashMap);
+                                }
                             } else {
                                 activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
 
@@ -205,15 +211,9 @@ public class BLservice implements DataListener {
 
         //bluetoothadapter.getRemoteDevice(deviceFinal.getAddress()).createBond();
 
-        /*if (!activity.isDestroyed() && activity instanceof MakeDrinkActivity) {
-            ((MakeDrinkActivity) activity).sendCommand("Bluetooth");
-        } else if (!activity.isDestroyed() && activity instanceof HomeScreenNew) {
-            ((HomeScreenNew) activity).sendCommand("Bluetooth");
-        } else if (!activity.isDestroyed() && activity instanceof DrinkDetailsScreen) {
-            ((DrinkDetailsScreen) activity).sendCommand("Bluetooth");
-        } else if (!activity.isDestroyed() && activity instanceof CreateScreen) {
-            ((CreateScreen) activity).sendCommand("Bluetooth");
-        }*/
+        if (!activity.isDestroyed() && activity instanceof PouringActivity) {
+            ((PouringActivity) activity).sendCommand("Bluetooth");
+        }
 
         Intent intent = new Intent();
         intent.setAction("barsys.coaster.connected");
@@ -284,15 +284,9 @@ public class BLservice implements DataListener {
                             e.printStackTrace();
                         }
 
-                        /*if (activity != null && !activity.isDestroyed() && activity instanceof MakeDrinkActivity) {
-                            ((MakeDrinkActivity) activity).sendCommand("BluetoothDisconnect");
-                        } else if (activity != null && !activity.isDestroyed() && activity instanceof HomeScreenNew) {
-                            ((HomeScreenNew) activity).sendCommand("BluetoothDisconnect");
-                        } else if (activity != null && !activity.isDestroyed() && activity instanceof DrinkDetailsScreen) {
-                            ((DrinkDetailsScreen) activity).sendCommand("BluetoothDisconnect");
-                        } else if (activity != null && !activity.isDestroyed() && activity instanceof CreateScreen) {
-                            ((CreateScreen) activity).sendCommand("BluetoothDisconnect");
-                        }*/
+                        if (activity != null && !activity.isDestroyed() && activity instanceof PouringActivity) {
+                            ((PouringActivity) activity).sendCommand("BluetoothDisconnect");
+                        }
                     });
 
                     Interchange.setMachineNumberConnected(null);
@@ -406,9 +400,13 @@ public class BLservice implements DataListener {
             /*String[] responseByteArray = reponsebuilder.toString().trim().split(",");
             String[] responseStringArray = message.split(",");*/
 
-            /*if (activity instanceof MakeDrinkActivity) {
-                ((MakeDrinkActivity) activity).setReadData(message);
-            }*/
+            if (message.equalsIgnoreCase("200,401")){
+                BarsysApplication.drinkStarted = false;
+            }
+
+            if (activity instanceof PouringActivity) {
+                ((PouringActivity) activity).setReadData(message);
+            }
             Log.d(BarsysTAG, message);
         }
 
@@ -516,10 +514,10 @@ public class BLservice implements DataListener {
     @Override
     public void onDataReceived(@NonNull Data data) {
         final byte[] rawValues = data.getValue();
-        String message = "";
+        /*String message = "";
         if (rawValues != null) {
             message = convert(rawValues).replaceAll("([\\r\\n\\t])", "");
-        }
+        }*/
 
         StringBuilder reponsebuilder = new StringBuilder();
         if (rawValues != null) {
@@ -608,6 +606,7 @@ public class BLservice implements DataListener {
     private Boolean sendData(byte[] data) {
         // Send data implementation
          if (bleManager != null) {
+             BarsysApplication.drinkStarted = true;
             return ((LEManager)bleManager).writeBytes(fastMode, data);
         } else {
             return false;

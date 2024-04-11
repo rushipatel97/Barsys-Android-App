@@ -1,20 +1,23 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.MixListDetailsAdapter
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config
 
 class MixListDetailsActivity : AppCompatActivity() {
-    lateinit var back_img: ImageView
-    lateinit var titleTv: TextView
-    lateinit var mixListDetailsRv: RecyclerView
+
+    private lateinit var backImg: ImageView
+    private lateinit var titleTv: TextView
+    private lateinit var mixListDetailsRv: RecyclerView
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mix_list_details)
@@ -23,76 +26,35 @@ class MixListDetailsActivity : AppCompatActivity() {
     }
 
     private fun setData() {
-        var allMixList: ArrayList<BlogPostModel> = ArrayList()
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_details_bg_1,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_details_bg_2,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_details_bg_1,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_details_bg_2,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_details_bg_1,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        allMixList.add(
-            BlogPostModel(
-                R.drawable.mixlist_details_bg_2,
-                "Lorem ipsum dolor",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
+        val playListId = intent.getIntExtra("playListId", 0)
+        val recipeIds = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId)
 
+        titleTv.text = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId)
 
-        val readyAdapter = MixListDetailsAdapter(allMixList, this)
+        val recipeModels: ArrayList<RecipeModel> = ArrayList()
+        if (recipeIds != null) {
+            for (rIds in recipeIds) {
+                AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(rIds.fkRecipeDisp)?.let {
+                    recipeModels.add(
+                        it
+                    )
+                }
+            }
+        }
+
+        val readyAdapter = MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        mixListDetailsRv.setLayoutManager(layoutManager)
-
-        mixListDetailsRv.setAdapter(readyAdapter)
-        mixListDetailsRv.setOnFlingListener(null)
+        mixListDetailsRv.layoutManager = layoutManager
+        mixListDetailsRv.adapter = readyAdapter
+        mixListDetailsRv.onFlingListener = null
     }
 
     private fun init() {
-        back_img = findViewById(R.id.back_img)
+        backImg = findViewById(R.id.back_img)
         titleTv = findViewById(R.id.titleTv)
         mixListDetailsRv = findViewById(R.id.mixListDetailsRv)
-        back_img.setOnClickListener {
+
+        backImg.setOnClickListener {
             finish()
         }
     }

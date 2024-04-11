@@ -273,10 +273,117 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/garnishLayout"
+                android:id="@+id/additionalGarnishLayout"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
                 android:layout_below="@+id/mixerItemLayout"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/capsule_shape_gray_fill_round_corner_12">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="20dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0.01"
+                    android:text="Additional Ingredient"
+                    android:textColor="@color/white"
+                    android:textSize="16dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp"
+                    android:layout_toStartOf="@id/addtionakItemCountTv"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="0"
+                    android:textColor="@color/text_color_dark_grey"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/addtionakItemCountTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="20dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="(0)"
+                    android:textColor="@color/text_color_dark_grey"
+                    android:textSize="14dp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/garnishAdditionalItemLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/additionalGarnishLayout"
+                android:layout_marginStart="11dp"
+                android:layout_marginTop="-10dp"
+                android:layout_marginEnd="11dp"
+                android:background="@drawable/box_bottom_curve_gray">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/additionalGarnishRv"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginEnd="15dp"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/additionalGarnishRv"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="20dp">
+
+                    <RelativeLayout
+                        android:id="@+id/plusSignadditionalTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true">
+
+                        <View
+                            android:layout_width="14dp"
+                            android:layout_height="1dp"
+                            android:layout_centerVertical="true"
+                            android:background="@color/like_color" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="14dp"
+                            android:layout_centerInParent="true"
+                            android:background="@color/like_color" />
+                    </RelativeLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="15dp"
+                        android:layout_toEndOf="@id/plusSignadditionalTv"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:letterSpacing="0.01"
+                        android:text="Add Additional Ingredient"
+                        android:textColor="@color/like_color"
+                        android:textSize="14dp" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/garnishLayout"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_below="@+id/garnishAdditionalItemLayout"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="10dp"

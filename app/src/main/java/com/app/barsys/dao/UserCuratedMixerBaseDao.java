@@ -1,0 +1,42 @@
+package com.app.barsys.dao;
+
+import androidx.room.Dao;
+import androidx.room.Delete;
+import androidx.room.Insert;
+import androidx.room.Query;
+import androidx.room.Update;
+
+
+import com.app.barsys.models.UserCuratedMixersBaseModel;
+
+import java.util.List;
+
+@Dao
+public interface UserCuratedMixerBaseDao {
+    @Query("SELECT * FROM user_mixers_base")
+    List<UserCuratedMixersBaseModel> getAll();
+
+    @Query("SELECT * FROM user_mixers_base where fkCustomRecipeDisp = :id")
+    List<UserCuratedMixersBaseModel> getAll(int id);
+
+    @Insert
+    void insert(UserCuratedMixersBaseModel userCuratedMixersBaseModel);
+
+    @Insert
+    void insertAll(List<UserCuratedMixersBaseModel> userCuratedMixersBaseModel);
+
+    @Query("DELETE FROM user_mixers_base")
+    void deleteAll();
+
+    @Query("DELETE FROM user_mixers_base where id = :id")
+    void delete(int id);
+
+    @Query("DELETE FROM user_mixers_base where fkCustomRecipeDisp = :id")
+    void deleteAllForRecipe(int id);
+
+    @Delete
+    void delete(UserCuratedMixersBaseModel userCuratedMixersBaseModel);
+
+    @Update
+    void update(UserCuratedMixersBaseModel userCuratedMixersBaseModel);
+}

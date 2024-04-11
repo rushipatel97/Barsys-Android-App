@@ -1,21 +1,26 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
-import androidx.recyclerview.widget.GridLayoutManager
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.FavoritesAdapter
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserFavoritesModel
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Config
 
 class MyFavoritesActivity : AppCompatActivity() {
 
-    var isLike = false
-    lateinit var like_img: ImageView
-    lateinit var back_img: ImageView
+    private var isLike = false
+    private lateinit var likeImg: ImageView
+    private lateinit var backImg: ImageView
     private lateinit var myFavoritesRv: RecyclerView
+    private val recipeModels: ArrayList<RecipeModel> = ArrayList()
+    private val userRecipeModels: ArrayList<UserRecipeModel> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,62 +30,56 @@ class MyFavoritesActivity : AppCompatActivity() {
     }
 
     private fun setFavoriteLayout() {
-        var favoriteList: ArrayList<BlogPostModel> = ArrayList()
-        favoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Classic Margarita",
-                "",
-                false,
-                "Lorem ipsum dolor sit"
-            )
-        )
-        favoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Jalisco Mule",
-                "",
-                false,
-                "Lorem ipsum dolor sit"
-            )
-        )
-        favoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Bloody Maria",
-                "",
-                false,
-                "Lorem ipsum dolor sit"
-            )
-        )
-        favoriteList.add(
-            BlogPostModel(
-                R.drawable.blog_post_img,
-                "Sangria",
-                "",
-                false,
-                "Lorem ipsum dolor sit"
-            )
-        )
-        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        val userFavoritesModels: List<UserFavoritesModel> =
+            AppDatabase.getDatabase(this)?.favRecipeDao()?.getAll()!!
+        recipeModels.clear()
+        userRecipeModels.clear()
 
-        val readyAdapter = FavoritesAdapter(favoriteList, this)
-        myFavoritesRv.setLayoutManager(layoutManager)
-        myFavoritesRv.setAdapter(readyAdapter)
-        myFavoritesRv.setOnFlingListener(null)
+        for (i in userFavoritesModels.indices) {
+            val recipeModel: RecipeModel? =
+                AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(
+                    userFavoritesModels[i].fkCuratedRecipeDisp)
+            if (recipeModel != null) {
+                recipeModels.add(recipeModel)
+            }
+            val userRecipeModel: UserRecipeModel? =
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(
+                    userFavoritesModels[i].fkCustomRecipeDisp
+                )
+            if (userRecipeModel != null) {
+                userRecipeModels.add(userRecipeModel)
+            }
+        }
+
+        for (uRV in userRecipeModels){
+            val recipeModel = RecipeModel()
+            recipeModel.id = uRV.id
+            recipeModel.name = uRV.name
+            recipeModel.image = uRV.image
+            recipeModel.likecount = 0
+            recipeModel.isCustom = 1
+            recipeModels.add(recipeModel)
+        }
+
+        val readyAdapter = FavoritesAdapter(Config.getRecipes(this, recipeModels), this)
+        myFavoritesRv.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        myFavoritesRv.adapter = readyAdapter
+        myFavoritesRv.onFlingListener = null
     }
 
     private fun init() {
-        like_img = findViewById(R.id.like_img)
-        back_img = findViewById(R.id.back_img)
-        back_img.setOnClickListener { finish() }
+        likeImg = findViewById(R.id.like_img)
+        backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
-        like_img.setOnClickListener {
+
+        backImg.setOnClickListener { finish() }
+
+        likeImg.setOnClickListener {
             isLike = !isLike
             if (isLike) {
-                like_img.setImageResource(R.drawable.heart_create_red)
+                likeImg.setImageResource(R.drawable.heart_create_red)
             } else {
-                like_img.setImageResource(R.drawable.heart_create)
+                likeImg.setImageResource(R.drawable.heart_create)
             }
         }
     }

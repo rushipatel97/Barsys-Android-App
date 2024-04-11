@@ -11,6 +11,8 @@ import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Constants.authToken
 
 
 class WelcomeActivity : AppCompatActivity() {
@@ -24,7 +26,6 @@ class WelcomeActivity : AppCompatActivity() {
         progressBar = findViewById(R.id.progressBar)
         progressBar.progress = 0
         handler.postDelayed(runnable, delayMillis)
-
     }
 
     private val runnable = object : Runnable {
@@ -35,10 +36,16 @@ class WelcomeActivity : AppCompatActivity() {
             progressBar.progress = progress
             if (progress == 100) {
                 handler.removeCallbacks(this)
-                val intent = Intent(this@WelcomeActivity, DOBActivity::class.java)
-                this@WelcomeActivity.startActivity(intent)
+                if (getPrefString(authToken) != "") {
+                    val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }else {
+                    val intent = Intent(this@WelcomeActivity, LoginActivityNew::class.java)
+                    startActivity(intent)
+                    finish()
+                }
             }
-
         }
     }
 

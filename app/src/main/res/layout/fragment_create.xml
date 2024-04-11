@@ -17,7 +17,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            android:layout_height="wrap_content">
 
             <RelativeLayout
                 android:id="@+id/topLayout"
@@ -32,17 +32,6 @@
                     android:layout_marginStart="30dp"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/barsys_icon_explore" />
-
-                <ImageView
-                    android:id="@+id/like_img"
-                    android:layout_width="24dp"
-                    android:layout_height="21dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="15dp"
-                    android:layout_toStartOf="@+id/user_img"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/heart_create" />
-
 
                 <ImageView
                     android:id="@+id/user_img"
@@ -108,7 +97,8 @@
                     android:layout_height="14dp"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:src="@drawable/add_icon" />
+                    android:src="@drawable/add_icon"
+                    android:contentDescription="@string/app_name" />
 
                 <TextView
                     android:id="@+id/selectionTextTv"
@@ -134,7 +124,6 @@
                     android:text="(0)"
                     android:textColor="@color/text_color_dark_grey"
                     android:textSize="14dp" />
-
             </RelativeLayout>
 
             <RelativeLayout
@@ -157,10 +146,34 @@
                     android:nestedScrollingEnabled="false"
                     android:overScrollMode="never" />
             </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/bottomViewRelativeLayout"
+                android:layout_alignParentBottom="true"
+                android:layout_width="match_parent"
+                android:layout_marginBottom="70dp"
+                android:layout_height="25dp">
+
+                <ImageView
+                    android:layout_above="@+id/viewBottom"
+                    android:layout_centerHorizontal="true"
+                    android:src="@android:drawable/arrow_up_float"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="-5dp"
+                    app:tint="@color/white"
+                    android:contentDescription="@string/app_name" />
+
+                <View
+                    android:id="@+id/viewBottom"
+                    android:background="@color/white"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerHorizontal="true"
+                    android:src="@android:drawable/arrow_up_float"
+                    android:layout_width="125dp"
+                    android:layout_height="2dp"
+                    app:tint="@color/white" />
+            </RelativeLayout>
         </RelativeLayout>
-
-
     </ScrollView>
-
-
 </RelativeLayout>

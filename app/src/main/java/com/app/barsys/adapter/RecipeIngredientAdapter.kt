@@ -4,18 +4,13 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.models.BlogPostModel
-import com.app.barsys.models.BlogsModel
-import com.bumptech.glide.Glide
-import com.makeramen.roundedimageview.RoundedImageView
-
+import com.app.barsys.models.CuratedIngredientsBaseModel
 
 class RecipeIngredientAdapter(
-    private val recipeIngredientList: List<BlogPostModel>,
+    private val recipeIngredientList: List<CuratedIngredientsBaseModel>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<RecipeIngredientAdapter.RecipeIngredientViewHolder>() {
@@ -34,9 +29,8 @@ class RecipeIngredientAdapter(
 
     override fun onBindViewHolder(holder: RecipeIngredientViewHolder, position: Int) {
         val blogPost = recipeIngredientList[position]
-        holder.ingredientItemTv.text = blogPost.title
-        holder.ingredientValueTv.text = blogPost.subTitle+" oz"
-
+        holder.ingredientItemTv.text = blogPost.name
+        holder.ingredientValueTv.text = blogPost.baseQuantValue.toString() + " oz"
     }
 
     override fun getItemCount(): Int {

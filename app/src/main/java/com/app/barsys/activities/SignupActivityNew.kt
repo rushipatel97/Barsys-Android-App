@@ -1,0 +1,71 @@
+package com.app.barsys.activities
+
+import android.content.Intent
+import android.os.Bundle
+import android.util.Patterns
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.AppCompatCheckBox
+import androidx.appcompat.widget.AppCompatEditText
+import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.UserModel
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.EditTextBackEvent
+
+class SignupActivityNew : BaseActivity() {
+
+    private lateinit var nextTv: TextView
+    private lateinit var emailEditText: AppCompatEditText
+    private lateinit var termsOfServiceCb: AppCompatCheckBox
+    private lateinit var privacyPolicyCb: AppCompatCheckBox
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_signup_new)
+
+        val backImageView: ImageView = findViewById(R.id.back_btn)
+        nextTv = findViewById(R.id.next_tv)
+        emailEditText = findViewById(R.id.emailEditText)
+        termsOfServiceCb = findViewById(R.id.termsOfServiceCb)
+        privacyPolicyCb = findViewById(R.id.privacyPolicyCb)
+
+        backImageView.setOnClickListener { finish() }
+
+        nextTv.setOnClickListener {
+            val phoneString = emailEditText.text.toString()
+
+            if (phoneString.isEmpty()) {
+                Commons.showMessage(this, "Please enter email Address")
+                return@setOnClickListener
+            }
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(phoneString).matches()) {
+                Commons.showMessage(this, "Please enter valid email address")
+                return@setOnClickListener
+            }
+
+            if (!termsOfServiceCb.isChecked) {
+                Commons.showMessage(this, "Please select Terms of Service")
+                return@setOnClickListener
+            }
+
+            if (!privacyPolicyCb.isChecked) {
+                Commons.showMessage(this, "Please Privacy Policy")
+                return@setOnClickListener
+            }
+
+
+            val userModel = intent.getParcelableExtra<UserModel>("userModel")
+            userModel?.username = phoneString
+            userModel?.email = phoneString
+
+            val intent = Intent(this, SignupSecondNew::class.java)
+            intent.putExtra("isFromLogin", false)
+            intent.putExtra("userModel", userModel)
+            startActivity(intent)
+            finish()
+        }
+    }
+}

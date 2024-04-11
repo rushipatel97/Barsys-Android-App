@@ -1,12 +1,11 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.FavoritesAdapter
 import com.app.barsys.adapter.SavedAddressAdapter
 import com.app.barsys.models.BlogPostModel
 

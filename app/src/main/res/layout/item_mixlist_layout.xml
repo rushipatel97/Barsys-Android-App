@@ -20,7 +20,7 @@
             <com.makeramen.roundedimageview.RoundedImageView
                 android:id="@+id/mixListIV"
                 android:layout_width="0dp"
-                android:layout_height="80dp"
+                android:layout_height="100dp"
                 android:layout_marginTop="1dp"
                 android:layout_marginBottom="1dp"
                 android:layout_gravity="center_vertical"
@@ -32,7 +32,7 @@
 
             <RelativeLayout
                 android:layout_width="0dp"
-                android:layout_height="80dp"
+                android:layout_height="100dp"
                 android:layout_weight="0.75">
 
                 <LinearLayout

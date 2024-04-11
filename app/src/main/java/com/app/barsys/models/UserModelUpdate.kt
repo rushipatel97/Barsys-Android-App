@@ -2,10 +2,10 @@ package com.app.barsys.models
 
 import android.os.Parcel
 import android.os.Parcelable
-import com.app.barsys.utils.Config.getJsonDouble
-import com.app.barsys.utils.Config.getJsonInt
-import com.app.barsys.utils.Config.getJsonLong
-import com.app.barsys.utils.Config.getJsonString
+import com.app.barsys.utils.Config.Companion.getJsonDouble
+import com.app.barsys.utils.Config.Companion.getJsonInt
+import com.app.barsys.utils.Config.Companion.getJsonLong
+import com.app.barsys.utils.Config.Companion.getJsonString
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 
@@ -122,6 +122,16 @@ class UserModelUpdate : Parcelable {
         instagram_profile_url = `in`.readString()
         termsAccepted = `in`.readString()
         countrating = `in`.readDouble()
+    }
+
+    fun getUser(jsonElement: JsonElement): UserModelUpdate? {
+        if (jsonElement is JsonObject) {
+            val jsonObject = jsonElement.getAsJsonObject()
+            val userGarnish = UserModelUpdate()
+            userGarnish.decodeJson(jsonObject)
+            return userGarnish
+        }
+        return null
     }
 
     companion object CREATOR : Parcelable.Creator<UserModelUpdate> {

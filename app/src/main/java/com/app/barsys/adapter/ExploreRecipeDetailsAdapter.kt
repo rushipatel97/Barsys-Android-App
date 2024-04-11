@@ -9,12 +9,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.UserRecipeModel
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
-
 class ExploreRecipeDetailsAdapter(
-    private val exploreRecipeDetailsList: List<BlogPostModel>,
+    private val exploreRecipeDetailsList: List<UserRecipeModel>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<ExploreRecipeDetailsAdapter.ExploreRecipeDetailsViewHolder>() {
@@ -27,10 +27,7 @@ class ExploreRecipeDetailsAdapter(
         val heart_tv: ImageView = itemView.findViewById(R.id.heart_tv)
     }
 
-    override fun onCreateViewHolder(
-        parent: ViewGroup,
-        viewType: Int
-    ): ExploreRecipeDetailsViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeDetailsViewHolder {
 
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_explore_recipe_details_layout, parent, false)
@@ -40,9 +37,9 @@ class ExploreRecipeDetailsAdapter(
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val allMixList = exploreRecipeDetailsList[position]
-        Glide.with(mContext).load(allMixList.imageUrl).into(holder.exploreRecipeDetailsIv)
-        holder.titleTv.text = allMixList.title + " (" + allMixList.readTime + ")"
-        holder.subTitleTv.text = allMixList.subTitle
+        Glide.with(mContext).load(allMixList.image).into(holder.exploreRecipeDetailsIv)
+        holder.titleTv.text = allMixList.name
+        holder.subTitleTv.text = allMixList.description
     }
 
     override fun getItemCount(): Int {

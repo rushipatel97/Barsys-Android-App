@@ -34,9 +34,7 @@
                     android:layout_marginEnd="20dp"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/close_img" />
-
             </RelativeLayout>
-
 
             <TextView
                 android:id="@+id/cocktails_name_tv"

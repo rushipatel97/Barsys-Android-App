@@ -70,9 +70,7 @@
                     android:letterSpacing="0.17"
                     android:textColor="@color/black"
                     android:textSize="16dp" />
-
             </LinearLayout>
         </RelativeLayout>
     </ScrollView>
-
 </RelativeLayout>

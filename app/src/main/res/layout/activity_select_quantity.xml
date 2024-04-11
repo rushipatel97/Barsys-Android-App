@@ -23,7 +23,6 @@
             android:layout_marginStart="10dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/left_arrow" />
-
     </RelativeLayout>
 
 
@@ -115,7 +114,8 @@
             android:layout_width="69dp"
             android:layout_height="36dp"
             android:layout_gravity="center_horizontal"
-            android:src="@drawable/select_qty_up_arrow" />
+            android:src="@drawable/select_qty_up_arrow"
+            android:contentDescription="@string/app_name" />
 
         <EditText
             android:id="@+id/enterQtyEdt"
@@ -133,7 +133,8 @@
             android:singleLine="true"
             android:textColor="@color/white"
             android:textColorHint="@color/white"
-            android:textSize="40dp" />
+            android:textSize="40dp"
+            android:importantForAutofill="no" />
 
         <ImageView
             android:layout_width="69dp"
@@ -141,7 +142,8 @@
             android:layout_gravity="center_horizontal"
             android:layout_marginTop="15dp"
             android:rotation="180"
-            android:src="@drawable/select_qty_up_arrow" />
+            android:src="@drawable/select_qty_up_arrow"
+            android:contentDescription="@string/app_name" />
     </LinearLayout>
 
     <LinearLayout
@@ -157,7 +159,8 @@
             android:layout_height="50dp"
             android:layout_gravity="center_vertical"
             android:layout_marginStart="20dp"
-            android:src="@drawable/more_white_bg" />
+            android:src="@drawable/more_white_bg"
+            android:contentDescription="@string/app_name" />
 
         <TextView
             android:id="@+id/addTv"

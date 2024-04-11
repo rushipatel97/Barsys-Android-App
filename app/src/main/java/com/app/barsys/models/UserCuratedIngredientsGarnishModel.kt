@@ -6,9 +6,9 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
-import com.app.barsys.utils.Config.getJsonInt
-import com.app.barsys.utils.Config.getJsonObject
-import com.app.barsys.utils.Config.getJsonString
+import com.app.barsys.utils.Config.Companion.getJsonInt
+import com.app.barsys.utils.Config.Companion.getJsonObject
+import com.app.barsys.utils.Config.Companion.getJsonString
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject

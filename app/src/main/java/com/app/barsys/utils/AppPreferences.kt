@@ -26,7 +26,7 @@ class AppPreferences private constructor() {
     fun init() {
         val isFirstTime = isFirstTime
         if (isFirstTime) {
-            Config.setPrefString(Constants.authToken, "cd79522d2987cd3d562ac2ded3a3806d")
+            //Config.setPrefString(Constants.authToken, "cd79522d2987cd3d562ac2ded3a3806d")
             this.isFirstTime = false
         }
     }

@@ -169,46 +169,10 @@
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
                 android:lineSpacingExtra="6sp"
-                android:text="Next"
+                android:text="Request Verification Code"
                 android:textColor="@color/white"
                 android:textSize="16sp" />
 
-            <RelativeLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/next_tv"
-                android:layout_alignParentEnd="true"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="20dp">
-
-                <TextView
-                    android:id="@+id/need_account_tv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="40dp"
-                    android:layout_marginEnd="10dp"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:lineSpacingExtra="6sp"
-                    android:text="Didn’t have account ?"
-                    android:textColor="@color/text_color_dark_grey"
-                    android:textSize="12sp"
-                    android:translationY="-2.8sp" />
-
-                <TextView
-                    android:id="@+id/signUp_tv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginTop="40dp"
-                    android:layout_toEndOf="@+id/need_account_tv"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:lineSpacingExtra="6sp"
-                    android:text="Sign up"
-                    android:textColor="@color/text_color_dark_orange"
-                    android:textSize="12sp"
-                    android:translationY="-2.8sp" />
-            </RelativeLayout>
         </RelativeLayout>
     </RelativeLayout>
 </RelativeLayout>

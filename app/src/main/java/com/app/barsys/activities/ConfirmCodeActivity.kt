@@ -1,7 +1,6 @@
 package com.app.barsys.activities
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -11,30 +10,37 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Config.hideKeyboard
+import com.app.barsys.utils.Config.Companion.hideKeyboard
+import com.app.barsys.utils.Constants.SignUpApiCall
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
+import com.google.gson.JsonElement
 
-class ConfirmCodeActivity : AppCompatActivity(), EditTextImeBackListener {
+class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
 
-    lateinit var bottomLayout: RelativeLayout
-    lateinit var alterDialog: RelativeLayout
-    lateinit var editText1: EditTextBackEvent
-    lateinit var editText2: EditTextBackEvent
-    lateinit var editText3: EditTextBackEvent
-    lateinit var editText4: EditTextBackEvent
-    lateinit var continueTv: TextView
-    lateinit var titleLayout: LinearLayout
-    lateinit var try_again_btn: TextView
+    private lateinit var bottomLayout: RelativeLayout
+    private lateinit var alterDialog: RelativeLayout
+    private lateinit var editText1: EditTextBackEvent
+    private lateinit var editText2: EditTextBackEvent
+    private lateinit var editText3: EditTextBackEvent
+    private lateinit var editText4: EditTextBackEvent
+    private lateinit var continueTv: TextView
+    private lateinit var titleLayout: LinearLayout
+    private lateinit var tryAgainBtn: TextView
+    private var isFromLogin: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_confirm_code)
 
-        val isFromLogin = intent.getBooleanExtra("isFromLogin", false)
+        isFromLogin = intent.getBooleanExtra("isFromLogin", false)
+
         val backImageView: ImageView = findViewById(R.id.back_btn)
-        backImageView.setOnClickListener { v: View? -> finish() }
+        backImageView.setOnClickListener { finish() }
         editText1 = findViewById(R.id.editText1)
         editText2 = findViewById(R.id.editText2)
         editText3 = findViewById(R.id.editText3)
@@ -43,7 +49,7 @@ class ConfirmCodeActivity : AppCompatActivity(), EditTextImeBackListener {
         bottomLayout = findViewById(R.id.bottomLayout)
         titleLayout = findViewById(R.id.titleLayout)
         alterDialog = findViewById(R.id.alterDialog)
-        try_again_btn = findViewById(R.id.try_again_btn)
+        tryAgainBtn = findViewById(R.id.try_again_btn)
         textWatcher(editText1, editText2, editText1)
         textWatcher(editText2, editText3, editText1)
         textWatcher(editText3, editText4, editText2)
@@ -56,34 +62,20 @@ class ConfirmCodeActivity : AppCompatActivity(), EditTextImeBackListener {
             val editText4Str = editText4.text.toString().trim()
             val finalStr = editText1Str + editText2Str + editText3Str + editText4Str
             if (finalStr.length >= 4) {
-                if (isFromLogin) {
-                    val intent = Intent(this, HomeActivity::class.java)
-                    startActivity(intent)
-                    finishAffinity()
-                    Commons.showMessage(this, "Login Successfully")
-                } else {
-                    val intent = Intent(this, EnterNameActivity::class.java)
-                    startActivity(intent)
-                    Commons.showMessage(this, "Signup Successfully")
-                }
-
+                val phoneNumber = intent.getStringExtra("phoneNumber")
+                verifyphonenumberOTP(this, phoneNumber!!, finalStr, "signupOtp")
             } else {
                 alterDialog.visibility = View.VISIBLE
                 bottomLayout.visibility = View.GONE
                 titleLayout.visibility = View.GONE
-                /*if (finalStr.isNotEmpty()) {
-                    Commons.showMessage(this, "Please Enter Proper Otp")
-                } else {
-                    Commons.showMessage(this, "Please Enter Otp")
-                }*/
             }
         }
-        try_again_btn.setOnClickListener {
+
+        tryAgainBtn.setOnClickListener {
             alterDialog.visibility = View.GONE
             bottomLayout.visibility = View.VISIBLE
             titleLayout.visibility = View.VISIBLE
         }
-
     }
 
     private fun textWatcher(
@@ -92,16 +84,12 @@ class ConfirmCodeActivity : AppCompatActivity(), EditTextImeBackListener {
         previousEditText: EditTextBackEvent
     ) {
         editText.setOnEditTextImeBackListener(this)
-        editText.setOnFocusChangeListener { v, hasFocus ->
+        editText.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus) {
-                bottomLayout.setMinimumHeight(
-                    Commons().dpToPx(370, this)
-                )
+                bottomLayout.minimumHeight = Commons().dpToPx(370, this)
                 bottomLayout.requestLayout()
             } else {
-                bottomLayout.setMinimumHeight(
-                    Commons().dpToPx(327, this)
-                )
+                bottomLayout.minimumHeight = Commons().dpToPx(327, this)
                 bottomLayout.requestLayout()
             }
         }
@@ -127,5 +115,30 @@ class ConfirmCodeActivity : AppCompatActivity(), EditTextImeBackListener {
 
         val view = currentFocus
         view?.clearFocus()
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals("signupOtp", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                if (isFromLogin) {
+                    val intent = Intent(this, HomeActivity::class.java)
+                    startActivity(intent)
+                    finishAffinity()
+                } else {
+                    val userModel = intent.getParcelableExtra<UserModel>("userModel")
+                    val phoneNumber = intent.getStringExtra("phoneNumber")
+                    userModel?.phone_number = phoneNumber
+
+                    val intent = Intent(this, SignupActivityNew::class.java)
+                    intent.putExtra("userModel", userModel)
+                    startActivity(intent)
+                    finishAffinity()
+                }
+            } else {
+                showToast("Please enter valid otp");
+            }
+        } else if (tag.equals(SignUpApiCall, ignoreCase = true)) {
+            parseLoginSignup(jsonElement)
+        }
     }
 }

@@ -19,7 +19,7 @@
         android:background="@drawable/capsule_shape_round_corner">
 
         <EditText
-            android:id="@+id/searchEdt"
+            android:id="@+id/searchEditText"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_marginEnd="5dp"
@@ -59,18 +59,20 @@
         android:weightSum="3">
 
         <TextView
+            android:id="@+id/textView1"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
             android:text="Recipes"
-            android:textColor="@color/white"
+            android:textColor="@color/like_color"
             android:textSize="16dp" />
 
         <TextView
+            android:id="@+id/textView2"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
@@ -79,8 +81,9 @@
             android:textSize="16dp" />
 
         <TextView
+            android:id="@+id/textView3"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
@@ -100,20 +103,27 @@
         android:weightSum="3">
 
         <View
+            android:id="@+id/view1"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="#FF8F7B" />
+            android:background="@color/like_color" />
 
         <View
+            android:id="@+id/view2"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"/>
+            android:layout_weight="1"
+            android:visibility="invisible"
+            android:background="@color/like_color"/>
 
         <View
+            android:id="@+id/view3"
             android:layout_width="0dp"
+            android:visibility="invisible"
             android:layout_height="wrap_content"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:background="@color/like_color" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView

@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixListDetailsActivity
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
 import com.bumptech.glide.Glide
@@ -18,7 +19,7 @@ import com.makeramen.roundedimageview.RoundedImageView
 
 
 class AllMixListAdapter(
-    private val allMixListList: List<BlogPostModel>,
+    private val allMixListList: List<PlayListsTable>,
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<AllMixListAdapter.AllMixListViewHolder>() {
@@ -39,11 +40,14 @@ class AllMixListAdapter(
 
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
-        Glide.with(mContext).load(allMixList.imageUrl).into(holder.mixListIV)
-        holder.mixListTitleTv.text = allMixList.title
-        holder.mixListSubTitleTv.text = allMixList.subTitle
+
+        Glide.with(mContext).load(allMixList.playListImage).into(holder.mixListIV)
+        holder.mixListTitleTv.text = allMixList.name
+        holder.mixListSubTitleTv.text = allMixList.description
+
         holder.mixListMainLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
+            intent.putExtra("playListId", allMixList.id)
             mContext.startActivity(intent)
         }
     }

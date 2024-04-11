@@ -19,7 +19,7 @@ import androidx.core.app.NotificationCompat
 import com.app.barsys.BuildConfig
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
-import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.baseclass.BaseActivity.Companion.activity
 import com.app.barsys.bluetooth.BLservice
 import com.app.barsys.utils.MyProgressDialog
 
@@ -60,9 +60,9 @@ class BluetoothService : Service() {
     }
 
     private fun initData() {
-        if (BaseActivity.activity != null) {
+        if (activity != null) {
             Toast.makeText(
-                BaseActivity.activity,
+                activity,
                 "Searching for Barsys Coaster",
                 Toast.LENGTH_SHORT
             ).show()
@@ -90,27 +90,27 @@ class BluetoothService : Service() {
             }
             if (mBindedService != null) {
                 mBindedService!!.myProgressDialog =
-                    MyProgressDialog.show(BaseActivity.activity, "", "")
+                    MyProgressDialog.show(activity, "", "")
                 Handler(Looper.getMainLooper()).postDelayed({
                     val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                     mBindedService!!.scanLeDeviceNew(
                         true,
                         bluetoothAdapter,
-                        BaseActivity.activity,
+                        activity,
                         7000
                     )
                 }, 1000)
             } else {
                 mBindedService = BLservice()
                 mBindedService!!.btConnect = false
-                mBindedService!!.activity = BaseActivity.activity
+                mBindedService!!.activity = activity
                 mBindedService!!.isCancellDrink = false
                 mBindedService!!.myProgressDialog =
-                    MyProgressDialog.show(BaseActivity.activity, "", "")
+                    MyProgressDialog.show(activity, "", "")
                 Handler(Looper.getMainLooper()).postDelayed({
                     val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                     mBindedService!!.scanLeDeviceNew(
-                        true, bluetoothAdapter, BaseActivity.activity,  /*1, null,*/
+                        true, bluetoothAdapter, activity,  /*1, null,*/
                         7000
                     )
                 }, 1000)
@@ -145,7 +145,7 @@ class BluetoothService : Service() {
                 if (state == BluetoothAdapter.STATE_OFF) {
                     if (mBindedService != null) {
                         mBindedService!!.btConnect = false
-                        mBindedService!!.disconnectble(BaseActivity.activity)
+                        mBindedService!!.disconnectble(activity)
                     }
                     try {
                         if (bleManager != null) {
@@ -215,7 +215,7 @@ class BluetoothService : Service() {
             ) {
                 if (mBindedService != null) {
                     mBindedService!!.btConnect = false
-                    mBindedService!!.disconnectble(BaseActivity.activity)
+                    mBindedService!!.disconnectble(activity)
                 }
                 context.stopService(Intent(context, BluetoothService::class.java))
             }

@@ -1,25 +1,25 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
-import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.BarsysMixlistFragment
 import com.app.barsys.fragments.MyMixListFragment
-import com.app.barsys.fragments.RecipeDetailsFragment
 
 class AllMixListActivity : AppCompatActivity() {
-    lateinit var back_img: ImageView
-    lateinit var titleTv: TextView
-    lateinit var barsysMixListTv: TextView
-    lateinit var myMixListTv: TextView
-    lateinit var mixlistViewPager: ViewPager
+
+    private lateinit var backImg: ImageView
+    private lateinit var titleTv: TextView
+    private lateinit var barsysMixListTv: TextView
+    private lateinit var myMixListTv: TextView
+    private lateinit var mixlistViewPager: ViewPager
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_all_mix_list)
@@ -27,29 +27,25 @@ class AllMixListActivity : AppCompatActivity() {
     }
 
     private fun init() {
-        back_img = findViewById(R.id.back_img)
+        backImg = findViewById(R.id.back_img)
         titleTv = findViewById(R.id.titleTv)
         mixlistViewPager = findViewById(R.id.mixlistViewPager)
         barsysMixListTv = findViewById(R.id.barsysMixListTv)
         myMixListTv = findViewById(R.id.myMixListTv)
-
-        back_img.setOnClickListener {
-            finish()
-        }
-        val buttons = listOf<TextView>(barsysMixListTv, myMixListTv)
+        val buttons = listOf(barsysMixListTv, myMixListTv)
         setViewPager(mixlistViewPager, buttons)
 
-
+        backImg.setOnClickListener {
+            finish()
+        }
 
         buttons.forEachIndexed { index, button ->
             button.setOnClickListener {
-                // Change ViewPager page on button click
                 mixlistViewPager.currentItem = index
-
-                // Update button backgrounds
                 updateButtonBackgrounds(index, buttons)
             }
         }
+
         updateButtonBackgrounds(0, buttons)
     }
 
@@ -65,22 +61,18 @@ class AllMixListActivity : AppCompatActivity() {
                 positionOffset: Float,
                 positionOffsetPixels: Int
             ) {
-                // Not needed for this example
             }
 
             override fun onPageSelected(position: Int) {
-                // Update button backgrounds when ViewPager page changes
                 updateButtonBackgrounds(position, buttons)
             }
 
             override fun onPageScrollStateChanged(state: Int) {
-                // Not needed for this example
             }
         })
     }
 
     private fun updateButtonBackgrounds(selectedIndex: Int, buttons: List<TextView>) {
-        // Update button backgrounds based on the selected index
         buttons.forEachIndexed { index, button ->
             val isSelected = index == selectedIndex
             val backgroundResource =

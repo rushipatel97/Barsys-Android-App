@@ -2,57 +2,94 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.otamodule.app.ConnectionListener
+import com.app.barsys.otamodule.app.ConnectionReceiver
+import com.app.barsys.otamodule.app.ProgressListener
+import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Config
+import com.bumptech.glide.Glide
 
-class RecipeActivity : AppCompatActivity() {
-    lateinit var back_img: ImageView
-    lateinit var like_img: ImageView
-    lateinit var craftTv: TextView
-    lateinit var aboutTv: TextView
-    lateinit var recipeTv: TextView
-    lateinit var recipeViewPager: ViewPager
-    var isLike = false
+class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
+
+    private lateinit var backImg: ImageView
+    private lateinit var likeImg: ImageView
+    private lateinit var craftTv: TextView
+    private lateinit var aboutTv: TextView
+    private lateinit var recipeTv: TextView
+    private lateinit var recipeViewPager: ViewPager
+    private var isLike = false
+    private lateinit var recipeModel : RecipeModel
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_recipe)
+
+        activity = this
+        ProgressReceiver.bindListener(this)
+        ConnectionReceiver.bindListener(this)
+        /*        setOnResume()
+                bluetoothClick()*/
+        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+
+        recipeModel = Config.getRecipe(this, recipeModel)
+
         init()
     }
 
     private fun init() {
-        back_img = findViewById(R.id.back_img)
-        like_img = findViewById(R.id.like_img)
+        val imageViewPager = findViewById<ImageView>(R.id.imageViewPager)
+        val titleTv = findViewById<TextView>(R.id.titleTv)
+        val drinkByTextView = findViewById<TextView>(R.id.drinkByTextView)
+        backImg = findViewById(R.id.back_img)
+        likeImg = findViewById(R.id.like_img)
         aboutTv = findViewById(R.id.aboutTv)
         recipeTv = findViewById(R.id.recipeTv)
         craftTv = findViewById(R.id.craftTv)
         recipeViewPager = findViewById(R.id.recipeViewPager)
-        back_img.setOnClickListener {
+
+        backImg.setOnClickListener {
             finish()
         }
-        like_img.setOnClickListener {
+
+        likeImg.setOnClickListener {
             isLike = !isLike
             if (isLike) {
-                like_img.setImageResource(R.drawable.heart_red_header_icon)
+                likeImg.setImageResource(R.drawable.heart_red_header_icon)
             } else {
-                like_img.setImageResource(R.drawable.heart_header_icon)
+                likeImg.setImageResource(R.drawable.heart_header_icon)
             }
         }
+
+        Config.setLikeDislike(recipeModel.likedByYou, likeImg)
+
         craftTv.setOnClickListener {
-            val intent = Intent(this, PouringActivity::class.java)
-            startActivity(intent)
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                val recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.all
+                val rModel = recipeModel!![15]
+
+                val intent = Intent(this, PouringActivity::class.java)
+                intent.putExtra("recipeModel", rModel)
+                startActivity(intent)
+            }
         }
+
         val buttons = listOf<TextView>(aboutTv, recipeTv)
         setViewPager(recipeViewPager, buttons)
-
-
 
         buttons.forEachIndexed { index, button ->
             button.setOnClickListener {
@@ -65,12 +102,20 @@ class RecipeActivity : AppCompatActivity() {
         }
         updateButtonBackgrounds(0, buttons)
 
+        Glide.with(this).load(recipeModel.image).into(imageViewPager)
+        titleTv.text = recipeModel.name
+        val tags: String = Config.getTagList(recipeModel.tagName, -1)
+        if (!tags.equals("", ignoreCase = true)) {
+            drinkByTextView.text = tags
+        } else {
+            drinkByTextView.visibility = View.GONE
+        }
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
-        fragmentAdapter.addFragment(AboutRecipeFragment())
-        fragmentAdapter.addFragment(RecipeDetailsFragment())
+        fragmentAdapter.addFragment(AboutRecipeFragment(recipeModel))
+        fragmentAdapter.addFragment(RecipeDetailsFragment(recipeModel))
         viewPager.adapter = fragmentAdapter
         viewPager.offscreenPageLimit = 2
         recipeViewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
@@ -120,7 +165,12 @@ class RecipeActivity : AppCompatActivity() {
         fun addFragment(fragment: Fragment) {
             mFragmentList.add(fragment)
         }
+    }
+
+    override fun onConnectionChanged(state: Boolean) {
 
     }
 
+    override fun onProgress(progress: Int, text: String) {
+    }
 }

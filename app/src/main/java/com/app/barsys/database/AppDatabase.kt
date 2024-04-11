@@ -9,11 +9,29 @@ import com.app.barsys.dao.CuratedIngredientsBaseDao
 import com.app.barsys.dao.CuratedIngredientsGarnishDao
 import com.app.barsys.dao.CuratedIngredientsMixerDao
 import com.app.barsys.dao.ExploreVideosDao
+import com.app.barsys.dao.FavRecipeDao
+import com.app.barsys.dao.GarnishDao
+import com.app.barsys.dao.GlassDao
+import com.app.barsys.dao.IceDao
 import com.app.barsys.dao.IngredientsBrandDao
+import com.app.barsys.dao.IngredientsDao
+import com.app.barsys.dao.InterCuratedBaseDao
+import com.app.barsys.dao.InterCuratedMixerDao
+import com.app.barsys.dao.MixersDao
 import com.app.barsys.dao.MixologistsDao
 import com.app.barsys.dao.PlayListRecipeDao
 import com.app.barsys.dao.PlaylistDao
 import com.app.barsys.dao.RecipeDao
+import com.app.barsys.dao.SearchMappingDao
+import com.app.barsys.dao.UserBaseDao
+import com.app.barsys.dao.UserCuratedIngredientsBaseDao
+import com.app.barsys.dao.UserCuratedIngredientsGarnishDao
+import com.app.barsys.dao.UserCuratedMixerBaseDao
+import com.app.barsys.dao.UserInventoryBaseDao
+import com.app.barsys.dao.UserInventoryMixerDao
+import com.app.barsys.dao.UserPlaylistDao
+import com.app.barsys.dao.UserPlaylistRecipeDao
+import com.app.barsys.dao.UserRecipeDao
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -23,13 +41,22 @@ import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.UserCuratedIngredientsBaseModel
+import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.models.UserCuratedMixersBaseModel
+import com.app.barsys.models.UserRecipeModel
 import kotlin.concurrent.Volatile
 
 @Database(
     entities = [ExploreVideoModel::class, BlogsModel::class, RecipeModel::class,
         CuratedIngredientsBaseModel::class, CuratedIngredientsGarnishModel::class,
         CuratedMixersBaseModel::class, PlayListsTable::class, PlayListCategoryModel::class,
-        MixologistModel::class, IngredientsBrand::class],
+        MixologistModel::class, IngredientsBrand::class, GarnishTable::class, SearchMappingModel::class,
+               MixersTable::class, IngredientsTable::class, IceModel::class, GlassModel::class,
+        InterCuratedMixerMapping::class, InterCuratedBaseMapping::class, UserInventoryMixerModel::class,
+               UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
+               UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
+               UserPlayListsTable::class, UserFavoritesModel::class],
     version = 1
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -40,9 +67,38 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun curatedIngredientsGarnishDao(): CuratedIngredientsGarnishDao?
     abstract fun curatedIngredientsMixerDao(): CuratedIngredientsMixerDao?
     abstract fun playlistDao(): PlaylistDao?
+    abstract fun garnishDao(): GarnishDao?
+    abstract fun searchMappingDao(): SearchMappingDao?
     abstract fun playListRecipeDao(): PlayListRecipeDao?
     abstract fun mixologistsDao(): MixologistsDao?
     abstract fun ingredientsBrandDao(): IngredientsBrandDao?
+
+    abstract fun ingredientsDao(): IngredientsDao?
+
+    abstract fun iceDao(): IceDao?
+
+    abstract fun glassDao(): GlassDao?
+    abstract fun mixersDao(): MixersDao?
+
+    abstract fun interCuratedMixerDao(): InterCuratedMixerDao?
+
+    abstract fun interCuratedBaseDao(): InterCuratedBaseDao?
+
+    abstract fun userInventoryBaseDao(): UserInventoryBaseDao
+
+    abstract fun userInventoryMixerDao(): UserInventoryMixerDao
+    abstract fun userBaseDao(): UserBaseDao
+    abstract fun userCuratedMixerBaseDao(): UserCuratedMixerBaseDao
+    abstract fun userRecipeDao(): UserRecipeDao
+    abstract fun userCuratedIngredientsBaseDao(): UserCuratedIngredientsBaseDao
+
+    abstract fun userCuratedIngredientsGarnishDao(): UserCuratedIngredientsGarnishDao
+
+    abstract fun userPlaylistRecipeDao(): UserPlaylistRecipeDao
+
+    abstract fun userPlaylistDao(): UserPlaylistDao
+
+    abstract fun favRecipeDao(): FavRecipeDao
 
     companion object {
         @Volatile

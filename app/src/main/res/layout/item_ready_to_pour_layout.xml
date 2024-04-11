@@ -63,10 +63,9 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:layout_toLeftOf="@+id/countTv"
+                android:layout_toStartOf="@+id/countTv"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:lineSpacingExtra="-3dp"
-                android:text="20K"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
 
@@ -79,7 +78,6 @@
                 android:layout_marginEnd="15dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
-                android:text="(6)"
                 android:textColor="@color/white"
                 android:textSize="16dp" />
         </RelativeLayout>
