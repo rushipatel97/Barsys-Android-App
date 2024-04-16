@@ -35,8 +35,8 @@
             </RelativeLayout>
 
             <LinearLayout
-                android:layout_width="match_parent"
                 android:id="@+id/titleLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/optionLayout"
                 android:layout_marginStart="20dp"
@@ -159,6 +159,22 @@
                 android:textColor="@color/white"
                 android:textSize="16sp" />
 
+            <TextView
+                android:id="@+id/timerTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_below="@id/continueTv"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="30dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:lineSpacingExtra="6sp"
+                android:visibility="gone"
+                android:text="00:30 sec"
+                android:textColor="@color/text_color_dark_grey2"
+                android:textSize="12sp"
+                android:translationY="-2.8sp" />
+
             <RelativeLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -168,7 +184,7 @@
                 android:layout_marginEnd="20dp">
 
                 <TextView
-                    android:id="@+id/need_account_tv"
+                    android:id="@+id/needAccountTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
@@ -176,18 +192,18 @@
                     android:layout_marginEnd="15dp"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="6sp"
-                    android:text="dont get it?"
+                    android:text="Didn’t received the code ?"
                     android:textColor="@color/text_color_dark_grey2"
                     android:textSize="12sp"
                     android:translationY="-2.8sp" />
 
                 <TextView
-                    android:id="@+id/resend_code_tv"
+                    android:id="@+id/resendCodeTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginTop="40dp"
-                    android:layout_toEndOf="@+id/need_account_tv"
+                    android:layout_toEndOf="@+id/needAccountTv"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="6sp"
                     android:text="Resend code"
@@ -197,17 +213,18 @@
             </RelativeLayout>
         </RelativeLayout>
     </RelativeLayout>
+
     <RelativeLayout
         android:id="@+id/alterDialog"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         android:layout_centerInParent="true"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:background="@drawable/rounded_rectangle"
         android:gravity="center"
-        android:padding="25dp">
+        android:padding="25dp"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/textView1"

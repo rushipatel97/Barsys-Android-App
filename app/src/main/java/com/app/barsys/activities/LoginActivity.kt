@@ -8,6 +8,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatImageView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
@@ -26,16 +27,17 @@ import java.text.ParseException
 import java.text.SimpleDateFormat
 
 class LoginActivity : BaseActivity(), ResponseInterface {
-    
+
     private lateinit var bottomLayout: RelativeLayout
     private lateinit var nextTv: TextView
     private lateinit var phoneEditText: EditTextBackEvent
     private lateinit var codeTextView: TextView
     private lateinit var flagImageView: ImageView
     private lateinit var backBtn: ImageView
+    private lateinit var downArrowIv: AppCompatImageView
     private var isFromLogin = false
     private var phoneString = ""
-    private var userModel : UserModel? = null
+    private var userModel: UserModel? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +50,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         codeTextView = findViewById(R.id.codeTextView)
         flagImageView = findViewById(R.id.flagImageView)
         backBtn = findViewById(R.id.back_btn)
+        downArrowIv = findViewById(R.id.downArrowIv)
         backBtn.setOnClickListener { finish() }
 
         nextTv.setOnClickListener {
@@ -69,22 +72,14 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                 Commons.showMessage(this, "Please enter Mobile Number")
             }
         }
-        
+
         flagImageView.setOnClickListener {
-            hideKeyboard(this)
-            val view = currentFocus
-            view?.clearFocus()
-            val picker = CountryPicker.newInstance(
-                "Select Country", Theme.DARK
-            ) // dialog title and theme
-            picker.setListener { name: String?, code: String?, dialCode: String?, flagDrawableResID: Int ->
-                codeTextView.text = dialCode
-                flagImageView.setImageResource(flagDrawableResID)
-                picker.dismiss()
-            }
-            picker.show(supportFragmentManager, "COUNTRY_PICKER")
+            openCountryPickerDialog()
         }
-        
+        downArrowIv.setOnClickListener {
+            openCountryPickerDialog()
+        }
+
         phoneEditText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
@@ -101,12 +96,27 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         })
     }
 
+    private fun openCountryPickerDialog() {
+        hideKeyboard(this)
+        val view = currentFocus
+        view?.clearFocus()
+        val picker = CountryPicker.newInstance(
+            "Select Country", Theme.DARK
+        ) // dialog title and theme
+        picker.setListener { name: String?, code: String?, dialCode: String?, flagDrawableResID: Int ->
+            codeTextView.text = dialCode
+            flagImageView.setImageResource(flagDrawableResID)
+            picker.dismiss()
+        }
+        picker.show(supportFragmentManager, "COUNTRY_PICKER")
+    }
+
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java)
                 intent.putExtra("isFromLogin", isFromLogin)
-                if (!isFromLogin){
+                if (!isFromLogin) {
                     userModel = getIntent().getParcelableExtra<UserModel>("userModel")
                     userModel?.phone_number = phoneString
                     intent.putExtra("userModel", userModel)
@@ -145,7 +155,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     val intent = Intent(this, ConfirmCodeActivity::class.java)
                     intent.putExtra("isFromLogin", isFromLogin)
                     intent.putExtra("phoneNumber", phoneString)
-                    if (!isFromLogin){
+                    if (!isFromLogin) {
                         userModel = getIntent().getParcelableExtra<UserModel>("userModel")
                         userModel?.phone_number = phoneString
                         intent.putExtra("userModel", userModel)
@@ -164,7 +174,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             val intent = Intent(this, ConfirmCodeActivity::class.java)
             intent.putExtra("isFromLogin", isFromLogin)
             intent.putExtra("phoneNumber", phoneString)
-            if (!isFromLogin){
+            if (!isFromLogin) {
                 userModel = getIntent().getParcelableExtra<UserModel>("userModel")
                 userModel?.phone_number = phoneString
                 intent.putExtra("userModel", userModel)

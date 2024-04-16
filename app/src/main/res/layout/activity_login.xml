@@ -119,7 +119,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_marginTop="7dp"
-                        android:layout_toEndOf="@+id/downArrow_iv"
+                        android:layout_toEndOf="@+id/downArrowIv"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:gravity="start"
@@ -137,7 +137,7 @@
                         android:src="@drawable/canada_flag" />
 
                     <androidx.appcompat.widget.AppCompatImageView
-                        android:id="@+id/downArrow_iv"
+                        android:id="@+id/downArrowIv"
                         android:layout_width="25dp"
                         android:layout_height="25dp"
                         android:layout_marginStart="5dp"

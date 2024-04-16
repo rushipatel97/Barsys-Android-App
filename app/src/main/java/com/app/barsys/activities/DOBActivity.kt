@@ -4,6 +4,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.KeyEvent
+import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
@@ -43,6 +45,7 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
         val editText8: EditTextBackEvent = findViewById(R.id.editText8)
         val continueTv: TextView = findViewById(R.id.continueTv)
 
+
         textWatcher(editText1, editText2, editText1)
         textWatcher(editText2, editText3, editText1)
         textWatcher(editText3, editText4, editText2)
@@ -73,7 +76,7 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
                 editText1Str + editText2Str + editText3Str + editText4Str + editText5Str + editText6Str + editText7Str + editText8Str
 
             if (finalStr.length < 8) {
-                Commons.showMessage(this,"Invalid date")
+                Commons.showMessage(this, "Invalid date")
                 return@setOnClickListener
             }
 
@@ -81,21 +84,21 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
             val month = editText3Str + editText4Str
             val year = editText5Str + editText6Str + editText7Str + editText8Str
             if (month.toInt() > 12) {
-                Commons.showMessage(this,"Please enter valid month.")
+                Commons.showMessage(this, "Please enter valid month.")
                 return@setOnClickListener
             }
 
             val invalid: Boolean = checkForMonth(month, year, dayDate)
 
             if (invalid) {
-                Commons.showMessage(this,"Please enter a valid date.")
+                Commons.showMessage(this, "Please enter a valid date.")
                 return@setOnClickListener
             }
 
             val date =
                 "$editText1Str$editText2Str/$editText3Str$editText4Str/$editText5Str$editText6Str$editText7Str$editText8Str"
             if (getAge(date) > 120) {
-                Commons.showMessage(this,"Please enter a valid year.")
+                Commons.showMessage(this, "Please enter a valid year.")
                 return@setOnClickListener
             }
 
@@ -108,14 +111,13 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
             val intent = Intent(this, LoginActivity::class.java)
             intent.putExtra("isFromLogin", isFromLogin)
             if (!isFromLogin) {
-                val userModel = UserModel("", "", "", 0,0)
+                val userModel = UserModel("", "", "", 0, 0)
                 userModel.dateOfBirth = finalStr
                 intent.putExtra("userModel", userModel)
             }
             startActivity(intent)
         }
     }
-
     private fun getAge(dobString: String): Int {
         var date: Date? = null
         val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())

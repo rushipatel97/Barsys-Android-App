@@ -880,7 +880,7 @@ open class BaseActivity : AppCompatActivity() {
                             if (responseBody != null) {
                                 val jObjError = JSONObject(responseBody.string())
 
-                                if (tag != "loginApiCall") {
+                             //   if (tag != "loginApiCall") {
                                     when {
                                         jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
                                         jObjError.has("msg") -> showMessage(
@@ -891,7 +891,7 @@ open class BaseActivity : AppCompatActivity() {
                                             context, jObjError.getString("message")
                                         )
                                     }
-                                }
+                              //  }
                             }
                         } catch (e: Exception) {
                             e.printStackTrace()

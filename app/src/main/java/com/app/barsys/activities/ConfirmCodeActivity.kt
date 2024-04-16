@@ -2,6 +2,7 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
@@ -29,9 +30,12 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private lateinit var editText3: EditTextBackEvent
     private lateinit var editText4: EditTextBackEvent
     private lateinit var continueTv: TextView
+    private lateinit var resendCodeTv: TextView
+    private lateinit var timerTv: TextView
     private lateinit var titleLayout: LinearLayout
     private lateinit var tryAgainBtn: TextView
     private var isFromLogin: Boolean = false
+    lateinit var countDownTimer: CountDownTimer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,10 +54,13 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         titleLayout = findViewById(R.id.titleLayout)
         alterDialog = findViewById(R.id.alterDialog)
         tryAgainBtn = findViewById(R.id.try_again_btn)
+        resendCodeTv = findViewById(R.id.resendCodeTv)
+        timerTv = findViewById(R.id.timerTv)
         textWatcher(editText1, editText2, editText1)
         textWatcher(editText2, editText3, editText1)
         textWatcher(editText3, editText4, editText2)
         textWatcher(editText4, editText4, editText3)
+
 
         continueTv.setOnClickListener {
             val editText1Str = editText1.text.toString().trim()
@@ -70,12 +77,40 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                 titleLayout.visibility = View.GONE
             }
         }
+        resendCodeTv.setOnClickListener {
+            val phoneNumber = intent.getStringExtra("phoneNumber")
+            verifyphonenumberv1(this, phoneNumber!!, "verifyPhone")
+            timerTv.visibility = View.VISIBLE
+            resendCodeTv.setTextColor(resources.getColor(R.color.text_color_dark_grey2))
+            resendCodeTv.isEnabled = false
+            enableTimer()
+        }
 
         tryAgainBtn.setOnClickListener {
             alterDialog.visibility = View.GONE
             bottomLayout.visibility = View.VISIBLE
             titleLayout.visibility = View.VISIBLE
         }
+    }
+
+    private fun enableTimer() {
+        countDownTimer = object : CountDownTimer(30000, 1000) {
+            override fun onTick(millisUntilFinished: Long) {
+                timerTv.text = "00:"+(millisUntilFinished / 1000).toString()+" sec"
+            }
+
+            override fun onFinish() {
+                timerTv.visibility = View.GONE
+                resendCodeTv.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+                resendCodeTv.isEnabled = true
+            }
+        }
+        countDownTimer.start()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        countDownTimer.cancel()
     }
 
     private fun textWatcher(
