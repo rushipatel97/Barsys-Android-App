@@ -4,6 +4,7 @@ package com.app.barsys.rest
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import java.util.concurrent.TimeUnit
 
 object ApiClient {
     //private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
@@ -15,10 +16,11 @@ object ApiClient {
     val client: Retrofit?
         get() {
             if (retrofit == null) {
-                val httpClient = OkHttpClient.Builder()
+                val httpClient: OkHttpClient = OkHttpClient.Builder()
+                    .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
                 retrofit = Retrofit.Builder()
                     .baseUrl(BASE_URL)
-                    .client(httpClient.build())
+                    .client(httpClient)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build()
             }
