@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="-2dp"
+        android:background="@drawable/login_bg">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="530dp"
+            android:background="@drawable/login_top_bg" />
+
+        <RelativeLayout
+            android:id="@+id/topLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/optionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp">
+
+                <ImageView
+                    android:id="@+id/back_btn"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="15dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/back_btn_2" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/optionLayout"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Sign Up"
+                    android:textColor="@color/white"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:layout_width="244dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="3sp"
+                    android:text="Enter your phone number and we will send you a confirmation code."
+                    android:textColor="@color/text_color_white_grey"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/bottomLayout"
+            android:layout_width="match_parent"
+            android:layout_height="330dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/box_curve_black">
+
+            <TextView
+                android:id="@+id/headerTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="50dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:letterSpacing="0.02"
+                android:text="Phone Number"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <RelativeLayout
+                android:id="@+id/enterValueLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/headerTv"
+                android:layout_marginHorizontal="17dp">
+
+                <RelativeLayout
+                    android:id="@+id/phoneNumberLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/phoneEditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_toRightOf="@id/codeTextView"
+                        android:backgroundTint="@color/transparant"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:importantForAutofill="no"
+                        android:inputType="phone"
+                        android:letterSpacing="0.01"
+                        android:maxLength="10"
+                        android:paddingBottom="22dp"
+                        android:textColor="@color/white"
+                        android:textColorHint="@color/white"
+                        android:textSize="16dp" />
+
+                    <TextView
+                        android:id="@+id/codeTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginTop="7dp"
+                        android:layout_toEndOf="@+id/downArrow_iv"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="start"
+                        android:text="+1"
+                        android:textColor="@color/white"
+                        android:textSize="16dp" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/flagImageView"
+                        android:layout_width="28dp"
+                        android:layout_height="20dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginTop="8.5dp"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/canada_flag" />
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:id="@+id/downArrow_iv"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_marginStart="5dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_toEndOf="@+id/flagImageView"
+                        android:padding="6dp"
+                        android:src="@drawable/down_arrow" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_marginTop="40dp"
+                        android:layout_marginEnd="3dp"
+                        android:background="@color/white" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/termsOfServiceCb"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_below="@+id/enterValueLayout"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="10dp"
+                android:button="@drawable/custom_checkbox"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center_vertical"
+                android:paddingLeft="10dp"
+                android:text="Terms  of Service"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <androidx.appcompat.widget.AppCompatCheckBox
+                android:id="@+id/privacyPolicyCb"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_below="@+id/termsOfServiceCb"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="10dp"
+                android:button="@drawable/custom_checkbox"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center_vertical"
+                android:paddingLeft="10dp"
+                android:text="Privacy Policy"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/next_tv"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@+id/privacyPolicyCb"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/capsule_shape_round_corner"
+                android:clipToOutline="true"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center"
+                android:lineSpacingExtra="6sp"
+                android:text="Next"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+        </RelativeLayout>
+    </RelativeLayout>
+</RelativeLayout>

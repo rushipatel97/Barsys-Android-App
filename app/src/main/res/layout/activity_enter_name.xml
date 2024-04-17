@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/enter_name_bg">
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="365dp"
+            android:background="@drawable/enter_name_filter_bg" />
+
+        <RelativeLayout
+            android:id="@+id/topLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/optionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="50dp">
+
+                <ImageView
+                    android:id="@+id/back_btn"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="15dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/back_btn_2" />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/titleLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/optionLayout"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="What should we call you?"
+                    android:textColor="@color/white"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:layout_width="244dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="3sp"
+                    android:text="Please enter your name below."
+                    android:textColor="@color/white"
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/bottomLayout"
+            android:layout_width="match_parent"
+            android:layout_height="360dp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/box_curve_black">
+
+            <TextView
+                android:id="@+id/firstNameTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="50dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:letterSpacing="0.02"
+                android:text="First Name*"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <com.app.barsys.utils.EditTextBackEvent
+                android:id="@+id/firstNameEt"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@+id/firstNameTv"
+                android:layout_marginHorizontal="17dp"
+                android:backgroundTint="@color/white"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:letterSpacing="0.01"
+                android:singleLine="true"
+                android:maxLines="1"
+                android:paddingBottom="20dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/lastNameTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/firstNameEt"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:letterSpacing="0.02"
+                android:text="Last Name"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <com.app.barsys.utils.EditTextBackEvent
+                android:id="@+id/lastNameEt"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@+id/lastNameTv"
+                android:layout_marginHorizontal="17dp"
+                android:backgroundTint="@color/white"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:singleLine="true"
+                android:maxLines="1"
+                android:letterSpacing="0.01"
+                android:paddingBottom="20dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/next_tv"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@+id/lastNameEt"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/capsule_shape_round_corner"
+                android:clipToOutline="true"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center"
+                android:lineSpacingExtra="6sp"
+                android:text="Next"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+        </RelativeLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

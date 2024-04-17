@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".fragments.CreateFragment">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="-26dp"
+        android:background="@drawable/create_main_bg" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="65dp">
+
+        <ImageView
+            android:id="@+id/barsys_img"
+            android:layout_width="25dp"
+            android:layout_height="29dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="30dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/barsys_icon_explore" />
+
+        <ImageView
+            android:id="@+id/like_img"
+            android:layout_width="24dp"
+            android:layout_height="21dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:layout_toStartOf="@+id/user_img"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/heart_create" />
+
+
+        <ImageView
+            android:id="@+id/user_img"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/user_create"
+            android:tint="@color/white"
+            app:tint="@color/white" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/topLayout"
+        android:fillViewport="true"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/addLiquorMainLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RelativeLayout
+                    android:id="@+id/addLiquorLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/capsule_shape_gray_fill_round_corner_12">
+
+                    <ImageView
+                        android:id="@+id/addicon"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="20dp"
+                        android:src="@drawable/add_icon" />
+
+                    <TextView
+                        android:id="@+id/myLiquorTextTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_toRightOf="@id/addicon"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:letterSpacing="0.01"
+                        android:text="My Liquor Inventory"
+                        android:textColor="@color/white"
+                        android:textSize="16dp" />
+
+                    <TextView
+                        android:id="@+id/liquorCountTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="20dp"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:text="(0)"
+                        android:textColor="@color/text_color_dark_grey"
+                        android:textSize="14dp" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/addLiquorLayout"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="-10dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="@drawable/box_bottom_curve_gray">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/myLiquorSelectRv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_marginBottom="15dp"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        android:visibility="gone" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/myMixerMainLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/addLiquorMainLayout"
+                android:layout_marginBottom="70dp">
+
+                <RelativeLayout
+                    android:id="@+id/myMixerLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/capsule_shape_gray_fill_round_corner_12">
+
+                    <ImageView
+                        android:id="@+id/addicon2"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="20dp"
+                        android:src="@drawable/add_icon" />
+
+                    <TextView
+                        android:id="@+id/myMixerTextTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_toRightOf="@id/addicon2"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:letterSpacing="0.01"
+                        android:text="My Mixer Inventory"
+                        android:textColor="@color/white"
+                        android:textSize="16dp" />
+
+                    <TextView
+                        android:id="@+id/mixerCountTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="20dp"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:text="(0)"
+                        android:textColor="@color/text_color_dark_grey"
+                        android:textSize="14dp" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/myMixerLayout"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="-10dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="@drawable/box_bottom_curve_gray">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/myMixerSelectRv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_marginBottom="15dp"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never"
+                        android:visibility="gone" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+        </RelativeLayout>
+    </ScrollView>
+
+
+</RelativeLayout>

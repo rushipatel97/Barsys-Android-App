@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:overScrollMode="never"
+    android:background="@color/black"
+    tools:context=".fragments.AboutRecipeFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="20dp">
+
+            <RelativeLayout
+                android:id="@+id/nameLayout"
+                android:layout_width="match_parent"
+                android:layout_height="32dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/person_img"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/person_img_recipe"
+                    app:riv_corner_radius="100dp" />
+
+                <TextView
+                    android:id="@+id/person_name_tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_toRightOf="@+id/person_img"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="0dp"
+                    android:textSize="14dp"
+                    android:text="Patron"
+                    android:textColor="@color/like_color" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/description_tv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/nameLayout"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:letterSpacing="0.01"
+                android:lineSpacingExtra="-3sp"
+                android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna."
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+
+            <View
+                android:id="@+id/view1"
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_below="@+id/description_tv"
+                android:layout_marginTop="20dp"
+                android:background="@color/white" />
+
+            <LinearLayout
+                android:id="@+id/infoLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/view1"
+                android:layout_marginTop="25dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.2"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="0dp"
+                    android:text="Ice"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/iceTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.8"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="6dp"
+                    android:text="Cubes in shaker. None in glass."
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/infoLayout2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/infoLayout1"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.2"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="0dp"
+                    android:text="Glass"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/glassTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.8"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="6dp"
+                    android:text="Margarita Glass"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/infoLayout3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/infoLayout2"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.2"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="0dp"
+                    android:text="Garnish"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/garnishTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.8"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="6dp"
+                    android:text="Cherry"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/infoLayout4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/infoLayout3"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="144dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_weight="0.2"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0"
+                    android:lineSpacingExtra="0dp"
+                    android:text="Extra"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/extraTextView"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="0.8"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="6dp"
+                    android:text="1 tsp mint liqueur "
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+
+            </LinearLayout>
+        </RelativeLayout>
+
+    </RelativeLayout>
+</androidx.core.widget.NestedScrollView>

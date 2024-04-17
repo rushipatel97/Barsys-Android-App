@@ -1,0 +1,386 @@
+package com.app.barsys.activities
+
+import android.animation.ObjectAnimator
+import android.content.Context
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.view.animation.LinearInterpolator
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ProgressBar
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
+import androidx.core.view.marginEnd
+import androidx.core.view.marginStart
+import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication.Companion.isSendMessage
+import com.app.barsys.application.BarsysApplication.Companion.message
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.otamodule.app.ConnectionListener
+import com.app.barsys.otamodule.app.ConnectionReceiver
+import com.app.barsys.otamodule.app.ProgressListener
+import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
+
+class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
+
+    private lateinit var closeImg: ImageView
+    private lateinit var nowCraftTv: TextView
+    private lateinit var ingredientNameTextView: TextView
+    private lateinit var qtyTv: TextView
+    private lateinit var addTv: TextView
+    private lateinit var infoTv: TextView
+    private lateinit var cocktailsNameTv: TextView
+    private lateinit var progressLayout: LinearLayout
+    private lateinit var context: Context
+    private var totalCount = 4
+    private var lastmessage = ""
+    private val progressBars = java.util.ArrayList<ProgressBar>()
+    private val names = java.util.ArrayList<String>()
+    private val quantity = java.util.ArrayList<String>()
+    private val ids = java.util.ArrayList<Int>()
+    private val sendIds = java.util.ArrayList<Int>()
+    private val basesMixers = java.util.ArrayList<Boolean>()
+    private var isCancelled = false
+    private var pos = 0
+    private lateinit var recipeModel : RecipeModel
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_pouring)
+
+        ProgressReceiver.bindListener(this)
+        ConnectionReceiver.bindListener(this)
+
+        activity = this
+        setOnResume()
+        init()
+    }
+
+    private fun init() {
+        closeImg = findViewById(R.id.close_img)
+        nowCraftTv = findViewById(R.id.now_craft_tv)
+        ingredientNameTextView = findViewById(R.id.item_name_tv)
+        progressLayout = findViewById(R.id.progressLayout)
+        addTv = findViewById(R.id.add_tv)
+        qtyTv = findViewById(R.id.qty_tv)
+        infoTv = findViewById(R.id.info_tv)
+        cocktailsNameTv = findViewById(R.id.cocktails_name_tv)
+
+        closeImg.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.sendMessage("202")
+            }
+
+            finish() }
+
+        context = this
+
+        recipeModel = intent.getParcelableExtra("recipeModel")!!
+
+        if (recipeModel == null) {
+            return
+        }
+
+        if (!intent.getBooleanExtra("isCustom", false)) {
+            recipeModel.curatedIngredientsBaseModels =
+                AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()?.getAll(recipeModel.id) as ArrayList<CuratedIngredientsBaseModel>
+            recipeModel.curatedMixersBaseModels =
+                AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()?.getAll(recipeModel.id) as ArrayList<CuratedMixersBaseModel>
+        }
+
+        if (recipeModel.curatedIngredientsBaseModels != null) {
+            message = makeString(
+                recipeModel.curatedIngredientsBaseModels,
+                recipeModel.curatedMixersBaseModels
+            )
+            if (message.equals("", ignoreCase = true)) {
+                finish()
+                return
+            }
+        } else {
+            finish()
+            return
+        }
+
+        if (recipeModel == null || recipeModel.name == null) {
+            finish()
+            return
+        }
+
+        cocktailsNameTv.text = recipeModel.name
+
+        totalCount =
+            recipeModel.curatedIngredientsBaseModels.size + recipeModel.curatedMixersBaseModels.size
+        setProgressBar()
+
+        for (i in 0 until recipeModel.curatedIngredientsBaseModels.size) {
+            names.add(recipeModel.curatedIngredientsBaseModels[i].name!!)
+            quantity.add(recipeModel.curatedIngredientsBaseModels[i].baseQuantValue.toString())
+            ids.add(recipeModel.curatedIngredientsBaseModels[i].fkIngredientBase)
+            basesMixers.add(true)
+        }
+
+        for (i in 0 until recipeModel.curatedMixersBaseModels.size) {
+            names.add(recipeModel.curatedMixersBaseModels[i].name!!)
+            quantity.add(recipeModel.curatedMixersBaseModels[i].mixerQuantValue.toString())
+            ids.add(recipeModel.curatedMixersBaseModels[i].fkIngredientMixer)
+            basesMixers.add(false)
+        }
+
+        activity = this
+
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            isSendMessage = true
+            mBindedService!!.startCommand()
+        }
+    }
+
+    fun sendCommand(s: String) {
+        if (s.equals("202,401", ignoreCase = true)) {
+            runOnUiThread {
+                if (mBindedService != null && mBindedService!!.isCancellDrink) {
+                    mBindedService!!.isCancellDrink = false
+                    Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
+                }
+            }
+        } else if (s.equals("Bluetooth", ignoreCase = true)) {
+            mBindedService!!.sendMessage(message)
+        } else if (s.equals("BluetoothDisconnect", ignoreCase = true)) {
+            showBluetoothDisconnected()
+        }
+    }
+
+    private fun startAnimationFirst1(
+        progressBar: ProgressBar,
+        runningIngredient: String,
+        quantity: String,
+        position: Int
+    ) {
+        runOnUiThread {
+            val progressAnimator = ObjectAnimator.ofInt(progressBar, "progress", 0, 100)
+            progressAnimator.setDuration(500)
+            progressAnimator.interpolator = LinearInterpolator()
+            progressAnimator.start()
+            Handler(Looper.getMainLooper()).post {
+                ingredientNameTextView.text = runningIngredient
+                qtyTv.text = "$quantity ml"
+            }
+        }
+    }
+
+    fun setReadData(message: String) {
+        if (message.contains("217,405") || message.equals("219,405", ignoreCase = true)) {
+            //waiting for glass
+            runOnUiThread { showPlaceGlass() }
+        } else if (message.equals("217,401", ignoreCase = true) || message.equals(
+                "219,401",
+                ignoreCase = true
+            )
+        ) {
+            //glass placed
+            runOnUiThread { showfullLayout() }
+        } else if (message.equals("218,$pos,405", ignoreCase = true)) {
+            // First ingredient can be poured
+            runOnUiThread {
+                if (names.size > pos) {
+                    ingredientNameTextView.text = names[pos]
+                    qtyTv.text = quantity[pos] + " ml"
+                }
+            }
+        } else if (message.startsWith("231,")) {
+            if (lastmessage.equals(message, ignoreCase = true)) {
+                return
+            }
+            lastmessage = message
+            if (totalCount > pos) {
+                sendIds.add(ids[pos])
+                if (pos + 1 > names.size) {
+                    startAnimationFirst1(progressBars[pos], names[pos + 1], quantity[pos + 1], pos)
+                } else {
+                    startAnimationFirst1(progressBars[pos], names[pos], quantity[pos], pos)
+                }
+                pos += 1
+                try {
+                    if (recipeModel.isCustom === 1) {
+                        if (basesMixers.size > pos - 1 && pos - 1 > 0) {
+                            updateMake(
+                                0,
+                                recipeModel.id,
+                                basesMixers.get(pos - 1),
+                                sendIds,
+                                recipeModel.isFromCreate,
+                                0
+                            )
+                        }
+                    } else {
+                        if (basesMixers.size > pos - 1 && pos - 1 > 0) {
+                            updateMake(
+                                recipeModel.id,
+                                0,
+                                basesMixers.get(pos - 1),
+                                sendIds,
+                                recipeModel.isFromCreate,
+                                0
+                            )
+                        }
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+        } else if (message.equals("218,401", ignoreCase = true)) {
+            //drink complete
+        } else if (message.contains("221,405")) {
+            //glass can be removed
+            if (lastmessage.equals(message, ignoreCase = true)) {
+                return
+            }
+            lastmessage = message
+            runOnUiThread {
+                if (isCancelled) {
+                    isCancelled = false
+                    return@runOnUiThread
+                }
+
+                val intent = Intent(this, PouringCompleteActivity::class.java)
+                intent.putExtra("recipeModel", recipeModel)
+                startActivity(intent)
+                finish()
+            }
+        } else if (message.equals("202,401", ignoreCase = true)) {
+            runOnUiThread {
+                if (mBindedService != null && mBindedService!!.isCancellDrink) {
+                    mBindedService!!.isCancellDrink = false
+                    Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
+                }
+                isCancelled = true
+                finish()
+            }
+        } else if (message.equals("221,401", ignoreCase = true)) {
+            //glass removed
+            setResult(RESULT_OK)
+            finish()
+        }
+    }
+
+    private fun setProgressBar() {
+        val paramMain = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT
+        )
+        val a = LinearLayout(this)
+        a.orientation = LinearLayout.HORIZONTAL
+        a.layoutParams = paramMain
+        a.weightSum = totalCount.toFloat()
+        val param = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            1f
+        )
+        for (i in 0 until totalCount) {
+            val firstVsiew = LinearLayout(this)
+            firstVsiew.layoutParams = param
+            firstVsiew.orientation = LinearLayout.HORIZONTAL
+            val progressBar = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal)
+            progressBar.progressTintList = ColorStateList.valueOf(Color.parseColor("#C68E73"))
+            progressBar.progressDrawable = resources.getDrawable(R.drawable.progressbar)
+            progressBar.setPadding(10, 3, 10, 3)
+            progressBar.background = resources.getDrawable(R.drawable.progressbar_background)
+            val params = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 15)
+            progressBar.layoutParams = params
+            firstVsiew.addView(progressBar)
+            a.addView(firstVsiew)
+            progressBars.add(progressBar)
+        }
+        progressLayout.addView(a)
+    }
+
+    private fun showBluetoothDisconnected() {
+        AlertDialog.Builder(this, R.style.Theme_AppCompat_Dialog_Alert)
+            .setMessage("The coaster is disconnected, please connect to the coaster to craft the recipe.")
+            .setCancelable(false)
+            .setPositiveButton(
+                android.R.string.ok
+            ) { _: DialogInterface?, _: Int -> finish() }
+            .setIcon(android.R.drawable.ic_dialog_alert)
+            .show()
+    }
+
+    private fun makeString(
+        cocktailIngredientModels: List<CuratedIngredientsBaseModel>,
+        curatedMixersBaseModels: List<CuratedMixersBaseModel>
+    ): String {
+        //200,45,110,0,0,0,0,0,0,0,0,0,0,0,0
+        val stringBuilder = StringBuilder()
+        stringBuilder.append("200").append(",")
+
+        //int unit = AppPreferences.getInstance().getPref().getInt("unit", 1);
+        for (i in cocktailIngredientModels.indices) {
+            var quantity = cocktailIngredientModels[i].baseQuantValue
+            if (quantity < 5) {
+                quantity = 5.0
+            }
+            stringBuilder.append(quantity).append(",")
+        }
+        for (i in curatedMixersBaseModels.indices) {
+            var quantity = curatedMixersBaseModels[i].mixerQuantValue
+            if (quantity < 5) {
+                quantity = 5.0
+            }
+            stringBuilder.append(quantity).append(",")
+        }
+        val appendCount = 14 - (cocktailIngredientModels.size + curatedMixersBaseModels.size)
+        for (i in 0 until appendCount) {
+            if (i + 1 == appendCount) {
+                stringBuilder.append("00.00")
+            } else {
+                stringBuilder.append("00.00").append(",")
+            }
+        }
+        return stringBuilder.toString()
+    }
+
+    private fun showPlaceGlass(){
+        ingredientNameTextView.visibility = View.VISIBLE
+        cocktailsNameTv.visibility = View.VISIBLE
+        ingredientNameTextView.text = "Place Glass"
+
+        addTv.visibility = View.GONE
+        qtyTv.visibility = View.GONE
+        infoTv.visibility = View.GONE
+        progressLayout.visibility = View.GONE
+    }
+
+    private fun showfullLayout() {
+        cocktailsNameTv.visibility = View.VISIBLE
+        addTv.visibility = View.VISIBLE
+        qtyTv.visibility = View.VISIBLE
+        ingredientNameTextView.visibility = View.VISIBLE
+        infoTv.visibility = View.VISIBLE
+        progressLayout.visibility = View.VISIBLE
+    }
+
+    override fun onConnectionChanged(state: Boolean) {
+
+    }
+
+    override fun onProgress(progress: Int, text: String) {
+    }
+}

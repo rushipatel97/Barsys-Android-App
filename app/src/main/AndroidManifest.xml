@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
+    <application
+        android:name=".application.BarsysApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/icon_black"
+        android:label="@string/app_name"
+        android:largeHeap="false"
+        android:requestLegacyExternalStorage="true"
+        android:roundIcon="@drawable/icon_black"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="31">
+        <activity
+            android:name=".activities.ExploreRecipeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PouringDrinkCompletedActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PouringAdditionalIngredientsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PouringCompleteActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PouringActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.EnterDrinkActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".activities.NewPaymentMethodActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PaymentMethodActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.AddAddressActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustPan" />
+        <activity
+            android:name=".activities.SavedAddressActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.YourInfoActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.ProfileActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.MyFavoritesActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PreferenceActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.MyDrinksActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.MixListDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.AllMixListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.AddLiquorMixerInventoryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.SelectQuantityActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.AddLiquorAndMixerActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.RecipeActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" >
+
+        </activity>
+        <activity
+            android:name=".activities.HomeActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"/>
+        <activity
+            android:name=".activities.ConfirmCodeActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.EnterPhoneNumAndEmailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.InfoActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.LastQuestionActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.QuestionOneActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme"/>
+        <activity
+            android:name=".activities.EnterNameActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.SignupActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.SignupActivityNew"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.SignupSecondNew"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan"/>
+        <activity
+            android:name=".activities.LoginActivityNew"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan"/>
+        <activity
+            android:name=".activities.DobFailActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.DOBActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme" />
+        <activity
+            android:name=".activities.WelcomeActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".services.BluetoothService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice"/>
+
+        <service
+            android:foregroundServiceType="connectedDevice"
+            android:name=".otamodule.app.ForegroundService"
+            android:exported="true" />
+    </application>
+
+</manifest>

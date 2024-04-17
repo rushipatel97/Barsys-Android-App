@@ -1,0 +1,225 @@
+package com.app.barsys.utils
+
+import android.view.View
+import android.widget.TextView
+
+object Constants {
+    var isChangeTab = false
+    var positionTab = 0
+
+    //public final static String clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com";
+    const val clientId = "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com"
+    const val baseImagePath = "https://m2.cwspirits.com/media/catalog/product"
+    const val yearsMessage =
+        "Are you 21+?\n\nAre you 21 years or old and want to continue to CWS Spirits?"
+
+    //0 for dev, 1 for live
+    const val mode = 1
+    const val mlString = " ML"
+    const val ozString = " OZ"
+
+    /*Preferences tags*/
+    const val authToken = "authenticationToken"
+    const val userId = "userId"
+    const val uniqueId = "uniqueId"
+    const val userSessionId = "userSessionId"
+    const val userName = "userName"
+    const val emailAddress = "emailAddress"
+    const val userType = "userType"
+    const val userHardware = "userHardware"
+    const val usermagentoStoreUserId = "usermagentoStoreUserId"
+    const val ingredientBaseVersion = "ingredientBaseVersion"
+    const val ingredientBrandVersion = "ingredientBrandVersion"
+    const val garnishVersion = "garnishVersion"
+    const val glassVersion = "glassVersion"
+    const val curatedRecipeVersion = "curatedRecipeVersion"
+    const val metaDataDownloaded = "metaDataDownloaded"
+    const val newDatabaseIntegrated = "newDatabaseIntegrated"
+    const val introScreens = "introScreens"
+    const val versionNumberShown = "versionNumber"
+    const val followingRecipeIds = "followingRecipeIds"
+
+    /*Version Keys*/
+    const val ingredientBase = "Ingredient Base Version"
+    const val ingredientBrand = "Ingredient Brand Version"
+    const val garnish = "Garnish Version"
+    const val glass = "Glass Version"
+    const val curatedRecipe = "Curated Recipe Version"
+    const val androidVersion = "Android App Version"
+
+    /*Api Call Tags*/
+    const val LoginApiCall = "loginApiCall"
+    const val SignUpApiCall = "signUpApiCall"
+    const val FacebookApiCall = "facebookApiCall"
+    const val GoogleApiCall = "googleApiCall"
+    const val maxCountRecipe = 10
+    const val maxCountIngredient = 10
+    const val maxCountPost = 10
+    const val ForgotPasswordApiCall = "forgotPasswordApiCall"
+    const val IngredientsBrandCall = "ingredientsBrandCall"
+    const val IngredientsApiCall = "ingredientsApiCall"
+    const val IngredientMixerApiCall = "ingredientMixerApiCall"
+    const val SearchMappingApiCall = "searchMappingApiCall"
+    const val GarnishApiCall = "garnishApiCall"
+    const val GlassApiCall = "glassApiCall"
+    const val IceApiCall = "iceApiCall"
+    const val RecipeApiCall = "recipeApiCall"
+    const val FirstRecipeApiCall = "firstRecipeApiCall"
+    const val VersionApiCall = "versionApiCall"
+    const val FirstVersionApiCall = "FirstVersionApiCall"
+    const val GetExploreVideos = "getExploreVideos"
+    const val GetCocktailOfTheMonth = "getCocktailOfTheMonth"
+    const val ViewListForRecipe = "viewListForRecipe"
+    const val IngredientViewList = "ingredientViewList"
+    const val PostViewList = "postViewList"
+    const val PopularDrinks = "popularDrinks"
+    const val PlayListApiCall = "playListApiCall"
+    const val PlayListApiCall1 = "playListApiCall1"
+    const val PlayListApiCall2 = "playListApiCall2"
+    const val PlayListApiCall3 = "playListApiCall3"
+    const val PlayListApiCall4 = "playListApiCall4"
+    const val UserRecommendations = "userRecommendations"
+    const val UserMixlogists = "userMixologists"
+    const val ShoppingList = "shoppingList"
+    const val AddShoppingList = "addShoppingList"
+    const val DeleteShoppingList = "deleteShoppingList"
+    const val DeleteShoppingListAll = "deleteShoppingListAll"
+    const val DeletePlaylistRecipe = "deletePlaylistRecipe"
+    const val CATEGORIES = "categories"
+    const val Session = "Session"
+    const val StatUserEventLike = "statUserEventLike"
+    const val StatUserEventView = "statUserEventView"
+    const val StatUserEventMake = "statUserEventMake"
+    const val StatSearchEvent = "statSearchEvent"
+    const val UpdateStatUserEventMake = "updateStatUserEventMake"
+    const val InterCuratedBase = "interCuratedBase"
+    const val InterCuratedMixer = "interCuratedMixer"
+    const val GetUserPlaylist = "getUserPlaylist"
+    const val GetUserPlaylistMapping = "getUserPlaylistMapping"
+    const val PostUserPlaylist = "postUserPlaylist"
+    const val UpdateUserPlaylist = "updateUserPlaylist"
+    const val DeleteUserPlaylist = "deleteUserPlaylist"
+    const val PostPlaylistRecipes = "postPlaylistRecipes"
+    const val UploadImage = "uploadImage"
+    const val GetUserBases = "getUserBases"
+    const val GetUserBrands = "getUserBrands"
+    const val GetUserMixers = "getUserMixers"
+    const val AddUserBases = "addUserBases"
+    const val AddUserMixers = "addUserMixers"
+    const val AddUserBrands = "addUserBrands"
+    const val BarcodeApi = "barcodeApi"
+    const val DeleteUserRecipe = "deleteUserRecipe"
+    const val GetFollowersRecipe = "getFollowersRecipe"
+    const val GetFollowing = "getFollowing"
+    const val Followuser = "followuser"
+    const val Unfollowuser = "unfollowuser"
+    const val DonotShowProgress = "DonotShowProgress"
+    const val PostStationCleaning = "postStationCleaning"
+    const val DeleteStationCleaning = "deleteStationCleaning"
+    const val GetStations = "getStations"
+    const val PostStations = "PostStations"
+    const val CwsCategories = "cwscategories"
+    const val DeleteUserAccount = "deleteUserAccount"
+    const val IsTermAccepted = "isTermAccepted"
+    const val TermAccepted = "TermAccepted"
+    const val UserRecipeGetApiCall = "userRecipeGetApiCall"
+    const val UserRecipeGetApiCall2 = "userRecipeGetApiCall2"
+    const val UserRecipePostApiCall = "userRecipePostApiCall"
+    const val UserRecipePutApiCall = "userRecipePutApiCall"
+    const val UserRecipeDelApiCall = "userRecipeDelApiCall"
+    const val UserRecipeDetailGetApiCall = "userRecipeDetailGetApiCall"
+    const val UserRecipeCustomGetApiCall = "userRecipeCustomGetApiCall"
+    const val UserPopularDrinks = "userPopularDrinks"
+    const val GetBrandCategory = "getBrandCategory"
+    const val GetBlogs = "GetBlogs"
+    const val GetTags = "GetTags"
+    const val UserIngredientsGetApiCall = "userIngredientsGetApiCall"
+    const val UserIngredientsPostApiCall = "userIngredientsPostApiCall"
+    const val UserIngredientsPutApiCall = "userIngredientsPutApiCall"
+    const val UserIngredientsDelApiCall = "userIngredientsDelApiCall"
+    const val UserIngredientsDetailGetApiCall = "userIngredientsDetailGetApiCall"
+    const val UserGarnishGetApiCall = "userGarnishGetApiCall"
+    const val UserGarnishPostApiCall = "userGarnishPostApiCall"
+    const val UserGarnishPutApiCall = "userGarnishPutApiCall"
+    const val UserGarnishDelApiCall = "userGarnishDelApiCall"
+    const val UserGarnishDetailGetApiCall = "userGarnishDetailGetApiCall"
+    const val UserInventoryBaseGetApiCall = "userInventoryBaseGetApiCall"
+    const val UserInventoryMixerGetApiCall = "userInventoryMixerGetApiCall"
+    const val UserInventoryBaseGetApiCallL = "userInventoryBaseGetApiCallL"
+    const val UserInventoryMixerGetApiCallL = "userInventoryMixerGetApiCallL"
+    const val DeleteUserInventoryBaseGetApiCall = "deleteUserInventoryBaseGetApiCall"
+    const val DeleteUserInventoryMixerGetApiCall = "deleteUserInventoryMixerGetApiCall"
+    const val AddUserInventoryBaseGetApiCall = "addUserInventoryBaseGetApiCall"
+    const val AddMultipleUserInventoryBaseGetApiCall = "addMultipleUserInventoryBaseGetApiCall"
+    const val AddUserInventoryMixerGetApiCall = "addUserInventoryMixerGetApiCall"
+    const val AddMultipleUserInventoryMixerGetApiCall = "AddMultipleUserInventoryMixerGetApiCall"
+    const val AddCoasterIngredient = "AddCoasterIngredient"
+    const val GetUserFavoritesApiCall = "getUserFavoritesApiCall"
+    const val PostUserFavoritesApiCall = "postUserFavoritesApiCall"
+    const val PostShareApiCall = "postShareApiCall"
+    const val LikePostApiCall = "likePostApiCall"
+    const val PostCountApiCall = "postCountApiCall"
+    const val GetBrandVideo = "getBrandVideo"
+    const val GetMixologists = "getMixologists"
+    const val GetMixologistsDrinks = "getMixologistsDrinks"
+    const val GetDrinkDetail = "getDrinkDetail"
+
+    /*Alert Messages*/
+    const val enterUserName = "Please enter username"
+    const val enterEmailAddress = "Please enter email address"
+    const val enterValidEmailAddress = "Please enter valid email address"
+    const val enterPassword = "Please enter password"
+    const val enterConfirmPassword = "Please enter confirm password"
+    const val passwordsDonotMatch = "Passwords do not match"
+    const val noInternet = "Please check your internet connection"
+    const val apiFailed = "Some error occurred, please try again"
+    fun getMetricName(value: Int): String {
+        //0->Piece 1->Pinch 2->Teaspoons 3->Strip 4->Dash 5->Drop >Splash(es) 7->Barspoon
+        if (value == 0) {
+            return "Piece(s)"
+        } else if (value == 1) {
+            return "Pinch(s)"
+        } else if (value == 2) {
+            return "Teaspoons(s)"
+        } else if (value == 3) {
+            return "Strip(s)"
+        } else if (value == 4) {
+            return "Dash(es)"
+        } else if (value == 5) {
+            return "Drop(s)"
+        } else if (value == 6) {
+            return "Splash(es)"
+        } else if (value == 7) {
+            return "Barspoon(s)"
+        }
+        return ""
+    }
+
+    fun setMixTechnique(value: String?, shakenTextTextView: TextView) {
+        if (value == null || value.equals("", ignoreCase = true)) {
+            shakenTextTextView.visibility = View.GONE
+            return
+        }
+        if (value.equals("1", ignoreCase = true)) {
+            shakenTextTextView.text = "Shaken"
+        } else if (value.equals("2", ignoreCase = true)) {
+            shakenTextTextView.text = "Stirred"
+        } else if (value.equals("3", ignoreCase = true)) {
+            shakenTextTextView.text = "Stir with Ice and Strain"
+        } else {
+            shakenTextTextView.visibility = View.GONE
+        }
+    }
+
+    enum class Type(var i: Int, var typeName: String) {
+        Vodka(0, "Vodka"),
+        Gin(1, "Gin"),
+        Tequila(2, "Tequila"),
+        Rum(3, "Rum"),
+        Whiskey(4, "Whiskey"),
+        Vermouth(5, "Vermouth"),
+        Brandy(6, "Brandy"),
+        Other(7, "Other"),
+        Mixer(8, "Mixer")
+    }
+}

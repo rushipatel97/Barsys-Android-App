@@ -1,0 +1,164 @@
+package com.app.barsys.fragments
+
+import android.app.Activity
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.app.barsys.R
+import com.app.barsys.activities.AddLiquorMixerInventoryActivity
+import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.adapter.SelectedLiquorInventoryAdapter
+import com.app.barsys.adapter.SelectedMixerInventoryAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
+
+class MyBarFragment : Fragment() {
+
+    private lateinit var likeImg: ImageView
+    private var isLike = false
+    private lateinit var addLiquorLayout: RelativeLayout
+    private lateinit var myMixerLayout: RelativeLayout
+    private lateinit var myLiquorSelectRv: RecyclerView
+    private lateinit var myMixerSelectRv: RecyclerView
+    private lateinit var myLiquorTextTv: TextView
+    private lateinit var liquorCountTv: TextView
+    private lateinit var myMixerTextTv: TextView
+    private lateinit var mixerCountTv: TextView
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_my_bar, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        init(view)
+
+        setAdapters()
+    }
+
+    private fun init(view: View) {
+        likeImg = view.findViewById(R.id.like_img)
+        addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
+        myMixerLayout = view.findViewById(R.id.myMixerLayout)
+        myLiquorSelectRv = view.findViewById(R.id.myLiquorSelectRv)
+        myMixerSelectRv = view.findViewById(R.id.myMixerSelectRv)
+        myLiquorTextTv = view.findViewById(R.id.myLiquorTextTv)
+        liquorCountTv = view.findViewById(R.id.liquorCountTv)
+        myMixerTextTv = view.findViewById(R.id.myMixerTextTv)
+        mixerCountTv = view.findViewById(R.id.mixerCountTv)
+
+        addLiquorLayout.setOnClickListener {
+            val intent = Intent(context, AddLiquorMixerInventoryActivity::class.java)
+            intent.putExtra("isLiquorSelect", true)
+            startActivityForResult(intent, 1111)
+        }
+
+        myMixerLayout.setOnClickListener {
+            val intent = Intent(context, AddLiquorMixerInventoryActivity::class.java)
+            intent.putExtra("isLiquorSelect", false)
+            startActivityForResult(intent, 1111)
+        }
+
+        likeImg.setOnClickListener {
+            val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            setAdapters()
+        } else if (requestCode == 1111 && resultCode == Activity.RESULT_OK) {
+            setAdapters()
+        }
+    }
+    private fun setAdapters() {
+        val userInventoryBaseModels: MutableList<UserInventoryBaseModel> = AppDatabase.getDatabase(
+            requireActivity()
+        )?.userInventoryBaseDao()?.allCurated!!
+        val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
+            AppDatabase.getDatabase(
+                requireActivity()
+            )?.userInventoryMixerDao()?.allCurated!!
+        val userInventoryBaseModels1: List<UserInventoryBaseModel> = AppDatabase.getDatabase(
+            requireActivity()
+        )?.userInventoryBaseDao()?.allUser!!
+        val userInventoryMixerModels1: List<UserInventoryMixerModel> = AppDatabase.getDatabase(
+            requireActivity()
+        )?.userInventoryMixerDao()?.allUser!!
+        for (i in userInventoryBaseModels.indices) {
+            userInventoryBaseModels[i].name =
+                AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                    ?.getName(userInventoryBaseModels[i].fkIngredientBase)
+        }
+        for (i in userInventoryMixerModels.indices) {
+            userInventoryMixerModels[i].name =
+                AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getName(
+                    userInventoryMixerModels[i].fkIngredientMixer
+                )
+        }
+        for (i in userInventoryBaseModels1.indices) {
+            userInventoryBaseModels1[i].name =
+                AppDatabase.getDatabase(requireActivity())?.userBaseDao()
+                    ?.getBaseName(userInventoryBaseModels1[i].fkNewIngredientBase)
+        }
+        for (i in userInventoryMixerModels1.indices) {
+            userInventoryMixerModels1[i].name =
+                AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getName(
+                    userInventoryMixerModels1[i].fkNewIngredientMixer
+                )
+        }
+        userInventoryBaseModels.addAll(userInventoryBaseModels1)
+        userInventoryMixerModels.addAll(userInventoryMixerModels1)
+        val inventoryAdapter =
+            SelectedLiquorInventoryAdapter(userInventoryBaseModels, requireActivity())
+        myLiquorSelectRv.layoutManager = LinearLayoutManager(activity)
+        myLiquorSelectRv.adapter = inventoryAdapter
+
+        val inventoryMixerAdapter =
+            SelectedMixerInventoryAdapter(userInventoryMixerModels, requireActivity())
+        myMixerSelectRv.layoutManager = LinearLayoutManager(activity)
+        myMixerSelectRv.adapter = inventoryMixerAdapter
+
+        /*if (userInventoryBaseModels.size == 0 && userInventoryMixerModels.size == 0) {
+            readyToPourButton.setVisibility(View.GONE)
+        } else {
+            readyToPourButton.setVisibility(View.VISIBLE)
+        }*/
+
+        if (userInventoryBaseModels.size > 0) {
+            myLiquorSelectRv.visibility = View.VISIBLE
+            myLiquorTextTv.text = "Add Liquor"
+            liquorCountTv.text = "(" + userInventoryBaseModels.size.toString() + ")"
+        } else {
+            myLiquorSelectRv.visibility = View.GONE
+            myLiquorTextTv.text = "My Liquor Inventory"
+            liquorCountTv.text = "(0)"
+        }
+
+        if (userInventoryMixerModels.size > 0) {
+            myMixerSelectRv.visibility = View.VISIBLE
+            myMixerTextTv.text = "Add Mixer"
+            mixerCountTv.text = "(" + userInventoryMixerModels.size.toString() + ")"
+        } else {
+            myMixerTextTv.text = "My Mixer Inventory"
+            mixerCountTv.text = "(0)"
+            myMixerSelectRv.visibility = View.GONE
+        }
+    }
+}

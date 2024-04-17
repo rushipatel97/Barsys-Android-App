@@ -1,0 +1,32 @@
+package com.app.barsys.models
+
+import java.io.Serializable
+
+class LiquorAndMixerItemModel : Serializable {
+
+    var title: String? = ""
+    var subTitle: String? = ""
+    var showHeader: Boolean? = false
+    var firstChar: String? = ""
+    var qty: Double = 0.0
+    var id: Int = 0
+    var brandId: Int = 0
+
+    constructor(
+        title: String?,
+        subTitle: String?,
+        showHeader: Boolean?,
+        firstChar: String?,
+        qty: Double = 0.0,
+        id: Int = 0,
+                brandId: Int = 0
+    ) {
+        this.title = title
+        this.subTitle = subTitle
+        this.showHeader = showHeader
+        this.firstChar = firstChar
+        this.qty = qty
+        this.id = id
+        this.brandId = brandId
+    }
+}

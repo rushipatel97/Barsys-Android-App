@@ -1,0 +1,275 @@
+package com.app.barsys.fragments
+
+import android.content.Context
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.app.barsys.R
+import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.adapter.ReadyToPourAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.models.RecipeModel
+
+class CraftFragment : Fragment() {
+
+    private var isLike = false
+    private lateinit var likeImg: ImageView
+    private lateinit var readyToPourRv: RecyclerView
+    private var agedBlendedIntegers = java.util.ArrayList<Int>()
+    private var cranberryIntegers = java.util.ArrayList<Int>()
+    private var grapeFruitIntegers = java.util.ArrayList<Int>()
+    private var lemonadeIntegers = java.util.ArrayList<Int>()
+    private var limeIntegers = java.util.ArrayList<Int>()
+    private var orangeIntegers = java.util.ArrayList<Int>()
+    private var finalIntergersForResume: List<Int> = java.util.ArrayList()
+    private var whichStyle = 0
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        return inflater.inflate(R.layout.fragment_craft, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        init(view)
+    }
+
+    private fun init(view: View) {
+        likeImg = view.findViewById(R.id.like_img)
+        readyToPourRv = view.findViewById(R.id.readyToPourRv)
+        likeImg.setOnClickListener {
+            val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    private fun getIdsForStyles(integers: java.util.ArrayList<Int>?, baseId: Int, context: Context?) {
+        val id: List<Int> = AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(baseId)!!
+        agedBlendedIntegers.addAll(id)
+        val id2: MutableList<Int> = java.util.ArrayList()
+        val id3: MutableList<Int> = java.util.ArrayList()
+        for (i in id.indices) {
+            id2.addAll(AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(id[i])!!)
+        }
+        agedBlendedIntegers.addAll(id2)
+        for (i in id2.indices) {
+            id3.addAll(AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(id2[i])!!)
+        }
+        agedBlendedIntegers.addAll(id3)
+    }
+
+    private fun addMixers(text: String) {
+        val finalIntegers: List<Int> = AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getMixersIds("%$text")!!
+        if (text.equals("Cranberry Juice", ignoreCase = true)) {
+            cranberryIntegers.addAll(finalIntegers)
+        } else if (text.equals("Grapefruit Juice", ignoreCase = true)) {
+            grapeFruitIntegers.addAll(finalIntegers)
+        } else if (text.equals("Lemonade", ignoreCase = true)) {
+            lemonadeIntegers.addAll(finalIntegers)
+        } else if (text.equals("Lime Juice", ignoreCase = true)) {
+            limeIntegers.addAll(finalIntegers)
+        } else if (text.equals("Orange Juice", ignoreCase = true)) {
+            orangeIntegers.addAll(finalIntegers)
+        } else if (text.equals("Sugar Syrup", ignoreCase = true)) {
+            orangeIntegers.addAll(finalIntegers)
+        }
+    }
+
+    private fun setLogic() {
+        Handler(Looper.getMainLooper()).postDelayed({
+            whichStyle = 0
+            agedBlendedIntegers = java.util.ArrayList<Int>()
+            cranberryIntegers = java.util.ArrayList<Int>()
+            grapeFruitIntegers = java.util.ArrayList<Int>()
+            lemonadeIntegers = java.util.ArrayList<Int>()
+            limeIntegers = java.util.ArrayList<Int>()
+            orangeIntegers = java.util.ArrayList<Int>()
+            val baseIds: List<UserInventoryBaseModel> =
+                AppDatabase.getDatabase(requireActivity())?.userInventoryBaseDao()?.allCurated!!
+            val mixerIds: List<UserInventoryMixerModel> =
+                AppDatabase.getDatabase(requireActivity())?.userInventoryMixerDao()?.allCurated!!
+            val allIds: MutableList<Int> = java.util.ArrayList()
+            val mixerallIds: MutableList<Int> =
+                java.util.ArrayList()
+            for (i in baseIds.indices) {
+                val integers = java.util.ArrayList<Int>()
+                var name : String?
+                name = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                    ?.getName(baseIds[i].fkIngredientBase)
+                if (name == null) {
+                    name = ""
+                }
+                allIds.add(baseIds[i].fkIngredientBase)
+                if (name.lowercase().contains("Tequila".lowercase())) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getIngredientIdByName("Tequila")!!
+                    allIds.add(id)
+                    getIdsForStyles(integers, id, activity)
+                } else if (name.lowercase().contains("Vodka".lowercase())) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getIngredientIdByName("Vodka")!!
+                    allIds.add(id)
+                    getIdsForStyles(integers, id, activity)
+                } else if (name.lowercase().contains("Rum".lowercase())) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getIngredientIdByName("Rum")!!
+                    allIds.add(id)
+                    getIdsForStyles(integers, id, activity)
+                } else if (name.lowercase().contains("Whiskey".lowercase())) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getIngredientIdByName("Whiskey")!!
+                    allIds.add(id)
+                    getIdsForStyles(integers, id, activity)
+                } else if (name.lowercase().contains("Gin".lowercase())) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getIngredientIdByName("Gin")!!
+                    allIds.add(id)
+                    getIdsForStyles(integers, id, activity)
+                } else if (name.lowercase().contains("Liqueur".lowercase())) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+                        ?.getIngredientIdByName("Fruity Liqueur")!!
+                    allIds.add(id)
+                    getIdsForStyles(integers, id, activity)
+                }
+            }
+            for (i in mixerIds.indices) {
+                var text : String?
+                text = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                    ?.getName(mixerIds[i].fkIngredientMixer)
+                if (text == null) {
+                    text = ""
+                }
+                mixerallIds.add(mixerIds[i].fkIngredientMixer)
+                if (text.lowercase().equals("Cranberry Juice".lowercase(), ignoreCase = true)) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                        ?.getIngredientIdByName("Cranberry Juice")!!
+                    mixerallIds.add(id)
+                    addMixers(text)
+                } else if (text.lowercase()
+                        .equals("Grapefruit Juice".lowercase(), ignoreCase = true)
+                ) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                        ?.getIngredientIdByName("Grapefruit Juice")!!
+                    mixerallIds.add(id)
+                    addMixers(text)
+                } else if (text.lowercase().equals("Lemonade".lowercase(), ignoreCase = true)) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                        ?.getIngredientIdByName("Lemonade")!!
+                    mixerallIds.add(id)
+                    addMixers(text)
+                } else if (text.lowercase().equals("Lime Juice".lowercase(), ignoreCase = true)) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                        ?.getIngredientIdByName("Lime Juice")!!
+                    mixerallIds.add(id)
+                    addMixers(text)
+                } else if (text.lowercase().equals("Orange Juice".lowercase(), ignoreCase = true)) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                        ?.getIngredientIdByName("Orange Juice")!!
+                    mixerallIds.add(id)
+                    addMixers(text)
+                } else if (text.lowercase().equals("Sugar Syrup".lowercase(), ignoreCase = true)) {
+                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                        ?.getIngredientIdByName("Sugar Syrup")!!
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
+            }
+            allIds.addAll(agedBlendedIntegers)
+            mixerallIds.addAll(cranberryIntegers)
+            mixerallIds.addAll(grapeFruitIntegers)
+            mixerallIds.addAll(lemonadeIntegers)
+            mixerallIds.addAll(limeIntegers)
+            mixerallIds.addAll(orangeIntegers)
+            val hashSet = HashSet(allIds)
+            allIds.clear()
+            allIds.addAll(hashSet)
+            val hashSet2 = HashSet(mixerallIds)
+            mixerallIds.clear()
+            mixerallIds.addAll(hashSet2)
+            val recipeIds1: MutableList<Int> =
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()?.getRecipesids(allIds)?.toMutableList()!!
+            val recipeIds2: List<Int> =
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()?.getRecipesids(mixerallIds)!!
+            recipeIds1.addAll(recipeIds2)
+            val hashSet3 = HashSet(recipeIds1)
+            recipeIds1.clear()
+            recipeIds1.addAll(hashSet3)
+            val integers: MutableList<Int> = java.util.ArrayList()
+            for (i in recipeIds1.indices) {
+                val curatedIngredientsBaseModels: List<Int> =
+                    AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()?.getAllids(recipeIds1[i])!!
+                val curatedIngredientsBaseModels1: List<Int> = AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()?.getAllids(recipeIds1[i])!!
+                var doesContain = true
+                for (j in curatedIngredientsBaseModels.indices) {
+                    if (!allIds.contains(curatedIngredientsBaseModels[j])) {
+                        doesContain = false
+                        break
+                    }
+                }
+                for (j in curatedIngredientsBaseModels1.indices) {
+                    if (!mixerallIds.contains(curatedIngredientsBaseModels1[j])) {
+                        doesContain = false
+                        break
+                    }
+                }
+                if (doesContain) {
+                    integers.add(recipeIds1[i])
+                }
+            }
+            this.finalIntergersForResume = integers
+            getRecipes()
+        }, 300)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        setLogic()
+    }
+
+    private fun getRecipes() {
+        var recipeModels: List<RecipeModel?> =
+            AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllById(finalIntergersForResume)!!
+        if (recipeModels.isEmpty()) {
+            val baseIds: List<UserInventoryBaseModel> = AppDatabase.getDatabase(
+                requireActivity()
+            )?.userInventoryBaseDao()?.allCurated!!
+            val mixerIds: List<UserInventoryMixerModel> = AppDatabase.getDatabase(
+                requireActivity()
+            )?.userInventoryMixerDao()?.allCurated!!
+            val allIds = java.util.ArrayList<Int>()
+            for (i in baseIds.indices) {
+                allIds.add(baseIds[i].fkIngredientBase)
+            }
+            val mixerallIds = java.util.ArrayList<Int>()
+            for (i in mixerIds.indices) {
+                mixerallIds.add(mixerIds[i].fkIngredientMixer)
+            }
+            val recipeIds1: MutableList<Int> =
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()?.getRecipesids(allIds)!!
+                    .toMutableList()
+            val recipeIds2: List<Int> =
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()?.getRecipesids(mixerallIds)!!
+            recipeIds1.addAll(recipeIds2)
+            val hashSet3 = HashSet(recipeIds1)
+            recipeIds1.clear()
+            recipeIds1.addAll(hashSet3)
+            recipeModels = AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllById(recipeIds1)!!
+        }
+
+        val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
+        readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
+        readyToPourRv.setAdapter(stationReadyAdapter)
+    }
+}

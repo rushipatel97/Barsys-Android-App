@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/gray_capsule_shape_round_corner">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:id="@+id/blogPostIV"
+                android:layout_width="0dp"
+                android:layout_height="80dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="2dp"
+                android:layout_marginTop="1dp"
+                android:layout_marginBottom="1dp"
+                android:layout_weight="0.25"
+                android:scaleType="fitXY"
+                android:src="@drawable/blog_post_img"
+                app:riv_corner_radius_bottom_left="12dp"
+                app:riv_corner_radius_top_left="12dp" />
+
+            <RelativeLayout
+                android:layout_width="0dp"
+                android:layout_height="80dp"
+                android:layout_weight="0.75">
+
+                <ImageView
+                    android:id="@+id/likeBlogPost"
+                    android:layout_width="13dp"
+                    android:layout_height="11dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:src="@drawable/heart_blog_post" />
+
+                <TextView
+                    android:id="@+id/blogTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:letterSpacing="0.02"
+                    android:lineSpacingExtra="0sp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="Raise a Glass on Hanukkahs: 8 Recipes for a Cheerful Celebration!"
+                    android:textColor="@color/box_text_color"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/readTimeTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/blogTitleTv"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="5 MIN READ"
+                    android:lineSpacingExtra="2sp"
+                    android:textColor="@color/box_text_color"
+                    android:textSize="8sp" />
+            </RelativeLayout>
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+</LinearLayout>

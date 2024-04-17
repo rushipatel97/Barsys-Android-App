@@ -1,0 +1,622 @@
+package com.app.barsys.bluetooth;
+
+import static com.app.barsys.application.BarsysApplication.bleManager;
+import static com.app.barsys.application.BarsysApplication.hashMap;
+import static com.app.barsys.application.BarsysApplication.isSendMessage;
+import static com.app.barsys.application.BarsysApplication.message;
+
+import android.Manifest;
+import android.app.Activity;
+import android.bluetooth.BluetoothAdapter;
+import android.bluetooth.BluetoothDevice;
+import android.bluetooth.BluetoothGatt;
+import android.bluetooth.BluetoothGattCallback;
+import android.bluetooth.BluetoothGattCharacteristic;
+import android.bluetooth.BluetoothGattDescriptor;
+import android.bluetooth.BluetoothGattService;
+import android.bluetooth.BluetoothProfile;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.os.Handler;
+import android.os.ParcelUuid;
+import android.preference.PreferenceManager;
+import android.util.Log;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import androidx.core.app.ActivityCompat;
+
+import com.app.barsys.activities.HomeActivity;
+import com.app.barsys.activities.PouringActivity;
+import com.app.barsys.application.BarsysApplication;
+import com.app.barsys.utils.MyProgressDialog;
+import com.app.barsys.otamodule.app.ConnectionReceiver;
+import com.app.barsys.otamodule.app.DataListener;
+import com.app.barsys.otamodule.app.DataReceiver;
+import com.app.barsys.otamodule.ble.LEManager;
+import com.app.barsys.otamodule.ble.LeManagerCallbacks;
+
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import no.nordicsemi.android.ble.data.Data;
+
+public class BLservice implements DataListener {
+
+    public int id = 0;
+    public boolean btConnect = false;
+    public boolean isCancellDrink = false;
+    private BluetoothGatt connectedGatt;
+    private BluetoothGatt gatt1;
+    private BluetoothGattCharacteristic writeCharacteristic;
+    public Activity activity;
+    public MyProgressDialog myProgressDialog;
+    private BluetoothAdapter bluetoothadapter;
+    private final static String GATT_SERVICE_UUID = "0000ffe0-0000-1000-8000-00805f9b34fb";
+    private final static String GATT_CHARACTERISTIC_UUID = "0000ffe1-0000-1000-8000-00805f9b34fb";
+    private final static String GATT_SERVICE_UUID_NEW = "0000fff0-0000-1000-8000-00805f9b34fb";
+    private final static String GATT_SERVICE_UUID_NEW2 = "6E400001-B5A3-F393-E0A9-E50E24DCCA9E";
+    private final static String GATT_SERVICE_UUID_NEW3 = "fb1e4001-54ae-4a28-9f74-dfccb248601d";
+    private final static String GATT_CHARACTERISTIC_UUID_NEW = "0000fff2-0000-1000-8000-00805f9b34fb";
+    private final static String READ_CHARACTERISTIC_UUID_NEW = "0000fff1-0000-1000-8000-00805f9b34fb";
+    private final static String GATT_CHARACTERISTIC_UUID_NEW2 = "6E400003-B5A3-F393-E0A9-E50E24DCCA9E"; //Read
+    private final static String READ_CHARACTERISTIC_UUID_NEW2 = "6E400002-B5A3-F393-E0A9-E50E24DCCA9E"; // Write
+    private final static String GATT_CHARACTERISTIC_UUID_NEW3 = "fb1e4003-54ae-4a28-9f74-dfccb248601d"; //Read
+    private final static String READ_CHARACTERISTIC_UUID_NEW3 = "fb1e4002-54ae-4a28-9f74-dfccb248601d"; // Write
+    private final static String CLIENT_CHARACTERISTIC_CONFIGURATION = "00002902-0000-1000-8000-00805f9b34fb";
+    private final static String ACTION_GATT_CONNECTED = "android-er.ACTION_GATT_CONNECTED";
+    private final static String ACTION_GATT_DISCONNECTED = "android-er.ACTION_GATT_DISCONNECTED";
+    private final static String ACTION_DEVICE_NOT_FOUND = "android-er.ACTION_DEVICE_NOT_FOUNT ";
+    private final Handler mHandler = new Handler();
+    private BluetoothGattCharacteristic readCharacteristic;
+    public final static String BarsysTAG = "BarsysCoasterLogs";
+    public static BluetoothDevice deviceFinal;
+    boolean connected = false;
+    boolean fastMode = false;
+
+    private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            final String action = intent.getAction();
+
+            if (action != null && action.equals(BluetoothDevice.ACTION_FOUND)) {
+                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+
+                if (activity == null) {
+                    return;
+                }
+
+                if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                    return;
+                }
+                if (device != null && device.getName() != null) {
+                    String name = device.getName();
+                    String bt_target_name = "barsys_c";
+                    if (name != null) {
+                        if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
+                            if (!hashMap.containsKey(name)) {
+                                BLEdevice blEdevice = new BLEdevice(device, device.getName());
+                                if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
+                                    Short s = (Short) intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI);
+                                    if (s != null) {
+                                        blEdevice.rssi = s;
+                                    }
+                                }
+                                hashMap.put(device.getName(), blEdevice);
+
+                                // Get the UUIDs associated with the device
+                                ParcelUuid[] uuids = device.getUuids();
+                                if (uuids != null) {
+                                    for (ParcelUuid uuid : uuids) {
+                                        Log.d("BluetoothActivity", "UUID: " + uuid.toString());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+    public void scanLeDeviceNew(boolean enable, BluetoothAdapter bluetoothAdapter, Activity activity, int SCAN_PERIOD) {
+        hashMap.clear();
+
+        if (activity == null) {
+            return;
+        }
+
+        this.activity = activity;
+        this.bluetoothadapter = bluetoothAdapter;
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        if (enable) {
+            mHandler.postDelayed(() -> {
+                bluetoothadapter.cancelDiscovery();
+                if (hashMap.size() > 0) {
+
+                    dismissProgressDialog();
+
+                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
+                        if (hashMap.size() == 1) {
+                            ArrayList<BLEdevice> list = new ArrayList<>();
+                            for (String key : hashMap.keySet()) {
+                                list.add(hashMap.get(key));
+                            }
+                            deviceFinal = list.get(0).bluetoothDevice;
+                            connectToDevice(list.get(0).bluetoothDevice, activity);
+                        } else {
+                            if (hashMap.size() > 1) {
+                                /*AvailableMachinesDialog availableMachinesDialog = new AvailableMachinesDialog(hashMap, activity, BLservice.this, activity);
+                                availableMachinesDialog.setCancelable(false);
+                                availableMachinesDialog.show(activity.getFragmentManager(), "");*/
+                                if (activity instanceof HomeActivity){
+                                    ((HomeActivity)activity).openDialog2(hashMap);
+                                }
+                            } else {
+                                activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
+
+                                activity.runOnUiThread(() -> {
+                                    dismissProgressDialog();
+                                    Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+                                });
+                            }
+                        }
+                    }
+                } else {
+                    activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
+
+                    activity.runOnUiThread(() -> {
+                        dismissProgressDialog();
+                        Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+                    });
+                }
+            }, SCAN_PERIOD);
+
+            this.bluetoothadapter.startDiscovery();
+            IntentFilter discoverDevicesIntent = new IntentFilter(BluetoothDevice.ACTION_FOUND);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent, Context.RECEIVER_EXPORTED);
+            } else {
+                activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent);
+            }
+        } else {
+            bluetoothadapter.cancelDiscovery();
+        }
+    }
+
+    void connectToDevice(BluetoothDevice device, Activity activity) {
+
+        if (activity == null) {
+            return;
+        }
+
+        this.activity = activity;
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        connectedGatt = device.connectGatt(activity, false, mGattCallback);
+
+        SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(activity);
+        pref.edit().putString("pref_remote_mac_address", deviceFinal.getAddress()).apply();
+
+        //bluetoothadapter.getRemoteDevice(deviceFinal.getAddress()).createBond();
+
+        if (!activity.isDestroyed() && activity instanceof PouringActivity) {
+            ((PouringActivity) activity).sendCommand("Bluetooth");
+        }
+
+        Intent intent = new Intent();
+        intent.setAction("barsys.coaster.connected");
+        activity.sendBroadcast(intent);
+    }
+
+    public boolean disconnectble(Activity activity) {
+        if (activity == null) {
+            return false;
+        }
+
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            return false;
+        }
+        if (connectedGatt != null) {
+            connectedGatt.disconnect();
+            btConnect = false;
+
+            Intent intent = new Intent();
+            intent.setAction("barsys.coaster.disconnected");
+            activity.sendBroadcast(intent);
+        }
+
+        return true;
+    }
+
+    private final BluetoothGattCallback mGattCallback = new BluetoothGattCallback() {
+
+        @Override
+        public void onConnectionStateChange(final BluetoothGatt gatt, final int status, final int newState) {
+            if (activity == null) {
+                return;
+            }
+
+            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+            switch (newState) {
+                case BluetoothProfile.STATE_CONNECTED:
+                    btConnect = true;
+
+                    activity.runOnUiThread(() -> {
+                        dismissProgressDialog();
+                        Toast.makeText(activity, "Connected to Coaster", Toast.LENGTH_SHORT).show();
+                        callForegroundMethod();
+                    });
+
+                    String machineNumber = gatt.getDevice().getAddress();
+                    String machineName = gatt.getDevice().getName();
+                    Interchange.setConnectedDevice(gatt.getDevice());
+                    Interchange.setMachineNumberConnected(machineNumber);
+                    Interchange.setMachineName(machineName);
+                    gatt.discoverServices();
+                    break;
+                case BluetoothProfile.STATE_DISCONNECTED:
+                    btConnect = false;
+
+                    activity.runOnUiThread(() -> {
+                        if (!activity.isDestroyed()) {
+                            Toast.makeText(activity, "Disconnected from Coaster", Toast.LENGTH_SHORT).show();
+                        }
+
+                        try {
+                            if (bleManager != null) {
+                                bleManager.disconnect().enqueue();
+                            }
+                        }catch (Exception e){
+                            e.printStackTrace();
+                        }
+
+                        if (activity != null && !activity.isDestroyed() && activity instanceof PouringActivity) {
+                            ((PouringActivity) activity).sendCommand("BluetoothDisconnect");
+                        }
+                    });
+
+                    Interchange.setMachineNumberConnected(null);
+                    Interchange.setConnectedDevice(null);
+                    if (gatt1 != null) gatt1.close();
+                    gatt.close();
+                    activity.sendBroadcast(new Intent().setAction(ACTION_GATT_DISCONNECTED));
+
+                    break;
+                default:
+                    Log.e("gattCallback", "STATE_OTHER");
+            }
+        }
+
+        @Override
+        public void onServicesDiscovered(BluetoothGatt gatt, int status) {
+
+            if (activity == null) {
+                return;
+            }
+
+            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
+
+            List<BluetoothGattService> services = gatt.getServices();
+            Log.i("onServicesDiscovered", services.toString());
+
+            BluetoothGattService foundService = gatt.getService(UUID.fromString(GATT_SERVICE_UUID));
+            if (foundService == null) {
+                foundService = gatt.getService(UUID.fromString(GATT_SERVICE_UUID_NEW));
+            }
+
+            if (foundService == null) {
+                foundService = gatt.getService(UUID.fromString(GATT_SERVICE_UUID_NEW2));
+            }
+
+            if (foundService == null) {
+                foundService = gatt.getService(UUID.fromString(GATT_SERVICE_UUID_NEW3));
+            }
+
+            if (foundService == null) {
+                disconnectble(activity);
+            } else {
+                writeCharacteristic = foundService.getCharacteristic(UUID.fromString(GATT_CHARACTERISTIC_UUID));
+                if (writeCharacteristic == null) {
+                    readCharacteristic = foundService.getCharacteristic(UUID.fromString(READ_CHARACTERISTIC_UUID_NEW));
+                    writeCharacteristic = foundService.getCharacteristic(UUID.fromString(GATT_CHARACTERISTIC_UUID_NEW));
+                }
+
+                if (writeCharacteristic == null) {
+                    readCharacteristic = foundService.getCharacteristic(UUID.fromString(GATT_CHARACTERISTIC_UUID_NEW2));
+                    writeCharacteristic = foundService.getCharacteristic(UUID.fromString(READ_CHARACTERISTIC_UUID_NEW2));
+                }
+
+                if (writeCharacteristic == null) {
+                    readCharacteristic = foundService.getCharacteristic(UUID.fromString(GATT_CHARACTERISTIC_UUID_NEW3));
+                    writeCharacteristic = foundService.getCharacteristic(UUID.fromString(READ_CHARACTERISTIC_UUID_NEW3));
+                }
+
+                if (writeCharacteristic == null) {
+                    disconnectble(activity);
+                } else {
+                    BluetoothGattDescriptor descriptor;
+                    if (readCharacteristic != null && readCharacteristic.getDescriptors().size() > 0) {
+                        gatt.setCharacteristicNotification(readCharacteristic, true);
+                    } else {
+                        gatt.setCharacteristicNotification(writeCharacteristic, true);
+                    }
+                    descriptor = readCharacteristic.getDescriptor(UUID.fromString(CLIENT_CHARACTERISTIC_CONFIGURATION));
+
+                    try {
+                        descriptor.setValue(BluetoothGattDescriptor.ENABLE_NOTIFICATION_VALUE);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                    try {
+                        gatt.writeDescriptor(descriptor);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+                    gatt1 = gatt;
+                    activity.sendBroadcast(new Intent().setAction(ACTION_GATT_CONNECTED));
+                }
+            }
+        }
+
+        @Override
+        public void onCharacteristicRead(BluetoothGatt gatt, BluetoothGattCharacteristic characteristic, int status) {
+            Log.i("onCharacteristicRead", characteristic.toString());
+        }
+
+        @Override
+        public void onCharacteristicWrite(BluetoothGatt gatt, final BluetoothGattCharacteristic characteristicReturn, int status) {
+            super.onCharacteristicWrite(gatt, characteristicReturn, status);
+        }
+
+        @Override
+        public void onCharacteristicChanged(final BluetoothGatt gatt, final BluetoothGattCharacteristic characteristic) {
+            super.onCharacteristicChanged(gatt, characteristic);
+
+            final byte[] rawValues = characteristic.getValue();
+            final String message = convert(rawValues).replaceAll("([\\r\\n\\t])", "");
+
+            StringBuilder reponsebuilder = new StringBuilder();
+            for (byte value : rawValues) {
+                reponsebuilder.append(Integer.toHexString(Integer.parseInt(String.valueOf(value)))).append(", ");
+            }
+
+            /*String[] responseByteArray = reponsebuilder.toString().trim().split(",");
+            String[] responseStringArray = message.split(",");*/
+
+            if (message.equalsIgnoreCase("200,401")){
+                BarsysApplication.drinkStarted = false;
+            }
+
+            if (activity instanceof PouringActivity) {
+                ((PouringActivity) activity).setReadData(message);
+            }
+            Log.d(BarsysTAG, message);
+        }
+
+        @Override
+        public void onReliableWriteCompleted(BluetoothGatt gatt, int status) {
+            super.onReliableWriteCompleted(gatt, status);
+
+        }
+
+        @Override
+        public void onMtuChanged(BluetoothGatt gatt, int mtu, int status) {
+            super.onMtuChanged(gatt, mtu, status);
+        }
+    };
+
+    private String convert(byte[] data) {
+        StringBuilder sb = new StringBuilder(data.length);
+        for (byte datum : data) {
+            if (datum > 0) sb.append((char) datum);
+        }
+        return sb.toString();
+    }
+
+    public void sendMessage(String CHARACTERS) {
+        BluetoothGattCharacteristic characteristic = writeCharacteristic;
+
+        if (characteristic != null) {
+            generateChunksNew(characteristic, CHARACTERS);
+        }
+    }
+
+    private void generateChunksNew(BluetoothGattCharacteristic characteristic, String ss) {
+        if (activity == null) {
+            return;
+        }
+
+        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+
+        if (characteristic == null) {
+            disconnectble(activity);
+        } else {
+
+            if (ss.equalsIgnoreCase("202")) {
+
+                byte[] bytes = new byte[ss.length()];
+                byte[] bytess = ss.getBytes();
+                int countSize = 0;
+                for (byte b : bytess) {
+                    bytes[countSize] = b;
+                    countSize = countSize + 1;
+                }
+
+                characteristic.setValue(bytes);
+            } else {
+                String[] array = ss.split(",");
+                int size = 0;
+                for (String value : array) {
+                    size += value.length();
+                }
+
+                byte[] commnaBytesL = ",".getBytes();
+                size = size + (14 * commnaBytesL.length);
+
+                byte[] bytes = new byte[size];
+                int countSize = 0;
+                for (int i = 0; i < array.length; i++) {
+                    String s = array[i];
+                    byte[] bytess = s.getBytes();
+
+                    for (byte b : bytess) {
+                        bytes[countSize] = b;
+                        countSize = countSize + 1;
+                    }
+
+                    if ((i + 1) != array.length) {
+                        byte[] commnaBytes = ",".getBytes();
+                        for (byte b : commnaBytes) {
+                            bytes[countSize] = b;
+                            countSize = countSize + 1;
+                        }
+                    }
+                }
+                characteristic.setValue(bytes);
+            }
+
+            gatt1.writeCharacteristic(characteristic);
+        }
+    }
+
+    private void dismissProgressDialog() {
+        if (activity == null) {
+            return;
+        }
+        if (!activity.isDestroyed() && myProgressDialog != null && myProgressDialog.isShowing()) {
+            try {
+                myProgressDialog.dismiss();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
+    @Override
+    public void onDataReceived(@NonNull Data data) {
+        final byte[] rawValues = data.getValue();
+        /*String message = "";
+        if (rawValues != null) {
+            message = convert(rawValues).replaceAll("([\\r\\n\\t])", "");
+        }*/
+
+        StringBuilder reponsebuilder = new StringBuilder();
+        if (rawValues != null) {
+            for (byte value : rawValues) {
+                reponsebuilder.append(Integer.toHexString(Integer.parseInt(String.valueOf(value)))).append(", ");
+            }
+        }
+
+        /*if (activity instanceof MakeDrinkActivity){
+            ((MakeDrinkActivity) activity ).setReadData(message);
+        }else if(activity instanceof BaseActivity){
+            ((BaseActivity)activity).logMessage(message);
+        }*/
+    }
+
+    private void callForegroundMethod(){
+        bleManager = new LEManager(activity);
+        ((LEManager)bleManager).setGattCallbacks(bleManagerCallback);
+        ((LEManager)bleManager).connect(BLservice.deviceFinal).enqueue();
+
+        DataReceiver.Companion.bindListener(this);
+
+        if (isSendMessage){
+            byte[] byteArray = message.getBytes(StandardCharsets.UTF_8);
+            sendData(byteArray);
+        }
+    }
+
+    LeManagerCallbacks bleManagerCallback = new LeManagerCallbacks() {
+
+        @RequiresApi(api = Build.VERSION_CODES.P)
+        @Override
+        public void onDeviceConnected(@NonNull BluetoothDevice device) {
+            super.onDeviceConnected(device);
+            new ConnectionReceiver().notifyStatus(true);
+        }
+
+        @Override
+        public void onDeviceReady(@NonNull BluetoothDevice device) {
+            super.onDeviceReady(device);
+            connected = true;
+
+            /*if (isSendMessage) {
+                byte[] byteArray = message.getBytes();
+                sendData(byteArray);
+            }*/
+        }
+
+        @Override
+        public void onDeviceConnecting(@NonNull BluetoothDevice device) {
+            super.onDeviceConnecting(device);
+            connected = false;
+        }
+
+        @Override
+        public void onDeviceDisconnecting(@NonNull BluetoothDevice device) {
+            super.onDeviceDisconnecting(device);
+            connected = false;
+            new ConnectionReceiver().notifyStatus(false);
+        }
+
+        @RequiresApi(api = Build.VERSION_CODES.P)
+        @Override
+        public void onDeviceDisconnected(@NonNull BluetoothDevice device) {
+            super.onDeviceDisconnected(device);
+            connected = false;
+            new ConnectionReceiver().notifyStatus(false);
+        }
+
+        @RequiresApi(api = Build.VERSION_CODES.P)
+        @Override
+        public void onLinkLossOccurred(@NonNull BluetoothDevice device) {
+            super.onLinkLossOccurred(device);
+            connected = false;
+            new ConnectionReceiver().notifyStatus(false);
+        }
+
+        @Override
+        public void onError(@NonNull BluetoothDevice device, @NonNull String message, int errorCode) {
+            super.onError(device, message, errorCode);
+            connected = false;
+        }
+    };
+
+
+    private Boolean sendData(byte[] data) {
+        // Send data implementation
+         if (bleManager != null) {
+             BarsysApplication.drinkStarted = true;
+            return ((LEManager)bleManager).writeBytes(fastMode, data);
+        } else {
+            return false;
+        }
+    }
+
+    public void startCommand(){
+        if (isSendMessage && connected) {
+                byte[] byteArray = message.getBytes();
+                sendData(byteArray);
+            }
+    }
+}

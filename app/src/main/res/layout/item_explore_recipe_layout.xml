@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <RelativeLayout
+        android:id="@+id/exploreRecipeLayout"
+        android:layout_width="160dp"
+        android:layout_height="104dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/rounded_rectangle_radius_color"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:text="Weekly Cocktails"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+    </RelativeLayout>
+</RelativeLayout>

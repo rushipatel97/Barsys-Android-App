@@ -1,0 +1,806 @@
+package com.app.barsys.activities
+
+import android.app.Dialog
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.view.Window
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.GravityCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.bluetooth.AvailableMachineAdapter
+import com.app.barsys.bluetooth.BLEdevice
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.GarnishTable
+import com.app.barsys.database.GarnishTable.getAllGarnish
+import com.app.barsys.database.GlassModel
+import com.app.barsys.database.IceModel
+import com.app.barsys.database.IngredientsTable
+import com.app.barsys.database.MixersTable
+import com.app.barsys.database.PlayListsTable
+import com.app.barsys.database.SearchMappingModel
+import com.app.barsys.database.SearchMappingModel.getSearchMapping
+import com.app.barsys.database.UserFavoritesModel
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.database.UserPlayListRecipes
+import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.fragments.CraftFragment
+import com.app.barsys.fragments.CreateFragment
+import com.app.barsys.fragments.ExploreFragment
+import com.app.barsys.fragments.MyBarFragment
+import com.app.barsys.fragments.SearchFragment
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.models.IngredientsBrand
+import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
+import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.PlayListCategoryModel
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.otamodule.app.ConnectionListener
+import com.app.barsys.otamodule.app.ConnectionReceiver
+import com.app.barsys.otamodule.app.ProgressListener
+import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.dismissCustomProgress
+import com.app.barsys.utils.Constants.GarnishApiCall
+import com.app.barsys.utils.Constants.GetBlogs
+import com.app.barsys.utils.Constants.GetExploreVideos
+import com.app.barsys.utils.Constants.GetUserFavoritesApiCall
+import com.app.barsys.utils.Constants.GetUserPlaylist
+import com.app.barsys.utils.Constants.GetUserPlaylistMapping
+import com.app.barsys.utils.Constants.GlassApiCall
+import com.app.barsys.utils.Constants.IceApiCall
+import com.app.barsys.utils.Constants.IngredientMixerApiCall
+import com.app.barsys.utils.Constants.IngredientsApiCall
+import com.app.barsys.utils.Constants.IngredientsBrandCall
+import com.app.barsys.utils.Constants.PlayListApiCall
+import com.app.barsys.utils.Constants.RecipeApiCall
+import com.app.barsys.utils.Constants.SearchMappingApiCall
+import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
+import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
+import com.app.barsys.utils.Constants.UserMixlogists
+import com.app.barsys.utils.MyProgressDialog
+import com.app.barsys.utils.NonSwipeableViewPager
+import com.devhoony.lottieproegressdialog.LottieProgressDialog
+import com.google.gson.JsonElement
+
+class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener, ProgressListener, ConnectionListener {
+
+    private lateinit var viewPager: NonSwipeableViewPager
+    private lateinit var imageView1: ImageView
+    private lateinit var imageView2: ImageView
+    private lateinit var imageView3: ImageView
+    private lateinit var imageView4: ImageView
+    private lateinit var imageView5: ImageView
+    private lateinit var closeImg: ImageView
+    private lateinit var rightArrowDevice: ImageView
+    private lateinit var bluetoothIv: ImageView
+    private lateinit var deviceIcon: ImageView
+    private lateinit var tabTextView1: TextView
+    private lateinit var tabTextView2: TextView
+    private lateinit var tabTextView3: TextView
+    private lateinit var tabTextView4: TextView
+    private lateinit var tabTextView5: TextView
+    private lateinit var deviceInfoTv: TextView
+    private lateinit var deviceTv: TextView
+    private lateinit var deviceLayout: RelativeLayout
+    private lateinit var settingsLayout: RelativeLayout
+    private lateinit var myDrinkLayout: LinearLayout
+    private lateinit var mixlistLayout: LinearLayout
+    private lateinit var favoriteLayout: LinearLayout
+    private var fileProgressDialog: LottieProgressDialog? = null
+    private var myProgressDialog: MyProgressDialog? = null
+    private var isFromOpen: Boolean = false
+    private var versionCount = 0
+    private var apiCount = 0
+    private lateinit var bottomView: LinearLayout
+    private lateinit var drawerLayout: DrawerLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_home)
+        init()
+
+        if (!isNetworkConnected(this)) {
+            if (!isDestroyed) {
+                setViewPager()
+                setTab(3)
+            }
+        } else {
+             if(AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0){
+                 setViewPager()
+                 setTab(3)
+             }else{
+                 if (!isDestroyed) {
+                     fileProgressDialog = Config.customProgressBar(this)
+                 }
+
+                 isFromOpen = true
+                 versionCount = 17
+
+                 getExploreVideos(this, GetExploreVideos)
+                 getBlogs(this, GetBlogs)
+                 getRecipeApicall(this, RecipeApiCall)
+                 getAllplaylist(this, PlayListApiCall)
+                 getMixologists(this, UserMixlogists)
+                 brandApicall(this, IngredientsBrandCall)
+                 getIngredientsApicall(this, IngredientsApiCall)
+                 getIngredientMixerApicall(this, IngredientMixerApiCall)
+                 searchMapping(this, SearchMappingApiCall)
+                 garnishApicall(this, GarnishApiCall)
+                 glassApicall(this, GlassApiCall)
+                 iceApicall(this, IceApiCall)
+                 getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
+                 getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
+                 getUserPlaylist(this, GetUserPlaylist)
+                 getUserPlaylistMapping(this, GetUserPlaylistMapping)
+                 getUserFavourite(this, GetUserFavoritesApiCall)
+                 setTab(3)
+             }
+        }
+    }
+
+    private fun init() {
+        initDrawer()
+        viewPager = findViewById(R.id.viewPager)
+
+
+        val homeView: View = findViewById(R.id.homeView)
+        val createView: View = findViewById(R.id.createView)
+        val exploreView: View = findViewById(R.id.exploreView)
+        val myBarView: View = findViewById(R.id.myBarView)
+        val moreView: View = findViewById(R.id.moreView)
+        bottomView = findViewById(R.id.bottomView)
+
+        homeView.setOnClickListener {
+            setTab(1)
+        }
+        createView.setOnClickListener {
+            setTab(2)
+        }
+        exploreView.setOnClickListener {
+            setTab(3)
+        }
+        myBarView.setOnClickListener {
+            setTab(4)
+        }
+        moreView.setOnClickListener {
+            setTab(5)
+        }
+
+        imageView1 = homeView.findViewById(R.id.imageView)
+        tabTextView1 = homeView.findViewById(R.id.tabTextView)
+
+        imageView2 = createView.findViewById(R.id.imageView)
+        tabTextView2 = createView.findViewById(R.id.tabTextView)
+
+        imageView3 = exploreView.findViewById(R.id.imageView)
+        tabTextView3 = exploreView.findViewById(R.id.tabTextView)
+
+        imageView4 = myBarView.findViewById(R.id.imageView)
+        tabTextView4 = myBarView.findViewById(R.id.tabTextView)
+
+        imageView5 = moreView.findViewById(R.id.imageView)
+        tabTextView5 = moreView.findViewById(R.id.tabTextView)
+
+        tabTextView1.text = "Craft"
+        tabTextView2.text = "Create"
+        tabTextView3.text = "Explore"
+        tabTextView4.text = "MyBar"
+        tabTextView5.text = "Search"
+    }
+
+    private fun initDrawer() {
+        val helpImg = findViewById<ImageView>(R.id.helpImg)
+        val helpRightArrow = findViewById<ImageView>(R.id.help_right_arrow)
+        val infoImg = findViewById<ImageView>(R.id.infoImg)
+        val settingsImg = findViewById<ImageView>(R.id.settingsImg)
+        val privacyRightArrow = findViewById<ImageView>(R.id.privacy_right_arrow)
+        val settingsRightArrow = findViewById<ImageView>(R.id.settings_right_arrow)
+        val helpTv = findViewById<TextView>(R.id.helpTv)
+        val privacyTv = findViewById<TextView>(R.id.privacyTv)
+        val settingsTv = findViewById<TextView>(R.id.settingsTv)
+        val systemResetTv = findViewById<TextView>(R.id.systemResetTv)
+        val helpDetailsLayout = findViewById<RelativeLayout>(R.id.helpDetailsLayout)
+        val helpLayout = findViewById<RelativeLayout>(R.id.help_layout)
+        val settingsDetailsLayout = findViewById<RelativeLayout>(R.id.settingsDetailsLayout)
+        val privacyLegalLayout = findViewById<RelativeLayout>(R.id.privacy_legal_layout)
+        val privacyDetailsLayout = findViewById<RelativeLayout>(R.id.privacyDetailsLayout)
+        val aboutBarsysLayout = findViewById<RelativeLayout>(R.id.about_barsys_layout)
+        val aboutBarsysDetailsLayout = findViewById<RelativeLayout>(R.id.aboutBarsysDetailsLayout)
+        val barsysImg = findViewById<ImageView>(R.id.barsysImg)
+        val rightArrowAbout = findViewById<ImageView>(R.id.right_arrow_about)
+        val aboutBarsysTv = findViewById<TextView>(R.id.aboutBarsysTv)
+        val preferenceTv = findViewById<TextView>(R.id.preferenceTv)
+        val yourProfileTv = findViewById<TextView>(R.id.yourProfileTv)
+        val userNameLayout = findViewById<RelativeLayout>(R.id.userNameLayout)
+        val storeLayout = findViewById<LinearLayout>(R.id.store_layout)
+        val logoutTv = findViewById<TextView>(R.id.logoutTv)
+
+        closeImg = findViewById(R.id.close_img)
+        deviceIcon = findViewById(R.id.deviceIcon)
+        bluetoothIv = findViewById(R.id.bluetoothIv)
+        rightArrowDevice = findViewById(R.id.right_arrow_device)
+        deviceLayout = findViewById(R.id.device_layout)
+        myDrinkLayout = findViewById(R.id.my_drink_layout)
+        settingsLayout = findViewById(R.id.settings_layout)
+        mixlistLayout = findViewById(R.id.mixlist_layout)
+        favoriteLayout = findViewById(R.id.favorite_layout)
+        drawerLayout = findViewById(R.id.drawer_layout)
+        deviceInfoTv = findViewById(R.id.deviceInfoTv)
+        deviceTv = findViewById(R.id.deviceTv)
+
+        drawerLayout.addDrawerListener(this)
+
+        closeImg.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+        }
+
+        deviceInfoTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            openDialog()
+        }
+
+        logoutTv.setOnClickListener {
+            logout()
+        }
+
+        preferenceTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, PreferenceActivity::class.java)
+            startActivity(intent)
+        }
+
+        yourProfileTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
+        }
+
+        userNameLayout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, ProfileActivity::class.java)
+            startActivity(intent)
+        }
+
+        deviceLayout.setOnClickListener {
+            if (deviceInfoTv.visibility == View.GONE) {
+                bluetoothIv.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                rightArrowDevice.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                rightArrowDevice.rotation = 90f
+                deviceTv.setTextColor(resources.getColor(R.color.like_color))
+                deviceInfoTv.visibility = View.VISIBLE
+                deviceIcon.visibility = View.VISIBLE
+                systemResetTv.visibility = View.VISIBLE
+            } else {
+                deviceInfoTv.visibility = View.GONE
+                deviceIcon.visibility = View.GONE
+                systemResetTv.visibility = View.GONE
+                bluetoothIv.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowDevice.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowDevice.rotation = 0f
+                deviceTv.setTextColor(resources.getColor(R.color.white))
+            }
+        }
+
+        helpLayout.setOnClickListener {
+            if (helpDetailsLayout.visibility == View.GONE) {
+                helpImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                helpRightArrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                helpRightArrow.rotation = 90f
+                helpTv.setTextColor(resources.getColor(R.color.like_color))
+                helpDetailsLayout.visibility = View.VISIBLE
+            } else {
+                helpDetailsLayout.visibility = View.GONE
+                helpImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                helpRightArrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                helpRightArrow.rotation = 0f
+                helpTv.setTextColor(resources.getColor(R.color.white))
+            }
+        }
+
+        settingsLayout.setOnClickListener {
+            if (settingsDetailsLayout.visibility == View.GONE) {
+                settingsImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                settingsRightArrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                settingsRightArrow.rotation = 90f
+                settingsTv.setTextColor(resources.getColor(R.color.like_color))
+                settingsDetailsLayout.visibility = View.VISIBLE
+            } else {
+                settingsDetailsLayout.visibility = View.GONE
+                settingsImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                settingsRightArrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                settingsRightArrow.rotation = 0f
+                settingsTv.setTextColor(resources.getColor(R.color.white))
+            }
+        }
+
+        privacyLegalLayout.setOnClickListener {
+            if (privacyDetailsLayout.visibility == View.GONE) {
+                infoImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                privacyRightArrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                privacyRightArrow.rotation = 90f
+                privacyTv.setTextColor(resources.getColor(R.color.like_color))
+                privacyDetailsLayout.visibility = View.VISIBLE
+            } else {
+                privacyDetailsLayout.visibility = View.GONE
+                infoImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                privacyRightArrow!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                privacyRightArrow.rotation = 0f
+                privacyTv.setTextColor(resources.getColor(R.color.white))
+            }
+        }
+
+        aboutBarsysLayout.setOnClickListener {
+            if (aboutBarsysDetailsLayout.visibility == View.GONE) {
+                barsysImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                rightArrowAbout!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                rightArrowAbout.rotation = 90f
+                aboutBarsysTv.setTextColor(resources.getColor(R.color.like_color))
+                aboutBarsysDetailsLayout.visibility = View.VISIBLE
+            } else {
+                aboutBarsysDetailsLayout.visibility = View.GONE
+                barsysImg!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowAbout!!.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowAbout.rotation = 0f
+                aboutBarsysTv.setTextColor(resources.getColor(R.color.white))
+            }
+        }
+
+        myDrinkLayout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, MyDrinksActivity::class.java)
+            startActivity(intent)
+        }
+
+        mixlistLayout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, AllMixListActivity::class.java)
+            startActivity(intent)
+        }
+
+        favoriteLayout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, MyFavoritesActivity::class.java)
+            startActivity(intent)
+        }
+    }
+
+    private fun openDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_choose_device)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val barsysCoasterLayout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        barsysCoasterLayout.setOnClickListener {
+            dialog.dismiss()
+
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            setOnResume()
+            bluetoothClick()
+        }
+
+        dialog.show()
+    }
+
+    fun openDialog2(hashMap: HashMap<String, BLEdevice>) {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_device_listing)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val backImageView = dialog.findViewById<ImageView>(R.id.backImageView)
+        val recyclerView = dialog.findViewById<RecyclerView>(R.id.recyclerView)
+
+        val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
+        for (key in hashMap.keys) {
+            list.add(hashMap[key]!!)
+        }
+        val adapter = AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+        adapter.dialog = dialog
+        recyclerView.layoutManager = LinearLayoutManager(this)
+        recyclerView.adapter = adapter
+
+        backImageView.setOnClickListener {
+            dialog.dismiss()
+            openDialog()
+        }
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+    private fun setViewPager() {
+        val fragmentAdapter = ViewPagerAdapter(
+            supportFragmentManager
+        )
+
+        fragmentAdapter.addFragment(CraftFragment())
+        fragmentAdapter.addFragment(CreateFragment())
+        fragmentAdapter.addFragment(ExploreFragment())
+        fragmentAdapter.addFragment(MyBarFragment())
+        fragmentAdapter.addFragment(SearchFragment())
+        viewPager.adapter = fragmentAdapter
+        viewPager.offscreenPageLimit = 5
+
+        viewPager.setCurrentItem(0, false)
+    }
+
+    private fun setTab(whichTab: Int) {
+        imageView1.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.home_img, null
+            )
+        )
+        imageView2.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.create_img, null
+            )
+        )
+        imageView3.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.barsys_img, null
+            )
+        )
+        imageView4.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.my_bar_img, null
+            )
+        )
+        imageView5.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.more_img, null
+            )
+        )
+        tabTextView1.setTextColor(resources.getColor(R.color.white))
+        tabTextView2.setTextColor(resources.getColor(R.color.white))
+        tabTextView3.setTextColor(resources.getColor(R.color.white))
+        tabTextView4.setTextColor(resources.getColor(R.color.white))
+        tabTextView5.setTextColor(resources.getColor(R.color.white))
+
+        imageView1.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView3.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView4.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView5.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+
+        when (whichTab) {
+            1 -> {
+                viewPager.setCurrentItem(0, false)
+                imageView1.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.home_img, null
+                    )
+                )
+                imageView1.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
+                tabTextView1.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+                ExploreFragment().pauseVideo()
+            }
+
+            2 -> {
+                viewPager.setCurrentItem(1, false)
+                imageView2.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.create_img_red, null
+                    )
+                )
+                tabTextView2.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+                ExploreFragment().pauseVideo()
+            }
+
+            3 -> {
+                viewPager.setCurrentItem(2, false)
+                imageView3.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.barsys_img, null
+                    )
+                )
+                imageView3.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
+                tabTextView3.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+                ExploreFragment().playAgainVideo()
+            }
+
+            4 -> {
+                viewPager.setCurrentItem(3, false)
+                imageView4.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.my_bar_img, null
+                    )
+                )
+                imageView4.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
+                tabTextView4.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+                ExploreFragment().pauseVideo()
+            }
+
+            5 -> {
+                viewPager.setCurrentItem(4, false)
+                imageView5.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.more_img, null
+                    )
+                )
+                imageView5.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
+                tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+                ExploreFragment().pauseVideo()
+            }
+        }
+    }
+
+    private class ViewPagerAdapter(manager: FragmentManager) :
+        FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
+        private val mFragmentList: MutableList<Fragment> = ArrayList()
+        override fun getItem(position: Int): Fragment {
+            return mFragmentList[position]
+        }
+
+        override fun getCount(): Int {
+            return mFragmentList.size
+        }
+
+        fun addFragment(fragment: Fragment) {
+            mFragmentList.add(fragment)
+        }
+
+        override fun getPageTitle(position: Int): CharSequence? {
+            return null
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(GetExploreVideos, ignoreCase = true)) {
+            val exploreVideoModels: ArrayList<ExploreVideoModel> =
+                ExploreVideoModel.getAllExploreVideos(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.insertAll(exploreVideoModels)
+            incrementApiCall()
+        } else if (tag.equals(GetBlogs, ignoreCase = true)) {
+            val blogsModels: ArrayList<BlogsModel> = BlogsModel.getBlogs(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.blogsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.blogsDao()!!.insertAll(blogsModels)
+
+            incrementApiCall()
+        } else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
+            val recipeModels: ArrayList<RecipeModel> = RecipeModel.getAllRecipe(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.deleteAll()
+            val ingre: ArrayList<CuratedIngredientsBaseModel> =
+                ArrayList<CuratedIngredientsBaseModel>()
+            for (i in recipeModels.indices) {
+                ingre.addAll(recipeModels[i].curatedIngredientsBaseModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.insertAll(ingre)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.deleteAll()
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList<CuratedMixersBaseModel>()
+            for (i in recipeModels.indices) {
+                mixers.addAll(recipeModels[i].curatedMixersBaseModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.insertAll(mixers)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.deleteAll()
+            val garni: ArrayList<CuratedIngredientsGarnishModel> =
+                ArrayList<CuratedIngredientsGarnishModel>()
+            for (i in recipeModels.indices) {
+                garni.addAll(recipeModels[i].curatedIngredientsGarnishModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.insertAll(garni)
+
+            val recipeModelss: List<RecipeModel> = Config.getRecipes(
+                this, AppDatabase.getDatabase(this)!!.recipeDao()!!.all
+            )
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
+
+            incrementApiCall()
+        } else if (tag.equals(PlayListApiCall, ignoreCase = true)) {
+            val playLists: ArrayList<PlayListsTable> = PlayListsTable.getPlayLists(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.playlistDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.playlistDao()!!.insertAll(playLists)
+
+            AppDatabase.getDatabase(this)!!.playListRecipeDao()!!.deleteAll()
+
+            for (i in playLists.indices) {
+                val ingredients: ArrayList<PlayListCategoryModel> =
+                    ArrayList<PlayListCategoryModel>()
+                for (k in 0 until playLists[i].recipes.size) {
+                    val playListCategoryModel = PlayListCategoryModel()
+                    playListCategoryModel.fkPlayList = playLists[i].playListId
+                    playListCategoryModel.fkRecipeDisp = playLists[i].recipes[k]
+                    ingredients.add(playListCategoryModel)
+                }
+                AppDatabase.getDatabase(this)!!.playListRecipeDao()!!.insertAll(ingredients)
+            }
+
+            incrementApiCall()
+        } else if (tag.equals(UserMixlogists, ignoreCase = true)) {
+            val mixologistModels: ArrayList<MixologistModel> =
+                MixologistModel.getMixologists(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
+
+            incrementApiCall()
+        } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
+            val ingredients: ArrayList<IngredientsBrand> = getIngredientsBrand(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
+
+            incrementApiCall()
+        } else if (tag.equals(IngredientMixerApiCall, ignoreCase = true)) {
+            val mixers: java.util.ArrayList<MixersTable> = MixersTable.getMixers(jsonElement)
+            AppDatabase.getDatabase(this)?.mixersDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.mixersDao()?.insertAll(mixers)
+            incrementApiCall()
+        } else if (tag.equals(IngredientsApiCall, ignoreCase = true)) {
+            val ingredients: java.util.ArrayList<IngredientsTable> =
+                IngredientsTable.getIngredients(jsonElement)
+            AppDatabase.getDatabase(this)?.ingredientsDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.ingredientsDao()?.insertAll(ingredients)
+            incrementApiCall()
+        } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
+            val ingredients = getIngredientsBrand(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
+            incrementApiCall()
+        } else if (tag.equals(SearchMappingApiCall, ignoreCase = true)) {
+            val searchMapping: java.util.ArrayList<SearchMappingModel> =
+                getSearchMapping(jsonElement)
+            AppDatabase.getDatabase(this)!!.searchMappingDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.searchMappingDao()!!.insertAll(searchMapping)
+            incrementApiCall()
+        } else if (tag.equals(GarnishApiCall, ignoreCase = true)) {
+            val ingredients: java.util.ArrayList<GarnishTable> = getAllGarnish(jsonElement)
+            AppDatabase.getDatabase(this)!!.garnishDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.garnishDao()!!.insertAll(ingredients)
+            incrementApiCall()
+        } else if (tag.equals(GlassApiCall, ignoreCase = true)) {
+            val ingredients: java.util.ArrayList<GlassModel> = GlassModel.getAllGlass(jsonElement)
+            AppDatabase.getDatabase(this)?.glassDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.glassDao()?.insertAll(ingredients)
+            incrementApiCall()
+        } else if (tag.equals(IceApiCall, ignoreCase = true)) {
+            val iceModels: java.util.ArrayList<IceModel> = IceModel.getAllIce(jsonElement)
+            AppDatabase.getDatabase(this)?.iceDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.iceDao()?.insertAll(iceModels)
+            incrementApiCall()
+        } else if (tag.equals(UserInventoryBaseGetApiCallL, ignoreCase = true)) {
+            val userFavoritesModels: java.util.ArrayList<UserInventoryBaseModel> =
+                UserInventoryBaseModel.getAllBaseInventory(jsonElement)
+            AppDatabase.getDatabase(this)!!.userInventoryBaseDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.userInventoryBaseDao().insertAll(userFavoritesModels)
+            incrementApiCall()
+        } else if (tag.equals(UserInventoryMixerGetApiCallL, ignoreCase = true)) {
+            val userFavoritesModels: java.util.ArrayList<UserInventoryMixerModel> =
+                UserInventoryMixerModel.getAllMixerInventory(jsonElement)
+            AppDatabase.getDatabase(this)!!.userInventoryMixerDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.userInventoryMixerDao().insertAll(userFavoritesModels)
+            incrementApiCall()
+        } else if (tag.equals(GetUserPlaylistMapping, ignoreCase = true)) {
+            val userPlayListRecipess: java.util.ArrayList<UserPlayListRecipes> =
+                UserPlayListRecipes.getAllRecipes(jsonElement)
+            AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao().insertAll(userPlayListRecipess)
+            incrementApiCall()
+        } else if (tag.equals(GetUserFavoritesApiCall, ignoreCase = true)) {
+            val userFavoritesModels: java.util.ArrayList<UserFavoritesModel> =
+                UserFavoritesModel.getUserFavorite(jsonElement)
+            AppDatabase.getDatabase(this)!!.favRecipeDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.favRecipeDao().insertAll(userFavoritesModels)
+            incrementApiCall()
+        } else if (tag.equals(GetUserPlaylist, ignoreCase = true)) {
+            val userPlayListsTables: List<UserPlayListsTable> =
+                UserPlayListsTable.getPlayListArray(jsonElement)
+            AppDatabase.getDatabase(this)!!.userPlaylistDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.userPlaylistDao().insertAll(userPlayListsTables)
+            incrementApiCall()
+        }
+    }
+
+    private fun incrementApiCall() {
+        apiCount += 1
+        if (isFromOpen && apiCount == versionCount) {
+            isFromOpen = false
+            if (!isDestroyed) {
+                setViewPager()
+                setTab(3)
+            }
+            if (fileProgressDialog != null) {
+                dismissCustomProgress(fileProgressDialog, this@HomeActivity)
+                Handler(Looper.getMainLooper()).postDelayed({
+                    fileProgressDialog = null
+                }, 100)
+            } else {
+                if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
+                    myProgressDialog!!.dismiss()
+                }
+            }
+        }
+    }
+
+    override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+
+    }
+
+    override fun onDrawerOpened(drawerView: View) {
+        // ExploreFragment().pauseVideo()
+    }
+
+    override fun onDrawerClosed(drawerView: View) {
+        //ExploreFragment().playAgainVideo()
+    }
+
+    override fun onDrawerStateChanged(newState: Int) {
+    }
+
+    fun callDrawerMethod() {
+        if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            ExploreFragment().playAgainVideo()
+        } else {
+            drawerLayout.openDrawer(GravityCompat.END)
+        }
+    }
+
+    override fun onConnectionChanged(state: Boolean) {
+
+    }
+
+    override fun onProgress(progress: Int, text: String) {
+    }
+}
