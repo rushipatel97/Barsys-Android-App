@@ -43,6 +43,7 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.OryUserModel
+import com.app.barsys.models.PostRecipeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.SessionModel
 import com.app.barsys.models.StatEvent
@@ -821,6 +822,57 @@ open class BaseActivity : AppCompatActivity() {
         val call: Call<JsonElement> =
             apiService.allPutServiceCall("stat/user/event/make/$id", statEventLike, accessToken)
         callService(call, tag, context)
+    }
+
+    open fun getMixologistDrinks(context: Context?, id: Int, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "users/mixologist/recipe/$id",
+            accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun deleteUserCustomRecipeApicall(context: Context?, id: Int, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.deleteServiceCall("user/recipe/$id", accessToken)
+        callService(call, tag!!, context!!)
+    }
+
+    open fun addUserCustomRecipeApicall(
+        context: Context?,
+        postRecipeModel: PostRecipeModel,
+        tag: String?
+    ) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allPostServiceCall(
+            "user/recipe",
+            postRecipeModel,
+            accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun updateUserCustomRecipeApicall(
+        context: Context?,
+        postRecipeModel: PostRecipeModel,
+        tag: String?
+    ) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allPutServiceCall(
+            "user/recipe/" + postRecipeModel.id,
+            postRecipeModel,
+            accessToken
+        )
+        callService(call, tag!!, context!!)
     }
 
     private fun callService(call: Call<JsonElement>, tag: String, context: Context) {

@@ -10,8 +10,8 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_centerVertical="true"
-        android:layout_marginEnd="10dp"
         android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
         android:layout_toLeftOf="@id/optionLayout"
         android:fontFamily="@font/sf_pro_display_regular"
         android:letterSpacing="0.01"
@@ -23,13 +23,13 @@
         android:id="@+id/optionLayout"
         android:layout_width="100dp"
         android:layout_height="17dp"
-        android:layout_marginEnd="10dp"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
+        android:layout_marginEnd="10dp"
         android:gravity="center_vertical">
 
         <RelativeLayout
-            android:id="@+id/plusSignTv"
+            android:id="@+id/plusSignLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
@@ -55,21 +55,21 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="2dp"
             android:layout_marginEnd="2dp"
-            android:layout_toLeftOf="@id/plusSignTv"
+            android:layout_toLeftOf="@id/plusSignLayout"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center"
             android:text="0.75"
             android:textColor="@color/white"
             android:textSize="14dp" />
 
-        <View
+        <ImageView
             android:id="@+id/minusSignTv"
             android:layout_width="14dp"
-            android:layout_height="1dp"
+            android:layout_height="14dp"
             android:layout_centerVertical="true"
             android:layout_marginEnd="5dp"
             android:layout_toLeftOf="@id/qtyTv"
-            android:background="@color/like_color" />
+            android:src="@drawable/ic_minus" />
 
     </RelativeLayout>
 

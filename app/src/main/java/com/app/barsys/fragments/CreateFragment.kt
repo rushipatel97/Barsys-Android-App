@@ -17,7 +17,7 @@ import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
 
-class CreateFragment : Fragment() {
+class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity {
 
     private lateinit var liqourButtonTv: TextView
     private lateinit var mixerButtonTv: TextView
@@ -27,26 +27,43 @@ class CreateFragment : Fragment() {
     private lateinit var singleItemSelectRv: RecyclerView
     lateinit var bottomViewRelativeLayout: RelativeLayout
     private var isLiquorSelect = true
-    private lateinit var bottomSheetFragment: CustomBottomSheetDialogFragment
+    private var bottomSheetFragment: CustomBottomSheetDialogFragment? = null
     private var currentTime = 0L
-    private lateinit var readyAdapter : SelectedLiquorAndMixerAdapter
-    private var itemList = ArrayList<LiquorAndMixerItemModel>()
+    private lateinit var liquorAdapter: SelectedLiquorAndMixerAdapter
+    private lateinit var mixerAdapter: SelectedLiquorAndMixerAdapter
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.fragment_create, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
-        setData()
+        setLiquorData()
     }
 
-    private fun setData() {
-        readyAdapter = SelectedLiquorAndMixerAdapter(itemList, requireActivity())
-        itemCountTv.text = "(" + itemList.size + ")"
-        singleItemSelectRv.layoutManager = LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
-        singleItemSelectRv.adapter = readyAdapter
+    private fun setLiquorData() {
+        liquorAdapter = SelectedLiquorAndMixerAdapter(liquorItemList, requireActivity(), this)
+        itemCountTv.text = "(" + liquorItemList.size + ")"
+        singleItemSelectRv.layoutManager =
+            LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+        singleItemSelectRv.adapter = liquorAdapter
+        singleItemSelectRv.onFlingListener = null
+    }
+
+    private fun setMixerData() {
+        mixerAdapter = SelectedLiquorAndMixerAdapter(mixerItemList, requireActivity(), this)
+        itemCountTv.text = "(" + mixerItemList.size + ")"
+        singleItemSelectRv.layoutManager =
+            LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+        singleItemSelectRv.adapter = mixerAdapter
         singleItemSelectRv.onFlingListener = null
     }
 
@@ -65,6 +82,7 @@ class CreateFragment : Fragment() {
             liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
             isLiquorSelect = true
             selectionTextTv.text = "Add Liquor"
+            setLiquorData()
         }
 
         mixerButtonTv.setOnClickListener {
@@ -73,6 +91,7 @@ class CreateFragment : Fragment() {
             liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
             isLiquorSelect = false
             selectionTextTv.text = "Add Mixer"
+            setMixerData()
         }
 
         addItemLayout.setOnClickListener {
@@ -83,12 +102,22 @@ class CreateFragment : Fragment() {
 
         bottomViewRelativeLayout.setOnTouchListener { view, motionEvent ->
 
-            if((currentTime + 3000) < System.currentTimeMillis()){
+            if ((currentTime + 3000) < System.currentTimeMillis()) {
                 currentTime = System.currentTimeMillis()
-
+                bothSelectedItemList.clear()
+                bothSelectedItemList.addAll(liquorItemList)
+                bothSelectedItemList.addAll(mixerItemList)
                 bottomViewRelativeLayout.visibility = View.GONE
-                bottomSheetFragment = CustomBottomSheetDialogFragment(this)
-                bottomSheetFragment.show(requireFragmentManager(), bottomSheetFragment.tag)
+                bottomSheetFragment?.dismissAllowingStateLoss()
+                bottomSheetFragment =
+                    CustomBottomSheetDialogFragment(
+                        this,
+                        bothSelectedItemList,
+                        liquorItemList,
+                        mixerItemList
+                    )
+                bottomSheetFragment!!.show(requireFragmentManager(), bottomSheetFragment!!.tag)
+
                 return@setOnTouchListener true
             }
             return@setOnTouchListener false
@@ -99,10 +128,53 @@ class CreateFragment : Fragment() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            isLiquorSelect == data?.getSerializableExtra("isLiquorSelect")
+            var item: LiquorAndMixerItemModel =
+                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
             if (isLiquorSelect) {
-                var item : LiquorAndMixerItemModel = data?.getSerializableExtra("item") as LiquorAndMixerItemModel
-                itemList.add(LiquorAndMixerItemModel(item.title, "", false, "", item.qty))
+                liquorItemList.add(
+                    LiquorAndMixerItemModel(
+                        item.title,
+                        "",
+                        false,
+                        "",
+                        item.qty,
+                        item.id,
+                        item.brandId,
+                        item.isCustom
+                    )
+                )
+                setLiquorData()
+            } else {
+                mixerItemList.add(
+                    LiquorAndMixerItemModel(
+                        item.title,
+                        "",
+                        false,
+                        "",
+                        item.qty,
+                        item.id,
+                        item.brandId,
+                        item.isCustom
+                    )
+                )
+                setMixerData()
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (bottomSheetFragment != null) {
+            bottomSheetFragment?.dismissAllowingStateLoss()
+        }
+    }
+
+    override fun setQuantity(position: Int, qty: Double) {
+        if (isLiquorSelect) {
+            liquorItemList[position].qty = qty
+        } else {
+            mixerItemList[position].qty = qty
         }
     }
 }

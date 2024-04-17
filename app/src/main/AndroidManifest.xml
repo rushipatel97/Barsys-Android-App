@@ -8,9 +8,11 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.BLUETOOTH" />
@@ -35,6 +37,16 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
+        <activity
+            android:name=".activities.MixologistActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"/>
+        <activity
+            android:name=".activities.CreateEditMixListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.ExploreRecipeActivity"
             android:exported="false"
@@ -61,7 +73,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
         <activity
-            android:name=".activities.EnterDrinkActivity"
+            android:name=".activities.SaveDrinkActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme"
@@ -141,14 +153,12 @@
             android:name=".activities.RecipeActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme" >
-
-        </activity>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.HomeActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.ConfirmCodeActivity"
             android:exported="false"
@@ -173,7 +183,7 @@
             android:name=".activities.QuestionOneActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme"/>
+            android:theme="@style/AppTheme" />
         <activity
             android:name=".activities.EnterNameActivity"
             android:exported="false"
@@ -199,13 +209,13 @@
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan"/>
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activities.LoginActivityNew"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme"
-            android:windowSoftInputMode="adjustPan"/>
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activities.DobFailActivity"
             android:exported="false"
@@ -232,12 +242,11 @@
             android:name=".services.BluetoothService"
             android:enabled="true"
             android:exported="false"
-            android:foregroundServiceType="connectedDevice"/>
-
+            android:foregroundServiceType="connectedDevice" />
         <service
-            android:foregroundServiceType="connectedDevice"
             android:name=".otamodule.app.ForegroundService"
-            android:exported="true" />
+            android:exported="true"
+            android:foregroundServiceType="connectedDevice" />
     </application>
 
 </manifest>

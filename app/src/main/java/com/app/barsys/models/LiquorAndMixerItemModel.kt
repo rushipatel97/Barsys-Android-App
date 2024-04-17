@@ -10,6 +10,7 @@ class LiquorAndMixerItemModel : Serializable {
     var firstChar: String? = ""
     var qty: Double = 0.0
     var id: Int = 0
+    var isCustom: Int = 0
     var brandId: Int = 0
 
     constructor(
@@ -19,7 +20,8 @@ class LiquorAndMixerItemModel : Serializable {
         firstChar: String?,
         qty: Double = 0.0,
         id: Int = 0,
-                brandId: Int = 0
+        brandId: Int = 0,
+        isCustom: Int = 0
     ) {
         this.title = title
         this.subTitle = subTitle
@@ -28,5 +30,6 @@ class LiquorAndMixerItemModel : Serializable {
         this.qty = qty
         this.id = id
         this.brandId = brandId
+        this.isCustom = isCustom
     }
 }

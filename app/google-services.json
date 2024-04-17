@@ -1,0 +1,316 @@
+{
+  "project_info": {
+    "project_number": "47447659942",
+    "firebase_url": "https://barsyseliten.firebaseio.com",
+    "project_id": "barsyseliten",
+    "storage_bucket": "barsyseliten.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47447659942:android:c67539d9c0275e9f642b67",
+        "android_client_info": {
+          "package_name": "com.app.barsys"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6J0h1T-yPhB0ZH2bEo14swi5NPaYXA9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.llc.barsys",
+                "app_store_id": "1279140665"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47447659942:android:8af1ff5a557f8b85642b67",
+        "android_client_info": {
+          "package_name": "com.barsys"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "47447659942-h7o9dkemv730q0um441is25ncoq7rt40.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barsys",
+            "certificate_hash": "1e851d8059ed5dce92a0f1e34f3e2b200ad67f75"
+          }
+        },
+        {
+          "client_id": "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6J0h1T-yPhB0ZH2bEo14swi5NPaYXA9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.llc.barsys",
+                "app_store_id": "1279140665"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47447659942:android:ac37f3179b2ff680",
+        "android_client_info": {
+          "package_name": "com.barsys.io.barsysmonitoring"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "47447659942-2c38nmg83osr4s9dh5eblk8nt9cg64dv.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.barsys.io.barsysmonitoring",
+            "certificate_hash": "31a1aff9c54a5a0abe4584dbabeb5d90c1194ab3"
+          }
+        },
+        {
+          "client_id": "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6J0h1T-yPhB0ZH2bEo14swi5NPaYXA9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.llc.barsys",
+                "app_store_id": "1279140665"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47447659942:android:e3f10ef8c78b4923642b67",
+        "android_client_info": {
+          "package_name": "com.llc.barsyscoaster"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "47447659942-2gv97f0r8t26b259hu2jjia3jvsuqkf6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.llc.barsyscoaster",
+            "certificate_hash": "e194254908dadb308652bcfc2ddadb88a53f2721"
+          }
+        },
+        {
+          "client_id": "47447659942-64ri4s796d8aurt02i1lr3vpu8ua5jf4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.llc.barsyscoaster",
+            "certificate_hash": "ee04643fd36489b2939f2553e76faef295921485"
+          }
+        },
+        {
+          "client_id": "47447659942-9sjorr45tdr7b1rg0horngrrgakn498a.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.llc.barsyscoaster",
+            "certificate_hash": "ad9afe6745b1e7fe1d9e0b1303fbc169d5fd0efc"
+          }
+        },
+        {
+          "client_id": "47447659942-d94gcrdj072s4m9unjg6tih867aitgf4.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.llc.barsyscoaster",
+            "certificate_hash": "1e851d8059ed5dce92a0f1e34f3e2b200ad67f75"
+          }
+        },
+        {
+          "client_id": "47447659942-u6j5k9bsu2rin2soarv9tui0snv191lu.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.llc.barsyscoaster",
+            "certificate_hash": "160999e9437076f4313cc725f693a7023a20d34e"
+          }
+        },
+        {
+          "client_id": "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6J0h1T-yPhB0ZH2bEo14swi5NPaYXA9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.llc.barsys",
+                "app_store_id": "1279140665"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:47447659942:android:76c1a568c7105726",
+        "android_client_info": {
+          "package_name": "io.barsys.app.barsyseliten"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "47447659942-2pv058j8m1048ufqhtnd6tvaru3qrsan.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "1a1607854c1c05afa719371a46142a68a97eb26b"
+          }
+        },
+        {
+          "client_id": "47447659942-4a18ntkvs4oe8e829e55f0rcqq3g6j8g.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "1e851d8059ed5dce92a0f1e34f3e2b200ad67f75"
+          }
+        },
+        {
+          "client_id": "47447659942-9294lub822irs8la4ibjha5994be1rk2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "160999e9437076f4313cc725f693a7023a20d34e"
+          }
+        },
+        {
+          "client_id": "47447659942-c3c5489us36qrm7k09c9uo1ktg4lmpt8.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "1f63c1b1f9ec11cc2819f94ff0c702bcaf1e3d25"
+          }
+        },
+        {
+          "client_id": "47447659942-canoiiggbs1vig3ouhiruud5hfh3b6hm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "ba6eb3d3963d492ae61be73216674feb8e671665"
+          }
+        },
+        {
+          "client_id": "47447659942-imq2k2cndk2vt5g6ta3bq1unm5f8ob7e.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "e194254908dadb308652bcfc2ddadb88a53f2721"
+          }
+        },
+        {
+          "client_id": "47447659942-miditsd2t7jsh8trc24nj4jicbt1nl3s.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "00464e945218ae6df1fd8955c70ff047a0b1589d"
+          }
+        },
+        {
+          "client_id": "47447659942-mk1qcuk12ml5codub63j39plo8tqlb45.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "io.barsys.app.barsyseliten",
+            "certificate_hash": "31a1aff9c54a5a0abe4584dbabeb5d90c1194ab3"
+          }
+        },
+        {
+          "client_id": "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD6J0h1T-yPhB0ZH2bEo14swi5NPaYXA9Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.llc.barsys",
+                "app_store_id": "1279140665"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

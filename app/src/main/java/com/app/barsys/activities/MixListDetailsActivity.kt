@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -15,6 +16,7 @@ import com.app.barsys.utils.Config
 class MixListDetailsActivity : AppCompatActivity() {
 
     private lateinit var backImg: ImageView
+    private lateinit var editIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var mixListDetailsRv: RecyclerView
 
@@ -53,9 +55,16 @@ class MixListDetailsActivity : AppCompatActivity() {
         backImg = findViewById(R.id.back_img)
         titleTv = findViewById(R.id.titleTv)
         mixListDetailsRv = findViewById(R.id.mixListDetailsRv)
+        editIv = findViewById(R.id.editIv)
 
         backImg.setOnClickListener {
             finish()
+        }
+        editIv.setOnClickListener {
+            val intent = Intent(this, CreateEditMixListActivity::class.java)
+            intent.putExtra("isFromCreateMixList", false)
+            intent.putExtra("mixListName", titleTv.text.toString())
+            startActivity(intent)
         }
     }
 }

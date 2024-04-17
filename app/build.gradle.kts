@@ -2,6 +2,7 @@ plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("kotlin-kapt")
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -99,4 +100,5 @@ dependencies {
     implementation("com.github.welcome2c:LottieProgressDialog:1.0.1")
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
     implementation ("no.nordicsemi.android:ble:2.1.1")
+    implementation(platform("com.google.firebase:firebase-bom:32.8.1"))
 }

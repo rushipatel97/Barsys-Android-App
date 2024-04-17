@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,10 +9,9 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.models.MixologistModel
 import com.bumptech.glide.Glide
-import com.makeramen.roundedimageview.RoundedImageView
 
 
 class MixologistAdapter(
@@ -36,6 +36,12 @@ class MixologistAdapter(
         val crowdFavorite = mixologistList[position]
         Glide.with(mContext).load(crowdFavorite.userDisplayImage).into(holder.mixologistIV)
         holder.titleTv.text = crowdFavorite.username
+
+        holder.itemView.setOnClickListener {
+            val intent = Intent(mContext, MixologistActivity::class.java)
+            intent.putExtra("mixologist", crowdFavorite)
+            mContext.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int {

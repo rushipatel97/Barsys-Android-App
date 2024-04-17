@@ -27,7 +27,7 @@
         android:gravity="center_vertical">
 
         <RelativeLayout
-            android:id="@+id/plusSignTv"
+            android:id="@+id/plusSignLayout"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
@@ -51,7 +51,7 @@
             android:id="@+id/qtyTv"
             android:layout_width="30dp"
             android:layout_height="wrap_content"
-            android:layout_toLeftOf="@id/plusSignTv"
+            android:layout_toLeftOf="@id/plusSignLayout"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center"
             android:text="0.75"
@@ -60,14 +60,14 @@
             android:textColor="@color/white"
             android:textSize="14dp" />
 
-        <View
+        <ImageView
             android:id="@+id/minusSignTv"
             android:layout_width="14dp"
-            android:layout_height="1dp"
+            android:layout_height="14dp"
             android:layout_centerVertical="true"
             android:layout_marginEnd="5dp"
             android:layout_toLeftOf="@id/qtyTv"
-            android:background="@color/like_color" />
+            android:src="@drawable/ic_minus" />
 
     </RelativeLayout>
 
