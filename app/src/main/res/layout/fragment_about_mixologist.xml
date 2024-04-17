@@ -25,7 +25,6 @@
                 android:id="@+id/person_img"
                 android:layout_width="50dp"
                 android:layout_height="48dp"
-                android:src="@drawable/mixologist_top_bg"
                 app:riv_corner_radius="100dp" />
 
             <TextView
@@ -34,11 +33,10 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
-                android:layout_toRightOf="@+id/person_img"
+                android:layout_toEndOf="@+id/person_img"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:letterSpacing="0"
                 android:lineSpacingExtra="0dp"
-                android:text="John Doe"
                 android:textColor="@color/like_color"
                 android:textSize="14dp" />
         </RelativeLayout>
@@ -52,7 +50,6 @@
             android:fontFamily="@font/sf_pro_display_regular"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="-3sp"
-            android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna."
             android:textColor="@color/white"
             android:textSize="14dp" />
     </RelativeLayout>

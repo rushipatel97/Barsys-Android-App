@@ -3,6 +3,8 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -30,46 +32,56 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_liquor_mixer_inventory)
         init()
-        setData()
+        setData(false, "")
     }
 
-    private fun setData() {
+    private fun setData(isFilter: Boolean, searchTerm: String) {
         val itemList = ArrayList<LiquorAndMixerItemModel>()
         if (isLiquorInventorySelect) {
-            val liquorList = AppDatabase.getDatabase(this)?.ingredientsDao()?.all
+            val liquorList = AppDatabase.getDatabase(this)?.ingredientsDao()?.getAllLimit(
+                50,
+                "%$searchTerm%"
+            )
 
             for (lq in liquorList!!) {
                 val brandName =
                     AppDatabase.getDatabase(this)?.ingredientsBrandDao()?.getBrandName(lq.brand)
+
+                val finalItem = LiquorAndMixerItemModel(
+                    lq.name,
+                    brandName,
+                    false,
+                    "",
+                    0.0,
+                    lq.id,
+                    lq.brand,
+                    lq.isCustom
+                )
                 itemList.add(
-                    LiquorAndMixerItemModel(
-                        lq.name,
-                        brandName,
-                        false,
-                        "",
-                        0.0,
-                        lq.id,
-                        lq.brand,
-                        lq.isCustom
-                    )
+                    finalItem
                 )
             }
         } else {
-            val mixerList = AppDatabase.getDatabase(this)?.mixersDao()?.all
+            val mixerList = AppDatabase.getDatabase(this)?.mixersDao()?.getAllLimit(
+                50,
+                "%$searchTerm%"
+            )
 
             for (lq in mixerList!!) {
-                itemList.add(
-                    LiquorAndMixerItemModel(
-                        lq.name,
-                        "",
-                        false,
-                        "",
-                        0.0,
-                        lq.id,
-                        0,
-                        lq.isCustom
-                    )
+                val finalItem = LiquorAndMixerItemModel(
+                    lq.name,
+                    "",
+                    false,
+                    "",
+                    0.0,
+                    lq.id,
+                    0,
+                    lq.isCustom
                 )
+                itemList.add(
+                    finalItem
+                )
+
             }
         }
 
@@ -107,6 +119,20 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
         backImg.setOnClickListener {
             finish()
         }
+
+        searchEdt.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                setData(true, p0.toString())
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+        })
     }
 
     override fun onResultSelected(resultCode: Int, data: LiquorAndMixerItemModel?) {

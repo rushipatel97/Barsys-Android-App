@@ -1,6 +1,7 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -9,20 +10,32 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.fragments.AboutMixoLogistFragment
-import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
-import com.app.barsys.fragments.RecipeDetailsFragment
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Constants
+import com.bumptech.glide.Glide
+import com.google.gson.JsonElement
 
-class MixologistActivity : AppCompatActivity() {
-    lateinit var backImg: ImageView
-    lateinit var profileImg: ImageView
-    lateinit var aboutTv: TextView
-    lateinit var cocktailsTv: TextView
-    lateinit var mixologistViewPager: ViewPager
+class MixologistActivity : BaseActivity(), ResponseInterface {
+
+    private lateinit var backImg: ImageView
+    private lateinit var profileImg: ImageView
+    private lateinit var aboutTv: TextView
+    private lateinit var cocktailsTv: TextView
+    private lateinit var mixologistViewPager: ViewPager
+    private lateinit var imageViewPager: ImageView
+    private lateinit var titleTv: TextView
+    private var mixologist: MixologistModel? = null
+    private lateinit var cocktailFragment : CocktailsMixoLogistFragment
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mixologist)
+
         init()
     }
 
@@ -32,10 +45,15 @@ class MixologistActivity : AppCompatActivity() {
         aboutTv = findViewById(R.id.aboutTv)
         cocktailsTv = findViewById(R.id.cocktailsTv)
         mixologistViewPager = findViewById(R.id.mixologistViewPager)
+        imageViewPager = findViewById(R.id.imageViewPager)
+        titleTv = findViewById(R.id.titleTv)
+        val facebookImageView = findViewById<ImageView>(R.id.facebookImageView)
+        val instagramImageView = findViewById<ImageView>(R.id.instagramImageView)
+        val twitterImageView = findViewById<ImageView>(R.id.twitterImageView)
+
         backImg.setOnClickListener { finish() }
 
-        val buttons = listOf<TextView>(aboutTv, cocktailsTv)
-        setViewPager(mixologistViewPager, buttons)
+        val buttons = listOf(aboutTv, cocktailsTv)
 
         buttons.forEachIndexed { index, button ->
             button.setOnClickListener {
@@ -47,12 +65,55 @@ class MixologistActivity : AppCompatActivity() {
             }
         }
         updateButtonBackgrounds(0, buttons)
+
+        mixologist = intent.getParcelableExtra("mixologist")
+
+        if (mixologist == null){
+            finish()
+            return
+        }
+
+        Glide.with(this).load(mixologist?.userCoverImage).into(imageViewPager)
+        titleTv.text = mixologist?.username
+
+        setViewPager(mixologistViewPager, buttons)
+        getMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
+
+        facebookImageView.setOnClickListener {
+            var url = mixologist?.facebook_profile_url!!
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://$url"
+            }
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(browserIntent)
+        }
+
+        instagramImageView.setOnClickListener {
+            var url = mixologist?.instagram_profile_url!!
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://$url"
+            }
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(browserIntent)
+        }
+
+        twitterImageView.setOnClickListener {
+            var url = mixologist?.twitter_profile_url!!
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://$url"
+            }
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(browserIntent)
+        }
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
-        fragmentAdapter.addFragment(AboutMixoLogistFragment())
-        fragmentAdapter.addFragment(CocktailsMixoLogistFragment())
+
+        cocktailFragment = CocktailsMixoLogistFragment(mixologist)
+
+        fragmentAdapter.addFragment(AboutMixoLogistFragment(mixologist))
+        fragmentAdapter.addFragment(cocktailFragment)
         viewPager.adapter = fragmentAdapter
         viewPager.offscreenPageLimit = 2
         mixologistViewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
@@ -103,6 +164,17 @@ class MixologistActivity : AppCompatActivity() {
                 if (isSelected) resources.getColor(R.color.black) else resources.getColor(R.color.white)
             button.setBackgroundResource(backgroundResource)
             button.setTextColor(textColor)
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.GetMixologistsDrinks, ignoreCase = true)) {
+            val recipeModels: java.util.ArrayList<UserRecipeModel> =
+                UserRecipeModel().getAllUserRecipe(jsonElement!!)
+
+            if(cocktailFragment.isAdded){
+                cocktailFragment.setAdapter(recipeModels)
+            }
         }
     }
 }

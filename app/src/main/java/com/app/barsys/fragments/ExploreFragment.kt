@@ -290,10 +290,6 @@ class ExploreFragment : Fragment() {
         recyclerViewFour.layoutManager = layoutManager
         recyclerViewFour.adapter = readyAdapter
         recyclerViewFour.onFlingListener = null
-        seeAllLayoutMixologist.setOnClickListener {
-            val intent = Intent(context, MixologistActivity::class.java)
-            startActivity(intent)
-        }
     }
 
     private fun setExploreRecipes() {

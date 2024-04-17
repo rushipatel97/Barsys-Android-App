@@ -68,8 +68,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         fkNewIngredientGarnish = getJsonInt(jsonObject, "fkNewIngredientGarnish")
         garnishQuantValue = getJsonString(jsonObject, "garnishQuantValue")
         fkUserId = getJsonInt(jsonObject, "fkUserId")
-        val userNewIngredientGarnish: JsonObject =
-            getJsonObject(jsonObject, "user_new_ingredient_garnish")!!
+        val userNewIngredientGarnish: JsonObject? = getJsonObject(jsonObject, "user_new_ingredient_garnish")
         if (userNewIngredientGarnish != null) {
             user_new_ingredient_garnish = UserGarnish.getGarnish(userNewIngredientGarnish)
         }

@@ -88,8 +88,8 @@ class UserCuratedIngredientsBaseModel : Parcelable {
         fkNewIngredientBase = getJsonInt(jsonObject, "fkNewIngredientBase")
         baseQuantValue = getJsonString(jsonObject, "baseQuantValue")
         fkUserId = getJsonInt(jsonObject, "fkUserId")
-        val userNewIngredientBase: JsonObject =
-            getJsonObject(jsonObject, "user_new_ingredient_base")!!
+        val userNewIngredientBase: JsonObject? =
+            getJsonObject(jsonObject, "user_new_ingredient_base")
         if (userNewIngredientBase != null) {
             user_new_ingredient_base = UserIngredients.getUserIngredient(userNewIngredientBase)
         }

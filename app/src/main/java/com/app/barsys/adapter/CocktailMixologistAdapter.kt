@@ -1,7 +1,6 @@
 package com.app.barsys.adapter
 
 import android.content.Context
-import android.content.Intent
 import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
@@ -10,17 +9,12 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.RecipeActivity
-import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.models.BlogPostModel
-import com.app.barsys.models.LikeUnlikeModel
-import com.app.barsys.utils.Config.Companion.setLikeDislike
-import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
+import com.app.barsys.models.UserRecipeModel
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 class CocktailMixologistAdapter(
-    private val cocktailMixologistList: List<BlogPostModel?>,
+    private val cocktailMixologistList: List<UserRecipeModel>,
     private val mContext: Context
 ) :
     RecyclerView.Adapter<CocktailMixologistAdapter.ReadyToPourViewHolder>() {
@@ -40,13 +34,11 @@ class CocktailMixologistAdapter(
     }
 
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
-        val cocktailsMixologist = cocktailMixologistList[position]!!
+        val cocktailsMixologist = cocktailMixologistList[position]
 
-        //  Glide.with(mContext).load(cocktailsMixologist.image).into(holder.readyToPourIv)
-        holder.readyToPourIv.setImageResource(cocktailsMixologist.imageUrl)
-        holder.readyToPourTitleTv.text = cocktailsMixologist.title
-        holder.infoTv.text = Html.fromHtml(cocktailsMixologist.subTitle)
-        holder.countTv.text = "(" + cocktailsMixologist.readTime + ")"
+        Glide.with(mContext).load(cocktailsMixologist.image).into(holder.readyToPourIv)
+        holder.readyToPourTitleTv.text = cocktailsMixologist.name
+        holder.infoTv.text = Html.fromHtml(cocktailsMixologist.recipesIngredients)
         /* setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
 
          holder.likeIv.setOnClickListener {
@@ -68,6 +60,7 @@ class CocktailMixologistAdapter(
          }*/
 
         holder.itemView.setOnClickListener {
+
         }
     }
 

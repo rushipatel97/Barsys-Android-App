@@ -11,21 +11,27 @@ import android.widget.ImageView
 import android.widget.ListView
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.SelectedIngredientsMixerAndGarnishAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.GlassModel
 import com.app.barsys.database.IceModel
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.models.PostRecipeModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
-import com.app.barsys.utils.Commons
+import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.models.UserCuratedMixersBaseModel
+import com.app.barsys.models.UserGarnish
+import com.app.barsys.models.UserIngredients
+import com.app.barsys.models.UserMixerModel
 import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.userId
 
-class SaveDrinkActivity : AppCompatActivity(),
+class SaveDrinkActivity : BaseActivity(),
     SelectedIngredientsMixerAndGarnishAdapter.UpdateQuantity {
 
     private lateinit var ingredientsItemTextTv: TextView
@@ -54,9 +60,11 @@ class SaveDrinkActivity : AppCompatActivity(),
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var garnishItemList = ArrayList<LiquorAndMixerItemModel>()
 
-    private val Ingredient = 0
-    private val Mixer = 1
-    private val Garnish = 2
+    private val ingredient = 0
+    private val mixer = 1
+    private val garnish = 2
+    private var iceId = 0
+    private var glassId = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,7 +82,7 @@ class SaveDrinkActivity : AppCompatActivity(),
         garnishItemTextTv.text = totalQty.toString()
 
         val readyAdapter =
-            SelectedIngredientsMixerAndGarnishAdapter(garnishItemList, this, Garnish, this)
+            SelectedIngredientsMixerAndGarnishAdapter(garnishItemList, this, garnish, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         garnishItemCountTv.text = "(" + garnishItemList.size + ")"
         garnishRv.layoutManager = layoutManager
@@ -85,11 +93,13 @@ class SaveDrinkActivity : AppCompatActivity(),
     private fun setGlassSpinner() {
         val glassModels: List<GlassModel> = AppDatabase.getDatabase(this)!!.glassDao()!!.getAll()
         val glassStrings = java.util.ArrayList<String>()
+        val glassids = java.util.ArrayList<Int>()
         for (i in glassModels.indices) {
             glassStrings.add(glassModels[i].name)
+            glassids.add(glassModels[i].id)
         }
         glassLayout.setOnClickListener {
-            showSpinnerDialog(glassStrings, false)
+            showSpinnerDialog(glassStrings, false, glassids)
         }
     }
 
@@ -97,16 +107,18 @@ class SaveDrinkActivity : AppCompatActivity(),
         val iceModels: List<IceModel> = AppDatabase.getDatabase(this)!!.iceDao()!!.getAll()
 
         val iceStrings = java.util.ArrayList<String>()
+        val iceIds = java.util.ArrayList<Int>()
         for (i in iceModels.indices) {
             iceStrings.add(iceModels[i].iceName)
+            iceIds.add(iceModels[i].id)
         }
         iceLayout.setOnClickListener {
-            showSpinnerDialog(iceStrings, true)
+            showSpinnerDialog(iceStrings, true, iceIds)
         }
 
     }
 
-    private fun showSpinnerDialog(items: ArrayList<String>, isIceSelected: Boolean) {
+    private fun showSpinnerDialog(items: ArrayList<String>, isIceSelected: Boolean, ids: ArrayList<Int>) {
         val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_spinner, null)
         val listView = dialogView.findViewById<ListView>(R.id.listView)
         val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, items)
@@ -124,8 +136,10 @@ class SaveDrinkActivity : AppCompatActivity(),
             val selectedItem = items[position]
             if (isIceSelected) {
                 iceTextTv.text = selectedItem
+                iceId = ids[position]
             } else {
                 glassTextTv.text = selectedItem
+                glassId = ids[position]
             }
 
             dialog.dismiss()
@@ -185,48 +199,107 @@ class SaveDrinkActivity : AppCompatActivity(),
             val fkUserId: Int = getPrefInt(userId)
 
             if (drinkName.equals("", ignoreCase = true)) {
-                Commons.showMessage(this, "Please enter drink name")
+                showToast("Please enter drink name")
                 return@setOnClickListener
             }
-            val userCuratedIngredientsBaseModels: ArrayList<UserCuratedIngredientsBaseModel> =
-                ArrayList<UserCuratedIngredientsBaseModel>()
 
+            val userCuratedIngredientsBaseModels =
+                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
             for (i in liquorItemList.indices) {
                 var fkNewIngredientBase = 0
                 var ingredientBase: Int = liquorItemList.get(i).id
                 val brandid = AppDatabase.getDatabase(this)!!
-                    .searchMappingDao()!!
-                    .getBrandId(liquorItemList.get(i).id, liquorItemList.get(i).title)
+                    .searchMappingDao()!!.getBrandId(liquorItemList.get(i).id, liquorItemList.get(i).title)
                 var brandidNew = 0
-                /* if (liquorItemList.get(i).isCustom === 1) {
-                     if (brandid == 0) {
-                         brandidNew = AppDatabase.getDatabase(this).userBrandDao()
-                             .getBrandId(liquorItemList.get(i).title)
-                     }
-                     fkNewIngredientBase = liquorItemList.get(i).id
-                     ingredientBase = 0
-                 }
-                 val userIngredients = UserIngredients(
-                     ingredientBase,
-                     liquorItemList.get(i).title, brandid, 0, fkUserId, ingredientBase
-                 )*/
+                if (liquorItemList[i].isCustom == 1) {
+
+                    fkNewIngredientBase = liquorItemList.get(i).id
+                    ingredientBase = 0
+                }
+                val userIngredients = UserIngredients(
+                    ingredientBase,
+                    liquorItemList.get(i).title, brandid, 0, fkUserId, ingredientBase
+                )
                 val userCuratedIngredientsBaseModel = UserCuratedIngredientsBaseModel(
                     ingredientBase, liquorItemList.get(i).title, 0,
                     ingredientBase, fkNewIngredientBase, liquorItemList.get(i).qty.toString(),
-                    fkUserId, "0", brandid, brandidNew, null
+                    fkUserId, "0", brandid, brandidNew, userIngredients
                 )
                 userCuratedIngredientsBaseModels.add(userCuratedIngredientsBaseModel)
             }
+
+            val userCuratedIngredientsGarnishModels: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
+                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
+            for (i in garnishItemList.indices) {
+                val userGarnish = UserGarnish(
+                    garnishItemList.get(i).id,
+                    garnishItemList.get(i).title,
+                    "",
+                    "",
+                    fkUserId
+                )
+                val userCuratedIngredientsBaseModel = UserCuratedIngredientsGarnishModel(
+                    garnishItemList.get(i).id, 0,
+                    garnishItemList.get(i).id, 0, garnishItemList.get(i).qty.toString(),
+                    "1", fkUserId, userGarnish
+                )
+                userCuratedIngredientsGarnishModels.add(userCuratedIngredientsBaseModel)
+            }
+
+            val userCuratedMixersBaseModels: java.util.ArrayList<UserCuratedMixersBaseModel> =
+                java.util.ArrayList<UserCuratedMixersBaseModel>()
+            for (i in mixerItemList.indices) {
+                var fkNewIngredientBase = 0
+                var ingredientBase: Int = mixerItemList.get(i).id
+                val brandid = AppDatabase.getDatabase(this)!!
+                    .searchMappingDao()!!.getBrandId(mixerItemList.get(i).id, mixerItemList.get(i).title)
+                var brandidNew = 0
+                if (mixerItemList.get(i).isCustom == 1) {
+
+                    fkNewIngredientBase = mixerItemList.get(i).id
+                    ingredientBase = 0
+                }
+                val userMixer = UserMixerModel(
+                    ingredientBase, mixerItemList.get(i).title,
+                    brandid, 0, fkUserId, ingredientBase, "", "", ""
+                )
+                val userCuratedMixersBaseModel = UserCuratedMixersBaseModel(
+                    0, mixerItemList.get(i).title, 0,
+                    ingredientBase, fkNewIngredientBase, mixerItemList.get(i).qty,
+                    fkUserId, "0", brandid, brandidNew, userMixer
+                )
+                userCuratedMixersBaseModels.add(userCuratedMixersBaseModel)
+            }
+
+            val postRecipeModel = PostRecipeModel(
+                0, drinkName, about, "none",
+                glassId, iceId, 0, extra, 0, "none",
+                0, "0", 1, fkUserId, 0, 1, 0, 0, userCuratedIngredientsBaseModels,
+                userCuratedIngredientsGarnishModels, userCuratedMixersBaseModels, author
+            )
+           /* if (isCustom) {
+                postRecipeModel.id = recipeId
+                updateUserCustomRecipeApicall(
+                    this,
+                    postRecipeModel,
+                    UserRecipePutApiCall
+                )
+            } else {*/
+                addUserCustomRecipeApicall(
+                    this,
+                    postRecipeModel,
+                    UserRecipePostApiCall
+                )
+           // }
         }
     }
 
     private fun setIngredientsData() {
-
         val totalQty = liquorItemList.sumOf { it.qty }
         ingredientsItemTextTv.text = totalQty.toString()
 
         val readyAdapter =
-            SelectedIngredientsMixerAndGarnishAdapter(liquorItemList, this, Ingredient, this)
+            SelectedIngredientsMixerAndGarnishAdapter(liquorItemList, this, ingredient, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         ingredientsItemCountTv.text = "(" + liquorItemList.size + ")"
         ingredientsRv.layoutManager = layoutManager
@@ -241,7 +314,7 @@ class SaveDrinkActivity : AppCompatActivity(),
         mixerItemTextTv.text = totalQty.toString()
 
         val readyAdapter =
-            SelectedIngredientsMixerAndGarnishAdapter(mixerItemList, this, Mixer, this)
+            SelectedIngredientsMixerAndGarnishAdapter(mixerItemList, this, mixer, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         mixerItemCountTv.text = "(" + mixerItemList.size + ")"
         mixerRv.layoutManager = layoutManager
@@ -254,9 +327,9 @@ class SaveDrinkActivity : AppCompatActivity(),
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val isLiquorSelect: Boolean = data?.getSerializableExtra("isLiquorSelect") as Boolean
-            val isGarnishSelect: Int = data?.getSerializableExtra("isGarnishSelect") as Int
-            var item: LiquorAndMixerItemModel =
-                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+            val isGarnishSelect: Int = data.getSerializableExtra("isGarnishSelect") as Int
+            val item: LiquorAndMixerItemModel =
+                data.getSerializableExtra("item") as LiquorAndMixerItemModel
             if (isGarnishSelect == -1) {
                 if (isLiquorSelect) {
                     liquorItemList.add(
@@ -312,12 +385,16 @@ class SaveDrinkActivity : AppCompatActivity(),
 
     override fun setQuantity(position: Int, qty: Double, selectedType: Int, isRemoved: Boolean) {
         if (!isRemoved) {
-            if (selectedType == Ingredient) {
-                liquorItemList[position].qty = qty
-            } else if (selectedType == Mixer) {
-                mixerItemList[position].qty = qty
-            } else if (selectedType == Garnish) {
-                garnishItemList[position].qty = qty
+            when (selectedType) {
+                ingredient -> {
+                    liquorItemList[position].qty = qty
+                }
+                mixer -> {
+                    mixerItemList[position].qty = qty
+                }
+                garnish -> {
+                    garnishItemList[position].qty = qty
+                }
             }
         }
         resetLiquorData()

@@ -90,8 +90,7 @@ class UserCuratedMixersBaseModel : Parcelable {
         mixerQuantValue = getJsonDouble(jsonObject, "mixerQuantValue")
         mixerQuantMetric = getJsonString(jsonObject, "mixerQuantMetric")
         fkUserId = getJsonInt(jsonObject, "fkUserId")
-        val userNewIngredientMixer: JsonObject =
-            getJsonObject(jsonObject, "user_new_ingredient_mixer")!!
+        val userNewIngredientMixer: JsonObject? = getJsonObject(jsonObject, "user_new_ingredient_mixer")
         if (userNewIngredientMixer != null) {
             user_new_ingredient_mixer = UserMixerModel.getUserMixer(userNewIngredientMixer)
         }

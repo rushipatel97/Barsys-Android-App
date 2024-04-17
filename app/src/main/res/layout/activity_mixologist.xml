@@ -56,6 +56,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/sf_pro_display_semibold"
                             android:text="John Doe"
+                            android:layout_marginBottom="15dp"
                             android:textColor="@color/white"
                             android:textSize="24dp" />
                     </RelativeLayout>
@@ -78,11 +79,15 @@
                     android:orientation="horizontal">
 
                     <ImageView
+                        android:id="@+id/facebookImageView"
                         android:layout_width="32dp"
                         android:layout_height="32dp"
-                        android:src="@drawable/ic_fb_mixologist" />
+                        android:src="@drawable/ic_fb_mixologist"
+                        android:contentDescription="@string/app_name" />
 
                     <ImageView
+                        android:id="@+id/instagramImageView"
+                        android:contentDescription="@string/app_name"
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:layout_marginStart="10dp"
@@ -90,6 +95,8 @@
                         android:src="@drawable/ic_instagram_mixologist" />
 
                     <ImageView
+                        android:id="@+id/twitterImageView"
+                        android:contentDescription="@string/app_name"
                         android:layout_width="32dp"
                         android:layout_height="32dp"
                         android:src="@drawable/ic_x_mixologist" />
@@ -165,7 +172,6 @@
             android:contentDescription="@string/app_name"
             android:src="@drawable/left_arrow" />
 
-
         <ImageView
             android:id="@+id/profileImg"
             android:layout_width="24dp"
@@ -177,7 +183,6 @@
             android:src="@drawable/share"
             android:tint="@color/white"
             app:tint="@color/white" />
-
     </RelativeLayout>
 
     <ImageView
@@ -188,6 +193,6 @@
         android:layout_gravity="center_vertical"
         android:layout_marginStart="20dp"
         android:layout_marginBottom="20dp"
-        android:src="@drawable/more_white_bg" />
-
+        android:src="@drawable/more_white_bg"
+        android:contentDescription="@string/app_name" />
 </RelativeLayout>
