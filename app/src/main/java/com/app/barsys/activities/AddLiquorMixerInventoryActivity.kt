@@ -49,7 +49,8 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
                         "",
                         0.0,
                         lq.id,
-                        lq.brand
+                        lq.brand,
+                        lq.isCustom
                     )
                 )
             }
@@ -65,7 +66,8 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
                         "",
                         0.0,
                         lq.id,
-                        0
+                        0,
+                        lq.isCustom
                     )
                 )
             }

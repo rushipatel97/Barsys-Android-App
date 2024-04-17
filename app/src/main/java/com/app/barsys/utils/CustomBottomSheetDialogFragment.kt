@@ -5,34 +5,53 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.EnterDrinkActivity
+import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
-class CustomBottomSheetDialogFragment : BottomSheetDialogFragment {
+class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
+    SelectedBottomLiquorAndMixerAdapter.UpdateQuantity {
 
     private lateinit var createFragment: CreateFragment
+    private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+
     constructor()
 
-    constructor(createFragment: CreateFragment){
+    constructor(
+        createFragment: CreateFragment,
+        bothSelectedItemList: ArrayList<LiquorAndMixerItemModel>,
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+        mixerItemList: ArrayList<LiquorAndMixerItemModel>
+
+    ) {
+        this.bothSelectedItemList.clear()
+        this.liquorItemList.clear()
+        this.mixerItemList.clear()
         this.createFragment = createFragment
+        this.bothSelectedItemList = bothSelectedItemList
+        this.mixerItemList = mixerItemList
+        this.liquorItemList = liquorItemList
     }
 
     private lateinit var bottomSheetRv: RecyclerView
     private lateinit var saveTv: TextView
     private lateinit var craftTv: TextView
 
-    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
         return inflater.inflate(R.layout.fragment_bottom_sheet, container, false)
     }
 
@@ -47,12 +66,10 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment {
     override fun onStart() {
         super.onStart()
 
-        val itemList = ArrayList<LiquorAndMixerItemModel>()
-        itemList.add(LiquorAndMixerItemModel("Patron XO Cafe Liqueur", "", false, "", 0.50))
-        itemList.add(LiquorAndMixerItemModel("Patron XO Cafe Liqueur", "", false, "", 0.75))
-
-        val readyAdapter = SelectedBottomLiquorAndMixerAdapter(itemList, requireActivity())
-        bottomSheetRv.layoutManager = LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+        val readyAdapter =
+            SelectedBottomLiquorAndMixerAdapter(bothSelectedItemList, requireActivity(), this)
+        bottomSheetRv.layoutManager =
+            LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
         bottomSheetRv.adapter = readyAdapter
 
         bottomSheetRv.viewTreeObserver.addOnPreDrawListener {
@@ -71,12 +88,27 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment {
 
         saveTv.setOnClickListener {
             dialog?.dismiss()
-            val intent = Intent(requireActivity(), EnterDrinkActivity::class.java)
-            startActivity(intent)
+            if (bothSelectedItemList.isNotEmpty()) {
+                val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
+                intent.putExtra("liquorItemList", liquorItemList)
+                intent.putExtra("mixerItemList", mixerItemList)
+                startActivity(intent)
+            } else {
+                Commons.showMessage(context, "Please Select Item")
+            }
+
         }
     }
 
     override fun getTheme(): Int {
         return R.style.AppBottomSheetDialogTheme
+    }
+
+    override fun setQuantity(position: Int, qty: Double) {
+        bothSelectedItemList[position].qty = qty
+        liquorItemList.filter { it.id == bothSelectedItemList[position].id }
+            .map { it.qty = bothSelectedItemList[position].qty }
+        mixerItemList.filter { it.id == bothSelectedItemList[position].id }
+            .map { it.qty = bothSelectedItemList[position].qty }
     }
 }

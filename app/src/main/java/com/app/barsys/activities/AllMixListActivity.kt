@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -15,6 +16,7 @@ import com.app.barsys.fragments.MyMixListFragment
 class AllMixListActivity : AppCompatActivity() {
 
     private lateinit var backImg: ImageView
+    private lateinit var createIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var barsysMixListTv: TextView
     private lateinit var myMixListTv: TextView
@@ -29,6 +31,7 @@ class AllMixListActivity : AppCompatActivity() {
     private fun init() {
         backImg = findViewById(R.id.back_img)
         titleTv = findViewById(R.id.titleTv)
+        createIv = findViewById(R.id.createIv)
         mixlistViewPager = findViewById(R.id.mixlistViewPager)
         barsysMixListTv = findViewById(R.id.barsysMixListTv)
         myMixListTv = findViewById(R.id.myMixListTv)
@@ -37,6 +40,11 @@ class AllMixListActivity : AppCompatActivity() {
 
         backImg.setOnClickListener {
             finish()
+        }
+        createIv.setOnClickListener {
+            val intent = Intent(this, CreateEditMixListActivity::class.java)
+            intent.putExtra("isFromCreateMixList",true)
+            startActivity(intent)
         }
 
         buttons.forEachIndexed { index, button ->

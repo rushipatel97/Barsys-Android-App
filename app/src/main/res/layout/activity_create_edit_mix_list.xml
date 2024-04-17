@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.CreateEditMixListActivity">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/profile_bg" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/profile_bg"
+        android:foreground="@drawable/profile_bg_filter" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="65dp">
+
+        <ImageView
+            android:id="@+id/backImg"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/left_arrow" />
+
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/backImg"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:text="Edit your Mixlist"
+            android:textColor="@color/white"
+            android:textSize="20dp" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/mixListNameTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout"
+        android:layout_marginHorizontal="35dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/sf_pro_display_semibold"
+        android:letterSpacing="0.01"
+        android:text="Mixlist Name"
+        android:textColor="@color/white"
+        android:textSize="16dp" />
+
+    <com.app.barsys.utils.EditTextBackEvent
+        android:id="@+id/mixListNameEt"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/mixListNameTv"
+        android:layout_marginStart="32dp"
+        android:layout_marginEnd="35dp"
+        android:backgroundTint="@color/white"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:hint="Type here"
+        android:letterSpacing="0.01"
+        android:maxLines="1"
+        android:paddingBottom="20dp"
+        android:singleLine="true"
+        android:textColor="@color/white4"
+        android:textColorHint="@color/white4"
+        android:textSize="16dp" />
+
+    <RelativeLayout
+        android:id="@+id/addDrinkRelativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/mixListNameEt"
+        android:layout_marginStart="35dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="35dp"
+        android:background="@drawable/capsule_shape_round_corner_12">
+
+        <ImageView
+            android:id="@+id/drinkImageView"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/ic_mixlist_icon" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toEndOf="@+id/drinkImageView"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:letterSpacing="0.01"
+            android:text="Mixlist Image"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/editImageTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/sf_pro_display_bold"
+            android:gravity="center"
+            android:text="Add"
+            android:textColor="@color/like_color"
+            android:textSize="16dp" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/bottomOptionLayout"
+        android:layout_below="@+id/addDrinkRelativeLayout"
+        android:layout_marginStart="35dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="35dp">
+
+        <TextView
+            android:id="@+id/recipeTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:letterSpacing="0.01"
+            android:text="Recipes"
+            android:textColor="@color/white"
+            android:textSize="16dp" />
+
+        <TextView
+            android:id="@+id/noDataFoundTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:alpha="0.5"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:letterSpacing="0.01"
+            android:text="Begin by adding your first recipe here!"
+            android:textColor="@color/white"
+            android:textSize="16dp"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/mixListRecipeRv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/recipeTv"
+            android:layout_marginBottom="10dp"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+
+    </RelativeLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomOptionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="35dp"
+        android:layout_marginEnd="35dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/addDrinksTv"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/capsule_shape_round_corner_16"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:letterSpacing="0.17"
+            android:text="Add Drinks"
+            android:textColor="@color/white"
+            android:textSize="16dp" />
+
+        <TextView
+            android:id="@+id/saveTv"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginBottom="20dp"
+            android:background="@drawable/capsule_red_shape_fill_round_corner"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:letterSpacing="0.17"
+            android:text="Save"
+            android:textColor="@color/black"
+            android:textSize="16dp" />
+    </LinearLayout>
+
+</RelativeLayout>

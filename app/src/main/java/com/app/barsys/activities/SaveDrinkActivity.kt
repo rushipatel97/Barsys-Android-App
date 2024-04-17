@@ -1,0 +1,345 @@
+package com.app.barsys.activities
+
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Intent
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.ListView
+import android.widget.RelativeLayout
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.app.barsys.R
+import com.app.barsys.adapter.SelectedIngredientsMixerAndGarnishAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.GlassModel
+import com.app.barsys.database.IceModel
+import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.models.UserCuratedIngredientsBaseModel
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants.userId
+
+class SaveDrinkActivity : AppCompatActivity(),
+    SelectedIngredientsMixerAndGarnishAdapter.UpdateQuantity {
+
+    private lateinit var ingredientsItemTextTv: TextView
+    private lateinit var ingredientsItemCountTv: TextView
+    private lateinit var garnishItemTextTv: TextView
+    private lateinit var garnishItemCountTv: TextView
+    private lateinit var saveTv: TextView
+    private lateinit var iceTextTv: TextView
+    private lateinit var glassTextTv: TextView
+    private lateinit var mixerItemTextTv: TextView
+    private lateinit var mixerItemCountTv: TextView
+    private lateinit var ingredientsRv: RecyclerView
+    private lateinit var mixerRv: RecyclerView
+    private lateinit var garnishRv: RecyclerView
+    private lateinit var backImg: ImageView
+    private lateinit var addMixerLayout: RelativeLayout
+    private lateinit var addIngredientLayout: RelativeLayout
+    private lateinit var addGarnishLayout: RelativeLayout
+    private lateinit var glassLayout: RelativeLayout
+    private lateinit var iceLayout: RelativeLayout
+    private lateinit var drinkNameEt: EditText
+    private lateinit var extraEt: EditText
+    private lateinit var aboutEt: EditText
+
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var garnishItemList = ArrayList<LiquorAndMixerItemModel>()
+
+    private val Ingredient = 0
+    private val Mixer = 1
+    private val Garnish = 2
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_save_drink)
+        init()
+        setIngredientsData()
+        setMixerData()
+        setGarnishData()
+        setIceSpinner()
+        setGlassSpinner()
+    }
+
+    private fun setGarnishData() {
+        val totalQty = garnishItemList.sumOf { it.qty }
+        garnishItemTextTv.text = totalQty.toString()
+
+        val readyAdapter =
+            SelectedIngredientsMixerAndGarnishAdapter(garnishItemList, this, Garnish, this)
+        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        garnishItemCountTv.text = "(" + garnishItemList.size + ")"
+        garnishRv.layoutManager = layoutManager
+        garnishRv.adapter = readyAdapter
+        garnishRv.onFlingListener = null
+    }
+
+    private fun setGlassSpinner() {
+        val glassModels: List<GlassModel> = AppDatabase.getDatabase(this)!!.glassDao()!!.getAll()
+        val glassStrings = java.util.ArrayList<String>()
+        for (i in glassModels.indices) {
+            glassStrings.add(glassModels[i].name)
+        }
+        glassLayout.setOnClickListener {
+            showSpinnerDialog(glassStrings, false)
+        }
+    }
+
+    private fun setIceSpinner() {
+        val iceModels: List<IceModel> = AppDatabase.getDatabase(this)!!.iceDao()!!.getAll()
+
+        val iceStrings = java.util.ArrayList<String>()
+        for (i in iceModels.indices) {
+            iceStrings.add(iceModels[i].iceName)
+        }
+        iceLayout.setOnClickListener {
+            showSpinnerDialog(iceStrings, true)
+        }
+
+    }
+
+    private fun showSpinnerDialog(items: ArrayList<String>, isIceSelected: Boolean) {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_spinner, null)
+        val listView = dialogView.findViewById<ListView>(R.id.listView)
+        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, items)
+        listView.adapter = adapter
+
+        val dialog = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+            .setTitle("Select an item")
+            .setView(dialogView)
+            .setNegativeButton("Cancel") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+
+        listView.setOnItemClickListener { _, _, position, _ ->
+            val selectedItem = items[position]
+            if (isIceSelected) {
+                iceTextTv.text = selectedItem
+            } else {
+                glassTextTv.text = selectedItem
+            }
+
+            dialog.dismiss()
+        }
+    }
+
+    private fun init() {
+        ingredientsItemTextTv = findViewById(R.id.ingredientsItemTextTv)
+        ingredientsItemCountTv = findViewById(R.id.ingredientsItemCountTv)
+        mixerItemTextTv = findViewById(R.id.mixerItemTextTv)
+        ingredientsRv = findViewById(R.id.ingredientsRv)
+        mixerItemCountTv = findViewById(R.id.mixerItemCountTv)
+        addMixerLayout = findViewById(R.id.addMixerLayout)
+        addIngredientLayout = findViewById(R.id.addIngredientLayout)
+        mixerRv = findViewById(R.id.mixerRv)
+        backImg = findViewById(R.id.back_img)
+        saveTv = findViewById(R.id.saveTv)
+        glassLayout = findViewById(R.id.glassLayout)
+        iceLayout = findViewById(R.id.iceLayout)
+        iceTextTv = findViewById(R.id.iceTextTv)
+        glassTextTv = findViewById(R.id.glassTextTv)
+        addGarnishLayout = findViewById(R.id.addGarnishLayout)
+        garnishRv = findViewById(R.id.garnishRv)
+        garnishItemTextTv = findViewById(R.id.garnishItemTextTv)
+        garnishItemCountTv = findViewById(R.id.garnishItemCountTv)
+        drinkNameEt = findViewById(R.id.drinkNameEt)
+        extraEt = findViewById(R.id.extraEt)
+        aboutEt = findViewById(R.id.aboutEt)
+
+        backImg.setOnClickListener { finish() }
+
+        mixerItemList =
+            (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+        liquorItemList =
+            (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+
+        addIngredientLayout.setOnClickListener {
+            val intent = Intent(this, AddLiquorAndMixerActivity::class.java)
+            intent.putExtra("isLiquorSelect", true)
+            startActivityForResult(intent, 111)
+        }
+        addMixerLayout.setOnClickListener {
+            val intent = Intent(this, AddLiquorAndMixerActivity::class.java)
+            intent.putExtra("isLiquorSelect", false)
+            startActivityForResult(intent, 111)
+        }
+        addGarnishLayout.setOnClickListener {
+            val intent = Intent(this, AddLiquorAndMixerActivity::class.java)
+            intent.putExtra("isGarnishSelect", 1)
+            startActivityForResult(intent, 111)
+        }
+        saveTv.setOnClickListener {
+            val drinkName: String = drinkNameEt.getText().toString().trim()
+            val extra: String = extraEt.getText().toString().trim()
+            val about: String = aboutEt.getText().toString().trim()
+            val author: String = ""
+            val fkUserId: Int = getPrefInt(userId)
+
+            if (drinkName.equals("", ignoreCase = true)) {
+                Commons.showMessage(this, "Please enter drink name")
+                return@setOnClickListener
+            }
+            val userCuratedIngredientsBaseModels: ArrayList<UserCuratedIngredientsBaseModel> =
+                ArrayList<UserCuratedIngredientsBaseModel>()
+
+            for (i in liquorItemList.indices) {
+                var fkNewIngredientBase = 0
+                var ingredientBase: Int = liquorItemList.get(i).id
+                val brandid = AppDatabase.getDatabase(this)!!
+                    .searchMappingDao()!!
+                    .getBrandId(liquorItemList.get(i).id, liquorItemList.get(i).title)
+                var brandidNew = 0
+                /* if (liquorItemList.get(i).isCustom === 1) {
+                     if (brandid == 0) {
+                         brandidNew = AppDatabase.getDatabase(this).userBrandDao()
+                             .getBrandId(liquorItemList.get(i).title)
+                     }
+                     fkNewIngredientBase = liquorItemList.get(i).id
+                     ingredientBase = 0
+                 }
+                 val userIngredients = UserIngredients(
+                     ingredientBase,
+                     liquorItemList.get(i).title, brandid, 0, fkUserId, ingredientBase
+                 )*/
+                val userCuratedIngredientsBaseModel = UserCuratedIngredientsBaseModel(
+                    ingredientBase, liquorItemList.get(i).title, 0,
+                    ingredientBase, fkNewIngredientBase, liquorItemList.get(i).qty.toString(),
+                    fkUserId, "0", brandid, brandidNew, null
+                )
+                userCuratedIngredientsBaseModels.add(userCuratedIngredientsBaseModel)
+            }
+        }
+    }
+
+    private fun setIngredientsData() {
+
+        val totalQty = liquorItemList.sumOf { it.qty }
+        ingredientsItemTextTv.text = totalQty.toString()
+
+        val readyAdapter =
+            SelectedIngredientsMixerAndGarnishAdapter(liquorItemList, this, Ingredient, this)
+        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        ingredientsItemCountTv.text = "(" + liquorItemList.size + ")"
+        ingredientsRv.layoutManager = layoutManager
+        ingredientsRv.adapter = readyAdapter
+        ingredientsRv.onFlingListener = null
+
+    }
+
+    private fun setMixerData() {
+
+        val totalQty = mixerItemList.sumOf { it.qty }
+        mixerItemTextTv.text = totalQty.toString()
+
+        val readyAdapter =
+            SelectedIngredientsMixerAndGarnishAdapter(mixerItemList, this, Mixer, this)
+        val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        mixerItemCountTv.text = "(" + mixerItemList.size + ")"
+        mixerRv.layoutManager = layoutManager
+        mixerRv.adapter = readyAdapter
+        mixerRv.onFlingListener = null
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            val isLiquorSelect: Boolean = data?.getSerializableExtra("isLiquorSelect") as Boolean
+            val isGarnishSelect: Int = data?.getSerializableExtra("isGarnishSelect") as Int
+            var item: LiquorAndMixerItemModel =
+                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+            if (isGarnishSelect == -1) {
+                if (isLiquorSelect) {
+                    liquorItemList.add(
+                        LiquorAndMixerItemModel(
+                            item.title,
+                            "",
+                            false,
+                            "",
+                            item.qty,
+                            item.id,
+                            item.brandId,
+                            item.isCustom
+                        )
+                    )
+                    setIngredientsData()
+                } else {
+                    mixerItemList.add(
+                        LiquorAndMixerItemModel(
+                            item.title,
+                            "",
+                            false,
+                            "",
+                            item.qty,
+                            item.id,
+                            item.brandId,
+                            item.isCustom
+                        )
+                    )
+                    setMixerData()
+                }
+            } else {
+                if (isGarnishSelect == 1) {
+                    garnishItemList.add(
+                        LiquorAndMixerItemModel(
+                            item.title,
+                            "",
+                            false,
+                            "",
+                            item.qty,
+                            item.id,
+                            item.brandId,
+                            item.isCustom
+                        )
+                    )
+                    setGarnishData()
+                }
+
+            }
+
+        }
+    }
+
+
+    override fun setQuantity(position: Int, qty: Double, selectedType: Int, isRemoved: Boolean) {
+        if (!isRemoved) {
+            if (selectedType == Ingredient) {
+                liquorItemList[position].qty = qty
+            } else if (selectedType == Mixer) {
+                mixerItemList[position].qty = qty
+            } else if (selectedType == Garnish) {
+                garnishItemList[position].qty = qty
+            }
+        }
+        resetLiquorData()
+        resetMixerData()
+        resetGarnishData()
+    }
+
+    private fun resetGarnishData() {
+        val totalQty = garnishItemList.sumOf { it.qty }
+        garnishItemTextTv.text = totalQty.toString()
+        garnishItemCountTv.text = "(" + garnishItemList.size + ")"
+    }
+
+    private fun resetMixerData() {
+        val totalQty = mixerItemList.sumOf { it.qty }
+        mixerItemTextTv.text = totalQty.toString()
+        mixerItemCountTv.text = "(" + mixerItemList.size + ")"
+    }
+
+    private fun resetLiquorData() {
+        val totalQty = liquorItemList.sumOf { it.qty }
+        ingredientsItemTextTv.text = totalQty.toString()
+        ingredientsItemCountTv.text = "(" + liquorItemList.size + ")"
+    }
+}

@@ -35,7 +35,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private lateinit var titleLayout: LinearLayout
     private lateinit var tryAgainBtn: TextView
     private var isFromLogin: Boolean = false
-    lateinit var countDownTimer: CountDownTimer
+    var countDownTimer: CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -96,7 +96,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private fun enableTimer() {
         countDownTimer = object : CountDownTimer(30000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
-                timerTv.text = "00:"+(millisUntilFinished / 1000).toString()+" sec"
+                timerTv.text = "00:" + (millisUntilFinished / 1000).toString() + " sec"
             }
 
             override fun onFinish() {
@@ -105,12 +105,12 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                 resendCodeTv.isEnabled = true
             }
         }
-        countDownTimer.start()
+        countDownTimer!!.start()
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        countDownTimer.cancel()
+        countDownTimer?.cancel()
     }
 
     private fun textWatcher(

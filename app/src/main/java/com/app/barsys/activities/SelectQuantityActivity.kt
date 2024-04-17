@@ -60,7 +60,7 @@ class SelectQuantityActivity : BaseActivity() {
 
             val intent = Intent()
             intent.putExtra("item", item)
-            setResult(RESULT_OK)
+            setResult(RESULT_OK,intent)
             finish()
         }
 

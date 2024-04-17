@@ -4,6 +4,8 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -11,13 +13,20 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 
 class SelectedLiquorAndMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>,
-    private val mContext: Context
+    private val mContext: Context,
+    private val updateQuantity: UpdateQuantity
 ) :
     RecyclerView.Adapter<SelectedLiquorAndMixerAdapter.SelectedLiquorAndMixerViewHolder>() {
+    interface UpdateQuantity {
+        fun setQuantity(position: Int, qty: Double)
+    }
+
     inner class SelectedLiquorAndMixerViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.titleTv)
         val qtyTv: TextView = itemView.findViewById(R.id.qtyTv)
+        val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
+        val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
     }
 
     override fun onCreateViewHolder(
@@ -37,6 +46,22 @@ class SelectedLiquorAndMixerAdapter(
         val item = itemList.get(position)
         holder.title.text = item.title
         holder.qtyTv.text = item.qty.toString()
+        holder.minusSignTv.setOnClickListener {
+            var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
+            if (selectedQty > 0) {
+                selectedQty -= 0.5
+                holder.qtyTv.text = "%.1f".format(selectedQty)
+                updateQuantity.setQuantity(position,selectedQty)
+            }
+        }
+        holder.plusSignLayout.setOnClickListener {
+            var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
+            if (selectedQty <= 1000) {
+                selectedQty += 0.5
+                holder.qtyTv.text = "%.1f".format(selectedQty)
+                updateQuantity.setQuantity(position,selectedQty)
+            }
+        }
     }
 
     override fun getItemCount(): Int {

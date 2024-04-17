@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -12,14 +13,22 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 
 class SelectedIngredientsMixerAndGarnishAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
-    private val mContext: Context
+    private val mContext: Context,
+    private val selectedType: Int,
+    private val updateQuantity: UpdateQuantity
 ) :
     RecyclerView.Adapter<SelectedIngredientsMixerAndGarnishAdapter.SelectedIngredientsMixerAndGarnishViewHolder>() {
+    interface UpdateQuantity {
+        fun setQuantity(position: Int, qty: Double, selectedType: Int, isRemoved: Boolean)
+    }
+
     inner class SelectedIngredientsMixerAndGarnishViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.titleTv)
         val qtyTv: TextView = itemView.findViewById(R.id.qtyTv)
         val cancelImg: ImageView = itemView.findViewById(R.id.cancelImg)
+        val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
+        val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
     }
 
     override fun onCreateViewHolder(
@@ -41,7 +50,24 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         holder.qtyTv.text = item.qty.toString()
         holder.cancelImg.setOnClickListener {
             itemList.removeAt(position)
+            updateQuantity.setQuantity(position, 0.0, selectedType, true)
             notifyDataSetChanged()
+        }
+        holder.minusSignTv.setOnClickListener {
+            var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
+            if (selectedQty > 0) {
+                selectedQty -= 0.5
+                holder.qtyTv.text = "%.1f".format(selectedQty)
+                updateQuantity.setQuantity(position, selectedQty, selectedType, false)
+            }
+        }
+        holder.plusSignLayout.setOnClickListener {
+            var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
+            if (selectedQty <= 1000) {
+                selectedQty += 0.5
+                holder.qtyTv.text = "%.1f".format(selectedQty)
+                updateQuantity.setQuantity(position, selectedQty, selectedType, false)
+            }
         }
 
     }

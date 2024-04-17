@@ -35,10 +35,10 @@ class SearchFragment : Fragment() {
     private lateinit var readyAdapter: RecipeAdapter
     private var recipes: ArrayList<RecipeModel> = ArrayList()
     private var filterRecipes: ArrayList<RecipeModel> = ArrayList()
-    private lateinit var liquorMixerAdapter : AddLiquorMixerAdapter
-    private var itemList : ArrayList<LiquorAndMixerItemModel> = ArrayList()
-    private var filterItemList : ArrayList<LiquorAndMixerItemModel> = ArrayList()
-    private lateinit var mixlistAdapter : AllMixListAdapter
+    private lateinit var liquorMixerAdapter: AddLiquorMixerAdapter
+    private var itemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+    private var filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+    private lateinit var mixlistAdapter: AllMixListAdapter
     private var playListCategoryModels: ArrayList<PlayListsTable> = ArrayList()
     private var filterPlayListCategoryModels: ArrayList<PlayListsTable> = ArrayList()
 
@@ -123,13 +123,15 @@ class SearchFragment : Fragment() {
                 view2.visibility = View.VISIBLE
                 textView2.setTextColor(resources.getColor(R.color.like_color))
 
-                playListCategoryModels=
-                    (AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all as ArrayList<PlayListsTable>?)!!
+                playListCategoryModels =
+                    (AppDatabase.getDatabase(requireActivity())
+                        ?.playlistDao()?.all as ArrayList<PlayListsTable>?)!!
 
                 filterPlayListCategoryModels.addAll(playListCategoryModels)
 
                 mixlistAdapter = AllMixListAdapter(filterPlayListCategoryModels, requireContext())
-                recyclerView.layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+                recyclerView.layoutManager =
+                    LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
                 recyclerView.adapter = mixlistAdapter
                 recyclerView.onFlingListener = null
             }
@@ -154,7 +156,8 @@ class SearchFragment : Fragment() {
                                 "",
                                 0.0,
                                 lq.id,
-                                lq.brand
+                                lq.brand,
+                                lq.isCustom
                             )
                         )
                     }
@@ -186,25 +189,25 @@ class SearchFragment : Fragment() {
         } else if (which == 2) {
 
             filterPlayListCategoryModels.clear()
-            for (lm in playListCategoryModels){
-                if (lm.name?.contains(searchTerm, true) == true){
+            for (lm in playListCategoryModels) {
+                if (lm.name?.contains(searchTerm, true) == true) {
                     filterPlayListCategoryModels.add(lm)
                 }
             }
 
-            if (this::mixlistAdapter.isInitialized){
+            if (this::mixlistAdapter.isInitialized) {
                 mixlistAdapter.notifyDataSetChanged()
             }
 
         } else {
             filterItemList.clear()
-            for (lm in itemList){
-                if (lm.title?.contains(searchTerm, true) == true){
+            for (lm in itemList) {
+                if (lm.title?.contains(searchTerm, true) == true) {
                     filterItemList.add(lm)
                 }
             }
 
-            if (this::liquorMixerAdapter.isInitialized){
+            if (this::liquorMixerAdapter.isInitialized) {
                 liquorMixerAdapter.notifyDataSetChanged()
             }
         }

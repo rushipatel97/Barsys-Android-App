@@ -20,6 +20,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
 
     companion object {
         var isLiquorSelect = true
+        var isGarnishSelect = -1
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,30 +32,42 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
 
     private fun setData() {
         val itemList = ArrayList<LiquorAndMixerItemModel>()
-
-        if (isLiquorSelect) {
-            val liquors = AppDatabase.getDatabase(this)?.ingredientsDao()?.all
-            for (lq in liquors!!) {
-                val brandName =
-                    AppDatabase.getDatabase(this)?.ingredientsBrandDao()?.getBrandName(lq.brand)
-                itemList.add(
-                    LiquorAndMixerItemModel(
-                        lq.name,
-                        brandName,
-                        false,
-                        "",
-                        0.0,
-                        lq.id,
-                        lq.brand
+        if (isGarnishSelect == -1) {
+            if (isLiquorSelect) {
+                val liquors = AppDatabase.getDatabase(this)?.ingredientsDao()?.all
+                for (lq in liquors!!) {
+                    val brandName =
+                        AppDatabase.getDatabase(this)?.ingredientsBrandDao()?.getBrandName(lq.brand)
+                    itemList.add(
+                        LiquorAndMixerItemModel(
+                            lq.name,
+                            brandName,
+                            false,
+                            "",
+                            0.0,
+                            lq.id,
+                            lq.brand,
+                            lq.isCustom
+                        )
                     )
-                )
+                }
+            } else {
+                val mixers = AppDatabase.getDatabase(this)?.mixersDao()?.all
+                for (lq in mixers!!) {
+                    itemList.add(LiquorAndMixerItemModel(lq.name, "", false, "", 0.0, lq.id, 0,lq.isCustom))
+                }
             }
         } else {
-            val mixers = AppDatabase.getDatabase(this)?.mixersDao()?.all
-            for (lq in mixers!!) {
-                itemList.add(LiquorAndMixerItemModel(lq.name, "", false, "", 0.0, lq.id, 0))
+            if (isGarnishSelect == 1) {
+                val garnish = AppDatabase.getDatabase(this)?.garnishDao()?.all
+                for (lq in garnish!!) {
+                    itemList.add(LiquorAndMixerItemModel(lq.name, "", false, "", 0.0, lq.id, 0))
+                }
             }
+
         }
+
+
 
         itemList.sortBy { it.title }
 
@@ -86,6 +99,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         searchEdt = findViewById(R.id.searchEdt)
         itemRecyclerview = findViewById(R.id.item_recyclerview)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
+        isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
 
         backImg.setOnClickListener {
             finish()
@@ -95,11 +109,14 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
-        if (requestCode == 111 && resultCode == RESULT_OK){
-            var item : LiquorAndMixerItemModel = data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+        if (requestCode == 111 && resultCode == RESULT_OK) {
+            var item: LiquorAndMixerItemModel =
+                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
             val intent = Intent()
             intent.putExtra("item", item)
-            setResult(RESULT_OK)
+            intent.putExtra("isLiquorSelect", isLiquorSelect)
+            intent.putExtra("isGarnishSelect", isGarnishSelect)
+            setResult(RESULT_OK, intent)
             finish()
         }
     }

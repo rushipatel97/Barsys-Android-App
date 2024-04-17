@@ -21,6 +21,7 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
@@ -66,6 +67,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var seeAllLayout: RelativeLayout
+    private lateinit var seeAllLayoutMixologist: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
     private lateinit var layoutTitleTextSix: TextView
@@ -181,6 +183,7 @@ class ExploreFragment : Fragment() {
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
         seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
+        seeAllLayoutMixologist = layout4.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
@@ -198,8 +201,8 @@ class ExploreFragment : Fragment() {
             startActivity(intent)
         }
 
-        profileImg.setOnClickListener{
-            if (activity is HomeActivity){
+        profileImg.setOnClickListener {
+            if (activity is HomeActivity) {
                 (activity as HomeActivity).callDrawerMethod()
             }
         }
@@ -287,6 +290,10 @@ class ExploreFragment : Fragment() {
         recyclerViewFour.layoutManager = layoutManager
         recyclerViewFour.adapter = readyAdapter
         recyclerViewFour.onFlingListener = null
+        seeAllLayoutMixologist.setOnClickListener {
+            val intent = Intent(context, MixologistActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun setExploreRecipes() {
@@ -335,7 +342,8 @@ class ExploreFragment : Fragment() {
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = CrowdFavoriteAdapter(Config.getRecipes(requireActivity(), crwodFav), requireContext())
+        val readyAdapter =
+            CrowdFavoriteAdapter(Config.getRecipes(requireActivity(), crwodFav), requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewTwo.layoutManager = layoutManager
