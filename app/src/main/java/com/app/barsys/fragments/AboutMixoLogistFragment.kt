@@ -21,13 +21,13 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_about_mixologist, container, false)
 
-        val person_img = view.findViewById<RoundedImageView>(R.id.person_img)
-        val person_name_tv = view.findViewById<TextView>(R.id.person_name_tv)
-        val description_tv = view.findViewById<TextView>(R.id.description_tv)
+        val personImg = view.findViewById<RoundedImageView>(R.id.personImg)
+        val personNameTv = view.findViewById<TextView>(R.id.personNameTv)
+        val descriptionTv = view.findViewById<TextView>(R.id.descriptionTv)
 
-        Glide.with(requireActivity()).load(mixologist?.userDisplayImage).into(person_img)
-        person_name_tv.text = mixologist?.username
-        description_tv.text = Html.fromHtml(mixologist?.aboutMe)
+        Glide.with(requireActivity()).load(mixologist?.userDisplayImage).into(personImg)
+        personNameTv.text = mixologist?.username
+        descriptionTv.text = Html.fromHtml(mixologist?.aboutMe)
         return view
     }
 }

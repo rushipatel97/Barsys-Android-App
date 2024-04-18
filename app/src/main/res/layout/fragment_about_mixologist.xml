@@ -22,18 +22,18 @@
             android:layout_height="32dp">
 
             <com.makeramen.roundedimageview.RoundedImageView
-                android:id="@+id/person_img"
+                android:id="@+id/personImg"
                 android:layout_width="50dp"
                 android:layout_height="48dp"
                 app:riv_corner_radius="100dp" />
 
             <TextView
-                android:id="@+id/person_name_tv"
+                android:id="@+id/personNameTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
-                android:layout_toEndOf="@+id/person_img"
+                android:layout_toEndOf="@+id/personImg"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:letterSpacing="0"
                 android:lineSpacingExtra="0dp"
@@ -42,7 +42,7 @@
         </RelativeLayout>
 
         <TextView
-            android:id="@+id/description_tv"
+            android:id="@+id/descriptionTv"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/nameLayout"

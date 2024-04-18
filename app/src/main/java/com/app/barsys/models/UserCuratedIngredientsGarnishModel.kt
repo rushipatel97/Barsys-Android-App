@@ -6,6 +6,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonObject
 import com.app.barsys.utils.Config.Companion.getJsonString
@@ -42,6 +43,9 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
     @ColumnInfo(name = "updated")
     var updated: String? = null
 
+    @ColumnInfo(name = "isRequiredExtra")
+    var requiredExtra = 0
+
     @Ignore
     var user_new_ingredient_garnish: UserGarnish? = null
 
@@ -49,7 +53,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
     constructor(
         id: Int, fkCustomRecipeDisp: Int, fkIngredientGarnish: Int,
         fkNewIngredientGarnish: Int, garnishQuantValue: String?, garnishQuantMetric: String?,
-        fkUserId: Int, user_new_ingredient_garnish: UserGarnish?
+        fkUserId: Int, user_new_ingredient_garnish: UserGarnish?,requiredExtra:Int
     ) {
         this.id = id
         this.fkCustomRecipeDisp = fkCustomRecipeDisp
@@ -59,6 +63,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         this.garnishQuantMetric = garnishQuantMetric
         this.fkUserId = fkUserId
         this.user_new_ingredient_garnish = user_new_ingredient_garnish
+        this.requiredExtra = requiredExtra
     }
 
     private fun decodeJson(jsonObject: JsonObject) {
@@ -68,6 +73,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         fkNewIngredientGarnish = getJsonInt(jsonObject, "fkNewIngredientGarnish")
         garnishQuantValue = getJsonString(jsonObject, "garnishQuantValue")
         fkUserId = getJsonInt(jsonObject, "fkUserId")
+        requiredExtra = getJsonInt(jsonObject, "isRequiredExtra")
         val userNewIngredientGarnish: JsonObject? = getJsonObject(jsonObject, "user_new_ingredient_garnish")
         if (userNewIngredientGarnish != null) {
             user_new_ingredient_garnish = UserGarnish.getGarnish(userNewIngredientGarnish)
@@ -83,6 +89,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         dest.writeInt(fkCustomRecipeDisp)
         dest.writeInt(fkIngredientGarnish)
         dest.writeInt(fkNewIngredientGarnish)
+        dest.writeInt(requiredExtra)
         dest.writeString(garnishQuantValue)
         dest.writeString(garnishQuantMetric)
         dest.writeInt(fkUserId)
@@ -96,6 +103,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         fkCustomRecipeDisp = `in`.readInt()
         fkIngredientGarnish = `in`.readInt()
         fkNewIngredientGarnish = `in`.readInt()
+        requiredExtra = `in`.readInt()
         garnishQuantValue = `in`.readString()
         garnishQuantMetric = `in`.readString()
         fkUserId = `in`.readInt()

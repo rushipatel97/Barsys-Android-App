@@ -312,18 +312,19 @@
                     android:textSize="16dp" />
 
                 <TextView
+                    android:id="@+id/additionalIngredientItemTextTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="10dp"
-                    android:layout_toStartOf="@id/addtionakItemCountTv"
+                    android:layout_toStartOf="@id/additionalItemCountTv"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text="0"
                     android:textColor="@color/text_color_dark_grey"
                     android:textSize="14dp" />
 
                 <TextView
-                    android:id="@+id/addtionakItemCountTv"
+                    android:id="@+id/additionalItemCountTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
@@ -357,6 +358,7 @@
                     android:overScrollMode="never" />
 
                 <RelativeLayout
+                    android:id="@+id/addAdditionalIngredientLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/additionalGarnishRv"
@@ -774,9 +776,10 @@
 
                 <ImageView
                     android:id="@+id/drinkImageView"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
                     android:layout_centerVertical="true"
+                    android:scaleType="centerCrop"
                     android:layout_marginStart="20dp"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/adddrinkimage" />
@@ -795,6 +798,7 @@
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/addImageTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"

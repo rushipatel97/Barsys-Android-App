@@ -83,6 +83,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         }
 
         dialog?.setOnDismissListener {
+            dialog?.dismiss()
             createFragment.bottomViewRelativeLayout.visibility = View.VISIBLE
         }
 

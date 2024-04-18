@@ -177,4 +177,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
             mixerItemList[position].qty = qty
         }
     }
+
+    override fun onPause() {
+        super.onPause()
+        if (bottomSheetFragment != null) {
+            bottomSheetFragment?.dismissAllowingStateLoss()
+        }
+    }
 }

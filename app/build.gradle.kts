@@ -101,4 +101,6 @@ dependencies {
     implementation("androidx.drawerlayout:drawerlayout:1.2.0")
     implementation ("no.nordicsemi.android:ble:2.1.1")
     implementation(platform("com.google.firebase:firebase-bom:32.8.1"))
+
+    implementation("androidx.activity:activity-ktx:1.6.1")
 }

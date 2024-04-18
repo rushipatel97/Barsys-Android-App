@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/transparent_black_bg"
+    android:orientation="vertical"
+    android:overScrollMode="never"
+    tools:context=".fragments.AboutRecipeFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp">
+
+        <TextView
+            android:id="@+id/descriptionTv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:letterSpacing="0.01"
+            android:lineSpacingExtra="-3sp"
+            android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna."
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+    </RelativeLayout>
+</androidx.core.widget.NestedScrollView>

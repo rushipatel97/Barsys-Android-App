@@ -1,7 +1,11 @@
 package com.app.barsys.utils
 
+import android.content.Context
 import android.view.View
 import android.widget.TextView
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.IngredientsTable
+import com.app.barsys.database.MixersTable
 
 object Constants {
     var isChangeTab = false
@@ -222,4 +226,51 @@ object Constants {
         Other(7, "Other"),
         Mixer(8, "Mixer")
     }
+
+    fun getFinalMixers(context: Context): List<MixersTable> {
+        val ingredientsTables: MutableList<MixersTable> = ArrayList()
+        val topMixers = arrayListOf(
+            "Soda Water",
+            "Tonic Water",
+            "Cola",
+            "Cranberry Juice",
+            "Orange Juice",
+            "Lemonade",
+            "Lime Juice",
+            "Sour Mix",
+            "Simple Syrup",
+            "Grenadine Syrup"
+        )
+
+        for (mixer in topMixers) {
+            val ingredientsTable =
+                AppDatabase.getDatabase(context)!!.mixersDao()!!.getIngredientsByName(mixer)
+            ingredientsTables.add(ingredientsTable)
+        }
+
+        return ingredientsTables
+    }
+
+    fun getFinalLiquors(context: Context): List<IngredientsTable> {
+        val ingredientsTables: MutableList<IngredientsTable> = ArrayList()
+        val topLiquors = listOf(
+            "Vodka",
+            "Whiskey",
+            "Bourbon Whiskey",
+            "Tequila",
+            "Gin",
+            "White Rum",
+            "Black Rum"
+        )
+
+        for (liquor in topLiquors) {
+            val ingredientsTable =
+                AppDatabase.getDatabase(context)!!.ingredientsDao()!!.getIngredientsByName(liquor)
+            ingredientsTables.add(ingredientsTable)
+        }
+
+        return ingredientsTables
+    }
+
+
 }

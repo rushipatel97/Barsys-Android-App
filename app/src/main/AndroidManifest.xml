@@ -38,10 +38,20 @@
         android:usesCleartextTraffic="true"
         tools:targetApi="31">
         <activity
-            android:name=".activities.MixologistActivity"
+            android:name=".fragments.AboutBarsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme"/>
+        <activity
+            android:name=".activities.BarsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.MixologistActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.CreateEditMixListActivity"
             android:exported="false"
@@ -247,6 +257,15 @@
             android:name=".otamodule.app.ForegroundService"
             android:exported="true"
             android:foregroundServiceType="connectedDevice" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_path" />
+        </provider>
     </application>
 
 </manifest>

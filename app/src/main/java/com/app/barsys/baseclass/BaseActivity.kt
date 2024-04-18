@@ -11,6 +11,7 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.location.LocationManager
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -138,11 +139,16 @@ import com.app.barsys.utils.MyProgressDialog
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
 import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.io.BufferedReader
+import java.io.File
 import java.io.IOException
 import java.io.InputStream
 import java.io.InputStreamReader
@@ -639,7 +645,15 @@ open class BaseActivity : AppCompatActivity() {
         )
         callService(call, tag!!, context)
     }
-
+    open fun uploadMedia(context: Context?, tag: String?, body: MultipartBody.Part?) {
+        if (context != null && !isDestroyed) {
+            val accessToken = getPrefString(authToken)
+            val apiService: BarsysInterfaces =
+                ApiClient.client!!.create(BarsysInterfaces::class.java)
+            val call: Call<JsonElement> = apiService.addMedia(body, accessToken)
+            callService(call, tag!!, context)
+        }
+    }
     open fun getMixologists(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =
@@ -650,7 +664,40 @@ open class BaseActivity : AppCompatActivity() {
         )
         callService(call, tag!!, context)
     }
+    fun getMultipartFromUri(context: Context, uri: Uri): MultipartBody.Part? {
+        val filePath: String? = getPathFromUri(context, uri)
 
+        // If filePath is null, it means file not found or unsupported URI
+        filePath?.let {
+            val file = File(it)
+
+            // Create RequestBody instance from file
+            val requestFile = file.asRequestBody("multipart/form-data".toMediaType())
+
+            // Create MultipartBody.Part from file request
+            return MultipartBody.Part.createFormData("photo", file.name, requestFile)
+        }
+
+        // Return null if file not found or unsupported URI
+        return null
+    }
+
+    private fun getPathFromUri(context: Context, uri: Uri): String? {
+        var filePath: String? = null
+        try {
+            val cursor = context.contentResolver.query(uri, null, null, null, null)
+            cursor?.let {
+                if (it.moveToFirst()) {
+                    val columnIndex = it.getColumnIndex("_data")
+                    filePath = it.getString(columnIndex)
+                }
+                cursor.close()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return filePath
+    }
     open fun brandApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =

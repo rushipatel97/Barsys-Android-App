@@ -9,10 +9,9 @@
         android:layout_centerHorizontal="true"
         android:src="@drawable/bottom_dialog_indicator" />
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fillViewport="true">
+        android:layout_height="wrap_content">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -42,6 +41,7 @@
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="350dp"
                 android:layout_marginEnd="30dp"
+                android:layout_marginBottom="80dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -53,8 +53,8 @@
                     android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:gravity="center"
-                    android:text="Craft"
                     android:letterSpacing="0.17"
+                    android:text="Craft"
                     android:textColor="@color/white"
                     android:textSize="16dp" />
 
@@ -66,11 +66,11 @@
                     android:background="@drawable/capsule_red_shape_fill_round_corner"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:gravity="center"
-                    android:text="Save"
                     android:letterSpacing="0.17"
+                    android:text="Save"
                     android:textColor="@color/black"
                     android:textSize="16dp" />
             </LinearLayout>
         </RelativeLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

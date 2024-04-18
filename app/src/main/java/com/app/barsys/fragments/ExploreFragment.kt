@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
+import com.app.barsys.activities.BarsActivity
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixologistActivity
@@ -290,6 +291,11 @@ class ExploreFragment : Fragment() {
         recyclerViewFour.layoutManager = layoutManager
         recyclerViewFour.adapter = readyAdapter
         recyclerViewFour.onFlingListener = null
+
+        seeAllLayoutMixologist.setOnClickListener {
+            val intent = Intent(context, BarsActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun setExploreRecipes() {
