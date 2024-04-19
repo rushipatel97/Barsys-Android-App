@@ -1,27 +1,59 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.EditMixListRecipeAdapter
-import com.app.barsys.adapter.MixListDetailsAdapter
-import com.app.barsys.models.BlogPostModel
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserPlayListRecipes
+import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.DeletePlaylistRecipe
+import com.app.barsys.utils.Constants.PostPlaylistRecipes
+import com.app.barsys.utils.Constants.PostUserPlaylist
+import com.app.barsys.utils.Constants.UpdateUserPlaylist
+import com.app.barsys.utils.Constants.userId
+import com.bumptech.glide.Glide
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
+import okhttp3.MultipartBody
 
-class CreateEditMixListActivity : AppCompatActivity() {
+class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
+    EditMixListRecipeAdapter.UpdateRecipe {
     private lateinit var backImg: ImageView
+    private lateinit var mixListImageView: ImageView
     private lateinit var titleTv: TextView
     private lateinit var editImageTv: TextView
+    private lateinit var saveTv: TextView
     private lateinit var noDataFoundTv: TextView
+    private lateinit var addDrinksTv: TextView
     private lateinit var mixListNameEt: EditText
     private lateinit var mixListRecipeRv: RecyclerView
-    private var isFromCreateMixList: Boolean = true
+    private var isFromEdit: Boolean = true
+    private var recipeModelsList: ArrayList<RecipeModel> = ArrayList()
+    private var imageUrl: Uri? = null
+    var mixListImageString = "none"
+    private val integers: ArrayList<Int> = ArrayList()
+    private val oldIntegers: ArrayList<Int> = ArrayList()
+    private val addDeletedIds: ArrayList<Int> = ArrayList()
+    private var cnt = 0
+    private var mixListId = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_edit_mix_list)
@@ -30,52 +62,59 @@ class CreateEditMixListActivity : AppCompatActivity() {
     }
 
     private fun setData() {
-        if (isFromCreateMixList) {
-            titleTv.text = "Create your Mixlist"
-            editImageTv.text = "Add"
-            noDataFoundTv.visibility = View.VISIBLE
-            mixListRecipeRv.visibility = View.GONE
-        } else {
+        if (isFromEdit) {
             titleTv.text = "Edit your Mixlist"
             editImageTv.text = "Edit"
             var mixListName = intent.getStringExtra("mixListName")
             mixListNameEt.setText(mixListName)
             noDataFoundTv.visibility = View.GONE
             mixListRecipeRv.visibility = View.VISIBLE
+            setRecipeData()
             setAdapter()
+        } else {
+            titleTv.text = "Create your Mixlist"
+            editImageTv.text = "Add"
+            noDataFoundTv.visibility = View.VISIBLE
+            mixListRecipeRv.visibility = View.GONE
         }
     }
 
+    private fun setRecipeData() {
+        val userPlayListsTable =
+            intent.getParcelableExtra<UserPlayListsTable>("categoryPlayListsTable")
+        userPlayListsTable?.let {
+            mixListId = userPlayListsTable.playListId
+            mixListNameEt.setText(userPlayListsTable.playListName)
+            Glide.with(this).load(userPlayListsTable.playListImage)
+                .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
+                .into(mixListImageView)
+
+            val oldIntegerss = AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                .getAllIds(userPlayListsTable.playListId, getPrefInt(userId))
+            val customOldIntegerss = AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                .getAllCustomIds(userPlayListsTable.playListId, getPrefInt(userId))
+
+            for (i in oldIntegerss.indices) {
+                if (oldIntegerss[i] != 0) {
+                    oldIntegers.add(oldIntegerss[i])
+                }
+            }
+            /*for (i in customOldIntegerss.indices) {
+                if (customOldIntegerss[i] != 0) {
+                    customOldIntegers.add(customOldIntegerss[i])
+                }
+            }*/
+
+            recipeModelsList = AppDatabase.getDatabase(this)!!.recipeDao()!!
+                .getAllById(oldIntegers) as ArrayList<RecipeModel>
+            /* userRecipeModels =
+                 AppDatabase.getDatabase(this).userRecipeDao().getAllById(customOldIntegers)*/
+        }
+
+    }
+
     private fun setAdapter() {
-        var blogPostModelList = ArrayList<BlogPostModel>()
-        blogPostModelList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor (2)",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        blogPostModelList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor (2)",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        blogPostModelList.add(
-            BlogPostModel(
-                R.drawable.explore_recipe_item_bg_img,
-                "Lorem ipsum dolor (2)",
-                "Lorem ipsum, Lorem ipsum",
-                false,
-                "2"
-            )
-        )
-        val readyAdapter = EditMixListRecipeAdapter(blogPostModelList, this)
+        val readyAdapter = EditMixListRecipeAdapter(recipeModelsList, this, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         mixListRecipeRv.layoutManager = layoutManager
         mixListRecipeRv.adapter = readyAdapter
@@ -85,11 +124,240 @@ class CreateEditMixListActivity : AppCompatActivity() {
     private fun init() {
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
+        mixListImageView = findViewById(R.id.mixListImageView)
         mixListNameEt = findViewById(R.id.mixListNameEt)
         editImageTv = findViewById(R.id.editImageTv)
         mixListRecipeRv = findViewById(R.id.mixListRecipeRv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)
+        addDrinksTv = findViewById(R.id.addDrinksTv)
+        saveTv = findViewById(R.id.saveTv)
         backImg.setOnClickListener { finish() }
-        isFromCreateMixList = intent.getBooleanExtra("isFromCreateMixList", true)
+        isFromEdit = intent.getBooleanExtra("isFromEdit", true)
+        addDrinksTv.setOnClickListener {
+            val intent = Intent(this, RecipeListActivity::class.java)
+            startActivityForResult(intent, 112)
+        }
+        editImageTv.setOnClickListener {
+            singleImagePicker.launch(
+                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            )
+        }
+        saveTv.setOnClickListener {
+            val playListName: String = mixListNameEt.text.toString().trim()
+
+            if (playListName.equals("", ignoreCase = true)) {
+                showToast("Please enter playlist name")
+                return@setOnClickListener
+            }
+            if (isFromEdit) {
+                if (recipeModelsList.isEmpty() && integers.isEmpty()) {
+                    showToast("Please add at least one recipe")
+                    return@setOnClickListener
+                }
+            } else {
+                if (integers.isEmpty()) {
+                    showToast("Please add at least one recipe")
+                    return@setOnClickListener
+                }
+            }
+            if (imageUrl != null) {
+                val part: MultipartBody.Part = getMultipartFromUri(this, imageUrl!!)!!
+                uploadMedia(this, Constants.UploadImage, part)
+            } else {
+                uploadPlayList()
+            }
+        }
+    }
+
+    private fun uploadPlayList() {
+        val playListName: String = mixListNameEt.text.toString().trim()
+        val categoryPlayListsTable = UserPlayListsTable().apply {
+            this.playListName = playListName
+            this.playListImage = mixListImageString
+            this.fkUserId = getPrefInt(userId)
+            this.id = mixListId
+        }
+        if (isFromEdit) {
+            updateUserPlaylist(this, categoryPlayListsTable, mixListId, UpdateUserPlaylist)
+        } else {
+            addUserPlaylist(this, categoryPlayListsTable, PostUserPlaylist)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 112 && resultCode == Activity.RESULT_OK) {
+            val item: RecipeModel = data?.getParcelableExtra<RecipeModel>("item") as RecipeModel
+            if (item != null) {
+                if (integers.contains(item.id)) {
+                    showToast("Recipe Already added")
+                    return
+                }
+                if (recipeModelsList != null) {
+                    for (i in recipeModelsList.indices) {
+                        if (recipeModelsList.get(i).id === item.id) {
+                            showToast("Recipe Already added")
+                            return
+                        }
+                    }
+                }
+                integers.add(item.id)
+                mixListRecipeRv.visibility = View.VISIBLE
+                noDataFoundTv.visibility = View.GONE
+                recipeModelsList.add(item)
+                setAdapter()
+            }
+
+        }
+    }
+
+    private val singleImagePicker =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            uri?.let {
+                imageUrl = uri
+                Glide.with(this).load(uri)
+                    .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
+                    .into(mixListImageView)
+            }
+        }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.UploadImage, ignoreCase = true)) {
+            if (jsonElement is JsonObject) {
+                mixListImageString =
+                    Config.getJsonString(jsonElement.getAsJsonObject(), "ImageUrl")
+                uploadPlayList()
+            }
+        } else if (tag.equals(Constants.PostUserPlaylist, ignoreCase = true)) {
+            if (jsonElement is JsonObject) {
+                val id = Config.getJsonInt(jsonElement.asJsonObject, "id")
+
+                val userPlayListsTable = UserPlayListsTable.getPlayList(jsonElement)
+                AppDatabase.getDatabase(this)!!.userPlaylistDao().insert(userPlayListsTable)
+
+                if (id != 0) {
+                    for (i in integers.indices) {
+                        val userPlayListRecipes = UserPlayListRecipes()
+                        userPlayListRecipes.fkPlayList = id
+                        userPlayListRecipes.fkRecipeDisp = integers[i]
+                        userPlayListRecipes.fkCustomRecipeDisp = 0
+                        userPlayListRecipes.fkUserId = getPrefInt(userId)
+                        userPlayListRecipes.addedByAdminId = getPrefInt(userId)
+                        userPlayListRecipes.lastModifiedByAdminId = getPrefInt(userId)
+
+                        addUserPlaylistRecipes(this, userPlayListRecipes, PostPlaylistRecipes)
+                    }
+
+                    for (i in addDeletedIds.indices) {
+                        val idd = AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                            .getId(addDeletedIds[i], getPrefInt(userId))
+                        deleteUserPlaylistRecipes(this, idd, DeletePlaylistRecipe)
+                        AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                            .delete(addDeletedIds[i], getPrefInt(userId))
+                    }
+
+                    /*for (i in addCustomDeletedIds.indices) {
+                        val idd = AppDatabase.getDatabase(this).userPlaylistRecipeDao().getCustomId(addCustomDeletedIds[i], getPrefInt(userId))
+                        deleteUserPlaylistRecipes(this, idd, DeletePlaylistRecipe)
+                        AppDatabase.getDatabase(this).userPlaylistRecipeDao().deleteCustom(addCustomDeletedIds[i], getPrefInt(userId))
+                    }*/
+                } else {
+                    finish()
+                }
+            }
+
+        } else if (tag.equals(PostPlaylistRecipes, ignoreCase = true) || tag.equals(
+                DeletePlaylistRecipe,
+                ignoreCase = true
+            )
+        ) {
+            if (!tag.equals(DeletePlaylistRecipe, ignoreCase = true)) {
+                val userPlayListRecipes = UserPlayListRecipes.getRecipe(jsonElement)
+                if (userPlayListRecipes != null) {
+                    AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                        .insert(userPlayListRecipes)
+                }
+            }
+
+            cnt++
+            if (isFromEdit) {
+                if (cnt == integers.size + addDeletedIds.size /*+ addCustomDeletedIds.size*/) {
+                    Toast.makeText(this, "Playlist Updated Successfully", Toast.LENGTH_SHORT).show()
+                    setResult(RESULT_OK)
+                    finish()
+                }
+            } else {
+                if (cnt == integers.size) {
+                    Toast.makeText(this, "Playlist Added Successfully", Toast.LENGTH_SHORT).show()
+                    setResult(RESULT_OK)
+                    finish()
+                }
+            }
+
+        } else if (tag.equals(UpdateUserPlaylist, true)) {
+            val userPlayListsTable = UserPlayListsTable.getPlayList(jsonElement)
+            AppDatabase.getDatabase(this)!!.userPlaylistDao().update(userPlayListsTable)
+
+            for (i in integers.indices) {
+                val userPlayListRecipes = UserPlayListRecipes()
+                userPlayListRecipes.fkPlayList = mixListId
+                userPlayListRecipes.fkRecipeDisp = integers[i]
+                userPlayListRecipes.fkCustomRecipeDisp = 0
+                userPlayListRecipes.fkUserId = getPrefInt(userId)
+                userPlayListRecipes.addedByAdminId = getPrefInt(userId)
+                userPlayListRecipes.lastModifiedByAdminId = getPrefInt(userId)
+
+                addUserPlaylistRecipes(this, userPlayListRecipes, PostPlaylistRecipes)
+            }
+
+            for (i in addDeletedIds.indices) {
+                val idd = AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                    .getId(addDeletedIds[i], getPrefInt(userId))
+                deleteUserPlaylistRecipes(this, idd, DeletePlaylistRecipe)
+                AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
+                    .delete(addDeletedIds[i], getPrefInt(userId))
+            }
+
+            /*  for (i in addCustomDeletedIds.indices) {
+                  val idd = AppDatabase.getDatabase(this).userPlaylistRecipeDao().getCustomId(addCustomDeletedIds[i], getPrefInt(userId))
+                  deleteUserPlaylistRecipes(this, idd, DeletePlaylistRecipe)
+                  AppDatabase.getDatabase(this).userPlaylistRecipeDao().deleteCustom(addCustomDeletedIds[i], getPrefInt(userId))
+              }*/
+
+            if (/*addCustomDeletedIds.isEmpty() &&*/ addDeletedIds.isEmpty() && integers.isEmpty()) {
+                Toast.makeText(this, "Playlist Updated Successfully", Toast.LENGTH_SHORT).show()
+                setResult(RESULT_OK)
+                finish()
+            }
+
+        }
+    }
+
+    override fun deleteRecipe(recipeId: Int) {
+        var isDelete = true
+        if (integers.contains(recipeId)) {
+            integers.remove(recipeId)
+            isDelete = false
+        }
+
+        if (isDelete) {
+            addDeletedIds.add(recipeId)
+        }
+
+        recipeModelsList?.let { models ->
+            val iterator = models.iterator()
+            while (iterator.hasNext()) {
+                val model = iterator.next()
+                if (model.id == recipeId) {
+                    iterator.remove()
+                    break
+                }
+            }
+        }
+        if (recipeModelsList.isEmpty()) {
+            mixListRecipeRv.visibility = View.GONE
+            noDataFoundTv.visibility = View.VISIBLE
+        }
+
     }
 }

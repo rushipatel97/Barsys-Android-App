@@ -2,6 +2,7 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -43,7 +44,7 @@ class AllMixListActivity : AppCompatActivity() {
         }
         createIv.setOnClickListener {
             val intent = Intent(this, CreateEditMixListActivity::class.java)
-            intent.putExtra("isFromCreateMixList",true)
+            intent.putExtra("isFromEdit", false)
             startActivity(intent)
         }
 
@@ -91,6 +92,11 @@ class AllMixListActivity : AppCompatActivity() {
             button.setTextColor(textColor)
             if (isSelected) {
                 titleTv.text = button.text
+            }
+            if (selectedIndex == 1) {
+                createIv.visibility = View.VISIBLE
+            } else {
+                createIv.visibility = View.GONE
             }
         }
     }

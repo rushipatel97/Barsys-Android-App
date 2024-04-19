@@ -2,23 +2,27 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.MixListDetailsAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
-class MixListDetailsActivity : AppCompatActivity() {
+class MixListDetailsActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var editIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var mixListDetailsRv: RecyclerView
+    var playListId = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,21 +32,44 @@ class MixListDetailsActivity : AppCompatActivity() {
     }
 
     private fun setData() {
-        val playListId = intent.getIntExtra("playListId", 0)
-        val recipeIds = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId)
-
-        titleTv.text = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId)
-
+        playListId = intent.getIntExtra("playListId", 0)
+        val isFromMyMixList = intent.getBooleanExtra("isFromMyMixList", false)
         val recipeModels: ArrayList<RecipeModel> = ArrayList()
-        if (recipeIds != null) {
-            for (rIds in recipeIds) {
-                AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(rIds.fkRecipeDisp)?.let {
-                    recipeModels.add(
-                        it
-                    )
+        if (isFromMyMixList) {
+            editIv.visibility = View.VISIBLE
+            val recipeIds = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.getAllIds(
+                playListId, Config.getPrefInt(
+                    Constants.userId
+                )
+            )
+            titleTv.text = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getName(playListId)
+            if (recipeIds != null) {
+                for (rIds in recipeIds) {
+                    AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(rIds)?.let {
+                        recipeModels.add(
+                            it
+                        )
+                    }
+                }
+            }
+        } else {
+            editIv.visibility = View.GONE
+            val recipeIds = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId)
+
+            titleTv.text = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId)
+
+
+            if (recipeIds != null) {
+                for (rIds in recipeIds) {
+                    AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(rIds.fkRecipeDisp)?.let {
+                        recipeModels.add(
+                            it
+                        )
+                    }
                 }
             }
         }
+
 
         val readyAdapter = MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
@@ -61,9 +88,24 @@ class MixListDetailsActivity : AppCompatActivity() {
             finish()
         }
         editIv.setOnClickListener {
+            val userPlayList = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getAllRecipe(
+                Config.getPrefInt(
+                    Constants.userId
+                )
+            )
+
+            var categoryPlayListsTable = UserPlayListsTable()
+            for (userPlayListsTable in userPlayList!!) {
+                if (userPlayListsTable.playListId == playListId) {
+                    categoryPlayListsTable = userPlayListsTable
+                    break
+                }
+            }
+
             val intent = Intent(this, CreateEditMixListActivity::class.java)
-            intent.putExtra("isFromCreateMixList", false)
+            intent.putExtra("isFromEdit", true)
             intent.putExtra("mixListName", titleTv.text.toString())
+            intent.putExtra("categoryPlayListsTable", categoryPlayListsTable)
             startActivity(intent)
         }
     }

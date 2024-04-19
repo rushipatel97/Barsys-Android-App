@@ -11,8 +11,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.fragments.RecipeDetailsFragment
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
@@ -21,8 +19,10 @@ import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 
-class MixListDetailsAdapter(private val mixListDetailsList: List<RecipeModel>,
-    private val mContext: Context) :
+class MixListDetailsAdapter(
+    private val mixListDetailsList: List<RecipeModel>,
+    private val mContext: Context,
+) :
     RecyclerView.Adapter<MixListDetailsAdapter.MixListDetailsViewHolder>() {
 
     inner class MixListDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

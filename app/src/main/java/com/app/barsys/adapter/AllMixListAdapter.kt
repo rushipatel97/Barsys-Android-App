@@ -47,7 +47,8 @@ class AllMixListAdapter(
 
         holder.mixListMainLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
-            intent.putExtra("playListId", allMixList.id)
+            intent.putExtra("playListId", allMixList.playListId)
+            intent.putExtra("isFromMyMixList", false)
             mContext.startActivity(intent)
         }
     }

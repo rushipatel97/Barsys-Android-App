@@ -37,6 +37,8 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserFavoritesModel
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.database.UserPlayListRecipes
+import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -141,7 +143,6 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
-import okhttp3.RequestBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import org.json.JSONObject
 import retrofit2.Call
@@ -183,8 +184,7 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     private val BLUETOOTH_PERMISSIONS = arrayOf(
-        Manifest.permission.ACCESS_COARSE_LOCATION,
-        Manifest.permission.ACCESS_FINE_LOCATION
+        Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION
     )
 
     private val filter = IntentFilter()
@@ -200,8 +200,7 @@ open class BaseActivity : AppCompatActivity() {
     private fun checkPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             ActivityCompat.checkSelfPermission(
-                activity,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+                activity, Manifest.permission.ACCESS_COARSE_LOCATION
             ) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
                 activity, Manifest.permission.BLUETOOTH_SCAN
             ) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
@@ -209,8 +208,7 @@ open class BaseActivity : AppCompatActivity() {
             ) == PackageManager.PERMISSION_GRANTED
         } else {
             ActivityCompat.checkSelfPermission(
-                activity,
-                Manifest.permission.ACCESS_COARSE_LOCATION
+                activity, Manifest.permission.ACCESS_COARSE_LOCATION
             ) == PackageManager.PERMISSION_GRANTED
         }
     }
@@ -229,62 +227,50 @@ open class BaseActivity : AppCompatActivity() {
     private lateinit var context: Context
 
     open fun loginApiCall(
-        context: Context?,
-        email_address: String,
-        password: String,
-        tag: String?
+        context: Context?, email_address: String, password: String, tag: String?
     ) {
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
             apiService.serviceCall("user/login?email_address=$email_address&password=$password")
         callService(call, tag!!, context!!)
     }
 
-    open fun updateDeviceToken(context: Context?, tag: String?) {
-       /* val uniqueID = UUID.randomUUID().toString()
-        val accessToken = getPrefString(authToken)!!
-        val uId = getPrefInt(userId)
-        FirebaseMessaging.getInstance().getToken().addOnCompleteListener { task ->
-            if (!task.isSuccessful()) {
-                return@addOnCompleteListener
-            }
-            val token: String = task.getResult()
-            setPrefString(Constants.uniqueId, uniqueID)
-            val pushModel = PushModel(uId, accessToken, uniqueID, "0", token)
-            val apiService: BarsysInterfaces =
-                ApiClient.client?.create(BarsysInterfaces::class.java)!!
-            val call: Call<JsonElement> =
-                apiService.allPostServiceCall("user/updatedevicetoken", pushModel, accessToken)
-            callService(call, tag!!, context!!)
-        }*/
+    open fun updateDeviceToken(context: Context?, tag: String?) {/* val uniqueID = UUID.randomUUID().toString()
+         val accessToken = getPrefString(authToken)!!
+         val uId = getPrefInt(userId)
+         FirebaseMessaging.getInstance().getToken().addOnCompleteListener { task ->
+             if (!task.isSuccessful()) {
+                 return@addOnCompleteListener
+             }
+             val token: String = task.getResult()
+             setPrefString(Constants.uniqueId, uniqueID)
+             val pushModel = PushModel(uId, accessToken, uniqueID, "0", token)
+             val apiService: BarsysInterfaces =
+                 ApiClient.client?.create(BarsysInterfaces::class.java)!!
+             val call: Call<JsonElement> =
+                 apiService.allPostServiceCall("user/updatedevicetoken", pushModel, accessToken)
+             callService(call, tag!!, context!!)
+         }*/
     }
 
     open fun facebookCall(context: Context?, email: String, fbAccessToken: String, tag: String?) {
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
             apiService.serviceCall("user/facebook/login?fbAccessToken=$fbAccessToken&email=$email")
         callService(call, tag!!, context!!)
     }
 
     open fun googleCall(
-        context: Context?,
-        emailAddress: String,
-        userName: String,
-        token: String,
-        tag: String?
+        context: Context?, emailAddress: String, userName: String, token: String, tag: String?
     ) {
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
             apiService.serviceCall("user/gmail/login?gmAccessToken=$token&email=$emailAddress&username=$userName")
         callService(call, tag!!, context!!)
     }
 
     open fun signUpApiCall(context: Context?, userModel: UserModel, tag: String?) {
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> = apiService.serviceCall("user/signup", userModel)
         callService(call, tag!!, context!!)
     }
@@ -307,26 +293,22 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun getUserCustomRecipeApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "user/recipe",
-            accessToken!!
+            "user/recipe", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun verifyphonenumberv1(context: Context?, phoneNumber: String, tag: String?) {
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.serviceCall("user/verifyphonenumberv1?phone_number=$phoneNumber")
         callService(call, tag!!, context!!)
     }
 
     open fun updateuser(context: Context?, userModelUpdate: UserModelUpdate, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
             apiService.serviceCall("user/updateuser", userModelUpdate, accessToken!!)
         callService(call, tag!!, context!!)
@@ -334,42 +316,31 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun verifyphonenumber(context: Context?, phoneNumber: String, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "user/verifyphonenumber?phone_number=$phoneNumber",
-            accessToken!!
+            "user/verifyphonenumber?phone_number=$phoneNumber", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun verifyphonenumberOTP(
-        context: Context?,
-        phoneNumber: String,
-        otp: String,
-        tag: String?
+        context: Context?, phoneNumber: String, otp: String, tag: String?
     ) {
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call =
             apiService.serviceCall("user/verifyphonenumberotpv1?phone_number=$phoneNumber&otp=$otp")
         callService(call, tag!!, context!!)
     }
 
     open fun addUserInventoryBase(
-        context: Context?,
-        userInventoryBaseModel: UserInventoryBaseModel,
-        tag: String?
+        context: Context?, userInventoryBaseModel: UserInventoryBaseModel, tag: String?
     ) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "user/v1/inventory/base", userInventoryBaseModel,
-            accessToken!!
+            "user/v1/inventory/base", userInventoryBaseModel, accessToken!!
         )
-        callService(call, tag!!, context!!)
-        /*if (mBindedService != null && mBindedService!!.btConnect) {
+        callService(call, tag!!, context!!)/*if (mBindedService != null && mBindedService!!.btConnect) {
             val userId = getPrefInt(Constants.userId)
             val coasterIngredientModel = CoasterIngredientModel(
                 deviceFinal.getName(), userId, userInventoryBaseModel.fkIngredientBase,
@@ -381,19 +352,14 @@ open class BaseActivity : AppCompatActivity() {
 
 
     open fun addUserInventoryMixer(
-        context: Context?,
-        userInventoryMixerModel: UserInventoryMixerModel,
-        tag: String?
+        context: Context?, userInventoryMixerModel: UserInventoryMixerModel, tag: String?
     ) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "user/v1/inventory/mixer", userInventoryMixerModel,
-            accessToken!!
+            "user/v1/inventory/mixer", userInventoryMixerModel, accessToken!!
         )
-        callService(call, tag!!, context!!)
-        /*if (mBindedService != null && mBindedService!!.btConnect) {
+        callService(call, tag!!, context!!)/*if (mBindedService != null && mBindedService!!.btConnect) {
             val userId = getPrefInt(Constants.userId)
             val coasterIngredientModel = CoasterIngredientModel(
                 deviceFinal.getName(), userId, userInventoryMixerModel.fkIngredientMixer,
@@ -413,19 +379,16 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun getUserPlaylist(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "user/playlist",
-            accessToken!!
+            "user/playlist", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun deleteplaylist(context: Context?, playListId: Int, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
             apiService.deleteServiceCall("user/playlist/$playListId", accessToken)
         callService(call, tag!!, context!!)
@@ -462,21 +425,17 @@ open class BaseActivity : AppCompatActivity() {
         }
         if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
         } else {
-            AppDatabase.getDatabase(context!!)!!
-                .recipeDao()!!.update(likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.isLike)
+            AppDatabase.getDatabase(context!!)!!.recipeDao()!!
+                .update(likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.isLike)
         }
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.serviceCall(
-            "user/recipe/like", likeUnlikeModel,
-            accessToken!!
+            "user/recipe/like", likeUnlikeModel, accessToken!!
         )
         callService(call, tag!!, context!!)
         statsEventApiCall(
-            likeUnlikeModel.fkCuratedRecipeDisp,
-            likeUnlikeModel.fkCustomRecipeDisp,
-            1
+            likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.fkCustomRecipeDisp, 1
         )
     }
 
@@ -487,13 +446,12 @@ open class BaseActivity : AppCompatActivity() {
         val month = calendar[Calendar.MONTH] + 1
         val year = calendar[Calendar.YEAR]
         val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
-        var statEventIngredients: java.util.ArrayList<StatEventIngredients> =
-            java.util.ArrayList()
+        var statEventIngredients: java.util.ArrayList<StatEventIngredients> = java.util.ArrayList()
         var publishedBy = 0
         var isLike = 0
         if (fkRecipeId != 0) {
-            val recipeModel = AppDatabase.getDatabase(this)!!.recipeDao()!!.getFromId(fkRecipeId)
-                ?: return
+            val recipeModel =
+                AppDatabase.getDatabase(this)!!.recipeDao()!!.getFromId(fkRecipeId) ?: return
             recipeModel.curatedIngredientsBaseModels =
                 AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!
                     .getAll(fkRecipeId) as ArrayList<CuratedIngredientsBaseModel>
@@ -527,7 +485,7 @@ open class BaseActivity : AppCompatActivity() {
                 0
             )
             statUserEventLike(this, statEventLike, StatUserEventLike)
-        }  else if (whichEvent == 3) {
+        } else if (whichEvent == 3) {
             val statEventLike = StatEvent(
                 0,
                 fkRecipeId,
@@ -554,54 +512,45 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun statUserEventLike(context: Context?, statEventLike: StatEvent?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "stat/user/event/like",
-            statEventLike!!, accessToken!!
+            "stat/user/event/like", statEventLike!!, accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun statUserEventMake(context: Context?, statEventLike: StatEvent?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "stat/user/event/make",
-            statEventLike!!, accessToken!!
+            "stat/user/event/make", statEventLike!!, accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun getUserPlaylistMapping(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "user/curated/playlist/mapping",
-            accessToken!!
+            "user/curated/playlist/mapping", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
+
     open fun getUserFavourite(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "recipe_curated/user/GetLatestUserFavourite",
-            accessToken!!
+            "recipe_curated/user/GetLatestUserFavourite", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun getUserInventoryBase(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "user/inventory/v1/base",
-            accessToken!!
+            "user/inventory/v1/base", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
@@ -615,36 +564,31 @@ open class BaseActivity : AppCompatActivity() {
 
     fun getBlogs(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
-            "news",
-            accessToken!!
+            "news", accessToken!!
         )
         callService(call, tag!!, context)
     }
 
     open fun getRecipeApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
-            "recipe",
-            accessToken!!
+            "recipe", accessToken!!
         )
         callService(call, tag!!, context)
     }
 
     open fun getAllplaylist(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
-            "allplaylistwithrecipeid",
-            accessToken!!
+            "allplaylistwithrecipeid", accessToken!!
         )
         callService(call, tag!!, context)
     }
+
     open fun uploadMedia(context: Context?, tag: String?, body: MultipartBody.Part?) {
         if (context != null && !isDestroyed) {
             val accessToken = getPrefString(authToken)
@@ -654,16 +598,51 @@ open class BaseActivity : AppCompatActivity() {
             callService(call, tag!!, context)
         }
     }
+
+    fun addUserPlaylist(context: Context, categoryPlayListsTable: UserPlayListsTable, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allPostServiceCall("user/playlist", categoryPlayListsTable, accessToken!!)
+        callService(call, tag, context)
+
+        /* val mixlistCount: Int = AppPreferences.instance.pref!!.getInt("mixlistCount", 0)
+         AppPreferences.instance.editor!!.putInt("mixlistCount", mixlistCount + 1).apply()
+         if (mixlistCount + 1 >= 1) {
+             showDialogForRating(this)
+         }*/
+    }
+    fun updateUserPlaylist(context: Context, categoryPlayListsTable: UserPlayListsTable, id: Int, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> = apiService.allPutServiceCall("user/playlist/$id", categoryPlayListsTable, accessToken)
+        callService(call, tag, context)
+    }
+
+    fun addUserPlaylistRecipes(context: Context, categoryPlayListsTable: UserPlayListRecipes, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allPostServiceCall("user/curated/playlist/mapping", categoryPlayListsTable, accessToken!!)
+        callService(call, tag, context)
+    }
+
+    fun deleteUserPlaylistRecipes(context: Context, id: Int, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allDeleteServiceCall("user/curated/playlist/mapping/$id", accessToken!!)
+        callService(call, tag, context)
+    }
+
+
     open fun getMixologists(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
-            "user/mixologist",
-            accessToken!!
+            "user/mixologist", accessToken!!
         )
         callService(call, tag!!, context)
     }
+
     fun getMultipartFromUri(context: Context, uri: Uri): MultipartBody.Part? {
         val filePath: String? = getPathFromUri(context, uri)
 
@@ -698,43 +677,37 @@ open class BaseActivity : AppCompatActivity() {
         }
         return filePath
     }
+
     open fun brandApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall("brand", accessToken!!)
         callService(call, tag!!, context)
     }
 
     open fun getIngredientsApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "ingredient",
-            accessToken!!
+            "ingredient", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun getIngredientMixerApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "ingredient/mixer",
-            accessToken!!
+            "ingredient/mixer", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun garnishApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "garnish",
-            accessToken!!
+            "garnish", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
@@ -742,11 +715,9 @@ open class BaseActivity : AppCompatActivity() {
     //Glass
     open fun glassApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "glass",
-            accessToken!!
+            "glass", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
@@ -754,22 +725,18 @@ open class BaseActivity : AppCompatActivity() {
     //Ice
     open fun iceApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "ice",
-            accessToken!!
+            "ice", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun searchMapping(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "ingredient/search/brand",
-            accessToken!!
+            "ingredient/search/brand", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
@@ -793,8 +760,7 @@ open class BaseActivity : AppCompatActivity() {
         var isLike: Int = 0
         if (fkRecipeId != 0) {
             val recipeModel: RecipeModel =
-                AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(fkRecipeId)
-                    ?: return
+                AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(fkRecipeId) ?: return
             recipeModel.curatedIngredientsBaseModels =
                 (AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()
                     ?.getAll(fkRecipeId) as ArrayList<CuratedIngredientsBaseModel>?)!!
@@ -850,22 +816,15 @@ open class BaseActivity : AppCompatActivity() {
             statEventIngredients
         )
         updateStatUserEventMake(
-            this,
-            BarsysApplication.makeId,
-            statEventLike,
-            UpdateStatUserEventMake
+            this, BarsysApplication.makeId, statEventLike, UpdateStatUserEventMake
         )
     }
 
     open fun updateStatUserEventMake(
-        context: Context,
-        id: Int,
-        statEventLike: StatEvent,
-        tag: String
+        context: Context, id: Int, statEventLike: StatEvent, tag: String
     ) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
             apiService.allPutServiceCall("stat/user/event/make/$id", statEventLike, accessToken)
         callService(call, tag, context)
@@ -873,51 +832,38 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun getMixologistDrinks(context: Context?, id: Int, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
-            "users/mixologist/recipe/$id",
-            accessToken!!
+            "users/mixologist/recipe/$id", accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun deleteUserCustomRecipeApicall(context: Context?, id: Int, tag: String?) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.deleteServiceCall("user/recipe/$id", accessToken)
         callService(call, tag!!, context!!)
     }
 
     open fun addUserCustomRecipeApicall(
-        context: Context?,
-        postRecipeModel: PostRecipeModel,
-        tag: String?
+        context: Context?, postRecipeModel: PostRecipeModel, tag: String?
     ) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "user/recipe",
-            postRecipeModel,
-            accessToken!!
+            "user/recipe", postRecipeModel, accessToken!!
         )
         callService(call, tag!!, context!!)
     }
 
     open fun updateUserCustomRecipeApicall(
-        context: Context?,
-        postRecipeModel: PostRecipeModel,
-        tag: String?
+        context: Context?, postRecipeModel: PostRecipeModel, tag: String?
     ) {
         val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces =
-            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPutServiceCall(
-            "user/recipe/" + postRecipeModel.id,
-            postRecipeModel,
-            accessToken
+            "user/recipe/" + postRecipeModel.id, postRecipeModel, accessToken
         )
         callService(call, tag!!, context!!)
     }
@@ -949,8 +895,9 @@ open class BaseActivity : AppCompatActivity() {
                 if (context !is Activity || !context.isDestroyed) {
                     Log.d("Progreesss", "REACHED TAG $tag")
 
-                    if (tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall
-                        && !strings.contains(tag) && !tag.startsWith(PlayListApiCall) && (context !is HomeActivity)
+                    if (tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
+                            tag
+                        ) && !tag.startsWith(PlayListApiCall) && (context !is HomeActivity)
                     ) {
                         dismissProgressBar(context)
                     }
@@ -967,7 +914,7 @@ open class BaseActivity : AppCompatActivity() {
 
                     if (response.isSuccessful) {
 
-                        if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike){
+                        if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
                             return
                         }
 
@@ -979,18 +926,18 @@ open class BaseActivity : AppCompatActivity() {
                             if (responseBody != null) {
                                 val jObjError = JSONObject(responseBody.string())
 
-                             //   if (tag != "loginApiCall") {
-                                    when {
-                                        jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
-                                        jObjError.has("msg") -> showMessage(
-                                            context, jObjError.getString("msg")
-                                        )
+                                //   if (tag != "loginApiCall") {
+                                when {
+                                    jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
+                                    jObjError.has("msg") -> showMessage(
+                                        context, jObjError.getString("msg")
+                                    )
 
-                                        jObjError.has("message") -> showMessage(
-                                            context, jObjError.getString("message")
-                                        )
-                                    }
-                              //  }
+                                    jObjError.has("message") -> showMessage(
+                                        context, jObjError.getString("message")
+                                    )
+                                }
+                                //  }
                             }
                         } catch (e: Exception) {
                             e.printStackTrace()
@@ -1108,8 +1055,7 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun startUplaod() {
         Handler(Looper.getMainLooper()).postDelayed(
-            { OTAUploadCode().performCode(this@BaseActivity) },
-            5000
+            { OTAUploadCode().performCode(this@BaseActivity) }, 5000
         )
     }
 
@@ -1121,14 +1067,11 @@ open class BaseActivity : AppCompatActivity() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (ActivityCompat.checkSelfPermission(
-                    activity,
-                    Manifest.permission.BLUETOOTH_CONNECT
+                    activity, Manifest.permission.BLUETOOTH_CONNECT
                 ) != PackageManager.PERMISSION_GRANTED
             ) {
                 ActivityCompat.requestPermissions(
-                    activity,
-                    BLUETOOTH_PERMISSIONS_S1,
-                    24
+                    activity, BLUETOOTH_PERMISSIONS_S1, 24
                 )
                 return
             }
@@ -1140,8 +1083,7 @@ open class BaseActivity : AppCompatActivity() {
         } else {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 val availableMachinesDialog = AvailableMachinesDialog(
-                    hashMap,
-                    applicationContext, mBindedService, activity
+                    hashMap, applicationContext, mBindedService, activity
                 )
                 availableMachinesDialog.isCancelable = false
                 availableMachinesDialog.show(activity.fragmentManager, "")
@@ -1157,9 +1099,7 @@ open class BaseActivity : AppCompatActivity() {
                 if (checkPermission()) {
                     if (!checkGPSStatus(activity)) {
                         Toast.makeText(
-                            activity,
-                            "Please enable GPS to find coaster",
-                            Toast.LENGTH_SHORT
+                            activity, "Please enable GPS to find coaster", Toast.LENGTH_SHORT
                         ).show()
                         val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                         startActivityForResult(intent, 29)
@@ -1169,10 +1109,8 @@ open class BaseActivity : AppCompatActivity() {
                         stopService(Intent(this, BluetoothService::class.java))
                     }
                     if (Build.VERSION.SDK_INT >= 34 && ContextCompat.checkSelfPermission(
-                            this,
-                            Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE
-                        )
-                        != PackageManager.PERMISSION_GRANTED
+                            this, Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE
+                        ) != PackageManager.PERMISSION_GRANTED
                     ) {
                         ActivityCompat.requestPermissions(
                             this,
@@ -1182,8 +1120,7 @@ open class BaseActivity : AppCompatActivity() {
                         return
                     }
                     val serviceIntent = Intent(
-                        this,
-                        BluetoothService::class.java
+                        this, BluetoothService::class.java
                     )
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                         startForegroundService(serviceIntent)
@@ -1264,9 +1201,7 @@ open class BaseActivity : AppCompatActivity() {
 
     @RequiresApi(api = Build.VERSION_CODES.M)
     override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<String>, grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == 22) {
@@ -1287,12 +1222,10 @@ open class BaseActivity : AppCompatActivity() {
                             return
                         }
                         ActivityCompat.requestPermissions(
-                            activity,
-                            arrayOf(
+                            activity, arrayOf(
                                 Manifest.permission.ACCESS_COARSE_LOCATION,
                                 Manifest.permission.ACCESS_FINE_LOCATION
-                            ),
-                            22
+                            ), 22
                         )
                     }
                 }
@@ -1307,8 +1240,7 @@ open class BaseActivity : AppCompatActivity() {
                         if (!bluetoothAdapter.isEnabled) {
                             val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
                             if (ActivityCompat.checkSelfPermission(
-                                    this,
-                                    Manifest.permission.BLUETOOTH_CONNECT
+                                    this, Manifest.permission.BLUETOOTH_CONNECT
                                 ) != PackageManager.PERMISSION_GRANTED
                             ) {
                                 return
@@ -1317,8 +1249,7 @@ open class BaseActivity : AppCompatActivity() {
                         } else {
                             if (mBindedService != null && mBindedService!!.btConnect) {
                                 val availableMachinesDialog = AvailableMachinesDialog(
-                                    hashMap,
-                                    applicationContext, mBindedService, activity
+                                    hashMap, applicationContext, mBindedService, activity
                                 )
                                 availableMachinesDialog.isCancelable = false
                                 availableMachinesDialog.show(activity.fragmentManager, "")
@@ -1337,9 +1268,7 @@ open class BaseActivity : AppCompatActivity() {
                             return
                         }
                         ActivityCompat.requestPermissions(
-                            activity,
-                            BLUETOOTH_PERMISSIONS_S1,
-                            24
+                            activity, BLUETOOTH_PERMISSIONS_S1, 24
                         )
                     }
                 }
@@ -1411,9 +1340,7 @@ open class BaseActivity : AppCompatActivity() {
                 startSearchForBluetooth()
             } else {
                 ActivityCompat.requestPermissions(
-                    activity,
-                    BLUETOOTH_PERMISSIONS_S,
-                    23
+                    activity, BLUETOOTH_PERMISSIONS_S, 23
                 )
             }
         }
@@ -1557,8 +1484,7 @@ open class BaseActivity : AppCompatActivity() {
                     if (phone_number.equals("", ignoreCase = true) || dateOfBirth == 0L) {
                         if (dateOfBirth == 0L) {
                             val intent = Intent(
-                                this,
-                                DOBActivity::class.java
+                                this, DOBActivity::class.java
                             )
                             intent.putExtra("isGoogleLogin", true)
                             intent.putExtra("isFromLogin", true)
@@ -1568,8 +1494,7 @@ open class BaseActivity : AppCompatActivity() {
                             finish()
                         } else {
                             val intent = Intent(
-                                this,
-                                LoginActivity::class.java
+                                this, LoginActivity::class.java
                             )
                             intent.putExtra("dateOfBirth", dateOfBirth)
                             intent.putExtra("isGoogleLogin", true)
@@ -1624,8 +1549,7 @@ open class BaseActivity : AppCompatActivity() {
                     if (/*phone_number.equals("", ignoreCase = true) || */dateOfBirth == 0L) {
                         if (dateOfBirth == 0L) {
                             val intent = Intent(
-                                this,
-                                DOBActivity::class.java
+                                this, DOBActivity::class.java
                             )
                             intent.putExtra("isGoogleLogin", true)
                             intent.putExtra("isFromLogin", true)

@@ -2,5 +2,5 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <solid android:color="#444444"/> <!-- Semi-transparent black color -->
     <corners
-        android:radius="10dp"/> <!-- Adjust the corner radius as needed -->
+        android:radius="12dp"/> <!-- Adjust the corner radius as needed -->
 </shape>

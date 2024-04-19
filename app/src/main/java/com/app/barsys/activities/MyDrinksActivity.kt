@@ -35,7 +35,7 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
 
     private fun init() {
         myDrinksRv = findViewById(R.id.myDrinksRv)
-        val backImg: ImageView = findViewById(R.id.back_img)
+        val backImg: ImageView = findViewById(R.id.backImg)
 
         backImg.setOnClickListener {
             finish()

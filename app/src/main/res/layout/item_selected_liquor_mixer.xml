@@ -49,14 +49,14 @@
 
         <TextView
             android:id="@+id/qtyTv"
-            android:layout_width="30dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_toLeftOf="@id/plusSignLayout"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center"
             android:text="0.75"
-            android:layout_marginStart="2dp"
-            android:layout_marginEnd="2dp"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
             android:textColor="@color/white"
             android:textSize="14dp" />
 

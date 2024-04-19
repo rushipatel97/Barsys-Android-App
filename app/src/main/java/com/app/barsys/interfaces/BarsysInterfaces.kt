@@ -1,5 +1,7 @@
 package com.app.barsys.interfaces
 
+import com.app.barsys.database.UserPlayListRecipes
+import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.UserModel
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
@@ -35,12 +37,28 @@ interface BarsysInterfaces {
         @Url url: String,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+
     @POST
     fun allPostServiceCall(
         @Url url: String,
         @Body objects: Any,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body userPlayListsTable: UserPlayListsTable,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body userPlayListRecipes: UserPlayListRecipes,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
     @POST
     fun allPostServiceCall(
         @Url url: String,
@@ -54,13 +72,29 @@ interface BarsysInterfaces {
         @Header("Accesstoken") header: String?
     ): Call<JsonElement>
 
+    @PUT
+    fun allPutServiceCall(
+        @Url url: String,
+        @Body categoryPlayListsTable: UserPlayListsTable,
+        @Header("Accesstoken") header: String?
+    ): Call<JsonElement>
+
     @DELETE
     fun deleteServiceCall(
         @Url url: String,
         @Header("Accesstoken") header: String?
     ): Call<JsonElement>
 
+    @DELETE
+    fun allDeleteServiceCall(
+        @Url url: String,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
     @Multipart
     @POST("user/upload/s3/images")
-    fun addMedia(@Part file: MultipartBody.Part?, @Header("Accesstoken") header: String?): Call<JsonElement>
+    fun addMedia(
+        @Part file: MultipartBody.Part?,
+        @Header("Accesstoken") header: String?
+    ): Call<JsonElement>
 }

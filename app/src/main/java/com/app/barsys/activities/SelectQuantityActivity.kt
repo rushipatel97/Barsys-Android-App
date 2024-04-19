@@ -22,6 +22,7 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var itemNameTv: TextView
     private lateinit var addTv: TextView
     private lateinit var enterQtyEdt: EditText
+    private var isMlSelect = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,7 +35,8 @@ class SelectQuantityActivity : BaseActivity() {
         addTv = findViewById(R.id.addTv)
         enterQtyEdt = findViewById(R.id.enterQtyEdt)
 
-        val item : LiquorAndMixerItemModel = intent.getSerializableExtra("item") as LiquorAndMixerItemModel
+        val item: LiquorAndMixerItemModel =
+            intent.getSerializableExtra("item") as LiquorAndMixerItemModel
 
         itemNameTv.text = item.title
 
@@ -44,23 +46,32 @@ class SelectQuantityActivity : BaseActivity() {
 
         addTv.setOnClickListener {
 
-            if (enterQtyEdt.text.toString().trim() == ""){
+            if (enterQtyEdt.text.toString().trim() == "") {
                 showToast("Please enter quantity")
                 return@setOnClickListener
             }
 
-            if (enterQtyEdt.text.toString().trim().contains("0")){
-                if (Integer.parseInt(enterQtyEdt.text.toString().trim()) == 0){
+            if (enterQtyEdt.text.toString().trim().contains("0")) {
+                if (Integer.parseInt(enterQtyEdt.text.toString().trim()) == 0) {
                     showToast("Please enter quantity")
                     return@setOnClickListener
                 }
             }
 
+            if (isMlSelect && Integer.parseInt(enterQtyEdt.text.toString().trim()) > 270) {
+                showToast("Please enter quantity 270 or below")
+                return@setOnClickListener
+            } else if (!isMlSelect && Integer.parseInt(enterQtyEdt.text.toString().trim()) > 34) {
+                showToast("Please enter quantity 34 or below")
+                return@setOnClickListener
+            }
+
+
             item.qty = Integer.parseInt(enterQtyEdt.text.toString().trim()).toDouble()
 
             val intent = Intent()
             intent.putExtra("item", item)
-            setResult(RESULT_OK,intent)
+            setResult(RESULT_OK, intent)
             finish()
         }
 
@@ -70,6 +81,7 @@ class SelectQuantityActivity : BaseActivity() {
 
             ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
             ozTv.setTextColor(resources.getColor(R.color.white))
+            isMlSelect = true
 
         }
 
@@ -79,6 +91,7 @@ class SelectQuantityActivity : BaseActivity() {
 
             mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
             mlTv.setTextColor(resources.getColor(R.color.white))
+            isMlSelect = false
         }
     }
 }

@@ -36,7 +36,8 @@ class ExploreRecipeAdapter(
         holder.titleTv.text = crowdFavorite.name
         holder.exploreRecipeLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
-            intent.putExtra("playListId", crowdFavorite.id)
+            intent.putExtra("playListId", crowdFavorite.playListId)
+            intent.putExtra("isFromMyMixList", false)
             mContext.startActivity(intent)
         }
     }

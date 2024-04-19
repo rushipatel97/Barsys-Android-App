@@ -10,11 +10,13 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.CreateEditMixListActivity
 import com.app.barsys.activities.MixListDetailsActivity
-import com.app.barsys.database.PlayListsTable
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
-import com.app.barsys.models.BlogPostModel
-import com.app.barsys.models.BlogsModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -29,6 +31,8 @@ class MyMixListAdapter(
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
         val mixListSubTitleTv: TextView = itemView.findViewById(R.id.mixListSubTitleTv)
         val mixListMainLayout: RelativeLayout = itemView.findViewById(R.id.mixListMainLayout)
+        val rightArrowIv: ImageView = itemView.findViewById(R.id.rightArrowIv)
+        val moreOptionIv: ImageView = itemView.findViewById(R.id.moreOptionIv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AllMixListViewHolder {
@@ -44,11 +48,45 @@ class MyMixListAdapter(
         Glide.with(mContext).load(allMixList.playListImage).into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.playListName
         holder.mixListSubTitleTv.text = allMixList.description
+        holder.rightArrowIv.visibility = View.INVISIBLE
+        holder.moreOptionIv.visibility = View.VISIBLE
 
         holder.mixListMainLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
-            intent.putExtra("playListId", allMixList.id)
+            intent.putExtra("playListId", allMixList.playListId)
+            intent.putExtra("isFromMyMixList", true)
             mContext.startActivity(intent)
+        }
+        holder.moreOptionIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(mContext)
+            customDialog.setEditClickListener {
+                val userPlayList =
+                    AppDatabase.getDatabase(mContext)?.userPlaylistDao()?.getAllRecipe(
+                        Config.getPrefInt(
+                            Constants.userId
+                        )
+                    )
+
+                var categoryPlayListsTable = UserPlayListsTable()
+                for (userPlayListsTable in userPlayList!!) {
+                    if (userPlayListsTable.playListId == allMixList.playListId) {
+                        categoryPlayListsTable = userPlayListsTable
+                        break
+                    }
+                }
+
+                val intent = Intent(mContext, CreateEditMixListActivity::class.java)
+                intent.putExtra("isFromEdit", true)
+                intent.putExtra("mixListName", allMixList.playListName)
+                intent.putExtra("categoryPlayListsTable", categoryPlayListsTable)
+                mContext.startActivity(intent)
+            }
+
+            customDialog.setDeleteClickListener {
+
+            }
+
+            customDialog.show()
         }
     }
 

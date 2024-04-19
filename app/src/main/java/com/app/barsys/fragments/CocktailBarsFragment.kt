@@ -9,7 +9,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CocktailBarsAdapter
-import com.app.barsys.adapter.EditMixListRecipeAdapter
 import com.app.barsys.models.BlogPostModel
 
 class CocktailBarsFragment : Fragment() {
