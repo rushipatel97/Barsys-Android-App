@@ -3,7 +3,9 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.widget.ArrayAdapter
@@ -14,6 +16,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -33,6 +36,8 @@ import com.app.barsys.models.UserIngredients
 import com.app.barsys.models.UserMixerModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.STORAGE_PERMISSION_CODE
 import com.app.barsys.utils.Constants.UploadImage
 import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.userId
@@ -246,9 +251,13 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             startActivityForResult(intent, 111)
         }
         addImageTv.setOnClickListener {
-            singleImagePicker.launch(
-                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-            )
+            if (Constants.isStoragePermissionGranted(this)) {
+                singleImagePicker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            } else {
+                Constants.requestStoragePermission(this)
+            }
         }
         saveTv.setOnClickListener {
             val drinkName: String = drinkNameEt.getText().toString().trim()
@@ -380,8 +389,6 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                  UserRecipePutApiCall
              )
          } else {*/
-        val gson=Gson()
-        val jsonString=gson.toJson(postRecipeModel)
         addUserCustomRecipeApicall(
             this,
             postRecipeModel,
@@ -561,7 +568,26 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     Config.getJsonString(jsonElement.getAsJsonObject(), "ImageUrl")
                 uploadRecipeData()
             }
+        }else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
+            finish()
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.M)
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == STORAGE_PERMISSION_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                singleImagePicker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            } else {
+                Constants.showSettingsAlertDialog(this, packageName)
+            }
+        }
+    }
 }

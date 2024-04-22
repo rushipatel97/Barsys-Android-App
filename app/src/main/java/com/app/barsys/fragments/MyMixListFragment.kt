@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,11 +9,16 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.adapter.MyMixListAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.userId
+import com.google.gson.JsonElement
 
 class MyMixListFragment : Fragment() {
 
@@ -34,16 +40,31 @@ class MyMixListFragment : Fragment() {
     }
 
     private fun setData() {
-        val userPlayListsTables = AppDatabase.getDatabase(requireActivity())?.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        val userPlayListsTables = AppDatabase.getDatabase(requireContext())?.userPlaylistDao()
+            ?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
 
-        val readyAdapter = MyMixListAdapter(userPlayListsTables, requireContext())
+        val readyAdapter = MyMixListAdapter(
+            userPlayListsTables,
+            requireContext(),
+            (requireActivity() as AllMixListActivity)
+        )
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
         myMixListRv.layoutManager = layoutManager
         myMixListRv.adapter = readyAdapter
         myMixListRv.onFlingListener = null
     }
 
+    fun updateAdapter() {
+        setData()
+    }
+
     private fun init(view: View) {
         myMixListRv = view.findViewById(R.id.myMixListRv)
     }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+    }
+
+
 }

@@ -1,5 +1,6 @@
 package com.app.barsys.adapter
 
+import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -10,21 +11,28 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.CreateEditMixListActivity
 import com.app.barsys.activities.MixListDetailsActivity
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.DeleteUserPlaylist
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 class MyMixListAdapter(
-    private val allMixListList: List<UserPlayListsTable>,
+    private val allMixListList: ArrayList<UserPlayListsTable>,
     private val mContext: Context,
+    private val deleteItem: DeleteItem,
 ) :
     RecyclerView.Adapter<MyMixListAdapter.AllMixListViewHolder>() {
+    interface DeleteItem {
+        fun getDeleteItemPosition(position: Int, playListId: Int)
+    }
 
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
@@ -55,10 +63,10 @@ class MyMixListAdapter(
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", allMixList.playListId)
             intent.putExtra("isFromMyMixList", true)
-            mContext.startActivity(intent)
+            (mContext as AllMixListActivity).startActivityForResult(intent,222)
         }
         holder.moreOptionIv.setOnClickListener {
-            val customDialog = MoreOptionCustomDialog(mContext)
+            val customDialog = MoreOptionCustomDialog(mContext, holder.moreOptionIv)
             customDialog.setEditClickListener {
                 val userPlayList =
                     AppDatabase.getDatabase(mContext)?.userPlaylistDao()?.getAllRecipe(
@@ -79,16 +87,30 @@ class MyMixListAdapter(
                 intent.putExtra("isFromEdit", true)
                 intent.putExtra("mixListName", allMixList.playListName)
                 intent.putExtra("categoryPlayListsTable", categoryPlayListsTable)
-                mContext.startActivity(intent)
+                (mContext as AllMixListActivity).startActivityForResult(intent, 222)
             }
 
             customDialog.setDeleteClickListener {
-
+                deletePlayList(allMixList.playListId, position)
             }
 
             customDialog.show()
         }
     }
+
+    private fun deletePlayList(shoppingId: Int, position: Int) {
+        val builder = AlertDialog.Builder(mContext, R.style.CustomAlertDialogStyle)
+        builder.setMessage("Are you sure you want to delete?")
+            .setCancelable(false)
+            .setPositiveButton("Yes") { dialog, id ->
+                dialog.cancel()
+                deleteItem.getDeleteItemPosition(position, shoppingId)
+            }
+            .setNegativeButton("Cancel") { dialog, id -> dialog.cancel() }
+        val alert = builder.create()
+        alert.show()
+    }
+
 
     override fun getItemCount(): Int {
         return allMixListList.size

@@ -386,7 +386,7 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
-    open fun deleteplaylist(context: Context?, playListId: Int, tag: String?) {
+    open fun deletePlaylist(context: Context?, playListId: Int, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =

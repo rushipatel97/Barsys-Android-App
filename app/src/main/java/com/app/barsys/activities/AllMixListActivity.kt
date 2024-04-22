@@ -1,20 +1,28 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContentProviderCompat.requireContext
+import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
+import com.app.barsys.adapter.MyMixListAdapter
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.BarsysMixlistFragment
 import com.app.barsys.fragments.MyMixListFragment
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.utils.Constants
+import com.google.gson.JsonElement
 
-class AllMixListActivity : AppCompatActivity() {
+class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.DeleteItem {
 
     private lateinit var backImg: ImageView
     private lateinit var createIv: ImageView
@@ -22,6 +30,8 @@ class AllMixListActivity : AppCompatActivity() {
     private lateinit var barsysMixListTv: TextView
     private lateinit var myMixListTv: TextView
     private lateinit var mixlistViewPager: ViewPager
+    private var playListId: Int = 0
+    private lateinit var fragmentAdapter: ViewPagerAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +55,7 @@ class AllMixListActivity : AppCompatActivity() {
         createIv.setOnClickListener {
             val intent = Intent(this, CreateEditMixListActivity::class.java)
             intent.putExtra("isFromEdit", false)
-            startActivity(intent)
+            startActivityForResult(intent, 222)
         }
 
         buttons.forEachIndexed { index, button ->
@@ -59,7 +69,7 @@ class AllMixListActivity : AppCompatActivity() {
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
-        val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
+        fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
         fragmentAdapter.addFragment(BarsysMixlistFragment())
         fragmentAdapter.addFragment(MyMixListFragment())
         viewPager.adapter = fragmentAdapter
@@ -116,5 +126,28 @@ class AllMixListActivity : AppCompatActivity() {
             mFragmentList.add(fragment)
         }
 
+    }
+
+    override fun getDeleteItemPosition(position: Int, playListId: Int) {
+        this.playListId = playListId
+        deletePlaylist(
+            this,
+            playListId,
+            Constants.DeleteUserPlaylist
+        )
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.DeleteUserPlaylist, true)) {
+            AppDatabase.getDatabase(this)!!.userPlaylistDao().delete(playListId)
+            (fragmentAdapter.getItem(1) as MyMixListFragment).updateAdapter()
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 222 && resultCode == Activity.RESULT_OK) {
+            (fragmentAdapter.getItem(1) as MyMixListFragment).updateAdapter()
+        }
     }
 }

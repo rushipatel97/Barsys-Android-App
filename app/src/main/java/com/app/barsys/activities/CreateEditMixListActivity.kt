@@ -1,8 +1,13 @@
 package com.app.barsys.activities
 
+import android.Manifest
 import android.app.Activity
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.EditText
@@ -11,6 +16,9 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -33,6 +41,8 @@ import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MultipartBody
+import android.provider.Settings
+import com.app.barsys.utils.Constants.requestStoragePermission
 
 class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     EditMixListRecipeAdapter.UpdateRecipe {
@@ -54,6 +64,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     private val addDeletedIds: ArrayList<Int> = ArrayList()
     private var cnt = 0
     private var mixListId = 0
+    private val STORAGE_PERMISSION_CODE = 101
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_edit_mix_list)
@@ -85,6 +96,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         userPlayListsTable?.let {
             mixListId = userPlayListsTable.playListId
             mixListNameEt.setText(userPlayListsTable.playListName)
+            mixListImageString = userPlayListsTable.playListImage
             Glide.with(this).load(userPlayListsTable.playListImage)
                 .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
                 .into(mixListImageView)
@@ -138,9 +150,14 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             startActivityForResult(intent, 112)
         }
         editImageTv.setOnClickListener {
-            singleImagePicker.launch(
-                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-            )
+            if (Constants.isStoragePermissionGranted(this)) {
+                singleImagePicker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            } else {
+                requestStoragePermission(this)
+            }
+
         }
         saveTv.setOnClickListener {
             val playListName: String = mixListNameEt.text.toString().trim()
@@ -296,7 +313,10 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
 
         } else if (tag.equals(UpdateUserPlaylist, true)) {
             val userPlayListsTable = UserPlayListsTable.getPlayList(jsonElement)
-            AppDatabase.getDatabase(this)!!.userPlaylistDao().update(userPlayListsTable)
+            AppDatabase.getDatabase(this)!!.userPlaylistDao().updatesByPlayListId(
+                userPlayListsTable.playListId, userPlayListsTable.playListName,
+                userPlayListsTable.playListImage, userPlayListsTable.description
+            )
 
             for (i in integers.indices) {
                 val userPlayListRecipes = UserPlayListRecipes()
@@ -360,4 +380,24 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         }
 
     }
+
+    @RequiresApi(Build.VERSION_CODES.M)
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == STORAGE_PERMISSION_CODE) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                singleImagePicker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                )
+            } else {
+                // Permission denied, show an alert dialog to navigate to app settings
+                Constants.showSettingsAlertDialog(this, packageName)
+            }
+        }
+    }
+
 }

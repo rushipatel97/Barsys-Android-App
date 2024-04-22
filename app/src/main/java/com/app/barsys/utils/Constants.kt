@@ -1,8 +1,23 @@
 package com.app.barsys.utils
 
+import android.Manifest
+import android.app.Activity
+import android.app.AlertDialog
 import android.content.Context
+import android.content.DialogInterface
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
 import android.view.View
 import android.widget.TextView
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -42,6 +57,7 @@ object Constants {
     const val introScreens = "introScreens"
     const val versionNumberShown = "versionNumber"
     const val followingRecipeIds = "followingRecipeIds"
+    const val STORAGE_PERMISSION_CODE = 101
 
     /*Version Keys*/
     const val ingredientBase = "Ingredient Base Version"
@@ -272,5 +288,65 @@ object Constants {
         return ingredientsTables
     }
 
+    fun isStoragePermissionGranted(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            return ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.READ_MEDIA_IMAGES
+            ) == PackageManager.PERMISSION_GRANTED
+        } else {
+            return ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.READ_EXTERNAL_STORAGE
+            ) == PackageManager.PERMISSION_GRANTED
+        }
+
+    }
+
+    fun requestStoragePermission(context: Context) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ActivityCompat.requestPermissions(
+                context as Activity,
+                arrayOf(
+                    Manifest.permission.READ_MEDIA_IMAGES
+                ),
+                STORAGE_PERMISSION_CODE
+            )
+        } else {
+            ActivityCompat.requestPermissions(
+                context as Activity,
+                arrayOf(
+                    Manifest.permission.READ_EXTERNAL_STORAGE,
+                    Manifest.permission.WRITE_EXTERNAL_STORAGE
+                ),
+                STORAGE_PERMISSION_CODE
+            )
+        }
+
+    }
+
+    fun showSettingsAlertDialog(context: Context, packageName: String) {
+        val builder = AlertDialog.Builder(context, R.style.CustomAlertDialogStyle)
+        builder.setTitle("Permission Required")
+        builder.setMessage("Please grant storage permission in App Settings to continue")
+
+        builder.setPositiveButton("Settings") { dialogInterface: DialogInterface, i: Int ->
+            dialogInterface.dismiss()
+            openAppSettings(context, packageName)
+        }
+
+        builder.setNegativeButton("Cancel") { dialogInterface: DialogInterface, i: Int ->
+            dialogInterface.dismiss()
+        }
+
+        builder.show()
+    }
+
+    fun openAppSettings(context: Context, packageName: String) {
+        val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+        val uri = Uri.fromParts("package", packageName, null)
+        intent.data = uri
+        context.startActivity(intent)
+    }
 
 }

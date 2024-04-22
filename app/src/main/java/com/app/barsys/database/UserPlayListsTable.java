@@ -35,6 +35,15 @@ public class UserPlayListsTable implements Parcelable {
     @ColumnInfo(name = "fkUserId")
     public int fkUserId;
 
+    public UserPlayListsTable(int id, String playListName, int playListId, String playListImage, String description, int fkUserId) {
+        this.id = id;
+        this.playListName = playListName;
+        this.playListId = playListId;
+        this.playListImage = playListImage;
+        this.description = description;
+        this.fkUserId = fkUserId;
+    }
+
     public static ArrayList<UserPlayListsTable> getPlayListArray(JsonElement jsonElement) {
         ArrayList<UserPlayListsTable> recipeModelss = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {

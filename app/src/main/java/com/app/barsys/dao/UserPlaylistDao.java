@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -42,4 +43,7 @@ public interface UserPlaylistDao {
 
     @Update
     void update(UserPlayListsTable playListsTable);
+
+    @Query("UPDATE user_playlists SET name = :playListName, playListImage = :playListImage, description = :description WHERE playListId = :playListId")
+    void updatesByPlayListId(int playListId, String playListName, String playListImage, String description);
 }

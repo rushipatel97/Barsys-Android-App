@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -12,6 +13,7 @@ import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.fragments.MyMixListFragment
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -106,7 +108,15 @@ class MixListDetailsActivity : BaseActivity() {
             intent.putExtra("isFromEdit", true)
             intent.putExtra("mixListName", titleTv.text.toString())
             intent.putExtra("categoryPlayListsTable", categoryPlayListsTable)
-            startActivity(intent)
+            startActivityForResult(intent, 222)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 222 && resultCode == Activity.RESULT_OK) {
+            setData()
+            setResult(RESULT_OK)
         }
     }
 }

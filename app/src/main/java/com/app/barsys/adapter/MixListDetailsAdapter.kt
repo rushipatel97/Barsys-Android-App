@@ -29,7 +29,7 @@ class MixListDetailsAdapter(
         val mixlistDetailsIv: RoundedImageView = itemView.findViewById(R.id.mixlistDetailsIv)
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
         val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
-        val heart_tv: ImageView = itemView.findViewById(R.id.heart_tv)
+        val heartIv: ImageView = itemView.findViewById(R.id.heartIv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MixListDetailsViewHolder {
@@ -43,9 +43,9 @@ class MixListDetailsAdapter(
         Glide.with(mContext).load(allMixList.image).into(holder.mixlistDetailsIv)
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.recipesIngredients
-        Config.setLikeDislike(allMixList.likedByYou, holder.heart_tv)
+        Config.setLikeDislike(allMixList.likedByYou, holder.heartIv)
 
-        holder.heart_tv.setOnClickListener {
+        holder.heartIv.setOnClickListener {
             val likeUnlikeModel: LikeUnlikeModel
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0
@@ -60,7 +60,7 @@ class MixListDetailsAdapter(
                 likeUnlikeModel,
                 Constants.PostUserFavoritesApiCall
             )
-            Config.setLikeDislike(allMixList.likedByYou, holder.heart_tv)
+            Config.setLikeDislike(allMixList.likedByYou, holder.heartIv)
         }
 
         holder.itemView.setOnClickListener {

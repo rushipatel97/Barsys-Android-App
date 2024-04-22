@@ -7,10 +7,12 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.Window
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.TextView
 import com.app.barsys.R
 
-class MoreOptionCustomDialog(context: Context) : Dialog(context) {
+class MoreOptionCustomDialog(context: Context, private val anchorView: ImageView) :
+    Dialog(context) {
 
     private var editTextView: TextView? = null
     private var deleteTextView: TextView? = null
@@ -35,12 +37,20 @@ class MoreOptionCustomDialog(context: Context) : Dialog(context) {
             deleteClickListener?.invoke()
             dismiss()
         }
-        val window = window
-        val layoutParams = window?.attributes
-        layoutParams?.gravity = Gravity.END
-        //layoutParams?.horizontalMargin = dpToPx(1)
-        layoutParams?.width = WindowManager.LayoutParams.WRAP_CONTENT
-        window?.attributes = layoutParams
+
+        // Calculate position of anchorView on screen
+        val location = IntArray(2)
+        anchorView.getLocationOnScreen(location)
+        val anchorX = location[0]
+        val anchorY = location[1]
+
+        // Set dialog position relative to anchorView
+        val windowParams = window?.attributes
+        windowParams?.width = WindowManager.LayoutParams.WRAP_CONTENT
+        windowParams?.gravity = Gravity.END or Gravity.TOP // Aligns to the right and top
+        windowParams?.y =
+            anchorY + anchorView.height // Adjust vertical position to below the anchorView
+        window?.attributes = windowParams
     }
 
     fun setEditClickListener(listener: () -> Unit) {
