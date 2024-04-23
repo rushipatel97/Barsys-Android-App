@@ -18,8 +18,6 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.view.marginEnd
-import androidx.core.view.marginStart
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication.Companion.isSendMessage
 import com.app.barsys.application.BarsysApplication.Companion.message
@@ -88,7 +86,8 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         context = this
 
-        recipeModel = intent.getParcelableExtra("recipeModel")!!
+        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
 
         if (recipeModel == null) {
             return
@@ -216,7 +215,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 }
                 pos += 1
                 try {
-                    if (recipeModel.isCustom === 1) {
+                    if (recipeModel?.isCustom === 1) {
                         if (basesMixers.size > pos - 1 && pos - 1 > 0) {
                             updateMake(
                                 0,
@@ -258,7 +257,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 }
 
                 val intent = Intent(this, PouringCompleteActivity::class.java)
-                intent.putExtra("recipeModel", recipeModel)
+                intent.putExtra("recipeId", recipeModel.id)
                 startActivity(intent)
                 finish()
             }

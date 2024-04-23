@@ -181,7 +181,7 @@
             android:layout_height="24dp"
             android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
-            android:layout_marginEnd="15dp"
+            android:layout_marginEnd="20dp"
             android:layout_toStartOf="@+id/sound_img"
             android:contentDescription="@string/app_name"
             android:src="@drawable/user_create"

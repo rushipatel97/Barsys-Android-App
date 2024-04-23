@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.app.Activity
 import android.app.Dialog
-import android.content.ActivityNotFoundException
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -17,7 +16,6 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.compose.ui.unit.Constraints
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -263,6 +261,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         drawerLayout = findViewById(R.id.drawer_layout)
         deviceInfoTv = findViewById(R.id.deviceInfoTv)
         deviceTv = findViewById(R.id.deviceTv)
+        val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
+        val contactUsTv = findViewById<TextView>(R.id.contactUsTv)
+        val FAQTv = findViewById<TextView>(R.id.FAQTv)
+        val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)
+        val terms_service_tv = findViewById<TextView>(R.id.terms_service_tv)
 
         drawerLayout.addDrawerListener(this)
 
@@ -275,22 +278,80 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             openDialog()
         }
 
+        storeLayout.setOnClickListener {
+            showToast("In Development")
+        }
+
+        privacy_policy_Tv.setOnClickListener {
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com/pages/privacy-policy")
+            intent.putExtra("terms", "Privacy Policy")
+            startActivity(intent)
+        }
+
+        terms_service_tv.setOnClickListener {
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com/policies/terms-of-service")
+            intent.putExtra("terms", "Privacy Policy")
+            startActivity(intent)
+        }
+
+        FAQTv.setOnClickListener { v: View? ->
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com/pages/faqs")
+            intent.putExtra("terms", "FAQs")
+            startActivity(intent)
+        }
+
+        barsysGuidTv.setOnClickListener { v: View? ->
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com")
+            intent.putExtra("terms", "App Guide")
+            startActivity(intent)
+        }
+
+        contactUsTv.setOnClickListener(View.OnClickListener { v: View? ->
+            val emailIntent = Intent(
+                Intent.ACTION_SENDTO,
+                Uri.parse("mailto:" + "support@thebarsys.com")
+            )
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Support")
+            startActivity(Intent.createChooser(emailIntent, "Ask Support"))
+        })
+
         userNameTv.text = getPrefString(Constants.userName)
-        var imageString = getPrefString(Constants.userDisplayImage)
+        val imageString = getPrefString(Constants.userDisplayImage)
         Glide.with(this).load(imageString)
             .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
 
         systemResetTv.setOnClickListener {
-            val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
-            builder.setMessage("Are you sure you want to reset system?")
-                .setCancelable(false)
-                .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
-                    dialog.cancel()
 
-                }
-                .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
-            val alert = builder.create()
-            alert.show()
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+                builder.setMessage("Are you sure you want to reset system?")
+                    .setCancelable(false)
+                    .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
+                        dialog.cancel()
+
+                    }
+                    .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
+                val alert = builder.create()
+                alert.show()
+            }else{
+                showToast("Please connect to coaster")
+            }
         }
 
         logoutTv.setOnClickListener {
@@ -653,13 +714,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
         } else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
-            val recipeModels: ArrayList<RecipeModel> = RecipeModel.getAllRecipe(jsonElement!!)
+            val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
             AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
 
             AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.deleteAll()
             val ingre: ArrayList<CuratedIngredientsBaseModel> =
-                ArrayList<CuratedIngredientsBaseModel>()
+                ArrayList()
             for (i in recipeModels.indices) {
                 ingre.addAll(recipeModels[i].curatedIngredientsBaseModels)
             }

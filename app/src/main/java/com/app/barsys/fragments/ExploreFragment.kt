@@ -22,7 +22,6 @@ import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
-import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
@@ -261,7 +260,7 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
-        productsList.add(
+        /*productsList.add(
             BlogPostModel(
                 R.drawable.product_img_4,
                 "Mixer Glass",
@@ -269,7 +268,7 @@ class ExploreFragment : Fragment() {
                 false,
                 "3"
             )
-        )
+        )*/
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter = ProductsAdapter(productsList, requireContext())

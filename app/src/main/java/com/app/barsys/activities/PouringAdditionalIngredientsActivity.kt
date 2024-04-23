@@ -1,15 +1,15 @@
 package com.app.barsys.activities
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AdditionalIngredientsAdapter
-import com.app.barsys.adapter.BarsAdapter
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
 
 class PouringAdditionalIngredientsActivity : AppCompatActivity() {
@@ -22,7 +22,9 @@ class PouringAdditionalIngredientsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_additional_ingredients)
 
-        recipeModel = intent.getParcelableExtra("recipeModel")!!
+        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+
         init()
     }
 
@@ -42,7 +44,7 @@ class PouringAdditionalIngredientsActivity : AppCompatActivity() {
 
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
-            intent.putExtra("recipeModel", recipeModel)
+            intent.putExtra("recipeId", recipeModel.id)
             startActivity(intent)
             finish()
         }

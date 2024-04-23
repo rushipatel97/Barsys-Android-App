@@ -5,8 +5,7 @@
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/explore_main_bg"
-    tools:context=".activities.HomeActivity">
+    android:background="@drawable/explore_main_bg">
 
     <RelativeLayout
         android:layout_width="match_parent"

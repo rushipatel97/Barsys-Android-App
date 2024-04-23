@@ -1,9 +1,6 @@
 package com.app.barsys.activities
 
-import android.Manifest
 import android.app.Activity
-import android.app.AlertDialog
-import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
@@ -17,8 +14,6 @@ import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
-import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -36,13 +31,12 @@ import com.app.barsys.utils.Constants.DeletePlaylistRecipe
 import com.app.barsys.utils.Constants.PostPlaylistRecipes
 import com.app.barsys.utils.Constants.PostUserPlaylist
 import com.app.barsys.utils.Constants.UpdateUserPlaylist
+import com.app.barsys.utils.Constants.requestStoragePermission
 import com.app.barsys.utils.Constants.userId
 import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MultipartBody
-import android.provider.Settings
-import com.app.barsys.utils.Constants.requestStoragePermission
 
 class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     EditMixListRecipeAdapter.UpdateRecipe {
@@ -204,7 +198,11 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 112 && resultCode == Activity.RESULT_OK) {
-            val item: RecipeModel = data?.getParcelableExtra<RecipeModel>("item") as RecipeModel
+
+
+            val recipeId = intent.getIntExtra("item", 0)
+            val item = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+
             if (item != null) {
                 if (integers.contains(item.id)) {
                     showToast("Recipe Already added")

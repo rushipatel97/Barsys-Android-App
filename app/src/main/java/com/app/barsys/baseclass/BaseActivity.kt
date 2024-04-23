@@ -18,6 +18,7 @@ import android.os.Looper
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
 import android.provider.Settings
+import android.text.Html
 import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
@@ -142,6 +143,8 @@ import com.app.barsys.utils.Constants.userType
 import com.app.barsys.utils.Constants.usermagentoStoreUserId
 import com.app.barsys.utils.MyProgressDialog
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.firebase.dynamiclinks.DynamicLink
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MediaType.Companion.toMediaType
@@ -423,12 +426,12 @@ open class BaseActivity : AppCompatActivity() {
             if (u1 != null) {
                 return
             }
-            AppDatabase.getDatabase(context!!)!!.favRecipeDao().insert(userFavoritesModel)
+            AppDatabase.getDatabase(context)!!.favRecipeDao().insert(userFavoritesModel)
 
         }
         if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
         } else {
-            AppDatabase.getDatabase(context!!)!!.recipeDao()!!
+            AppDatabase.getDatabase(context)!!.recipeDao()!!
                 .update(likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.isLike)
         }
         val accessToken = getPrefString(authToken)
@@ -436,7 +439,7 @@ open class BaseActivity : AppCompatActivity() {
         val call = apiService.serviceCall(
             "user/recipe/like", likeUnlikeModel, accessToken!!
         )
-        callService(call, tag!!, context!!)
+        callService(call, tag!!, context)
         statsEventApiCall(
             likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.fkCustomRecipeDisp, 1
         )
@@ -1682,5 +1685,49 @@ open class BaseActivity : AppCompatActivity() {
             conn?.disconnect()
         }
         return ""
+    }
+
+    open fun createDyanmicLink(recipeId: Int, recipeType: Int, mixologist: Int, recipeName: String,
+                               description: String, imageUrl: String, context: Context?) {
+
+        if (context != null) {
+            var myProgressDialog: MyProgressDialog? = null
+            if (!(context as Activity).isDestroyed) {
+                myProgressDialog = MyProgressDialog.show(context, "", "")
+            }
+            val finalMyProgressDialog = myProgressDialog
+            FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://thebarsys.com/recipe?recipeId=$recipeId&recipeType=$recipeType&mixologistId=$mixologist"))
+                .setDomainUriPrefix("https://barsysc.page.link").setSocialMetaTagParameters(
+                    DynamicLink.SocialMetaTagParameters.Builder().setTitle(recipeName).setDescription(
+                        Html.fromHtml(description).toString()
+                    ).setImageUrl(
+                        Uri.parse(imageUrl)
+                    ).build()
+                ).setAndroidParameters(DynamicLink.AndroidParameters.Builder().build()) // Open links with com.example.ios on iOS
+                .setIosParameters(DynamicLink.IosParameters.Builder("com.llc.barsys-coaster").build()).buildShortDynamicLink()
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        if (task.result != null) {
+                            val shortLink: Uri? = task.result.shortLink
+                            if (shortLink != null) {
+                                sendLink(shortLink, context)
+                            }
+                        }
+                    }
+                    if (!context.isDestroyed && finalMyProgressDialog != null && finalMyProgressDialog.isShowing) {
+                        finalMyProgressDialog.dismiss()
+                    }
+                }
+        }
+    }
+
+    private fun sendLink(uri: Uri, context: Context) {
+        val intent = Intent(Intent.ACTION_SEND)
+        val shareBody =
+            "Come see what cocktail recipe I am sharing on Barsys! Tap link below to get the app $uri"
+        intent.setType("text/plain")
+        intent.putExtra(Intent.EXTRA_TEXT, shareBody)
+        context.startActivity(Intent.createChooser(intent, "Share Recipe"))
     }
 }

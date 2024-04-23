@@ -14,6 +14,10 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -21,6 +25,7 @@ import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 
@@ -33,8 +38,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private lateinit var aboutTv: TextView
     private lateinit var recipeTv: TextView
     private lateinit var recipeViewPager: ViewPager
-    private var isLike = false
     private lateinit var recipeModel: RecipeModel
+    private var isCustom = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,7 +51,71 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         /*        setOnResume()
                 bluetoothClick()*/
         val recipeId = intent.getIntExtra("recipeId", 0)
-        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        isCustom = intent.getBooleanExtra("isCustom", false)
+
+        if (isCustom) {
+            val userRecipeModel =
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+
+            recipeModel = RecipeModel()
+            recipeModel.name = userRecipeModel.name
+            recipeModel.isCustom = 1
+            recipeModel.id = userRecipeModel.id
+            recipeModel.image = userRecipeModel.image
+            recipeModel.description = userRecipeModel.description
+            recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+            recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+            recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+            recipeModel.authorName = userRecipeModel.authorName
+
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+            for (mixer in userRecipeModel.userCuratedMixersBaseModels) {
+                val curatedMixer = CuratedMixersBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+                curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                curatedMixer.name = mixer.name
+                mixers.add(curatedMixer)
+            }
+            recipeModel.curatedMixersBaseModels = mixers
+
+            val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+            for (mixer in userRecipeModel.userCuratedIngredientsBaseModels) {
+                val curatedMixer = CuratedIngredientsBaseModel()
+                curatedMixer.id = mixer.id
+                if (mixer.baseQuantValue != null) {
+                    curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                } else {
+                    curatedMixer.baseQuantValue = 0.0
+                }
+                curatedMixer.name = mixer.name
+                bases.add(curatedMixer)
+            }
+            recipeModel.curatedIngredientsBaseModels = bases
+
+
+            val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+            for (mixer in userRecipeModel.userCuratedIngredientsGarnishModels) {
+                val curatedMixer = CuratedIngredientsGarnishModel()
+                curatedMixer.id = mixer.id
+                if (mixer.garnishQuantValue != null) {
+                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                } else {
+                    curatedMixer.garnishQuantValue = 0.0
+                }
+
+                if (mixer.garnishQuantMetric != null) {
+                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                } else {
+                    curatedMixer.garnishQuantMetric = 0
+                }
+                garnishes.add(curatedMixer)
+            }
+            recipeModel.curatedIngredientsGarnishModels = garnishes
+
+        } else {
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        }
 
         recipeModel = Config.getRecipe(this, recipeModel)
 
@@ -57,6 +126,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         val imageViewPager = findViewById<ImageView>(R.id.imageViewPager)
         val titleTv = findViewById<TextView>(R.id.titleTv)
         val drinkByTextView = findViewById<TextView>(R.id.drinkByTextView)
+        val shareImageView = findViewById<ImageView>(R.id.shareImageView)
+
         backImg = findViewById(R.id.back_img)
         likeImg = findViewById(R.id.like_img)
         aboutTv = findViewById(R.id.aboutTv)
@@ -69,24 +140,48 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             finish()
         }
 
-        likeImg.setOnClickListener {
-            isLike = !isLike
-            if (isLike) {
-                likeImg.setImageResource(R.drawable.heart_red_header_icon)
+        shareImageView.setOnClickListener {
+            if (isCustom) {
+                if (recipeModel.isCustom == 1) {
+                    createDyanmicLink(
+                        recipeModel.id, 2, 0, recipeModel.name,
+                        recipeModel.description, recipeModel.image, this
+                    )
+                } else {
+                    createDyanmicLink(
+                        recipeModel.id, 1, 0, recipeModel.name,
+                        recipeModel.description, recipeModel.image, this
+                    )
+                }
             } else {
-                likeImg.setImageResource(R.drawable.heart_header_icon)
+                createDyanmicLink(
+                    recipeModel.id, 0, 0, recipeModel.name,
+                    recipeModel.description, recipeModel.image, this
+                )
             }
+        }
+
+        likeImg.setOnClickListener {
+            val likeUnlikeModel: LikeUnlikeModel
+            if (recipeModel.likedByYou == 1) {
+                recipeModel.likedByYou = 0
+                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+            } else {
+                recipeModel.likedByYou = 1
+                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+            }
+
+            likeUnlike(this, likeUnlikeModel, Constants.PostUserFavoritesApiCall)
+            Config.setLikeDislike(recipeModel.likedByYou, likeImg)
         }
 
         Config.setLikeDislike(recipeModel.likedByYou, likeImg)
 
         craftTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
-                val recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.all
-                val rModel = recipeModel!![15]
 
                 val intent = Intent(this, PouringActivity::class.java)
-                intent.putExtra("recipeModel", rModel)
+                intent.putExtra("recipeId", recipeModel.id)
                 startActivity(intent)
             }
         }

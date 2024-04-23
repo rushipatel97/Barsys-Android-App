@@ -14,7 +14,6 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
-            android:src="@drawable/ready_to_pour_img_1"
             app:riv_corner_radius="20dp" />
 
         <com.makeramen.roundedimageview.RoundedImageView
@@ -31,7 +30,8 @@
             android:layout_alignParentEnd="true"
             android:layout_marginTop="15dp"
             android:layout_marginEnd="15dp"
-            android:src="@drawable/heart_ready_to_pour" />
+            android:src="@drawable/heart_ready_to_pour"
+            android:contentDescription="@string/app_name" />
 
         <TextView
             android:id="@+id/readyToPourTitleTv"
@@ -82,5 +82,4 @@
                 android:textSize="16dp" />
         </RelativeLayout>
     </RelativeLayout>
-
 </RelativeLayout>

@@ -64,7 +64,7 @@ class FavoritesAdapter(
             Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
         }
 
-        holder.tryNowTv.setOnClickListener {
+        holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
             mContext.startActivity(intent)

@@ -1,12 +1,14 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.models.BlogPostModel
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
@@ -34,6 +36,22 @@ class ProductsAdapter(
         val bars = productsList[position]
         Glide.with(mContext).load(bars.imageUrl).into(holder.bars_iv)
         holder.titleTv.text = bars.title
+
+        holder.itemView.setOnClickListener {
+            val intent = Intent(
+                mContext,
+                TermsConditionsScreen::class.java
+            )
+            var url = "https://thebarsys.com/products/barsys-2-0"
+            if (position == 0){
+                url = "https://thebarsys.com/products/barsys-360"
+            }else if (position == 1){
+                url = "https://thebarsys.com/products/coaster-2-0"
+            }
+            intent.putExtra("url", url)
+            intent.putExtra("terms", bars.title)
+            mContext.startActivity(intent)
+        }
     }
 
     override fun getItemCount(): Int {

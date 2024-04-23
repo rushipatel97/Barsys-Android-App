@@ -12,7 +12,6 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
@@ -73,7 +72,7 @@ class CrowdFavoriteAdapter(
             Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
         }
 
-        holder.tryNowTv.setOnClickListener {
+        holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
             (mContext as HomeActivity).startActivityForResult(intent,1111)

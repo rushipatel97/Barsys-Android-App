@@ -35,6 +35,9 @@ public interface UserRecipeDao {
     @Delete
     void delete(UserRecipeModel userRecipeModel);
 
+    @Query("DELETE FROM user_receipe where fkUserId = :fk_user_id")
+    void deleteByUser(int fk_user_id);
+
     @Query("DELETE FROM user_receipe where id = :id")
     void delete(int id);
 

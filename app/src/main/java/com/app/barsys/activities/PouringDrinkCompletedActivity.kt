@@ -1,19 +1,15 @@
 package com.app.barsys.activities
 
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Constants
 
 class PouringDrinkCompletedActivity : BaseActivity() {
 
@@ -24,7 +20,9 @@ class PouringDrinkCompletedActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_drink_completed)
 
-        recipeModel = intent.getParcelableExtra("recipeModel")!!
+        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+
         init()
     }
 
@@ -47,7 +45,7 @@ class PouringDrinkCompletedActivity : BaseActivity() {
                 return@setOnClickListener
             }
             val intent = Intent(this, PouringActivity::class.java)
-            intent.putExtra("recipeModel", recipeModel)
+            intent.putExtra("recipeId", recipeModel.id)
             startActivity(intent)
             finish()
         }

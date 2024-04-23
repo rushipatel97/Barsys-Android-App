@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
@@ -9,7 +10,12 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Config.Companion.setLikeDislike
+import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -37,30 +43,28 @@ class CocktailMixologistAdapter(
         val cocktailsMixologist = cocktailMixologistList[position]
 
         Glide.with(mContext).load(cocktailsMixologist.image).into(holder.readyToPourIv)
+
         holder.readyToPourTitleTv.text = cocktailsMixologist.name
         holder.infoTv.text = Html.fromHtml(cocktailsMixologist.recipesIngredients)
-        /* setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
+        setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
 
          holder.likeIv.setOnClickListener {
-             val likeUnlikeModel: LikeUnlikeModel
              if (cocktailsMixologist.likedByYou == 1) {
                  cocktailsMixologist.likedByYou = 0
-                 likeUnlikeModel = LikeUnlikeModel(cocktailsMixologist.id, 0, cocktailsMixologist.likedByYou)
              } else {
                  cocktailsMixologist.likedByYou = 1
-                 likeUnlikeModel = LikeUnlikeModel(cocktailsMixologist.id, 0, cocktailsMixologist.likedByYou)
              }
+             val likeUnlikeModel = LikeUnlikeModel(0, cocktailsMixologist.id, cocktailsMixologist.likedByYou)
 
-             (mContext as BaseActivity).likeUnlike(
-                 mContext,
-                 likeUnlikeModel,
-                 PostUserFavoritesApiCall
-             )
+             (mContext as BaseActivity).likeUnlike(mContext, likeUnlikeModel, PostUserFavoritesApiCall)
              setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
-         }*/
+         }
 
         holder.itemView.setOnClickListener {
-
+            val intent = Intent(mContext, RecipeActivity::class.java)
+            intent.putExtra("recipeId", cocktailsMixologist.id)
+            intent.putExtra("isCustom", true)
+            mContext.startActivity(intent)
         }
     }
 

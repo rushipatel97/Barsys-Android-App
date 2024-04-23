@@ -3,16 +3,13 @@ package com.app.barsys.activities
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.ExploreRecipeDetailsAdapter
 import com.app.barsys.adapter.RecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.models.UserRecipeModel
 
 class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
     private lateinit var recipeRv: RecyclerView
@@ -46,7 +43,7 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
 
     override fun getRecipe(position: Int, recipeModel: RecipeModel) {
         val intent = Intent()
-        intent.putExtra("item", recipeModel)
+        intent.putExtra("item", recipeModel.id)
         setResult(RESULT_OK, intent)
         finish()
     }

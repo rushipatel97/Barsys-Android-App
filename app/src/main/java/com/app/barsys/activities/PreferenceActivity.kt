@@ -1,9 +1,11 @@
 package com.app.barsys.activities
 
-import androidx.appcompat.app.AppCompatActivity
+import android.content.DialogInterface
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -33,13 +35,41 @@ class PreferenceActivity : AppCompatActivity() {
         backImg.setOnClickListener { finish() }
 
         mlTv.setOnClickListener {
-            setMlSelectionUI()
-            Config.setPrefBoolean(Constants.isMlSelect, true)
+            if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)){
+                return@setOnClickListener
+            }
+
+            val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+            builder.setMessage("Are you sure you want to change preferences from OZ to ML?")
+                .setCancelable(false)
+                .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
+                    dialog.cancel()
+
+                    setMlSelectionUI()
+                    Config.setPrefBoolean(Constants.isMlSelect, true)
+                }
+                .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
+            val alert = builder.create()
+            alert.show()
         }
 
         ozTv.setOnClickListener {
-            serOZSelectionUi()
-            Config.setPrefBoolean(Constants.isMlSelect, false)
+            if (!Config.getPrefBooleanDefTrue(Constants.isMlSelect)){
+                return@setOnClickListener
+            }
+
+            val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+            builder.setMessage("Are you sure you want to change preferences from ML to OZ?")
+                .setCancelable(false)
+                .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
+                    dialog.cancel()
+
+                    serOZSelectionUi()
+                    Config.setPrefBoolean(Constants.isMlSelect, false)
+                }
+                .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
+            val alert = builder.create()
+            alert.show()
         }
     }
 

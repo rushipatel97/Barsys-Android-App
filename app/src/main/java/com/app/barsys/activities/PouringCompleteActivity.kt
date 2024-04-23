@@ -7,6 +7,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
 
 class PouringCompleteActivity : BaseActivity() {
@@ -22,7 +23,8 @@ class PouringCompleteActivity : BaseActivity() {
 
         activity = this
 
-        recipeModel = intent.getParcelableExtra("recipeModel")!!
+        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
 
         init()
     }
@@ -53,14 +55,14 @@ class PouringCompleteActivity : BaseActivity() {
 
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
-            intent.putExtra("recipeModel", recipeModel)
+            intent.putExtra("recipeId", recipeModel.id)
             startActivity(intent)
             finish()
         }
 
         skipTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
-            intent.putExtra("recipeModel", recipeModel)
+            intent.putExtra("recipeId", recipeModel.id)
             startActivity(intent)
             finish()
         }

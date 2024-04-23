@@ -45,9 +45,13 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
 
     private fun setData() {
         userNameTv.text = Config.getPrefString(Constants.userName)
-        var imageString = Config.getPrefString(Constants.userDisplayImage)
+        val imageString = Config.getPrefString(Constants.userDisplayImage)
         var phoneNumber = Config.getPrefString(Constants.phoneNumber)
-        var userEmail = Config.getPrefString(Constants.userEmail)
+        val userEmail = Config.getPrefString(Constants.userEmail)
+
+        if (phoneNumber != null) {
+            phoneNumber = phoneNumber.replace("%2B", "")
+        }
 
         if (!imageString.isNullOrEmpty()) {
             placerHolderIv.visibility = View.GONE

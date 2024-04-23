@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.util.Patterns
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.appcompat.widget.AppCompatEditText
 import com.app.barsys.R
@@ -13,7 +12,6 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.EditTextBackEvent
 
 class SignupActivityNew : BaseActivity() {
 
@@ -31,8 +29,30 @@ class SignupActivityNew : BaseActivity() {
         emailEditText = findViewById(R.id.emailEditText)
         termsOfServiceCb = findViewById(R.id.termsOfServiceCb)
         privacyPolicyCb = findViewById(R.id.privacyPolicyCb)
+        val termsOfUseTextView = findViewById<TextView>(R.id.termsOfUseTextView)
+        val privacyPolicyTv = findViewById<TextView>(R.id.privacyPolicyTv)
 
         backImageView.setOnClickListener { finish() }
+
+        termsOfUseTextView.setOnClickListener {
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com/policies/terms-of-service")
+            intent.putExtra("terms", "Privacy Policy")
+            startActivity(intent)
+        }
+
+        privacyPolicyTv.setOnClickListener {
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com/pages/privacy-policy")
+            intent.putExtra("terms", "Privacy Policy")
+            startActivity(intent)
+        }
 
         nextTv.setOnClickListener {
             if (Constants.performListener()) {

@@ -101,7 +101,7 @@ class BlogsModel : Parcelable {
     var whatToPairModel2: ArrayList<WhatToPairModel> = ArrayList<WhatToPairModel>()
 
     @Ignore
-    var recipeModel: ArrayList<RecipeModel> = ArrayList<RecipeModel>()
+    var recipeModel: ArrayList<RecipeModel> = ArrayList()
 
     @Ignore
     var userModel: UserModelUpdate? = null
@@ -193,7 +193,6 @@ class BlogsModel : Parcelable {
         dest.writeString(viewcount)
         dest.writeTypedList(whatToPairModel1)
         dest.writeTypedList(whatToPairModel2)
-        dest.writeTypedList(recipeModel)
         dest.writeParcelable(userModel, flags)
         dest.writeString(thumbimage)
         dest.writeInt(likedByYou)
@@ -228,7 +227,6 @@ class BlogsModel : Parcelable {
         viewcount = source.readString()
         whatToPairModel1 = source.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
         whatToPairModel2 = source.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
-        recipeModel = source.createTypedArrayList<RecipeModel>(RecipeModel.CREATOR)!!
         userModel = source.readParcelable(UserModelUpdate::class.java.getClassLoader())
         thumbimage = source.readString()
         likedByYou = source.readInt()
@@ -263,7 +261,6 @@ class BlogsModel : Parcelable {
         viewcount = `in`.readString()
         whatToPairModel1 = `in`.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
         whatToPairModel2 = `in`.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
-        recipeModel = `in`.createTypedArrayList<RecipeModel>(RecipeModel.CREATOR)!!
         userModel = `in`.readParcelable(UserModelUpdate::class.java.getClassLoader())
         thumbimage = `in`.readString()
         likedByYou = `in`.readInt()

@@ -15,8 +15,6 @@ import com.app.barsys.utils.Config
 
 class MyFavoritesActivity : AppCompatActivity() {
 
-    private var isLike = false
-    private lateinit var likeImg: ImageView
     private lateinit var backImg: ImageView
     private lateinit var myFavoritesRv: RecyclerView
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
@@ -68,19 +66,9 @@ class MyFavoritesActivity : AppCompatActivity() {
     }
 
     private fun init() {
-        likeImg = findViewById(R.id.like_img)
         backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
 
         backImg.setOnClickListener { finish() }
-
-        likeImg.setOnClickListener {
-            isLike = !isLike
-            if (isLike) {
-                likeImg.setImageResource(R.drawable.heart_create_red)
-            } else {
-                likeImg.setImageResource(R.drawable.heart_create)
-            }
-        }
     }
 }

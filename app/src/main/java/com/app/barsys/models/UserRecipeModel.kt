@@ -20,13 +20,13 @@ class UserRecipeModel {
     var id = 0
 
     @ColumnInfo(name = "name")
-    var name: String? = null
+    var name: String = ""
 
     @ColumnInfo(name = "description")
-    var description: String? = null
+    var description: String = ""
 
     @ColumnInfo(name = "image")
-    var image: String? = null
+    var image: String = ""
 
     @ColumnInfo(name = "fkIngrediendGlass")
     var fkIngrediendGlass = 0
@@ -38,13 +38,13 @@ class UserRecipeModel {
     var iceQuantValue = 0
 
     @ColumnInfo(name = "additionalInstrucutions")
-    var additionalInstrucutions: String? = null
+    var additionalInstrucutions: String = ""
 
     @ColumnInfo(name = "hasTags")
     var hasTags = 0
 
     @ColumnInfo(name = "tagName")
-    var tagName: String? = null
+    var tagName: String = ""
 
     @ColumnInfo(name = "hasNewTechnique")
     var hasNewTechnique = 0
@@ -61,14 +61,17 @@ class UserRecipeModel {
     @ColumnInfo(name = "fkUserId")
     var fkUserId = 0
 
+    @ColumnInfo(name = "likedByYou")
+    var likedByYou = 0
+
     @ColumnInfo(name = "created")
-    var created: String? = null
+    var created: String = ""
 
     @ColumnInfo(name = "updated")
-    var updated: String? = null
+    var updated: String = ""
 
     @ColumnInfo(name = "authorName")
-    var authorName: String? = null
+    var authorName: String = ""
 
     @Ignore
     var userCuratedIngredientsBaseModels: ArrayList<UserCuratedIngredientsBaseModel> =
