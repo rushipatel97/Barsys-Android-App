@@ -429,6 +429,14 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            val tabPosition = data?.getIntExtra("tab", 0)
+            if (tabPosition != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", tabPosition)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
             val isLiquorSelect: Boolean = data?.getSerializableExtra("isLiquorSelect") as Boolean
             val isGarnishSelect: Int = data.getSerializableExtra("isGarnishSelect") as Int
             val item: LiquorAndMixerItemModel =
@@ -568,7 +576,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     Config.getJsonString(jsonElement.getAsJsonObject(), "ImageUrl")
                 uploadRecipeData()
             }
-        }else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
+        } else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
             finish()
         }
     }

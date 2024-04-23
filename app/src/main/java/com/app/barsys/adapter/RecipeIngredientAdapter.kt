@@ -5,13 +5,16 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.compose.ui.unit.Constraints
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.utils.Constants
 
 class RecipeIngredientAdapter(
     private val recipeIngredientList: List<CuratedIngredientsBaseModel>,
     private val mContext: Context,
+    private val qtyMeasurementText: String,
 ) :
     RecyclerView.Adapter<RecipeIngredientAdapter.RecipeIngredientViewHolder>() {
 
@@ -30,7 +33,13 @@ class RecipeIngredientAdapter(
     override fun onBindViewHolder(holder: RecipeIngredientViewHolder, position: Int) {
         val blogPost = recipeIngredientList[position]
         holder.ingredientItemTv.text = blogPost.name
-        holder.ingredientValueTv.text = blogPost.baseQuantValue.toString() + " oz"
+        var qty = ""
+        if (qtyMeasurementText.equals("oz")) {
+            qty = Constants.getOZToML(blogPost.baseQuantValue.toString())
+        } else {
+            qty = blogPost.baseQuantValue.toString()
+        }
+        holder.ingredientValueTv.text = qty + " $qtyMeasurementText"
     }
 
     override fun getItemCount(): Int {

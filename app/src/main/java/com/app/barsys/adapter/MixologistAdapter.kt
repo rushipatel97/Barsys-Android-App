@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.models.MixologistModel
 import com.bumptech.glide.Glide
@@ -40,7 +41,7 @@ class MixologistAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, MixologistActivity::class.java)
             intent.putExtra("mixologist", crowdFavorite)
-            mContext.startActivity(intent)
+            (mContext as HomeActivity).startActivityForResult(intent, 1111)
         }
     }
 

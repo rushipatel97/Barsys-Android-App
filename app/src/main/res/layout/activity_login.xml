@@ -48,7 +48,7 @@
                     android:layout_marginStart="20dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0.02"
-                    android:text="Login"
+                    android:text="Sign Up"
                     android:textColor="@color/white"
                     android:textSize="24sp" />
 
@@ -157,7 +157,7 @@
             </RelativeLayout>
 
             <TextView
-                android:id="@+id/next_tv"
+                android:id="@+id/nextTv"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:layout_below="@+id/enterValueLayout"

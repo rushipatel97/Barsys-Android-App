@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogPostModel
@@ -75,7 +76,7 @@ class CrowdFavoriteAdapter(
         holder.tryNowTv.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            mContext.startActivity(intent)
+            (mContext as HomeActivity).startActivityForResult(intent,1111)
         }
     }
 

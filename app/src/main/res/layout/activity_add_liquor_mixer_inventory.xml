@@ -75,7 +75,7 @@
         android:overScrollMode="never" />
 
     <ImageView
-        android:id="@+id/more_Iv"
+        android:id="@+id/moreIv"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:layout_alignParentBottom="true"

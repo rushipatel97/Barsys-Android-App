@@ -19,11 +19,13 @@ import com.app.barsys.database.MixersTable
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.Constants.getFinalLiquors
 import com.app.barsys.utils.Constants.getFinalMixers
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 
 class AddLiquorAndMixerActivity : AppCompatActivity() {
 
     private lateinit var backImg: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var searchEditText: EditText
     private lateinit var itemRecyclerview: RecyclerView
     val filterItemList = ArrayList<LiquorAndMixerItemModel>()
@@ -233,11 +235,47 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         backImg = findViewById(R.id.back_img)
         searchEditText = findViewById(R.id.searchEditText)
         itemRecyclerview = findViewById(R.id.item_recyclerview)
+        moreIv = findViewById(R.id.moreIv)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
         isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
 
         backImg.setOnClickListener {
             finish()
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.setCraftClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 1)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setCreateClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setExploreClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 3)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setMyBarClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 4)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setSearchClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 5)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+
+            customDialog.show()
         }
 
         searchEditText.addTextChangedListener(object : TextWatcher {

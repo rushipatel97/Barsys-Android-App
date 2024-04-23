@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorMixerInventoryActivity
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorInventoryAdapter
 import com.app.barsys.adapter.SelectedMixerInventoryAdapter
@@ -24,6 +25,7 @@ import com.app.barsys.database.UserInventoryMixerModel
 class MyBarFragment : Fragment() {
 
     private lateinit var likeImg: ImageView
+    private lateinit var userImg: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
@@ -50,7 +52,8 @@ class MyBarFragment : Fragment() {
     }
 
     private fun init(view: View) {
-        likeImg = view.findViewById(R.id.like_img)
+        likeImg = view.findViewById(R.id.likeImg)
+        userImg = view.findViewById(R.id.userImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
         myLiquorSelectRv = view.findViewById(R.id.myLiquorSelectRv)
@@ -76,6 +79,12 @@ class MyBarFragment : Fragment() {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
         }
+
+        userImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).callDrawerMethod()
+            }
+        }
     }
 
     @Deprecated("Deprecated in Java")
@@ -84,9 +93,18 @@ class MyBarFragment : Fragment() {
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             setAdapters()
         } else if (requestCode == 1111 && resultCode == Activity.RESULT_OK) {
-            setAdapters()
+            val tabPosition = data?.getIntExtra("tab", 0)
+            if (tabPosition == 0) {
+                setAdapters()
+            } else {
+                if (activity is HomeActivity) {
+                    (activity as HomeActivity).setTab(tabPosition!!)
+                }
+            }
+
         }
     }
+
     private fun setAdapters() {
         val userInventoryBaseModels: MutableList<UserInventoryBaseModel> = AppDatabase.getDatabase(
             requireActivity()

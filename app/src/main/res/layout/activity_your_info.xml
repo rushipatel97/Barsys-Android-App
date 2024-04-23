@@ -21,7 +21,7 @@
         android:layout_height="65dp">
 
         <ImageView
-            android:id="@+id/back_img"
+            android:id="@+id/backImg"
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:layout_centerVertical="true"
@@ -33,13 +33,13 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_toRightOf="@id/back_img"
             android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/backImg"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
-            android:text="Your Info"
+            android:text="Profile"
             android:textColor="@color/white"
             android:textSize="20sp" />
     </RelativeLayout>
@@ -60,9 +60,71 @@
             android:layout_marginEnd="15dp">
 
             <RelativeLayout
+                android:id="@+id/profile_layout"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="5dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/profilePictureIv"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/profile_round_bg"
+                    app:riv_corner_radius="100dp" />
+
+                <ImageView
+                    android:id="@+id/placerHolderIv"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/user_create"
+                    android:tint="@color/black" />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/selectImageCardView"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentBottom="true"
+                    app:cardBackgroundColor="@color/like_color"
+                    app:cardCornerRadius="100dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent">
+
+                        <ImageView
+                            android:layout_width="12dp"
+                            android:layout_height="12dp"
+                            android:layout_centerInParent="true"
+                            android:src="@drawable/camera" />
+                    </RelativeLayout>
+
+                </androidx.cardview.widget.CardView>
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/userNameTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/profile_layout"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:letterSpacing="0.01"
+                android:text="John Doe"
+                android:textColor="@color/white"
+                android:textSize="14sp" />
+
+            <RelativeLayout
                 android:id="@+id/firstNameLayout"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:visibility="gone"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/userNameTv"
+                android:layout_marginTop="10dp">
 
                 <TextView
                     android:id="@+id/textView2"
@@ -84,14 +146,14 @@
                         android:id="@+id/firstNameET"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
+                        android:alpha="0.95"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:imeOptions="actionNext"
                         android:importantForAutofill="no"
-                        android:inputType="text"
+                        android:inputType="textPersonName"
                         android:letterSpacing="0.01"
                         android:paddingBottom="15dp"
-                        android:alpha="0.95"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />
@@ -111,6 +173,7 @@
                 android:id="@+id/lastNameLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:visibility="gone"
                 android:layout_below="@id/firstNameLayout"
                 android:layout_marginTop="10dp">
 
@@ -134,14 +197,14 @@
                         android:id="@+id/lastNameET"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
+                        android:alpha="0.95"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:imeOptions="actionNext"
                         android:importantForAutofill="no"
-                        android:inputType="text"
+                        android:inputType="textPersonName"
                         android:letterSpacing="0.01"
                         android:paddingBottom="15dp"
-                        android:alpha="0.95"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />
@@ -162,7 +225,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/lastNameLayout"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="20dp">
 
                 <TextView
                     android:id="@+id/phoneNumberTv"
@@ -184,13 +247,13 @@
                         android:id="@+id/phoneNumberET"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
+                        android:alpha="0.5"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:imeOptions="actionNext"
                         android:importantForAutofill="no"
                         android:inputType="phone"
                         android:letterSpacing="0.01"
-                        android:alpha="0.5"
                         android:paddingBottom="15dp"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
@@ -228,6 +291,7 @@
                         android:id="@+id/emailET"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
+                        android:alpha="0.95"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:imeOptions="actionNext"
@@ -235,7 +299,6 @@
                         android:inputType="textEmailAddress"
                         android:letterSpacing="0.01"
                         android:paddingBottom="15dp"
-                        android:alpha="0.95"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
                         android:textSize="16sp" />
@@ -265,8 +328,8 @@
         android:background="@drawable/capsule_red_shape_fill_round_corner"
         android:fontFamily="@font/sf_pro_display_regular"
         android:gravity="center"
-        android:text="Save"
         android:letterSpacing="0.17"
+        android:text="Save"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

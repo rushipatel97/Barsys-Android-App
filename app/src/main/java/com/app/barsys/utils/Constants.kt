@@ -12,9 +12,6 @@ import android.os.Build
 import android.provider.Settings
 import android.view.View
 import android.widget.TextView
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
@@ -44,6 +41,9 @@ object Constants {
     const val userSessionId = "userSessionId"
     const val userName = "userName"
     const val emailAddress = "emailAddress"
+    const val userDisplayImage = "userDisplayImage"
+    const val phoneNumber = "phoneNumber"
+    const val userEmail = "userEmail"
     const val userType = "userType"
     const val userHardware = "userHardware"
     const val usermagentoStoreUserId = "usermagentoStoreUserId"
@@ -55,6 +55,7 @@ object Constants {
     const val metaDataDownloaded = "metaDataDownloaded"
     const val newDatabaseIntegrated = "newDatabaseIntegrated"
     const val introScreens = "introScreens"
+    const val isMlSelect = "isMlSelect"
     const val versionNumberShown = "versionNumber"
     const val followingRecipeIds = "followingRecipeIds"
     const val STORAGE_PERMISSION_CODE = 101
@@ -183,6 +184,7 @@ object Constants {
     const val GetMixologists = "getMixologists"
     const val GetMixologistsDrinks = "getMixologistsDrinks"
     const val GetDrinkDetail = "getDrinkDetail"
+    var currentInstance: Long = 0
 
     /*Alert Messages*/
     const val enterUserName = "Please enter username"
@@ -324,6 +326,13 @@ object Constants {
         }
 
     }
+    fun performListener(): Boolean {
+        if ((currentInstance + 500) > System.currentTimeMillis()) {
+            return true
+        }
+        currentInstance = System.currentTimeMillis()
+        return false
+    }
 
     fun showSettingsAlertDialog(context: Context, packageName: String) {
         val builder = AlertDialog.Builder(context, R.style.CustomAlertDialogStyle)
@@ -348,5 +357,17 @@ object Constants {
         intent.data = uri
         context.startActivity(intent)
     }
+    fun getOZToML(quantity: String?): String {
+        if (quantity == null) {
+            return "0"
+        }
+        var quantity = quantity.replace(",", ".")
+        if (quantity.trim().equals("", ignoreCase = true)) {
+            return "0"
+        }
+        val f = quantity.toFloat() * 29.5735f
+        return String.format("%.2f", f)
+    }
+
 
 }

@@ -34,7 +34,7 @@
                     android:src="@drawable/barsys_icon_explore" />
 
                 <ImageView
-                    android:id="@+id/user_img"
+                    android:id="@+id/userImg"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_alignParentEnd="true"

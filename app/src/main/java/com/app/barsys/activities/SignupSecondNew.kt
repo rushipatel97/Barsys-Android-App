@@ -11,6 +11,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.SignUpApiCall
 import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
@@ -26,13 +27,16 @@ class SignupSecondNew : BaseActivity(), ResponseInterface {
         setContentView(R.layout.activity_signup_second_new)
 
         val backImageView: ImageView = findViewById(R.id.back_btn)
-        nextTv = findViewById(R.id.next_tv)
+        nextTv = findViewById(R.id.nextTv)
         passwordEditText = findViewById(R.id.passwordEditText)
         confirmPasswordEditText = findViewById(R.id.confirmPasswordEditText)
 
         backImageView.setOnClickListener { finish() }
 
         nextTv.setOnClickListener {
+            if (Constants.performListener()) {
+                return@setOnClickListener
+            }
             val passwordEditTextStr = passwordEditText.text.toString()
             val confirmPasswordEditTextStr = confirmPasswordEditText.text.toString()
 
@@ -48,6 +52,10 @@ class SignupSecondNew : BaseActivity(), ResponseInterface {
 
             if (confirmPasswordEditTextStr != passwordEditTextStr) {
                 Commons.showMessage(this, "Passwords do not match")
+                return@setOnClickListener
+            }
+            if (confirmPasswordEditTextStr.length < 6 || passwordEditTextStr.length < 6) {
+                Commons.showMessage(this, "The passwords must be at least 6 characters.")
                 return@setOnClickListener
             }
 

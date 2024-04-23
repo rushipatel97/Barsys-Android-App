@@ -9,6 +9,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.PlayListsTable
 
@@ -38,7 +39,7 @@ class ExploreRecipeAdapter(
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", crowdFavorite.playListId)
             intent.putExtra("isFromMyMixList", false)
-            mContext.startActivity(intent)
+            (mContext as HomeActivity).startActivityForResult(intent,1111)
         }
     }
 

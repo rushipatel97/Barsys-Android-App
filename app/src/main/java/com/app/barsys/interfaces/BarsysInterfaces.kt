@@ -3,6 +3,7 @@ package com.app.barsys.interfaces
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.UserModel
+import com.app.barsys.models.UserModelUpdate
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
 import retrofit2.Call
@@ -29,6 +30,13 @@ interface BarsysInterfaces {
     fun serviceCall(
         @Url url: String,
         @Body objects: Any,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun serviceCall(
+        @Url url: String,
+        @Body userModel: UserModelUpdate,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
 

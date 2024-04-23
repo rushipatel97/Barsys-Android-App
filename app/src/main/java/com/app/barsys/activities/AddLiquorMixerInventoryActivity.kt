@@ -15,15 +15,20 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
+import com.app.barsys.utils.MoreOptionMixListCustomDialog
 import com.google.gson.JsonElement
 
 class AddLiquorMixerInventoryActivity : BaseActivity(),
     AddLiquorMixerInventoryAdapter.AdapterCallback, ResponseInterface {
 
     private lateinit var backImg: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var searchEdt: EditText
     private lateinit var itemRecyclerview: RecyclerView
     private var isLiquorInventorySelect = true
@@ -32,6 +37,7 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_liquor_mixer_inventory)
         init()
+
         setData(false, "")
     }
 
@@ -113,11 +119,47 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
     private fun init() {
         backImg = findViewById(R.id.back_img)
         searchEdt = findViewById(R.id.searchEdt)
+        moreIv = findViewById(R.id.moreIv)
         itemRecyclerview = findViewById(R.id.item_recyclerview)
         isLiquorInventorySelect = intent.getBooleanExtra("isLiquorSelect", true)
 
         backImg.setOnClickListener {
             finish()
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.setCraftClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 1)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setCreateClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setExploreClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 3)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setMyBarClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 4)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setSearchClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 5)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+
+            customDialog.show()
         }
 
         searchEdt.addTextChangedListener(object : TextWatcher {
@@ -153,7 +195,7 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
                 val count = AppDatabase.getDatabase(this)!!.userInventoryMixerDao()
                     .getCount(inventoryMixerModel.id)
                 if (count > 0) {
-                    showToast("Mixer Ingredient Updated")
+                    showToast("Mixer Already In List")
                     AppDatabase.getDatabase(this)!!.userInventoryMixerDao()
                         .update(inventoryMixerModel)
                 } else {
@@ -167,7 +209,7 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
                 val count = AppDatabase.getDatabase(this)!!.userInventoryBaseDao()
                     .getCount(userInventoryBaseModel.id)
                 if (count > 0) {
-                    showToast("Liquor Ingredient Updated")
+                    showToast("Liquor Already In List")
                     AppDatabase.getDatabase(this)!!.userInventoryBaseDao()
                         .update(userInventoryBaseModel)
                 } else {
@@ -176,7 +218,8 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
                         .insert(userInventoryBaseModel)
                 }
             }
-            setResult(RESULT_OK)
+            val intent=Intent()
+            setResult(RESULT_OK,intent)
             finish()
         }
     }

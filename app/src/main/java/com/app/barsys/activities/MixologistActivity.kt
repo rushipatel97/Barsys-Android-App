@@ -17,12 +17,14 @@ import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
 
 class MixologistActivity : BaseActivity(), ResponseInterface {
 
     private lateinit var backImg: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var profileImg: ImageView
     private lateinit var aboutTv: TextView
     private lateinit var cocktailsTv: TextView
@@ -30,7 +32,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
     private lateinit var imageViewPager: ImageView
     private lateinit var titleTv: TextView
     private var mixologist: MixologistModel? = null
-    private lateinit var cocktailFragment : CocktailsMixoLogistFragment
+    private lateinit var cocktailFragment: CocktailsMixoLogistFragment
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,6 +45,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
         profileImg = findViewById(R.id.profileImg)
         backImg = findViewById(R.id.backImg)
         aboutTv = findViewById(R.id.aboutTv)
+        moreIv = findViewById(R.id.moreIv)
         cocktailsTv = findViewById(R.id.cocktailsTv)
         mixologistViewPager = findViewById(R.id.mixologistViewPager)
         imageViewPager = findViewById(R.id.imageViewPager)
@@ -68,7 +71,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
 
         mixologist = intent.getParcelableExtra("mixologist")
 
-        if (mixologist == null){
+        if (mixologist == null) {
             finish()
             return
         }
@@ -104,6 +107,41 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             }
             val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
             startActivity(browserIntent)
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.setCraftClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 1)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setCreateClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setExploreClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 3)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setMyBarClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 4)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setSearchClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 5)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+
+            customDialog.show()
         }
     }
 
@@ -172,7 +210,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             val recipeModels: java.util.ArrayList<UserRecipeModel> =
                 UserRecipeModel().getAllUserRecipe(jsonElement!!)
 
-            if(cocktailFragment.isAdded){
+            if (cocktailFragment.isAdded) {
                 cocktailFragment.setAdapter(recipeModels)
             }
         }

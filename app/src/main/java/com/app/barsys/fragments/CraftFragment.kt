@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.database.AppDatabase
@@ -24,6 +25,7 @@ class CraftFragment : Fragment() {
 
     private var isLike = false
     private lateinit var likeImg: ImageView
+    private lateinit var userImg: ImageView
     private lateinit var readyToPourRv: RecyclerView
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
@@ -47,11 +49,17 @@ class CraftFragment : Fragment() {
     }
 
     private fun init(view: View) {
-        likeImg = view.findViewById(R.id.like_img)
+        likeImg = view.findViewById(R.id.likeImg)
+        userImg = view.findViewById(R.id.userImg)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
+        }
+        userImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).callDrawerMethod()
+            }
         }
     }
 

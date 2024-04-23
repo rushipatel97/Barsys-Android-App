@@ -14,13 +14,11 @@ import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.CreateEditMixListActivity
 import com.app.barsys.activities.MixListDetailsActivity
-import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.Constants.DeleteUserPlaylist
-import com.app.barsys.utils.MoreOptionCustomDialog
+import com.app.barsys.utils.MoreOptionMixListCustomDialog
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -66,7 +64,7 @@ class MyMixListAdapter(
             (mContext as AllMixListActivity).startActivityForResult(intent,222)
         }
         holder.moreOptionIv.setOnClickListener {
-            val customDialog = MoreOptionCustomDialog(mContext, holder.moreOptionIv)
+            val customDialog = MoreOptionMixListCustomDialog(mContext, holder.moreOptionIv)
             customDialog.setEditClickListener {
                 val userPlayList =
                     AppDatabase.getDatabase(mContext)?.userPlaylistDao()?.getAllRecipe(

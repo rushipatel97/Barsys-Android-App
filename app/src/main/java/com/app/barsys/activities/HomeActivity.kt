@@ -1,8 +1,12 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.app.Dialog
+import android.content.ActivityNotFoundException
+import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -12,6 +16,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
+import androidx.compose.ui.unit.Constraints
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -62,6 +68,8 @@ import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.dismissCustomProgress
+import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.GarnishApiCall
 import com.app.barsys.utils.Constants.GetBlogs
 import com.app.barsys.utils.Constants.GetExploreVideos
@@ -81,10 +89,13 @@ import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
+import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.gson.JsonElement
+import com.makeramen.roundedimageview.RoundedImageView
 
-class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener, ProgressListener, ConnectionListener {
+class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
+    ProgressListener, ConnectionListener {
 
     private lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
@@ -127,36 +138,36 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setTab(3)
             }
         } else {
-             if(AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0){
-                 setViewPager()
-                 setTab(3)
-             }else{
-                 if (!isDestroyed) {
-                     fileProgressDialog = Config.customProgressBar(this)
-                 }
+            if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
+                setViewPager()
+                setTab(3)
+            } else {
+                if (!isDestroyed) {
+                    fileProgressDialog = Config.customProgressBar(this)
+                }
 
-                 isFromOpen = true
-                 versionCount = 17
+                isFromOpen = true
+                versionCount = 17
 
-                 getExploreVideos(this, GetExploreVideos)
-                 getBlogs(this, GetBlogs)
-                 getRecipeApicall(this, RecipeApiCall)
-                 getAllplaylist(this, PlayListApiCall)
-                 getMixologists(this, UserMixlogists)
-                 brandApicall(this, IngredientsBrandCall)
-                 getIngredientsApicall(this, IngredientsApiCall)
-                 getIngredientMixerApicall(this, IngredientMixerApiCall)
-                 searchMapping(this, SearchMappingApiCall)
-                 garnishApicall(this, GarnishApiCall)
-                 glassApicall(this, GlassApiCall)
-                 iceApicall(this, IceApiCall)
-                 getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
-                 getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
-                 getUserPlaylist(this, GetUserPlaylist)
-                 getUserPlaylistMapping(this, GetUserPlaylistMapping)
-                 getUserFavourite(this, GetUserFavoritesApiCall)
-                 setTab(3)
-             }
+                getExploreVideos(this, GetExploreVideos)
+                getBlogs(this, GetBlogs)
+                getRecipeApicall(this, RecipeApiCall)
+                getAllplaylist(this, PlayListApiCall)
+                getMixologists(this, UserMixlogists)
+                brandApicall(this, IngredientsBrandCall)
+                getIngredientsApicall(this, IngredientsApiCall)
+                getIngredientMixerApicall(this, IngredientMixerApiCall)
+                searchMapping(this, SearchMappingApiCall)
+                garnishApicall(this, GarnishApiCall)
+                glassApicall(this, GlassApiCall)
+                iceApicall(this, IceApiCall)
+                getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
+                getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
+                getUserPlaylist(this, GetUserPlaylist)
+                getUserPlaylistMapping(this, GetUserPlaylistMapping)
+                getUserFavourite(this, GetUserFavoritesApiCall)
+                setTab(3)
+            }
         }
     }
 
@@ -220,7 +231,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val helpTv = findViewById<TextView>(R.id.helpTv)
         val privacyTv = findViewById<TextView>(R.id.privacyTv)
         val settingsTv = findViewById<TextView>(R.id.settingsTv)
-        val systemResetTv = findViewById<TextView>(R.id.systemResetTv)
+        var systemResetTv = findViewById<TextView>(R.id.systemResetTv)
         val helpDetailsLayout = findViewById<RelativeLayout>(R.id.helpDetailsLayout)
         val helpLayout = findViewById<RelativeLayout>(R.id.help_layout)
         val settingsDetailsLayout = findViewById<RelativeLayout>(R.id.settingsDetailsLayout)
@@ -236,6 +247,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val userNameLayout = findViewById<RelativeLayout>(R.id.userNameLayout)
         val storeLayout = findViewById<LinearLayout>(R.id.store_layout)
         val logoutTv = findViewById<TextView>(R.id.logoutTv)
+        val userNameTv = findViewById<TextView>(R.id.userNameTv)
+        val profileImg = findViewById<RoundedImageView>(R.id.profileImg)
+
 
         closeImg = findViewById(R.id.close_img)
         deviceIcon = findViewById(R.id.deviceIcon)
@@ -261,6 +275,24 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             openDialog()
         }
 
+        userNameTv.text = getPrefString(Constants.userName)
+        var imageString = getPrefString(Constants.userDisplayImage)
+        Glide.with(this).load(imageString)
+            .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+
+        systemResetTv.setOnClickListener {
+            val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+            builder.setMessage("Are you sure you want to reset system?")
+                .setCancelable(false)
+                .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
+                    dialog.cancel()
+
+                }
+                .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
+            val alert = builder.create()
+            alert.show()
+        }
+
         logoutTv.setOnClickListener {
             logout()
         }
@@ -273,21 +305,24 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         yourProfileTv.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
-            val intent = Intent(this, ProfileActivity::class.java)
+            val intent = Intent(this, YourInfoActivity::class.java)
             startActivity(intent)
         }
 
         userNameLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
-            val intent = Intent(this, ProfileActivity::class.java)
+            val intent = Intent(this, YourInfoActivity::class.java)
             startActivity(intent)
         }
 
         deviceLayout.setOnClickListener {
             if (deviceInfoTv.visibility == View.GONE) {
-                bluetoothIv.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                rightArrowDevice.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                bluetoothIv.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                deviceIcon.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
+                rightArrowDevice.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 rightArrowDevice.rotation = 90f
                 deviceTv.setTextColor(resources.getColor(R.color.like_color))
                 deviceInfoTv.visibility = View.VISIBLE
@@ -297,9 +332,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 deviceInfoTv.visibility = View.GONE
                 deviceIcon.visibility = View.GONE
                 systemResetTv.visibility = View.GONE
-                bluetoothIv.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                bluetoothIv.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
                 deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
-                rightArrowDevice.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowDevice.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
                 rightArrowDevice.rotation = 0f
                 deviceTv.setTextColor(resources.getColor(R.color.white))
             }
@@ -479,7 +516,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         viewPager.setCurrentItem(0, false)
     }
 
-    private fun setTab(whichTab: Int) {
+    fun setTab(whichTab: Int) {
         imageView1.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.home_img, null
@@ -502,7 +539,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         )
         imageView5.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources, R.drawable.more_img, null
+                resources, R.drawable.search_img2, null
             )
         )
         tabTextView1.setTextColor(resources.getColor(R.color.white))
@@ -571,7 +608,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 viewPager.setCurrentItem(4, false)
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
-                        resources, R.drawable.more_img, null
+                        resources, R.drawable.search_img2, null
                     )
                 )
                 imageView5.imageTintList =
@@ -802,5 +839,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onProgress(progress: Int, text: String) {
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1111 && resultCode == Activity.RESULT_OK) {
+            val tabPosition = data?.getIntExtra("tab", 0)
+            if (tabPosition != 0) {
+                setTab(tabPosition!!)
+            }
+        }
     }
 }

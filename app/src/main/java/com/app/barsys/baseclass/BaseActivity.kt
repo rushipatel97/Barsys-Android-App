@@ -131,6 +131,9 @@ import com.app.barsys.utils.Constants.clientId
 import com.app.barsys.utils.Constants.emailAddress
 import com.app.barsys.utils.Constants.introScreens
 import com.app.barsys.utils.Constants.noInternet
+import com.app.barsys.utils.Constants.phoneNumber
+import com.app.barsys.utils.Constants.userDisplayImage
+import com.app.barsys.utils.Constants.userEmail
 import com.app.barsys.utils.Constants.userHardware
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.Constants.userName
@@ -535,6 +538,12 @@ open class BaseActivity : AppCompatActivity() {
             "user/curated/playlist/mapping", accessToken!!
         )
         callService(call, tag!!, context!!)
+    }
+    fun updateUser(context: Context, userModelUpdate: UserModelUpdate, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.serviceCall("user/updateuser", userModelUpdate, accessToken!!)
+        callService(call, tag, context)
     }
 
     open fun getUserFavourite(context: Context?, tag: String?) {
@@ -1474,12 +1483,17 @@ open class BaseActivity : AppCompatActivity() {
                     val usertype = getJsonInt(user, "usertype")
                     val hasHardware = getJsonInt(user, "hasHardware")
                     val magentoStoreUserId = getJsonInt(user, "magentoStoreUserId")
+                    val userImage = getJsonString(user, "userDisplayImage")
+
                     setPrefInt(userId, id)
                     setPrefString(userName, username)
                     setPrefString(emailAddress, email)
                     setPrefInt(userType, usertype)
                     setPrefInt(userHardware, hasHardware)
                     setPrefInt(usermagentoStoreUserId, magentoStoreUserId)
+                    setPrefString(userDisplayImage, userImage)
+                    setPrefString(phoneNumber, phone_number)
+                    setPrefString(userEmail, email)
                     updateDeviceToken(this, "accessTokenUpdate")
                     if (phone_number.equals("", ignoreCase = true) || dateOfBirth == 0L) {
                         if (dateOfBirth == 0L) {
@@ -1536,10 +1550,13 @@ open class BaseActivity : AppCompatActivity() {
                     val magentoStoreUserId: Int = getJsonInt(user, "magentoStoreUserId")
                     val phone_number = getJsonString(user, "phone_number")
                     val dateOfBirth: Long = getJsonLong(user, "dateOfBirth")
+                    val userImage = getJsonString(user, "userDisplayImage")
 
                     setPrefInt(userId, id)
                     setPrefString(userName, username)
-                    setPrefString(emailAddress, email)
+                    setPrefString(userDisplayImage, userImage)
+                    setPrefString(phoneNumber, phone_number)
+                    setPrefString(userEmail, email)
                     setPrefInt(userType, usertype)
                     setPrefInt(userHardware, hasHardware)
                     setPrefInt(usermagentoStoreUserId, magentoStoreUserId)

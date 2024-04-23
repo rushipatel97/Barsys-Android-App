@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -13,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
@@ -23,6 +25,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
     private lateinit var mixerButtonTv: TextView
     private lateinit var selectionTextTv: TextView
     private lateinit var itemCountTv: TextView
+    private lateinit var userImg: ImageView
     private lateinit var addItemLayout: RelativeLayout
     private lateinit var singleItemSelectRv: RecyclerView
     lateinit var bottomViewRelativeLayout: RelativeLayout
@@ -75,6 +78,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
         itemCountTv = view.findViewById(R.id.itemCountTv)
         singleItemSelectRv = view.findViewById(R.id.singleItemSelectRv)
         bottomViewRelativeLayout = view.findViewById(R.id.bottomViewRelativeLayout)
+        userImg = view.findViewById(R.id.userImg)
 
         liqourButtonTv.setOnClickListener {
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
@@ -98,6 +102,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
             val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
             intent.putExtra("isLiquorSelect", isLiquorSelect)
             startActivityForResult(intent, 111)
+        }
+        userImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).callDrawerMethod()
+            }
         }
 
         bottomViewRelativeLayout.setOnTouchListener { view, motionEvent ->
@@ -129,37 +138,45 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             isLiquorSelect == data?.getSerializableExtra("isLiquorSelect")
-            var item: LiquorAndMixerItemModel =
-                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
-            if (isLiquorSelect) {
-                liquorItemList.add(
-                    LiquorAndMixerItemModel(
-                        item.title,
-                        "",
-                        false,
-                        "",
-                        item.qty,
-                        item.id,
-                        item.brandId,
-                        item.isCustom
-                    )
-                )
-                setLiquorData()
+            val tabPosition = data?.getIntExtra("tab", 0)
+            if (tabPosition != 0) {
+                if (activity is HomeActivity) {
+                    (activity as HomeActivity).setTab(tabPosition!!)
+                }
             } else {
-                mixerItemList.add(
-                    LiquorAndMixerItemModel(
-                        item.title,
-                        "",
-                        false,
-                        "",
-                        item.qty,
-                        item.id,
-                        item.brandId,
-                        item.isCustom
+                var item: LiquorAndMixerItemModel =
+                    data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                if (isLiquorSelect) {
+                    liquorItemList.add(
+                        LiquorAndMixerItemModel(
+                            item.title,
+                            "",
+                            false,
+                            "",
+                            item.qty,
+                            item.id,
+                            item.brandId,
+                            item.isCustom
+                        )
                     )
-                )
-                setMixerData()
+                    setLiquorData()
+                } else {
+                    mixerItemList.add(
+                        LiquorAndMixerItemModel(
+                            item.title,
+                            "",
+                            false,
+                            "",
+                            item.qty,
+                            item.id,
+                            item.brandId,
+                            item.isCustom
+                        )
+                    )
+                    setMixerData()
+                }
             }
+
         }
     }
 
@@ -170,12 +187,21 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
         }
     }
 
-    override fun setQuantity(position: Int, qty: Double) {
-        if (isLiquorSelect) {
-            liquorItemList[position].qty = qty
+    override fun setQuantity(position: Int, qty: Double, isRemoved: Boolean) {
+        if (isRemoved) {
+            if (isLiquorSelect) {
+                itemCountTv.text = "(" + liquorItemList.size + ")"
+            } else {
+                itemCountTv.text = "(" + mixerItemList.size + ")"
+            }
         } else {
-            mixerItemList[position].qty = qty
+            if (isLiquorSelect) {
+                liquorItemList[position].qty = qty
+            } else {
+                mixerItemList[position].qty = qty
+            }
         }
+
     }
 
     override fun onPause() {

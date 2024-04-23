@@ -167,7 +167,8 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                     val intent = Intent(this, SignupActivityNew::class.java)
                     intent.putExtra("userModel", userModel)
                     startActivity(intent)
-                    finishAffinity()
+                    finish()
+                    //finishAffinity()
                 }
             } else {
                 showToast("Please enter valid otp");

@@ -17,6 +17,8 @@ import java.lang.reflect.Type
 class SelectQuantityActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
+    private lateinit var removeQtyIv: ImageView
+    private lateinit var addQtyIv: ImageView
     private lateinit var mlTv: TextView
     private lateinit var ozTv: TextView
     private lateinit var itemNameTv: TextView
@@ -28,7 +30,9 @@ class SelectQuantityActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_select_quantity)
 
-        backImg = findViewById(R.id.back_img)
+        backImg = findViewById(R.id.backImg)
+        removeQtyIv = findViewById(R.id.removeQtyIv)
+        addQtyIv = findViewById(R.id.addQtyIv)
         mlTv = findViewById(R.id.mlTv)
         ozTv = findViewById(R.id.ozTv)
         itemNameTv = findViewById(R.id.itemNameTv)
@@ -42,6 +46,30 @@ class SelectQuantityActivity : BaseActivity() {
 
         backImg.setOnClickListener {
             finish()
+        }
+        addQtyIv.setOnClickListener {
+            var qty = 0
+            if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                qty = enterQtyEdt.text.toString().toInt()
+            }
+
+            if (isMlSelect && qty < 270) {
+                qty += 1
+            } else if (!isMlSelect && qty < 34) {
+                qty += 1
+            }
+
+            enterQtyEdt.setText(qty.toString())
+
+        }
+        removeQtyIv.setOnClickListener {
+            if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                var qty = enterQtyEdt.text.toString().toInt()
+                if (qty > 0) {
+                    qty--
+                    enterQtyEdt.setText(qty.toString())
+                }
+            }
         }
 
         addTv.setOnClickListener {

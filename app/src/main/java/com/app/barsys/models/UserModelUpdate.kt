@@ -34,6 +34,7 @@ class UserModelUpdate : Parcelable {
         this.dateOfBirth = dateOfBirth
     }
 
+
     constructor()
 
     private fun decodeJson(jsonObject: JsonObject) {
@@ -122,6 +123,13 @@ class UserModelUpdate : Parcelable {
         instagram_profile_url = `in`.readString()
         termsAccepted = `in`.readString()
         countrating = `in`.readDouble()
+    }
+
+    constructor(username: String?, email: String?, phone_number: String?, displayImage: String?) {
+        this.username = username
+        this.email = email
+        this.phone_number = phone_number
+        this.userDisplayImage = displayImage
     }
 
     fun getUser(jsonElement: JsonElement): UserModelUpdate? {

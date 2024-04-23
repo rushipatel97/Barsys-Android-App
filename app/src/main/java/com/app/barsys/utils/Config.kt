@@ -199,6 +199,9 @@ class Config {
         fun getPrefBoolean(key: String?): Boolean {
             return AppPreferences.instance.pref!!.getBoolean(key, false)
         }
+        fun getPrefBooleanDefTrue(key: String?): Boolean {
+            return AppPreferences.instance.pref!!.getBoolean(key, true)
+        }
 
         fun getEditText(quantity: String?): String {
             var quantity = quantity ?: return "0"

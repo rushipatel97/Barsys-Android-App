@@ -173,7 +173,7 @@ class ExploreFragment : Fragment() {
         layout5 = view.findViewById(R.id.layout5) // Products
         layout6 = view.findViewById(R.id.layout6) // Bars
         likeImg = view.findViewById(R.id.like_img)
-        profileImg = view.findViewById(R.id.profile_img)
+        profileImg = view.findViewById(R.id.profileImg)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionLayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionLayoutThree = layout3.findViewById(R.id.optionlayout)
@@ -333,6 +333,16 @@ class ExploreFragment : Fragment() {
             videoCarouselAdapter!!.pauseVideo(lastPosition)
         }
 
+    }
+
+    override fun onPause() {
+        super.onPause()
+        pauseVideo()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        playAgainVideo()
     }
 
     private fun setCrowdFavorites() {

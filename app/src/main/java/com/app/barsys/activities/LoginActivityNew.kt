@@ -16,6 +16,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.GoogleApiCall
 import com.app.barsys.utils.Constants.LoginApiCall
 import com.app.barsys.utils.Constants.clientId
+import com.app.barsys.utils.Constants.performListener
 import com.google.android.gms.auth.api.signin.GoogleSignIn
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.android.gms.auth.api.signin.GoogleSignInClient
@@ -41,7 +42,7 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
         setContentView(R.layout.activity_login_new)
 
         bottomLayout = findViewById(R.id.bottomLayout)
-        nextTv = findViewById(R.id.next_tv)
+        nextTv = findViewById(R.id.nextTv)
         emailEditText = findViewById(R.id.emailEditText)
         passwordEditText = findViewById(R.id.passwordEditText)
         backBtn = findViewById(R.id.back_btn)
@@ -57,6 +58,9 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
         }
 
         nextTv.setOnClickListener {
+            if (performListener()) {
+                return@setOnClickListener
+            }
             val phoneString = emailEditText.text.toString()
             val passwordEditTextStr = passwordEditText.text.toString()
 

@@ -17,11 +17,13 @@ import com.app.barsys.fragments.MyMixListFragment
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 
 class MixListDetailsActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var editIv: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var mixListDetailsRv: RecyclerView
     var playListId = 0
@@ -85,6 +87,7 @@ class MixListDetailsActivity : BaseActivity() {
         titleTv = findViewById(R.id.titleTv)
         mixListDetailsRv = findViewById(R.id.mixListDetailsRv)
         editIv = findViewById(R.id.editIv)
+        moreIv = findViewById(R.id.moreIv)
 
         backImg.setOnClickListener {
             finish()
@@ -109,6 +112,41 @@ class MixListDetailsActivity : BaseActivity() {
             intent.putExtra("mixListName", titleTv.text.toString())
             intent.putExtra("categoryPlayListsTable", categoryPlayListsTable)
             startActivityForResult(intent, 222)
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.setCraftClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 1)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setCreateClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setExploreClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 3)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setMyBarClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 4)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setSearchClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 5)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+
+            customDialog.show()
         }
     }
 

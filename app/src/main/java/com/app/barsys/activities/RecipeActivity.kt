@@ -21,18 +21,20 @@ import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
     private lateinit var backImg: ImageView
+    private lateinit var moreImg: ImageView
     private lateinit var likeImg: ImageView
     private lateinit var craftTv: TextView
     private lateinit var aboutTv: TextView
     private lateinit var recipeTv: TextView
     private lateinit var recipeViewPager: ViewPager
     private var isLike = false
-    private lateinit var recipeModel : RecipeModel
+    private lateinit var recipeModel: RecipeModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +62,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         aboutTv = findViewById(R.id.aboutTv)
         recipeTv = findViewById(R.id.recipeTv)
         craftTv = findViewById(R.id.craftTv)
+        moreImg = findViewById(R.id.moreImg)
         recipeViewPager = findViewById(R.id.recipeViewPager)
 
         backImg.setOnClickListener {
@@ -109,6 +112,41 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             drinkByTextView.text = tags
         } else {
             drinkByTextView.visibility = View.GONE
+        }
+        moreImg.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreImg)
+            customDialog.setCraftClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 1)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setCreateClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setExploreClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 3)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setMyBarClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 4)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+            customDialog.setSearchClickListener {
+                val intent = Intent()
+                intent.putExtra("tab", 5)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+
+            customDialog.show()
         }
     }
 

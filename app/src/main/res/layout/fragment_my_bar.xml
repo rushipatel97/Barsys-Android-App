@@ -27,18 +27,18 @@
             android:src="@drawable/barsys_icon_explore" />
 
         <ImageView
-            android:id="@+id/like_img"
+            android:id="@+id/likeImg"
             android:layout_width="24dp"
             android:layout_height="21dp"
             android:layout_centerVertical="true"
             android:layout_marginEnd="15dp"
-            android:layout_toStartOf="@+id/user_img"
+            android:layout_toStartOf="@+id/userImg"
             android:contentDescription="@string/app_name"
             android:src="@drawable/heart_create" />
 
 
         <ImageView
-            android:id="@+id/user_img"
+            android:id="@+id/userImg"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_alignParentEnd="true"

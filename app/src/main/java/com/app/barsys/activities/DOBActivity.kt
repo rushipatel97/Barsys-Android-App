@@ -102,7 +102,7 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
                 return@setOnClickListener
             }
 
-            if (getAge(date) < 25) {
+            if (!isMoreThan25YearsApart(date)) {
                 val intent = Intent(this, DobFailActivity::class.java)
                 startActivity(intent)
                 return@setOnClickListener
@@ -118,6 +118,7 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
             startActivity(intent)
         }
     }
+
     private fun getAge(dobString: String): Int {
         var date: Date? = null
         val sdf = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
@@ -141,28 +142,47 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
         return age
     }
 
+    fun isMoreThan25YearsApart(dateString: String): Boolean {
+        val dateFormat = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault())
+        val currentDate = Calendar.getInstance().time
+        val parsedDate = dateFormat.parse(dateString)
+
+        if (parsedDate == null) {
+            return false
+        }
+
+        val calendarCurrent = Calendar.getInstance()
+        val calendarParsed = Calendar.getInstance()
+        calendarCurrent.time = currentDate
+        calendarParsed.time = parsedDate
+
+        val yearDifference = calendarCurrent.get(Calendar.YEAR) - calendarParsed.get(Calendar.YEAR)
+
+        return if (yearDifference > 25) {
+            true
+        } else if (yearDifference == 25) {
+            calendarCurrent.add(Calendar.YEAR, -25)
+            calendarCurrent.timeInMillis > calendarParsed.timeInMillis
+        } else {
+            false
+        }
+    }
+
+
+
+
     private fun textWatcher(
         editText: EditTextBackEvent,
         nextEditText: EditTextBackEvent,
         previousEditText: EditTextBackEvent
     ) {
-        editText.setOnEditTextImeBackListener(this)
-        editText.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) {
-                bottomLayout.minimumHeight = Commons().dpToPx(370, this)
-                bottomLayout.requestLayout()
-            } else {
-                bottomLayout.minimumHeight = Commons().dpToPx(270, this)
-                bottomLayout.requestLayout()
-            }
-        }
         editText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                if (s.length == 1) {
+                if (count > 0) {
                     nextEditText.requestFocus()
                 } else {
-                    previousEditText.requestFocus()
+                    //  previousEditText.requestFocus()
                 }
             }
 

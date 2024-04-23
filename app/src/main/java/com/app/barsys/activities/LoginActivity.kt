@@ -17,6 +17,7 @@ import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
 import com.app.barsys.utils.Config.Companion.hideKeyboard
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -45,7 +46,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
 
         bottomLayout = findViewById(R.id.bottomLayout)
-        nextTv = findViewById(R.id.next_tv)
+        nextTv = findViewById(R.id.nextTv)
         phoneEditText = findViewById(R.id.phoneEditText)
         codeTextView = findViewById(R.id.codeTextView)
         flagImageView = findViewById(R.id.flagImageView)
@@ -54,6 +55,9 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         backBtn.setOnClickListener { finish() }
 
         nextTv.setOnClickListener {
+            if (Constants.performListener()) {
+                return@setOnClickListener
+            }
             phoneString = phoneEditText.text.toString()
             if (phoneString.isNotEmpty()) {
                 if (isMobileNumber(phoneString)) {

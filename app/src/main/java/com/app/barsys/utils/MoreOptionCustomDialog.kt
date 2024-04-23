@@ -1,6 +1,5 @@
 package com.app.barsys.utils
 
-import android.app.AlertDialog
 import android.app.Dialog
 import android.content.Context
 import android.os.Bundle
@@ -8,33 +7,60 @@ import android.view.Gravity
 import android.view.Window
 import android.view.WindowManager
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
 
 class MoreOptionCustomDialog(context: Context, private val anchorView: ImageView) :
     Dialog(context) {
 
-    private var editTextView: TextView? = null
-    private var deleteTextView: TextView? = null
+    private var craftLayout: LinearLayout? = null
+    private var createLayout: LinearLayout? = null
+    private var exploreLayout: LinearLayout? = null
+    private var myBarLayout: LinearLayout? = null
+    private var searchLayout: LinearLayout? = null
+    private var closeIv: ImageView? = null
 
-    private var editClickListener: (() -> Unit)? = null
-    private var deleteClickListener: (() -> Unit)? = null
+    private var craftClickListener: (() -> Unit)? = null
+    private var createClickListener: (() -> Unit)? = null
+    private var exploreClickListener: (() -> Unit)? = null
+    private var myBarClickListener: (() -> Unit)? = null
+    private var searchClickListener: (() -> Unit)? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         setContentView(R.layout.dialog_more_option)
         window?.setBackgroundDrawableResource(android.R.color.transparent)
-        editTextView = findViewById(R.id.editTextView)
-        deleteTextView = findViewById(R.id.deleteTextView)
+        craftLayout = findViewById(R.id.craftLayout)
+        createLayout = findViewById(R.id.createLayout)
+        exploreLayout = findViewById(R.id.exploreLayout)
+        myBarLayout = findViewById(R.id.myBarLayout)
+        searchLayout = findViewById(R.id.searchLayout)
+        closeIv = findViewById(R.id.closeIv)
 
-        editTextView?.setOnClickListener {
-            editClickListener?.invoke()
+        craftLayout?.setOnClickListener {
+            craftClickListener?.invoke()
             dismiss()
         }
 
-        deleteTextView?.setOnClickListener {
-            deleteClickListener?.invoke()
+        createLayout?.setOnClickListener {
+            createClickListener?.invoke()
+            dismiss()
+        }
+        exploreLayout?.setOnClickListener {
+            exploreClickListener?.invoke()
+            dismiss()
+        }
+        myBarLayout?.setOnClickListener {
+            myBarClickListener?.invoke()
+            dismiss()
+        }
+        searchLayout?.setOnClickListener {
+            searchClickListener?.invoke()
+            dismiss()
+        }
+        closeIv?.setOnClickListener {
             dismiss()
         }
 
@@ -47,18 +73,30 @@ class MoreOptionCustomDialog(context: Context, private val anchorView: ImageView
         // Set dialog position relative to anchorView
         val windowParams = window?.attributes
         windowParams?.width = WindowManager.LayoutParams.WRAP_CONTENT
-        windowParams?.gravity = Gravity.END or Gravity.TOP // Aligns to the right and top
+        windowParams?.gravity = Gravity.START  // Aligns to the right and top
         windowParams?.y =
             anchorY + anchorView.height // Adjust vertical position to below the anchorView
         window?.attributes = windowParams
     }
 
-    fun setEditClickListener(listener: () -> Unit) {
-        editClickListener = listener
+    fun setCraftClickListener(listener: () -> Unit) {
+        craftClickListener = listener
     }
 
-    fun setDeleteClickListener(listener: () -> Unit) {
-        deleteClickListener = listener
+    fun setCreateClickListener(listener: () -> Unit) {
+        createClickListener = listener
+    }
+
+    fun setExploreClickListener(listener: () -> Unit) {
+        exploreClickListener = listener
+    }
+
+    fun setMyBarClickListener(listener: () -> Unit) {
+        myBarClickListener = listener
+    }
+
+    fun setSearchClickListener(listener: () -> Unit) {
+        searchClickListener = listener
     }
 
     private fun dpToPx(dp: Int): Float {

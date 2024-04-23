@@ -171,12 +171,12 @@
             android:layout_height="21dp"
             android:layout_centerVertical="true"
             android:layout_marginEnd="15dp"
-            android:layout_toStartOf="@+id/profile_img"
+            android:layout_toStartOf="@+id/profileImg"
             android:contentDescription="@string/app_name"
             android:src="@drawable/heart_create" />
 
         <ImageView
-            android:id="@+id/profile_img"
+            android:id="@+id/profileImg"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_centerVertical="true"

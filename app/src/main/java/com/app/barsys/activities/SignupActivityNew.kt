@@ -12,6 +12,7 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 
 class SignupActivityNew : BaseActivity() {
@@ -34,6 +35,9 @@ class SignupActivityNew : BaseActivity() {
         backImageView.setOnClickListener { finish() }
 
         nextTv.setOnClickListener {
+            if (Constants.performListener()) {
+                return@setOnClickListener
+            }
             val phoneString = emailEditText.text.toString()
 
             if (phoneString.isEmpty()) {
@@ -65,7 +69,7 @@ class SignupActivityNew : BaseActivity() {
             intent.putExtra("isFromLogin", false)
             intent.putExtra("userModel", userModel)
             startActivity(intent)
-            finish()
+            //finish()
         }
     }
 }
