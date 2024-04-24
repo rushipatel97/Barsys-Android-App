@@ -4,25 +4,25 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.KeyEvent
-import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
+import com.google.gson.JsonElement
 import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 
-class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
+class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
 
     private lateinit var bottomLayout: RelativeLayout
     private var isFromLogin = false
@@ -108,14 +108,12 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
                 return@setOnClickListener
             }
 
-            val intent = Intent(this, LoginActivity::class.java)
-            intent.putExtra("isFromLogin", isFromLogin)
             if (!isFromLogin) {
-                val userModel = UserModel("", "", "", 0, 0)
+                val userModel = UserModel("-", "-", "-", 0, 0)
                 userModel.dateOfBirth = finalStr
-                intent.putExtra("userModel", userModel)
+                userModel.phone_number = intent.getStringExtra("phoneNumber")
+                signUpCallv1(this, userModel, "signupApiCall")
             }
-            startActivity(intent)
         }
     }
 
@@ -167,8 +165,6 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
             false
         }
     }
-
-
 
 
     private fun textWatcher(
@@ -225,5 +221,11 @@ class DOBActivity : AppCompatActivity(), EditTextImeBackListener {
             return true
         }
         return false
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals("signupApiCall", ignoreCase = true)){
+            parseLoginSignup(jsonElement, false, "")
+        }
     }
 }

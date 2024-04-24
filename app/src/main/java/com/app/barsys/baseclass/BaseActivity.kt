@@ -26,9 +26,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.activities.DOBActivity
+import com.app.barsys.activities.EnterNameActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.LoginActivity
-import com.app.barsys.activities.LoginActivityNew
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.hashMap
 import com.app.barsys.bluetooth.AvailableMachinesDialog
@@ -68,6 +68,7 @@ import com.app.barsys.utils.Config.Companion.getJsonString
 import com.app.barsys.utils.Config.Companion.getPrefBoolean
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Config.Companion.setPrefBoolean
 import com.app.barsys.utils.Config.Companion.setPrefInt
 import com.app.barsys.utils.Config.Companion.setPrefLong
 import com.app.barsys.utils.Config.Companion.setPrefString
@@ -130,6 +131,7 @@ import com.app.barsys.utils.Constants.VersionApiCall
 import com.app.barsys.utils.Constants.ViewListForRecipe
 import com.app.barsys.utils.Constants.authToken
 import com.app.barsys.utils.Constants.clientId
+import com.app.barsys.utils.Constants.codeVerified
 import com.app.barsys.utils.Constants.emailAddress
 import com.app.barsys.utils.Constants.introScreens
 import com.app.barsys.utils.Constants.noInternet
@@ -242,6 +244,20 @@ open class BaseActivity : AppCompatActivity() {
             apiService.serviceCall("user/login?email_address=$email_address&password=$password")
         callService(call, tag!!, context!!)
     }
+    open fun loginApiCallv1(
+        context: Context?, phoneNumber: String, tag: String?
+    ) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> = apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
+        callService(call, tag!!, context!!)
+    }
+    open fun signUpCallv1(
+        context: Context?, userModel: UserModel, tag: String?
+    ) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> = apiService.allPostServiceCall("user/signupv1", userModel)
+        callService(call, tag!!, context!!)
+    }
 
     open fun updateDeviceToken(context: Context?, tag: String?) {/* val uniqueID = UUID.randomUUID().toString()
          val accessToken = getPrefString(authToken)!!
@@ -322,11 +338,10 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
-    open fun verifyphonenumber(context: Context?, phoneNumber: String, tag: String?) {
-        val accessToken = getPrefString(authToken)
+    open fun verifyphonenumber(context: Context?, phoneNumber: String, tag: String?, authenticationToken: String) {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
-            "user/verifyphonenumber?phone_number=$phoneNumber", accessToken!!
+            "user/verifyphonenumber?phone_number=$phoneNumber", authenticationToken
         )
         callService(call, tag!!, context!!)
     }
@@ -1074,7 +1089,8 @@ open class BaseActivity : AppCompatActivity() {
         AppPreferences.instance.editor!!.clear().apply()
         Config.setPrefBoolean(introScreens, true)
         // AppDatabase.getDatabase(this).clearAllTables()
-        val intent = Intent(this, LoginActivityNew::class.java)
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.putExtra("isFromLogin", true)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         startActivity(intent)
         finish()
@@ -1548,7 +1564,7 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
-    open fun parseLoginSignup(jsonElement: JsonElement?) {
+    open fun parseLoginSignup(jsonElement: JsonElement?, isFromLogin : Boolean, phoneString: String) {
         if (jsonElement != null) {
             val authenticationToken: String =
                 getJsonString(jsonElement.asJsonObject, "authenticationToken")
@@ -1557,6 +1573,7 @@ open class BaseActivity : AppCompatActivity() {
                 showToast(msg)
             } else {
                 setPrefString(authToken, authenticationToken)
+
                 val getUser: UserModelUpdate = UserModelUpdate.getUser(jsonElement) ?: return
 
                 val user: JsonObject? = getJsonObject(jsonElement.asJsonObject, "user")
@@ -1583,6 +1600,12 @@ open class BaseActivity : AppCompatActivity() {
                     val introScreen: Boolean = getPrefBoolean(introScreens)
                     updateDeviceToken(this, "accessTokenUpdate")
 
+                    if (isFromLogin){
+                        setPrefBoolean(codeVerified, false)
+                        verifyphonenumber(this, phoneString, "verifyPhoneAcc", authenticationToken)
+                        return
+                    }
+
                     if (/*phone_number.equals("", ignoreCase = true) || */dateOfBirth == 0L) {
                         if (dateOfBirth == 0L) {
                             val intent = Intent(
@@ -1608,11 +1631,20 @@ open class BaseActivity : AppCompatActivity() {
                             finish()
                         }*/
                     } else {
-                        val intent = Intent(this, HomeActivity::class.java)
-                        intent.putExtra("isFromLogin", true)
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        startActivity(intent)
-                        finish()
+
+                        if (isFromLogin) {
+                            val intent = Intent(this, HomeActivity::class.java)
+                            intent.putExtra("isFromLogin", true)
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                            startActivity(intent)
+                            finish()
+                        }else{
+                            val intent = Intent(this, EnterNameActivity::class.java)
+                            intent.putExtra("isFromLogin", true)
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                            startActivity(intent)
+                            finish()
+                        }
                     }
                 }
             }

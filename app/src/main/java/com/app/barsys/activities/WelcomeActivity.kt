@@ -5,15 +5,13 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.TypedValue
-import android.view.View
 import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
-import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
-
 
 class WelcomeActivity : AppCompatActivity() {
 
@@ -36,12 +34,16 @@ class WelcomeActivity : AppCompatActivity() {
             progressBar.progress = progress
             if (progress == 100) {
                 handler.removeCallbacks(this)
-                if (getPrefString(authToken) != "") {
+
+                val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
+
+                if (getPrefString(authToken) != "" && codeVerified) {
                     val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
                     startActivity(intent)
                     finish()
                 }else {
-                    val intent = Intent(this@WelcomeActivity, LoginActivityNew::class.java)
+                    val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                    intent.putExtra("isFromLogin", true)
                     startActivity(intent)
                     finish()
                 }

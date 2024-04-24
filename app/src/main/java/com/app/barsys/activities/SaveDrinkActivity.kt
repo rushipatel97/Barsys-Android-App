@@ -93,7 +93,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private var iceId = 0
     private var glassId = 0
     private var imageUrl: Uri? = null
-    var drinkImageString = "none"
+    private var drinkImageString = "none"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -476,11 +476,9 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         }
 
         val postRecipeModel = PostRecipeModel(
-            0, drinkName, about, drinkImageString,
-            glassId, iceId, 0, extra, 0, "none",
+            0, drinkName, about, drinkImageString, glassId, iceId, 0, extra, 0, "none",
             0, "0", 1, fkUserId, 0, 1, 0, 0, userCuratedIngredientsBaseModels,
-            userCuratedIngredientsGarnishModels, userCuratedMixersBaseModels, author
-        )
+            userCuratedIngredientsGarnishModels, userCuratedMixersBaseModels, author)
         /* if (isCustom) {
              postRecipeModel.id = recipeId
              updateUserCustomRecipeApicall(

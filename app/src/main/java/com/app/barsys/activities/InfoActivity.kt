@@ -1,11 +1,11 @@
 package com.app.barsys.activities
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
 
@@ -32,16 +32,29 @@ class InfoActivity : AppCompatActivity() {
             counter++
             when (counter) {
                 1 -> {
-                    mainLayout.setBackgroundDrawable(ResourcesCompat.getDrawable(resources, R.drawable.get_start_3, null))
+                    mainLayout.setBackgroundDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources,
+                            R.drawable.get_start_3,
+                            null
+                        )
+                    )
                 }
 
                 2 -> {
-                    mainLayout.setBackgroundDrawable(ResourcesCompat.getDrawable(resources, R.drawable.get_start_2, null))
+                    mainLayout.setBackgroundDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources,
+                            R.drawable.get_start_2,
+                            null
+                        )
+                    )
                 }
 
                 else -> {
                     val intent = Intent(this, HomeActivity::class.java)
                     startActivity(intent)
+                    finishAffinity()
                 }
             }
         }

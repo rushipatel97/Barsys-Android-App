@@ -4,12 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.EditTextBackEvent
+import com.google.gson.JsonElement
 
-class EnterNameActivity : AppCompatActivity() {
+class EnterNameActivity : BaseActivity(), ResponseInterface {
 
     private lateinit var backBtn: ImageView
 
@@ -18,7 +21,6 @@ class EnterNameActivity : AppCompatActivity() {
         setContentView(R.layout.activity_enter_name)
 
         val firstNameEt: EditTextBackEvent = findViewById(R.id.firstNameEt)
-        val lastNameEt: EditTextBackEvent = findViewById(R.id.lastNameEt)
         val nextTv: TextView = findViewById(R.id.next_tv)
         backBtn = findViewById(R.id.back_btn)
 
@@ -26,18 +28,20 @@ class EnterNameActivity : AppCompatActivity() {
 
         nextTv.setOnClickListener {
             val fullName = firstNameEt.text.toString()
-            val lastName = lastNameEt.text.toString()
-            if (fullName.isNotEmpty() && lastName.isNotEmpty()) {
-                val intent = Intent(this, QuestionOneActivity::class.java)
-                startActivity(intent)
+            if (fullName.isNotEmpty()) {
+                val userUpdateModel = UserModelUpdate(fullName)
+                updateUser(this, userUpdateModel, "updateUser")
             } else {
-                if (fullName.isEmpty()) {
-                    Commons.showMessage(this, "Please Enter First Name")
-                } else {
-                    Commons.showMessage(this, "Please Enter Last Name")
-                }
-
+                Commons.showMessage(this, "Please Enter Name")
             }
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals("updateUser")) {
+            val intent = Intent(this, QuestionOneActivity::class.java)
+            startActivity(intent)
+            finish()
         }
     }
 }

@@ -8,12 +8,12 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.appcompat.widget.AppCompatImageView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModel
-import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
 import com.app.barsys.utils.Config.Companion.hideKeyboard
@@ -23,9 +23,6 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
-import java.text.DateFormat
-import java.text.ParseException
-import java.text.SimpleDateFormat
 
 class LoginActivity : BaseActivity(), ResponseInterface {
 
@@ -36,13 +33,17 @@ class LoginActivity : BaseActivity(), ResponseInterface {
     private lateinit var flagImageView: ImageView
     private lateinit var backBtn: ImageView
     private lateinit var downArrowIv: AppCompatImageView
-    private var isFromLogin = false
+    private lateinit var signupRelativeLayout: RelativeLayout
+    private var isFromLogin = true
     private var phoneString = ""
     private var userModel: UserModel? = null
+    private lateinit var termsOfServiceCb: AppCompatCheckBox
+    private lateinit var privacyPolicyCb: AppCompatCheckBox
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
+
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
 
         bottomLayout = findViewById(R.id.bottomLayout)
@@ -52,6 +53,50 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         flagImageView = findViewById(R.id.flagImageView)
         backBtn = findViewById(R.id.back_btn)
         downArrowIv = findViewById(R.id.downArrowIv)
+        signupRelativeLayout = findViewById(R.id.signupRelativeLayout)
+        val relativeLayoutSignup = findViewById<RelativeLayout>(R.id.relativeLayoutSignup)
+        val titleTextView = findViewById<TextView>(R.id.titleTextView)
+        termsOfServiceCb = findViewById(R.id.termsOfServiceCb)
+        privacyPolicyCb = findViewById(R.id.privacyPolicyCb)
+
+        signupRelativeLayout.setOnClickListener {
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.putExtra("isFromLogin", false)
+            startActivity(intent)
+        }
+
+        if (isFromLogin){
+            titleTextView.text = "Login"
+            relativeLayoutSignup.visibility = View.GONE
+        } else {
+            titleTextView.text = "Sign Up"
+            relativeLayoutSignup.visibility = View.VISIBLE
+            signupRelativeLayout.visibility = View.GONE
+
+            val termsOfUseTextView = findViewById<TextView>(R.id.termsOfUseTextView)
+            val privacyPolicyTv = findViewById<TextView>(R.id.privacyPolicyTv)
+
+            termsOfUseTextView.setOnClickListener {
+                val intent = Intent(
+                    this,
+                    TermsConditionsScreen::class.java
+                )
+                intent.putExtra("url", "https://thebarsys.com/policies/terms-of-service")
+                intent.putExtra("terms", "Terms of Service")
+                startActivity(intent)
+            }
+
+            privacyPolicyTv.setOnClickListener {
+                val intent = Intent(
+                    this,
+                    TermsConditionsScreen::class.java
+                )
+                intent.putExtra("url", "https://thebarsys.com/pages/privacy-policy")
+                intent.putExtra("terms", "Privacy Policy")
+                startActivity(intent)
+            }
+        }
+
         backBtn.setOnClickListener { finish() }
 
         nextTv.setOnClickListener {
@@ -61,11 +106,21 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             phoneString = phoneEditText.text.toString()
             if (phoneString.isNotEmpty()) {
                 if (isMobileNumber(phoneString)) {
+                    if (!isFromLogin){
+                        if (!termsOfServiceCb.isChecked) {
+                            Commons.showMessage(this, "Please select Terms of Service")
+                            return@setOnClickListener
+                        }
 
+                        if (!privacyPolicyCb.isChecked) {
+                            Commons.showMessage(this, "Please Privacy Policy")
+                            return@setOnClickListener
+                        }
+                    }
                     phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                     phoneString = phoneString.replace("+", "%2B")
                     if (isFromLogin) {
-                        verifyphonenumber(this, phoneString, "verifyPhoneAcc")
+                        loginApiCallv1(this, phoneString, "loginV1")
                     } else {
                         verifyphonenumberv1(this, phoneString, "verifyPhone")
                     }
@@ -116,15 +171,12 @@ class LoginActivity : BaseActivity(), ResponseInterface {
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals("verifyPhone", ignoreCase = true)) {
+        if (tag.equals("loginV1", ignoreCase = true)){
+            parseLoginSignup(jsonElement, true, phoneString)
+        }else if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java)
                 intent.putExtra("isFromLogin", isFromLogin)
-                if (!isFromLogin) {
-                    userModel = getIntent().getParcelableExtra<UserModel>("userModel")
-                    userModel?.phone_number = phoneString
-                    intent.putExtra("userModel", userModel)
-                }
                 intent.putExtra("phoneNumber", phoneString)
                 startActivity(intent)
 
@@ -137,35 +189,10 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             }
         } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
             if (jsonElement is JsonObject) {
-                val str_date: String? = userModel?.dateOfBirth
-                if (str_date != null) {
-                    val formatter: DateFormat = SimpleDateFormat("MM/dd/yyyy")
-                    try {
-                        val date = formatter.parse(str_date)
-                        if (date != null) {
-                            val userModelUpdate = UserModelUpdate(phoneString, date.time)
-                            updateuser(this, userModelUpdate, "updateUser")
-                        }
-                    } catch (e: ParseException) {
-                        e.printStackTrace()
-                    }
-                } else {
-                    /*val intent = Intent(this, ConfirmCodeActivity::class.java)
-                    intent.putExtra("phoneNumber", phoneString)
-                    intent.putExtra("dateOfBirth", userModel?.dateOfBirth)
-                    intent.putExtra("signup", true)
-                    intent.putExtra("isGoogleLogin", isFromLogin)
-                    startActivity(intent)*/
                     val intent = Intent(this, ConfirmCodeActivity::class.java)
                     intent.putExtra("isFromLogin", isFromLogin)
                     intent.putExtra("phoneNumber", phoneString)
-                    if (!isFromLogin) {
-                        userModel = getIntent().getParcelableExtra<UserModel>("userModel")
-                        userModel?.phone_number = phoneString
-                        intent.putExtra("userModel", userModel)
-                    }
                     startActivity(intent)
-                }
             }
         } else if (tag.equals("updateUser", ignoreCase = true)) {
             /*val intent = Intent(this, ConfirmCodeActivity::class.java)

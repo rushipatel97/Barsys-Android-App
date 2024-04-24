@@ -1,10 +1,8 @@
 package com.app.barsys.activities
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatEditText
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
@@ -13,7 +11,6 @@ import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.SignUpApiCall
-import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
 
 class SignupSecondNew : BaseActivity(), ResponseInterface {
@@ -68,7 +65,7 @@ class SignupSecondNew : BaseActivity(), ResponseInterface {
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(SignUpApiCall, ignoreCase = true)) {
-            parseLoginSignup(jsonElement)
+            parseLoginSignup(jsonElement, false, "")
         }
     }
 }

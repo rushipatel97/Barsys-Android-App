@@ -1,13 +1,13 @@
 package com.app.barsys.activities
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 
 class QuestionOneActivity : AppCompatActivity() {
@@ -67,6 +67,7 @@ class QuestionOneActivity : AppCompatActivity() {
                 if (isSelectAnyOption) {
                     val intent = Intent(this, LastQuestionActivity::class.java)
                     startActivity(intent)
+                    finish()
                 } else {
                     alterDialog.visibility = View.VISIBLE
                     bottomLayout.visibility = View.GONE

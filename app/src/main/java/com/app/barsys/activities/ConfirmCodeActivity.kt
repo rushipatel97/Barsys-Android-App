@@ -13,10 +13,10 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
-import com.app.barsys.utils.Constants.SignUpApiCall
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
 import com.google.gson.JsonElement
@@ -156,16 +156,17 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         if (tag.equals("signupOtp", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 if (isFromLogin) {
+                    Config.setPrefBoolean(Constants.codeVerified, true)
+
                     val intent = Intent(this, HomeActivity::class.java)
                     startActivity(intent)
                     finishAffinity()
                 } else {
-                    val userModel = intent.getParcelableExtra<UserModel>("userModel")
                     val phoneNumber = intent.getStringExtra("phoneNumber")
-                    userModel?.phone_number = phoneNumber
 
-                    val intent = Intent(this, SignupActivityNew::class.java)
-                    intent.putExtra("userModel", userModel)
+                    val intent = Intent(this, DOBActivity::class.java)
+                    intent.putExtra("isFromLogin", isFromLogin)
+                    intent.putExtra("phoneNumber", phoneNumber)
                     startActivity(intent)
                     finish()
                     //finishAffinity()
@@ -173,8 +174,6 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             } else {
                 showToast("Please enter valid otp");
             }
-        } else if (tag.equals(SignUpApiCall, ignoreCase = true)) {
-            parseLoginSignup(jsonElement)
         }
     }
 }

@@ -34,6 +34,10 @@ class UserModelUpdate : Parcelable {
         this.dateOfBirth = dateOfBirth
     }
 
+    constructor(username: String?) {
+        this.username = username
+    }
+
 
     constructor()
 

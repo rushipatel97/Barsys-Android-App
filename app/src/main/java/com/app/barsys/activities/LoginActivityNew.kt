@@ -93,7 +93,7 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(LoginApiCall, ignoreCase = true)) {
-            parseLoginSignup(jsonElement)
+            parseLoginSignup(jsonElement, true, "")
         } else if (tag.equals(GoogleApiCall, ignoreCase = true)) {
             parseLoginSignupGoogle(jsonElement)
         }

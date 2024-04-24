@@ -35,6 +35,7 @@ object Constants {
     const val ozString = " OZ"
 
     /*Preferences tags*/
+    const val codeVerified = "codeVerified"
     const val authToken = "authenticationToken"
     const val userId = "userId"
     const val uniqueId = "uniqueId"

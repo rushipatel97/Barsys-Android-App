@@ -36,6 +36,7 @@ class LastQuestionActivity : AppCompatActivity() {
             }
             val intent = Intent(this, InfoActivity::class.java)
             startActivity(intent)
+            finish()
         }
 
         val flexboxLayout: FlexboxLayout = findViewById(R.id.flexboxLayout)

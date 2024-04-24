@@ -73,6 +73,12 @@ interface BarsysInterfaces {
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
 
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body objects: Any,
+    ): Call<JsonElement>
+
     @PUT
     fun allPutServiceCall(
         @Url url: String,
