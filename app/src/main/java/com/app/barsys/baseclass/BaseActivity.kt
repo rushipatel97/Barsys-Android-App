@@ -1606,7 +1606,7 @@ open class BaseActivity : AppCompatActivity() {
                         return
                     }
 
-                    if (/*phone_number.equals("", ignoreCase = true) || */dateOfBirth == 0L) {
+                    /*if (*//*phone_number.equals("", ignoreCase = true) || *//*dateOfBirth == 0L) {
                         if (dateOfBirth == 0L) {
                             val intent = Intent(
                                 this, DOBActivity::class.java
@@ -1617,7 +1617,7 @@ open class BaseActivity : AppCompatActivity() {
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                             startActivity(intent)
                             finish()
-                        }/* else {
+                        }*//* else {
                             val intent = Intent(
                                 this,
                                 LoginActivity::class.java
@@ -1629,8 +1629,8 @@ open class BaseActivity : AppCompatActivity() {
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                             startActivity(intent)
                             finish()
-                        }*/
-                    } else {
+                        }*//*
+                    } else {*/
 
                         if (isFromLogin) {
                             val intent = Intent(this, HomeActivity::class.java)
@@ -1645,7 +1645,7 @@ open class BaseActivity : AppCompatActivity() {
                             startActivity(intent)
                             finish()
                         }
-                    }
+                    //}
                 }
             }
         }
