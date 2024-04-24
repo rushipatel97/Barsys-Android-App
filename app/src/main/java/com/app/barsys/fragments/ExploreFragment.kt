@@ -21,7 +21,6 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
 import com.app.barsys.activities.BlogListActivity
-import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BlogPostAdapter
@@ -191,13 +190,19 @@ class ExploreFragment : Fragment() {
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
+        val seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
+        val seeAllLayoutMixo = layout4.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
+        val seeAllLayoutProducts = layout5.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
 
         layout6.visibility = View.GONE
+        seeAllLayoutCrowd.visibility = View.GONE
+        seeAllLayoutMixo.visibility = View.GONE
+        seeAllLayoutProducts.visibility = View.GONE
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -315,10 +320,11 @@ class ExploreFragment : Fragment() {
         recyclerViewThree.adapter = readyAdapter
         recyclerViewThree.onFlingListener = null
 
-        seeAllLayout.setOnClickListener {
+        seeAllLayout.visibility = View.GONE
+        /*seeAllLayout.setOnClickListener {
             val intent = Intent(context, ExploreRecipeActivity::class.java)
             startActivity(intent)
-        }
+        }*/
     }
 
     fun playAgainVideo() {
