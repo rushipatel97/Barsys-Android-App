@@ -104,4 +104,6 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:32.8.1"))
 
     implementation("androidx.activity:activity-ktx:1.6.1")
+
+    implementation ("io.github.ShawnLin013:number-picker:2.4.13")
 }

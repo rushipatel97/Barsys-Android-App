@@ -41,7 +41,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_liquor_mixer)
         init()
-        setData( "")
+        setData("")
     }
 
     private class getAllIngredients(
@@ -204,7 +204,8 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
                 }
             }
 
-            val readyAdapter = AddLiquorMixerAdapter(filterItemList, context)
+            val readyAdapter =
+                AddLiquorMixerAdapter(filterItemList, context, false, isGarnishSelect)
             val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             itemRecyclerview.layoutManager = layoutManager
             itemRecyclerview.adapter = readyAdapter
@@ -214,7 +215,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
     }
 
 
-    private fun setData( searchTerm: String) {
+    private fun setData(searchTerm: String) {
         asyncTask?.let {
             if (!it.isCancelled) {
                 it.cancel(true)
