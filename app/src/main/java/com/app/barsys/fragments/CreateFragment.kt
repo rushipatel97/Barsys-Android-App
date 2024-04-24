@@ -138,45 +138,37 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             isLiquorSelect == data?.getSerializableExtra("isLiquorSelect")
-            val tabPosition = data?.getIntExtra("tab", 0)
-            if (tabPosition != 0) {
-                if (activity is HomeActivity) {
-                    (activity as HomeActivity).setTab(tabPosition!!)
-                }
+            var item: LiquorAndMixerItemModel =
+                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+            if (isLiquorSelect) {
+                liquorItemList.add(
+                    LiquorAndMixerItemModel(
+                        item.title,
+                        "",
+                        false,
+                        "",
+                        item.qty,
+                        item.id,
+                        item.brandId,
+                        item.isCustom
+                    )
+                )
+                setLiquorData()
             } else {
-                var item: LiquorAndMixerItemModel =
-                    data?.getSerializableExtra("item") as LiquorAndMixerItemModel
-                if (isLiquorSelect) {
-                    liquorItemList.add(
-                        LiquorAndMixerItemModel(
-                            item.title,
-                            "",
-                            false,
-                            "",
-                            item.qty,
-                            item.id,
-                            item.brandId,
-                            item.isCustom
-                        )
+                mixerItemList.add(
+                    LiquorAndMixerItemModel(
+                        item.title,
+                        "",
+                        false,
+                        "",
+                        item.qty,
+                        item.id,
+                        item.brandId,
+                        item.isCustom
                     )
-                    setLiquorData()
-                } else {
-                    mixerItemList.add(
-                        LiquorAndMixerItemModel(
-                            item.title,
-                            "",
-                            false,
-                            "",
-                            item.qty,
-                            item.id,
-                            item.brandId,
-                            item.isCustom
-                        )
-                    )
-                    setMixerData()
-                }
+                )
+                setMixerData()
             }
-
         }
     }
 

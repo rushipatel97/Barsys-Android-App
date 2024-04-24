@@ -41,6 +41,7 @@ import com.app.barsys.utils.Constants.STORAGE_PERMISSION_CODE
 import com.app.barsys.utils.Constants.UploadImage
 import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.userId
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -76,6 +77,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private lateinit var extraEt: EditText
     private lateinit var aboutEt: EditText
     private lateinit var drinkImageView: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var addImageTv: TextView
 
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
@@ -222,6 +224,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         addAdditionalIngredientLayout = findViewById(R.id.addAdditionalIngredientLayout)
         drinkImageView = findViewById(R.id.drinkImageView)
         addImageTv = findViewById(R.id.addImageTv)
+        moreIv = findViewById(R.id.moreIv)
 
         backImg.setOnClickListener { finish() }
 
@@ -274,6 +277,10 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             }
 
 
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
         }
     }
 
@@ -429,14 +436,6 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
-            val tabPosition = data?.getIntExtra("tab", 0)
-            if (tabPosition != 0) {
-                val intent = Intent()
-                intent.putExtra("tab", tabPosition)
-                setResult(RESULT_OK, intent)
-                finish()
-                return
-            }
             val isLiquorSelect: Boolean = data?.getSerializableExtra("isLiquorSelect") as Boolean
             val isGarnishSelect: Int = data.getSerializableExtra("isGarnishSelect") as Int
             val item: LiquorAndMixerItemModel =

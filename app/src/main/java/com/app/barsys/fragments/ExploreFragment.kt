@@ -20,6 +20,7 @@ import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
+import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
@@ -68,6 +69,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var seeAllLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
+    private lateinit var seeAllLayoutBlogPost: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
     private lateinit var layoutTitleTextSix: TextView
@@ -188,6 +190,7 @@ class ExploreFragment : Fragment() {
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
+        seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
@@ -375,6 +378,10 @@ class ExploreFragment : Fragment() {
         recyclerViewOne.layoutManager = layoutManager
         recyclerViewOne.adapter = readyAdapter
         recyclerViewOne.onFlingListener = null
+        seeAllLayoutBlogPost.setOnClickListener {
+            val intent = Intent(context, BlogListActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun setupIndicator() {

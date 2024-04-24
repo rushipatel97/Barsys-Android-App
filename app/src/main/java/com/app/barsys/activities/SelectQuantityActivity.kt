@@ -10,6 +10,9 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.UserModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import java.lang.reflect.Type
@@ -18,6 +21,7 @@ class SelectQuantityActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var removeQtyIv: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var addQtyIv: ImageView
     private lateinit var mlTv: TextView
     private lateinit var ozTv: TextView
@@ -38,9 +42,18 @@ class SelectQuantityActivity : BaseActivity() {
         itemNameTv = findViewById(R.id.itemNameTv)
         addTv = findViewById(R.id.addTv)
         enterQtyEdt = findViewById(R.id.enterQtyEdt)
+        moreIv = findViewById(R.id.moreIv)
 
         val item: LiquorAndMixerItemModel =
             intent.getSerializableExtra("item") as LiquorAndMixerItemModel
+
+        isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
+        if (isMlSelect) {
+            setMlUi()
+        } else {
+            setOzUi()
+        }
 
         itemNameTv.text = item.title
 
@@ -104,22 +117,33 @@ class SelectQuantityActivity : BaseActivity() {
         }
 
         mlTv.setOnClickListener {
-            mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
-            mlTv.setTextColor(resources.getColor(R.color.black))
-
-            ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
-            ozTv.setTextColor(resources.getColor(R.color.white))
-            isMlSelect = true
-
+            setMlUi()
         }
 
         ozTv.setOnClickListener {
-            ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
-            ozTv.setTextColor(resources.getColor(R.color.black))
-
-            mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
-            mlTv.setTextColor(resources.getColor(R.color.white))
-            isMlSelect = false
+            setOzUi()
         }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
+        }
+    }
+
+    private fun setOzUi() {
+        ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
+        ozTv.setTextColor(resources.getColor(R.color.black))
+
+        mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
+        mlTv.setTextColor(resources.getColor(R.color.white))
+        isMlSelect = false
+    }
+
+    private fun setMlUi() {
+        mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
+        mlTv.setTextColor(resources.getColor(R.color.black))
+
+        ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
+        ozTv.setTextColor(resources.getColor(R.color.white))
+        isMlSelect = true
     }
 }

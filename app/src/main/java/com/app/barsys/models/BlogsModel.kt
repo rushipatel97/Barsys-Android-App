@@ -137,10 +137,10 @@ class BlogsModel : Parcelable {
         ingredientimage = Config.getJsonString(jsonObject, "ingredientimage")
         viewcount = Config.getJsonString(jsonObject, "viewcount")
         likedByYou = Config.getJsonInt(jsonObject, "isLikedByYou")
-      /*  val whattopair1list: JsonArray = Config.getJsonArray(jsonObject, "whattopair1list")
-        val whattopair2list: JsonArray = Config.getJsonArray(jsonObject, "whattopair2list")!!
-        val recipelist: JsonArray = Config.getJsonArray(jsonObject, "recipelist")!!
-        val UserInfo: JsonObject = Config.getJsonObject(jsonObject, "UserInfo")!!
+        val whattopair1list: JsonArray? = Config.getJsonArray(jsonObject, "whattopair1list")
+        val whattopair2list: JsonArray? = Config.getJsonArray(jsonObject, "whattopair2list")
+        val recipelist: JsonArray? = Config.getJsonArray(jsonObject, "recipelist")
+        val UserInfo: JsonObject? = Config.getJsonObject(jsonObject, "UserInfo")
         whatToPairModel1 = ArrayList<WhatToPairModel>()
         if (whattopair1list != null) {
             whatToPairModel1 = WhatToPairModel.getWhatToPair(whattopair1list)
@@ -151,11 +151,11 @@ class BlogsModel : Parcelable {
         }
         recipeModel = ArrayList<RecipeModel>()
         if (recipelist != null) {
-            recipeModel = RecipeModel.getAllRecipe(recipelist)
+            recipeModel = RecipeModel().getAllRecipe(recipelist)
         }
         if (UserInfo != null) {
             userModel = UserModelUpdate.getUser(UserInfo)
-        }*/
+        }
     }
 
     constructor()

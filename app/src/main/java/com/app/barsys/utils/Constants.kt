@@ -45,6 +45,7 @@ object Constants {
     const val phoneNumber = "phoneNumber"
     const val userEmail = "userEmail"
     const val userType = "userType"
+    const val userDob = "userDob"
     const val userHardware = "userHardware"
     const val usermagentoStoreUserId = "usermagentoStoreUserId"
     const val ingredientBaseVersion = "ingredientBaseVersion"

@@ -4,18 +4,17 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.models.RecipeModel
-import com.bumptech.glide.Glide
-import com.makeramen.roundedimageview.RoundedImageView
+import com.app.barsys.utils.Constants
 
 class AdditionalGarnishAdapter(
     private val exploreRecipeDetailsList: List<CuratedIngredientsGarnishModel>,
     private val mContext: Context,
+    private val qtyMeasurementText: String,
 ) :
     RecyclerView.Adapter<AdditionalGarnishAdapter.ExploreRecipeDetailsViewHolder>() {
 
@@ -33,8 +32,15 @@ class AdditionalGarnishAdapter(
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val allMixList = exploreRecipeDetailsList[position]
-        holder.item1Tv.text = allMixList.name
-        holder.qtyItem1.text = allMixList.garnishQuantValue.toString() + " " + allMixList.garnishQuantMetricName.toString()
+        val name: String = AppDatabase.getDatabase(mContext)!!.garnishDao()!!.getNameById(allMixList.fkIngredientGarnish)
+        holder.item1Tv.text = name
+        var qty = ""
+        if (qtyMeasurementText.equals("oz")) {
+            qty = Constants.getOZToML(allMixList.garnishQuantValue.toString())
+        } else {
+            qty = allMixList.garnishQuantValue.toString()
+        }
+        holder.qtyItem1.text = qty + " $qtyMeasurementText" /*+ allMixList.garnishQuantMetricName.toString()*/
     }
 
     override fun getItemCount(): Int {

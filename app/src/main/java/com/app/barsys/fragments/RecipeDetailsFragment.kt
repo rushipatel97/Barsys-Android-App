@@ -97,7 +97,7 @@ class RecipeDetailsFragment : Fragment {
         ingredientRv.onFlingListener = null
 
         val garnishAdditional =
-            AdditionalGarnishAdapter(recipeModel.curatedIngredientsGarnishModels, requireActivity())
+            AdditionalGarnishAdapter(recipeModel.curatedIngredientsGarnishModels, requireActivity(),qtyMeasurementText)
         additionalIngredientsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
         additionalIngredientsRecyclerView.adapter = garnishAdditional
 

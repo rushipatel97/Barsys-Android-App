@@ -1,7 +1,9 @@
 package com.app.barsys.utils
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
 import android.view.Window
@@ -10,9 +12,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 
-class MoreOptionCustomDialog(context: Context, private val anchorView: ImageView) :
-    Dialog(context) {
+class MoreOptionCustomDialog(private val mContext: Activity, private val anchorView: ImageView) :
+    Dialog(mContext) {
 
     private var craftLayout: LinearLayout? = null
     private var createLayout: LinearLayout? = null
@@ -40,24 +43,44 @@ class MoreOptionCustomDialog(context: Context, private val anchorView: ImageView
         closeIv = findViewById(R.id.closeIv)
 
         craftLayout?.setOnClickListener {
-            craftClickListener?.invoke()
+            //craftClickListener?.invoke()
+            val intent = Intent(mContext,HomeActivity::class.java)
+            intent.putExtra("tab", 1)
+            mContext.startActivity(intent)
+            mContext.finish()
             dismiss()
         }
 
         createLayout?.setOnClickListener {
-            createClickListener?.invoke()
+           // createClickListener?.invoke()
+            val intent = Intent(mContext,HomeActivity::class.java)
+            intent.putExtra("tab", 2)
+            mContext.startActivity(intent)
+            mContext.finish()
             dismiss()
         }
         exploreLayout?.setOnClickListener {
-            exploreClickListener?.invoke()
+           // exploreClickListener?.invoke()
+            val intent = Intent(mContext,HomeActivity::class.java)
+            intent.putExtra("tab", 3)
+            mContext.startActivity(intent)
+            mContext.finish()
             dismiss()
         }
         myBarLayout?.setOnClickListener {
-            myBarClickListener?.invoke()
+           // myBarClickListener?.invoke()
+            val intent = Intent(mContext,HomeActivity::class.java)
+            intent.putExtra("tab", 4)
+            mContext.startActivity(intent)
+            mContext.finish()
             dismiss()
         }
         searchLayout?.setOnClickListener {
-            searchClickListener?.invoke()
+           // searchClickListener?.invoke()
+            val intent = Intent(mContext,HomeActivity::class.java)
+            intent.putExtra("tab", 5)
+            mContext.startActivity(intent)
+            mContext.finish()
             dismiss()
         }
         closeIv?.setOnClickListener {

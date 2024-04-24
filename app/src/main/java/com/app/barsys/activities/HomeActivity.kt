@@ -124,49 +124,58 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private var apiCount = 0
     private lateinit var bottomView: LinearLayout
     private lateinit var drawerLayout: DrawerLayout
+    private lateinit var userNameTv:TextView
+    private lateinit var profileImg:RoundedImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
+        val tabPosition = intent?.getIntExtra("tab", 0)
 
-        if (!isNetworkConnected(this)) {
-            if (!isDestroyed) {
-                setViewPager()
-                setTab(3)
-            }
+        if (tabPosition != 0) {
+            setViewPager()
+            setTab(tabPosition!!)
         } else {
-            if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
-                setViewPager()
-                setTab(3)
-            } else {
+            if (!isNetworkConnected(this)) {
                 if (!isDestroyed) {
-                    fileProgressDialog = Config.customProgressBar(this)
+                    setViewPager()
+                    setTab(3)
                 }
+            } else {
+                if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
+                    setViewPager()
+                    setTab(3)
+                } else {
+                    if (!isDestroyed) {
+                        fileProgressDialog = Config.customProgressBar(this)
+                    }
 
-                isFromOpen = true
-                versionCount = 17
+                    isFromOpen = true
+                    versionCount = 17
 
-                getExploreVideos(this, GetExploreVideos)
-                getBlogs(this, GetBlogs)
-                getRecipeApicall(this, RecipeApiCall)
-                getAllplaylist(this, PlayListApiCall)
-                getMixologists(this, UserMixlogists)
-                brandApicall(this, IngredientsBrandCall)
-                getIngredientsApicall(this, IngredientsApiCall)
-                getIngredientMixerApicall(this, IngredientMixerApiCall)
-                searchMapping(this, SearchMappingApiCall)
-                garnishApicall(this, GarnishApiCall)
-                glassApicall(this, GlassApiCall)
-                iceApicall(this, IceApiCall)
-                getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
-                getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
-                getUserPlaylist(this, GetUserPlaylist)
-                getUserPlaylistMapping(this, GetUserPlaylistMapping)
-                getUserFavourite(this, GetUserFavoritesApiCall)
-                setTab(3)
+                    getExploreVideos(this, GetExploreVideos)
+                    getBlogs(this, GetBlogs)
+                    getRecipeApicall(this, RecipeApiCall)
+                    getAllplaylist(this, PlayListApiCall)
+                    getMixologists(this, UserMixlogists)
+                    brandApicall(this, IngredientsBrandCall)
+                    getIngredientsApicall(this, IngredientsApiCall)
+                    getIngredientMixerApicall(this, IngredientMixerApiCall)
+                    searchMapping(this, SearchMappingApiCall)
+                    garnishApicall(this, GarnishApiCall)
+                    glassApicall(this, GlassApiCall)
+                    iceApicall(this, IceApiCall)
+                    getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
+                    getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
+                    getUserPlaylist(this, GetUserPlaylist)
+                    getUserPlaylistMapping(this, GetUserPlaylistMapping)
+                    getUserFavourite(this, GetUserFavoritesApiCall)
+                    setTab(3)
+                }
             }
         }
+
     }
 
     private fun init() {
@@ -245,8 +254,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val userNameLayout = findViewById<RelativeLayout>(R.id.userNameLayout)
         val storeLayout = findViewById<LinearLayout>(R.id.store_layout)
         val logoutTv = findViewById<TextView>(R.id.logoutTv)
-        val userNameTv = findViewById<TextView>(R.id.userNameTv)
-        val profileImg = findViewById<RoundedImageView>(R.id.profileImg)
+        userNameTv = findViewById<TextView>(R.id.userNameTv)
+        profileImg = findViewById<RoundedImageView>(R.id.profileImg)
 
 
         closeImg = findViewById(R.id.close_img)
@@ -298,7 +307,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://thebarsys.com/policies/terms-of-service")
-            intent.putExtra("terms", "Privacy Policy")
+            intent.putExtra("terms", "Terms of Service")
             startActivity(intent)
         }
 
@@ -349,7 +358,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
                 val alert = builder.create()
                 alert.show()
-            }else{
+            } else {
                 showToast("Please connect to coaster")
             }
         }
@@ -876,6 +885,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onDrawerOpened(drawerView: View) {
+        userNameTv.text = getPrefString(Constants.userName)
+        val imageString = getPrefString(Constants.userDisplayImage)
+        Glide.with(this).load(imageString)
+            .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         // ExploreFragment().pauseVideo()
     }
 
@@ -902,13 +915,5 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onProgress(progress: Int, text: String) {
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 1111 && resultCode == Activity.RESULT_OK) {
-            val tabPosition = data?.getIntExtra("tab", 0)
-            if (tabPosition != 0) {
-                setTab(tabPosition!!)
-            }
-        }
-    }
+
 }

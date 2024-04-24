@@ -162,11 +162,11 @@
 
         <ImageView
             android:id="@+id/moreImg"
-            android:layout_width="4dp"
+            android:layout_width="20dp"
             android:layout_height="20dp"
             android:clickable="true"
             android:layout_centerVertical="true"
-            android:layout_marginStart="20dp"
+            android:layout_marginStart="15dp"
             android:src="@drawable/more_vertical" />
 
         <ImageView

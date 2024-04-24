@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/mixlist_details_bg">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/transparent_black_bg" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="65dp">
+
+        <ImageView
+            android:id="@+id/backImg"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/left_arrow" />
+
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/backImg"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:text="Blog Post"
+            android:textColor="@color/white"
+            android:textSize="20dp" />
+
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topLayout"
+        android:overScrollMode="never"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/imageView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerCrop"
+                android:src="@drawable/explore_recipe_1" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:background="#40000000" />
+
+            <TextView
+                android:id="@+id/titleTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/imageView"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/inter_semibold"
+                android:gravity="start"
+                android:lineSpacingExtra="3dp"
+                android:text="Three Caramel Cocktails to Satisfy Your Sweet Tooth!"
+                android:textColor="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/readTimeTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/titleTextView"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="15dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="start"
+                android:text="5 min read"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+
+            <include
+                android:id="@+id/introductionView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/readTimeTextView" />
+
+            <include
+                android:id="@+id/historyView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/introductionView" />
+
+            <include
+                android:id="@+id/festiveView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/historyView" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/recipeTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/festiveView"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center|start"
+                android:text="Recipe"
+                android:textColor="@color/like_color"
+                android:textSize="16dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recipesRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_below="@+id/recipeTextView"
+                android:nestedScrollingEnabled="false" />
+
+            <include
+                android:id="@+id/topTipsView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/recipesRecyclerView" />
+
+            <include
+                android:id="@+id/creativeWaysView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/topTipsView" />
+
+            <include
+                android:id="@+id/foodtoPairView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/creativeWaysView" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/whatToPairRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_below="@+id/foodtoPairView"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/foodtoPairView2"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/whatToPairRecyclerView" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/whatToPairRecyclerView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_below="@+id/foodtoPairView2"
+                android:nestedScrollingEnabled="false"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/conclusionView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/whatToPairRecyclerView2" />
+
+            <ImageView
+                android:id="@+id/videoImageView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_below="@+id/conclusionView"
+                android:layout_marginBottom="20dp"
+                android:alpha="0.4"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerCrop"
+                android:src="@drawable/explore_recipe_1"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/playIcon"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_below="@+id/conclusionView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="85dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/play"
+                android:visibility="gone"
+                app:tint="@color/white" />
+
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+
+
+    <ImageView
+        android:id="@+id/moreIv"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginBottom="20dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/more_white_bg" />
+</RelativeLayout>

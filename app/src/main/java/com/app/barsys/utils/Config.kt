@@ -188,8 +188,16 @@ class Config {
             AppPreferences.instance.editor!!.putInt(key, value).apply()
         }
 
+        fun setPrefLong(key: String?, value: Long) {
+            AppPreferences.instance.editor!!.putLong(key, value).apply()
+        }
+
         fun getPrefString(key: String): String? {
             return AppPreferences.instance.pref!!.getString(key, "")
+        }
+
+        fun getPrefLong(key: String): Long? {
+            return AppPreferences.instance.pref!!.getLong(key, 0)
         }
 
         fun getPrefInt(key: String?): Int {
@@ -199,6 +207,7 @@ class Config {
         fun getPrefBoolean(key: String?): Boolean {
             return AppPreferences.instance.pref!!.getBoolean(key, false)
         }
+
         fun getPrefBooleanDefTrue(key: String?): Boolean {
             return AppPreferences.instance.pref!!.getBoolean(key, true)
         }
@@ -518,7 +527,7 @@ class Config {
             }
         }
 
-        fun setLikeDislike(likedByYou: Int, likeIv: ImageView){
+        fun setLikeDislike(likedByYou: Int, likeIv: ImageView) {
             if (likedByYou == 0) {
                 likeIv.setImageResource(R.drawable.heart_crowd_fav)
             } else {
