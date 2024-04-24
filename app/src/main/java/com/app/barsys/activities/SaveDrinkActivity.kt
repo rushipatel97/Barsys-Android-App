@@ -45,6 +45,7 @@ import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
+import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MultipartBody
@@ -108,10 +109,10 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     }
 
     private fun setGarnishData() {
-        val garnishes : ArrayList<LiquorAndMixerItemModel> = ArrayList()
+        val garnishes: ArrayList<LiquorAndMixerItemModel> = ArrayList()
 
-        for (gar in garnishItemList){
-            if (gar.isCustom == 0){
+        for (gar in garnishItemList) {
+            if (gar.isCustom == 0) {
                 garnishes.add(gar)
             }
         }
@@ -129,7 +130,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     }
 
 
-    private fun setAdditionalIngredientData(isFirst : Boolean) {
+    private fun setAdditionalIngredientData(isFirst: Boolean) {
 
         if (isFirst) {
             val garnishes: ArrayList<LiquorAndMixerItemModel> = ArrayList()
@@ -260,7 +261,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             if (recipeModel != null) {
                 recipeModel = Config.getRecipe(this, recipeModel)
                 recipeModel.curatedIngredientsGarnishModels =
-                    AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
+                    AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                        ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
                 for (rM in recipeModel.curatedIngredientsBaseModels) {
                     liquorItemList.add(
                         LiquorAndMixerItemModel(
@@ -276,15 +278,17 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     )
                 }
                 for (rM in recipeModel.curatedIngredientsGarnishModels) {
-                    val name = AppDatabase.getDatabase(this)?.garnishDao()?.getNameById(rM.fkIngredientGarnish)
-                    val garnishData = LiquorAndMixerItemModel(name, "", false, "",
+                    val name = AppDatabase.getDatabase(this)?.garnishDao()
+                        ?.getNameById(rM.fkIngredientGarnish)
+                    val garnishData = LiquorAndMixerItemModel(
+                        name, "", false, "",
                         rM.garnishQuantValue, rM.id,
                         0,
                         rM.requiredExtra
                     )
-                    if (rM.requiredExtra == 1){
+                    if (rM.requiredExtra == 1) {
                         additionalIngredientsItemList.add(garnishData)
-                    }else {
+                    } else {
                         garnishItemList.add(garnishData)
                     }
                 }
@@ -419,10 +423,13 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 "none",
                 fkUserId
             )
+            if (garnishItemList.get(i).garnishQuantMetric.isNullOrEmpty()) {
+                garnishItemList.get(i).garnishQuantMetric = "1"
+            }
             val userCuratedIngredientsBaseModel = UserCuratedIngredientsGarnishModel(
                 garnishItemList.get(i).id, 0,
                 garnishItemList.get(i).id, 0, garnishItemList.get(i).qty.toString(),
-                "1", fkUserId, userGarnish, 0
+                garnishItemList.get(i).garnishQuantMetric, fkUserId, userGarnish, 0
             )
             userCuratedIngredientsGarnishModels.add(userCuratedIngredientsBaseModel)
         }
@@ -435,13 +442,16 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 "none",
                 fkUserId
             )
+            if (additionalIngredientsItemList.get(i).garnishQuantMetric.isNullOrEmpty()) {
+                additionalIngredientsItemList.get(i).garnishQuantMetric = "1"
+            }
             val userCuratedIngredientsBaseModel = UserCuratedIngredientsGarnishModel(
                 0,
                 0,
                 additionalIngredientsItemList.get(i).id,
                 0,
                 additionalIngredientsItemList.get(i).qty.toString(),
-                "1",
+                additionalIngredientsItemList.get(i).garnishQuantMetric,
                 fkUserId,
                 userGarnish,
                 1
@@ -487,6 +497,10 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                  UserRecipePutApiCall
              )
          } else {*/
+
+        val gson = Gson()
+        val jsonString = gson.toJson(postRecipeModel)
+
         addUserCustomRecipeApicall(
             this,
             postRecipeModel,
@@ -572,7 +586,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                             item.qty,
                             item.id,
                             item.brandId,
-                            item.isCustom
+                            item.isCustom,
+                            item.garnishQuantMetric
                         )
                     )
                     setGarnishData()
@@ -586,7 +601,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                             item.qty,
                             item.id,
                             item.brandId,
-                            item.isCustom
+                            item.isCustom,
+                            item.garnishQuantMetric
                         )
                     )
                     setAdditionalIngredientData(false)

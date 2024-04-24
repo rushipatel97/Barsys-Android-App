@@ -2,20 +2,17 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
-import com.google.common.reflect.TypeToken
-import com.google.gson.Gson
-import java.lang.reflect.Type
+import com.shawnlin.numberpicker.NumberPicker
 
 class SelectQuantityActivity : BaseActivity() {
 
@@ -28,7 +25,14 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var itemNameTv: TextView
     private lateinit var addTv: TextView
     private lateinit var enterQtyEdt: EditText
+    private lateinit var numberPicker: NumberPicker
     private var isMlSelect = true
+    private var isGarnishSelect = -1
+
+    var pickerValue = arrayOf(
+        "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
+        "BARSPOON(S)"
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,9 +47,23 @@ class SelectQuantityActivity : BaseActivity() {
         addTv = findViewById(R.id.addTv)
         enterQtyEdt = findViewById(R.id.enterQtyEdt)
         moreIv = findViewById(R.id.moreIv)
+        numberPicker = findViewById(R.id.numberPicker)
 
         val item: LiquorAndMixerItemModel =
             intent.getSerializableExtra("item") as LiquorAndMixerItemModel
+
+        isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
+
+        if (isGarnishSelect != -1) {
+            numberPicker.visibility = View.VISIBLE
+            numberPicker.wrapSelectorWheel = true
+            numberPicker.isScrollerEnabled = true
+            numberPicker.displayedValues = pickerValue
+            numberPicker.minValue = 1
+            numberPicker.maxValue = pickerValue.size
+        } else {
+            numberPicker.visibility = View.GONE
+        }
 
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
@@ -109,6 +127,7 @@ class SelectQuantityActivity : BaseActivity() {
 
 
             item.qty = Integer.parseInt(enterQtyEdt.text.toString().trim()).toDouble()
+            item.garnishQuantMetric = numberPicker.value.toString()
 
             val intent = Intent()
             intent.putExtra("item", item)
