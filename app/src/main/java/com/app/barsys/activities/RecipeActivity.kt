@@ -62,6 +62,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
             recipeModel = RecipeModel()
             recipeModel.name = userRecipeModel.name
+            recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
             recipeModel.isCustom = 1
             recipeModel.id = userRecipeModel.id
             recipeModel.image = userRecipeModel.image
@@ -72,7 +73,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             recipeModel.authorName = userRecipeModel.authorName
 
             val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
-            for (mixer in userRecipeModel.userCuratedMixersBaseModels) {
+
+            val userCuratedMixersBaseModels =
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+            for (mixer in userCuratedMixersBaseModels!!) {
                 val curatedMixer = CuratedMixersBaseModel()
                 curatedMixer.id = mixer.id
                 curatedMixer.mixerQuantValue = mixer.mixerQuantValue
@@ -83,7 +88,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             recipeModel.curatedMixersBaseModels = mixers
 
             val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
-            for (mixer in userRecipeModel.userCuratedIngredientsBaseModels) {
+
+            val userCuratedIngredientsBaseModel =
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+            for (mixer in userCuratedIngredientsBaseModel!!) {
                 val curatedMixer = CuratedIngredientsBaseModel()
                 curatedMixer.id = mixer.id
                 if (mixer.baseQuantValue != null) {
@@ -98,9 +107,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
 
             val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
-            for (mixer in userRecipeModel.userCuratedIngredientsGarnishModels) {
+
+            val userCuratedIngredientsGarnishModels =
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                    ?.getAllById(recipeId)
+
+            for (mixer in userCuratedIngredientsGarnishModels!!) {
                 val curatedMixer = CuratedIngredientsGarnishModel()
                 curatedMixer.id = mixer.id
+                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
                 if (mixer.garnishQuantValue != null) {
                     curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
                 } else {
@@ -222,37 +237,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         }
         moreImg.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreImg)
-            customDialog.setCraftClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 1)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setCreateClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 2)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setExploreClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 3)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setMyBarClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 4)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setSearchClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 5)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-
             customDialog.show()
         }
     }

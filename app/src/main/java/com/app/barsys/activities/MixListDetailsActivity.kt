@@ -116,37 +116,6 @@ class MixListDetailsActivity : BaseActivity() {
 
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
-            customDialog.setCraftClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 1)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setCreateClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 2)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setExploreClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 3)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setMyBarClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 4)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-            customDialog.setSearchClickListener {
-                val intent = Intent()
-                intent.putExtra("tab", 5)
-                setResult(RESULT_OK, intent)
-                finish()
-            }
-
             customDialog.show()
         }
     }

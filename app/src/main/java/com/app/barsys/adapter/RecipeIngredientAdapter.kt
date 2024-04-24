@@ -14,7 +14,7 @@ import com.app.barsys.utils.Constants
 class RecipeIngredientAdapter(
     private val recipeIngredientList: List<CuratedIngredientsBaseModel>,
     private val mContext: Context,
-    private val qtyMeasurementText: String,
+    private val qtyMeasurementText: String
 ) :
     RecyclerView.Adapter<RecipeIngredientAdapter.RecipeIngredientViewHolder>() {
 

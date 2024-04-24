@@ -17,7 +17,8 @@ import com.google.gson.Gson
 
 class AddLiquorMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>?,
-    private val mContext: Context
+    private val mContext: Context,
+    private var isFromSearch: Boolean = false
 ) :
     RecyclerView.Adapter<AddLiquorMixerAdapter.AddLiquorMixerViewHolder>() {
 
@@ -48,9 +49,12 @@ class AddLiquorMixerAdapter(
         holder.subTitle.text = item.subTitle
 
         holder.itemLayout.setOnClickListener {
-            val intent = Intent(mContext, SelectQuantityActivity::class.java)
-            intent.putExtra("item", item)
-            (mContext as Activity).startActivityForResult(intent, 111)
+            if (!isFromSearch) {
+                val intent = Intent(mContext, SelectQuantityActivity::class.java)
+                intent.putExtra("item", item)
+                (mContext as Activity).startActivityForResult(intent, 111)
+            }
+
         }
 
     }

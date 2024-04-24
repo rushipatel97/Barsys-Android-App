@@ -69,6 +69,7 @@ import com.app.barsys.utils.Config.Companion.getPrefBoolean
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Config.Companion.setPrefInt
+import com.app.barsys.utils.Config.Companion.setPrefLong
 import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryBaseGetApiCall
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryMixerGetApiCall
@@ -134,6 +135,7 @@ import com.app.barsys.utils.Constants.introScreens
 import com.app.barsys.utils.Constants.noInternet
 import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.userDisplayImage
+import com.app.barsys.utils.Constants.userDob
 import com.app.barsys.utils.Constants.userEmail
 import com.app.barsys.utils.Constants.userHardware
 import com.app.barsys.utils.Constants.userId
@@ -399,6 +401,19 @@ open class BaseActivity : AppCompatActivity() {
             apiService.deleteServiceCall("user/playlist/$playListId", accessToken)
         callService(call, tag!!, context!!)
     }
+    fun updateViewOfNews(context: Context, id: Int, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall("news/updateviewofnews?id=$id", accessToken!!)
+        callService(call, tag, context)
+    }
+    fun getNewsdetails(context: Context, id: Int, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> = apiService.allGetServiceCall("news/newsdetails?id=$id", accessToken!!)
+        callService(call, tag, context)
+    }
+
 
     open fun likeUnlike(context: Context?, likeUnlikeModel: LikeUnlikeModel, tag: String?) {
         if (likeUnlikeModel.isLike == 0) {
@@ -1564,6 +1579,7 @@ open class BaseActivity : AppCompatActivity() {
                     setPrefInt(userType, usertype)
                     setPrefInt(userHardware, hasHardware)
                     setPrefInt(usermagentoStoreUserId, magentoStoreUserId)
+                    setPrefLong(userDob, dateOfBirth)
                     val introScreen: Boolean = getPrefBoolean(introScreens)
                     updateDeviceToken(this, "accessTokenUpdate")
 

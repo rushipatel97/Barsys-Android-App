@@ -20,12 +20,14 @@ import com.app.barsys.fragments.BarsysMixlistFragment
 import com.app.barsys.fragments.MyMixListFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.JsonElement
 
 class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.DeleteItem {
 
     private lateinit var backImg: ImageView
     private lateinit var createIv: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var barsysMixListTv: TextView
     private lateinit var myMixListTv: TextView
@@ -43,6 +45,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
         backImg = findViewById(R.id.back_img)
         titleTv = findViewById(R.id.titleTv)
         createIv = findViewById(R.id.createIv)
+        moreIv = findViewById(R.id.moreIv)
         mixlistViewPager = findViewById(R.id.mixlistViewPager)
         barsysMixListTv = findViewById(R.id.barsysMixListTv)
         myMixListTv = findViewById(R.id.myMixListTv)
@@ -56,6 +59,10 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
             val intent = Intent(this, CreateEditMixListActivity::class.java)
             intent.putExtra("isFromEdit", false)
             startActivityForResult(intent, 222)
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
         }
 
         buttons.forEachIndexed { index, button ->

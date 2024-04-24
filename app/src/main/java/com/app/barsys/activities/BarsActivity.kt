@@ -17,6 +17,7 @@ import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 
 class BarsActivity : BaseActivity() {
@@ -26,6 +27,7 @@ class BarsActivity : BaseActivity() {
     private lateinit var cocktailsTv: TextView
     private lateinit var barsViewPager: ViewPager
     private lateinit var imageViewPager: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var titleTv: TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +44,7 @@ class BarsActivity : BaseActivity() {
         barsViewPager = findViewById(R.id.barsViewPager)
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
+        moreIv = findViewById(R.id.moreIv)
 
         backImg.setOnClickListener { finish() }
 
@@ -60,6 +63,10 @@ class BarsActivity : BaseActivity() {
 
 
         setViewPager(barsViewPager, buttons)
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
+        }
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {

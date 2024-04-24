@@ -4,6 +4,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.text.InputType
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -149,7 +150,6 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
             Config.setPrefString(Constants.userDisplayImage,profileImageString)
             Config.setPrefString(Constants.userEmail,emailET.text.toString())
             showToast("Update Successfully!")
-
         }
     }
 }

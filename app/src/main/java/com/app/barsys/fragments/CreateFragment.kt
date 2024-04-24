@@ -144,7 +144,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
                     (activity as HomeActivity).setTab(tabPosition)
                 }
             } else {
-                val item: LiquorAndMixerItemModel = data.getSerializableExtra("item") as LiquorAndMixerItemModel
+                val item: LiquorAndMixerItemModel =
+                    data.getSerializableExtra("item") as LiquorAndMixerItemModel
                 if (isLiquorSelect) {
                     liquorItemList.add(
                         LiquorAndMixerItemModel(
@@ -175,7 +176,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
                     setMixerData()
                 }
             }
-
         }
     }
 

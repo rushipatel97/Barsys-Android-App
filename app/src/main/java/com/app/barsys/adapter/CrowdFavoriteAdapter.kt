@@ -75,7 +75,7 @@ class CrowdFavoriteAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            (mContext as HomeActivity).startActivityForResult(intent,1111)
+            (mContext as HomeActivity).startActivity(intent)
         }
     }
 

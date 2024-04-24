@@ -1,14 +1,21 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.BlogDetailsActivity
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.LikeUnlikeModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -24,6 +31,7 @@ class BlogPostAdapter(
         val likeBlogPost: ImageView = itemView.findViewById(R.id.likeBlogPost)
         val blogTitleTv: TextView = itemView.findViewById(R.id.blogTitleTv)
         val readTimeTv: TextView = itemView.findViewById(R.id.readTimeTv)
+        val blogMainLayout: LinearLayout = itemView.findViewById(R.id.blogMainLayout)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BlogPostViewHolder {
@@ -44,13 +52,27 @@ class BlogPostAdapter(
             holder.likeBlogPost.setImageResource(R.drawable.heart_red_blog_post)
         }
         holder.likeBlogPost.setOnClickListener {
-            if (blogPost.likedByYou == 0) {
-                blogPost.likedByYou = 1
-                holder.likeBlogPost.setImageResource(R.drawable.heart_red_blog_post)
-            } else {
+            val likeUnlikeModel: LikeUnlikeModel
+            if (blogPost.likedByYou == 1) {
                 blogPost.likedByYou = 0
+                likeUnlikeModel = LikeUnlikeModel(blogPost.id, 0, blogPost.likedByYou)
                 holder.likeBlogPost.setImageResource(R.drawable.heart_blog_post)
+            } else {
+                blogPost.likedByYou = 1
+                likeUnlikeModel = LikeUnlikeModel(blogPost.id, 0, blogPost.likedByYou)
+                holder.likeBlogPost.setImageResource(R.drawable.heart_red_blog_post)
             }
+
+            /* (mContext as BaseActivity).likeUnlike(
+                 mContext,
+                 likeUnlikeModel,
+                 Constants.PostUserFavoritesApiCall
+             )*/
+        }
+        holder.blogMainLayout.setOnClickListener {
+            val intent = Intent(mContext, BlogDetailsActivity::class.java)
+            intent.putExtra("blogPostId", blogPost.id)
+            mContext.startActivity(intent)
         }
     }
 

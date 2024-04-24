@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/recipe_main_bg"
-    tools:context=".activities.RecipeActivity">
+    android:background="@drawable/recipe_main_bg">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -33,7 +32,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:scaleType="fitXY"
-                        android:src="@drawable/recipe_header_img" />
+                        android:src="@drawable/recipe_header_img"
+                        android:contentDescription="@string/app_name" />
 
                     <View
                         android:layout_width="match_parent"
@@ -162,13 +162,14 @@
 
         <ImageView
             android:id="@+id/moreImg"
-            android:layout_width="4dp"
+            android:layout_width="20dp"
             android:layout_height="20dp"
             android:clickable="true"
             android:layout_centerVertical="true"
             android:layout_marginStart="20dp"
+            android:focusable="true"
             android:src="@drawable/more_vertical"
-            android:focusable="true" />
+            android:contentDescription="@string/app_name" />
 
         <ImageView
             android:id="@+id/customizeImageView"
@@ -176,7 +177,7 @@
             android:layout_height="32dp"
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
-            android:layout_toRightOf="@id/moreImg"
+            android:layout_toEndOf="@id/moreImg"
             android:src="@drawable/settings" />
 
         <TextView

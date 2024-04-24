@@ -164,7 +164,7 @@ class SearchFragment : Fragment() {
                 }
 
                 filterItemList.addAll(itemList)
-                liquorMixerAdapter = AddLiquorMixerAdapter(filterItemList, requireActivity())
+                liquorMixerAdapter = AddLiquorMixerAdapter(filterItemList, requireActivity(),true)
                 val layoutManager =
                     LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
                 recyclerView.layoutManager = layoutManager

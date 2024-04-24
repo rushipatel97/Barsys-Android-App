@@ -9,10 +9,12 @@ import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 
 class PreferenceActivity : AppCompatActivity() {
 
     private lateinit var backImg: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var mlTv: TextView
     private lateinit var ozTv: TextView
 
@@ -23,6 +25,7 @@ class PreferenceActivity : AppCompatActivity() {
         backImg = findViewById(R.id.back_img)
         mlTv = findViewById(R.id.mlTv)
         ozTv = findViewById(R.id.ozTv)
+        moreIv = findViewById(R.id.moreIv)
 
         val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
@@ -71,6 +74,10 @@ class PreferenceActivity : AppCompatActivity() {
             val alert = builder.create()
             alert.show()
         }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
+        }
     }
 
     private fun serOZSelectionUi() {
@@ -86,6 +93,7 @@ class PreferenceActivity : AppCompatActivity() {
 
         mlTv.setBackgroundColor(resources.getColor(R.color.transparant))
         mlTv.setTextColor(resources.getColor(R.color.white))
+
     }
 
     private fun setMlSelectionUI() {

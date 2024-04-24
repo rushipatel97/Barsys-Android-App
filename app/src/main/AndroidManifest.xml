@@ -35,13 +35,28 @@
         android:roundIcon="@drawable/icon_black"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
-        tools:targetApi="31"
-        tools:replace="android:allowBackup">
+        tools:replace="android:allowBackup"
+        tools:targetApi="31">
+        <activity
+            android:name=".activities.VideoViewActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"/>
+        <activity
+            android:name=".activities.BlogDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.BlogListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.RecipeListActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.BarsActivity"
             android:exported="false"
