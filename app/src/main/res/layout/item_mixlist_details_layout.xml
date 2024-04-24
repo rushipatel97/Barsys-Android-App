@@ -6,7 +6,7 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="135dp"
+        android:layout_height="175dp"
         android:layout_marginTop="18dp">
 
         <com.makeramen.roundedimageview.RoundedImageView
@@ -31,7 +31,8 @@
             android:layout_alignParentEnd="true"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="15dp"
-            android:src="@drawable/heart_create" />
+            android:src="@drawable/heart_create"
+            android:contentDescription="@string/app_name" />
 
         <RelativeLayout
             android:layout_width="match_parent"

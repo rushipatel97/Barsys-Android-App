@@ -13,7 +13,6 @@ import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
-import com.app.barsys.fragments.MyMixListFragment
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -31,6 +30,7 @@ class MixListDetailsActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mix_list_details)
+
         init()
         setData()
     }
@@ -74,7 +74,6 @@ class MixListDetailsActivity : BaseActivity() {
             }
         }
 
-
         val readyAdapter = MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         mixListDetailsRv.layoutManager = layoutManager
@@ -92,6 +91,7 @@ class MixListDetailsActivity : BaseActivity() {
         backImg.setOnClickListener {
             finish()
         }
+
         editIv.setOnClickListener {
             val userPlayList = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getAllRecipe(
                 Config.getPrefInt(
@@ -113,6 +113,7 @@ class MixListDetailsActivity : BaseActivity() {
             intent.putExtra("categoryPlayListsTable", categoryPlayListsTable)
             startActivityForResult(intent, 222)
         }
+
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.setCraftClickListener {

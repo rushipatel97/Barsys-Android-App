@@ -1194,11 +1194,12 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
-    override fun onPause() {
-        super.onPause()
+    override fun onStop() {
+        super.onStop()
         if (!isRegistered) {
             return
         }
+
         unregisterReceiver(receiver)
     }
 

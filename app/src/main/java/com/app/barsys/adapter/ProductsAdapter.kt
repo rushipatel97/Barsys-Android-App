@@ -13,7 +13,6 @@ import com.app.barsys.models.BlogPostModel
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
-
 class ProductsAdapter(
     private val productsList: List<BlogPostModel>,
     private val mContext: Context,
@@ -21,7 +20,7 @@ class ProductsAdapter(
     RecyclerView.Adapter<ProductsAdapter.ProductsViewHolder>() {
 
     inner class ProductsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val bars_iv: RoundedImageView = itemView.findViewById(R.id.bars_iv)
+        val barsIv: RoundedImageView = itemView.findViewById(R.id.bars_iv)
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
     }
 
@@ -34,14 +33,12 @@ class ProductsAdapter(
 
     override fun onBindViewHolder(holder: ProductsViewHolder, position: Int) {
         val bars = productsList[position]
-        Glide.with(mContext).load(bars.imageUrl).into(holder.bars_iv)
+
+        Glide.with(mContext).load(bars.imageUrl).into(holder.barsIv)
         holder.titleTv.text = bars.title
 
         holder.itemView.setOnClickListener {
-            val intent = Intent(
-                mContext,
-                TermsConditionsScreen::class.java
-            )
+            val intent = Intent(mContext, TermsConditionsScreen::class.java)
             var url = "https://thebarsys.com/products/barsys-2-0"
             if (position == 0){
                 url = "https://thebarsys.com/products/barsys-360"

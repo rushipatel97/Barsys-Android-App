@@ -147,15 +147,15 @@ public class BLservice implements DataListener {
                     dismissProgressDialog();
 
                     if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
-                        if (hashMap.size() == 1) {
+                        /*if (hashMap.size() == 1) {
                             ArrayList<BLEdevice> list = new ArrayList<>();
                             for (String key : hashMap.keySet()) {
                                 list.add(hashMap.get(key));
                             }
                             deviceFinal = list.get(0).bluetoothDevice;
                             connectToDevice(list.get(0).bluetoothDevice, activity);
-                        } else {
-                            if (hashMap.size() > 1) {
+                        } else {*/
+                            if (hashMap.size() > 0) {
                                 /*AvailableMachinesDialog availableMachinesDialog = new AvailableMachinesDialog(hashMap, activity, BLservice.this, activity);
                                 availableMachinesDialog.setCancelable(false);
                                 availableMachinesDialog.show(activity.getFragmentManager(), "");*/
@@ -170,7 +170,7 @@ public class BLservice implements DataListener {
                                     Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                                 });
                             }
-                        }
+                        //}
                     }
                 } else {
                     activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));

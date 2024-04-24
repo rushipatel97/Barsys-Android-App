@@ -18,6 +18,7 @@ import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LikeUnlikeModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -40,6 +41,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private lateinit var recipeViewPager: ViewPager
     private lateinit var recipeModel: RecipeModel
     private var isCustom = false
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -135,9 +138,18 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         craftTv = findViewById(R.id.craftTv)
         moreImg = findViewById(R.id.moreImg)
         recipeViewPager = findViewById(R.id.recipeViewPager)
+        val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
 
         backImg.setOnClickListener {
             finish()
+        }
+
+        customizeImageView.setOnClickListener {
+
+            val intent = Intent(this, SaveDrinkActivity::class.java)
+            intent.putExtra("recipeId", recipeModel.id)
+            intent.putExtra("fromRecipeDetails", true)
+            startActivity(intent)
         }
 
         shareImageView.setOnClickListener {

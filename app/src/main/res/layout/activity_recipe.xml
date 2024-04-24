@@ -167,10 +167,11 @@
             android:clickable="true"
             android:layout_centerVertical="true"
             android:layout_marginStart="20dp"
-            android:src="@drawable/more_vertical" />
+            android:src="@drawable/more_vertical"
+            android:focusable="true" />
 
         <ImageView
-            android:id="@+id/setting_img"
+            android:id="@+id/customizeImageView"
             android:layout_width="37dp"
             android:layout_height="32dp"
             android:layout_centerVertical="true"

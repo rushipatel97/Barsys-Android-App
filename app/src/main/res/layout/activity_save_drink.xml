@@ -55,7 +55,7 @@
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp">
 
-            <com.app.barsys.utils.EditTextBackEvent
+            <androidx.appcompat.widget.AppCompatEditText
                 android:id="@+id/drinkNameEt"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
@@ -65,6 +65,7 @@
                 android:hint="Enter Drink Name"
                 android:letterSpacing="0.01"
                 android:maxLines="1"
+                android:inputType="textCapWords"
                 android:singleLine="true"
                 android:textColor="@color/white4"
                 android:textColorHint="@color/white4"

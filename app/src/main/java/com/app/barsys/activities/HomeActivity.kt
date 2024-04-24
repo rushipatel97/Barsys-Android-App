@@ -63,7 +63,7 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.dismissCustomProgress
 import com.app.barsys.utils.Config.Companion.getPrefString
@@ -274,8 +274,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         deviceInfoTv.setOnClickListener {
-            drawerLayout.closeDrawer(GravityCompat.END)
-            openDialog()
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.disconnectble(this)
+
+                drawerLayout.closeDrawer(GravityCompat.END)
+            }else{
+                showToast("Please connect to coaster")
+            }
         }
 
         storeLayout.setOnClickListener {
@@ -338,18 +343,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         systemResetTv.setOnClickListener {
 
-            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            if (mBindedService != null && mBindedService!!.btConnect) {
                 val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
                 builder.setMessage("Are you sure you want to reset system?")
                     .setCancelable(false)
                     .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
                         dialog.cancel()
 
+                        mBindedService!!.sendMessage("202")
                     }
                     .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
                 val alert = builder.create()
                 alert.show()
-            }else{
+            } else {
                 showToast("Please connect to coaster")
             }
         }
@@ -377,7 +383,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         deviceLayout.setOnClickListener {
-            if (deviceInfoTv.visibility == View.GONE) {
+            if (deviceInfoTv.visibility == View.GONE && mBindedService != null && mBindedService!!.btConnect) {
                 bluetoothIv.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 deviceIcon.imageTintList =
@@ -400,6 +406,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.white))
                 rightArrowDevice.rotation = 0f
                 deviceTv.setTextColor(resources.getColor(R.color.white))
+
+                drawerLayout.closeDrawer(GravityCompat.END)
+                openDialog()
             }
         }
 
@@ -544,7 +553,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         for (key in hashMap.keys) {
             list.add(hashMap[key]!!)
         }
-        val adapter = AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+        val adapter = AvailableMachineAdapter(list, mBindedService, activity, null)
         adapter.dialog = dialog
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = adapter

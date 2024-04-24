@@ -197,10 +197,8 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 112 && resultCode == Activity.RESULT_OK) {
-
-
-            val recipeId = intent.getIntExtra("item", 0)
+        if (requestCode == 112 && resultCode == Activity.RESULT_OK && data != null) {
+            val recipeId = data.getIntExtra("item", 0)
             val item = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
 
             if (item != null) {
@@ -210,7 +208,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 }
                 if (recipeModelsList != null) {
                     for (i in recipeModelsList.indices) {
-                        if (recipeModelsList.get(i).id === item.id) {
+                        if (recipeModelsList.get(i).id == item.id) {
                             showToast("Recipe Already added")
                             return
                         }
@@ -222,7 +220,6 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 recipeModelsList.add(item)
                 setAdapter()
             }
-
         }
     }
 

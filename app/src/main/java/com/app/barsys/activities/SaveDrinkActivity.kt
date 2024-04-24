@@ -17,6 +17,7 @@ import android.widget.TextView
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
+import androidx.appcompat.widget.AppCompatEditText
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -26,6 +27,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.GlassModel
 import com.app.barsys.database.IceModel
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.PostRecipeModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
@@ -42,7 +44,6 @@ import com.app.barsys.utils.Constants.UploadImage
 import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.userId
 import com.bumptech.glide.Glide
-import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MultipartBody
@@ -72,7 +73,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private lateinit var glassLayout: RelativeLayout
     private lateinit var iceLayout: RelativeLayout
     private lateinit var addAdditionalIngredientLayout: RelativeLayout
-    private lateinit var drinkNameEt: EditText
+    private lateinit var drinkNameEt: AppCompatEditText
     private lateinit var extraEt: EditText
     private lateinit var aboutEt: EditText
     private lateinit var drinkImageView: ImageView
@@ -99,24 +100,45 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         setIngredientsData()
         setMixerData()
         setGarnishData()
+        setAdditionalIngredientData(true)
         setIceSpinner()
         setGlassSpinner()
     }
 
     private fun setGarnishData() {
-        val totalQty = garnishItemList.sumOf { it.qty }
+        val garnishes : ArrayList<LiquorAndMixerItemModel> = ArrayList()
+
+        for (gar in garnishItemList){
+            if (gar.isCustom == 0){
+                garnishes.add(gar)
+            }
+        }
+
+        val totalQty = garnishes.sumOf { it.qty }
         garnishItemTextTv.text = totalQty.toString()
 
         val readyAdapter =
-            SelectedIngredientsMixerAndGarnishAdapter(garnishItemList, this, garnish, this)
+            SelectedIngredientsMixerAndGarnishAdapter(garnishes, this, garnish, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        garnishItemCountTv.text = "(" + garnishItemList.size + ")"
+        garnishItemCountTv.text = "(" + garnishes.size + ")"
         garnishRv.layoutManager = layoutManager
         garnishRv.adapter = readyAdapter
         garnishRv.onFlingListener = null
     }
 
-    private fun setAdditionalIngredientData() {
+
+    private fun setAdditionalIngredientData(isFirst : Boolean) {
+
+        if (isFirst) {
+            val garnishes: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+            for (gar in garnishItemList) {
+                if (gar.isCustom == 1) {
+                    garnishes.add(gar)
+                }
+            }
+            additionalIngredientsItemList.addAll(garnishes)
+        }
+
         val totalQty = additionalIngredientsItemList.sumOf { it.qty }
         additionalIngredientItemTextTv.text = totalQty.toString()
 
@@ -225,10 +247,81 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
         backImg.setOnClickListener { finish() }
 
-        mixerItemList =
-            (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
-        liquorItemList =
-            (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+
+        val fromRecipeDetails = intent.getBooleanExtra("fromRecipeDetails", false)
+
+        if (fromRecipeDetails) {
+            val recipeId = intent.getIntExtra("recipeId", 0)
+            var recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+
+            if (recipeModel != null) {
+                recipeModel = Config.getRecipe(this, recipeModel)
+                recipeModel.curatedIngredientsGarnishModels =
+                    AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
+                for (rM in recipeModel.curatedIngredientsBaseModels) {
+                    liquorItemList.add(
+                        LiquorAndMixerItemModel(
+                            rM.name,
+                            "",
+                            false,
+                            "",
+                            rM.baseQuantValue,
+                            rM.id,
+                            0,
+                            0
+                        )
+                    )
+                }
+                for (rM in recipeModel.curatedIngredientsGarnishModels) {
+                    val name = AppDatabase.getDatabase(this)?.garnishDao()?.getNameById(rM.fkIngredientGarnish)
+                    val garnishData = LiquorAndMixerItemModel(name, "", false, "",
+                        rM.garnishQuantValue, rM.id,
+                        0,
+                        rM.requiredExtra
+                    )
+                    if (rM.requiredExtra == 1){
+                        additionalIngredientsItemList.add(garnishData)
+                    }else {
+                        garnishItemList.add(garnishData)
+                    }
+                }
+                for (rM in recipeModel.curatedMixersBaseModels) {
+                    mixerItemList.add(
+                        LiquorAndMixerItemModel(
+                            rM.name,
+                            "",
+                            false,
+                            "",
+                            rM.mixerQuantValue,
+                            rM.id,
+                            0,
+                            0
+                        )
+                    )
+                }
+
+                glassId = recipeModel.fkIngredientGlass
+                iceId = recipeModel.fkIngredientIce
+
+                if (glassId != 0) {
+                    val glass = AppDatabase.getDatabase(this)?.glassDao()?.getById(glassId)
+                    glassTextTv.text = glass
+                }
+                if (iceId != 0) {
+                    val ice = AppDatabase.getDatabase(this)?.iceDao()?.getById(iceId)
+                    iceTextTv.text = ice
+                }
+
+                //extraEt.setText(recipeModel.additionalInstrucutions)
+                aboutEt.setText(recipeModel.about)
+            }
+        } else {
+            mixerItemList =
+                (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList =
+                (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+        }
+
 
         addIngredientLayout.setOnClickListener {
             val intent = Intent(this, AddLiquorAndMixerActivity::class.java)
@@ -310,7 +403,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         }
 
         val userCuratedIngredientsGarnishModels: ArrayList<UserCuratedIngredientsGarnishModel> =
-            ArrayList<UserCuratedIngredientsGarnishModel>()
+            ArrayList()
         for (i in garnishItemList.indices) {
             val userGarnish = UserGarnish(
                 garnishItemList.get(i).id,
@@ -329,14 +422,14 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
         for (i in additionalIngredientsItemList.indices) {
             val userGarnish = UserGarnish(
-                additionalIngredientsItemList.get(i).id,
-                additionalIngredientsItemList.get(i).title,
+                additionalIngredientsItemList[i].id,
+                additionalIngredientsItemList[i].title,
                 "none",
                 "none",
                 fkUserId
             )
             val userCuratedIngredientsBaseModel = UserCuratedIngredientsGarnishModel(
-                additionalIngredientsItemList.get(i).id,
+                0,
                 0,
                 additionalIngredientsItemList.get(i).id,
                 0,
@@ -499,7 +592,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                             item.isCustom
                         )
                     )
-                    setAdditionalIngredientData()
+                    setAdditionalIngredientData(false)
                 }
 
             }

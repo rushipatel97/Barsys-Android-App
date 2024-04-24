@@ -10,7 +10,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -41,6 +45,24 @@ class ExploreRecipeDetailsAdapter(
         Glide.with(mContext).load(allMixList.image).into(holder.exploreRecipeDetailsIv)
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.description
+
+        holder.heart_tv.setOnClickListener {
+            val likeUnlikeModel: LikeUnlikeModel
+            if (allMixList.likedByYou == 1) {
+                allMixList.likedByYou = 0
+                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+            } else {
+                allMixList.likedByYou = 1
+                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+            }
+
+            (mContext as BaseActivity).likeUnlike(
+                mContext,
+                likeUnlikeModel,
+                Constants.PostUserFavoritesApiCall
+            )
+            Config.setLikeDislike(allMixList.likedByYou, holder.heart_tv)
+        }
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)

@@ -137,15 +137,14 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
-            isLiquorSelect == data?.getSerializableExtra("isLiquorSelect")
-            val tabPosition = data?.getIntExtra("tab", 0)
+            isLiquorSelect = data?.getBooleanExtra("isLiquorSelect", false)!!
+            val tabPosition = data.getIntExtra("tab", 0)
             if (tabPosition != 0) {
                 if (activity is HomeActivity) {
-                    (activity as HomeActivity).setTab(tabPosition!!)
+                    (activity as HomeActivity).setTab(tabPosition)
                 }
             } else {
-                var item: LiquorAndMixerItemModel =
-                    data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                val item: LiquorAndMixerItemModel = data.getSerializableExtra("item") as LiquorAndMixerItemModel
                 if (isLiquorSelect) {
                     liquorItemList.add(
                         LiquorAndMixerItemModel(
