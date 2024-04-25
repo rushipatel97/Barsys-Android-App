@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
@@ -37,7 +38,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
-
+    private lateinit var likeImg: ImageView
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -71,6 +72,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
     }
 
     private fun init(view: View) {
+        likeImg = view.findViewById(R.id.likeImg)
         liqourButtonTv = view.findViewById(R.id.liqourButtonTv)
         mixerButtonTv = view.findViewById(R.id.mixerButtonTv)
         addItemLayout = view.findViewById(R.id.addItemLayout)
@@ -96,6 +98,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
             isLiquorSelect = false
             selectionTextTv.text = "Add Mixer"
             setMixerData()
+        }
+
+        likeImg.setOnClickListener {
+            val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
+            startActivity(intent)
         }
 
         addItemLayout.setOnClickListener {

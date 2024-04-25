@@ -6,6 +6,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.ExploreRecipeDetailsAdapter
+import com.app.barsys.adapter.MyDrinkDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.interfaces.ResponseInterface
@@ -18,13 +19,14 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.UserRecipeGetApiCall2
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.JsonElement
 
 class MyDrinksActivity : BaseActivity(), ResponseInterface {
 
     private lateinit var myDrinksRv: RecyclerView
     private val filterRecipeModels: ArrayList<UserRecipeModel> = java.util.ArrayList()
-
+    private lateinit var moreIv: ImageView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_drinks)
@@ -35,10 +37,15 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
 
     private fun init() {
         myDrinksRv = findViewById(R.id.myDrinksRv)
+        moreIv = findViewById(R.id.moreIv)
         val backImg: ImageView = findViewById(R.id.backImg)
 
         backImg.setOnClickListener {
             finish()
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
         }
     }
 
@@ -88,13 +95,16 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
             )
             AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
 
-            recipeModels = AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId) as ArrayList<UserRecipeModel>
+            recipeModels = AppDatabase.getDatabase(this)?.userRecipeDao()
+                ?.getAll(userId) as ArrayList<UserRecipeModel>
             filterRecipeModels.clear()
             filterRecipeModels.addAll(recipeModels)
 
-            val readyAdapter = ExploreRecipeDetailsAdapter(filterRecipeModels, this)
+            val readyAdapter = MyDrinkDetailsAdapter(filterRecipeModels, this)
             myDrinksRv.layoutManager = LinearLayoutManager(this)
             myDrinksRv.adapter = readyAdapter
+        } else if (tag.equals(Constants.DeleteUserRecipe, ignoreCase = true)) {
+
         }
     }
 }

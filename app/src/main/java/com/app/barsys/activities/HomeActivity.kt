@@ -374,7 +374,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         logoutTv.setOnClickListener {
-            logout()
+            drawerLayout.closeDrawer(GravityCompat.END)
+            openLogOutDialog()
         }
 
         preferenceTv.setOnClickListener {
@@ -547,6 +548,27 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             setOnResume()
             bluetoothClick()
+        }
+
+        dialog.show()
+    }
+
+    private fun openLogOutDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_log_out)
+
+        val logOutTv = dialog.findViewById<TextView>(R.id.logOutTv)
+        val noTv = dialog.findViewById<TextView>(R.id.noTv)
+
+        logOutTv.setOnClickListener {
+            dialog.dismiss()
+            logout()
+        }
+
+        noTv.setOnClickListener {
+            dialog.dismiss()
         }
 
         dialog.show()

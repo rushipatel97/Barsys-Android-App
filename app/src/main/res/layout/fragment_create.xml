@@ -34,6 +34,16 @@
                     android:src="@drawable/barsys_icon_explore" />
 
                 <ImageView
+                    android:id="@+id/likeImg"
+                    android:layout_width="24dp"
+                    android:layout_height="21dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toStartOf="@+id/userImg"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/heart_create" />
+
+                <ImageView
                     android:id="@+id/userImg"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
@@ -97,8 +107,8 @@
                     android:layout_height="14dp"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
-                    android:src="@drawable/add_icon"
-                    android:contentDescription="@string/app_name" />
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/add_icon" />
 
                 <TextView
                     android:id="@+id/selectionTextTv"
@@ -149,29 +159,29 @@
 
             <RelativeLayout
                 android:id="@+id/bottomViewRelativeLayout"
-                android:layout_alignParentBottom="true"
                 android:layout_width="match_parent"
-                android:layout_marginBottom="70dp"
-                android:layout_height="25dp">
+                android:layout_height="25dp"
+                android:layout_alignParentBottom="true"
+                android:layout_marginBottom="70dp">
 
                 <ImageView
-                    android:layout_above="@+id/viewBottom"
-                    android:layout_centerHorizontal="true"
-                    android:src="@android:drawable/arrow_up_float"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_above="@+id/viewBottom"
+                    android:layout_centerHorizontal="true"
                     android:layout_marginBottom="-5dp"
-                    app:tint="@color/white"
-                    android:contentDescription="@string/app_name" />
+                    android:contentDescription="@string/app_name"
+                    android:src="@android:drawable/arrow_up_float"
+                    app:tint="@color/white" />
 
                 <View
                     android:id="@+id/viewBottom"
-                    android:background="@color/white"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerHorizontal="true"
-                    android:src="@android:drawable/arrow_up_float"
                     android:layout_width="125dp"
                     android:layout_height="2dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_centerHorizontal="true"
+                    android:background="@color/white"
+                    android:src="@android:drawable/arrow_up_float"
                     app:tint="@color/white" />
             </RelativeLayout>
         </RelativeLayout>

@@ -29,6 +29,7 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
 
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
+    private lateinit var searchIcon: ImageView
     private lateinit var searchEdt: EditText
     private lateinit var itemRecyclerview: RecyclerView
     private var isLiquorInventorySelect = true
@@ -120,6 +121,7 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
         backImg = findViewById(R.id.back_img)
         searchEdt = findViewById(R.id.searchEdt)
         moreIv = findViewById(R.id.moreIv)
+        searchIcon = findViewById(R.id.searchIcon)
         itemRecyclerview = findViewById(R.id.item_recyclerview)
         isLiquorInventorySelect = intent.getBooleanExtra("isLiquorSelect", true)
 
@@ -137,6 +139,11 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
             }
 
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                }
                 setData(true, p0.toString())
             }
 
@@ -144,6 +151,11 @@ class AddLiquorMixerInventoryActivity : BaseActivity(),
             }
 
         })
+        searchIcon.setOnClickListener {
+            if(searchEdt.text.isNotEmpty()){
+                searchEdt.setText("")
+            }
+        }
     }
 
     override fun onResultSelected(resultCode: Int, data: LiquorAndMixerItemModel?) {

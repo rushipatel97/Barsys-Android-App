@@ -12,6 +12,8 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.PlayListsTable
+import com.bumptech.glide.Glide
+import com.makeramen.roundedimageview.RoundedImageView
 
 
 class ExploreRecipeAdapter(
@@ -22,6 +24,8 @@ class ExploreRecipeAdapter(
 
     inner class ExploreRecipeViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
+        val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
+        val recipeImg: RoundedImageView = itemView.findViewById(R.id.recipeImg)
         val exploreRecipeLayout: RelativeLayout = itemView.findViewById(R.id.exploreRecipeLayout)
     }
 
@@ -35,11 +39,13 @@ class ExploreRecipeAdapter(
     override fun onBindViewHolder(holder: ExploreRecipeViewHolder, position: Int) {
         val crowdFavorite = exploreRecipeList[position]
         holder.titleTv.text = crowdFavorite.name
+        holder.subTitleTv.text = "Explore from our " + crowdFavorite.name
+        Glide.with(mContext).load(crowdFavorite.playListImage).into(holder.recipeImg)
         holder.exploreRecipeLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", crowdFavorite.playListId)
             intent.putExtra("isFromMyMixList", false)
-            (mContext as HomeActivity).startActivityForResult(intent,1111)
+            (mContext as HomeActivity).startActivityForResult(intent, 1111)
         }
     }
 

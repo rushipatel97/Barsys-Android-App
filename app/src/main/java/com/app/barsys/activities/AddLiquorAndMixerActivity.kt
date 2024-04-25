@@ -26,6 +26,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
+    private lateinit var searchIcon: ImageView
     private lateinit var searchEditText: EditText
     private lateinit var itemRecyclerview: RecyclerView
     val filterItemList = ArrayList<LiquorAndMixerItemModel>()
@@ -236,6 +237,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         backImg = findViewById(R.id.back_img)
         searchEditText = findViewById(R.id.searchEditText)
         itemRecyclerview = findViewById(R.id.item_recyclerview)
+        searchIcon = findViewById(R.id.searchIcon)
         moreIv = findViewById(R.id.moreIv)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
         isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
@@ -254,6 +256,11 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
             }
 
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                }
                 setData(p0.toString())
             }
 
@@ -261,6 +268,11 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
             }
 
         })
+        searchIcon.setOnClickListener {
+            if(searchEditText.text.isNotEmpty()){
+                searchEditText.setText("")
+            }
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

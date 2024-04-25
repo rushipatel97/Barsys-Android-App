@@ -44,84 +44,25 @@
             android:id="@+id/like_img"
             android:layout_width="24dp"
             android:layout_height="21dp"
+            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:layout_marginEnd="15dp"
-            android:layout_toStartOf="@+id/user_img"
             android:contentDescription="@string/app_name"
             android:src="@drawable/heart_create" />
 
-
-        <ImageView
-            android:id="@+id/user_img"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="20dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/user_create"
-            android:tint="@color/white"
-            app:tint="@color/white" />
     </RelativeLayout>
 
-    <ScrollView
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@id/topLayout"
-        android:fillViewport="true"
-        android:nestedScrollingEnabled="false"
-        android:overScrollMode="never">
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout">
 
-        <RelativeLayout
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recipeListRv"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+    </RelativeLayout>
 
-            <include
-                android:id="@+id/layout1"
-                layout="@layout/activity_sub_view_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="15dp" />
-
-            <include
-                android:id="@+id/layout2"
-                layout="@layout/activity_sub_view_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/layout1"
-                android:layout_marginTop="15dp" />
-
-            <include
-                android:id="@+id/layout3"
-                layout="@layout/activity_sub_view_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/layout2"
-                android:layout_marginTop="15dp" />
-
-            <include
-                android:id="@+id/layout4"
-                layout="@layout/activity_sub_view_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/layout3"
-                android:layout_marginTop="15dp" />
-
-            <include
-                android:id="@+id/layout5"
-                layout="@layout/activity_sub_view_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/layout4"
-                android:layout_marginTop="15dp" />
-
-            <include
-                android:id="@+id/layout6"
-                layout="@layout/activity_sub_view_two"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/layout5"
-                android:layout_marginTop="15dp" />
-        </RelativeLayout>
-    </ScrollView>
 </RelativeLayout>

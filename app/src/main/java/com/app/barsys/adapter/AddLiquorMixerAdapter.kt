@@ -33,9 +33,15 @@ class AddLiquorMixerAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AddLiquorMixerViewHolder {
+        var view: View? = null
+        if(isFromSearch){
+            view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_ingredient_search, parent, false)
+        }else{
+            view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_add_liquor_mixer, parent, false)
+        }
 
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_add_liquor_mixer, parent, false)
         return AddLiquorMixerViewHolder(view)
     }
 

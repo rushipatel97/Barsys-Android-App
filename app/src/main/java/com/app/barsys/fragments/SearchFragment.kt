@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -31,6 +32,7 @@ class SearchFragment : Fragment() {
     private lateinit var view2: View
     private lateinit var view3: View
     private lateinit var searchEditText: EditText
+    private lateinit var searchIcon: ImageView
     private var which = 1
     private lateinit var readyAdapter: RecipeAdapter
     private var recipes: ArrayList<RecipeModel> = ArrayList()
@@ -64,6 +66,12 @@ class SearchFragment : Fragment() {
         view2 = view.findViewById(R.id.view2)
         view3 = view.findViewById(R.id.view3)
         searchEditText = view.findViewById(R.id.searchEditText)
+        searchIcon = view.findViewById(R.id.searchIcon)
+        searchIcon.setOnClickListener {
+            if(searchEditText.text.isNotEmpty()){
+                searchEditText.setText("")
+            }
+        }
 
         searchEditText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
@@ -71,6 +79,11 @@ class SearchFragment : Fragment() {
             }
 
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                }
                 searchFilter(which, p0.toString())
             }
 
@@ -164,7 +177,7 @@ class SearchFragment : Fragment() {
                 }
 
                 filterItemList.addAll(itemList)
-                liquorMixerAdapter = AddLiquorMixerAdapter(filterItemList, requireActivity(),true)
+                liquorMixerAdapter = AddLiquorMixerAdapter(filterItemList, requireActivity(), true)
                 val layoutManager =
                     LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
                 recyclerView.layoutManager = layoutManager

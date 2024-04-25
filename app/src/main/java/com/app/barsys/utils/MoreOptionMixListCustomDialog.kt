@@ -4,13 +4,18 @@ import android.app.Dialog
 import android.content.Context
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.TextView
 import com.app.barsys.R
 
-class MoreOptionMixListCustomDialog(context: Context, private val anchorView: ImageView) :
+class MoreOptionMixListCustomDialog(
+    context: Context,
+    private val anchorView: ImageView,
+    val isShowEditOption: Boolean
+) :
     Dialog(context) {
 
     private var editTextView: TextView? = null
@@ -35,6 +40,12 @@ class MoreOptionMixListCustomDialog(context: Context, private val anchorView: Im
         deleteTextView?.setOnClickListener {
             deleteClickListener?.invoke()
             dismiss()
+        }
+
+        if (isShowEditOption) {
+            editTextView!!.visibility = View.VISIBLE
+        } else {
+            editTextView!!.visibility = View.GONE
         }
 
         // Calculate position of anchorView on screen

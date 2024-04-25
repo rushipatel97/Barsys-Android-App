@@ -22,6 +22,7 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
 import com.app.barsys.activities.BlogListActivity
+import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BlogPostAdapter
@@ -288,7 +289,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBarsysMixologist() {
-        layoutTitleTextFour.text = "Bars and Mixologists"
+        layoutTitleTextFour.text = "Bars & Mixologists"
         val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
             .mixologistsDao()!!.all
 
@@ -311,7 +312,7 @@ class ExploreFragment : Fragment() {
         layoutTitleTextThree.text = "Explore Recipes"
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
-                .playlistDao()!!.all
+                .playlistDao()!!.allLimit5
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -322,11 +323,11 @@ class ExploreFragment : Fragment() {
         recyclerViewThree.adapter = readyAdapter
         recyclerViewThree.onFlingListener = null
 
-        seeAllLayout.visibility = View.GONE
-        /*seeAllLayout.setOnClickListener {
+        seeAllLayout.visibility = View.VISIBLE
+        seeAllLayout.setOnClickListener {
             val intent = Intent(context, ExploreRecipeActivity::class.java)
             startActivity(intent)
-        }*/
+        }
     }
 
     fun playAgainVideo() {
