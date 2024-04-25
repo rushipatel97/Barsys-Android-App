@@ -5,16 +5,14 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.PlayListsTable
-import com.app.barsys.models.BlogPostModel
-import com.app.barsys.models.BlogsModel
 import com.bumptech.glide.Glide
+import com.bumptech.glide.request.RequestOptions
 import com.makeramen.roundedimageview.RoundedImageView
 
 
@@ -41,7 +39,8 @@ class AllMixListAdapter(
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
 
-        Glide.with(mContext).load(allMixList.playListImage).into(holder.mixListIV)
+        Glide.with(mContext).load(allMixList.playListImage). apply(RequestOptions().override(250, 250))
+            .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
         holder.mixListSubTitleTv.text = allMixList.description
 

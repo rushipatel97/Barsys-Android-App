@@ -79,7 +79,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
             val userCuratedMixersBaseModels =
-                AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()?.getAll(recipeId)
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
 
             for (mixer in userCuratedMixersBaseModels!!) {
                 val curatedMixer = CuratedMixersBaseModel()
@@ -94,29 +94,31 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
             val userCuratedIngredientsBaseModel =
-                AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()?.getAll(recipeId)
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
 
             for (mixer in userCuratedIngredientsBaseModel!!) {
                 val curatedMixer = CuratedIngredientsBaseModel()
                 curatedMixer.id = mixer.id
-                    curatedMixer.baseQuantValue = mixer.baseQuantValue
+                curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
                 curatedMixer.name = mixer.name
                 bases.add(curatedMixer)
             }
             recipeModel.curatedIngredientsBaseModels = bases
 
-
             val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
             val userCuratedIngredientsGarnishModels =
-                AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
                     ?.getAllById(recipeId)
 
             for (mixer in userCuratedIngredientsGarnishModels!!) {
                 val curatedMixer = CuratedIngredientsGarnishModel()
+                curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                    ?.getNameById(mixer.fkIngredientGarnish)
                 curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
-                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue
-                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric
+                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
             }
             recipeModel.curatedIngredientsGarnishModels = garnishes

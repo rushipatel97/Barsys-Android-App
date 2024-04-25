@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Commons
 
 class AdditionalGarnishAdapter(
     private val exploreRecipeDetailsList: List<CuratedIngredientsGarnishModel>,
@@ -22,18 +22,28 @@ class AdditionalGarnishAdapter(
         val qtyItem1: TextView = itemView.findViewById(R.id.qtyItem1)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeDetailsViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ExploreRecipeDetailsViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.adapter_additional_ingredients_details, parent, false)
         return ExploreRecipeDetailsViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
-        holder.setIsRecyclable(false)
         val allMixList = exploreRecipeDetailsList[position]
-        val name: String = AppDatabase.getDatabase(mContext)!!.garnishDao()!!.getNameById(allMixList.fkIngredientGarnish)
+        val name: String = AppDatabase.getDatabase(mContext)!!.garnishDao()!!
+            .getNameById(allMixList.fkIngredientGarnish)
         holder.item1Tv.text = name
-        holder.qtyItem1.text = allMixList.garnishQuantValue.toString() + " " + allMixList.garnishQuantMetricName.toString()
+
+        if (allMixList.garnishQuantMetricName == null) {
+            holder.qtyItem1.text =
+                allMixList.garnishQuantValue.toString() + " " + Commons.pickerValue[allMixList.garnishQuantMetric]
+        } else {
+            holder.qtyItem1.text =
+                allMixList.garnishQuantValue.toString() + " " + allMixList.garnishQuantMetricName.toString()
+        }
     }
 
     override fun getItemCount(): Int {

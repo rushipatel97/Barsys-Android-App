@@ -67,14 +67,12 @@ class RecipeDetailsFragment : Fragment {
 
         Config.setMixTechnique(recipeModel.mixTechniqueStr, shakTechniqueText)
 
-
-
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
-        if (isMlSelect) {
-            qtyMeasurementText = "ml"
+        qtyMeasurementText = if (isMlSelect) {
+            "ml"
         } else {
-            qtyMeasurementText = "oz"
+            "oz"
         }
 
         recipeHeaderTv.text = "Recipe ($qtyMeasurementText)"

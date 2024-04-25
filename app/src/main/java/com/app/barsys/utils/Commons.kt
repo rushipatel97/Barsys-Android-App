@@ -1,10 +1,7 @@
 package com.app.barsys.utils
 
-import android.app.Activity
 import android.content.Context
 import android.util.DisplayMetrics
-import android.view.View
-import android.view.inputmethod.InputMethodManager
 import android.widget.Toast
 import java.util.regex.Pattern
 
@@ -44,5 +41,10 @@ class Commons {
             // Assuming a valid mobile number has 10 digits
             return input.matches("\\d{10}".toRegex())
         }
+
+        var pickerValue = arrayOf(
+            "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
+            "BARSPOON(S)"
+        )
     }
 }

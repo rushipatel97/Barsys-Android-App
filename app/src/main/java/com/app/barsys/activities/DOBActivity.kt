@@ -109,7 +109,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
             }
 
             if (!isFromLogin) {
-                val userModel = UserModel("-", "-", "-", 0, 0)
+                val userModel = UserModel("", "", "", 0, 0)
                 userModel.dateOfBirth = finalStr
                 userModel.phone_number = intent.getStringExtra("phoneNumber")
                 signUpCallv1(this, userModel, "signupApiCall")
