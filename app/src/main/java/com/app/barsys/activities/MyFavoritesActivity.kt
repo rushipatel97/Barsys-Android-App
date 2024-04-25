@@ -2,18 +2,20 @@ package com.app.barsys.activities
 
 import android.os.Bundle
 import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.FavoritesAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserFavoritesModel
+import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config
+import com.google.gson.JsonElement
 
-class MyFavoritesActivity : AppCompatActivity() {
+class MyFavoritesActivity : BaseActivity(), ResponseInterface {
 
     private lateinit var backImg: ImageView
     private lateinit var myFavoritesRv: RecyclerView
@@ -70,5 +72,9 @@ class MyFavoritesActivity : AppCompatActivity() {
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
 
         backImg.setOnClickListener { finish() }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+
     }
 }

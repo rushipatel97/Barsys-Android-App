@@ -261,8 +261,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             if (recipeModel != null) {
                 recipeModel = Config.getRecipe(this, recipeModel)
                 recipeModel.curatedIngredientsGarnishModels =
-                    AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                        ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
+                    AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
                 for (rM in recipeModel.curatedIngredientsBaseModels) {
                     liquorItemList.add(
                         LiquorAndMixerItemModel(
@@ -271,18 +270,17 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                             false,
                             "",
                             rM.baseQuantValue,
-                            rM.id,
+                            rM.fkIngredientBase,
                             0,
                             0
                         )
                     )
                 }
                 for (rM in recipeModel.curatedIngredientsGarnishModels) {
-                    val name = AppDatabase.getDatabase(this)?.garnishDao()
-                        ?.getNameById(rM.fkIngredientGarnish)
+                    val name = AppDatabase.getDatabase(this)?.garnishDao()?.getNameById(rM.fkIngredientGarnish)
                     val garnishData = LiquorAndMixerItemModel(
                         name, "", false, "",
-                        rM.garnishQuantValue, rM.id,
+                        rM.garnishQuantValue, rM.fkIngredientGarnish,
                         0,
                         rM.requiredExtra
                     )
@@ -300,7 +298,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                             false,
                             "",
                             rM.mixerQuantValue,
-                            rM.id,
+                            rM.fkIngredientMixer,
                             0,
                             0
                         )

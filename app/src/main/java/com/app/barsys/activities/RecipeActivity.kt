@@ -75,7 +75,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
             val userCuratedMixersBaseModels =
-                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+                AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()?.getAll(recipeId)
 
             for (mixer in userCuratedMixersBaseModels!!) {
                 val curatedMixer = CuratedMixersBaseModel()
@@ -90,16 +90,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
             val userCuratedIngredientsBaseModel =
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+                AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()?.getAll(recipeId)
 
             for (mixer in userCuratedIngredientsBaseModel!!) {
                 val curatedMixer = CuratedIngredientsBaseModel()
                 curatedMixer.id = mixer.id
-                if (mixer.baseQuantValue != null) {
-                    curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-                } else {
-                    curatedMixer.baseQuantValue = 0.0
-                }
+                    curatedMixer.baseQuantValue = mixer.baseQuantValue
                 curatedMixer.name = mixer.name
                 bases.add(curatedMixer)
             }
@@ -109,24 +105,14 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
             val userCuratedIngredientsGarnishModels =
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                     ?.getAllById(recipeId)
 
             for (mixer in userCuratedIngredientsGarnishModels!!) {
                 val curatedMixer = CuratedIngredientsGarnishModel()
-                curatedMixer.id = mixer.id
                 curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
-                if (mixer.garnishQuantValue != null) {
-                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                } else {
-                    curatedMixer.garnishQuantValue = 0.0
-                }
-
-                if (mixer.garnishQuantMetric != null) {
-                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
-                } else {
-                    curatedMixer.garnishQuantMetric = 0
-                }
+                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue
+                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric
                 garnishes.add(curatedMixer)
             }
             recipeModel.curatedIngredientsGarnishModels = garnishes
