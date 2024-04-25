@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
@@ -26,6 +27,7 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var addTv: TextView
     private lateinit var enterQtyEdt: EditText
     private lateinit var numberPicker: NumberPicker
+    private lateinit var swipeLayout: LinearLayout
     private var isMlSelect = true
     private var isGarnishSelect = -1
 
@@ -48,6 +50,7 @@ class SelectQuantityActivity : BaseActivity() {
         enterQtyEdt = findViewById(R.id.enterQtyEdt)
         moreIv = findViewById(R.id.moreIv)
         numberPicker = findViewById(R.id.numberPicker)
+        swipeLayout = findViewById(R.id.swipeLayout)
 
         val item: LiquorAndMixerItemModel =
             intent.getSerializableExtra("item") as LiquorAndMixerItemModel
@@ -56,6 +59,7 @@ class SelectQuantityActivity : BaseActivity() {
 
         if (isGarnishSelect != -1) {
             numberPicker.visibility = View.VISIBLE
+            swipeLayout.visibility = View.GONE
             numberPicker.wrapSelectorWheel = true
             numberPicker.isScrollerEnabled = true
             numberPicker.displayedValues = pickerValue
@@ -63,6 +67,7 @@ class SelectQuantityActivity : BaseActivity() {
             numberPicker.maxValue = pickerValue.size
         } else {
             numberPicker.visibility = View.GONE
+            swipeLayout.visibility = View.VISIBLE
         }
 
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
@@ -117,10 +122,10 @@ class SelectQuantityActivity : BaseActivity() {
                 }
             }
 
-            if (isMlSelect && Integer.parseInt(enterQtyEdt.text.toString().trim()) > 270) {
+            if (isGarnishSelect==-1 && isMlSelect && Integer.parseInt(enterQtyEdt.text.toString().trim()) > 270) {
                 showToast("Please enter quantity 270 or below")
                 return@setOnClickListener
-            } else if (!isMlSelect && Integer.parseInt(enterQtyEdt.text.toString().trim()) > 34) {
+            } else if (isGarnishSelect==-1 && !isMlSelect && Integer.parseInt(enterQtyEdt.text.toString().trim()) > 34) {
                 showToast("Please enter quantity 34 or below")
                 return@setOnClickListener
             }

@@ -18,6 +18,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.get
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -124,8 +125,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private var apiCount = 0
     private lateinit var bottomView: LinearLayout
     private lateinit var drawerLayout: DrawerLayout
-    private lateinit var userNameTv:TextView
-    private lateinit var profileImg:RoundedImageView
+    private lateinit var userNameTv: TextView
+    private lateinit var profileImg: RoundedImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -136,6 +137,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (tabPosition != 0) {
             setViewPager()
             setTab(tabPosition!!)
+            if (tabPosition != 3) {
+
+            }
         } else {
             if (!isNetworkConnected(this)) {
                 if (!isDestroyed) {
@@ -287,7 +291,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 mBindedService!!.disconnectble(this)
 
                 drawerLayout.closeDrawer(GravityCompat.END)
-            }else{
+            } else {
                 showToast("Please connect to coaster")
             }
         }
@@ -643,7 +647,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 imageView1.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView1.setTextColor(resources.getColor(R.color.text_color_dark_orange))
-                ExploreFragment().pauseVideo()
             }
 
             2 -> {
@@ -654,7 +657,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     )
                 )
                 tabTextView2.setTextColor(resources.getColor(R.color.text_color_dark_orange))
-                ExploreFragment().pauseVideo()
             }
 
             3 -> {
@@ -667,7 +669,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 imageView3.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView3.setTextColor(resources.getColor(R.color.text_color_dark_orange))
-                ExploreFragment().playAgainVideo()
             }
 
             4 -> {
@@ -680,7 +681,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 imageView4.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView4.setTextColor(resources.getColor(R.color.text_color_dark_orange))
-                ExploreFragment().pauseVideo()
             }
 
             5 -> {
@@ -693,7 +693,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
-                ExploreFragment().pauseVideo()
             }
         }
     }
@@ -911,7 +910,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun callDrawerMethod() {
         if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
             drawerLayout.closeDrawer(GravityCompat.END)
-            ExploreFragment().playAgainVideo()
         } else {
             drawerLayout.openDrawer(GravityCompat.END)
         }

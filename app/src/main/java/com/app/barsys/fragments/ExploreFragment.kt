@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -94,8 +95,8 @@ class ExploreFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         init(view)
 
-        setVideoViewPager()
-        setupIndicator()
+        // setVideoViewPager()
+        //setupIndicator()
         setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()
@@ -103,6 +104,7 @@ class ExploreFragment : Fragment() {
         setBrandRecipe()
         //setBars()
         playAndPauseVideoByScroll()
+
     }
 
     /*private fun setBars() {
@@ -350,7 +352,13 @@ class ExploreFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        playAgainVideo()
+        if (videoCarouselAdapter == null) {
+            setVideoViewPager()
+            setupIndicator()
+        } else {
+            playAgainVideo()
+        }
+
     }
 
     private fun setCrowdFavorites() {

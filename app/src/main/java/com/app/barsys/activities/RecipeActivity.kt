@@ -43,6 +43,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var isCustom = false
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    var pickerValue = arrayOf(
+        "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
+        "BARSPOON(S)"
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

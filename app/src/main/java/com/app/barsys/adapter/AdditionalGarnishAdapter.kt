@@ -13,8 +13,7 @@ import com.app.barsys.utils.Constants
 
 class AdditionalGarnishAdapter(
     private val exploreRecipeDetailsList: List<CuratedIngredientsGarnishModel>,
-    private val mContext: Context,
-    private val qtyMeasurementText: String,
+    private val mContext: Context
 ) :
     RecyclerView.Adapter<AdditionalGarnishAdapter.ExploreRecipeDetailsViewHolder>() {
 
@@ -34,13 +33,7 @@ class AdditionalGarnishAdapter(
         val allMixList = exploreRecipeDetailsList[position]
         val name: String = AppDatabase.getDatabase(mContext)!!.garnishDao()!!.getNameById(allMixList.fkIngredientGarnish)
         holder.item1Tv.text = name
-        var qty = ""
-        if (qtyMeasurementText.equals("oz")) {
-            qty = Constants.getOZToML(allMixList.garnishQuantValue.toString())
-        } else {
-            qty = allMixList.garnishQuantValue.toString()
-        }
-        holder.qtyItem1.text = qty + " $qtyMeasurementText" /*+ allMixList.garnishQuantMetricName.toString()*/
+        holder.qtyItem1.text = allMixList.garnishQuantValue.toString() + " " + allMixList.garnishQuantMetricName.toString()
     }
 
     override fun getItemCount(): Int {
