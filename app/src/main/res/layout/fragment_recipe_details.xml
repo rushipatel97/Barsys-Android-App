@@ -84,11 +84,12 @@
             android:textSize="14dp" />
 
         <androidx.recyclerview.widget.RecyclerView
-            android:layout_marginTop="20dp"
-            android:layout_below="@+id/additionalIngredientTitleTv"
             android:id="@+id/additionalIngredientsRecyclerView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/additionalIngredientTitleTv"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
 
         <View
             android:id="@+id/view1"

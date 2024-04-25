@@ -43,6 +43,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var isCustom = false
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    var pickerValue = arrayOf(
+        "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
+        "BARSPOON(S)"
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -124,8 +128,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
                 if (mixer.garnishQuantMetric != null) {
                     curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                    curatedMixer.garnishQuantMetricName =
+                        pickerValue.get(mixer.garnishQuantMetric!!.toInt() - 1)
                 } else {
                     curatedMixer.garnishQuantMetric = 0
+                    curatedMixer.garnishQuantMetricName =
+                        pickerValue.get(0)
                 }
                 garnishes.add(curatedMixer)
             }
