@@ -10,6 +10,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class SelectedIngredientsMixerAndGarnishAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
@@ -47,7 +49,8 @@ class SelectedIngredientsMixerAndGarnishAdapter(
     ) {
         val item = itemList.get(position)
         holder.title.text = item.title
-        holder.qtyTv.text = item.qty.toString()
+        var qty = item.qty.toString()
+        holder.qtyTv.text = qty
         holder.cancelImg.setOnClickListener {
             itemList.removeAt(position)
             updateQuantity.setQuantity(position, 0.0, selectedType, true)

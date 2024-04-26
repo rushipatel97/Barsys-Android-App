@@ -125,6 +125,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         } else {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+            recipeModel.curatedIngredientsGarnishModels= (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
         }
 
         recipeModel = Config.getRecipe(this, recipeModel)

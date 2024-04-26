@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.models.MixologistModel
@@ -18,6 +19,7 @@ import com.bumptech.glide.Glide
 class MixologistAdapter(
     private val mixologistList: List<MixologistModel>,
     private val mContext: Context,
+    private val isFromHome: Boolean
 ) :
     RecyclerView.Adapter<MixologistAdapter.MixologistViewHolder>() {
 
@@ -27,10 +29,15 @@ class MixologistAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MixologistViewHolder {
-
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_mixologist_layout, parent, false)
-        return MixologistViewHolder(view)
+        var view: View? = null
+        if (isFromHome) {
+            view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_mixologist_layout, parent, false)
+        }else{
+            view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_mixologist_list_layout, parent, false)
+        }
+        return MixologistViewHolder(view!!)
     }
 
     override fun onBindViewHolder(holder: MixologistViewHolder, position: Int) {
@@ -41,7 +48,12 @@ class MixologistAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, MixologistActivity::class.java)
             intent.putExtra("mixologist", crowdFavorite)
-            (mContext as HomeActivity).startActivityForResult(intent, 1111)
+            if (isFromHome) {
+                (mContext as HomeActivity).startActivityForResult(intent, 1111)
+            } else {
+                (mContext as BarsAndMixologistsListActivity).startActivityForResult(intent, 1111)
+            }
+
         }
     }
 

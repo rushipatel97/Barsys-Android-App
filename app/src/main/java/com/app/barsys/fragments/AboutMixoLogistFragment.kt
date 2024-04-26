@@ -1,10 +1,13 @@
 package com.app.barsys.fragments
 
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
@@ -24,6 +27,47 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
         val personImg = view.findViewById<RoundedImageView>(R.id.personImg)
         val personNameTv = view.findViewById<TextView>(R.id.personNameTv)
         val descriptionTv = view.findViewById<TextView>(R.id.descriptionTv)
+        val facebookImageView = view.findViewById<ImageView>(R.id.facebookImageView)
+        val instagramImageView = view.findViewById<ImageView>(R.id.instagramImageView)
+        val twitterImageView = view.findViewById<ImageView>(R.id.twitterImageView)
+
+        facebookImageView.setOnClickListener {
+            if (mixologist == null || mixologist!!.facebook_profile_url == null){
+                return@setOnClickListener
+            }
+            var url = mixologist?.facebook_profile_url!!
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://$url"
+            }
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(browserIntent)
+        }
+
+        instagramImageView.setOnClickListener {
+            if (mixologist == null || mixologist!!.instagram_profile_url == null){
+                return@setOnClickListener
+            }
+
+            var url = mixologist?.instagram_profile_url!!
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://$url"
+            }
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(browserIntent)
+        }
+
+        twitterImageView.setOnClickListener {
+
+            if (mixologist == null || mixologist!!.twitter_profile_url == null){
+                return@setOnClickListener
+            }
+            var url = mixologist?.twitter_profile_url!!
+            if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                url = "http://$url"
+            }
+            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+            startActivity(browserIntent)
+        }
 
         Glide.with(requireActivity()).load(mixologist?.userDisplayImage).into(personImg)
         personNameTv.text = mixologist?.username

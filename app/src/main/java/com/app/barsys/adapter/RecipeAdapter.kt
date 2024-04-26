@@ -10,7 +10,11 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -25,10 +29,13 @@ class RecipeAdapter(
             itemView.findViewById(R.id.exploreRecipeDetailsIv)
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
         val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
-        val heart_tv: ImageView = itemView.findViewById(R.id.heart_tv)
+        val heartTv: ImageView = itemView.findViewById(R.id.heartTv)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeDetailsViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ExploreRecipeDetailsViewHolder {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_explore_recipe_details_layout, parent, false)
         return ExploreRecipeDetailsViewHolder(view)
@@ -45,6 +52,32 @@ class RecipeAdapter(
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
             mContext.startActivity(intent)
+        }
+        if (allMixList.likedByYou == 0) {
+            holder.heartTv.setImageResource(R.drawable.heart_create)
+        } else {
+            holder.heartTv.setImageResource(R.drawable.heart_create_red)
+        }
+        holder.heartTv.setOnClickListener {
+            val likeUnlikeModel: LikeUnlikeModel
+            if (allMixList.likedByYou == 1) {
+                allMixList.likedByYou = 0
+                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+            } else {
+                allMixList.likedByYou = 1
+                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+            }
+
+            (mContext as BaseActivity).likeUnlike(
+                mContext,
+                likeUnlikeModel,
+                Constants.PostUserFavoritesApiCall
+            )
+            if (allMixList.likedByYou == 0) {
+                holder.heartTv.setImageResource(R.drawable.heart_create)
+            } else {
+                holder.heartTv.setImageResource(R.drawable.heart_create_red)
+            }
         }
     }
 

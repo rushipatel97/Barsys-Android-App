@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -20,6 +21,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config
 
 class CraftFragment : Fragment() {
 
@@ -27,6 +29,7 @@ class CraftFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var readyToPourRv: RecyclerView
+    private lateinit var placeHolderLayout: LinearLayout
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -52,6 +55,7 @@ class CraftFragment : Fragment() {
         likeImg = view.findViewById(R.id.likeImg)
         userImg = view.findViewById(R.id.userImg)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
+        placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
@@ -63,23 +67,33 @@ class CraftFragment : Fragment() {
         }
     }
 
-    private fun getIdsForStyles(integers: java.util.ArrayList<Int>?, baseId: Int, context: Context?) {
-        val id: List<Int> = AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(baseId)!!
+    private fun getIdsForStyles(
+        integers: java.util.ArrayList<Int>?,
+        baseId: Int,
+        context: Context?
+    ) {
+        val id: List<Int> =
+            AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(baseId)!!
         agedBlendedIntegers.addAll(id)
         val id2: MutableList<Int> = java.util.ArrayList()
         val id3: MutableList<Int> = java.util.ArrayList()
         for (i in id.indices) {
-            id2.addAll(AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(id[i])!!)
+            id2.addAll(
+                AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(id[i])!!
+            )
         }
         agedBlendedIntegers.addAll(id2)
         for (i in id2.indices) {
-            id3.addAll(AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(id2[i])!!)
+            id3.addAll(
+                AppDatabase.getDatabase(requireActivity())?.interCuratedBaseDao()?.getAll(id2[i])!!
+            )
         }
         agedBlendedIntegers.addAll(id3)
     }
 
     private fun addMixers(text: String) {
-        val finalIntegers: List<Int> = AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getMixersIds("%$text")!!
+        val finalIntegers: List<Int> =
+            AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getMixersIds("%$text")!!
         if (text.equals("Cranberry Juice", ignoreCase = true)) {
             cranberryIntegers.addAll(finalIntegers)
         } else if (text.equals("Grapefruit Juice", ignoreCase = true)) {
@@ -113,7 +127,7 @@ class CraftFragment : Fragment() {
                 java.util.ArrayList()
             for (i in baseIds.indices) {
                 val integers = java.util.ArrayList<Int>()
-                var name : String?
+                var name: String?
                 name = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
                     ?.getName(baseIds[i].fkIngredientBase)
                 if (name == null) {
@@ -153,7 +167,7 @@ class CraftFragment : Fragment() {
                 }
             }
             for (i in mixerIds.indices) {
-                var text : String?
+                var text: String?
                 text = AppDatabase.getDatabase(requireActivity())?.mixersDao()
                     ?.getName(mixerIds[i].fkIngredientMixer)
                 if (text == null) {
@@ -207,9 +221,11 @@ class CraftFragment : Fragment() {
             mixerallIds.clear()
             mixerallIds.addAll(hashSet2)
             val recipeIds1: MutableList<Int> =
-                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()?.getRecipesids(allIds)?.toMutableList()!!
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
+                    ?.getRecipesids(allIds)?.toMutableList()!!
             val recipeIds2: List<Int> =
-                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()?.getRecipesids(mixerallIds)!!
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()
+                    ?.getRecipesids(mixerallIds)!!
             recipeIds1.addAll(recipeIds2)
             val hashSet3 = HashSet(recipeIds1)
             recipeIds1.clear()
@@ -217,8 +233,11 @@ class CraftFragment : Fragment() {
             val integers: MutableList<Int> = java.util.ArrayList()
             for (i in recipeIds1.indices) {
                 val curatedIngredientsBaseModels: List<Int> =
-                    AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()?.getAllids(recipeIds1[i])!!
-                val curatedIngredientsBaseModels1: List<Int> = AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()?.getAllids(recipeIds1[i])!!
+                    AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
+                        ?.getAllids(recipeIds1[i])!!
+                val curatedIngredientsBaseModels1: List<Int> =
+                    AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()
+                        ?.getAllids(recipeIds1[i])!!
                 var doesContain = true
                 for (j in curatedIngredientsBaseModels.indices) {
                     if (!allIds.contains(curatedIngredientsBaseModels[j])) {
@@ -248,7 +267,8 @@ class CraftFragment : Fragment() {
 
     private fun getRecipes() {
         var recipeModels: List<RecipeModel?> =
-            AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllById(finalIntergersForResume)!!
+            AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                ?.getAllById(finalIntergersForResume)!!
         if (recipeModels.isEmpty()) {
             val baseIds: List<UserInventoryBaseModel> = AppDatabase.getDatabase(
                 requireActivity()
@@ -265,19 +285,37 @@ class CraftFragment : Fragment() {
                 mixerallIds.add(mixerIds[i].fkIngredientMixer)
             }
             val recipeIds1: MutableList<Int> =
-                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()?.getRecipesids(allIds)!!
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
+                    ?.getRecipesids(allIds)!!
                     .toMutableList()
             val recipeIds2: List<Int> =
-                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()?.getRecipesids(mixerallIds)!!
+                AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()
+                    ?.getRecipesids(mixerallIds)!!
             recipeIds1.addAll(recipeIds2)
             val hashSet3 = HashSet(recipeIds1)
             recipeIds1.clear()
             recipeIds1.addAll(hashSet3)
-            recipeModels = AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllById(recipeIds1)!!
+            recipeModels =
+                AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllById(recipeIds1)!!
         }
 
-        val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
-        readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
-        readyToPourRv.setAdapter(stationReadyAdapter)
+        recipeModels.forEach { item ->
+            val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+            item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+            item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+            item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
+        }
+
+
+        if (recipeModels.isNotEmpty()) {
+            placeHolderLayout.visibility = View.GONE
+            val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
+            readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
+            readyToPourRv.setAdapter(stationReadyAdapter)
+        } else {
+            placeHolderLayout.visibility = View.VISIBLE
+        }
+
+
     }
 }

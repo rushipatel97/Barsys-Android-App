@@ -14,6 +14,7 @@ import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.setLikeDislike
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
 import com.bumptech.glide.Glide
@@ -40,12 +41,16 @@ class ReadyToPourAdapter(
     }
 
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
-        val readyToPour = readyToPourList[position]!!
+        var readyToPour = readyToPourList[position]!!
 
         Glide.with(mContext).load(readyToPour.image).into(holder.readyToPourIv)
         holder.readyToPourTitleTv.text = readyToPour.name
         holder.infoTv.text = Html.fromHtml(readyToPour.description)
-        holder.countTv.text = "(" + readyToPour.makecount + ")"
+
+        val count =
+            (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)
+
+        holder.countTv.text = "(" + count + ")"
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {

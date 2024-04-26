@@ -61,6 +61,8 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         textWatcher(editText3, editText4, editText2)
         textWatcher(editText4, editText4, editText3)
 
+        enableTimer()
+
 
         continueTv.setOnClickListener {
             val editText1Str = editText1.text.toString().trim()
@@ -80,9 +82,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         resendCodeTv.setOnClickListener {
             val phoneNumber = intent.getStringExtra("phoneNumber")
             verifyphonenumberv1(this, phoneNumber!!, "verifyPhone")
-            timerTv.visibility = View.VISIBLE
-            resendCodeTv.setTextColor(resources.getColor(R.color.text_color_dark_grey2))
-            resendCodeTv.isEnabled = false
+
             enableTimer()
         }
 
@@ -94,6 +94,9 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     }
 
     private fun enableTimer() {
+        timerTv.visibility = View.VISIBLE
+        resendCodeTv.setTextColor(resources.getColor(R.color.text_color_dark_grey2))
+        resendCodeTv.isEnabled = false
         countDownTimer = object : CountDownTimer(30000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 timerTv.text = "00:" + (millisUntilFinished / 1000).toString() + " sec"

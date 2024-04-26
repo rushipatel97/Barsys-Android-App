@@ -6,6 +6,7 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
@@ -17,41 +18,72 @@ import com.makeramen.roundedimageview.RoundedImageView
 
 class AboutRecipeFragment : Fragment {
 
-    lateinit var recipeModel : RecipeModel
+    lateinit var recipeModel: RecipeModel
 
     constructor()
-    constructor(recipeModel: RecipeModel){
+    constructor(recipeModel: RecipeModel) {
         this.recipeModel = recipeModel
     }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        val view =  inflater.inflate(R.layout.fragment_about_recipe, container, false)
+        val view = inflater.inflate(R.layout.fragment_about_recipe, container, false)
 
-        val descriptionTv : TextView = view.findViewById(R.id.description_tv)
-        val iceTextView : TextView = view.findViewById(R.id.iceTextView)
-        val glassTextView : TextView = view.findViewById(R.id.glassTextView)
-        val garnishTextView : TextView = view.findViewById(R.id.garnishTextView)
-        val extraTextView : TextView = view.findViewById(R.id.extraTextView)
-        val person_name_tv : TextView = view.findViewById(R.id.person_name_tv)
-        val person_img : RoundedImageView = view.findViewById(R.id.person_img)
+        val descriptionTv: TextView = view.findViewById(R.id.descriptionTv)
+        val iceTextView: TextView = view.findViewById(R.id.iceTextView)
+        val glassTextView: TextView = view.findViewById(R.id.glassTextView)
+        val garnishTextView: TextView = view.findViewById(R.id.garnishTextView)
+        val extraTextView: TextView = view.findViewById(R.id.extraTextView)
+        val person_name_tv: TextView = view.findViewById(R.id.person_name_tv)
+        val person_img: RoundedImageView = view.findViewById(R.id.person_img)
+        val infoLayout1: LinearLayout = view.findViewById(R.id.infoLayout1)
+        val infoLayout2: LinearLayout = view.findViewById(R.id.infoLayout2)
+        val infoLayout3: LinearLayout = view.findViewById(R.id.infoLayout3)
+        val infoLayout4: LinearLayout = view.findViewById(R.id.infoLayout4)
 
 
-        if (recipeModel.fkPublishedBy != 0){
-            val brand = AppDatabase.getDatabase(requireActivity())?.ingredientsBrandDao()?.getIngredientById(recipeModel.fkPublishedBy)
-            if (brand != null){
+        if (recipeModel.fkPublishedBy != 0) {
+            val brand = AppDatabase.getDatabase(requireActivity())?.ingredientsBrandDao()
+                ?.getIngredientById(recipeModel.fkPublishedBy)
+            if (brand != null) {
                 person_name_tv.text = brand.brandName
                 Glide.with(requireActivity()).load(brand.brandIcon).into(person_img)
             }
         }
+        if (recipeModel.description.isNotEmpty()) {
+            descriptionTv.text = Html.fromHtml(recipeModel.description).trim()
+        } else {
+            descriptionTv.visibility = View.GONE
+        }
 
-        descriptionTv.text = Html.fromHtml(recipeModel.description).trim()
-        iceTextView.text = AppDatabase.getDatabase(requireActivity())?.iceDao()?.getById(recipeModel.fkIngredientIce)
-        glassTextView.text = AppDatabase.getDatabase(requireActivity())?.glassDao()?.getById(recipeModel.fkIngredientGlass)
-        garnishTextView.text = Config.getNonRequiredGarnish(requireContext(), recipeModel.id, true)!![0]
+
+        iceTextView.text = AppDatabase.getDatabase(requireActivity())?.iceDao()
+            ?.getById(recipeModel.fkIngredientIce)
+        if (iceTextView.text.trim().isEmpty()) {
+            infoLayout1.visibility = View.GONE
+        }
+        glassTextView.text = AppDatabase.getDatabase(requireActivity())?.glassDao()
+            ?.getById(recipeModel.fkIngredientGlass)
+
+        if (glassTextView.text.trim().isEmpty()) {
+            infoLayout2.visibility = View.GONE
+        }
+
+        garnishTextView.text =
+            Config.getNonRequiredGarnish(requireContext(), recipeModel.id, true)!![0]
+
+        if (garnishTextView.text.trim().isEmpty()) {
+            infoLayout3.visibility = View.GONE
+        }
+
         extraTextView.text = Html.fromHtml(recipeModel.additionalInstrucutions)
+
+        if (extraTextView.text.trim().isEmpty()) {
+            infoLayout4.visibility = View.GONE
+        }
 
         return view
     }

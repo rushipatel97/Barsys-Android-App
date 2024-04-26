@@ -9,6 +9,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.widget.ImageView
@@ -26,6 +27,7 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.adapter.ExploreRecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
@@ -92,6 +94,10 @@ import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -137,9 +143,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (tabPosition != 0) {
             setViewPager()
             setTab(tabPosition!!)
-            if (tabPosition != 3) {
-
-            }
         } else {
             if (!isNetworkConnected(this)) {
                 if (!isDestroyed) {
@@ -605,7 +608,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.show()
     }
 
-    private fun setViewPager() {
+    private  fun setViewPager() {
         val fragmentAdapter = ViewPagerAdapter(
             supportFragmentManager
         )
@@ -894,7 +897,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (isFromOpen && apiCount == versionCount) {
             isFromOpen = false
             if (!isDestroyed) {
-                setViewPager()
+                GlobalScope.launch {
+                    setViewPager()
+                }
                 setTab(3)
             }
             if (fileProgressDialog != null) {
@@ -939,6 +944,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     override fun onConnectionChanged(state: Boolean) {
 
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        Log.e("requestCode", ": " + requestCode)
     }
 
     override fun onProgress(progress: Int, text: String) {

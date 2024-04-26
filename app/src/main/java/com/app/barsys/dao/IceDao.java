@@ -19,6 +19,8 @@ public interface IceDao {
 
     @Query("SELECT iceName FROM ice where id = :id")
     String getById(int id);
+    @Query("SELECT id FROM ice where iceName = :name")
+    Integer getIdByName(String name);
 
     @Insert
     void insert(IceModel iceModel);

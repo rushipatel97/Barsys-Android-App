@@ -24,10 +24,20 @@ class RecipeDetailsFragment : Fragment {
     private lateinit var ingredientRv: RecyclerView
     private lateinit var additionalIngredientsRecyclerView: RecyclerView
     private lateinit var ingredientCountTv: TextView
+    private lateinit var additionalIngredientTitleTv: TextView
     private lateinit var recipeHeaderTv: TextView
+    private lateinit var glassInfoTv: TextView
+    private lateinit var glassTitleTv: TextView
+    private lateinit var garnishTitleTv: TextView
+    private lateinit var garnishInfoTv: TextView
+    private lateinit var shakTechniqueText: TextView
+    private lateinit var recipeDetailsTitleTv: TextView
     private lateinit var arrowIngredientIV: ImageView
     private lateinit var headerOptionLayout: RelativeLayout
     private lateinit var view4: View
+    private lateinit var view1: View
+    private lateinit var view2: View
+    private lateinit var view3: View
     private lateinit var recipeModel: RecipeModel
     private var isMlSelect = true
     private var qtyMeasurementText = "ml"
@@ -48,6 +58,7 @@ class RecipeDetailsFragment : Fragment {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         ingredientRv = view.findViewById(R.id.ingredientRv)
+        additionalIngredientTitleTv = view.findViewById(R.id.additionalIngredientTitleTv)
         additionalIngredientsRecyclerView =
             view.findViewById(R.id.additionalIngredientsRecyclerView)
         ingredientCountTv = view.findViewById(R.id.ingredientCountTv)
@@ -55,10 +66,17 @@ class RecipeDetailsFragment : Fragment {
         headerOptionLayout = view.findViewById(R.id.headerOptionLayout)
         recipeHeaderTv = view.findViewById(R.id.recipeHeaderTv)
         view4 = view.findViewById(R.id.view4)
+        view1 = view.findViewById(R.id.view1)
+        view2 = view.findViewById(R.id.view2)
+        view3 = view.findViewById(R.id.view3)
+        glassTitleTv = view.findViewById(R.id.glassTitleTv)
+        garnishTitleTv = view.findViewById(R.id.garnishTitleTv)
+        recipeDetailsTitleTv = view.findViewById(R.id.recipeDetailsTitleTv)
 
-        val garnishInfoTv: TextView = view.findViewById(R.id.garnishInfoTv)
-        val glassInfoTv: TextView = view.findViewById(R.id.glassInfoTv)
-        val shakTechniqueText: TextView = view.findViewById(R.id.shakTechniqueText)
+
+        garnishInfoTv = view.findViewById(R.id.garnishInfoTv)
+        glassInfoTv = view.findViewById(R.id.glassInfoTv)
+        shakTechniqueText = view.findViewById(R.id.shakTechniqueText)
 
         glassInfoTv.text = AppDatabase.getDatabase(requireActivity())?.glassDao()
             ?.getById(recipeModel.fkIngredientGlass)
@@ -87,7 +105,11 @@ class RecipeDetailsFragment : Fragment {
 
         ingredientCountTv.text = recipeModel.curatedIngredientsBaseModels.size.toString()
         val readyAdapter =
-            RecipeIngredientAdapter(recipeModel.curatedIngredientsBaseModels, requireContext(),qtyMeasurementText)
+            RecipeIngredientAdapter(
+                recipeModel.curatedIngredientsBaseModels,
+                requireContext(),
+                qtyMeasurementText
+            )
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
 
         ingredientRv.layoutManager = layoutManager
@@ -109,6 +131,34 @@ class RecipeDetailsFragment : Fragment {
                 view4.visibility = View.VISIBLE
                 arrowIngredientIV.rotation = 180f
             }
+        }
+        setVisibility()
+    }
+
+    private fun setVisibility() {
+        if (recipeModel.curatedIngredientsBaseModels.isEmpty()) {
+            headerOptionLayout.visibility = View.GONE
+            ingredientRv.visibility = View.GONE
+            view4.visibility = View.GONE
+        }
+        if (recipeModel.curatedIngredientsGarnishModels.isEmpty()) {
+            additionalIngredientTitleTv.visibility = View.GONE
+            additionalIngredientsRecyclerView.visibility = View.GONE
+            view1.visibility = View.GONE
+        }
+        if(glassInfoTv.text.isEmpty()){
+            glassInfoTv.visibility=View.GONE
+            glassTitleTv.visibility=View.GONE
+            view3.visibility=View.GONE
+        }
+        if(garnishInfoTv.text.isEmpty()){
+            garnishInfoTv.visibility=View.GONE
+            garnishTitleTv.visibility=View.GONE
+            view2.visibility=View.GONE
+        }
+        if(shakTechniqueText.text.isEmpty()){
+            shakTechniqueText.visibility=View.GONE
+            recipeDetailsTitleTv.visibility=View.GONE
         }
     }
 }

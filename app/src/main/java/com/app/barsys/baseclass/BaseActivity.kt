@@ -244,13 +244,16 @@ open class BaseActivity : AppCompatActivity() {
             apiService.serviceCall("user/login?email_address=$email_address&password=$password")
         callService(call, tag!!, context!!)
     }
+
     open fun loginApiCallv1(
         context: Context?, phoneNumber: String, tag: String?
     ) {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
-        val call: Call<JsonElement> = apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
         callService(call, tag!!, context!!)
     }
+
     open fun signUpCallv1(
         context: Context?, userModel: UserModel, tag: String?
     ) {
@@ -338,7 +341,12 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
-    open fun verifyphonenumber(context: Context?, phoneNumber: String, tag: String?, authenticationToken: String) {
+    open fun verifyphonenumber(
+        context: Context?,
+        phoneNumber: String,
+        tag: String?,
+        authenticationToken: String
+    ) {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
             "user/verifyphonenumber?phone_number=$phoneNumber", authenticationToken
@@ -416,16 +424,19 @@ open class BaseActivity : AppCompatActivity() {
             apiService.deleteServiceCall("user/playlist/$playListId", accessToken)
         callService(call, tag!!, context!!)
     }
+
     fun updateViewOfNews(context: Context, id: Int, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall("news/updateviewofnews?id=$id", accessToken!!)
         callService(call, tag, context)
     }
+
     fun getNewsdetails(context: Context, id: Int, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val call: Call<JsonElement> = apiService.allGetServiceCall("news/newsdetails?id=$id", accessToken!!)
+        val call: Call<JsonElement> =
+            apiService.allGetServiceCall("news/newsdetails?id=$id", accessToken!!)
         callService(call, tag, context)
     }
 
@@ -572,6 +583,7 @@ open class BaseActivity : AppCompatActivity() {
         )
         callService(call, tag!!, context!!)
     }
+
     fun updateUser(context: Context, userModelUpdate: UserModelUpdate, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -654,24 +666,40 @@ open class BaseActivity : AppCompatActivity() {
              showDialogForRating(this)
          }*/
     }
-    fun updateUserPlaylist(context: Context, categoryPlayListsTable: UserPlayListsTable, id: Int, tag: String) {
+
+    fun updateUserPlaylist(
+        context: Context,
+        categoryPlayListsTable: UserPlayListsTable,
+        id: Int,
+        tag: String
+    ) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val call: Call<JsonElement> = apiService.allPutServiceCall("user/playlist/$id", categoryPlayListsTable, accessToken)
+        val call: Call<JsonElement> =
+            apiService.allPutServiceCall("user/playlist/$id", categoryPlayListsTable, accessToken)
         callService(call, tag, context)
     }
 
-    fun addUserPlaylistRecipes(context: Context, categoryPlayListsTable: UserPlayListRecipes, tag: String) {
+    fun addUserPlaylistRecipes(
+        context: Context,
+        categoryPlayListsTable: UserPlayListRecipes,
+        tag: String
+    ) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val call = apiService.allPostServiceCall("user/curated/playlist/mapping", categoryPlayListsTable, accessToken!!)
+        val call = apiService.allPostServiceCall(
+            "user/curated/playlist/mapping",
+            categoryPlayListsTable,
+            accessToken!!
+        )
         callService(call, tag, context)
     }
 
     fun deleteUserPlaylistRecipes(context: Context, id: Int, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val call = apiService.allDeleteServiceCall("user/curated/playlist/mapping/$id", accessToken!!)
+        val call =
+            apiService.allDeleteServiceCall("user/curated/playlist/mapping/$id", accessToken!!)
         callService(call, tag, context)
     }
 
@@ -862,6 +890,60 @@ open class BaseActivity : AppCompatActivity() {
         )
     }
 
+    fun createDynamicLinkForMixList(
+        mixsListId: Int,
+        mixsListName: String,
+        mixsListDescription: String,
+        imageUrl: String,
+        context: Context
+    ) {
+        if (context !is Activity) return
+
+        var myProgressDialog: MyProgressDialog? = null
+        if (!context.isDestroyed) {
+            myProgressDialog = MyProgressDialog.show(context, "", "")
+        }
+
+        val finalMyProgressDialog = myProgressDialog
+
+        FirebaseDynamicLinks.getInstance().createDynamicLink()
+            .setLink(Uri.parse("https://thebarsys.com/mixlist?mixlist=$mixsListId"))
+            .setDomainUriPrefix("https://barsysc.page.link")
+            .setSocialMetaTagParameters(
+                DynamicLink.SocialMetaTagParameters.Builder()
+                    .setTitle(mixsListName)
+                    .setDescription(Html.fromHtml(mixsListDescription).toString())
+                    .setImageUrl(Uri.parse(imageUrl))
+                    .build()
+            )
+            .setAndroidParameters(DynamicLink.AndroidParameters.Builder().build())
+            // Open links with com.example.ios on iOS
+            .setIosParameters(DynamicLink.IosParameters.Builder("com.Barsys.Test").build())
+            .buildShortDynamicLink()
+            .addOnCompleteListener(context) { task ->
+                if (task.isSuccessful) {
+                    val result = task.result
+                    val shortLink = result?.shortLink
+                    if (shortLink != null) {
+                        sendLinkFormixsList(shortLink, context)
+                    }
+                }
+
+                if (!context.isDestroyed && finalMyProgressDialog?.isShowing == true) {
+                    finalMyProgressDialog.dismiss()
+                }
+            }
+    }
+
+    fun sendLinkFormixsList(uri: Uri, context: Context) {
+        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val shareBody =
+            "Come see what mixsList I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+        intent.type = "text/plain"
+        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        context.startActivity(Intent.createChooser(intent, "Share MixsList"))
+    }
+
     open fun updateStatUserEventMake(
         context: Context, id: Int, statEventLike: StatEvent, tag: String
     ) {
@@ -967,19 +1049,25 @@ open class BaseActivity : AppCompatActivity() {
                         try {
                             if (responseBody != null) {
                                 val jObjError = JSONObject(responseBody.string())
+                                if (tag.equals("loginV1")) {
+                                    val responseInterface = context as? ResponseInterface
+                                    responseInterface?.error(jObjError.getString("msg"), tag)
+                                } else {
+                                    //   if (tag != "loginApiCall") {
+                                    when {
+                                        jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
+                                        jObjError.has("msg") -> showMessage(
+                                            context, jObjError.getString("msg")
+                                        )
 
-                                //   if (tag != "loginApiCall") {
-                                when {
-                                    jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
-                                    jObjError.has("msg") -> showMessage(
-                                        context, jObjError.getString("msg")
-                                    )
-
-                                    jObjError.has("message") -> showMessage(
-                                        context, jObjError.getString("message")
-                                    )
+                                        jObjError.has("message") -> showMessage(
+                                            context, jObjError.getString("message")
+                                        )
+                                    }
+                                    //  }
                                 }
-                                //  }
+
+
                             }
                         } catch (e: Exception) {
                             e.printStackTrace()
@@ -1564,7 +1652,11 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
-    open fun parseLoginSignup(jsonElement: JsonElement?, isFromLogin : Boolean, phoneString: String) {
+    open fun parseLoginSignup(
+        jsonElement: JsonElement?,
+        isFromLogin: Boolean,
+        phoneString: String
+    ) {
         if (jsonElement != null) {
             val authenticationToken: String =
                 getJsonString(jsonElement.asJsonObject, "authenticationToken")
@@ -1600,7 +1692,7 @@ open class BaseActivity : AppCompatActivity() {
                     val introScreen: Boolean = getPrefBoolean(introScreens)
                     updateDeviceToken(this, "accessTokenUpdate")
 
-                    if (isFromLogin){
+                    if (isFromLogin) {
                         setPrefBoolean(codeVerified, false)
                         verifyphonenumber(this, phoneString, "verifyPhoneAcc", authenticationToken)
                         return
@@ -1632,19 +1724,19 @@ open class BaseActivity : AppCompatActivity() {
                         }*//*
                     } else {*/
 
-                        if (isFromLogin) {
-                            val intent = Intent(this, HomeActivity::class.java)
-                            intent.putExtra("isFromLogin", true)
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                            startActivity(intent)
-                            finish()
-                        }else{
-                            val intent = Intent(this, EnterNameActivity::class.java)
-                            intent.putExtra("isFromLogin", true)
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                            startActivity(intent)
-                            finish()
-                        }
+                    if (isFromLogin) {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        intent.putExtra("isFromLogin", true)
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        val intent = Intent(this, EnterNameActivity::class.java)
+                        intent.putExtra("isFromLogin", true)
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finish()
+                    }
                     //}
                 }
             }
@@ -1736,8 +1828,10 @@ open class BaseActivity : AppCompatActivity() {
         return ""
     }
 
-    open fun createDyanmicLink(recipeId: Int, recipeType: Int, mixologist: Int, recipeName: String,
-                               description: String, imageUrl: String, context: Context?) {
+    open fun createDyanmicLink(
+        recipeId: Int, recipeType: Int, mixologist: Int, recipeName: String,
+        description: String, imageUrl: String, context: Context?
+    ) {
 
         if (context != null) {
             var myProgressDialog: MyProgressDialog? = null
@@ -1748,13 +1842,18 @@ open class BaseActivity : AppCompatActivity() {
             FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://thebarsys.com/recipe?recipeId=$recipeId&recipeType=$recipeType&mixologistId=$mixologist"))
                 .setDomainUriPrefix("https://barsysc.page.link").setSocialMetaTagParameters(
-                    DynamicLink.SocialMetaTagParameters.Builder().setTitle(recipeName).setDescription(
-                        Html.fromHtml(description).toString()
-                    ).setImageUrl(
-                        Uri.parse(imageUrl)
-                    ).build()
-                ).setAndroidParameters(DynamicLink.AndroidParameters.Builder().build()) // Open links with com.example.ios on iOS
-                .setIosParameters(DynamicLink.IosParameters.Builder("com.llc.barsys-coaster").build()).buildShortDynamicLink()
+                    DynamicLink.SocialMetaTagParameters.Builder().setTitle(recipeName)
+                        .setDescription(
+                            Html.fromHtml(description).toString()
+                        ).setImageUrl(
+                            Uri.parse(imageUrl)
+                        ).build()
+                ).setAndroidParameters(
+                    DynamicLink.AndroidParameters.Builder().build()
+                ) // Open links with com.example.ios on iOS
+                .setIosParameters(
+                    DynamicLink.IosParameters.Builder("com.Barsys.Test").build()
+                ).buildShortDynamicLink()
                 .addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         if (task.result != null) {

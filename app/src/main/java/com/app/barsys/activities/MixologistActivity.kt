@@ -30,7 +30,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
 
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
-    private lateinit var profileImg: ImageView
+    private lateinit var shareImg: ImageView
     private lateinit var aboutTv: TextView
     private lateinit var cocktailsTv: TextView
     private lateinit var mixologistViewPager: ViewPager
@@ -47,7 +47,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
-        profileImg = findViewById(R.id.profileImg)
+        shareImg = findViewById(R.id.shareImg)
         backImg = findViewById(R.id.backImg)
         aboutTv = findViewById(R.id.aboutTv)
         moreIv = findViewById(R.id.moreIv)
@@ -55,9 +55,6 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
         mixologistViewPager = findViewById(R.id.mixologistViewPager)
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
-        val facebookImageView = findViewById<ImageView>(R.id.facebookImageView)
-        val instagramImageView = findViewById<ImageView>(R.id.instagramImageView)
-        val twitterImageView = findViewById<ImageView>(R.id.twitterImageView)
 
         backImg.setOnClickListener { finish() }
 
@@ -80,6 +77,9 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             finish()
             return
         }
+        shareImg.setOnClickListener {
+            createDynamicLinkForMixList(mixologist!!.id,mixologist!!.username!!,mixologist!!.aboutMe!!,mixologist!!.userCoverImage!!,this)
+        }
 
         Glide.with(this).load(mixologist?.userCoverImage).into(imageViewPager)
         titleTv.text = mixologist?.username
@@ -87,43 +87,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
         setViewPager(mixologistViewPager, buttons)
         getMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
 
-        facebookImageView.setOnClickListener {
-            if (mixologist == null || mixologist!!.facebook_profile_url == null){
-                return@setOnClickListener
-            }
-            var url = mixologist?.facebook_profile_url!!
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                url = "http://$url"
-            }
-            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            startActivity(browserIntent)
-        }
 
-        instagramImageView.setOnClickListener {
-            if (mixologist == null || mixologist!!.instagram_profile_url == null){
-                return@setOnClickListener
-            }
-
-            var url = mixologist?.instagram_profile_url!!
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                url = "http://$url"
-            }
-            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            startActivity(browserIntent)
-        }
-
-        twitterImageView.setOnClickListener {
-
-            if (mixologist == null || mixologist!!.twitter_profile_url == null){
-                return@setOnClickListener
-            }
-            var url = mixologist?.twitter_profile_url!!
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                url = "http://$url"
-            }
-            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            startActivity(browserIntent)
-        }
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()

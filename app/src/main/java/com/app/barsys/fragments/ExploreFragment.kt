@@ -21,7 +21,9 @@ import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
+import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.BlogListActivity
+import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
@@ -70,6 +72,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var seeAllLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
+    private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
@@ -193,18 +196,15 @@ class ExploreFragment : Fragment() {
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
-        val seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
+        seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
-        val seeAllLayoutMixo = layout4.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
         val seeAllLayoutProducts = layout5.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
 
         layout6.visibility = View.GONE
-        seeAllLayoutCrowd.visibility = View.GONE
-        seeAllLayoutMixo.visibility = View.GONE
         seeAllLayoutProducts.visibility = View.GONE
 
         likeImg.setOnClickListener {
@@ -295,7 +295,7 @@ class ExploreFragment : Fragment() {
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = MixologistAdapter(mixologistModels, requireContext())
+        val readyAdapter = MixologistAdapter(mixologistModels, requireContext(),true)
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewFour.layoutManager = layoutManager
@@ -303,7 +303,7 @@ class ExploreFragment : Fragment() {
         recyclerViewFour.onFlingListener = null
 
         seeAllLayoutMixologist.setOnClickListener {
-            val intent = Intent(context, BarsActivity::class.java)
+            val intent = Intent(context, BarsAndMixologistsListActivity::class.java)
             startActivity(intent)
         }
     }
@@ -372,12 +372,17 @@ class ExploreFragment : Fragment() {
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter =
-            CrowdFavoriteAdapter(Config.getRecipes(requireActivity(), crwodFav), requireContext())
+            CrowdFavoriteAdapter(Config.getRecipes(requireActivity(), crwodFav), requireContext(),true)
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewTwo.layoutManager = layoutManager
         recyclerViewTwo.adapter = readyAdapter
         recyclerViewTwo.onFlingListener = null
+
+        seeAllLayoutCrowd.setOnClickListener {
+            val intent = Intent(requireActivity(), CrowdFavoritesListActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun setBlogPostLayout() {

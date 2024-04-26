@@ -29,7 +29,7 @@ class ExploreRecipeDetailsAdapter(
             itemView.findViewById(R.id.exploreRecipeDetailsIv)
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
         val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
-        val heart_tv: ImageView = itemView.findViewById(R.id.heart_tv)
+        val heart_tv: ImageView = itemView.findViewById(R.id.heartTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeDetailsViewHolder {

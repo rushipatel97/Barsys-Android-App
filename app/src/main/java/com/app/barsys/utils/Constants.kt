@@ -370,4 +370,7 @@ object Constants {
         val f = quantity.toFloat() / 29.5735f
         return String.format("%.2f", f)
     }
+    fun getMLFromOz(ounces: Double): Double {
+        return ounces * 29.5735
+    }
 }

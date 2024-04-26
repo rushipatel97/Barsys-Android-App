@@ -48,6 +48,7 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
             intent.putExtra("tab", 1)
             mContext.startActivity(intent)
             mContext.finish()
+
             dismiss()
         }
 

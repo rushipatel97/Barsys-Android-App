@@ -15,6 +15,7 @@ import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
+import com.google.gson.Gson
 import com.google.gson.JsonElement
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -112,6 +113,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
                 val userModel = UserModel("", "", "", 0, 0)
                 userModel.dateOfBirth = finalStr
                 userModel.phone_number = intent.getStringExtra("phoneNumber")
+                val jsonString=Gson().toJson(userModel)
                 signUpCallv1(this, userModel, "signupApiCall")
             }
         }
@@ -178,7 +180,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
                 if (count > 0) {
                     nextEditText.requestFocus()
                 } else {
-                    //  previousEditText.requestFocus()
+                    previousEditText.requestFocus()
                 }
             }
 

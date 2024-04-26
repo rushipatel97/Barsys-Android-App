@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
@@ -23,6 +24,7 @@ import com.makeramen.roundedimageview.RoundedImageView
 class CrowdFavoriteAdapter(
     private val crowdFavoriteList: List<RecipeModel>,
     private val mContext: Context,
+    private val isFromHomeActivity: Boolean
 ) :
     RecyclerView.Adapter<CrowdFavoriteAdapter.CrowdFavoriteViewHolder>() {
 
@@ -75,7 +77,12 @@ class CrowdFavoriteAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            (mContext as HomeActivity).startActivity(intent)
+            if(isFromHomeActivity){
+                (mContext as HomeActivity).startActivity(intent)
+            }else{
+                (mContext as CrowdFavoritesListActivity).startActivity(intent)
+            }
+
         }
     }
 

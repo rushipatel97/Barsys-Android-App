@@ -49,8 +49,9 @@
 
             <ImageView
                 android:id="@+id/likeIv"
-                android:layout_width="20dp"
-                android:layout_height="24dp"
+                android:layout_width="24dp"
+                android:padding="1dp"
+                android:layout_height="26dp"
                 android:layout_centerVertical="true"
                 android:src="@drawable/heart_crowd_fav" />
 

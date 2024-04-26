@@ -65,7 +65,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             startActivity(intent)
         }
 
-        if (isFromLogin){
+        if (isFromLogin) {
             titleTextView.text = "Login"
             relativeLayoutSignup.visibility = View.GONE
         } else {
@@ -106,7 +106,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             phoneString = phoneEditText.text.toString()
             if (phoneString.isNotEmpty()) {
                 if (isMobileNumber(phoneString)) {
-                    if (!isFromLogin){
+                    if (!isFromLogin) {
                         if (!termsOfServiceCb.isChecked) {
                             Commons.showMessage(this, "Please select Terms of Service")
                             return@setOnClickListener
@@ -122,7 +122,8 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     if (isFromLogin) {
                         loginApiCallv1(this, phoneString, "loginV1")
                     } else {
-                        verifyphonenumberv1(this, phoneString, "verifyPhone")
+                        loginApiCallv1(this, phoneString, "loginV1")
+                        // verifyphonenumberv1(this, phoneString, "verifyPhone")
                     }
                 } else {
                     Commons.showMessage(this, "Please enter proper Mobile Number")
@@ -171,9 +172,16 @@ class LoginActivity : BaseActivity(), ResponseInterface {
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals("loginV1", ignoreCase = true)){
-            parseLoginSignup(jsonElement, true, phoneString)
-        }else if (tag.equals("verifyPhone", ignoreCase = true)) {
+        if (tag.equals("loginV1", ignoreCase = true)) {
+            if (isFromLogin) {
+                parseLoginSignup(jsonElement, true, phoneString)
+            } else {
+                Commons.showMessage(
+                    this, "User Already Registered."
+                )
+            }
+
+        } else if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java)
                 intent.putExtra("isFromLogin", isFromLogin)
@@ -189,10 +197,10 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             }
         } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
             if (jsonElement is JsonObject) {
-                    val intent = Intent(this, ConfirmCodeActivity::class.java)
-                    intent.putExtra("isFromLogin", isFromLogin)
-                    intent.putExtra("phoneNumber", phoneString)
-                    startActivity(intent)
+                val intent = Intent(this, ConfirmCodeActivity::class.java)
+                intent.putExtra("isFromLogin", isFromLogin)
+                intent.putExtra("phoneNumber", phoneString)
+                startActivity(intent)
             }
         } else if (tag.equals("updateUser", ignoreCase = true)) {
             /*val intent = Intent(this, ConfirmCodeActivity::class.java)
@@ -212,5 +220,18 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             }
             startActivity(intent)
         }
+    }
+
+    override fun error(error: String?, tag: String?) {
+        if (tag.equals("loginV1", ignoreCase = true)) {
+            if (isFromLogin) {
+                Commons.showMessage(
+                    this, error
+                )
+            } else {
+                verifyphonenumberv1(this, phoneString, "verifyPhone")
+            }
+        }
+
     }
 }

@@ -14,6 +14,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AddLiquorMixerAdapter
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.GlassModel
+import com.app.barsys.database.IceModel
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -29,14 +31,16 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
     private lateinit var searchIcon: ImageView
     private lateinit var searchEditText: EditText
     private lateinit var itemRecyclerview: RecyclerView
-    val filterItemList = ArrayList<LiquorAndMixerItemModel>()
-    var liquorsFilterList: List<IngredientsTable>? = null
     private var asyncTask: getAllIngredients? = null
 
     companion object {
         var isLiquorSelect = true
         var isGarnishSelect = -1
+        var isIceSelect = -1
     }
+
+    // isGarnishSelect= 0 -> Additional Ingredients  isGarnishSelect = 1 -> Garnish
+    // isIceSelect= 0 -> Glass , isIceSelect = 1 -> Ice
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +54,8 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         private val context: Context,
         private val itemRecyclerview: RecyclerView,
         private val isLiquorSelect: Boolean,
-        private val isGarnishSelect: Int
+        private val isGarnishSelect: Int,
+        private val isIceSelect: Int
     ) :
         AsyncTask<Void, Void, ArrayList<LiquorAndMixerItemModel>>() {
 
@@ -74,85 +79,124 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel>? {
             var ingredientsModels: List<IngredientsTable> = ArrayList()
             var mixersModels: List<MixersTable> = ArrayList()
+            var iceModels: List<IceModel> = ArrayList()
+            var glassModels: List<GlassModel> = ArrayList()
             var filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
 
             if (isGarnishSelect == -1) {
+                if (isIceSelect == -1) {
+                    if (isLiquorSelect) {
+                        if (search1.equals("", ignoreCase = true)) {
+                            ingredientsModels =
+                                AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+                                    .getAllBranded()
 
-                if (isLiquorSelect) {
-                    if (search1.equals("", ignoreCase = true)) {
-                        ingredientsModels =
-                            AppDatabase.getDatabase(context)!!.ingredientsDao()!!.getAllBranded()
+                            val topListLiquors: List<IngredientsTable> =
+                                getFinalLiquors(context)
 
-                        val topListLiquors: List<IngredientsTable> =
-                            getFinalLiquors(context)
+                            val generic = AppDatabase.getDatabase(context)!!
+                                .ingredientsDao()!!.allGeneric
 
-                        val generic = AppDatabase.getDatabase(context)!!
-                            .ingredientsDao()!!.allGeneric
+                            ingredientsModels.addAll(0, generic)
 
-                        ingredientsModels.addAll(0, generic)
+                            ingredientsModels.addAll(0, topListLiquors)
+                        } else {
+                            ingredientsModels =
+                                AppDatabase.getDatabase(context)!!.ingredientsDao()
+                                    ?.getAllLimit(search1)!!
+                        }
 
-                        ingredientsModels.addAll(0, topListLiquors)
+                        for (lq in ingredientsModels!!) {
+
+                            val brandName =
+                                AppDatabase.getDatabase(context)?.ingredientsBrandDao()
+                                    ?.getBrandName(lq.brand)
+
+                            val finalItem = LiquorAndMixerItemModel(
+                                lq.name,
+                                brandName,
+                                false,
+                                "",
+                                0.0,
+                                lq.id,
+                                lq.brand,
+                                lq.isCustom
+                            )
+
+                            filterItemList.add(
+                                finalItem
+                            )
+                        }
                     } else {
-                        ingredientsModels =
-                            AppDatabase.getDatabase(context)!!.ingredientsDao()
-                                ?.getAllLimit(search1)!!
-                    }
+                        if (search1.equals("", ignoreCase = true)) {
 
-                    for (lq in ingredientsModels!!) {
+                            mixersModels =
+                                AppDatabase.getDatabase(context)!!.mixersDao()!!.getAllExcept()
 
-                        val brandName =
-                            AppDatabase.getDatabase(context)?.ingredientsBrandDao()
-                                ?.getBrandName(lq.brand)
+                        } else {
 
-                        val finalItem = LiquorAndMixerItemModel(
-                            lq.name,
-                            brandName,
-                            false,
-                            "",
-                            0.0,
-                            lq.id,
-                            lq.brand,
-                            lq.isCustom
-                        )
+                            mixersModels =
+                                AppDatabase.getDatabase(context)!!.mixersDao()!!
+                                    .getIngredientsByNames(search1)
+                        }
+                        if (search.equals("", ignoreCase = true)) {
+                            val topMixersLiquors: List<MixersTable> = getFinalMixers(context)
 
-                        filterItemList.add(
-                            finalItem
-                        )
+                            mixersModels.addAll(0, topMixersLiquors)
+                        }
+                        for (lq in mixersModels!!) {
+
+                            val finalItem = LiquorAndMixerItemModel(
+                                lq.name,
+                                "",
+                                false,
+                                "",
+                                0.0,
+                                lq.id,
+                                0,
+                                lq.isCustom
+                            )
+                            filterItemList.add(
+                                finalItem
+                            )
+                        }
                     }
                 } else {
-                    if (search1.equals("", ignoreCase = true)) {
+                    if (isIceSelect == 1) {
+                        iceModels = AppDatabase.getDatabase(context)!!.iceDao()!!.getAll()
+                        for (lq in iceModels!!) {
+                            val finalItem =
+                                LiquorAndMixerItemModel(lq.iceName, "", false, "", 0.0, lq.id, 0)
 
-                        mixersModels =
-                            AppDatabase.getDatabase(context)!!.mixersDao()!!.getAllExcept()
-
+                            if (!search.isEmpty()) {
+                                if (lq.iceName.contains(search, true)) {
+                                    filterItemList.add(finalItem)
+                                }
+                            } else {
+                                filterItemList.add(
+                                    finalItem
+                                )
+                            }
+                        }
                     } else {
+                        glassModels = AppDatabase.getDatabase(context)!!.glassDao()!!.getAll()
+                        for (lq in glassModels!!) {
+                            val finalItem =
+                                LiquorAndMixerItemModel(lq.name, "", false, "", 0.0, lq.id, 0)
 
-                        mixersModels =
-                            AppDatabase.getDatabase(context)!!.mixersDao()!!
-                                .getIngredientsByNames(search1)
-                    }
-                    if (search.equals("", ignoreCase = true)) {
-                        val topMixersLiquors: List<MixersTable> = getFinalMixers(context)
-
-                        mixersModels.addAll(0, topMixersLiquors)
-                    }
-                    for (lq in mixersModels!!) {
-
-                        val finalItem = LiquorAndMixerItemModel(
-                            lq.name,
-                            "",
-                            false,
-                            "",
-                            0.0,
-                            lq.id,
-                            0,
-                            lq.isCustom
-                        )
-                        filterItemList.add(
-                            finalItem
-                        )
+                            if (!search.isEmpty()) {
+                                if (lq.name.contains(search, true)) {
+                                    filterItemList.add(finalItem)
+                                }
+                            } else {
+                                filterItemList.add(
+                                    finalItem
+                                )
+                            }
+                        }
                     }
                 }
+
 
             } else {
                 if (Companion.isGarnishSelect == 1 || Companion.isGarnishSelect == 0) {
@@ -193,20 +237,20 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
             for (model in filterItemList) {
                 val titleFirstChar = model.title!!.firstOrNull()?.uppercaseChar()
 
-                if (titleFirstChar != null && titleFirstChar.isLetter()) {
+                if (titleFirstChar != null /*&& titleFirstChar.isLetter()*/) {
                     if (titleFirstChar != currentHeaderChar) {
                         model.showHeader = true
                         model.firstChar = titleFirstChar.toString()
                         currentHeaderChar = titleFirstChar
                     }
-                } else if (titleFirstChar != null && titleFirstChar.isDigit()) {
+                } /*else if (titleFirstChar != null && titleFirstChar.isDigit()) {
                     model.showHeader = true
-                    model.firstChar = "#"
-                }
+                    model.firstChar = titleFirstChar.toString()
+                }*/
             }
 
             val readyAdapter =
-                AddLiquorMixerAdapter(filterItemList, context, false, isGarnishSelect)
+                AddLiquorMixerAdapter(filterItemList, context, false, isGarnishSelect,isIceSelect)
             val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             itemRecyclerview.layoutManager = layoutManager
             itemRecyclerview.adapter = readyAdapter
@@ -228,7 +272,8 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
             this,
             itemRecyclerview,
             isLiquorSelect,
-            isGarnishSelect
+            isGarnishSelect,
+            isIceSelect
         )
         asyncTask?.execute()
     }
@@ -241,6 +286,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         moreIv = findViewById(R.id.moreIv)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
         isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
+        isIceSelect = intent.getIntExtra("isIceSelect", -1)
 
         backImg.setOnClickListener {
             finish()
@@ -269,7 +315,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
 
         })
         searchIcon.setOnClickListener {
-            if(searchEditText.text.isNotEmpty()){
+            if (searchEditText.text.isNotEmpty()) {
                 searchEditText.setText("")
             }
         }
@@ -285,6 +331,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
             intent.putExtra("item", item)
             intent.putExtra("isLiquorSelect", isLiquorSelect)
             intent.putExtra("isGarnishSelect", isGarnishSelect)
+            intent.putExtra("isIceSelect", isIceSelect)
             setResult(RESULT_OK, intent)
             finish()
         }

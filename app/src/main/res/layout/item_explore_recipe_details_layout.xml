@@ -38,7 +38,7 @@
                     app:riv_corner_radius="16dp" />
 
                 <ImageView
-                    android:id="@+id/heart_tv"
+                    android:id="@+id/heartTv"
                     android:layout_width="24dp"
                     android:layout_height="21dp"
                     android:layout_alignParentEnd="true"
