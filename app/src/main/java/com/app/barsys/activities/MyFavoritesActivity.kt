@@ -1,5 +1,7 @@
 package com.app.barsys.activities
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -13,6 +15,7 @@ import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.google.gson.JsonElement
 
 class MyFavoritesActivity : BaseActivity(), ResponseInterface {
@@ -38,7 +41,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
         for (i in userFavoritesModels.indices) {
             val recipeModel: RecipeModel? =
                 AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(
-                    userFavoritesModels[i].fkCuratedRecipeDisp)
+                    userFavoritesModels[i].fkCuratedRecipeDisp
+                )
             if (recipeModel != null) {
                 recipeModels.add(recipeModel)
             }
@@ -51,13 +55,14 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
             }
         }
 
-        for (uRV in userRecipeModels){
+        for (uRV in userRecipeModels) {
             val recipeModel = RecipeModel()
             recipeModel.id = uRV.id
             recipeModel.name = uRV.name
             recipeModel.image = uRV.image
-            recipeModel.likecount = 0
+            recipeModel.likecount = 1
             recipeModel.isCustom = 1
+            recipeModel.likedByYou = uRV.likedByYou
             recipeModels.add(recipeModel)
         }
 
@@ -71,7 +76,29 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
         backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
 
+
         backImg.setOnClickListener { finish() }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
+            val id: Int? = data?.getIntExtra("id", 0)
+            if (id != 0) {
+                val isLike: Int? = data?.getIntExtra("isLike", 0)
+                recipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
+                myFavoritesRv.adapter?.notifyDataSetChanged()
+            }
+        }
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {

@@ -12,6 +12,7 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -45,7 +46,7 @@ class ExploreRecipeAdapter(
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", crowdFavorite.playListId)
             intent.putExtra("isFromMyMixList", false)
-            (mContext as HomeActivity).startActivityForResult(intent, 1111)
+            (mContext as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 

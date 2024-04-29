@@ -1,5 +1,7 @@
 package com.app.barsys.activities
 
+import android.app.Activity
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
@@ -12,6 +14,7 @@ import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.BlogsModel
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 
 class BlogListActivity : BaseActivity() {
@@ -45,6 +48,20 @@ class BlogListActivity : BaseActivity() {
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
         }
     }
 }

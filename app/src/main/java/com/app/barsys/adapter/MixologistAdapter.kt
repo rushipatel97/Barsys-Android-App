@@ -13,6 +13,7 @@ import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 
 
@@ -49,9 +50,9 @@ class MixologistAdapter(
             val intent = Intent(mContext, MixologistActivity::class.java)
             intent.putExtra("mixologist", crowdFavorite)
             if (isFromHome) {
-                (mContext as HomeActivity).startActivityForResult(intent, 1111)
+                (mContext as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
             } else {
-                (mContext as BarsAndMixologistsListActivity).startActivityForResult(intent, 1111)
+                (mContext as BarsAndMixologistsListActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
 
         }

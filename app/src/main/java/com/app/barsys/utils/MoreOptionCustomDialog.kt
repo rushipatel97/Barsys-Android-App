@@ -1,6 +1,7 @@
 package com.app.barsys.utils
 
 import android.app.Activity
+import android.app.Activity.RESULT_OK
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent
@@ -44,43 +45,43 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
 
         craftLayout?.setOnClickListener {
             //craftClickListener?.invoke()
-            val intent = Intent(mContext,HomeActivity::class.java)
+            val intent = Intent()
             intent.putExtra("tab", 1)
-            mContext.startActivity(intent)
+            mContext.setResult(RESULT_OK, intent)
             mContext.finish()
 
             dismiss()
         }
 
         createLayout?.setOnClickListener {
-           // createClickListener?.invoke()
-            val intent = Intent(mContext,HomeActivity::class.java)
+            // createClickListener?.invoke()
+            val intent = Intent()
             intent.putExtra("tab", 2)
-            mContext.startActivity(intent)
+            mContext.setResult(RESULT_OK, intent)
             mContext.finish()
             dismiss()
         }
         exploreLayout?.setOnClickListener {
-           // exploreClickListener?.invoke()
-            val intent = Intent(mContext,HomeActivity::class.java)
+            // exploreClickListener?.invoke()
+            val intent = Intent()
             intent.putExtra("tab", 3)
-            mContext.startActivity(intent)
+            mContext.setResult(RESULT_OK, intent)
             mContext.finish()
             dismiss()
         }
         myBarLayout?.setOnClickListener {
-           // myBarClickListener?.invoke()
-            val intent = Intent(mContext,HomeActivity::class.java)
+            // myBarClickListener?.invoke()
+            val intent = Intent()
             intent.putExtra("tab", 4)
-            mContext.startActivity(intent)
+            mContext.setResult(RESULT_OK, intent)
             mContext.finish()
             dismiss()
         }
         searchLayout?.setOnClickListener {
-           // searchClickListener?.invoke()
-            val intent = Intent(mContext,HomeActivity::class.java)
+            // searchClickListener?.invoke()
+            val intent = Intent()
             intent.putExtra("tab", 5)
-            mContext.startActivity(intent)
+            mContext.setResult(RESULT_OK, intent)
             mContext.finish()
             dismiss()
         }

@@ -1,5 +1,7 @@
 package com.app.barsys.activities
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -104,6 +106,29 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
             myDrinksRv.layoutManager = LinearLayoutManager(this)
             myDrinksRv.adapter = readyAdapter
         } else if (tag.equals(Constants.DeleteUserRecipe, ignoreCase = true)) {
+
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
+            val id: Int? = data?.getIntExtra("id", 0)
+            if (id != 0) {
+                val isLike: Int? = data?.getIntExtra("isLike", 0)
+                filterRecipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
+                myDrinksRv.adapter?.notifyDataSetChanged()
+            }
+
 
         }
     }

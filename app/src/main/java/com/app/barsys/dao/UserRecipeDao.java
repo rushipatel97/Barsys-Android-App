@@ -44,6 +44,9 @@ public interface UserRecipeDao {
     @Update
     void update(UserRecipeModel userRecipeModel);
 
+    @Query("UPDATE user_receipe SET likedByYou = :isLikedBy WHERE id = :id")
+    void update(int id, int isLikedBy);
+
     @Update
     void update(List<UserRecipeModel> userRecipeModel);
 

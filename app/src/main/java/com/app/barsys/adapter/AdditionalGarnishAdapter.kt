@@ -39,7 +39,7 @@ class AdditionalGarnishAdapter(
 
         if (allMixList.garnishQuantMetricName == null) {
             holder.qtyItem1.text =
-                allMixList.garnishQuantValue.toString() + " " + Commons.pickerValue[allMixList.garnishQuantMetric]
+                allMixList.garnishQuantValue.toString() + " " + if (Commons.pickerValue.size > allMixList.garnishQuantMetric) Commons.pickerValue[allMixList.garnishQuantMetric] else "PIECE(S)"
         } else {
             holder.qtyItem1.text =
                 allMixList.garnishQuantValue.toString() + " " + allMixList.garnishQuantMetricName.toString()

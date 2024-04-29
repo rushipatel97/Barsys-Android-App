@@ -154,7 +154,23 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 222 && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
             (fragmentAdapter.getItem(1) as MyMixListFragment).updateAdapter()
+        } else if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
         }
     }
 }

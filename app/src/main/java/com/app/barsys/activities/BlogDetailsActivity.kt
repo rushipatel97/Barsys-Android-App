@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.text.Html
@@ -17,6 +18,7 @@ import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
@@ -207,6 +209,19 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
             }
             scrollView.visibility = View.VISIBLE
 
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
         }
     }
 }

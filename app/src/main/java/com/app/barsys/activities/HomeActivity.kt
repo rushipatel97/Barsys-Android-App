@@ -19,7 +19,6 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
-import androidx.core.view.get
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -27,7 +26,6 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.ExploreRecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
@@ -71,6 +69,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.dismissCustomProgress
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.GarnishApiCall
 import com.app.barsys.utils.Constants.GetBlogs
 import com.app.barsys.utils.Constants.GetExploreVideos
@@ -82,6 +81,7 @@ import com.app.barsys.utils.Constants.IceApiCall
 import com.app.barsys.utils.Constants.IngredientMixerApiCall
 import com.app.barsys.utils.Constants.IngredientsApiCall
 import com.app.barsys.utils.Constants.IngredientsBrandCall
+import com.app.barsys.utils.Constants.MoreOptionRequestCode
 import com.app.barsys.utils.Constants.PlayListApiCall
 import com.app.barsys.utils.Constants.RecipeApiCall
 import com.app.barsys.utils.Constants.SearchMappingApiCall
@@ -94,10 +94,8 @@ import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -138,48 +136,42 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-        val tabPosition = intent?.getIntExtra("tab", 0)
 
-        if (tabPosition != 0) {
-            setViewPager()
-            setTab(tabPosition!!)
+        if (!isNetworkConnected(this)) {
+            if (!isDestroyed) {
+                setViewPager()
+                setTab(3)
+            }
         } else {
-            if (!isNetworkConnected(this)) {
-                if (!isDestroyed) {
-                    setViewPager()
-                    setTab(3)
-                }
+            if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
+                setViewPager()
+                setTab(3)
             } else {
-                if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
-                    setViewPager()
-                    setTab(3)
-                } else {
-                    if (!isDestroyed) {
-                        fileProgressDialog = Config.customProgressBar(this)
-                    }
-
-                    isFromOpen = true
-                    versionCount = 17
-
-                    getExploreVideos(this, GetExploreVideos)
-                    getBlogs(this, GetBlogs)
-                    getRecipeApicall(this, RecipeApiCall)
-                    getAllplaylist(this, PlayListApiCall)
-                    getMixologists(this, UserMixlogists)
-                    brandApicall(this, IngredientsBrandCall)
-                    getIngredientsApicall(this, IngredientsApiCall)
-                    getIngredientMixerApicall(this, IngredientMixerApiCall)
-                    searchMapping(this, SearchMappingApiCall)
-                    garnishApicall(this, GarnishApiCall)
-                    glassApicall(this, GlassApiCall)
-                    iceApicall(this, IceApiCall)
-                    getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
-                    getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
-                    getUserPlaylist(this, GetUserPlaylist)
-                    getUserPlaylistMapping(this, GetUserPlaylistMapping)
-                    getUserFavourite(this, GetUserFavoritesApiCall)
-                    setTab(3)
+                if (!isDestroyed) {
+                    fileProgressDialog = Config.customProgressBar(this)
                 }
+
+                isFromOpen = true
+                versionCount = 17
+
+                getExploreVideos(this, GetExploreVideos)
+                getBlogs(this, GetBlogs)
+                getRecipeApicall(this, RecipeApiCall)
+                getAllplaylist(this, PlayListApiCall)
+                getMixologists(this, UserMixlogists)
+                brandApicall(this, IngredientsBrandCall)
+                getIngredientsApicall(this, IngredientsApiCall)
+                getIngredientMixerApicall(this, IngredientMixerApiCall)
+                searchMapping(this, SearchMappingApiCall)
+                garnishApicall(this, GarnishApiCall)
+                glassApicall(this, GlassApiCall)
+                iceApicall(this, IceApiCall)
+                getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
+                getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
+                getUserPlaylist(this, GetUserPlaylist)
+                getUserPlaylistMapping(this, GetUserPlaylistMapping)
+                getUserFavourite(this, GetUserFavoritesApiCall)
+                setTab(3)
             }
         }
 
@@ -384,7 +376,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         preferenceTv.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, PreferenceActivity::class.java)
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         yourProfileTv.setOnClickListener {
@@ -512,19 +504,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         myDrinkLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, MyDrinksActivity::class.java)
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         mixlistLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, AllMixListActivity::class.java)
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         favoriteLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, MyFavoritesActivity::class.java)
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 
@@ -608,7 +600,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.show()
     }
 
-    private  fun setViewPager() {
+    private fun setViewPager() {
         val fragmentAdapter = ViewPagerAdapter(
             supportFragmentManager
         )
@@ -889,6 +881,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.userPlaylistDao().deleteAll()
             AppDatabase.getDatabase(this)!!.userPlaylistDao().insertAll(userPlayListsTables)
             incrementApiCall()
+        } else if (tag.equals(DeleteUserInventoryMixerGetApiCall, ignoreCase = true)) {
+            showToast("Mixer Ingredient Removed")
+        } else if (tag.equals(Constants.DeleteUserInventoryBaseGetApiCall, ignoreCase = true)) {
+            showToast("Liquor Ingredient Removed")
         }
     }
 
@@ -897,9 +893,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (isFromOpen && apiCount == versionCount) {
             isFromOpen = false
             if (!isDestroyed) {
-                GlobalScope.launch {
-                    setViewPager()
-                }
+                setViewPager()
                 setTab(3)
             }
             if (fileProgressDialog != null) {
@@ -946,8 +940,20 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     }
 
+    @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                setTab(isTabSelected)
+            }
+        } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                setTab(isTabSelected)
+            }
+        }
         Log.e("requestCode", ": " + requestCode)
     }
 

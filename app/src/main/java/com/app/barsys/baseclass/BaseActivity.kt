@@ -440,6 +440,29 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag, context)
     }
 
+    fun deleteUserInventoryBase(context: Context, id: Int, baseId: Int, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.deleteServiceCall("user/inventory/base/$id", accessToken)
+        callService(call, tag, context)
+
+        /*if (mBindedService != null && mBindedService.btConnect) {
+            deleteIngredientOfCoasterByDetails(this, baseId, "0", deviceFinal.name, "deletecoasterIngredientModel")
+        }*/
+    }
+
+    fun deleteUserInventoryMixer(context: Context, id: Int, mixerId: Int, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.deleteServiceCall("user/inventory/mixer/$id", accessToken)
+        callService(call, tag, context)
+
+        /*if (mBindedService != null && mBindedService.btConnect) {
+            deleteIngredientOfCoasterByDetails(this, mixerId, "1", deviceFinal.name, "deletecoasterIngredientModel")
+        }*/
+    }
+
 
     open fun likeUnlike(context: Context?, likeUnlikeModel: LikeUnlikeModel, tag: String?) {
         if (likeUnlikeModel.isLike == 0) {
@@ -459,7 +482,7 @@ open class BaseActivity : AppCompatActivity() {
             var u1: UserFavoritesModel? = null
             u1 = if (userFavoritesModel.fkCuratedRecipeDisp == 0) {
                 AppDatabase.getDatabase(context!!)!!.favRecipeDao()
-                    .getById(userFavoritesModel.fkCustomRecipeDisp)
+                    .getByIdCustom(userFavoritesModel.fkCustomRecipeDisp)
             } else {
                 AppDatabase.getDatabase(context!!)!!.favRecipeDao()
                     .getById(userFavoritesModel.fkCuratedRecipeDisp)
@@ -471,6 +494,8 @@ open class BaseActivity : AppCompatActivity() {
 
         }
         if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
+            AppDatabase.getDatabase(context)!!.userRecipeDao()!!
+                .update(likeUnlikeModel.fkCustomRecipeDisp, likeUnlikeModel.isLike)
         } else {
             AppDatabase.getDatabase(context)!!.recipeDao()!!
                 .update(likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.isLike)

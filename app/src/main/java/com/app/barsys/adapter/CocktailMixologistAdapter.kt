@@ -15,6 +15,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config.Companion.setLikeDislike
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
@@ -64,7 +65,7 @@ class CocktailMixologistAdapter(
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", cocktailsMixologist.id)
             intent.putExtra("isCustom", true)
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(intent,Constants.MoreOptionRequestCode)
         }
     }
 

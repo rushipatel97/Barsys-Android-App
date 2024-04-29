@@ -66,7 +66,7 @@ class MixListDetailsAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(intent,Constants.MoreOptionRequestCode)
         }
     }
 

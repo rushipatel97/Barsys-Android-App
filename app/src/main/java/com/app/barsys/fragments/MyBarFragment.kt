@@ -22,7 +22,8 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 
-class MyBarFragment : Fragment() {
+class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
+    SelectedMixerInventoryAdapter.DeleteItem {
 
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
@@ -106,7 +107,7 @@ class MyBarFragment : Fragment() {
     }
 
     private fun setAdapters() {
-        val userInventoryBaseModels: MutableList<UserInventoryBaseModel> = AppDatabase.getDatabase(
+        var userInventoryBaseModels: MutableList<UserInventoryBaseModel> = AppDatabase.getDatabase(
             requireActivity()
         )?.userInventoryBaseDao()?.allCurated!!
         val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
@@ -144,12 +145,12 @@ class MyBarFragment : Fragment() {
         userInventoryBaseModels.addAll(userInventoryBaseModels1)
         userInventoryMixerModels.addAll(userInventoryMixerModels1)
         val inventoryAdapter =
-            SelectedLiquorInventoryAdapter(userInventoryBaseModels, requireActivity())
+            SelectedLiquorInventoryAdapter(userInventoryBaseModels, requireActivity(), this)
         myLiquorSelectRv.layoutManager = LinearLayoutManager(activity)
         myLiquorSelectRv.adapter = inventoryAdapter
 
         val inventoryMixerAdapter =
-            SelectedMixerInventoryAdapter(userInventoryMixerModels, requireActivity())
+            SelectedMixerInventoryAdapter(userInventoryMixerModels, requireActivity(), this)
         myMixerSelectRv.layoutManager = LinearLayoutManager(activity)
         myMixerSelectRv.adapter = inventoryMixerAdapter
 
@@ -179,4 +180,9 @@ class MyBarFragment : Fragment() {
             myMixerSelectRv.visibility = View.GONE
         }
     }
+
+    override fun getDeleteItemPosition(position: Int, playListId: Int) {
+       setAdapters()
+    }
+
 }

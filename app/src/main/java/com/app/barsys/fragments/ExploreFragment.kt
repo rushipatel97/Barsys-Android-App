@@ -42,7 +42,9 @@ import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.CustomPageTransformer
+import com.app.barsys.utils.MoreOptionCustomDialog
 
 class ExploreFragment : Fragment() {
 
@@ -304,7 +306,7 @@ class ExploreFragment : Fragment() {
 
         seeAllLayoutMixologist.setOnClickListener {
             val intent = Intent(context, BarsAndMixologistsListActivity::class.java)
-            startActivity(intent)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 
@@ -326,7 +328,7 @@ class ExploreFragment : Fragment() {
         seeAllLayout.visibility = View.VISIBLE
         seeAllLayout.setOnClickListener {
             val intent = Intent(context, ExploreRecipeActivity::class.java)
-            startActivity(intent)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 
@@ -381,7 +383,7 @@ class ExploreFragment : Fragment() {
 
         seeAllLayoutCrowd.setOnClickListener {
             val intent = Intent(requireActivity(), CrowdFavoritesListActivity::class.java)
-            startActivity(intent)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 
@@ -400,7 +402,7 @@ class ExploreFragment : Fragment() {
         recyclerViewOne.onFlingListener = null
         seeAllLayoutBlogPost.setOnClickListener {
             val intent = Intent(context, BlogListActivity::class.java)
-            startActivity(intent)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 

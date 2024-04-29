@@ -19,6 +19,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -74,7 +75,7 @@ class ExploreRecipeListAdapter(
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", exploreRecipeModel.playListId)
             intent.putExtra("isFromMyMixList", false)
-            (mContext as ExploreRecipeActivity).startActivityForResult(intent, 1111)
+            (mContext as ExploreRecipeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 

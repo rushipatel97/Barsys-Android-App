@@ -93,7 +93,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
-                startActivityForResult(intent, 111)
+                requireActivity().startActivityForResult(intent, 111)
             } else {
                 Commons.showMessage(context, "Please Select Item")
             }

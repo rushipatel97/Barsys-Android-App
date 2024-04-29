@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -13,6 +14,7 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutRecipeFragment
+import com.app.barsys.fragments.MyMixListFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -41,12 +43,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private lateinit var recipeViewPager: ViewPager
     private lateinit var recipeModel: RecipeModel
     private var isCustom = false
-    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
-    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
-    var pickerValue = arrayOf(
-        "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
-        "BARSPOON(S)"
-    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -75,6 +71,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
             recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
             recipeModel.authorName = userRecipeModel.authorName
+            recipeModel.likedByYou = userRecipeModel.likedByYou
 
             val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
@@ -125,8 +122,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         } else {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-            recipeModel.curatedIngredientsGarnishModels= (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            recipeModel.curatedIngredientsGarnishModels =
+                (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                    ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
         }
 
         recipeModel = Config.getRecipe(this, recipeModel)
@@ -158,7 +156,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val intent = Intent(this, SaveDrinkActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
             intent.putExtra("fromRecipeDetails", true)
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         shareImageView.setOnClickListener {
@@ -186,14 +184,28 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val likeUnlikeModel: LikeUnlikeModel
             if (recipeModel.likedByYou == 1) {
                 recipeModel.likedByYou = 0
-                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                if (isCustom) {
+                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                } else {
+                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                }
+
             } else {
                 recipeModel.likedByYou = 1
-                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                if (isCustom) {
+                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                } else {
+                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                }
             }
 
             likeUnlike(this, likeUnlikeModel, Constants.PostUserFavoritesApiCall)
             Config.setLikeDislike(recipeModel.likedByYou, likeImg)
+
+            val returnIntent = Intent()
+            returnIntent.putExtra("isLike", recipeModel.likedByYou)
+            returnIntent.putExtra("id", recipeModel.id)
+            setResult(Activity.RESULT_OK, returnIntent)
         }
 
         Config.setLikeDislike(recipeModel.likedByYou, likeImg)
@@ -295,5 +307,19 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     }
 
     override fun onProgress(progress: Int, text: String) {
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+        }
     }
 }

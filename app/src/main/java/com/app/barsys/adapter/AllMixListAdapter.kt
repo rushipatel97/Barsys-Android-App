@@ -10,7 +10,9 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixListDetailsActivity
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.RequestOptions
 import com.makeramen.roundedimageview.RoundedImageView
@@ -39,7 +41,8 @@ class AllMixListAdapter(
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
 
-        Glide.with(mContext).load(allMixList.playListImage). apply(RequestOptions().override(250, 250))
+        Glide.with(mContext).load(allMixList.playListImage)
+            .apply(RequestOptions().override(500, 700))
             .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
         holder.mixListSubTitleTv.text = allMixList.description
@@ -48,7 +51,10 @@ class AllMixListAdapter(
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", allMixList.playListId)
             intent.putExtra("isFromMyMixList", false)
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
     }
 

@@ -12,8 +12,21 @@
         android:layout_centerVertical="true"
         android:fontFamily="@font/sf_pro_display_regular"
         android:letterSpacing="0.01"
+        android:layout_toStartOf="@id/deleteIv"
+        android:layout_marginEnd="5dp"
         android:text="Patron XO Cafe Liqueur"
         android:textColor="@color/white4"
         android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/deleteIv"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_alignParentEnd="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@string/app_name"
+        android:padding="2dp"
+        android:src="@drawable/delete_img" />
 
 </RelativeLayout>

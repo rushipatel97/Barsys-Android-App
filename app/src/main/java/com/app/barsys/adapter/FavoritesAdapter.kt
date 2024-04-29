@@ -43,17 +43,26 @@ class FavoritesAdapter(
 
         Glide.with(mContext).load(crowdFavorite.image).into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
-        holder.likeTv.text = crowdFavorite.makecount.toString()
+        holder.likeTv.text = crowdFavorite.likecount.toString()
         Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {
             val likeUnlikeModel: LikeUnlikeModel
             if (crowdFavorite.likedByYou == 1) {
                 crowdFavorite.likedByYou = 0
-                likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
+                if (crowdFavorite.isCustom == 1) {
+                    likeUnlikeModel = LikeUnlikeModel(0, crowdFavorite.id, crowdFavorite.likedByYou)
+                } else {
+                    likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
+                }
+
             } else {
                 crowdFavorite.likedByYou = 1
-                likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
+                if (crowdFavorite.isCustom == 1) {
+                    likeUnlikeModel = LikeUnlikeModel(0, crowdFavorite.id, crowdFavorite.likedByYou)
+                } else {
+                    likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
+                }
             }
 
             (mContext as BaseActivity).likeUnlike(
@@ -67,10 +76,13 @@ class FavoritesAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            if (crowdFavorite.isCustom == 1){
+            if (crowdFavorite.isCustom == 1) {
                 intent.putExtra("isCustom", true)
             }
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
     }
 

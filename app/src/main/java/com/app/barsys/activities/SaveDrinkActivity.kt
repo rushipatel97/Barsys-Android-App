@@ -28,9 +28,12 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.GlassModel
 import com.app.barsys.database.IceModel
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.PostRecipeModel
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
@@ -265,65 +268,73 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 recipeModel.curatedIngredientsGarnishModels =
                     AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                         ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
-                for (rM in recipeModel.curatedIngredientsBaseModels) {
-                    liquorItemList.add(
-                        LiquorAndMixerItemModel(
-                            rM.name,
-                            "",
-                            false,
-                            "",
-                            rM.baseQuantValue,
-                            rM.fkIngredientBase,
-                            0,
-                            0
-                        )
-                    )
-                }
-                for (rM in recipeModel.curatedIngredientsGarnishModels) {
-                    val name = AppDatabase.getDatabase(this)?.garnishDao()
-                        ?.getNameById(rM.fkIngredientGarnish)
-                    val garnishData = LiquorAndMixerItemModel(
-                        name, "", false, "",
-                        rM.garnishQuantValue, rM.fkIngredientGarnish,
-                        0,
-                        rM.requiredExtra
-                    )
-                    if (rM.requiredExtra == 1) {
-                        additionalIngredientsItemList.add(garnishData)
-                    } else {
-                        garnishItemList.add(garnishData)
-                    }
-                }
-                for (rM in recipeModel.curatedMixersBaseModels) {
-                    mixerItemList.add(
-                        LiquorAndMixerItemModel(
-                            rM.name,
-                            "",
-                            false,
-                            "",
-                            rM.mixerQuantValue,
-                            rM.fkIngredientMixer,
-                            0,
-                            0
-                        )
-                    )
-                }
+                setRecipeModelData(recipeModel)
 
-                glassId = recipeModel.fkIngredientGlass
-                iceId = recipeModel.fkIngredientIce
+            } else {
+                recipeModel = RecipeModel()
+                val userRecipeModel =
+                    AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+                recipeModel.name = userRecipeModel.name
+                recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+                recipeModel.isCustom = 1
+                recipeModel.id = userRecipeModel.id
+                recipeModel.image = userRecipeModel.image
+                recipeModel.description = userRecipeModel.description
+                recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+                recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+                recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+                recipeModel.authorName = userRecipeModel.authorName
+                recipeModel.likedByYou = userRecipeModel.likedByYou
 
-                if (glassId != 0) {
-                    val glass = AppDatabase.getDatabase(this)?.glassDao()?.getById(glassId)
-                    glassTextTv.text = glass
+                val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+                val userCuratedMixersBaseModels =
+                    AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+                for (mixer in userCuratedMixersBaseModels!!) {
+                    val curatedMixer = CuratedMixersBaseModel()
+                    curatedMixer.id = mixer.id
+                    curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+                    curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                    curatedMixer.name = mixer.name
+                    mixers.add(curatedMixer)
                 }
-                if (iceId != 0) {
-                    val ice = AppDatabase.getDatabase(this)?.iceDao()?.getById(iceId)
-                    iceTextTv.text = ice
+                recipeModel.curatedMixersBaseModels = mixers
+
+                val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+                val userCuratedIngredientsBaseModel =
+                    AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+                for (mixer in userCuratedIngredientsBaseModel!!) {
+                    val curatedMixer = CuratedIngredientsBaseModel()
+                    curatedMixer.id = mixer.id
+                    curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                    curatedMixer.name = mixer.name
+                    bases.add(curatedMixer)
                 }
+                recipeModel.curatedIngredientsBaseModels = bases
 
-                //extraEt.setText(recipeModel.additionalInstrucutions)
+                val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
-                aboutEt.setText(Html.fromHtml(recipeModel.description).trim())
+                val userCuratedIngredientsGarnishModels =
+                    AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                        ?.getAllById(recipeId)
+
+                for (mixer in userCuratedIngredientsGarnishModels!!) {
+                    val curatedMixer = CuratedIngredientsGarnishModel()
+                    curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                        ?.getNameById(mixer.fkIngredientGarnish)
+                    curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                    curatedMixer.requiredExtra = mixer.requiredExtra
+                    garnishes.add(curatedMixer)
+                }
+                recipeModel.curatedIngredientsGarnishModels = garnishes
+
+                setRecipeModelData(recipeModel)
+
             }
         } else {
             mixerItemList =
@@ -397,6 +408,73 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
         }
+    }
+
+    private fun setRecipeModelData(recipeModel: RecipeModel) {
+
+        for (rM in recipeModel.curatedIngredientsBaseModels) {
+            liquorItemList.add(
+                LiquorAndMixerItemModel(
+                    rM.name,
+                    "",
+                    false,
+                    "",
+                    rM.baseQuantValue,
+                    rM.fkIngredientBase,
+                    0,
+                    0
+                )
+            )
+        }
+        for (rM in recipeModel.curatedIngredientsGarnishModels) {
+            val name = AppDatabase.getDatabase(this)?.garnishDao()
+                ?.getNameById(rM.fkIngredientGarnish)
+            val garnishData = LiquorAndMixerItemModel(
+                name, "", false, "",
+                rM.garnishQuantValue, rM.fkIngredientGarnish,
+                0,
+                rM.requiredExtra
+            )
+            if (rM.requiredExtra == 1) {
+                additionalIngredientsItemList.add(garnishData)
+            } else {
+                garnishItemList.add(garnishData)
+            }
+        }
+        for (rM in recipeModel.curatedMixersBaseModels) {
+            mixerItemList.add(
+                LiquorAndMixerItemModel(
+                    rM.name,
+                    "",
+                    false,
+                    "",
+                    rM.mixerQuantValue,
+                    rM.fkIngredientMixer,
+                    0,
+                    0
+                )
+            )
+        }
+
+        glassId = recipeModel.fkIngredientGlass
+        iceId = recipeModel.fkIngredientIce
+
+        if (glassId != 0) {
+            val glass = AppDatabase.getDatabase(this)?.glassDao()?.getById(glassId)
+            glassTextTv.text = glass
+        }
+        if (iceId != 0) {
+            val ice = AppDatabase.getDatabase(this)?.iceDao()?.getById(iceId)
+            iceTextTv.text = ice
+        }
+
+        //extraEt.setText(recipeModel.additionalInstrucutions)
+
+        aboutEt.setText(Html.fromHtml(recipeModel.description).trim())
+        drinkNameEt.setText(recipeModel.name)
+        Glide.with(this).load(recipeModel.image)
+            .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
+            .into(drinkImageView)
     }
 
     private fun uploadRecipeData() {
@@ -593,6 +671,14 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
             val isLiquorSelect: Boolean = data?.getSerializableExtra("isLiquorSelect") as Boolean
             val isGarnishSelect: Int = data.getSerializableExtra("isGarnishSelect") as Int
             val isIceSelect: Int = data.getSerializableExtra("isIceSelect") as Int

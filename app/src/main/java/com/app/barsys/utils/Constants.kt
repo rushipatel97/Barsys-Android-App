@@ -186,6 +186,7 @@ object Constants {
     const val GetMixologists = "getMixologists"
     const val GetMixologistsDrinks = "getMixologistsDrinks"
     const val GetDrinkDetail = "getDrinkDetail"
+    const val MoreOptionRequestCode = 555
     var currentInstance: Long = 0
 
     /*Alert Messages*/

@@ -127,7 +127,7 @@ class UserRecipeModel {
         mixTechnique = getJsonInt(jsonObject, "mixTechnique")
         fkNewTechnique = getJsonInt(jsonObject, "fkNewTechnique")
         fkUserId = getJsonInt(jsonObject, "fkUserId")
-        //isLikedByYou = getJsonInt(jsonObject, "isLikedByYou")
+        likedByYou = getJsonInt(jsonObject, "isLikedByYou")
         byMixologist = getJsonInt(jsonObject, "byMixologist")
         val custom_recipe_ingredient_base: JsonArray? =
             getJsonArray(jsonObject, "custom_recipe_ingredient_base")

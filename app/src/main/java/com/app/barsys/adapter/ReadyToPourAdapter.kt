@@ -10,12 +10,14 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.setLikeDislike
+import com.app.barsys.utils.Constants.MoreOptionRequestCode
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
@@ -74,7 +76,7 @@ class ReadyToPourAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", readyToPour.id)
-            mContext.startActivity(intent)
+            (mContext as HomeActivity).startActivityForResult(intent, MoreOptionRequestCode)
         }
     }
 

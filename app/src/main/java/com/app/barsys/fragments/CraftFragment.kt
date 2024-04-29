@@ -309,11 +309,13 @@ class CraftFragment : Fragment() {
 
         if (recipeModels.isNotEmpty()) {
             placeHolderLayout.visibility = View.GONE
+            readyToPourRv.visibility = View.VISIBLE
             val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
             readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
             readyToPourRv.setAdapter(stationReadyAdapter)
         } else {
             placeHolderLayout.visibility = View.VISIBLE
+            readyToPourRv.visibility = View.GONE
         }
 
 

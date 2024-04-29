@@ -72,7 +72,10 @@ class BlogPostAdapter(
         holder.blogMainLayout.setOnClickListener {
             val intent = Intent(mContext, BlogDetailsActivity::class.java)
             intent.putExtra("blogPostId", blogPost.id)
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
     }
 

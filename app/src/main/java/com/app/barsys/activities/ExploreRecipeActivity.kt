@@ -1,32 +1,15 @@
 package com.app.barsys.activities
 
-import android.content.Context
 import android.content.Intent
-import android.os.AsyncTask
 import android.os.Bundle
-import android.view.View
 import android.widget.ImageView
-import android.widget.RelativeLayout
-import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.AddLiquorMixerAdapter
-import com.app.barsys.adapter.ExploreRecipeAdapter
-import com.app.barsys.adapter.ExploreRecipeDetailsAdapter
 import com.app.barsys.adapter.ExploreRecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.database.IngredientsTable
-import com.app.barsys.database.MixersTable
 import com.app.barsys.database.PlayListsTable
-import com.app.barsys.models.BlogPostModel
-import com.app.barsys.models.LiquorAndMixerItemModel
-import com.app.barsys.models.UserRecipeModel
-import com.app.barsys.utils.Constants
-import com.app.barsys.utils.MyProgressDialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -77,6 +60,18 @@ class ExploreRecipeActivity : BaseActivity() {
         likeImg.setOnClickListener {
             val intent = Intent(this, MyFavoritesActivity::class.java)
             startActivity(intent)
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+        if (isTabSelected != null && isTabSelected != 0) {
+            val intent = Intent()
+            intent.putExtra("tab", isTabSelected)
+            setResult(RESULT_OK, intent)
+            finish()
         }
     }
 }

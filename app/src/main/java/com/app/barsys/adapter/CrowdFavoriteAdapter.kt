@@ -78,9 +78,9 @@ class CrowdFavoriteAdapter(
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
             if(isFromHomeActivity){
-                (mContext as HomeActivity).startActivity(intent)
+                (mContext as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }else{
-                (mContext as CrowdFavoritesListActivity).startActivity(intent)
+                (mContext as CrowdFavoritesListActivity).startActivityForResult(intent,Constants.MoreOptionRequestCode)
             }
 
         }

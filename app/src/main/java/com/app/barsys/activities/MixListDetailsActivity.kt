@@ -125,6 +125,14 @@ class MixListDetailsActivity : BaseActivity() {
         if (requestCode == 222 && resultCode == Activity.RESULT_OK) {
             setData()
             setResult(RESULT_OK)
+        } else if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
         }
     }
 }

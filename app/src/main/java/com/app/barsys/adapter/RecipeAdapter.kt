@@ -51,7 +51,10 @@ class RecipeAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
         if (allMixList.likedByYou == 0) {
             holder.heartTv.setImageResource(R.drawable.heart_create)

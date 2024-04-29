@@ -250,7 +250,7 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
             }
 
             val readyAdapter =
-                AddLiquorMixerAdapter(filterItemList, context, false, isGarnishSelect,isIceSelect)
+                AddLiquorMixerAdapter(filterItemList, context, false, isGarnishSelect, isIceSelect)
             val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             itemRecyclerview.layoutManager = layoutManager
             itemRecyclerview.adapter = readyAdapter
@@ -325,6 +325,14 @@ class AddLiquorAndMixerActivity : AppCompatActivity() {
         super.onActivityResult(requestCode, resultCode, data)
 
         if (requestCode == 111 && resultCode == RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
             val item: LiquorAndMixerItemModel =
                 data?.getSerializableExtra("item") as LiquorAndMixerItemModel
             val intent = Intent()

@@ -42,8 +42,8 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_centerVertical="true"
-            android:src="@drawable/list_icon"
-            android:contentDescription="@string/app_name" />
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/list_icon" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -72,15 +72,16 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="3dp"
+                android:alpha="0.5"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:letterSpacing="0.01"
                 android:lineSpacingExtra="4dp"
                 android:maxLines="1"
-                android:alpha="0.5"
                 android:singleLine="true"
                 android:text="Liquor Option (alphabetical) …"
                 android:textColor="@color/text_color_dark_grey3"
                 android:textSize="16dp" />
         </LinearLayout>
+
     </RelativeLayout>
 </RelativeLayout>

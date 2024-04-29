@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
@@ -49,14 +50,16 @@ class MyDrinkDetailsAdapter(
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.description
 
+        Config.setLikeDislike(allMixList.likedByYou, holder.heartTv)
+
         holder.heartTv.setOnClickListener {
             val likeUnlikeModel: LikeUnlikeModel
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0
-                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
             } else {
                 allMixList.likedByYou = 1
-                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
             }
 
             (mContext as BaseActivity).likeUnlike(
@@ -71,10 +74,22 @@ class MyDrinkDetailsAdapter(
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
             intent.putExtra("isCustom", true)
-            mContext.startActivity(intent)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
         holder.moreOptionIv.setOnClickListener {
-            val customDialog = MoreOptionMixListCustomDialog(mContext, holder.moreOptionIv, false)
+            val customDialog = MoreOptionMixListCustomDialog(mContext, holder.moreOptionIv, true)
+            customDialog.setEditClickListener {
+                val intent = Intent(mContext, SaveDrinkActivity::class.java)
+                intent.putExtra("recipeId", allMixList.id)
+                intent.putExtra("fromRecipeDetails", true)
+                (mContext as BaseActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
+            }
             customDialog.setDeleteClickListener {
                 val builder = AlertDialog.Builder(mContext, R.style.CustomAlertDialogStyle)
                 builder.setMessage("Are you sure you want to delete?")

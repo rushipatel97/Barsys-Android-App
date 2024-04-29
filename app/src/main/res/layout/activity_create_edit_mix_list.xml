@@ -86,22 +86,38 @@
         android:layout_marginEnd="35dp"
         android:background="@drawable/capsule_shape_round_corner_12">
 
-        <ImageView
-            android:id="@+id/mixListImageView"
-            android:layout_width="32dp"
+        <RelativeLayout
+            android:id="@+id/imageLayout"
+            android:layout_width="35dp"
             android:layout_height="32dp"
             android:layout_centerVertical="true"
-            android:layout_marginStart="20dp"
-            android:contentDescription="@string/app_name"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_mixlist_icon" />
+            android:layout_marginStart="20dp">
+
+            <ImageView
+                android:id="@+id/mixListImageView"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_mixlist_icon" />
+
+            <ImageView
+                android:id="@+id/removeIv"
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:visibility="gone"
+                android:layout_alignParentRight="true"
+                android:layout_alignParentBottom="true"
+                android:src="@drawable/close_img_2" />
+        </RelativeLayout>
+
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginStart="10dp"
-            android:layout_toEndOf="@+id/mixListImageView"
+            android:layout_toEndOf="@+id/imageLayout"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
             android:letterSpacing="0.01"
@@ -186,7 +202,7 @@
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
             android:letterSpacing="0.17"
-            android:text="Add Drinks"
+            android:text="Add Recipes"
             android:textColor="@color/white"
             android:textSize="16dp" />
 

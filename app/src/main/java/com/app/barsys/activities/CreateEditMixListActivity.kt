@@ -42,6 +42,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     EditMixListRecipeAdapter.UpdateRecipe {
     private lateinit var backImg: ImageView
     private lateinit var mixListImageView: ImageView
+    private lateinit var removeIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var editImageTv: TextView
     private lateinit var saveTv: TextView
@@ -95,6 +96,16 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
                 .into(mixListImageView)
 
+            if (userPlayListsTable.playListImage.isNotEmpty() && !userPlayListsTable.playListImage.equals(
+                    "none",
+                    true
+                )
+            ) {
+                removeIv.visibility = View.VISIBLE
+            } else {
+                removeIv.visibility = View.GONE
+            }
+
             val oldIntegerss = AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
                 .getAllIds(userPlayListsTable.playListId, getPrefInt(userId))
             val customOldIntegerss = AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao()
@@ -131,6 +142,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
         mixListImageView = findViewById(R.id.mixListImageView)
+        removeIv = findViewById(R.id.removeIv)
         mixListNameEt = findViewById(R.id.mixListNameEt)
         editImageTv = findViewById(R.id.editImageTv)
         mixListRecipeRv = findViewById(R.id.mixListRecipeRv)
@@ -142,6 +154,14 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         addDrinksTv.setOnClickListener {
             val intent = Intent(this, RecipeListActivity::class.java)
             startActivityForResult(intent, 112)
+        }
+        removeIv.setOnClickListener {
+            imageUrl = null
+            mixListImageString = "none"
+            removeIv.visibility = View.GONE
+            Glide.with(this).load("")
+                .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
+                .into(mixListImageView)
         }
         editImageTv.setOnClickListener {
             if (Constants.isStoragePermissionGranted(this)) {
@@ -227,6 +247,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             uri?.let {
                 imageUrl = uri
+                removeIv.visibility = View.VISIBLE
                 Glide.with(this).load(uri)
                     .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
                     .into(mixListImageView)
