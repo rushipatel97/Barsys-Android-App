@@ -6,13 +6,13 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonObject
 import com.app.barsys.utils.Config.Companion.getJsonString
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.annotations.SerializedName
 
 @Entity(tableName = "user_ingredients_garnish")
 class UserCuratedIngredientsGarnishModel : Parcelable {
@@ -44,6 +44,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
     var updated: String? = null
 
     @ColumnInfo(name = "isRequiredExtra")
+    @field:SerializedName("isRequiredExtra")
     var requiredExtra = 0
 
     @Ignore
@@ -53,7 +54,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
     constructor(
         id: Int, fkCustomRecipeDisp: Int, fkIngredientGarnish: Int,
         fkNewIngredientGarnish: Int, garnishQuantValue: String?, garnishQuantMetric: String?,
-        fkUserId: Int, user_new_ingredient_garnish: UserGarnish?,requiredExtra:Int
+        fkUserId: Int, user_new_ingredient_garnish: UserGarnish?, requiredExtra: Int
     ) {
         this.id = id
         this.fkCustomRecipeDisp = fkCustomRecipeDisp
@@ -75,7 +76,8 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         garnishQuantMetric = getJsonString(jsonObject, "garnishQuantMetric")
         fkUserId = getJsonInt(jsonObject, "fkUserId")
         requiredExtra = getJsonInt(jsonObject, "isRequiredExtra")
-        val userNewIngredientGarnish: JsonObject? = getJsonObject(jsonObject, "user_new_ingredient_garnish")
+        val userNewIngredientGarnish: JsonObject? =
+            getJsonObject(jsonObject, "user_new_ingredient_garnish")
         if (userNewIngredientGarnish != null) {
             user_new_ingredient_garnish = UserGarnish.getGarnish(userNewIngredientGarnish)
         }
@@ -121,6 +123,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         override fun newArray(size: Int): Array<UserCuratedIngredientsGarnishModel?> {
             return arrayOfNulls(size)
         }
+
         fun getCuratedUserIngredientsGarnish(jsonElement: JsonElement): ArrayList<UserCuratedIngredientsGarnishModel> {
             val userCuratedIngredientsGarnishModels =
                 ArrayList<UserCuratedIngredientsGarnishModel>()

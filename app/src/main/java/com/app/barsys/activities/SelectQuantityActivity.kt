@@ -122,17 +122,21 @@ class SelectQuantityActivity : BaseActivity() {
                 }
             }
 
-            if (isGarnishSelect==-1 && isMlSelect && (enterQtyEdt.text.toString().trim()).toDouble() > 270) {
+            if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
+                    .trim()).toDouble() > 270
+            ) {
                 showToast("Please enter quantity 270 or below")
                 return@setOnClickListener
-            } else if (isGarnishSelect==-1 && !isMlSelect && (enterQtyEdt.text.toString().trim()).toDouble() > 34) {
+            } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
+                    .trim()).toDouble() > 34
+            ) {
                 showToast("Please enter quantity 34 or below")
                 return@setOnClickListener
             }
 
 
             item.qty = (enterQtyEdt.text.toString().trim()).toDouble()
-            item.garnishQuantMetric = numberPicker.value.toString()
+            item.garnishQuantMetric = (numberPicker.value - 1).toString()
 
             val intent = Intent()
             intent.putExtra("item", item)

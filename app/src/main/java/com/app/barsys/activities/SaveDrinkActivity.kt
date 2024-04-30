@@ -40,13 +40,14 @@ import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserGarnish
 import com.app.barsys.models.UserIngredients
 import com.app.barsys.models.UserMixerModel
-import com.app.barsys.utils.Commons
+import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.STORAGE_PERMISSION_CODE
 import com.app.barsys.utils.Constants.UploadImage
 import com.app.barsys.utils.Constants.UserRecipePostApiCall
+import com.app.barsys.utils.Constants.UserRecipePutApiCall
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
@@ -100,35 +101,42 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private var glassId = 0
     private var imageUrl: Uri? = null
     private var drinkImageString = "none"
+    private var additionalInstruction = ""
     var isMlSelect = true
+    var isCustom = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_save_drink)
         init()
         setIngredientsData()
         setMixerData()
-        setGarnishData()
+        setGarnishData(true)
         setAdditionalIngredientData(true)
         //  setIceSpinner()
         //  setGlassSpinner()
     }
 
-    private fun setGarnishData() {
-        val garnishes: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+    private fun setGarnishData(isFirst: Boolean) {
+        if (isFirst) {
+            val garnishes: ArrayList<LiquorAndMixerItemModel> = ArrayList()
 
-        for (gar in garnishItemList) {
-            if (gar.isCustom == 0) {
-                garnishes.add(gar)
+            for (gar in garnishItemList) {
+                if (gar.isCustom == 0) {
+                    garnishes.add(gar)
+                }
             }
+            garnishItemList.clear()
+            garnishItemList.addAll(garnishes)
         }
 
-        val totalQty = garnishes.sumOf { it.qty }
+
+        val totalQty = garnishItemList.sumOf { it.qty }
         garnishItemTextTv.text = totalQty.toString()
 
         val readyAdapter =
-            SelectedIngredientsMixerAndGarnishAdapter(garnishes, this, garnish, this)
+            SelectedIngredientsMixerAndGarnishAdapter(garnishItemList, this, garnish, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        garnishItemCountTv.text = "(" + garnishes.size + ")"
+        garnishItemCountTv.text = "(" + garnishItemList.size + ")"
         garnishRv.layoutManager = layoutManager
         garnishRv.adapter = readyAdapter
         garnishRv.onFlingListener = null
@@ -258,20 +266,13 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         iceId = AppDatabase.getDatabase(this)?.iceDao()?.getIdByName("Cubes")!!
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         val fromRecipeDetails = intent.getBooleanExtra("fromRecipeDetails", false)
+        isCustom = intent.getBooleanExtra("isCustom", false)
 
         if (fromRecipeDetails) {
             val recipeId = intent.getIntExtra("recipeId", 0)
-            var recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
 
-            if (recipeModel != null) {
-                recipeModel = Config.getRecipe(this, recipeModel)
-                recipeModel.curatedIngredientsGarnishModels =
-                    AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                        ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
-                setRecipeModelData(recipeModel)
-
-            } else {
-                recipeModel = RecipeModel()
+            if (isCustom) {
+                var recipeModel = RecipeModel()
                 val userRecipeModel =
                     AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
                 recipeModel.name = userRecipeModel.name
@@ -285,6 +286,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
                 recipeModel.authorName = userRecipeModel.authorName
                 recipeModel.likedByYou = userRecipeModel.likedByYou
+                recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+
+                if (userRecipeModel.image.isNotEmpty()) {
+                    drinkImageString = userRecipeModel.image
+                }
 
                 val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
@@ -296,6 +302,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     curatedMixer.id = mixer.id
                     curatedMixer.mixerQuantValue = mixer.mixerQuantValue
                     curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                    curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer
+                    curatedMixer.fkNewIngredientMixer = mixer.fkNewIngredientMixer
                     curatedMixer.name = mixer.name
                     mixers.add(curatedMixer)
                 }
@@ -310,6 +318,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     val curatedMixer = CuratedIngredientsBaseModel()
                     curatedMixer.id = mixer.id
                     curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                    curatedMixer.fkIngredientBase = mixer.fkIngredientBase!!
+                    curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase!!
                     curatedMixer.name = mixer.name
                     bases.add(curatedMixer)
                 }
@@ -334,7 +344,21 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 recipeModel.curatedIngredientsGarnishModels = garnishes
 
                 setRecipeModelData(recipeModel)
+            } else {
+                var recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                if (recipeModel != null) {
+                    recipeModel = Config.getRecipe(this, recipeModel)
+                    recipeModel.curatedIngredientsGarnishModels =
+                        AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                            ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
 
+                    if (recipeModel.image.isNotEmpty()) {
+                        drinkImageString = recipeModel.image
+                    }
+                    additionalInstruction = recipeModel.additionalInstrucutions
+                    setRecipeModelData(recipeModel)
+
+                }
             }
         } else {
             mixerItemList =
@@ -469,8 +493,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         }
 
         //extraEt.setText(recipeModel.additionalInstrucutions)
+        if (recipeModel.about.isNotEmpty()) {
+            aboutEt.setText(Html.fromHtml(recipeModel.about).trim())
+        } else {
+            aboutEt.setText(Html.fromHtml(recipeModel.description).trim())
+        }
 
-        aboutEt.setText(Html.fromHtml(recipeModel.description).trim())
         drinkNameEt.setText(recipeModel.name)
         Glide.with(this).load(recipeModel.image)
             .placeholder(resources.getDrawable(R.drawable.adddrinkimage))
@@ -603,28 +631,48 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         }
 
         val postRecipeModel = PostRecipeModel(
-            0, drinkName, about, drinkImageString, glassId, iceId, 0, extra, 0, "none",
-            0, "0", 1, fkUserId, 0, 1, 0, 0, userCuratedIngredientsBaseModels,
-            userCuratedIngredientsGarnishModels, userCuratedMixersBaseModels, author
+            0,
+            drinkName,
+            about,
+            drinkImageString,
+            glassId,
+            iceId,
+            0,
+            additionalInstruction,
+            0,
+            "none",
+            0,
+            "0",
+            1,
+            fkUserId,
+            0,
+            1,
+            0,
+            0,
+            userCuratedIngredientsBaseModels,
+            userCuratedIngredientsGarnishModels,
+            userCuratedMixersBaseModels,
+            author
         )
-        /* if (isCustom) {
-             postRecipeModel.id = recipeId
-             updateUserCustomRecipeApicall(
-                 this,
-                 postRecipeModel,
-                 UserRecipePutApiCall
-             )
-         } else {*/
+        if (isCustom) {
+            val recipeId = intent.getIntExtra("recipeId", 0)
+            postRecipeModel.id = recipeId
+            updateUserCustomRecipeApicall(
+                this,
+                postRecipeModel,
+                UserRecipePutApiCall
+            )
+        } else {
 
-        val gson = Gson()
-        val jsonString = gson.toJson(postRecipeModel)
+            val gson = Gson()
+            val jsonString = gson.toJson(postRecipeModel)
 
-        addUserCustomRecipeApicall(
-            this,
-            postRecipeModel,
-            UserRecipePostApiCall
-        )
-        // }
+            addUserCustomRecipeApicall(
+                this,
+                postRecipeModel,
+                UserRecipePostApiCall
+            )
+        }
     }
 
     private fun setIngredientsData() {
@@ -742,7 +790,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                             item.garnishQuantMetric
                         )
                     )
-                    setGarnishData()
+                    setGarnishData(false)
                 } else if (isGarnishSelect == 0) {
                     additionalIngredientsItemList.add(
                         LiquorAndMixerItemModel(
@@ -783,6 +831,37 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
                 additionalIngredients -> {
                     additionalIngredientsItemList[position].qty = qty
+                }
+            }
+        } else {
+            when (selectedType) {
+                ingredient -> {
+                    if (liquorItemList.size > position) {
+                        liquorItemList.removeAt(position)
+                        ingredientsRv.adapter!!.notifyDataSetChanged()
+                    }
+                }
+
+                mixer -> {
+                    if (mixerItemList.size > position) {
+                        mixerItemList.removeAt(position)
+                        mixerRv.adapter!!.notifyDataSetChanged()
+                    }
+                }
+
+                garnish -> {
+                    if (garnishItemList.size > position) {
+                        garnishItemList.removeAt(position)
+                        garnishRv.adapter!!.notifyDataSetChanged()
+                    }
+
+                }
+
+                additionalIngredients -> {
+                    if (additionalIngredientsItemList.size > position) {
+                        additionalIngredientsItemList.removeAt(position)
+                        additionalGarnishRv.adapter!!.notifyDataSetChanged()
+                    }
                 }
             }
         }
@@ -835,6 +914,40 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 uploadRecipeData()
             }
         } else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
+            finish()
+        } else if (tag.equals(UserRecipePutApiCall, ignoreCase = true)) {
+            val recipeId = intent.getIntExtra("recipeId", 0)
+            var userRecipeModel = UserRecipeModel().getUserRecipe(jsonElement!!)
+
+            AppDatabase.getDatabase(this)!!.userCuratedIngredientsBaseDao()
+                .deleteAllForRecipe(recipeId)
+            AppDatabase.getDatabase(this)!!.userCuratedIngredientsGarnishDao()
+                .deleteAllForRecipe(recipeId)
+            AppDatabase.getDatabase(this)!!.userCuratedMixerBaseDao().deleteAllForRecipe(recipeId)
+
+            AppDatabase.getDatabase(this)!!.userRecipeDao().update(userRecipeModel)
+
+            for (k in 0 until userRecipeModel!!.userCuratedIngredientsBaseModels.size) {
+                userRecipeModel.userCuratedIngredientsBaseModels[k].name =
+                    AppDatabase.getDatabase(this)!!.ingredientsDao()!!
+                        .getName(userRecipeModel.userCuratedIngredientsBaseModels[k].fkIngredientBase)
+            }
+            AppDatabase.getDatabase(this)!!.userCuratedIngredientsBaseDao()
+                .insertAll(userRecipeModel.userCuratedIngredientsBaseModels)
+
+            for (k in 0 until userRecipeModel.userCuratedMixersBaseModels.size) {
+                userRecipeModel.userCuratedMixersBaseModels[k].name =
+                    AppDatabase.getDatabase(this)!!.mixersDao()!!
+                        .getName(userRecipeModel.userCuratedMixersBaseModels[k].fkIngredientMixer)
+            }
+            AppDatabase.getDatabase(this)!!.userCuratedMixerBaseDao()
+                .insertAll(userRecipeModel.userCuratedMixersBaseModels)
+
+            AppDatabase.getDatabase(this)!!.userCuratedIngredientsGarnishDao()
+                .insertAll(userRecipeModel.userCuratedIngredientsGarnishModels)
+
+            showToast("Recipe Updated Successfully")
+            setResult(RESULT_OK)
             finish()
         }
     }

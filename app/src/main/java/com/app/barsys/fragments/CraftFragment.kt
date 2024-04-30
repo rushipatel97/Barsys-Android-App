@@ -22,6 +22,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
+import java.util.Locale
 
 class CraftFragment : Fragment() {
 
@@ -260,6 +261,7 @@ class CraftFragment : Fragment() {
         }, 300)
     }
 
+
     override fun onResume() {
         super.onResume()
         setLogic()
@@ -320,4 +322,5 @@ class CraftFragment : Fragment() {
 
 
     }
+
 }

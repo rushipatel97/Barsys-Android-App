@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/black"
     android:orientation="vertical"
     android:overScrollMode="never"
-    android:background="@color/black"
     tools:context=".fragments.AboutRecipeFragment">
 
     <RelativeLayout
@@ -42,9 +42,9 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:letterSpacing="0"
                     android:lineSpacingExtra="0dp"
-                    android:textSize="14dp"
                     android:text="Patron"
-                    android:textColor="@color/like_color" />
+                    android:textColor="@color/like_color"
+                    android:textSize="14dp" />
             </RelativeLayout>
 
             <TextView
@@ -180,7 +180,8 @@
                 android:layout_below="@+id/infoLayout3"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="144dp"
-                android:orientation="horizontal">
+                android:orientation="horizontal"
+                android:visibility="gone">
 
                 <TextView
                     android:layout_width="0dp"

@@ -53,10 +53,15 @@ class AboutRecipeFragment : Fragment {
                 Glide.with(requireActivity()).load(brand.brandIcon).into(person_img)
             }
         }
-        if (recipeModel.description.isNotEmpty()) {
-            descriptionTv.text = Html.fromHtml(recipeModel.description).trim()
+        if (recipeModel.about.isNotEmpty()) {
+            descriptionTv.text = Html.fromHtml(recipeModel.about).trim()
         } else {
-            descriptionTv.visibility = View.GONE
+            if (recipeModel.description.isNotEmpty()) {
+                descriptionTv.text = Html.fromHtml(recipeModel.description).trim()
+            } else {
+                descriptionTv.visibility = View.GONE
+            }
+
         }
 
 

@@ -84,6 +84,7 @@ class MyDrinkDetailsAdapter(
             customDialog.setEditClickListener {
                 val intent = Intent(mContext, SaveDrinkActivity::class.java)
                 intent.putExtra("recipeId", allMixList.id)
+                intent.putExtra("isCustom", true)
                 intent.putExtra("fromRecipeDetails", true)
                 (mContext as BaseActivity).startActivityForResult(
                     intent,

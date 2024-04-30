@@ -1,6 +1,7 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
+import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -30,6 +31,7 @@ class RecipeDetailsFragment : Fragment {
     private lateinit var glassTitleTv: TextView
     private lateinit var garnishTitleTv: TextView
     private lateinit var garnishInfoTv: TextView
+    private lateinit var recipeDetails2Tv: TextView
     private lateinit var shakTechniqueText: TextView
     private lateinit var recipeDetailsTitleTv: TextView
     private lateinit var arrowIngredientIV: ImageView
@@ -72,12 +74,17 @@ class RecipeDetailsFragment : Fragment {
         glassTitleTv = view.findViewById(R.id.glassTitleTv)
         garnishTitleTv = view.findViewById(R.id.garnishTitleTv)
         recipeDetailsTitleTv = view.findViewById(R.id.recipeDetailsTitleTv)
+        recipeDetails2Tv = view.findViewById(R.id.recipeDetails2Tv)
 
 
         garnishInfoTv = view.findViewById(R.id.garnishInfoTv)
         glassInfoTv = view.findViewById(R.id.glassInfoTv)
         shakTechniqueText = view.findViewById(R.id.shakTechniqueText)
 
+        setData()
+    }
+
+    fun setData() {
         glassInfoTv.text = AppDatabase.getDatabase(requireActivity())?.glassDao()
             ?.getById(recipeModel.fkIngredientGlass)
         garnishInfoTv.text =
@@ -132,6 +139,10 @@ class RecipeDetailsFragment : Fragment {
                 arrowIngredientIV.rotation = 180f
             }
         }
+        var stringValue= Html.fromHtml(recipeModel.additionalInstrucutions.trim())
+        var numericCounter = 1
+        val numericString = stringValue.replace(Regex("\\•"), "${numericCounter++}.")
+        recipeDetails2Tv.text = numericString
         setVisibility()
     }
 
@@ -146,19 +157,22 @@ class RecipeDetailsFragment : Fragment {
             additionalIngredientsRecyclerView.visibility = View.GONE
             view1.visibility = View.GONE
         }
-        if(glassInfoTv.text.isEmpty()){
-            glassInfoTv.visibility=View.GONE
-            glassTitleTv.visibility=View.GONE
-            view3.visibility=View.GONE
+        if (glassInfoTv.text.isEmpty()) {
+            glassInfoTv.visibility = View.GONE
+            glassTitleTv.visibility = View.GONE
+            view3.visibility = View.GONE
         }
-        if(garnishInfoTv.text.isEmpty()){
-            garnishInfoTv.visibility=View.GONE
-            garnishTitleTv.visibility=View.GONE
-            view2.visibility=View.GONE
+        if (garnishInfoTv.text.isEmpty()) {
+            garnishInfoTv.visibility = View.GONE
+            garnishTitleTv.visibility = View.GONE
+            view2.visibility = View.GONE
         }
-        if(shakTechniqueText.text.isEmpty()){
-            shakTechniqueText.visibility=View.GONE
-            recipeDetailsTitleTv.visibility=View.GONE
+        if (recipeDetails2Tv.text.trim().isEmpty()) {
+            shakTechniqueText.visibility = View.GONE
+            recipeDetailsTitleTv.visibility = View.GONE
+            recipeDetails2Tv.visibility = View.GONE
         }
     }
+
+
 }

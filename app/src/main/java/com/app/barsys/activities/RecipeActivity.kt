@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -14,13 +15,11 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutRecipeFragment
-import com.app.barsys.fragments.MyMixListFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LikeUnlikeModel
-import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -43,7 +42,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private lateinit var recipeViewPager: ViewPager
     private lateinit var recipeModel: RecipeModel
     private var isCustom = false
-
+    var recipeId = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_recipe)
@@ -53,73 +52,13 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         ConnectionReceiver.bindListener(this)
         /*        setOnResume()
                 bluetoothClick()*/
-        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeId = intent.getIntExtra("recipeId", 0)
         isCustom = intent.getBooleanExtra("isCustom", false)
 
         if (isCustom) {
-            val userRecipeModel =
-                AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
-
-            recipeModel = RecipeModel()
-            recipeModel.name = userRecipeModel.name
-            recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
-            recipeModel.isCustom = 1
-            recipeModel.id = userRecipeModel.id
-            recipeModel.image = userRecipeModel.image
-            recipeModel.description = userRecipeModel.description
-            recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
-            recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
-            recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
-            recipeModel.authorName = userRecipeModel.authorName
-            recipeModel.likedByYou = userRecipeModel.likedByYou
-
-            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
-
-            val userCuratedMixersBaseModels =
-                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
-
-            for (mixer in userCuratedMixersBaseModels!!) {
-                val curatedMixer = CuratedMixersBaseModel()
-                curatedMixer.id = mixer.id
-                curatedMixer.mixerQuantValue = mixer.mixerQuantValue
-                curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
-                curatedMixer.name = mixer.name
-                mixers.add(curatedMixer)
-            }
-            recipeModel.curatedMixersBaseModels = mixers
-
-            val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
-
-            val userCuratedIngredientsBaseModel =
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
-
-            for (mixer in userCuratedIngredientsBaseModel!!) {
-                val curatedMixer = CuratedIngredientsBaseModel()
-                curatedMixer.id = mixer.id
-                curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-                curatedMixer.name = mixer.name
-                bases.add(curatedMixer)
-            }
-            recipeModel.curatedIngredientsBaseModels = bases
-
-            val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
-
-            val userCuratedIngredientsGarnishModels =
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
-                    ?.getAllById(recipeId)
-
-            for (mixer in userCuratedIngredientsGarnishModels!!) {
-                val curatedMixer = CuratedIngredientsGarnishModel()
-                curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
-                    ?.getNameById(mixer.fkIngredientGarnish)
-                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
-                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
-                curatedMixer.requiredExtra = mixer.requiredExtra
-                garnishes.add(curatedMixer)
-            }
-            recipeModel.curatedIngredientsGarnishModels = garnishes
-
+            setCustomRecipeData()
+            init()
+            return
         } else {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
             recipeModel.curatedIngredientsGarnishModels =
@@ -130,6 +69,71 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         recipeModel = Config.getRecipe(this, recipeModel)
 
         init()
+    }
+
+    private fun setCustomRecipeData() {
+        val userRecipeModel =
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+
+        recipeModel = RecipeModel()
+        recipeModel.name = userRecipeModel.name
+        recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+        recipeModel.isCustom = 1
+        recipeModel.id = userRecipeModel.id
+        recipeModel.image = userRecipeModel.image
+        recipeModel.description = userRecipeModel.description
+        recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+        recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+        recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+        recipeModel.authorName = userRecipeModel.authorName
+        recipeModel.likedByYou = userRecipeModel.likedByYou
+
+        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+        val userCuratedMixersBaseModels =
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedMixersBaseModels!!) {
+            val curatedMixer = CuratedMixersBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+            curatedMixer.name = mixer.name
+            mixers.add(curatedMixer)
+        }
+        recipeModel.curatedMixersBaseModels = mixers
+
+        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+        val userCuratedIngredientsBaseModel =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedIngredientsBaseModel!!) {
+            val curatedMixer = CuratedIngredientsBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+            curatedMixer.name = mixer.name
+            bases.add(curatedMixer)
+        }
+        recipeModel.curatedIngredientsBaseModels = bases
+
+        val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+
+        val userCuratedIngredientsGarnishModels =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                ?.getAllById(recipeId)
+
+        for (mixer in userCuratedIngredientsGarnishModels!!) {
+            val curatedMixer = CuratedIngredientsGarnishModel()
+            curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                ?.getNameById(mixer.fkIngredientGarnish)
+            curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+            curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+            curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+            curatedMixer.requiredExtra = mixer.requiredExtra
+            garnishes.add(curatedMixer)
+        }
+        recipeModel.curatedIngredientsGarnishModels = garnishes
     }
 
     private fun init() {
@@ -156,6 +160,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             val intent = Intent(this, SaveDrinkActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
             intent.putExtra("fromRecipeDetails", true)
+            intent.putExtra("isCustom", isCustom)
             startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
@@ -319,7 +324,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 intent.putExtra("tab", isTabSelected)
                 setResult(RESULT_OK, intent)
                 finish()
+                return
             }
+            setResult(RESULT_OK)
+            finish()
         }
     }
 }

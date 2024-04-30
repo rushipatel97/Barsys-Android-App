@@ -20,7 +20,8 @@ import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
 
-class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity {
+class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
+    CustomBottomSheetDialogFragment.UpdateList {
 
     private lateinit var liqourButtonTv: TextView
     private lateinit var mixerButtonTv: TextView
@@ -81,6 +82,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
         singleItemSelectRv = view.findViewById(R.id.singleItemSelectRv)
         bottomViewRelativeLayout = view.findViewById(R.id.bottomViewRelativeLayout)
         userImg = view.findViewById(R.id.userImg)
+        bottomViewRelativeLayout.visibility = View.GONE
 
         liqourButtonTv.setOnClickListener {
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
@@ -130,7 +132,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
                         this,
                         bothSelectedItemList,
                         liquorItemList,
-                        mixerItemList
+                        mixerItemList,
+                        this
                     )
                 bottomSheetFragment!!.show(requireFragmentManager(), bottomSheetFragment!!.tag)
 
@@ -139,6 +142,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
             return@setOnTouchListener false
         }
     }
+
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -182,13 +186,19 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
                     )
                     setMixerData()
                 }
+                if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+                    bottomViewRelativeLayout.visibility = View.GONE
+                } else {
+                    bottomViewRelativeLayout.visibility = View.VISIBLE
+                }
             }
+
         }
     }
 
     override fun onResume() {
         super.onResume()
-        if (bottomSheetFragment != null) {
+        if (bottomSheetFragment != null && bottomViewRelativeLayout.visibility == View.VISIBLE) {
             bottomSheetFragment?.dismissAllowingStateLoss()
         }
     }
@@ -199,6 +209,9 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
                 itemCountTv.text = "(" + liquorItemList.size + ")"
             } else {
                 itemCountTv.text = "(" + mixerItemList.size + ")"
+            }
+            if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+                bottomViewRelativeLayout.visibility = View.GONE
             }
         } else {
             if (isLiquorSelect) {
@@ -212,8 +225,33 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity 
 
     override fun onPause() {
         super.onPause()
-        if (bottomSheetFragment != null) {
+        if (bottomSheetFragment != null && bottomViewRelativeLayout.visibility == View.VISIBLE) {
             bottomSheetFragment?.dismissAllowingStateLoss()
+        }
+    }
+
+    override fun updateQty(
+        liquorItemTempList: ArrayList<LiquorAndMixerItemModel>,
+        mixerItemTempList: ArrayList<LiquorAndMixerItemModel>
+    ) {
+        updateItems(liquorItemList, liquorItemTempList, liquorAdapter)
+
+        updateItems(mixerItemList, mixerItemTempList, mixerAdapter)
+    }
+
+    private fun updateItems(
+        itemList: ArrayList<LiquorAndMixerItemModel>,
+        tempList: ArrayList<LiquorAndMixerItemModel>,
+        adapter: SelectedLiquorAndMixerAdapter
+    ) {
+        if (tempList.isNotEmpty()) {
+            itemList.forEach { item ->
+                tempList.filter { it.id == item.id }
+                    .firstOrNull()?.let { matchedItem ->
+                        item.qty = matchedItem.qty
+                    }
+            }
+            adapter.notifyDataSetChanged()
         }
     }
 }

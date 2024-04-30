@@ -43,8 +43,7 @@ class Commons {
         }
 
         var pickerValue = arrayOf(
-            "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
-            "BARSPOON(S)"
+            "Piece(s)", "Pinch(s)", "Teaspoons(s)", "Strip(s)", "Drop(s)", "Dash(s)", "Splash(es)", "Barspoon(s)"
         )
     }
 }

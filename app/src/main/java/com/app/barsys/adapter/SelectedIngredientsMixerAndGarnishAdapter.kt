@@ -52,9 +52,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         var qty = item.qty.toString()
         holder.qtyTv.text = qty
         holder.cancelImg.setOnClickListener {
-            itemList.removeAt(position)
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
-            notifyDataSetChanged()
         }
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()

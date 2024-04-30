@@ -24,15 +24,23 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    private lateinit var updateList: UpdateList
 
     constructor()
+
+    interface UpdateList {
+        fun updateQty(
+            liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+            mixerItemList: ArrayList<LiquorAndMixerItemModel>
+        )
+    }
 
     constructor(
         createFragment: CreateFragment,
         bothSelectedItemList: ArrayList<LiquorAndMixerItemModel>,
         liquorItemList: ArrayList<LiquorAndMixerItemModel>,
-        mixerItemList: ArrayList<LiquorAndMixerItemModel>
-
+        mixerItemList: ArrayList<LiquorAndMixerItemModel>,
+        updateList: UpdateList
     ) {
         this.bothSelectedItemList.clear()
         this.liquorItemList.clear()
@@ -41,6 +49,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         this.bothSelectedItemList = bothSelectedItemList
         this.mixerItemList = mixerItemList
         this.liquorItemList = liquorItemList
+        this.updateList = updateList
     }
 
     private lateinit var bottomSheetRv: RecyclerView
@@ -83,8 +92,8 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         }
 
         dialog?.setOnDismissListener {
-            dialog?.dismiss()
             createFragment.bottomViewRelativeLayout.visibility = View.VISIBLE
+            updateList.updateQty(liquorItemList, mixerItemList)
         }
 
         saveTv.setOnClickListener {

@@ -14,7 +14,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.BlogDetailsActivity
+import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.activities.TermsConditionsScreen
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
@@ -80,7 +86,7 @@ class VideoCarouselAdapter(
         viewHolderMap[position] = holder
         holder.playerView.player = holder.player
         holder.playerView.useController = false
-        holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT);
+        holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIXED_WIDTH);
         Glide.with(mContext)
             .load(videoUrl.thumbimage) // Replace with your placeholder image resource
             .into(object : CustomTarget<Drawable>() {
@@ -97,9 +103,10 @@ class VideoCarouselAdapter(
             })
         val mediaItem = MediaItem.fromUri(videoUri)
         holder.player.setMediaItem(mediaItem)
+
         holder.playerView.setOnClickListener {
             pauseVideo(position)
-           /* if (videoUrl.type.equals("0")) {
+            if (videoUrl.type.equals("0")) {
                 //Product
                 val intent = Intent(mContext, TermsConditionsScreen::class.java)
                 intent.putExtra("javaScript", true)
@@ -108,46 +115,49 @@ class VideoCarouselAdapter(
                 mContext.startActivity(intent)
             } else if (videoUrl.type.equals("1")) {
                 //Blog
-                val intent = Intent(mContext, BlogDetailsScreen::class.java)
-                intent.putExtra("blogid", videoUrl.fkPostId)
-                mContext.startActivity(intent)
+                val intent = Intent(mContext, BlogDetailsActivity::class.java)
+                intent.putExtra("blogPostId", videoUrl.fkPostId)
+                (mContext as BaseActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
             } else if (videoUrl.type.equals("2")) {
                 //Recipe
-                val recipeModel = AppDatabase.getDatabase(mContext).recipeDao()
-                    .getFromId(videoUrl.fkPostId)
+                val recipeModel =
+                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromId(videoUrl.fkPostId)
                 if (recipeModel != null) {
-                    val intent = Intent(mContext, DrinkDetailsScreen::class.java)
+                    val intent = Intent(mContext, RecipeActivity::class.java)
                     if (recipeModel.isCustom == 1) {
                         intent.putExtra("isCustom", true)
-                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                        intent.putExtra("recipeId", recipeModel.id)
                     } else if (recipeModel.isCustom == 2) {
                         intent.putExtra("isCustom", true)
                         intent.putExtra("isMixoLogist", true)
-                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                        intent.putExtra("recipeId", recipeModel.id)
                     } else {
-                        intent.putExtra("recipeModel", recipeModel)
+                        intent.putExtra("recipeId", recipeModel.id)
                     }
                     mContext.startActivity(intent)
                 }
             } else {
                 //Recipe
-                val recipeModel = AppDatabase.getDatabase(mContext).recipeDao()
-                    .getFromId(videoUrl.fkPostId)
+                val recipeModel =
+                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromId(videoUrl.fkPostId)
                 if (recipeModel != null) {
-                    val intent = Intent(mContext, DrinkDetailsScreen::class.java)
+                    val intent = Intent(mContext, RecipeActivity::class.java)
                     if (recipeModel.isCustom == 1) {
                         intent.putExtra("isCustom", true)
-                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                        intent.putExtra("recipeId", recipeModel.id)
                     } else if (recipeModel.isCustom == 2) {
                         intent.putExtra("isCustom", true)
                         intent.putExtra("isMixoLogist", true)
-                        intent.putExtra("recipeModel", recipeModel.userRecipeModel)
+                        intent.putExtra("recipeId", recipeModel.id)
                     } else {
-                        intent.putExtra("recipeModel", recipeModel)
+                        intent.putExtra("recipeId", recipeModel.id)
                     }
                     mContext.startActivity(intent)
                 }
-            }*/
+            }
         }
 
     }

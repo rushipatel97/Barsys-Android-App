@@ -123,12 +123,13 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
                 return
             }
             val id: Int? = data?.getIntExtra("id", 0)
-            if (id != 0) {
+            if (id != null && id != 0) {
                 val isLike: Int? = data?.getIntExtra("isLike", 0)
                 filterRecipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
                 myDrinksRv.adapter?.notifyDataSetChanged()
+                return
             }
-
+            getUserCustomRecipeApicall(this, UserRecipeGetApiCall2)
 
         }
     }

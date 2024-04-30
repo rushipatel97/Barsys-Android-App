@@ -1,5 +1,7 @@
 package com.app.barsys.models
 
+import android.os.Parcel
+import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
@@ -15,7 +17,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 
 @Entity(tableName = "user_receipe")
-class UserRecipeModel {
+class UserRecipeModel  {
     @PrimaryKey
     var id = 0
 
@@ -88,6 +90,8 @@ class UserRecipeModel {
     @ColumnInfo(name = "recipesIngredients")
     var recipesIngredients: String? = ""
 
+    constructor()
+
     fun getAllUserRecipe(jsonElement: JsonElement): ArrayList<UserRecipeModel> {
         val userRecipeModels = ArrayList<UserRecipeModel>()
         if (jsonElement is JsonArray) {
@@ -141,9 +145,11 @@ class UserRecipeModel {
             userCuratedIngredientsGarnishModels =
                 getCuratedUserIngredientsGarnish(custom_recipe_ingredient_garnish)
         }
-        val custom_recipe_ingredient_mixer: JsonArray? = getJsonArray(jsonObject, "custom_recipe_ingredient_mixer")
+        val custom_recipe_ingredient_mixer: JsonArray? =
+            getJsonArray(jsonObject, "custom_recipe_ingredient_mixer")
         if (custom_recipe_ingredient_mixer != null) {
             userCuratedMixersBaseModels = getCuratedUserMixersBase(custom_recipe_ingredient_mixer)
         }
     }
+
 }
