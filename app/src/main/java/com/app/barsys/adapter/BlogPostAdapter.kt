@@ -14,7 +14,6 @@ import com.app.barsys.activities.BlogDetailsActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.LikeUnlikeModel
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
@@ -43,7 +42,7 @@ class BlogPostAdapter(
 
     override fun onBindViewHolder(holder: BlogPostViewHolder, position: Int) {
         val blogPost = blogPostList[position]
-        Glide.with(mContext).load(blogPost.image_url).into(holder.blogPostIV)
+        Glide.with(mContext).load(blogPost.image_url).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.blogPostIV)
         holder.blogTitleTv.text = blogPost.title
         holder.readTimeTv.text = blogPost.readtime
         if (blogPost.likedByYou == 0) {

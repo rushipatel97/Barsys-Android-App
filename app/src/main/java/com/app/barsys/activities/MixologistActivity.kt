@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
@@ -79,10 +78,16 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             return
         }
         shareImg.setOnClickListener {
-            createDynamicLinkForMixList(mixologist!!.id,mixologist!!.username!!,mixologist!!.aboutMe!!,mixologist!!.userCoverImage!!,this)
+            createDynamicLinkForMixList(
+                mixologist!!.id,
+                mixologist!!.username!!,
+                mixologist!!.aboutMe!!,
+                mixologist!!.userCoverImage!!,
+                this
+            )
         }
 
-        Glide.with(this).load(mixologist?.userCoverImage).into(imageViewPager)
+        Glide.with(this).load(mixologist?.userCoverImage).placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageViewPager)
         titleTv.text = mixologist?.username
 
         setViewPager(mixologistViewPager, buttons)
@@ -160,66 +165,67 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             val recipeModels: java.util.ArrayList<UserRecipeModel> =
                 UserRecipeModel().getAllUserRecipe(jsonElement!!)
 
-            //Deleting Recipes
-            val recipeIds : ArrayList<Int> = ArrayList()
-            val recipes = AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(mixologist!!.id)
-            if (recipes != null) {
-                for (rId in recipes) {
-                    recipeIds.add(rId.id)
+                //Deleting Recipes
+                val recipeIds : ArrayList<Int> = ArrayList()
+                val recipes = AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(mixologist!!.id)
+                if (recipes != null) {
+                    for (rId in recipes) {
+                        recipeIds.add(rId.id)
+                    }
                 }
-            }
 
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteByUser(mixologist!!.id)
-            for (rId in recipeIds) {
-                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAllForRecipe(rId)
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAllForRecipe(rId)
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAllForRecipe(rId)
-            }
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteByUser(mixologist!!.id)
+                for (rId in recipeIds) {
+                    AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAllForRecipe(rId)
+                    AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAllForRecipe(rId)
+                    AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAllForRecipe(rId)
+                }
 
-            // Inserting new Recipes
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
-            val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
-                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
-                    recipeModels[i].userCuratedIngredientsBaseModels[k].name =
-                        AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
-                            recipeModels[i].userCuratedIngredientsBaseModels[k].fkIngredientBase
-                        )
+                // Inserting new Recipes
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
+                val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
+                    java.util.ArrayList<UserCuratedIngredientsBaseModel>()
+                for (i in recipeModels.indices) {
+                    for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
+                        recipeModels[i].userCuratedIngredientsBaseModels[k].name =
+                            AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
+                                recipeModels[i].userCuratedIngredientsBaseModels[k].fkIngredientBase
+                            )
+                    }
+                    ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
                 }
-                ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
-            val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
-                java.util.ArrayList<UserCuratedMixersBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
-                    recipeModels[i].userCuratedMixersBaseModels[k].name =
-                        AppDatabase.getDatabase(this)?.mixersDao()?.getName(
-                            recipeModels[i].userCuratedMixersBaseModels[k].fkIngredientMixer
-                        )
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
+                val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
+                    java.util.ArrayList<UserCuratedMixersBaseModel>()
+                for (i in recipeModels.indices) {
+                    for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
+                        recipeModels[i].userCuratedMixersBaseModels[k].name =
+                            AppDatabase.getDatabase(this)?.mixersDao()?.getName(
+                                recipeModels[i].userCuratedMixersBaseModels[k].fkIngredientMixer
+                            )
+                    }
+                    mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
                 }
-                mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
-            val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
-                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
-            for (i in recipeModels.indices) {
-                garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
-            val userId: Int = Config.getPrefInt(Constants.userId)
-            val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
-                this,
-                AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
-            )
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
+                val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
+                    java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
+                for (i in recipeModels.indices) {
+                    garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
+                }
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
+                val userId: Int = Config.getPrefInt(Constants.userId)
+                val recipeModelss: List<UserRecipeModel> = Config.getMixologistRecipe(
+                    this,
+                    recipeModels
+                )
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
 
             if (cocktailFragment.isAdded) {
                 cocktailFragment.setAdapter(recipeModels)
             }
         }
     }
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

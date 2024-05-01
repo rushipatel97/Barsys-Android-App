@@ -31,9 +31,9 @@
                         android:id="@+id/imageViewPager"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
+                        android:contentDescription="@string/app_name"
                         android:scaleType="fitXY"
-                        android:src="@drawable/recipe_header_img"
-                        android:contentDescription="@string/app_name" />
+                        android:src="@drawable/recipe_header_img" />
 
                     <View
                         android:layout_width="match_parent"
@@ -67,14 +67,24 @@
                             android:textSize="24dp" />
 
                         <ImageView
-                            android:id="@+id/like_img"
+                            android:id="@+id/likeImg"
                             android:layout_width="17dp"
                             android:layout_height="15dp"
-                            android:layout_centerInParent="true"
+                            android:layout_centerVertical="true"
                             android:layout_marginStart="15dp"
                             android:layout_toRightOf="@id/titleTv"
                             android:adjustViewBounds="true"
                             android:src="@drawable/heart_header_icon" />
+
+                        <ImageView
+                            android:id="@+id/addMixListImg"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_toRightOf="@id/likeImg"
+                            android:adjustViewBounds="true"
+                            android:src="@drawable/add_mix_list_img" />
                     </RelativeLayout>
 
 
@@ -98,7 +108,7 @@
                 <LinearLayout
                     android:id="@+id/swipeLayout"
                     android:layout_width="match_parent"
-                    android:layout_height="33dp"
+                    android:layout_height="40dp"
                     android:layout_marginStart="15dp"
                     android:layout_marginEnd="15dp"
                     android:layout_marginBottom="10dp"
@@ -109,9 +119,9 @@
                     <TextView
                         android:id="@+id/aboutTv"
                         android:layout_width="0dp"
-                        android:layout_height="24dp"
+                        android:layout_height="35dp"
                         android:layout_gravity="center_vertical"
-                        android:layout_marginStart="8dp"
+                        android:layout_marginStart="3dp"
                         android:layout_weight="1"
                         android:background="@drawable/capsule_shape_fill_round_corner"
                         android:fontFamily="@font/sf_pro_display_regular"
@@ -123,9 +133,9 @@
                     <TextView
                         android:id="@+id/recipeTv"
                         android:layout_width="0dp"
-                        android:layout_height="24dp"
+                        android:layout_height="35dp"
                         android:layout_gravity="center_vertical"
-                        android:layout_marginEnd="8dp"
+                        android:layout_marginEnd="3dp"
                         android:layout_weight="1"
                         android:background="@drawable/capsule_shape_gray_fill_round_corner_28"
                         android:fontFamily="@font/sf_pro_display_regular"
@@ -164,12 +174,12 @@
             android:id="@+id/moreImg"
             android:layout_width="20dp"
             android:layout_height="20dp"
-            android:clickable="true"
             android:layout_centerVertical="true"
             android:layout_marginStart="20dp"
+            android:clickable="true"
+            android:contentDescription="@string/app_name"
             android:focusable="true"
-            android:src="@drawable/more_vertical"
-            android:contentDescription="@string/app_name" />
+            android:src="@drawable/more_vertical" />
 
         <ImageView
             android:id="@+id/customizeImageView"
@@ -201,7 +211,7 @@
         android:layout_height="65dp">
 
         <ImageView
-            android:id="@+id/back_img"
+            android:id="@+id/backImg"
             android:layout_width="32dp"
             android:layout_height="32dp"
             android:layout_centerVertical="true"

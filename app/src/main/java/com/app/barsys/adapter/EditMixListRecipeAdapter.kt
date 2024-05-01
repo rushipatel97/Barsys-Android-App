@@ -44,7 +44,7 @@ class EditMixListRecipeAdapter(
 
     override fun onBindViewHolder(holder: MixListDetailsViewHolder, position: Int) {
         val recipeModel = recipeList[position]
-        Glide.with(mContext).load(recipeModel.image).into(holder.mixlistDetailsIv)
+        Glide.with(mContext).load(recipeModel.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixlistDetailsIv)
         holder.titleTv.text = recipeModel.name
         holder.subTitleTv.text = recipeModel.recipesIngredients
         Config.setLikeDislike(recipeModel.likedByYou, holder.heartTv)

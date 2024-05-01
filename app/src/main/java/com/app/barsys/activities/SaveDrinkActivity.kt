@@ -55,6 +55,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MultipartBody
+import java.text.DecimalFormat
 
 class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     SelectedIngredientsMixerAndGarnishAdapter.UpdateQuantity {
@@ -676,14 +677,19 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     }
 
     private fun setIngredientsData() {
-        var totalQty = 0.0
+        var totalQty: Double = 0.0
         if (!isMlSelect) {
             totalQty = liquorItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
             liquorItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }
         } else {
             totalQty = liquorItemList.sumOf { it.qty }
         }
-        ingredientsItemTextTv.text = totalQty.toString()
+        val decimalFormat = DecimalFormat("#.##")
+
+        var formattedQty = decimalFormat.format(totalQty)
+
+        ingredientsItemTextTv.text =
+            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
 
         val readyAdapter =
             SelectedIngredientsMixerAndGarnishAdapter(liquorItemList, this, ingredient, this)
@@ -704,7 +710,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             totalQty = mixerItemList.sumOf { it.qty }
         }
 
-        mixerItemTextTv.text = totalQty.toString()
+        mixerItemTextTv.text =
+            totalQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
 
         val readyAdapter =
             SelectedIngredientsMixerAndGarnishAdapter(mixerItemList, this, mixer, this)
@@ -885,13 +892,15 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
     private fun resetMixerData() {
         val totalQty = mixerItemList.sumOf { it.qty }
-        mixerItemTextTv.text = totalQty.toString()
+        mixerItemTextTv.text =
+            totalQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
         mixerItemCountTv.text = "(" + mixerItemList.size + ")"
     }
 
     private fun resetLiquorData() {
         val totalQty = liquorItemList.sumOf { it.qty }
-        ingredientsItemTextTv.text = totalQty.toString()
+        ingredientsItemTextTv.text =
+            totalQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
         ingredientsItemCountTv.text = "(" + liquorItemList.size + ")"
     }
 

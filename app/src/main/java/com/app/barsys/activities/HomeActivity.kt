@@ -300,7 +300,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/pages/privacy-policy")
+            intent.putExtra("url", "https://thebarsys.com/policies/privacy-policy")
             intent.putExtra("terms", "Privacy Policy")
             startActivity(intent)
         }
@@ -336,12 +336,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         contactUsTv.setOnClickListener(View.OnClickListener { v: View? ->
-            val emailIntent = Intent(
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://thebarsys.com/pages/contact-us")
+            intent.putExtra("terms", "Contact Us")
+            startActivity(intent)
+           /* val emailIntent = Intent(
                 Intent.ACTION_SENDTO,
                 Uri.parse("mailto:" + "support@thebarsys.com")
             )
             emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Support")
-            startActivity(Intent.createChooser(emailIntent, "Ask Support"))
+            startActivity(Intent.createChooser(emailIntent, "Ask Support"))*/
         })
 
         userNameTv.text = getPrefString(Constants.userName)

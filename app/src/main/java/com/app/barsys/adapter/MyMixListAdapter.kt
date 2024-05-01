@@ -51,7 +51,7 @@ class MyMixListAdapter(
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
 
-        Glide.with(mContext).load(allMixList.playListImage).into(holder.mixListIV)
+        Glide.with(mContext).load(allMixList.playListImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.playListName
         holder.mixListSubTitleTv.text = allMixList.description
         holder.rightArrowIv.visibility = View.INVISIBLE

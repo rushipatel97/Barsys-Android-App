@@ -43,29 +43,39 @@ class CocktailMixologistAdapter(
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
         val cocktailsMixologist = cocktailMixologistList[position]
 
-        Glide.with(mContext).load(cocktailsMixologist.image).into(holder.readyToPourIv)
+        Glide.with(mContext).load(cocktailsMixologist.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.readyToPourIv)
 
         holder.readyToPourTitleTv.text = cocktailsMixologist.name
+        holder.countTv.text = "(" +
+                (cocktailsMixologist.userCuratedIngredientsBaseModels.size + cocktailsMixologist.userCuratedMixersBaseModels.size ).toString() + ")"
         holder.infoTv.text = Html.fromHtml(cocktailsMixologist.recipesIngredients)
         setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
 
-         holder.likeIv.setOnClickListener {
-             if (cocktailsMixologist.likedByYou == 1) {
-                 cocktailsMixologist.likedByYou = 0
-             } else {
-                 cocktailsMixologist.likedByYou = 1
-             }
-             val likeUnlikeModel = LikeUnlikeModel(0, cocktailsMixologist.id, cocktailsMixologist.likedByYou)
+        holder.likeIv.setOnClickListener {
+            if (cocktailsMixologist.likedByYou == 1) {
+                cocktailsMixologist.likedByYou = 0
+            } else {
+                cocktailsMixologist.likedByYou = 1
+            }
+            val likeUnlikeModel =
+                LikeUnlikeModel(0, cocktailsMixologist.id, cocktailsMixologist.likedByYou)
 
-             (mContext as BaseActivity).likeUnlike(mContext, likeUnlikeModel, PostUserFavoritesApiCall)
-             setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
-         }
+            (mContext as BaseActivity).likeUnlike(
+                mContext,
+                likeUnlikeModel,
+                PostUserFavoritesApiCall
+            )
+            setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
+        }
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", cocktailsMixologist.id)
             intent.putExtra("isCustom", true)
-            (mContext as BaseActivity).startActivityForResult(intent,Constants.MoreOptionRequestCode)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
     }
 

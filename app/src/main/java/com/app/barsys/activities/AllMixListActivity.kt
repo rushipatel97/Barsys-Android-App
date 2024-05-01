@@ -73,6 +73,8 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
         }
 
         updateButtonBackgrounds(0, buttons)
+        val position = intent.getIntExtra("position", 0)
+        mixlistViewPager.setCurrentItem(position, false)
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {

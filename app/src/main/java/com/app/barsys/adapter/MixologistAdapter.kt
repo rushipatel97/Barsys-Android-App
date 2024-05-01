@@ -43,7 +43,7 @@ class MixologistAdapter(
 
     override fun onBindViewHolder(holder: MixologistViewHolder, position: Int) {
         val crowdFavorite = mixologistList[position]
-        Glide.with(mContext).load(crowdFavorite.userDisplayImage).into(holder.mixologistIV)
+        Glide.with(mContext).load(crowdFavorite.userDisplayImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixologistIV)
         holder.titleTv.text = crowdFavorite.username
 
         holder.itemView.setOnClickListener {

@@ -30,7 +30,7 @@ class BlogListActivity : BaseActivity() {
 
     private fun setData() {
         val blogsModels: List<BlogsModel> = AppDatabase.getDatabase(this)!!
-            .blogsDao()!!.all
+            .blogsDao()!!.allDesc
 
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 

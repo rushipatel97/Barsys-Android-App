@@ -15,7 +15,6 @@ import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.setLikeDislike
 import com.app.barsys.utils.Constants.MoreOptionRequestCode
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
@@ -45,7 +44,7 @@ class ReadyToPourAdapter(
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
         var readyToPour = readyToPourList[position]!!
 
-        Glide.with(mContext).load(readyToPour.image).into(holder.readyToPourIv)
+        Glide.with(mContext).load(readyToPour.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.readyToPourIv)
         holder.readyToPourTitleTv.text = readyToPour.name
         holder.infoTv.text = Html.fromHtml(readyToPour.description)
 

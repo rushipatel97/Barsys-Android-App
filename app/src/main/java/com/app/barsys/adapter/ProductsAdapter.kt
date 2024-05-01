@@ -34,7 +34,7 @@ class ProductsAdapter(
     override fun onBindViewHolder(holder: ProductsViewHolder, position: Int) {
         val bars = productsList[position]
 
-        Glide.with(mContext).load(bars.imageUrl).into(holder.barsIv)
+        Glide.with(mContext).load(bars.imageUrl).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.barsIv)
         holder.titleTv.text = bars.title
 
         holder.itemView.setOnClickListener {

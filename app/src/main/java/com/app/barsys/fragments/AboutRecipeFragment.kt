@@ -11,7 +11,6 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
@@ -50,7 +49,8 @@ class AboutRecipeFragment : Fragment {
                 ?.getIngredientById(recipeModel.fkPublishedBy)
             if (brand != null) {
                 person_name_tv.text = brand.brandName
-                Glide.with(requireActivity()).load(brand.brandIcon).into(person_img)
+                Glide.with(requireActivity()).load(brand.brandIcon)
+                    .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(person_img)
             }
         }
         if (recipeModel.about.isNotEmpty()) {

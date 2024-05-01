@@ -47,7 +47,7 @@ class RecipeListAdapter(
     override fun onBindViewHolder(holder: RecipeListViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val recipeModel = recipeList[position]
-        Glide.with(mContext).load(recipeModel.image).into(holder.recipeIv)
+        Glide.with(mContext).load(recipeModel.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.recipeIv)
         holder.titleTv.text = recipeModel.name
         holder.subTitleTv.text = recipeModel.recipesIngredients
 

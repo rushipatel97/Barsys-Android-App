@@ -69,7 +69,7 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
             startActivity(browserIntent)
         }
 
-        Glide.with(requireActivity()).load(mixologist?.userDisplayImage).into(personImg)
+        Glide.with(requireActivity()).load(mixologist?.userDisplayImage).placeholder(requireContext().resources.getDrawable(R.drawable.thumbnail)).into(personImg)
         personNameTv.text = mixologist?.username
         descriptionTv.text = Html.fromHtml(mixologist?.aboutMe)
         return view

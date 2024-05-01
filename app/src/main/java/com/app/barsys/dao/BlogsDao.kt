@@ -18,6 +18,9 @@ interface BlogsDao {
     @get:Query("SELECT * FROM blogs Order by id DESC LIMIT 3")
     val allLimit: List<BlogsModel>
 
+    @get:Query("SELECT * FROM blogs Order by id DESC")
+    val allDesc: List<BlogsModel>
+
     @Insert
     fun insert(ingredients: BlogsModel)
 

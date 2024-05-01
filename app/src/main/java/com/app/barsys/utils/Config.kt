@@ -469,6 +469,28 @@ class Config {
             }
             return recipeModels
         }
+        fun getMixologistRecipe(context: Context, recipeModels: List<UserRecipeModel>): List<UserRecipeModel> {
+            for (recipeModel in recipeModels) {
+                val stringBuilder = StringBuilder()
+
+                recipeModel.userCuratedIngredientsBaseModels?.forEach { ingredientModel ->
+                    val name = AppDatabase.getDatabase(context)!!.ingredientsDao()!!.getName(ingredientModel.fkIngredientBase)
+                    stringBuilder.append("$name, ")
+                }
+
+                recipeModel.userCuratedMixersBaseModels?.forEach { mixerModel ->
+                    val name = AppDatabase.getDatabase(context)!!.mixersDao()!!.getName(mixerModel.fkIngredientMixer)
+                    stringBuilder.append("$name, ")
+                }
+
+                var s = stringBuilder.toString().trim()
+                if (s.endsWith(",")) {
+                    s = s.substring(0, s.length - 1)
+                }
+                recipeModel.recipesIngredients = s
+            }
+            return recipeModels
+        }
 
 
         fun getNonRequiredGarnish(

@@ -21,8 +21,8 @@ interface RecipeDao {
     @Query("SELECT * FROM receipe where LOWER(name) LIKE :name ORDER BY name ASC LIMIT 50 OFFSET :offset")
     fun getAllSearch(name: String, offset: Int): List<RecipeModel>
 
-    @Query("SELECT * FROM receipe where id = :id")
-    fun getAllById(id: Int): List<RecipeModel>
+    @Query("SELECT * FROM receipe where id = :id1")
+    fun getAllById(id1: Int): List<RecipeModel>
 
     @Query("SELECT fkPublishedBy FROM receipe where id = :id")
     fun getPublishedBy(id: Int): Int

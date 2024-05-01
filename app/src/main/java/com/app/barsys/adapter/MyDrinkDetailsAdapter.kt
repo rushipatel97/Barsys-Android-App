@@ -46,7 +46,7 @@ class MyDrinkDetailsAdapter(
     override fun onBindViewHolder(holder: MyDrinkDetailsViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val allMixList = drinkDetailsList[position]
-        Glide.with(mContext).load(allMixList.image).into(holder.exploreRecipeDetailsIv)
+        Glide.with(mContext).load(allMixList.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.exploreRecipeDetailsIv)
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.description
 

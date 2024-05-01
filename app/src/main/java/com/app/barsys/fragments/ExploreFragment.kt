@@ -390,7 +390,7 @@ class ExploreFragment : Fragment() {
     private fun setBlogPostLayout() {
         layoutTitleTextOne.text = "Blog Posts"
         val blogsModels: List<BlogsModel> = AppDatabase.getDatabase(requireActivity())!!
-            .blogsDao()!!.all
+            .blogsDao()!!.allDesc
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 

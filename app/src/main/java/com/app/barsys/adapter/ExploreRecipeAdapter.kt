@@ -41,7 +41,7 @@ class ExploreRecipeAdapter(
         val crowdFavorite = exploreRecipeList[position]
         holder.titleTv.text = crowdFavorite.name
         holder.subTitleTv.text = "Explore from our " + crowdFavorite.name
-        Glide.with(mContext).load(crowdFavorite.playListImage).into(holder.recipeImg)
+        Glide.with(mContext).load(crowdFavorite.playListImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.recipeImg)
         holder.exploreRecipeLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", crowdFavorite.playListId)

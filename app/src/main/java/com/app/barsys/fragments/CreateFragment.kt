@@ -18,6 +18,8 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
 
 class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
@@ -26,6 +28,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     private lateinit var liqourButtonTv: TextView
     private lateinit var mixerButtonTv: TextView
     private lateinit var selectionTextTv: TextView
+    private lateinit var itemTotalQtyTextTv: TextView
     private lateinit var itemCountTv: TextView
     private lateinit var userImg: ImageView
     private lateinit var addItemLayout: RelativeLayout
@@ -34,8 +37,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     private var isLiquorSelect = true
     private var bottomSheetFragment: CustomBottomSheetDialogFragment? = null
     private var currentTime = 0L
-    private lateinit var liquorAdapter: SelectedLiquorAndMixerAdapter
-    private lateinit var mixerAdapter: SelectedLiquorAndMixerAdapter
+    private var liquorAdapter: SelectedLiquorAndMixerAdapter? = null
+    private var mixerAdapter: SelectedLiquorAndMixerAdapter? = null
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
@@ -55,21 +58,35 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     }
 
     private fun setLiquorData() {
-        liquorAdapter = SelectedLiquorAndMixerAdapter(liquorItemList, requireActivity(), this)
-        itemCountTv.text = "(" + liquorItemList.size + ")"
-        singleItemSelectRv.layoutManager =
-            LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
-        singleItemSelectRv.adapter = liquorAdapter
-        singleItemSelectRv.onFlingListener = null
+        if (liquorItemList.size > 0) {
+            singleItemSelectRv.visibility = View.VISIBLE
+            liquorAdapter = SelectedLiquorAndMixerAdapter(liquorItemList, requireActivity(), this)
+            itemCountTv.text = "(" + liquorItemList.size + ")"
+            singleItemSelectRv.layoutManager =
+                LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+            singleItemSelectRv.adapter = liquorAdapter
+            singleItemSelectRv.onFlingListener = null
+        } else {
+            itemCountTv.text = "(" + liquorItemList.size + ")"
+            singleItemSelectRv.visibility = View.GONE
+        }
+
     }
 
     private fun setMixerData() {
-        mixerAdapter = SelectedLiquorAndMixerAdapter(mixerItemList, requireActivity(), this)
-        itemCountTv.text = "(" + mixerItemList.size + ")"
-        singleItemSelectRv.layoutManager =
-            LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
-        singleItemSelectRv.adapter = mixerAdapter
-        singleItemSelectRv.onFlingListener = null
+        if (mixerItemList.size > 0) {
+            singleItemSelectRv.visibility = View.VISIBLE
+            mixerAdapter = SelectedLiquorAndMixerAdapter(mixerItemList, requireActivity(), this)
+            itemCountTv.text = "(" + mixerItemList.size + ")"
+            singleItemSelectRv.layoutManager =
+                LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+            singleItemSelectRv.adapter = mixerAdapter
+            singleItemSelectRv.onFlingListener = null
+        } else {
+            itemCountTv.text = "(" + mixerItemList.size + ")"
+            singleItemSelectRv.visibility = View.GONE
+        }
+
     }
 
     private fun init(view: View) {
@@ -79,10 +96,14 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         addItemLayout = view.findViewById(R.id.addItemLayout)
         selectionTextTv = view.findViewById(R.id.selectionTextTv)
         itemCountTv = view.findViewById(R.id.itemCountTv)
+        itemTotalQtyTextTv = view.findViewById(R.id.itemTotalQtyTextTv)
         singleItemSelectRv = view.findViewById(R.id.singleItemSelectRv)
         bottomViewRelativeLayout = view.findViewById(R.id.bottomViewRelativeLayout)
         userImg = view.findViewById(R.id.userImg)
         bottomViewRelativeLayout.visibility = View.GONE
+
+        itemTotalQtyTextTv.text =
+            (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) "ml" else "oz")
 
         liqourButtonTv.setOnClickListener {
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
@@ -201,6 +222,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         if (bottomSheetFragment != null && bottomViewRelativeLayout.visibility == View.VISIBLE) {
             bottomSheetFragment?.dismissAllowingStateLoss()
         }
+        itemTotalQtyTextTv.text =
+            (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) "ml" else "oz")
     }
 
     override fun setQuantity(position: Int, qty: Double, isRemoved: Boolean) {
@@ -234,9 +257,13 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         liquorItemTempList: ArrayList<LiquorAndMixerItemModel>,
         mixerItemTempList: ArrayList<LiquorAndMixerItemModel>
     ) {
-        updateItems(liquorItemList, liquorItemTempList, liquorAdapter)
+        if (liquorAdapter != null) {
+            updateItems(liquorItemList, liquorItemTempList, liquorAdapter!!)
+        }
+        if (mixerAdapter != null) {
+            updateItems(mixerItemList, mixerItemTempList, mixerAdapter!!)
+        }
 
-        updateItems(mixerItemList, mixerItemTempList, mixerAdapter)
     }
 
     private fun updateItems(

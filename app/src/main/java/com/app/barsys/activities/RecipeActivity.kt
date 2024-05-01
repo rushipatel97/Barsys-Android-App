@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -34,6 +33,7 @@ import com.bumptech.glide.Glide
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
     private lateinit var backImg: ImageView
+    private lateinit var addMixListImg: ImageView
     private lateinit var moreImg: ImageView
     private lateinit var likeImg: ImageView
     private lateinit var craftTv: TextView
@@ -142,12 +142,13 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         val drinkByTextView = findViewById<TextView>(R.id.drinkByTextView)
         val shareImageView = findViewById<ImageView>(R.id.shareImageView)
 
-        backImg = findViewById(R.id.back_img)
-        likeImg = findViewById(R.id.like_img)
+        backImg = findViewById(R.id.backImg)
+        likeImg = findViewById(R.id.likeImg)
         aboutTv = findViewById(R.id.aboutTv)
         recipeTv = findViewById(R.id.recipeTv)
         craftTv = findViewById(R.id.craftTv)
         moreImg = findViewById(R.id.moreImg)
+        addMixListImg = findViewById(R.id.addMixListImg)
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
 
@@ -238,7 +239,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         }
         updateButtonBackgrounds(0, buttons)
 
-        Glide.with(this).load(recipeModel.image).into(imageViewPager)
+        Glide.with(this).load(recipeModel.image)
+            .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageViewPager)
         titleTv.text = recipeModel.name
         val tags: String = Config.getTagList(recipeModel.tagName, -1)
         if (!tags.equals("", ignoreCase = true)) {
@@ -249,6 +251,20 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         moreImg.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreImg)
             customDialog.show()
+        }
+        addMixListImg.setOnClickListener {
+            val count = AppDatabase.getDatabase(this)!!.userPlaylistDao().count
+            if (count > 0) {
+                val intent = Intent(this, AllMixListActivity::class.java)
+                intent.putExtra("position", 1)
+                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            } else {
+                val intent = Intent(this, CreateEditMixListActivity::class.java)
+                intent.putExtra("isFromEdit", false)
+                intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("isFromRecipe", true)
+                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            }
         }
     }
 

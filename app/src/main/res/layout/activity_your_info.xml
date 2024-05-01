@@ -173,7 +173,7 @@
                 android:id="@+id/lastNameLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
+                android:visibility="visible"
                 android:layout_below="@id/firstNameLayout"
                 android:layout_marginTop="10dp">
 
@@ -184,7 +184,7 @@
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0.02"
-                    android:text="Last Name"
+                    android:text="Name"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
 
@@ -194,7 +194,7 @@
                     android:layout_below="@+id/lastNameTv">
 
                     <com.app.barsys.utils.EditTextBackEvent
-                        android:id="@+id/lastNameET"
+                        android:id="@+id/nameET"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:alpha="0.95"

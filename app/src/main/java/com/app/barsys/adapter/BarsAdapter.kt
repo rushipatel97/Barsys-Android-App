@@ -4,7 +4,6 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -33,7 +32,7 @@ class BarsAdapter(
 
     override fun onBindViewHolder(holder: BarsViewHolder, position: Int) {
         val bars = barsList[position]
-        Glide.with(mContext).load(bars.imageUrl).into(holder.bars_iv)
+        Glide.with(mContext).load(bars.imageUrl).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.bars_iv)
         holder.titleTv.text = bars.title
     }
 

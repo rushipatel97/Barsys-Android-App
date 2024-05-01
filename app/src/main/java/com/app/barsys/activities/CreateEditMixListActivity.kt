@@ -82,6 +82,17 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             editImageTv.text = "Add"
             noDataFoundTv.visibility = View.VISIBLE
             mixListRecipeRv.visibility = View.GONE
+            var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
+            var recipeId = intent.getIntExtra("recipeId", 0)
+
+            if (isFromRecipe) {
+                noDataFoundTv.visibility = View.GONE
+                mixListRecipeRv.visibility = View.VISIBLE
+                integers.add(recipeId)
+                recipeModelsList = AppDatabase.getDatabase(this)!!.recipeDao()!!
+                    .getAllById(recipeId) as ArrayList<RecipeModel>
+                setAdapter()
+            }
         }
     }
 

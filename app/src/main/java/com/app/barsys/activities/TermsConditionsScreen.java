@@ -35,7 +35,7 @@ public class TermsConditionsScreen extends AppCompatActivity {
             return;
         }
 
-        webView.getSettings().setJavaScriptEnabled(getIntent().getBooleanExtra("javaScript", false));
+        webView.getSettings().setJavaScriptEnabled(true);
 
         new Handler().postDelayed(() -> {
             webView.loadUrl(url);

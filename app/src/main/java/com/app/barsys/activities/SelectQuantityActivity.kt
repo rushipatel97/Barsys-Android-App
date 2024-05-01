@@ -134,8 +134,21 @@ class SelectQuantityActivity : BaseActivity() {
                 return@setOnClickListener
             }
 
+            var quantity = 0.0
 
-            item.qty = (enterQtyEdt.text.toString().trim()).toDouble()
+            if (isMlSelect != Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
+                if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
+                    quantity =
+                        Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
+                } else {
+                    quantity = Constants.getOZToML((enterQtyEdt.text.toString().trim())).toDouble()
+                }
+
+            } else {
+                quantity = (enterQtyEdt.text.toString().trim()).toDouble()
+            }
+
+            item.qty = quantity
             item.garnishQuantMetric = (numberPicker.value - 1).toString()
 
             val intent = Intent()
@@ -158,19 +171,19 @@ class SelectQuantityActivity : BaseActivity() {
     }
 
     private fun setOzUi() {
-        ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
+        ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner_8))
         ozTv.setTextColor(resources.getColor(R.color.black))
 
-        mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
+        mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_12))
         mlTv.setTextColor(resources.getColor(R.color.white))
         isMlSelect = false
     }
 
     private fun setMlUi() {
-        mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner))
+        mlTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_red_fill_round_corner_8))
         mlTv.setTextColor(resources.getColor(R.color.black))
 
-        ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_28))
+        ozTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_black_fill_round_corner_12))
         ozTv.setTextColor(resources.getColor(R.color.white))
         isMlSelect = true
     }

@@ -1201,7 +1201,7 @@ open class BaseActivity : AppCompatActivity() {
     fun logout() {
         AppPreferences.instance.editor!!.clear().apply()
         Config.setPrefBoolean(introScreens, true)
-        // AppDatabase.getDatabase(this).clearAllTables()
+        AppDatabase.getDatabase(this)!!.clearAllTables()
         val intent = Intent(this, LoginActivity::class.java)
         intent.putExtra("isFromLogin", true)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

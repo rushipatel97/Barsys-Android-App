@@ -18,6 +18,8 @@ import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import kotlin.math.ceil
+import kotlin.math.round
 
 object Constants {
     var isChangeTab = false
@@ -61,6 +63,7 @@ object Constants {
     const val versionNumberShown = "versionNumber"
     const val followingRecipeIds = "followingRecipeIds"
     const val STORAGE_PERMISSION_CODE = 101
+    const val REQUEST_CAMERA_PERMISSION = 102
 
     /*Version Keys*/
     const val ingredientBase = "Ingredient Base Version"
@@ -308,6 +311,22 @@ object Constants {
 
     }
 
+    fun isCameraPermissionGranted(context: Context): Boolean {
+        return ContextCompat.checkSelfPermission(
+            context,
+            Manifest.permission.CAMERA
+        ) == PackageManager.PERMISSION_GRANTED
+
+    }
+
+    fun requestCameraPermission(context: Activity) {
+        ActivityCompat.requestPermissions(
+            context,
+            arrayOf(Manifest.permission.CAMERA),
+            REQUEST_CAMERA_PERMISSION
+        )
+    }
+
     fun requestStoragePermission(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             ActivityCompat.requestPermissions(
@@ -329,6 +348,7 @@ object Constants {
         }
 
     }
+
     fun performListener(): Boolean {
         if ((currentInstance + 500) > System.currentTimeMillis()) {
             return true
@@ -340,7 +360,7 @@ object Constants {
     fun showSettingsAlertDialog(context: Context, packageName: String) {
         val builder = AlertDialog.Builder(context, R.style.CustomAlertDialogStyle)
         builder.setTitle("Permission Required")
-        builder.setMessage("Please grant storage permission in App Settings to continue")
+        builder.setMessage("Please grant permission in App Settings to continue")
 
         builder.setPositiveButton("Settings") { dialogInterface: DialogInterface, i: Int ->
             dialogInterface.dismiss()
@@ -360,6 +380,7 @@ object Constants {
         intent.data = uri
         context.startActivity(intent)
     }
+
     fun getOZToML(quantity: String?): String {
         if (quantity == null) {
             return "0"
@@ -371,7 +392,17 @@ object Constants {
         val f = quantity.toFloat() / 29.5735f
         return String.format("%.2f", f)
     }
+
     fun getMLFromOz(ounces: Double): Double {
-        return ounces * 29.5735
+        var quantity = ounces * 29.5735
+        return String.format("%.2f", quantity).toDouble()
+    }
+
+    fun getMLFromOzRoundUp(ounces: Double): Double {
+        var quantity = ounces * 29.5735
+        return ceil(quantity)
+    }
+    fun getMLFromRoundUp(ounces: Double): Double {
+        return round(ounces)
     }
 }

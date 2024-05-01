@@ -40,7 +40,9 @@ class MixListDetailsAdapter(
 
     override fun onBindViewHolder(holder: MixListDetailsViewHolder, position: Int) {
         val allMixList = mixListDetailsList[position]
-        Glide.with(mContext).load(allMixList.image).into(holder.mixlistDetailsIv)
+        Glide.with(mContext).load(allMixList.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.mixlistDetailsIv)
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.recipesIngredients
         Config.setLikeDislike(allMixList.likedByYou, holder.heartIv)
@@ -66,7 +68,10 @@ class MixListDetailsAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
-            (mContext as BaseActivity).startActivityForResult(intent,Constants.MoreOptionRequestCode)
+            (mContext as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
     }
 

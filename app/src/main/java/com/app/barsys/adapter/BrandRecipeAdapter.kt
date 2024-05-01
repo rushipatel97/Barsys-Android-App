@@ -8,7 +8,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.IngredientsBrand
 import com.bumptech.glide.Glide
 
@@ -33,7 +32,7 @@ class BrandRecipeAdapter(
 
     override fun onBindViewHolder(holder: BrandRecipeViewHolder, position: Int) {
         val crowdFavorite = brandRecipeList[position]
-        Glide.with(mContext).load(crowdFavorite.brandCoverImage).into(holder.brand_recipe_iv)
+        Glide.with(mContext).load(crowdFavorite.brandCoverImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.brand_recipe_iv)
         holder.titleTv.text = crowdFavorite.brandName
     }
 

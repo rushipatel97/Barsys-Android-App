@@ -49,7 +49,7 @@ class SignupActivityNew : BaseActivity() {
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/pages/privacy-policy")
+            intent.putExtra("url", "https://thebarsys.com/policies/privacy-policy")
             intent.putExtra("terms", "Privacy Policy")
             startActivity(intent)
         }

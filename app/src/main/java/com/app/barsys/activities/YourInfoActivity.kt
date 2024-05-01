@@ -1,9 +1,11 @@
 package com.app.barsys.activities
 
+import android.content.ContentValues
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.provider.MediaStore
 import android.text.InputType
 import android.view.View
 import android.widget.EditText
@@ -19,6 +21,9 @@ import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.REQUEST_CAMERA_PERMISSION
+import com.app.barsys.utils.ImagePickerCustomDialog
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -32,11 +37,13 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
     lateinit var userNameTv: TextView
     lateinit var saveTv: TextView
     lateinit var firstNameET: EditText
+    lateinit var nameET: EditText
     lateinit var phoneNumberET: EditText
-    lateinit var lastNameET: EditText
     lateinit var emailET: EditText
     private var imageUrl: Uri? = null
+    private var cameraImageUri: Uri? = null
     var profileImageString = "none"
+    private var isSelectCamera = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_your_info)
@@ -62,9 +69,14 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
             .placeholder(getDrawable(R.drawable.profile_round_bg)).into(profilePictureIv)
         phoneNumberET.setText(phoneNumber)
         emailET.setText(userEmail)
+        nameET.setText(Config.getPrefString(Constants.userName))
         phoneNumberET.isEnabled = false
 
         saveTv.setOnClickListener {
+            if (nameET.text.toString().isEmpty()) {
+                showToast("Enter Name")
+                return@setOnClickListener
+            }
             if (emailET.text.toString().isEmpty()) {
                 showToast("Enter Email Address")
                 return@setOnClickListener
@@ -79,9 +91,14 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun uploadUserData() {
-        val userName = Config.getPrefString(Constants.userName)
+        val userName = nameET.text.toString()
         val userModelUpdate =
-            UserModelUpdate(userName, emailET.text.toString(), phoneNumberET.text.toString(),profileImageString)
+            UserModelUpdate(
+                userName,
+                emailET.text.toString(),
+                phoneNumberET.text.toString(),
+                profileImageString
+            )
         updateuser(this, userModelUpdate, "updateUser")
     }
 
@@ -93,19 +110,40 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         profilePictureIv = findViewById(R.id.profilePictureIv)
         userNameTv = findViewById(R.id.userNameTv)
         firstNameET = findViewById(R.id.firstNameET)
-        lastNameET = findViewById(R.id.lastNameET)
+        nameET = findViewById(R.id.nameET)
         phoneNumberET = findViewById(R.id.phoneNumberET)
         emailET = findViewById(R.id.emailET)
         saveTv = findViewById(R.id.saveTv)
 
         selectImageCardView.setOnClickListener {
-            if (Constants.isStoragePermissionGranted(this)) {
-                singleImagePicker.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
-            } else {
-                Constants.requestStoragePermission(this)
+            val customDialog = ImagePickerCustomDialog(this, selectImageCardView)
+            customDialog.setCameraClickListener {
+                isSelectCamera = true
+                if (Constants.isCameraPermissionGranted(this)) {
+                    if (Constants.isStoragePermissionGranted(this)) {
+                        openCamera()
+                    } else {
+                        Constants.requestStoragePermission(this)
+                    }
+
+                } else {
+                    Constants.requestCameraPermission(this)
+                }
             }
+
+            customDialog.setGalleryClickListener {
+                isSelectCamera = false
+                if (Constants.isStoragePermissionGranted(this)) {
+                    singleImagePicker.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
+                } else {
+                    Constants.requestStoragePermission(this)
+                }
+            }
+            customDialog.show()
+
+
         }
     }
 
@@ -115,6 +153,17 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
                 imageUrl = uri
                 profileImageString = imageUrl!!.path!!
                 Glide.with(this).load(uri)
+                    .placeholder(resources.getDrawable(R.drawable.profile_round_bg))
+                    .into(profilePictureIv)
+                placerHolderIv.visibility = View.GONE
+            }
+        }
+    private val takePictureLauncher =
+        registerForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+            if (success) {
+                imageUrl = cameraImageUri
+                profileImageString = imageUrl!!.path!!
+                Glide.with(this).load(imageUrl)
                     .placeholder(resources.getDrawable(R.drawable.profile_round_bg))
                     .into(profilePictureIv)
                 placerHolderIv.visibility = View.GONE
@@ -130,14 +179,47 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == Constants.STORAGE_PERMISSION_CODE) {
             if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
-                singleImagePicker.launch(
-                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                )
+                if (isSelectCamera) {
+                    openCamera()
+                } else {
+                    singleImagePicker.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
+                }
+
+            } else {
+                Constants.showSettingsAlertDialog(this, packageName)
+            }
+        } else if (requestCode == REQUEST_CAMERA_PERMISSION) {
+            if (grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                if (Constants.isStoragePermissionGranted(this)) {
+                    openCamera()
+                } else {
+                    Constants.requestStoragePermission(this)
+                }
             } else {
                 Constants.showSettingsAlertDialog(this, packageName)
             }
         }
     }
+
+    private fun openCamera() {
+        val values = ContentValues().apply {
+            put(
+                MediaStore.Images.Media.DISPLAY_NAME,
+                "image_${System.currentTimeMillis()}.jpg"
+            )
+            put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg")
+        }
+
+        // Insert an empty image into the MediaStore
+        contentResolver.insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values)
+            ?.let { uri ->
+                cameraImageUri = uri
+                takePictureLauncher.launch(uri)
+            }
+    }
+
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(Constants.UploadImage, ignoreCase = true)) {
@@ -147,8 +229,9 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
                 uploadUserData()
             }
         } else if (tag.equals("updateUser", ignoreCase = true)) {
-            Config.setPrefString(Constants.userDisplayImage,profileImageString)
-            Config.setPrefString(Constants.userEmail,emailET.text.toString())
+            Config.setPrefString(Constants.userDisplayImage, profileImageString)
+            Config.setPrefString(Constants.userEmail, emailET.text.toString())
+            Config.setPrefString(Constants.userName, nameET.text.toString())
             showToast("Update Successfully!")
         }
     }

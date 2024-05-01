@@ -41,7 +41,7 @@ class FavoritesAdapter(
     override fun onBindViewHolder(holder: FavoritesViewHolder, position: Int) {
         val crowdFavorite = crowdFavoriteList[position]
 
-        Glide.with(mContext).load(crowdFavorite.image).into(holder.crowdFavIv)
+        Glide.with(mContext).load(crowdFavorite.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
         holder.likeTv.text = crowdFavorite.likecount.toString()
         Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)

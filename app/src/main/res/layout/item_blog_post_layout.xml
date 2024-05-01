@@ -43,6 +43,7 @@
                     android:layout_height="11dp"
                     android:layout_alignParentEnd="true"
                     android:layout_marginTop="10dp"
+                    android:visibility="gone"
                     android:layout_marginEnd="15dp"
                     android:src="@drawable/heart_blog_post" />
 

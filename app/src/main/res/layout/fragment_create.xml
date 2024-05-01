@@ -68,7 +68,7 @@
                 <TextView
                     android:id="@+id/liqourButtonTv"
                     android:layout_width="136dp"
-                    android:layout_height="26dp"
+                    android:layout_height="35dp"
                     android:layout_marginEnd="5dp"
                     android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
                     android:fontFamily="@font/sf_pro_display_regular"
@@ -80,7 +80,7 @@
                 <TextView
                     android:id="@+id/mixerButtonTv"
                     android:layout_width="136dp"
-                    android:layout_height="26dp"
+                    android:layout_height="35dp"
                     android:layout_marginStart="5dp"
                     android:background="@drawable/capsule_shape_round_corner_16"
                     android:fontFamily="@font/sf_pro_display_regular"
@@ -122,6 +122,18 @@
                     android:text="Add Liquor"
                     android:textColor="@color/white"
                     android:textSize="16dp" />
+
+                <TextView
+                    android:id="@+id/itemTotalQtyTextTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp"
+                    android:layout_toLeftOf="@id/itemCountTv"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="0.75 ml"
+                    android:textColor="@color/text_color_dark_grey"
+                    android:textSize="14dp" />
 
                 <TextView
                     android:id="@+id/itemCountTv"

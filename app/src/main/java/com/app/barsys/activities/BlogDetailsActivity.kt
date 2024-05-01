@@ -107,7 +107,7 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
 
             blogsModel = BlogsModel.getBlog(jsonElement)
 
-            Glide.with(this).load(blogsModel!!.image_url).into(imageView)
+            Glide.with(this).load(blogsModel!!.image_url).placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageView)
             textView.text = blogsModel!!.title
             readTimeTextView.text = blogsModel!!.readtime
 
@@ -192,7 +192,7 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
             }
 
             if (!blogsModel!!.video_url.isNullOrEmpty()) {
-                Glide.with(this).load(blogsModel!!.thumbimage).into(videoImageView)
+                Glide.with(this).load(blogsModel!!.thumbimage).placeholder(resources.getDrawable(R.drawable.thumbnail)).into(videoImageView)
                 videoImageView.visibility = View.VISIBLE
                 playIcon.visibility = View.VISIBLE
             } else {

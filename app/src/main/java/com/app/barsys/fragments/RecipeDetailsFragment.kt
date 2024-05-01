@@ -31,7 +31,8 @@ class RecipeDetailsFragment : Fragment {
     private lateinit var glassTitleTv: TextView
     private lateinit var garnishTitleTv: TextView
     private lateinit var garnishInfoTv: TextView
-    private lateinit var recipeDetails2Tv: TextView
+    private lateinit var craftInstructionTitleTv: TextView
+    private lateinit var craftInstructionTv: TextView
     private lateinit var shakTechniqueText: TextView
     private lateinit var recipeDetailsTitleTv: TextView
     private lateinit var arrowIngredientIV: ImageView
@@ -39,6 +40,7 @@ class RecipeDetailsFragment : Fragment {
     private lateinit var view4: View
     private lateinit var view1: View
     private lateinit var view2: View
+    private lateinit var view5: View
     private lateinit var view3: View
     private lateinit var recipeModel: RecipeModel
     private var isMlSelect = true
@@ -67,14 +69,16 @@ class RecipeDetailsFragment : Fragment {
         arrowIngredientIV = view.findViewById(R.id.arrowIngredientIV)
         headerOptionLayout = view.findViewById(R.id.headerOptionLayout)
         recipeHeaderTv = view.findViewById(R.id.recipeHeaderTv)
+        craftInstructionTv = view.findViewById(R.id.craftInstructionTv)
         view4 = view.findViewById(R.id.view4)
         view1 = view.findViewById(R.id.view1)
         view2 = view.findViewById(R.id.view2)
         view3 = view.findViewById(R.id.view3)
+        view5 = view.findViewById(R.id.view5)
         glassTitleTv = view.findViewById(R.id.glassTitleTv)
         garnishTitleTv = view.findViewById(R.id.garnishTitleTv)
         recipeDetailsTitleTv = view.findViewById(R.id.recipeDetailsTitleTv)
-        recipeDetails2Tv = view.findViewById(R.id.recipeDetails2Tv)
+        craftInstructionTitleTv = view.findViewById(R.id.craftInstructionTitleTv)
 
 
         garnishInfoTv = view.findViewById(R.id.garnishInfoTv)
@@ -100,7 +104,7 @@ class RecipeDetailsFragment : Fragment {
             "oz"
         }
 
-        recipeHeaderTv.text = "Recipe ($qtyMeasurementText)"
+        recipeHeaderTv.text = "Recipe"
 
         for (mixer in recipeModel.curatedMixersBaseModels) {
             val curatedBaseModel = CuratedIngredientsBaseModel()
@@ -110,7 +114,8 @@ class RecipeDetailsFragment : Fragment {
             recipeModel.curatedIngredientsBaseModels.add(curatedBaseModel)
         }
 
-        ingredientCountTv.text = recipeModel.curatedIngredientsBaseModels.size.toString()
+        ingredientCountTv.text =
+            "(" + recipeModel.curatedIngredientsBaseModels.size.toString() + ")"
         val readyAdapter =
             RecipeIngredientAdapter(
                 recipeModel.curatedIngredientsBaseModels,
@@ -139,10 +144,10 @@ class RecipeDetailsFragment : Fragment {
                 arrowIngredientIV.rotation = 180f
             }
         }
-        var stringValue= Html.fromHtml(recipeModel.additionalInstrucutions.trim())
+        var stringValue = Html.fromHtml(recipeModel.additionalInstrucutions.trim())
         var numericCounter = 1
         val numericString = stringValue.replace(Regex("\\•"), "${numericCounter++}.")
-        recipeDetails2Tv.text = numericString
+        craftInstructionTv.text = numericString
         setVisibility()
     }
 
@@ -167,10 +172,13 @@ class RecipeDetailsFragment : Fragment {
             garnishTitleTv.visibility = View.GONE
             view2.visibility = View.GONE
         }
-        if (recipeDetails2Tv.text.trim().isEmpty()) {
-            shakTechniqueText.visibility = View.GONE
+        if (shakTechniqueText.visibility == View.GONE) {
             recipeDetailsTitleTv.visibility = View.GONE
-            recipeDetails2Tv.visibility = View.GONE
+            view5.visibility = View.GONE
+        }
+        if (craftInstructionTv.text.trim().isEmpty()) {
+            craftInstructionTitleTv.visibility = View.GONE
+            view5.visibility = View.GONE
         }
     }
 
