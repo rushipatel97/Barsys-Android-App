@@ -18,6 +18,9 @@ public interface UserCuratedIngredientsGarnishDao {
     @Query("SELECT * FROM user_ingredients_garnish where fkCustomRecipeDisp = :id")
     List<UserCuratedIngredientsGarnishModel> getAllById(int id);
 
+    @Query("SELECT * FROM user_ingredients_garnish where fkCustomRecipeDisp = :recipeId AND isRequiredExtra != 1")
+    List<UserCuratedIngredientsGarnishModel> getAllNotRequired(int recipeId);
+
     @Insert
     void insert(UserCuratedIngredientsGarnishModel userCuratedIngredientsGarnishModel);
 

@@ -66,7 +66,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
             recipeModels.add(recipeModel)
         }
 
-        val readyAdapter = FavoritesAdapter(Config.getRecipes(this, recipeModels), this)
+        val readyAdapter = FavoritesAdapter(Config.getRecipes(this, recipeModels) as ArrayList<RecipeModel>, this)
         myFavoritesRv.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         myFavoritesRv.adapter = readyAdapter
         myFavoritesRv.onFlingListener = null
@@ -92,11 +92,11 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
                 finish()
                 return
             }
-            val id: Int? = data?.getIntExtra("id", 0)
-            if (id != 0) {
-                val isLike: Int? = data?.getIntExtra("isLike", 0)
-                recipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
+            val id1: Int? = data?.getIntExtra("id", 0)
+            if (id1 != 0) {
+                recipeModels.removeIf { it.id == id1 }
                 myFavoritesRv.adapter?.notifyDataSetChanged()
+                setResult(RESULT_OK)
             }
         }
     }

@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
@@ -19,7 +20,7 @@ import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
 class FavoritesAdapter(
-    private val crowdFavoriteList: List<RecipeModel>,
+    private val crowdFavoriteList: ArrayList<RecipeModel>,
     private val mContext: Context
 ) :
     RecyclerView.Adapter<FavoritesAdapter.FavoritesViewHolder>() {
@@ -41,7 +42,9 @@ class FavoritesAdapter(
     override fun onBindViewHolder(holder: FavoritesViewHolder, position: Int) {
         val crowdFavorite = crowdFavoriteList[position]
 
-        Glide.with(mContext).load(crowdFavorite.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.crowdFavIv)
+        Glide.with(mContext).load(crowdFavorite.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
         holder.likeTv.text = crowdFavorite.likecount.toString()
         Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
@@ -55,7 +58,8 @@ class FavoritesAdapter(
                 } else {
                     likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
                 }
-
+                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK)
+                crowdFavoriteList.removeAt(position)
             } else {
                 crowdFavorite.likedByYou = 1
                 if (crowdFavorite.isCustom == 1) {
@@ -71,6 +75,7 @@ class FavoritesAdapter(
                 Constants.PostUserFavoritesApiCall
             )
             Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
+            notifyDataSetChanged()
         }
 
         holder.itemView.setOnClickListener {

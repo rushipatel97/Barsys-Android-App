@@ -10,14 +10,20 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import android.view.View
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import java.time.ZoneId
+import java.time.format.TextStyle
+import java.util.Locale
+import java.util.TimeZone
 import kotlin.math.ceil
 import kotlin.math.round
 
@@ -402,7 +408,58 @@ object Constants {
         var quantity = ounces * 29.5735
         return ceil(quantity)
     }
+
     fun getMLFromRoundUp(ounces: Double): Double {
         return round(ounces)
     }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun getCountryFromTimezone(context: Context): String? {
+        val timezoneId = TimeZone.getDefault().id
+        val country = TimeZone.getAvailableIDs()
+            .map { id -> TimeZone.getTimeZone(id) }
+            .firstOrNull { tz -> tz.id == timezoneId }
+            ?.toZoneId()
+            ?.let { zoneId ->
+                val region = ZoneId.of(zoneId.id)
+                    .getDisplayName(TextStyle.FULL, Locale.getDefault())
+                val countryName = region.substringAfterLast(' ')
+                // You may want to handle special cases or exceptions here
+                countryName
+            }
+        return country
+    }
+    fun getCountryShortNameFromTimeZone(timeZoneId: String): String {
+        val timeZone = TimeZone.getTimeZone(timeZoneId)
+        val countryCode = Locale("", timeZone.id.split("/")[0]).country
+        val locale = Locale("", countryCode)
+        return locale.displayCountry
+    }
+
+    var count = 1 // Global variable to keep track of the numeric prefix count
+
+    fun addNumericPrefixIfMissing(sentence: String, currentCountTemp: Int): String {
+        var currentCount = currentCountTemp
+        // Regular expression to check if the sentence starts with a numeric prefix
+        val regex = Regex("^\\d+\\..*")
+
+        // Splitting the sentence into lines
+        val lines = sentence.split("\n\n")
+
+        // Reconstructing the sentence with numeric prefixes
+        val reconstructedSentence = StringBuilder()
+        for (line in lines) {
+            // If the line doesn't start with a numeric prefix, add it
+            if (!regex.matches(line.trim()) && lines.get(lines.size - 1) != line) {
+                reconstructedSentence.append("${currentCount + 1}.$line\n\n")
+                currentCount++
+            } else {
+                reconstructedSentence.append("$line\n\n")
+            }
+        }
+
+        return reconstructedSentence.toString().trim()
+    }
+
+
 }

@@ -60,6 +60,7 @@ import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
@@ -92,6 +93,7 @@ import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
 import kotlinx.coroutines.GlobalScope
@@ -141,11 +143,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (!isDestroyed) {
                 setViewPager()
                 setTab(3)
+                getFirebaseResult()
             }
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
                 setViewPager()
                 setTab(3)
+                getFirebaseResult()
             } else {
                 if (!isDestroyed) {
                     fileProgressDialog = Config.customProgressBar(this)
@@ -172,6 +176,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getUserPlaylistMapping(this, GetUserPlaylistMapping)
                 getUserFavourite(this, GetUserFavoritesApiCall)
                 setTab(3)
+                getFirebaseResult()
             }
         }
 
@@ -343,12 +348,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             intent.putExtra("url", "https://thebarsys.com/pages/contact-us")
             intent.putExtra("terms", "Contact Us")
             startActivity(intent)
-           /* val emailIntent = Intent(
-                Intent.ACTION_SENDTO,
-                Uri.parse("mailto:" + "support@thebarsys.com")
-            )
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Support")
-            startActivity(Intent.createChooser(emailIntent, "Ask Support"))*/
+            /* val emailIntent = Intent(
+                 Intent.ACTION_SENDTO,
+                 Uri.parse("mailto:" + "support@thebarsys.com")
+             )
+             emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Support")
+             startActivity(Intent.createChooser(emailIntent, "Ask Support"))*/
         })
 
         userNameTv.text = getPrefString(Constants.userName)
@@ -636,7 +641,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         )
         imageView3.setImageDrawable(
             ResourcesCompat.getDrawable(
-                resources, R.drawable.barsys_img, null
+                resources, R.drawable.barsys_icon_explore, null
             )
         )
         imageView4.setImageDrawable(
@@ -687,7 +692,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 viewPager.setCurrentItem(2, false)
                 imageView3.setImageDrawable(
                     ResourcesCompat.getDrawable(
-                        resources, R.drawable.barsys_img, null
+                        resources, R.drawable.barsys_icon_explore, null
                     )
                 )
                 imageView3.imageTintList =
@@ -946,6 +951,95 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onConnectionChanged(state: Boolean) {
 
     }
+
+    private fun getFirebaseResult() {
+        FirebaseDynamicLinks.getInstance().getDynamicLink(intent)
+            .addOnSuccessListener(this) { pendingDynamicLinkData ->
+                var deepLink: Uri?
+                if (pendingDynamicLinkData != null) {
+                    deepLink = pendingDynamicLinkData.link
+
+                    if (deepLink == null) {
+                        return@addOnSuccessListener
+                    }
+
+                    if (deepLink.toString().contains("recipeId=")) {
+                        val uri = Uri.parse(deepLink.toString())
+                        val recipeId = uri.getQueryParameter("recipeId")
+                        val recipeType = uri.getQueryParameter("recipeType")
+                        val mixologistId = uri.getQueryParameter("mixologistId")
+
+
+                        if (recipeId?.toInt() != 0) {
+                            val intent = Intent(this, RecipeActivity::class.java)
+                            intent.putExtra("recipeId", recipeId?.toInt())
+                            if (recipeType?.toInt() != 0) {
+                                intent.putExtra("isCustom", true)
+                            }
+                            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                        }
+                    } else if (deepLink.toString().contains("mixlist=")) {
+                        val mixlist = deepLink.toString().split("mixlist=", limit = 2)[1]
+
+                        val intent = Intent(this, MixListDetailsActivity::class.java)
+                        intent.putExtra("playListId", mixlist.toInt())
+                        intent.putExtra("isFromMyMixList", false)
+                        startActivityForResult(intent, MoreOptionRequestCode)
+                    } else if (deepLink.toString().contains("blogId=")) {
+                        val blogId = deepLink.toString().split("blogId=", limit = 2)[1]
+
+                        val intent = Intent(this, BlogDetailsActivity::class.java)
+                        intent.putExtra("blogPostId", blogId.toInt())
+                        startActivityForResult(intent, MoreOptionRequestCode)
+                    } else if (deepLink.toString().contains("recipe?recipeId=")) {
+                        val arr = deepLink.toString().split("recipeId=", limit = 2)
+                        val s = arr[1]
+
+                        val aarr = s.split("&recipeType=", limit = 2)
+                        val recipeId = aarr[0]
+                        val recip = aarr[1]
+
+                        val rr = recip.split("&mixologistId=", limit = 2)
+                        val recipeType = rr[0]
+                        val mid = rr[1]
+
+                        if (recipeType.equals("0", ignoreCase = true)) {
+                            val recipeModel = RecipeModel()
+                            recipeModel.id = recipeId.toInt()
+
+                            val intent = Intent(this, RecipeActivity::class.java)
+                            intent.putExtra("recipeId", recipeModel.id)
+                            startActivityForResult(intent, MoreOptionRequestCode)
+                        } else {
+                            val recipeModel = UserRecipeModel()
+                            recipeModel.id = recipeId.toInt()
+
+                            if (!mid.equals("0", ignoreCase = true)) {
+                                recipeModel.byMixologist = 1
+                                recipeModel.fkUserId = mid.toInt()
+
+                                val intent =
+                                    Intent(this, RecipeActivity::class.java)
+                                intent.putExtra("recipeId", recipeModel.id)
+                                intent.putExtra("isCustom", true)
+                                intent.putExtra("isMixoLogist", true)
+                                intent.putExtra("isFromHome", true)
+                                startActivityForResult(intent, MoreOptionRequestCode)
+                            } else {
+                                val intent =
+                                    Intent(this, RecipeActivity::class.java)
+                                intent.putExtra("recipeModel", recipeModel.id)
+                                intent.putExtra("isCustom", true)
+                                startActivityForResult(intent, MoreOptionRequestCode)
+                            }
+                        }
+                    }
+                }
+            }.addOnFailureListener(this) { e ->
+                // Handle failure
+            }
+    }
+
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

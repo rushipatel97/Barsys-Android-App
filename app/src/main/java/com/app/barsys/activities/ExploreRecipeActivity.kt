@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
@@ -10,6 +11,7 @@ import com.app.barsys.adapter.ExploreRecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.utils.Constants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -20,7 +22,7 @@ class ExploreRecipeActivity : BaseActivity() {
     private lateinit var back_img: ImageView
     private lateinit var likeImg: ImageView
     private lateinit var recipeListRv: RecyclerView
-
+    var playListCategoryModels: List<PlayListsTable> = arrayListOf()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_explore_recipe)
@@ -29,7 +31,7 @@ class ExploreRecipeActivity : BaseActivity() {
     }
 
     private fun setData() {
-        var playListCategoryModels: List<PlayListsTable> = arrayListOf()
+
         GlobalScope.launch(Dispatchers.Main) {
             val data = withContext(Dispatchers.IO) {
                 playListCategoryModels =
@@ -59,19 +61,26 @@ class ExploreRecipeActivity : BaseActivity() {
 
         likeImg.setOnClickListener {
             val intent = Intent(this, MyFavoritesActivity::class.java)
-            startActivity(intent)
+            startActivityForResult(intent,Constants.MoreOptionRequestCode)
         }
     }
 
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-        if (isTabSelected != null && isTabSelected != 0) {
-            val intent = Intent()
-            intent.putExtra("tab", isTabSelected)
-            setResult(RESULT_OK, intent)
-            finish()
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
+
+            setData()
+
         }
+
     }
 }

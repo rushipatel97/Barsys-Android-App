@@ -20,6 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="fitXY"
+            android:visibility="gone"
             android:src="@drawable/explore_top_filter"
             app:riv_corner_radius="19dp" />
 

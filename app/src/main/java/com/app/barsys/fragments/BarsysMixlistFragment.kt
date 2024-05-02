@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -16,6 +17,7 @@ import com.app.barsys.models.BlogPostModel
 
 class BarsysMixlistFragment : Fragment() {
     lateinit var barsysMixListRv: RecyclerView
+    lateinit var noDataFoundTv: TextView
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -34,15 +36,23 @@ class BarsysMixlistFragment : Fragment() {
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all!!
 
-        val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
-        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-        barsysMixListRv.layoutManager = layoutManager
-        barsysMixListRv.adapter = readyAdapter
-        barsysMixListRv.onFlingListener = null
+        if (playListCategoryModels.size > 0) {
+            noDataFoundTv.visibility=View.GONE
+            val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
+            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            barsysMixListRv.layoutManager = layoutManager
+            barsysMixListRv.adapter = readyAdapter
+            barsysMixListRv.onFlingListener = null
+        }else{
+            noDataFoundTv.visibility=View.VISIBLE
+        }
+
+
     }
 
     private fun init(view: View) {
         barsysMixListRv = view.findViewById(R.id.barsysMixListRv)
+        noDataFoundTv = view.findViewById(R.id.noDataFoundTv)
     }
 
 }

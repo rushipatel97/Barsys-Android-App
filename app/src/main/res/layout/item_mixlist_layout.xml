@@ -24,7 +24,7 @@
                 android:layout_gravity="center_vertical"
                 android:layout_marginTop="1dp"
                 android:layout_marginBottom="1dp"
-                android:layout_weight="0.25"
+                android:layout_weight="0.27"
                 android:scaleType="centerCrop"
                 android:src="@drawable/blog_post_img"
                 app:riv_corner_radius_bottom_left="12dp"
@@ -33,7 +33,7 @@
             <RelativeLayout
                 android:layout_width="0dp"
                 android:layout_height="100dp"
-                android:layout_weight="0.75">
+                android:layout_weight="0.73">
 
                 <LinearLayout
                     android:layout_width="match_parent"

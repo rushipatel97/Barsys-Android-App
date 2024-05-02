@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -23,6 +24,7 @@ import com.google.gson.JsonElement
 class MyMixListFragment : Fragment() {
 
     private lateinit var myMixListRv: RecyclerView
+    lateinit var noDataFoundTv: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -42,16 +44,21 @@ class MyMixListFragment : Fragment() {
     private fun setData() {
         val userPlayListsTables = AppDatabase.getDatabase(requireContext())?.userPlaylistDao()
             ?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        if (userPlayListsTables.size > 0) {
+            noDataFoundTv.visibility = View.GONE
+            val readyAdapter = MyMixListAdapter(
+                userPlayListsTables,
+                requireContext(),
+                (requireActivity() as AllMixListActivity)
+            )
+            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            myMixListRv.layoutManager = layoutManager
+            myMixListRv.adapter = readyAdapter
+            myMixListRv.onFlingListener = null
+        } else {
+            noDataFoundTv.visibility = View.VISIBLE
+        }
 
-        val readyAdapter = MyMixListAdapter(
-            userPlayListsTables,
-            requireContext(),
-            (requireActivity() as AllMixListActivity)
-        )
-        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
-        myMixListRv.layoutManager = layoutManager
-        myMixListRv.adapter = readyAdapter
-        myMixListRv.onFlingListener = null
     }
 
     fun updateAdapter() {
@@ -60,6 +67,7 @@ class MyMixListFragment : Fragment() {
 
     private fun init(view: View) {
         myMixListRv = view.findViewById(R.id.myMixListRv)
+        noDataFoundTv = view.findViewById(R.id.noDataFoundTv)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

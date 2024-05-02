@@ -1,13 +1,16 @@
 package com.app.barsys.activities
 
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.appcompat.widget.AppCompatImageView
 import com.app.barsys.R
@@ -18,11 +21,14 @@ import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.getCountryFromTimezone
+import com.app.barsys.utils.Constants.getCountryShortNameFromTimeZone
 import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
+import java.util.TimeZone
 
 class LoginActivity : BaseActivity(), ResponseInterface {
 
@@ -40,6 +46,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
     private lateinit var termsOfServiceCb: AppCompatCheckBox
     private lateinit var privacyPolicyCb: AppCompatCheckBox
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
@@ -58,6 +65,10 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         val titleTextView = findViewById<TextView>(R.id.titleTextView)
         termsOfServiceCb = findViewById(R.id.termsOfServiceCb)
         privacyPolicyCb = findViewById(R.id.privacyPolicyCb)
+
+        val country = getCountryFromTimezone(this)
+        val countryShortName = getCountryShortNameFromTimeZone(country!!)
+        Log.e("getCountry", ": " + countryShortName)
 
         signupRelativeLayout.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)

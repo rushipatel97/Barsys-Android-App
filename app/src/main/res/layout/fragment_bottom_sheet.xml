@@ -4,10 +4,10 @@
     android:layout_height="wrap_content">
 
     <ImageView
-        android:layout_width="134dp"
-        android:layout_height="5dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:layout_centerHorizontal="true"
-        android:src="@drawable/bottom_dialog_indicator" />
+        android:src="@drawable/up_arrow" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"

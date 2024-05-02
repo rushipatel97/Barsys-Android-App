@@ -11,6 +11,7 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.utils.Config
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
@@ -76,9 +77,28 @@ class AboutRecipeFragment : Fragment {
         if (glassTextView.text.trim().isEmpty()) {
             infoLayout2.visibility = View.GONE
         }
+        if (recipeModel.isCustom == 1) {
+            val garnishModels: List<UserCuratedIngredientsGarnishModel> =
+                AppDatabase.getDatabase(requireActivity())!!.userCuratedIngredientsGarnishDao()
+                    .getAllNotRequired(recipeModel.id)
+            val stringBuilder = StringBuilder()
 
-        garnishTextView.text =
-            Config.getNonRequiredGarnish(requireContext(), recipeModel.id, true)!![0]
+            for (i in garnishModels.indices) {
+                val name = AppDatabase.getDatabase(requireActivity())!!.garnishDao()!!
+                    .getNameById(garnishModels[i].fkIngredientGarnish)
+                if (i + 1 == garnishModels.size) {
+                    stringBuilder.append(name)
+                } else {
+                    stringBuilder.append(name).append("\n")
+                }
+            }
+
+            garnishTextView.text = stringBuilder.toString().trim()
+
+        } else {
+            garnishTextView.text =
+                Config.getNonRequiredGarnish(requireContext(), recipeModel.id, true)!![0]
+        }
 
         if (garnishTextView.text.trim().isEmpty()) {
             infoLayout3.visibility = View.GONE

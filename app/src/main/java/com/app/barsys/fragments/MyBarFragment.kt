@@ -13,6 +13,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.AddLiquorMixerInventoryActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
@@ -65,14 +66,16 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         mixerCountTv = view.findViewById(R.id.mixerCountTv)
 
         addLiquorLayout.setOnClickListener {
-            val intent = Intent(context, AddLiquorMixerInventoryActivity::class.java)
+            val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
             intent.putExtra("isLiquorSelect", true)
+            intent.putExtra("isFromMyBar", true)
             startActivityForResult(intent, 1111)
         }
 
         myMixerLayout.setOnClickListener {
-            val intent = Intent(context, AddLiquorMixerInventoryActivity::class.java)
+            val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
             intent.putExtra("isLiquorSelect", false)
+            intent.putExtra("isFromMyBar", true)
             startActivityForResult(intent, 1111)
         }
 
@@ -166,7 +169,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             liquorCountTv.text = "(" + userInventoryBaseModels.size.toString() + ")"
         } else {
             myLiquorSelectRv.visibility = View.GONE
-            myLiquorTextTv.text = "My Liquor Inventory"
+            myLiquorTextTv.text = "My Liquor"
             liquorCountTv.text = "(0)"
         }
 
@@ -175,7 +178,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             myMixerTextTv.text = "Add Mixer"
             mixerCountTv.text = "(" + userInventoryMixerModels.size.toString() + ")"
         } else {
-            myMixerTextTv.text = "My Mixer Inventory"
+            myMixerTextTv.text = "My Mixer"
             mixerCountTv.text = "(0)"
             myMixerSelectRv.visibility = View.GONE
         }
