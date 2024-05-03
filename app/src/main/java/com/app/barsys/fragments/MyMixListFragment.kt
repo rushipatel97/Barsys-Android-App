@@ -46,6 +46,7 @@ class MyMixListFragment : Fragment() {
             ?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
         if (userPlayListsTables.size > 0) {
             noDataFoundTv.visibility = View.GONE
+            myMixListRv.visibility = View.VISIBLE
             val readyAdapter = MyMixListAdapter(
                 userPlayListsTables,
                 requireContext(),
@@ -57,6 +58,7 @@ class MyMixListFragment : Fragment() {
             myMixListRv.onFlingListener = null
         } else {
             noDataFoundTv.visibility = View.VISIBLE
+            myMixListRv.visibility = View.GONE
         }
 
     }

@@ -134,7 +134,7 @@
                         android:layout_height="20dp"
                         android:layout_marginStart="3dp"
                         android:layout_marginTop="8.5dp"
-                        android:scaleType="fitXY"
+                        android:scaleType="centerCrop"
                         android:src="@drawable/canada_flag" />
 
                     <androidx.appcompat.widget.AppCompatImageView

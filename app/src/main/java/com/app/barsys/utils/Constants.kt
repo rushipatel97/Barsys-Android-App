@@ -20,6 +20,10 @@ import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.google.gson.JsonElement
+import com.google.gson.JsonParser
+import org.json.JSONObject
+import java.io.IOException
 import java.time.ZoneId
 import java.time.format.TextStyle
 import java.util.Locale
@@ -413,10 +417,9 @@ object Constants {
         return round(ounces)
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     fun getCountryFromTimezone(context: Context): String? {
         val timezoneId = TimeZone.getDefault().id
-        val country = TimeZone.getAvailableIDs()
+        /*val country = TimeZone.getAvailableIDs()
             .map { id -> TimeZone.getTimeZone(id) }
             .firstOrNull { tz -> tz.id == timezoneId }
             ?.toZoneId()
@@ -426,14 +429,8 @@ object Constants {
                 val countryName = region.substringAfterLast(' ')
                 // You may want to handle special cases or exceptions here
                 countryName
-            }
-        return country
-    }
-    fun getCountryShortNameFromTimeZone(timeZoneId: String): String {
-        val timeZone = TimeZone.getTimeZone(timeZoneId)
-        val countryCode = Locale("", timeZone.id.split("/")[0]).country
-        val locale = Locale("", countryCode)
-        return locale.displayCountry
+            }*/
+        return timezoneId
     }
 
     var count = 1 // Global variable to keep track of the numeric prefix count
@@ -459,6 +456,19 @@ object Constants {
         }
 
         return reconstructedSentence.toString().trim()
+    }
+
+    fun readJsonFromAssets(context: Context, fileName: String): JsonElement? {
+        val json: String?
+        try {
+            val inputStream = context.assets.open(fileName)
+            json = inputStream.bufferedReader().use { it.readText() }
+            val jsonElement = JsonParser.parseString(json)
+            return jsonElement
+        } catch (ex: IOException) {
+            ex.printStackTrace()
+            return null
+        }
     }
 
 

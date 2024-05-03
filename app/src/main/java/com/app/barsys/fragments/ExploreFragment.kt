@@ -113,61 +113,6 @@ class ExploreFragment : Fragment() {
 
     }
 
-    /*private fun setBars() {
-        layoutTitleTextSix.text = "Bars"
-        var barsList: ArrayList<BlogPostModel> = ArrayList()
-        barsList.add(
-            BlogPostModel(
-                R.drawable.bars_img_1,
-                "The Dead Rabbit",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "3"
-            )
-        )
-        barsList.add(
-            BlogPostModel(
-                R.drawable.bars_img_2,
-                "Bathtub Gin",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "3"
-            )
-        )
-        barsList.add(
-            BlogPostModel(
-                R.drawable.bars_img_3,
-                "Ciel Social Club",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "3"
-            )
-        )
-        barsList.add(
-            BlogPostModel(
-                R.drawable.bars_img_4,
-                "Casta’s Rum Bar",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "3"
-            )
-        )
-        barsList.add(
-            BlogPostModel(
-                R.drawable.bars_img_5,
-                "Morris American Bar",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "3"
-            )
-        )
-
-        val readyAdapter = BarsAdapter(barsList, requireContext())
-        recyclerViewSix.layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-        recyclerViewSix.adapter = readyAdapter
-        recyclerViewSix.onFlingListener = null
-    }*/
-
     private fun init(view: View) {
         videoViewPager = view.findViewById(R.id.imageViewPager)
         titleTextView = view.findViewById(R.id.titleTextView)

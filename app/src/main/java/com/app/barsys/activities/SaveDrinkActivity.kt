@@ -709,9 +709,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         } else {
             totalQty = mixerItemList.sumOf { it.qty }
         }
+        val decimalFormat = DecimalFormat("#.##")
+
+        var formattedQty = decimalFormat.format(totalQty)
 
         mixerItemTextTv.text =
-            totalQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
+            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
 
         val readyAdapter =
             SelectedIngredientsMixerAndGarnishAdapter(mixerItemList, this, mixer, this)
@@ -892,15 +895,22 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
     private fun resetMixerData() {
         val totalQty = mixerItemList.sumOf { it.qty }
+        val decimalFormat = DecimalFormat("#.##")
+
+        var formattedQty = decimalFormat.format(totalQty)
         mixerItemTextTv.text =
-            totalQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
+            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
+
         mixerItemCountTv.text = "(" + mixerItemList.size + ")"
     }
 
     private fun resetLiquorData() {
         val totalQty = liquorItemList.sumOf { it.qty }
+        val decimalFormat = DecimalFormat("#.##")
+
+        var formattedQty = decimalFormat.format(totalQty)
         ingredientsItemTextTv.text =
-            totalQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
+            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
         ingredientsItemCountTv.text = "(" + liquorItemList.size + ")"
     }
 

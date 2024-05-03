@@ -96,8 +96,6 @@ import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -1048,7 +1046,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
             if (isTabSelected != null && isTabSelected != 0) {
                 setTab(isTabSelected)
+                return
             }
+            val selectedItem = viewPager.currentItem
+            if (selectedItem == 4) {
+                val fragment: SearchFragment = viewPager
+                    .adapter!!
+                    .instantiateItem(viewPager, 4) as SearchFragment
+                fragment.updateSearchList()
+            }
+            Log.e("selectedItem", ": " + selectedItem)
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
             if (isTabSelected != null && isTabSelected != 0) {

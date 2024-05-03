@@ -51,10 +51,20 @@ class MixListDetailsAdapter(
             val likeUnlikeModel: LikeUnlikeModel
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0
-                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                if (allMixList.isCustom == 1) {
+                    likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+                } else {
+                    likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                }
+
             } else {
                 allMixList.likedByYou = 1
-                likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+
+                if (allMixList.isCustom == 1) {
+                    likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+                } else {
+                    likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                }
             }
 
             (mContext as BaseActivity).likeUnlike(
@@ -68,6 +78,9 @@ class MixListDetailsAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
+            if (allMixList.isCustom == 1) {
+                intent.putExtra("isCustom", true)
+            }
             (mContext as BaseActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode

@@ -86,7 +86,7 @@ class VideoCarouselAdapter(
         viewHolderMap[position] = holder
         holder.playerView.player = holder.player
         holder.playerView.useController = false
-        holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIXED_WIDTH);
+        holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
         Glide.with(mContext)
             .load(videoUrl.thumbimage) // Replace with your placeholder image resource
             .into(object : CustomTarget<Drawable>() {
@@ -177,7 +177,7 @@ class VideoCarouselAdapter(
     fun pauseVideo(position: Int) {
         val viewHolder = getViewHolderForPosition(position)
         Log.e("getVideoPosition", ": " + position)
-        if (viewHolder != null && viewHolder.player.isPlaying) {
+        if (viewHolder != null) {
             viewHolder.player.pause()
         }
     }

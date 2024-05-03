@@ -13,22 +13,27 @@ import android.widget.TextView
 import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.appcompat.widget.AppCompatImageView
+import coil.ImageLoader
+import coil.decode.SvgDecoder
+import coil.request.ImageRequest
+
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.CountryDetailsModel
+import com.app.barsys.models.CountryTimeZone
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.getCountryFromTimezone
-import com.app.barsys.utils.Constants.getCountryShortNameFromTimeZone
+import com.app.barsys.utils.Constants.readJsonFromAssets
 import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
-import java.util.TimeZone
 
 class LoginActivity : BaseActivity(), ResponseInterface {
 
@@ -66,9 +71,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         termsOfServiceCb = findViewById(R.id.termsOfServiceCb)
         privacyPolicyCb = findViewById(R.id.privacyPolicyCb)
 
-        val country = getCountryFromTimezone(this)
-        val countryShortName = getCountryShortNameFromTimeZone(country!!)
-        Log.e("getCountry", ": " + countryShortName)
+        setCountryBaseOnTimeZone()
 
         signupRelativeLayout.setOnClickListener {
             val intent = Intent(this, LoginActivity::class.java)
@@ -165,6 +168,65 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                 }
             }
         })
+    }
+
+    private fun setCountryBaseOnTimeZone() {
+        val countryTimezoneId = getCountryFromTimezone(this)
+
+        val jsonElementFlag = readJsonFromAssets(this, "country_flag.json")
+        val jsonElementCountryTime = readJsonFromAssets(this, "country_timezone.json")
+        val jsonElementCountryDialCode = readJsonFromAssets(this, "country_dial_codes.json")
+
+        val countryDetailsList = CountryDetailsModel().getAllCountryDetails(jsonElementFlag!!)
+        val countryDetailsDialCodeList =
+            CountryDetailsModel().getAllCountryDetails(jsonElementCountryDialCode!!)
+        val countryTimeZoneList =
+            CountryTimeZone().getAllCountryTimeZoneList(jsonElementCountryTime!!)
+
+        var countryCode = ""
+
+        countryTimeZoneList.forEach { country ->
+            country.timeZones?.forEach { timezoneId ->
+                if (timezoneId.equals(countryTimezoneId, ignoreCase = true)) {
+                    countryCode = country.isoAlpha2
+                    return@forEach
+                }
+            }
+        }
+
+        val countyFlag = countryDetailsList.firstOrNull {
+            it.code.lowercase().trim() == countryCode.lowercase().trim()
+        }?.flag
+
+        val countyDialCode: String? = countryDetailsDialCodeList.firstOrNull {
+            it.code.lowercase().trim() == countryCode.lowercase().trim()
+        }?.dial_code
+
+        flagImageView.loadUrl(countyFlag!!)
+
+        if (countyDialCode?.isNotEmpty() == true) {
+            codeTextView.text = countyDialCode
+        }
+
+        Log.e("getCountry", "countyDialCode: " + countyDialCode)
+    }
+
+    fun ImageView.loadUrl(url: String) {
+
+        val imageLoader = ImageLoader.Builder(this.context)
+            .componentRegistry { add(SvgDecoder(this@loadUrl.context)) }
+            .build()
+
+        val request = ImageRequest.Builder(this.context)
+            //.crossfade(true)
+            //.crossfade(500)
+            //.placeholder(R.drawable.canada_flag)
+            .error(R.drawable.canada_flag)
+            .data(url)
+            .target(this)
+            .build()
+
+        imageLoader.enqueue(request)
     }
 
     private fun openCountryPickerDialog() {

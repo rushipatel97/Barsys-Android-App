@@ -107,4 +107,7 @@ dependencies {
 
     implementation ("io.github.ShawnLin013:number-picker:2.4.13")
 
+    implementation("io.coil-kt:coil:1.2.0")
+    implementation("io.coil-kt:coil-svg:1.2.0")
+
 }

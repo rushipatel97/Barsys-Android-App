@@ -1,5 +1,7 @@
 package com.app.barsys.fragments
 
+import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -21,6 +23,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Constants
 
 class SearchFragment : Fragment() {
 
@@ -68,7 +71,7 @@ class SearchFragment : Fragment() {
         searchEditText = view.findViewById(R.id.searchEditText)
         searchIcon = view.findViewById(R.id.searchIcon)
         searchIcon.setOnClickListener {
-            if(searchEditText.text.isNotEmpty()){
+            if (searchEditText.text.isNotEmpty()) {
                 searchEditText.setText("")
             }
         }
@@ -224,5 +227,23 @@ class SearchFragment : Fragment() {
                 liquorMixerAdapter.notifyDataSetChanged()
             }
         }
+    }
+
+    fun updateSearchList() {
+        if (view1 != null) {
+            if (view1.visibility == View.VISIBLE) {
+                recipes.clear()
+                filterRecipes.clear()
+                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                    ?.getAllLimit(100) as ArrayList<RecipeModel>
+                filterRecipes.addAll(recipes)
+
+                readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
+                recyclerView.layoutManager = LinearLayoutManager(requireActivity())
+                recyclerView.adapter = readyAdapter
+                recyclerView.onFlingListener = null
+            }
+        }
+
     }
 }

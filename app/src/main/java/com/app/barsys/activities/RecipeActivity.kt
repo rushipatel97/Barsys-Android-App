@@ -266,6 +266,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 intent.putExtra("isFromEdit", false)
                 intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("isFromRecipe", true)
+                intent.putExtra("isCustom", isCustom)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
         }
