@@ -25,6 +25,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -54,6 +55,8 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var isCancelled = false
     private var pos = 0
     private lateinit var recipeModel : RecipeModel
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,13 +90,23 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         context = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
-        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+
+        if (recipeId != 0) {
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        }else{
+            mixerItemList =
+                (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList =
+                (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+
+           recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+        }
 
         if (recipeModel == null) {
             return
         }
 
-        if (!intent.getBooleanExtra("isCustom", false)) {
+        if (recipeModel.id != 0) {
             recipeModel.curatedIngredientsBaseModels =
                 AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()?.getAll(recipeModel.id) as ArrayList<CuratedIngredientsBaseModel>
             recipeModel.curatedMixersBaseModels =
@@ -258,6 +271,10 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
                 val intent = Intent(this, PouringCompleteActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
+                if (recipeModel.id == 0){
+                    intent.putExtra("liquorItemList", liquorItemList)
+                    intent.putExtra("mixerItemList", mixerItemList)
+                }
                 startActivity(intent)
                 finish()
             }

@@ -164,7 +164,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         }
     }
 
-
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

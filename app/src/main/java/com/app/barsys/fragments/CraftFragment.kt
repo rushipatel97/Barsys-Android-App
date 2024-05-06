@@ -22,7 +22,6 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
-import java.util.Locale
 
 class CraftFragment : Fragment() {
 
@@ -319,8 +318,5 @@ class CraftFragment : Fragment() {
             placeHolderLayout.visibility = View.VISIBLE
             readyToPourRv.visibility = View.GONE
         }
-
-
     }
-
 }

@@ -4,26 +4,36 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AdditionalIngredientsAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 
-class PouringAdditionalIngredientsActivity : AppCompatActivity() {
+class PouringAdditionalIngredientsActivity : BaseActivity() {
 
     private lateinit var closeImg: ImageView
     private lateinit var nextTv: TextView
     private lateinit var recipeModel : RecipeModel
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_additional_ingredients)
 
         val recipeId = intent.getIntExtra("recipeId", 0)
-        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        if (recipeId > 0) {
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        }else{
+            mixerItemList = (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList= (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+
+            recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+        }
 
         init()
     }
@@ -45,6 +55,10 @@ class PouringAdditionalIngredientsActivity : AppCompatActivity() {
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
+            if (recipeModel.id == 0){
+                intent.putExtra("liquorItemList", liquorItemList)
+                intent.putExtra("mixerItemList", mixerItemList)
+            }
             startActivity(intent)
             finish()
         }

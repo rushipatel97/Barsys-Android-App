@@ -66,6 +66,7 @@
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
                     android:contentDescription="@string/app_name"
+                    android:visibility="gone"
                     android:src="@drawable/ic_instagram_mixologist" />
 
                 <ImageView

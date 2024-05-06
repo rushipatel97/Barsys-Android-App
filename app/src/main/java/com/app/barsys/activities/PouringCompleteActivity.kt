@@ -8,6 +8,7 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 
 class PouringCompleteActivity : BaseActivity() {
@@ -15,7 +16,9 @@ class PouringCompleteActivity : BaseActivity() {
     private lateinit var closeImg: ImageView
     private lateinit var nextTv: TextView
     private lateinit var skipTv: TextView
-    private lateinit var recipeModel : RecipeModel
+    private lateinit var recipeModel: RecipeModel
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +27,17 @@ class PouringCompleteActivity : BaseActivity() {
         activity = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
-        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+
+        if (recipeId > 0) {
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        } else {
+            mixerItemList =
+                (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList =
+                (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+
+            recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+        }
 
         init()
     }
@@ -41,14 +54,14 @@ class PouringCompleteActivity : BaseActivity() {
 
         var isAdditionalIngredient = false
 
-        for (additional in recipeModel.curatedIngredientsGarnishModels){
-            if (additional.requiredExtra == 1){
+        for (additional in recipeModel.curatedIngredientsGarnishModels) {
+            if (additional.requiredExtra == 1) {
                 isAdditionalIngredient = true
                 break
             }
         }
 
-        if (!isAdditionalIngredient){
+        if (!isAdditionalIngredient) {
             nextTv.visibility = View.GONE
             skipTv.text = "Next"
         }
@@ -56,6 +69,10 @@ class PouringCompleteActivity : BaseActivity() {
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
+            if (recipeModel.id == 0) {
+                intent.putExtra("liquorItemList", liquorItemList)
+                intent.putExtra("mixerItemList", mixerItemList)
+            }
             startActivity(intent)
             finish()
         }
@@ -63,6 +80,10 @@ class PouringCompleteActivity : BaseActivity() {
         skipTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
+            if (recipeModel.id == 0) {
+                intent.putExtra("liquorItemList", liquorItemList)
+                intent.putExtra("mixerItemList", mixerItemList)
+            }
             startActivity(intent)
             finish()
         }

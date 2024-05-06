@@ -6,14 +6,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.PouringActivity
 import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.services.BluetoothService
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
@@ -94,6 +97,18 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         dialog?.setOnDismissListener {
             createFragment.bottomViewRelativeLayout.visibility = View.VISIBLE
             updateList.updateQty(liquorItemList, mixerItemList)
+        }
+
+        craftTv.setOnClickListener {
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                val intent = Intent(requireActivity(), PouringActivity::class.java)
+                intent.putExtra("liquorItemList", liquorItemList)
+                intent.putExtra("mixerItemList", mixerItemList)
+                intent.putExtra("recipeId", 0)
+                startActivity(intent)
+            }else{
+                Toast.makeText(requireContext(), "Device not connected", Toast.LENGTH_SHORT).show()
+            }
         }
 
         saveTv.setOnClickListener {

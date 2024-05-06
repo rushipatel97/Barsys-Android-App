@@ -46,6 +46,7 @@ import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LikeUnlikeModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.OryUserModel
 import com.app.barsys.models.PostRecipeModel
 import com.app.barsys.models.RecipeModel
@@ -1344,7 +1345,12 @@ open class BaseActivity : AppCompatActivity() {
             return
         }
 
-        unregisterReceiver(receiver)
+        try {
+            isRegistered = false
+            unregisterReceiver(receiver)
+        }catch (e : Exception){
+            e.printStackTrace()
+        }
     }
 
     open fun checkGPSStatus(context: Context): Boolean {
@@ -1902,5 +1908,32 @@ open class BaseActivity : AppCompatActivity() {
         intent.setType("text/plain")
         intent.putExtra(Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share Recipe"))
+    }
+
+    fun createCustomRecipeModel(mixerItemList: ArrayList<LiquorAndMixerItemModel>, liquorItemList: ArrayList<LiquorAndMixerItemModel>): RecipeModel{
+
+        val recipeModel = RecipeModel()
+
+        for (mx in mixerItemList){
+            val curatedMixersBaseModels = CuratedMixersBaseModel()
+            curatedMixersBaseModels.id = mx.id
+            curatedMixersBaseModels.name = mx.title
+            curatedMixersBaseModels.mixerQuantValue = mx.qty
+            curatedMixersBaseModels.fkIngredientMixer = mx.id
+            recipeModel.curatedMixersBaseModels.add(curatedMixersBaseModels)
+        }
+
+        for (lq in liquorItemList){
+            val curatedMixersBaseModels = CuratedIngredientsBaseModel()
+            curatedMixersBaseModels.id = lq.id
+            curatedMixersBaseModels.name = lq.title
+            curatedMixersBaseModels.baseQuantValue = lq.qty
+            curatedMixersBaseModels.fkIngredientBase = lq.id
+            recipeModel.curatedIngredientsBaseModels.add(curatedMixersBaseModels)
+        }
+
+        recipeModel.name = "Custom Recipe"
+
+        return recipeModel
     }
 }

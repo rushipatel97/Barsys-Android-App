@@ -225,6 +225,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
                 startActivity(intent)
+            }else{
+                showToast("Device not connected")
             }
         }
 

@@ -8,6 +8,7 @@ import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 
@@ -15,13 +16,22 @@ class PouringDrinkCompletedActivity : BaseActivity() {
 
     private lateinit var closeImg: ImageView
     private lateinit var recipeModel : RecipeModel
+    private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_drink_completed)
 
         val recipeId = intent.getIntExtra("recipeId", 0)
-        recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        if (recipeId > 0) {
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+        }else{
+            mixerItemList = (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList = (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+
+            recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+        }
 
         init()
     }
@@ -46,6 +56,10 @@ class PouringDrinkCompletedActivity : BaseActivity() {
             }
             val intent = Intent(this, PouringActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
+            if (recipeModel.id == 0){
+                intent.putExtra("liquorItemList", liquorItemList)
+                intent.putExtra("mixerItemList", mixerItemList)
+            }
             startActivity(intent)
             finish()
         }

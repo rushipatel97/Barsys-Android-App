@@ -4,8 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/pouring_screen_bg"
-    android:layout_marginTop="-15dp"
-    tools:context=".activities.PouringActivity">
+    android:layout_marginTop="-15dp">
 
     <ScrollView
         android:layout_width="match_parent"
