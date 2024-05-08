@@ -64,9 +64,20 @@ class PouringDrinkCompletedActivity : BaseActivity() {
             finish()
         }
 
-        customizeTv.setOnClickListener { finish() }
+        customizeTv.setOnClickListener {
+            if (BarsysApplication.drinkStarted){
+                showToast("Please lift glass to complete the previous make process.")
+                return@setOnClickListener
+            }
+            finish()
+        }
 
-        doneTv.setOnClickListener { finish() }
+        doneTv.setOnClickListener {
+            if (BarsysApplication.drinkStarted){
+                showToast("Please lift glass to complete the previous make process.")
+                return@setOnClickListener
+            }
+            finish() }
 
         closeImg.setOnClickListener { finish() }
     }

@@ -178,11 +178,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
         <activity
-            android:name=".activities.AddLiquorMixerInventoryActivity"
-            android:exported="false"
-            android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme" />
-        <activity
             android:name=".activities.SelectQuantityActivity"
             android:exported="false"
             android:screenOrientation="portrait"

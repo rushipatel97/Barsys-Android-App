@@ -1,7 +1,5 @@
 package com.app.barsys.fragments
 
-import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -23,7 +21,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Config
 
 class SearchFragment : Fragment() {
 
@@ -127,6 +125,7 @@ class SearchFragment : Fragment() {
 
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
                     ?.getAllLimit(100) as ArrayList<RecipeModel>
+                recipes = Config.getRecipes(requireActivity(), recipes) as ArrayList<RecipeModel>
                 filterRecipes.addAll(recipes)
 
                 readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
@@ -193,11 +192,9 @@ class SearchFragment : Fragment() {
     fun searchFilter(which: Int, searchTerm: String) {
         if (which == 1) {
             filterRecipes.clear()
-            for (rec in recipes) {
-                if (rec.name?.contains(searchTerm, true) == true) {
-                    filterRecipes.add(rec)
-                }
-            }
+            recipes.clear()
+            recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllSearch("%$searchTerm%", 0) as ArrayList<RecipeModel>
+            filterRecipes.addAll(recipes)
 
             if (this::readyAdapter.isInitialized) {
                 readyAdapter.notifyDataSetChanged()
