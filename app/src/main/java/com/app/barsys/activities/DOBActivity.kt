@@ -270,9 +270,10 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         if (tag.equals("updateUser", ignoreCase = true)) {
             val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
             Config.setPrefLong(Constants.userDob, userModelUpdate!!.dateOfBirth)
+            showToast("DOB is registered")
 
             val intent = Intent(this, EnterNameActivity::class.java)
-            intent.putExtra("isFromLogin", true)
+            intent.putExtra("isFromLogin", false)
             intent.putExtra("dateOfBirth", userModelUpdate!!.dateOfBirth)
             startActivity(intent)
 

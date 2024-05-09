@@ -11,12 +11,13 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.android.flexbox.FlexboxLayout
 
-class LastQuestionActivity : AppCompatActivity() {
+class LastQuestionActivity : BaseActivity() {
 
     private lateinit var optionLayout: LinearLayout
     private var selectedCategories = 0
@@ -36,7 +37,9 @@ class LastQuestionActivity : AppCompatActivity() {
                 Commons.showMessage(this, "Select atleast 3 Categories")
                 return@setOnClickListener
             }
+
             Config.setPrefBoolean(Constants.preferenceTwo, true)
+            showToast("Preferences are registered")
             val intent = Intent(this, InfoActivity::class.java)
             startActivity(intent)
            // finish()

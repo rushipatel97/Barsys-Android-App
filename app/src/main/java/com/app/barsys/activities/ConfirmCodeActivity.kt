@@ -218,6 +218,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             }
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
+            showToast("Mobile Number is registered")
         }
     }
 
@@ -231,7 +232,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         if (dateOfBirth == 0L) {
             val phoneNumber = intent.getStringExtra("phoneNumber")
             val intent = Intent(this, DOBActivity::class.java)
-            intent.putExtra("isFromLogin", isFromLogin)
+            intent.putExtra("isFromLogin", false)
             intent.putExtra("phoneNumber", phoneNumber)
             startActivity(intent)
             finish()
