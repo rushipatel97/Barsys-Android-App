@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
 
@@ -38,10 +39,18 @@ class WelcomeActivity : AppCompatActivity() {
                 val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
 
                 if (getPrefString(authToken) != "" && codeVerified) {
-                    val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
-                    startActivity(intent)
-                    finish()
-                }else {
+                    if (checkAllDataUpdated()) {
+                        val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+                        startActivity(intent)
+                        finish()
+                    } else {
+                        val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                        intent.putExtra("isFromLogin", true)
+                        startActivity(intent)
+                        finish()
+                    }
+
+                } else {
                     val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
                     intent.putExtra("isFromLogin", true)
                     startActivity(intent)
@@ -49,6 +58,27 @@ class WelcomeActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    private fun checkAllDataUpdated(): Boolean {
+        val dateOfBirth = Config.getPrefLong(Constants.userDob)
+        val userName = Config.getPrefString(Constants.userName)
+        val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
+        val preferenceTwo = Config.getPrefBoolean(Constants.preferenceTwo)
+        val preferenceThree = Config.getPrefBoolean(Constants.preferenceThree)
+
+        if (dateOfBirth == 0L) {
+            return false
+        } else if (userName!!.isEmpty()) {
+            return false
+        } else if (!preferenceOne) {
+            return false
+        } else if (!preferenceTwo) {
+            return false
+        } else if (!preferenceThree) {
+            return false
+        }
+        return true
     }
 
     override fun onDestroy() {

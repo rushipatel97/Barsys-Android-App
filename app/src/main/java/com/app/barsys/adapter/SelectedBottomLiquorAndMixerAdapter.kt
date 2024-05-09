@@ -10,6 +10,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class SelectedBottomLiquorAndMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>,
@@ -45,12 +47,17 @@ class SelectedBottomLiquorAndMixerAdapter(
     ) {
         val item = itemList.get(position)
         holder.title.text = item.title
-        holder.qtyTv.text = item.qty.toString()
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        if (!isMlSelect) {
+            holder.qtyTv.text = Constants.getOZToML(item.qty.toString())
+        } else {
+            holder.qtyTv.text = item.qty.toString()
+        }
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
                 selectedQty -= 0.5
-                holder.qtyTv.text = "%.1f".format(selectedQty)
+                holder.qtyTv.text = "%.2f".format(selectedQty)
                 updateQuantity.setQuantity(position,selectedQty)
             }
         }
@@ -58,7 +65,7 @@ class SelectedBottomLiquorAndMixerAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty <= 1000) {
                 selectedQty += 0.5
-                holder.qtyTv.text = "%.1f".format(selectedQty)
+                holder.qtyTv.text = "%.2f".format(selectedQty)
                 updateQuantity.setQuantity(position,selectedQty)
             }
         }

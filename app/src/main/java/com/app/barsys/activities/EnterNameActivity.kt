@@ -9,6 +9,8 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
 
@@ -25,11 +27,12 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
         backBtn = findViewById(R.id.back_btn)
 
         backBtn.setOnClickListener { finish() }
+        val dateOfBirth = intent.getLongExtra("dateOfBirth", 0)
 
         nextTv.setOnClickListener {
             val fullName = firstNameEt.text.toString()
             if (fullName.isNotEmpty()) {
-                val userUpdateModel = UserModelUpdate(fullName)
+                val userUpdateModel = UserModelUpdate(fullName, dateOfBirth, "")
                 updateUser(this, userUpdateModel, "updateUser")
             } else {
                 Commons.showMessage(this, "Please Enter Name")
@@ -39,9 +42,10 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals("updateUser")) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefString(Constants.userName, userModelUpdate!!.username)
             val intent = Intent(this, QuestionOneActivity::class.java)
             startActivity(intent)
-            finish()
         }
     }
 }

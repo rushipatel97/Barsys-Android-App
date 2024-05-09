@@ -8,6 +8,8 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class InfoActivity : AppCompatActivity() {
 
@@ -52,6 +54,7 @@ class InfoActivity : AppCompatActivity() {
                 }
 
                 else -> {
+                    Config.setPrefBoolean(Constants.preferenceThree, true)
                     val intent = Intent(this, HomeActivity::class.java)
                     startActivity(intent)
                     finishAffinity()

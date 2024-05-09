@@ -219,6 +219,21 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
             if (isTabSelected != null && isTabSelected != 0) {
                 val intent = Intent()
                 intent.putExtra("tab", isTabSelected)
+
+                if (isTabSelected == 2) {
+                    val fromRecipeDetails: Boolean? =
+                        data?.getBooleanExtra("fromRecipeDetails", false)
+
+                    if (fromRecipeDetails == true) {
+                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean? =
+                            data?.getBooleanExtra("isCustom", false)
+                        intent.putExtra("recipeId", recipeId)
+                        intent.putExtra("fromRecipeDetails", true)
+                        intent.putExtra("isCustom", isCustom)
+                    }
+                }
+
                 setResult(RESULT_OK, intent)
                 finish()
             }

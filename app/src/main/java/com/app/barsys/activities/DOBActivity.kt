@@ -1,5 +1,7 @@
 package com.app.barsys.activities
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
@@ -11,8 +13,12 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModel
+import com.app.barsys.models.UserModelUpdate
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
 import com.google.gson.Gson
@@ -46,6 +52,14 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         val editText8: EditTextBackEvent = findViewById(R.id.editText8)
         val continueTv: TextView = findViewById(R.id.continueTv)
 
+        editText1.isCursorVisible = false
+        editText2.isCursorVisible = false
+        editText3.isCursorVisible = false
+        editText4.isCursorVisible = false
+        editText5.isCursorVisible = false
+        editText6.isCursorVisible = false
+        editText7.isCursorVisible = false
+
 
         textWatcher(editText1, editText2, editText1)
         textWatcher(editText2, editText3, editText1)
@@ -56,7 +70,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         textWatcher(editText7, editText8, editText6)
         textWatcher(editText8, editText8, editText7)
 
-        backImageView.setOnClickListener { finish() }
+        backImageView.setOnClickListener { onBackPressed() }
 
         continueTv.setOnClickListener {
             hideKeyboard(this)
@@ -110,11 +124,17 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
             }
 
             if (!isFromLogin) {
-                val userModel = UserModel("", "", "", 0, 0)
-                userModel.dateOfBirth = finalStr
-                userModel.phone_number = intent.getStringExtra("phoneNumber")
-                val jsonString=Gson().toJson(userModel)
-                signUpCallv1(this, userModel, "signupApiCall")
+                val phoneNumber = intent.getStringExtra("phoneNumber")
+                val dateFormat = SimpleDateFormat("ddMMyyyy", Locale.getDefault())
+                val date: Date = dateFormat.parse(finalStr) ?: Date()
+                val timeInMillis: Long = date.time
+                val userUpdateModel = UserModelUpdate(phoneNumber, timeInMillis)
+                updateUser(this, userUpdateModel, "updateUser")
+                /* val userModel = UserModel("", "", "", 0, 0)
+                 userModel.dateOfBirth = finalStr
+                 userModel.phone_number = intent.getStringExtra("phoneNumber")
+                 val jsonString = Gson().toJson(userModel)
+                 signUpCallv1(this, userModel, "signupApiCall")*/
             }
         }
     }
@@ -177,10 +197,28 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         editText.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                if (count > 0) {
-                    nextEditText.requestFocus()
-                } else {
+                /* if (count > 0) {
+                     nextEditText.requestFocus()
+                 } else {
+                     previousEditText.requestFocus()
+                 }*/
+                if (s.isEmpty()) {
+                    // If text is empty, move focus to the previous EditText
                     previousEditText.requestFocus()
+                    previousEditText.setSelection(previousEditText.text!!.length)
+                } else if (s.length > 1) {
+                    if (nextEditText.text.toString() != s.toString()) {
+                        // Save the new value
+                        val newValue = s.subSequence(0, 1)
+                        val oldValue = s.get(1)
+                        // Remove the new value from the current EditText
+                        editText.setText(newValue)
+                        // Set the new value in the next EditText
+                        nextEditText.setText(oldValue.toString())
+                        nextEditText.setSelection(nextEditText.text!!.length)
+                        nextEditText.requestFocus()
+                        // Move cursor to the end of the text
+                    }
                 }
             }
 
@@ -226,8 +264,38 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals("signupApiCall", ignoreCase = true)){
-            parseLoginSignup(jsonElement, false, "")
+        /* if (tag.equals("signupApiCall", ignoreCase = true)) {
+             parseLoginSignup(jsonElement, false, "")
+         }*/
+        if (tag.equals("updateUser", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefLong(Constants.userDob, userModelUpdate!!.dateOfBirth)
+
+            val intent = Intent(this, EnterNameActivity::class.java)
+            intent.putExtra("isFromLogin", true)
+            intent.putExtra("dateOfBirth", userModelUpdate!!.dateOfBirth)
+            startActivity(intent)
+
         }
+    }
+
+    override fun onBackPressed() {
+        val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+        builder.setTitle("Alert")
+        builder.setMessage("Are you sure you want to Exit?")
+
+        builder.setPositiveButton("Yes") { dialogInterface: DialogInterface, i: Int ->
+            dialogInterface.dismiss()
+            val intent = Intent(this, LoginActivity::class.java)
+            intent.putExtra("isFromLogin", true)
+            startActivity(intent)
+            finish()
+        }
+
+        builder.setNegativeButton("No") { dialogInterface: DialogInterface, i: Int ->
+            dialogInterface.dismiss()
+        }
+
+        builder.show()
     }
 }

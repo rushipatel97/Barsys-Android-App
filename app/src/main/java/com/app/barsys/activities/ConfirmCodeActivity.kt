@@ -13,12 +13,14 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
+import com.google.gson.Gson
 import com.google.gson.JsonElement
 
 class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
@@ -56,6 +58,12 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         tryAgainBtn = findViewById(R.id.try_again_btn)
         resendCodeTv = findViewById(R.id.resendCodeTv)
         timerTv = findViewById(R.id.timerTv)
+
+        editText1.isCursorVisible = false
+        editText2.isCursorVisible = false
+        editText3.isCursorVisible = false
+        editText4.isCursorVisible = false
+
         textWatcher(editText1, editText2, editText1)
         textWatcher(editText2, editText3, editText1)
         textWatcher(editText3, editText4, editText2)
@@ -132,12 +140,32 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             }
         }
         editText.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {}
+            override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) {
+            }
+
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
-                if (s.length == 1) {
-                    nextEditText.requestFocus()
-                } else {
+                /* if (s.length == 1) {
+                     nextEditText.requestFocus()
+                 } else {
+                     previousEditText.requestFocus()
+                 }*/
+                if (s.isEmpty()) {
+                    // If text is empty, move focus to the previous EditText
                     previousEditText.requestFocus()
+                    previousEditText.setSelection(previousEditText.text!!.length)
+                } else if (s.length > 1) {
+                    if (nextEditText.text.toString() != s.toString()) {
+                        // Save the new value
+                        val newValue = s.subSequence(0, 1)
+                        val oldValue = s.get(1)
+                        // Remove the new value from the current EditText
+                        editText.setText(newValue)
+                        // Set the new value in the next EditText
+                        nextEditText.setText(oldValue.toString())
+                        nextEditText.setSelection(nextEditText.text!!.length)
+                        nextEditText.requestFocus()
+                        // Move cursor to the end of the text
+                    }
                 }
             }
 
@@ -161,22 +189,76 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                 if (isFromLogin) {
                     Config.setPrefBoolean(Constants.codeVerified, true)
 
-                    val intent = Intent(this, HomeActivity::class.java)
-                    startActivity(intent)
-                    finishAffinity()
+                    if (checkAllDataUpdated()) {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        startActivity(intent)
+                        finishAffinity()
+                    }
+
+                    /*  val intent = Intent(this, HomeActivity::class.java)
+                      startActivity(intent)
+                      finishAffinity()*/
                 } else {
                     val phoneNumber = intent.getStringExtra("phoneNumber")
+                    val userModel = UserModel("", "", "", 0, 0)
+                    userModel.phone_number = phoneNumber
+                    val jsonString = Gson().toJson(userModel)
+                    signUpCallv1(this, userModel, "signupApiCall")
+                    /* val phoneNumber = intent.getStringExtra("phoneNumber")
 
-                    val intent = Intent(this, DOBActivity::class.java)
-                    intent.putExtra("isFromLogin", isFromLogin)
-                    intent.putExtra("phoneNumber", phoneNumber)
-                    startActivity(intent)
-                    finish()
+                     val intent = Intent(this, DOBActivity::class.java)
+                     intent.putExtra("isFromLogin", isFromLogin)
+                     intent.putExtra("phoneNumber", phoneNumber)
+                     startActivity(intent)
+                     finish()*/
                     //finishAffinity()
                 }
             } else {
                 showToast("Please enter valid otp");
             }
+        } else if (tag.equals("signupApiCall", ignoreCase = true)) {
+            parseLoginSignup(jsonElement, false, "")
         }
+    }
+
+    private fun checkAllDataUpdated(): Boolean {
+        val dateOfBirth = Config.getPrefLong(Constants.userDob)
+        val userName = Config.getPrefString(Constants.userName)
+        val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
+        val preferenceTwo = Config.getPrefBoolean(Constants.preferenceTwo)
+        val preferenceThree = Config.getPrefBoolean(Constants.preferenceThree)
+
+        if (dateOfBirth == 0L) {
+            val phoneNumber = intent.getStringExtra("phoneNumber")
+            val intent = Intent(this, DOBActivity::class.java)
+            intent.putExtra("isFromLogin", isFromLogin)
+            intent.putExtra("phoneNumber", phoneNumber)
+            startActivity(intent)
+            finish()
+            return false
+        } else if (userName!!.isEmpty()) {
+            val intent = Intent(this, EnterNameActivity::class.java)
+            intent.putExtra("isFromLogin", true)
+            intent.putExtra("dateOfBirth", dateOfBirth)
+            startActivity(intent)
+            finish()
+            return false
+        } else if (!preferenceOne) {
+            val intent = Intent(this, QuestionOneActivity::class.java)
+            startActivity(intent)
+            finish()
+            return false
+        } else if (!preferenceTwo) {
+            val intent = Intent(this, LastQuestionActivity::class.java)
+            startActivity(intent)
+            finish()
+            return false
+        } else if (!preferenceThree) {
+            val intent = Intent(this, InfoActivity::class.java)
+            startActivity(intent)
+            finish()
+            return false
+        }
+        return true
     }
 }

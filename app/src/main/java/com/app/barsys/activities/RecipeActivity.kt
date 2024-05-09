@@ -161,11 +161,18 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         customizeImageView.setOnClickListener {
 
-            val intent = Intent(this, SaveDrinkActivity::class.java)
+            /* val intent = Intent(this, SaveDrinkActivity::class.java)
+             intent.putExtra("recipeId", recipeModel.id)
+             intent.putExtra("fromRecipeDetails", true)
+             intent.putExtra("isCustom", isCustom)
+             startActivityForResult(intent, Constants.MoreOptionRequestCode)*/
+            val intent = Intent()
+            intent.putExtra("tab", 2)
             intent.putExtra("recipeId", recipeModel.id)
             intent.putExtra("fromRecipeDetails", true)
             intent.putExtra("isCustom", isCustom)
-            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            setResult(RESULT_OK, intent)
+            finish()
         }
 
         shareImageView.setOnClickListener {
@@ -225,7 +232,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
                 startActivity(intent)
-            }else{
+            } else {
                 showToast("Device not connected")
             }
         }

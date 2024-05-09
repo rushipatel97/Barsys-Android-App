@@ -34,8 +34,9 @@ class UserModelUpdate : Parcelable {
         this.dateOfBirth = dateOfBirth
     }
 
-    constructor(username: String?) {
+    constructor(username: String?, dateOfBirth: Long, temp: String) {
         this.username = username
+        this.dateOfBirth = dateOfBirth
     }
 
 
@@ -154,6 +155,7 @@ class UserModelUpdate : Parcelable {
         override fun newArray(size: Int): Array<UserModelUpdate?> {
             return arrayOfNulls(size)
         }
+
         fun getUser(jsonElement: JsonElement): UserModelUpdate? {
             if (jsonElement is JsonObject) {
                 val jsonObject = jsonElement.getAsJsonObject()

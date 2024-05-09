@@ -28,6 +28,9 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private lateinit var updateList: UpdateList
+    private var isFromRecipeDetails: Boolean = false
+    private var recipeId: Int = 0
+    private var isCustom = false
 
     constructor()
 
@@ -36,6 +39,29 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
             liquorItemList: ArrayList<LiquorAndMixerItemModel>,
             mixerItemList: ArrayList<LiquorAndMixerItemModel>
         )
+    }
+
+    constructor(
+        createFragment: CreateFragment,
+        bothSelectedItemList: ArrayList<LiquorAndMixerItemModel>,
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+        mixerItemList: ArrayList<LiquorAndMixerItemModel>,
+        updateList: UpdateList,
+        isFromRecipeDetails: Boolean,
+        recipeId: Int,
+        isCustom: Boolean
+    ) {
+        this.bothSelectedItemList.clear()
+        this.liquorItemList.clear()
+        this.mixerItemList.clear()
+        this.createFragment = createFragment
+        this.bothSelectedItemList = bothSelectedItemList
+        this.mixerItemList = mixerItemList
+        this.liquorItemList = liquorItemList
+        this.updateList = updateList
+        this.isFromRecipeDetails = isFromRecipeDetails
+        this.recipeId = recipeId
+        this.isCustom = isCustom
     }
 
     constructor(
@@ -53,6 +79,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         this.mixerItemList = mixerItemList
         this.liquorItemList = liquorItemList
         this.updateList = updateList
+        this.isFromRecipeDetails = false
     }
 
     private lateinit var bottomSheetRv: RecyclerView
@@ -106,7 +133,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 intent.putExtra("mixerItemList", mixerItemList)
                 intent.putExtra("recipeId", 0)
                 startActivity(intent)
-            }else{
+            } else {
                 Toast.makeText(requireContext(), "Device not connected", Toast.LENGTH_SHORT).show()
             }
         }
@@ -117,6 +144,11 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
+                if (isFromRecipeDetails) {
+                    intent.putExtra("fromRecipeDetails", true)
+                    intent.putExtra("isCustom", isCustom)
+                    intent.putExtra("recipeId", recipeId)
+                }
                 requireActivity().startActivityForResult(intent, 111)
             } else {
                 Commons.showMessage(context, "Please Select Item")
@@ -130,10 +162,21 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     }
 
     override fun setQuantity(position: Int, qty: Double) {
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         bothSelectedItemList[position].qty = qty
         liquorItemList.filter { it.id == bothSelectedItemList[position].id }
-            .map { it.qty = bothSelectedItemList[position].qty }
+            .map {
+                it.qty =
+                    if (isMlSelect) bothSelectedItemList[position].qty else Constants.getMLFromOz(
+                        bothSelectedItemList[position].qty
+                    )
+            }
         mixerItemList.filter { it.id == bothSelectedItemList[position].id }
-            .map { it.qty = bothSelectedItemList[position].qty }
+            .map {
+                it.qty =
+                    if (isMlSelect) bothSelectedItemList[position].qty else Constants.getMLFromOz(
+                        bothSelectedItemList[position].qty
+                    )
+            }
     }
 }

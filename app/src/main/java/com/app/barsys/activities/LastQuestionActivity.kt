@@ -12,6 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import com.app.barsys.R
 import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.google.android.flexbox.FlexboxLayout
 
 class LastQuestionActivity : AppCompatActivity() {
@@ -34,9 +36,10 @@ class LastQuestionActivity : AppCompatActivity() {
                 Commons.showMessage(this, "Select atleast 3 Categories")
                 return@setOnClickListener
             }
+            Config.setPrefBoolean(Constants.preferenceTwo, true)
             val intent = Intent(this, InfoActivity::class.java)
             startActivity(intent)
-            finish()
+           // finish()
         }
 
         val flexboxLayout: FlexboxLayout = findViewById(R.id.flexboxLayout)

@@ -44,13 +44,16 @@ class ReadyToPourAdapter(
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
         var readyToPour = readyToPourList[position]!!
 
-        Glide.with(mContext).load(readyToPour.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.readyToPourIv)
+        Glide.with(mContext).load(readyToPour.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.readyToPourIv)
         holder.readyToPourTitleTv.text = readyToPour.name
         holder.infoTv.text = Html.fromHtml(readyToPour.description)
 
-        val count =
-            (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)
+        /* val count =
+             (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)*/
 
+        val count = holder.infoTv.text.split(",").size
         holder.countTv.text = "(" + count + ")"
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)
 

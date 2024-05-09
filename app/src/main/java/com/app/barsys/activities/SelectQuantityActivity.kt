@@ -68,15 +68,16 @@ class SelectQuantityActivity : BaseActivity() {
         } else {
             numberPicker.visibility = View.GONE
             swipeLayout.visibility = View.VISIBLE
+            isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
+            if (isMlSelect) {
+                setMlUi()
+            } else {
+                setOzUi()
+            }
         }
 
-        isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
-        if (isMlSelect) {
-            setMlUi()
-        } else {
-            setOzUi()
-        }
 
         itemNameTv.text = item.title
 
@@ -136,13 +137,15 @@ class SelectQuantityActivity : BaseActivity() {
 
             var quantity = 0.0
 
-            if (isMlSelect != Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
-                if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
-                    quantity =
-                        Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
-                } else {
-                    quantity = Constants.getOZToML((enterQtyEdt.text.toString().trim())).toDouble()
-                }
+            if (!isMlSelect /*!= Config.getPrefBooleanDefTrue(Constants.isMlSelect)*/) {
+                /* if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
+                     quantity =
+                         Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
+                 } else {
+                     quantity = Constants.getOZToML((enterQtyEdt.text.toString().trim())).toDouble()
+                 }*/
+                quantity =
+                    Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
 
             } else {
                 quantity = (enterQtyEdt.text.toString().trim()).toDouble()

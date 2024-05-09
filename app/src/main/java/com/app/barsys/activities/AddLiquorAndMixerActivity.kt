@@ -245,18 +245,16 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             } else {
                 filterItemList!!.sortBy {
                     when {
-                        it.title.equals(
-                            search,
-                            ignoreCase = true
-                        ) -> -1
-                        else -> 1
+                        it.title!!.startsWith(search, ignoreCase = true) -> -1 // Search term appears at the beginning
+                        it.title!!.contains(search, ignoreCase = true) -> 0 // Search term appears anywhere
+                        else -> 1 // Search term doesn't appear
                     }
                 }
-                filterItemList!!.sortWith(
+                /*filterItemList!!.sortWith(
                     compareBy(
                         { !it.title.equals(search, ignoreCase = true) },
                         { it.title })
-                )
+                )*/
             }
             var currentHeaderChar = '0'
 

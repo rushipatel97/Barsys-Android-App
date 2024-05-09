@@ -10,19 +10,18 @@
         android:layout_marginTop="10dp">
 
         <com.makeramen.roundedimageview.RoundedImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@color/bottom_sheet_bg"
+            android:scaleType="fitXY"
+            app:riv_corner_radius="19dp" />
+
+        <com.makeramen.roundedimageview.RoundedImageView
             android:id="@+id/readyToPourIv"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
             app:riv_corner_radius="20dp" />
-
-        <com.makeramen.roundedimageview.RoundedImageView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="fitXY"
-            android:visibility="gone"
-            android:src="@drawable/explore_top_filter"
-            app:riv_corner_radius="19dp" />
 
         <ImageView
             android:id="@+id/likeIv"
@@ -31,8 +30,8 @@
             android:layout_alignParentEnd="true"
             android:layout_marginTop="15dp"
             android:layout_marginEnd="15dp"
-            android:src="@drawable/heart_ready_to_pour"
-            android:contentDescription="@string/app_name" />
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/heart_ready_to_pour" />
 
         <TextView
             android:id="@+id/readyToPourTitleTv"
@@ -64,8 +63,8 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/countTv"
                 android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@+id/countTv"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:lineSpacingExtra="-3dp"
                 android:textColor="@color/white"

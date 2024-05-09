@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
@@ -82,14 +83,21 @@ class MyDrinkDetailsAdapter(
         holder.moreOptionIv.setOnClickListener {
             val customDialog = MoreOptionMixListCustomDialog(mContext, holder.moreOptionIv, true)
             customDialog.setEditClickListener {
-                val intent = Intent(mContext, SaveDrinkActivity::class.java)
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                intent.putExtra("recipeId", allMixList.id)
+                intent.putExtra("fromRecipeDetails", true)
+                intent.putExtra("isCustom", true)
+                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK, intent)
+                (mContext as BaseActivity).finish()
+                /*val intent = Intent(mContext, SaveDrinkActivity::class.java)
                 intent.putExtra("recipeId", allMixList.id)
                 intent.putExtra("isCustom", true)
                 intent.putExtra("fromRecipeDetails", true)
                 (mContext as BaseActivity).startActivityForResult(
                     intent,
                     Constants.MoreOptionRequestCode
-                )
+                )*/
             }
             customDialog.setDeleteClickListener {
                 val builder = AlertDialog.Builder(mContext, R.style.CustomAlertDialogStyle)

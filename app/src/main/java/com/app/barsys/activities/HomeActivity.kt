@@ -1095,6 +1095,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
             if (isTabSelected != null && isTabSelected != 0) {
                 setTab(isTabSelected)
+                if (isTabSelected == 2) {
+                    checkFromRecipeDetails(data)
+                }
                 return
             }
             val selectedItem = viewPager.currentItem
@@ -1109,9 +1112,31 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
             if (isTabSelected != null && isTabSelected != 0) {
                 setTab(isTabSelected)
+                if (isTabSelected == 2) {
+                    checkFromRecipeDetails(data)
+                }
+
             }
         }
         Log.e("requestCode", ": " + requestCode)
+    }
+
+    private fun checkFromRecipeDetails(data: Intent) {
+
+        val fromRecipeDetails: Boolean? =
+            data?.getBooleanExtra("fromRecipeDetails", false)
+
+        if (fromRecipeDetails == true) {
+            val fragment: CreateFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 1) as CreateFragment
+            val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+            val isCustom: Boolean? =
+                data?.getBooleanExtra("isCustom", false)
+            fragment.addRecipeData(recipeId!!, isCustom!!)
+        }
+
+
     }
 
     override fun onProgress(progress: Int, text: String) {

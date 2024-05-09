@@ -93,7 +93,7 @@
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="number"
-                    android:maxLength="1"
+                    android:maxLength="2"
                     android:textColor="@color/white"
                     android:textSize="22sp" />
 
@@ -108,7 +108,7 @@
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="number"
-                    android:maxLength="1"
+                    android:maxLength="2"
                     android:textColor="@color/white"
                     android:textSize="22sp" />
 
@@ -123,7 +123,7 @@
                     android:imeOptions="actionNext"
                     android:importantForAutofill="no"
                     android:inputType="number"
-                    android:maxLength="1"
+                    android:maxLength="2"
                     android:textColor="@color/white"
                     android:textSize="22sp" />
 

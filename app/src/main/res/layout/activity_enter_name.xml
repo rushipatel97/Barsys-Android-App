@@ -96,19 +96,20 @@
                 android:backgroundTint="@color/white"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:letterSpacing="0.01"
-                android:singleLine="true"
                 android:maxLines="1"
                 android:paddingBottom="20dp"
+                android:singleLine="true"
                 android:textColor="@color/white"
                 android:textColorHint="@color/white"
                 android:textSize="16dp" />
 
             <View
-                android:layout_marginHorizontal="17dp"
-                android:layout_alignBottom="@+id/firstNameEt"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/white" />
+                android:layout_alignBottom="@+id/firstNameEt"
+                android:layout_marginHorizontal="17dp"
+                android:background="@color/white"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/next_tv"

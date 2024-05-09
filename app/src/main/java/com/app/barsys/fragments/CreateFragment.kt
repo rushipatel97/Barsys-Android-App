@@ -3,6 +3,7 @@ package com.app.barsys.fragments
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,10 +18,16 @@ import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
+import com.bumptech.glide.Glide
 
 class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     CustomBottomSheetDialogFragment.UpdateList {
@@ -43,6 +50,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
     private lateinit var likeImg: ImageView
+    private var recipeId = 0
+    var isMlSelect = true
+    var isFromRecipeDetails = false
+    var isCustom = false
+    var isSelectedMl = true
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -58,10 +70,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     }
 
     private fun setLiquorData() {
+        isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (liquorItemList.size > 0) {
             singleItemSelectRv.visibility = View.VISIBLE
-            liquorAdapter = SelectedLiquorAndMixerAdapter(liquorItemList, requireActivity(), this)
             itemCountTv.text = "(" + liquorItemList.size + ")"
+            liquorAdapter = SelectedLiquorAndMixerAdapter(liquorItemList, requireActivity(), this)
             singleItemSelectRv.layoutManager =
                 LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
             singleItemSelectRv.adapter = liquorAdapter
@@ -69,15 +82,27 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         } else {
             itemCountTv.text = "(" + liquorItemList.size + ")"
             singleItemSelectRv.visibility = View.GONE
+            resetData()
+        }
+
+    }
+
+    private fun resetData() {
+        if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+            recipeId = 0
+            isFromRecipeDetails = false
+            isCustom = false
         }
 
     }
 
     private fun setMixerData() {
+        isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (mixerItemList.size > 0) {
             singleItemSelectRv.visibility = View.VISIBLE
-            mixerAdapter = SelectedLiquorAndMixerAdapter(mixerItemList, requireActivity(), this)
             itemCountTv.text = "(" + mixerItemList.size + ")"
+            mixerAdapter = SelectedLiquorAndMixerAdapter(mixerItemList, requireActivity(), this)
+
             singleItemSelectRv.layoutManager =
                 LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
             singleItemSelectRv.adapter = mixerAdapter
@@ -85,6 +110,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         } else {
             itemCountTv.text = "(" + mixerItemList.size + ")"
             singleItemSelectRv.visibility = View.GONE
+            resetData()
         }
 
     }
@@ -104,6 +130,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
 
         itemTotalQtyTextTv.text =
             (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) "ml" else "oz")
+
+        isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        isSelectedMl = isMlSelect
+        isFromRecipeDetails = false
 
         liqourButtonTv.setOnClickListener {
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
@@ -148,14 +178,29 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 bothSelectedItemList.addAll(mixerItemList)
                 bottomViewRelativeLayout.visibility = View.GONE
                 bottomSheetFragment?.dismissAllowingStateLoss()
-                bottomSheetFragment =
-                    CustomBottomSheetDialogFragment(
-                        this,
-                        bothSelectedItemList,
-                        liquorItemList,
-                        mixerItemList,
-                        this
-                    )
+                if (isFromRecipeDetails) {
+                    bottomSheetFragment =
+                        CustomBottomSheetDialogFragment(
+                            this,
+                            bothSelectedItemList,
+                            liquorItemList,
+                            mixerItemList,
+                            this,
+                            isFromRecipeDetails,
+                            recipeId,
+                            isCustom
+                        )
+                } else {
+                    bottomSheetFragment =
+                        CustomBottomSheetDialogFragment(
+                            this,
+                            bothSelectedItemList,
+                            liquorItemList,
+                            mixerItemList,
+                            this
+                        )
+                }
+
                 bottomSheetFragment!!.show(requireFragmentManager(), bottomSheetFragment!!.tag)
 
                 return@setOnTouchListener true
@@ -223,6 +268,14 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         }
         itemTotalQtyTextTv.text =
             (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) "ml" else "oz")
+
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
+        if (isSelectedMl != isMlSelect) {
+            isSelectedMl = isMlSelect
+            liqourButtonTv.performClick()
+        }
+
     }
 
     override fun setQuantity(position: Int, qty: Double, isRemoved: Boolean) {
@@ -234,12 +287,26 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
             if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
                 bottomViewRelativeLayout.visibility = View.GONE
+                setLiquorData()
+                setMixerData()
             }
         } else {
             if (isLiquorSelect) {
-                liquorItemList[position].qty = qty
+                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                if (!isMlSelect) {
+                    liquorItemList[position].qty = Constants.getMLFromOz(qty)
+                } else {
+                    liquorItemList[position].qty = qty
+                }
+
             } else {
-                mixerItemList[position].qty = qty
+                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                if (!isMlSelect) {
+                    mixerItemList[position].qty = Constants.getMLFromOz(qty)
+                } else {
+                    mixerItemList[position].qty = qty
+                }
+
             }
         }
 
@@ -279,5 +346,123 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
             adapter.notifyDataSetChanged()
         }
+    }
+
+    fun addRecipeData(recipeId: Int, isCustom: Boolean) {
+        isFromRecipeDetails = true
+        this.recipeId = recipeId
+        this.isCustom = isCustom
+        if (isCustom) {
+            var recipeModel = RecipeModel()
+
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+            val userCuratedMixersBaseModels =
+                AppDatabase.getDatabase(requireContext())?.userCuratedMixerBaseDao()
+                    ?.getAll(recipeId)
+
+            for (mixer in userCuratedMixersBaseModels!!) {
+                val curatedMixer = CuratedMixersBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+                curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer
+                curatedMixer.fkNewIngredientMixer = mixer.fkNewIngredientMixer
+                curatedMixer.name = mixer.name
+                mixers.add(curatedMixer)
+            }
+            recipeModel.curatedMixersBaseModels = mixers
+
+            val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+            val userCuratedIngredientsBaseModel =
+                AppDatabase.getDatabase(requireContext())?.userCuratedIngredientsBaseDao()
+                    ?.getAll(recipeId)
+
+            for (mixer in userCuratedIngredientsBaseModel!!) {
+                val curatedMixer = CuratedIngredientsBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                curatedMixer.fkIngredientBase = mixer.fkIngredientBase!!
+                curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase!!
+                curatedMixer.name = mixer.name
+                bases.add(curatedMixer)
+            }
+            recipeModel.curatedIngredientsBaseModels = bases
+
+            setRecipeModelData(recipeModel)
+        } else {
+            var recipeModel =
+                AppDatabase.getDatabase(requireContext())?.recipeDao()?.getFromId(recipeId)
+            if (recipeModel != null) {
+                recipeModel = Config.getRecipe(requireContext(), recipeModel)
+                recipeModel.curatedIngredientsGarnishModels =
+                    AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
+                        ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
+
+                setRecipeModelData(recipeModel)
+
+            }
+        }
+
+    }
+
+    private fun setRecipeModelData(recipeModel: RecipeModel) {
+
+        liquorItemList.clear()
+        mixerItemList.clear()
+
+        for (rM in recipeModel.curatedIngredientsBaseModels) {
+            liquorItemList.add(
+                LiquorAndMixerItemModel(
+                    rM.name,
+                    "",
+                    false,
+                    "",
+                    rM.baseQuantValue,
+                    rM.fkIngredientBase,
+                    0,
+                    0
+                )
+            )
+        }
+        /* for (rM in recipeModel.curatedIngredientsGarnishModels) {
+             val name = AppDatabase.getDatabase(requireContext())?.garnishDao()
+                 ?.getNameById(rM.fkIngredientGarnish)
+             val garnishData = LiquorAndMixerItemModel(
+                 name, "", false, "",
+                 rM.garnishQuantValue, rM.fkIngredientGarnish,
+                 0,
+                 rM.requiredExtra
+             )
+             if (rM.requiredExtra == 1) {
+                 additionalIngredientsItemList.add(garnishData)
+             } else {
+                 garnishItemList.add(garnishData)
+             }
+         }*/
+        for (rM in recipeModel.curatedMixersBaseModels) {
+            mixerItemList.add(
+                LiquorAndMixerItemModel(
+                    rM.name,
+                    "",
+                    false,
+                    "",
+                    rM.mixerQuantValue,
+                    rM.fkIngredientMixer,
+                    0,
+                    0
+                )
+            )
+        }
+
+        liqourButtonTv.performClick()
+
+        if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+            bottomViewRelativeLayout.visibility = View.GONE
+        } else {
+            bottomViewRelativeLayout.visibility = View.VISIBLE
+        }
+
     }
 }

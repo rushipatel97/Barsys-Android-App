@@ -10,6 +10,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class SelectedLiquorAndMixerAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
@@ -18,7 +20,7 @@ class SelectedLiquorAndMixerAdapter(
 ) :
     RecyclerView.Adapter<SelectedLiquorAndMixerAdapter.SelectedLiquorAndMixerViewHolder>() {
     interface UpdateQuantity {
-        fun setQuantity(position: Int, qty: Double, isRemoved:Boolean)
+        fun setQuantity(position: Int, qty: Double, isRemoved: Boolean)
     }
 
     inner class SelectedLiquorAndMixerViewHolder(itemView: View) :
@@ -46,7 +48,13 @@ class SelectedLiquorAndMixerAdapter(
     ) {
         val item = itemList.get(position)
         holder.title.text = item.title
-        holder.qtyTv.text = item.qty.toString()
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        if (!isMlSelect) {
+            holder.qtyTv.text = Constants.getOZToML(item.qty.toString())
+        } else {
+            holder.qtyTv.text = item.qty.toString()
+        }
+
         holder.cancelImg.setOnClickListener {
             itemList.removeAt(position)
             updateQuantity.setQuantity(position, 0.0, true)
@@ -56,16 +64,16 @@ class SelectedLiquorAndMixerAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
                 selectedQty -= 0.5
-                holder.qtyTv.text = "%.1f".format(selectedQty)
-                updateQuantity.setQuantity(position,selectedQty,false)
+                holder.qtyTv.text = "%.2f".format(selectedQty)
+                updateQuantity.setQuantity(position, selectedQty, false)
             }
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty <= 1000) {
                 selectedQty += 0.5
-                holder.qtyTv.text = "%.1f".format(selectedQty)
-                updateQuantity.setQuantity(position,selectedQty,false)
+                holder.qtyTv.text = "%.2f".format(selectedQty)
+                updateQuantity.setQuantity(position, selectedQty, false)
             }
         }
     }

@@ -1762,11 +1762,16 @@ open class BaseActivity : AppCompatActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                        val intent = Intent(this, EnterNameActivity::class.java)
+                        val intent = Intent(this, DOBActivity::class.java)
+                        intent.putExtra("isFromLogin", isFromLogin)
+                        intent.putExtra("phoneNumber", phone_number)
+                        startActivity(intent)
+                        finish()
+                       /* val intent = Intent(this, EnterNameActivity::class.java)
                         intent.putExtra("isFromLogin", true)
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         startActivity(intent)
-                        finish()
+                        finish()*/
                     }
                     //}
                 }

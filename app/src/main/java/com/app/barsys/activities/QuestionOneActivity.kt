@@ -9,6 +9,8 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class QuestionOneActivity : AppCompatActivity() {
     lateinit var que_1: LinearLayout
@@ -65,9 +67,10 @@ class QuestionOneActivity : AppCompatActivity() {
         nextTv.setOnClickListener {
             if (!isFromConfirmCode) {
                 if (isSelectAnyOption) {
+                    Config.setPrefBoolean(Constants.preferenceOne, true)
                     val intent = Intent(this, LastQuestionActivity::class.java)
                     startActivity(intent)
-                    finish()
+                    //finish()
                 } else {
                     alterDialog.visibility = View.VISIBLE
                     bottomLayout.visibility = View.GONE
