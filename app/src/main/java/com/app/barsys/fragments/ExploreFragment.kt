@@ -242,7 +242,7 @@ class ExploreFragment : Fragment() {
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = MixologistAdapter(mixologistModels, requireContext(),true)
+        val readyAdapter = MixologistAdapter(mixologistModels, requireContext(), true)
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewFour.layoutManager = layoutManager
@@ -319,7 +319,11 @@ class ExploreFragment : Fragment() {
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter =
-            CrowdFavoriteAdapter(Config.getRecipes(requireActivity(), crwodFav), requireContext(),true)
+            CrowdFavoriteAdapter(
+                Config.getRecipes(requireActivity(), crwodFav),
+                requireContext(),
+                true
+            )
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewTwo.layoutManager = layoutManager
@@ -452,4 +456,9 @@ class ExploreFragment : Fragment() {
             )
         }
     }
+
+    fun updateCrowdFavorites() {
+        setCrowdFavorites()
+    }
+
 }

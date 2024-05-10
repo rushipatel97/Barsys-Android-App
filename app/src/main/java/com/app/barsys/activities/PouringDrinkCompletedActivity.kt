@@ -15,7 +15,7 @@ import com.app.barsys.utils.Config
 class PouringDrinkCompletedActivity : BaseActivity() {
 
     private lateinit var closeImg: ImageView
-    private lateinit var recipeModel : RecipeModel
+    private lateinit var recipeModel: RecipeModel
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
@@ -26,9 +26,11 @@ class PouringDrinkCompletedActivity : BaseActivity() {
         val recipeId = intent.getIntExtra("recipeId", 0)
         if (recipeId > 0) {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-        }else{
-            mixerItemList = (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
-            liquorItemList = (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+        } else {
+            mixerItemList =
+                (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList =
+                (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
 
             recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
         }
@@ -38,11 +40,11 @@ class PouringDrinkCompletedActivity : BaseActivity() {
 
     private fun init() {
         closeImg = findViewById(R.id.close_img)
-        val cocktailsName : TextView = findViewById(R.id.cocktails_name_tv)
-        val ingredient_tv : TextView = findViewById(R.id.ingredient_tv)
-        val makeAgainTv : TextView = findViewById(R.id.make_again_tv)
-        val customizeTv : TextView = findViewById(R.id.customize_tv)
-        val doneTv : TextView = findViewById(R.id.done_tv)
+        val cocktailsName: TextView = findViewById(R.id.cocktails_name_tv)
+        val ingredient_tv: TextView = findViewById(R.id.ingredient_tv)
+        val makeAgainTv: TextView = findViewById(R.id.make_again_tv)
+        val customizeTv: TextView = findViewById(R.id.customize_tv)
+        val doneTv: TextView = findViewById(R.id.done_tv)
 
         cocktailsName.text = recipeModel.name
 
@@ -50,13 +52,13 @@ class PouringDrinkCompletedActivity : BaseActivity() {
 
         makeAgainTv.setOnClickListener {
 
-            if (BarsysApplication.drinkStarted){
+            if (BarsysApplication.drinkStarted) {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
             val intent = Intent(this, PouringActivity::class.java)
             intent.putExtra("recipeId", recipeModel.id)
-            if (recipeModel.id == 0){
+            if (recipeModel.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
@@ -65,7 +67,7 @@ class PouringDrinkCompletedActivity : BaseActivity() {
         }
 
         customizeTv.setOnClickListener {
-            if (BarsysApplication.drinkStarted){
+            if (BarsysApplication.drinkStarted) {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
@@ -73,12 +75,19 @@ class PouringDrinkCompletedActivity : BaseActivity() {
         }
 
         doneTv.setOnClickListener {
-            if (BarsysApplication.drinkStarted){
+            if (BarsysApplication.drinkStarted) {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
-            finish() }
+            finish()
+        }
 
-        closeImg.setOnClickListener { finish() }
+        closeImg.setOnClickListener {
+            if (BarsysApplication.drinkStarted) {
+                showToast("Please lift glass to complete the previous make process.")
+                return@setOnClickListener
+            }
+            finish()
+        }
     }
 }

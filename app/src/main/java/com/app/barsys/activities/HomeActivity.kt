@@ -14,6 +14,7 @@ import android.view.View
 import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -70,7 +71,6 @@ import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.dismissCustomProgress
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
@@ -119,6 +119,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var tabTextView4: TextView
     private lateinit var tabTextView5: TextView
     private lateinit var deviceInfoTv: TextView
+    private lateinit var systemResetTv: TextView
     private lateinit var deviceTv: TextView
     private lateinit var deviceLayout: RelativeLayout
     private lateinit var settingsLayout: RelativeLayout
@@ -134,6 +135,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var drawerLayout: DrawerLayout
     private lateinit var userNameTv: TextView
     private lateinit var profileImg: RoundedImageView
+    private lateinit var progressLayout: RelativeLayout
+    private lateinit var progressBar: ProgressBar
+    var searchableDeviceDialog: Dialog? = null
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -152,12 +157,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setTab(3)
                 getFirebaseResult()
             } else {
-                if (!isDestroyed) {
-                    fileProgressDialog = Config.customProgressBar(this)
-                }
-
                 isFromOpen = true
                 versionCount = 18
+                if (!isDestroyed) {
+                    //fileProgressDialog = Config.customProgressBar(this)
+                    progressLayout.visibility = View.VISIBLE
+                }
 
                 getExploreVideos(this, GetExploreVideos)
                 getBlogs(this, GetBlogs)
@@ -195,6 +200,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val myBarView: View = findViewById(R.id.myBarView)
         val moreView: View = findViewById(R.id.moreView)
         bottomView = findViewById(R.id.bottomView)
+        progressLayout = findViewById(R.id.progressLayout)
+        progressBar = findViewById(R.id.progressBar)
 
         homeView.setOnClickListener {
             setTab(1)
@@ -244,7 +251,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val helpTv = findViewById<TextView>(R.id.helpTv)
         val privacyTv = findViewById<TextView>(R.id.privacyTv)
         val settingsTv = findViewById<TextView>(R.id.settingsTv)
-        var systemResetTv = findViewById<TextView>(R.id.systemResetTv)
+        systemResetTv = findViewById<TextView>(R.id.systemResetTv)
         val helpDetailsLayout = findViewById<RelativeLayout>(R.id.helpDetailsLayout)
         val helpLayout = findViewById<RelativeLayout>(R.id.help_layout)
         val settingsDetailsLayout = findViewById<RelativeLayout>(R.id.settingsDetailsLayout)
@@ -420,18 +427,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 systemResetTv.visibility = View.VISIBLE
             } else {
                 deviceInfoTv.visibility = View.GONE
-                deviceIcon.visibility = View.GONE
+                //deviceIcon.visibility = View.GONE
                 systemResetTv.visibility = View.GONE
-                bluetoothIv.imageTintList =
-                    ColorStateList.valueOf(resources.getColor(R.color.white))
-                deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
-                rightArrowDevice.imageTintList =
-                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                /* bluetoothIv.imageTintList =
+                     ColorStateList.valueOf(resources.getColor(R.color.white))*/
+                // deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                /*rightArrowDevice.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))*/
                 rightArrowDevice.rotation = 0f
-                deviceTv.setTextColor(resources.getColor(R.color.white))
+                // deviceTv.setTextColor(resources.getColor(R.color.white))
 
-                drawerLayout.closeDrawer(GravityCompat.END)
-                openDialog()
+                if (mBindedService != null && mBindedService!!.btConnect) {
+
+                } else {
+                    drawerLayout.closeDrawer(GravityCompat.END)
+                    openDialog()
+                }
+
             }
         }
 
@@ -557,6 +569,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             setOnResume()
             bluetoothClick()
+            openDialog2(HashMap())
         }
 
         dialog.show()
@@ -583,35 +596,52 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.show()
     }
 
-    fun openDialog2(hashMap: HashMap<String, BLEdevice>) {
-        val dialog = Dialog(this, R.style.CustomDialogStyle)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(true)
-        dialog.setContentView(R.layout.dialog_device_listing)
-
-        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
-        val backImageView = dialog.findViewById<ImageView>(R.id.backImageView)
-        val recyclerView = dialog.findViewById<RecyclerView>(R.id.recyclerView)
-
-        val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
-        for (key in hashMap.keys) {
-            list.add(hashMap[key]!!)
+    fun dismissSearchDialog() {
+        if (searchableDeviceDialog != null && searchableDeviceDialog!!.isShowing) {
+            searchableDeviceDialog!!.dismiss()
         }
-        val adapter = AvailableMachineAdapter(list, mBindedService, activity, null)
-        adapter.dialog = dialog
-        recyclerView.layoutManager = LinearLayoutManager(this)
-        recyclerView.adapter = adapter
+    }
+
+
+    fun openDialog2(hashMap: HashMap<String, BLEdevice>) {
+        if (searchableDeviceDialog != null && searchableDeviceDialog!!.isShowing) {
+            searchableDeviceDialog!!.dismiss()
+        }
+        searchableDeviceDialog = Dialog(this, R.style.CustomDialogStyle)
+        searchableDeviceDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        searchableDeviceDialog!!.setCancelable(true)
+        searchableDeviceDialog!!.setContentView(R.layout.dialog_device_listing)
+
+        val closeImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.closeImageView)
+        val backImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.backImageView)
+        val recyclerView = searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
+        val lookingDeviceTv = searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
+        if (hashMap.isEmpty()) {
+            lookingDeviceTv.visibility = View.VISIBLE
+            recyclerView.visibility = View.GONE
+            backImageView.visibility = View.GONE
+        } else {
+            val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
+            for (key in hashMap.keys) {
+                list.add(hashMap[key]!!)
+            }
+            val adapter = AvailableMachineAdapter(list, mBindedService, activity, null)
+            adapter.dialog = searchableDeviceDialog
+            recyclerView.layoutManager = LinearLayoutManager(this)
+            recyclerView.adapter = adapter
+        }
+
 
         backImageView.setOnClickListener {
-            dialog.dismiss()
+            searchableDeviceDialog!!.dismiss()
             openDialog()
         }
 
         closeImageView.setOnClickListener {
-            dialog.dismiss()
+            searchableDeviceDialog!!.dismiss()
         }
 
-        dialog.show()
+        searchableDeviceDialog!!.show()
     }
 
     private fun setViewPager() {
@@ -949,17 +979,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     private fun incrementApiCall() {
         apiCount += 1
+        val progress = (apiCount.toDouble() / versionCount.toDouble() * 100).toInt()
+
+        Handler(Looper.getMainLooper()).post {
+            progressBar.progress = progress
+        }
         if (isFromOpen && apiCount == versionCount) {
             isFromOpen = false
             if (!isDestroyed) {
                 setViewPager()
                 setTab(3)
             }
-            if (fileProgressDialog != null) {
-                dismissCustomProgress(fileProgressDialog, this@HomeActivity)
-                Handler(Looper.getMainLooper()).postDelayed({
-                    fileProgressDialog = null
-                }, 100)
+            if (progressLayout.visibility == View.VISIBLE) {
+                /* dismissCustomProgress(fileProgressDialog, this@HomeActivity)
+                 Handler(Looper.getMainLooper()).postDelayed({
+                     fileProgressDialog = null
+                 }, 100)*/
+                progressLayout.visibility = View.GONE
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
                     myProgressDialog!!.dismiss()
@@ -977,7 +1013,37 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val imageString = getPrefString(Constants.userDisplayImage)
         Glide.with(this).load(imageString)
             .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+        setDeviceUi()
         // ExploreFragment().pauseVideo()
+    }
+
+    private fun setDeviceUi() {
+        if (/*deviceInfoTv.visibility == View.GONE &&*/ mBindedService != null && mBindedService!!.btConnect) {
+            bluetoothIv.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.like_color))
+            deviceIcon.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.like_color))
+            rightArrowDevice.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.like_color))
+            //  rightArrowDevice.rotation = 90f
+            deviceTv.setTextColor(resources.getColor(R.color.like_color))
+            deviceIcon.visibility = View.VISIBLE
+            /* deviceInfoTv.visibility = View.VISIBLE
+             deviceIcon.visibility = View.VISIBLE
+             systemResetTv.visibility = View.VISIBLE*/
+        } else {
+            deviceInfoTv.visibility = View.GONE
+            deviceIcon.visibility = View.GONE
+            systemResetTv.visibility = View.GONE
+            bluetoothIv.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+            rightArrowDevice.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            rightArrowDevice.rotation = 0f
+            deviceTv.setTextColor(resources.getColor(R.color.white))
+
+        }
     }
 
     override fun onDrawerClosed(drawerView: View) {
@@ -1101,12 +1167,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 return
             }
             val selectedItem = viewPager.currentItem
-            if (selectedItem == 4) {
-                val fragment: SearchFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 4) as SearchFragment
-                fragment.updateSearchList()
-            }
+
+            val fragment: SearchFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 4) as SearchFragment
+            fragment.updateSearchList()
+
+            val fragment2: ExploreFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 2) as ExploreFragment
+            fragment2.updateCrowdFavorites()
+
             Log.e("selectedItem", ": " + selectedItem)
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)

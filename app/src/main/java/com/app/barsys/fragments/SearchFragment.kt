@@ -122,6 +122,8 @@ class SearchFragment : Fragment() {
             1 -> {
                 view1.visibility = View.VISIBLE
                 textView1.setTextColor(resources.getColor(R.color.like_color))
+                recipes.clear()
+                filterRecipes.clear()
 
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
                     ?.getAllLimit(100) as ArrayList<RecipeModel>

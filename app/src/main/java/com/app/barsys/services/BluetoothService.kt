@@ -61,11 +61,11 @@ class BluetoothService : Service() {
 
     private fun initData() {
         if (activity != null) {
-            Toast.makeText(
+            /*Toast.makeText(
                 activity,
                 "Searching for Barsys Coaster",
                 Toast.LENGTH_SHORT
-            ).show()
+            ).show()*/
             if (bleManager != null) {
                 bleManager!!.disconnect().enqueue()
             }
@@ -89,8 +89,8 @@ class BluetoothService : Service() {
                 startForeground(2, builder.build())
             }
             if (mBindedService != null) {
-                mBindedService!!.myProgressDialog =
-                    MyProgressDialog.show(activity, "", "")
+               /* mBindedService!!.myProgressDialog =
+                    MyProgressDialog.show(activity, "", "")*/
                 Handler(Looper.getMainLooper()).postDelayed({
                     val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                     mBindedService!!.scanLeDeviceNew(

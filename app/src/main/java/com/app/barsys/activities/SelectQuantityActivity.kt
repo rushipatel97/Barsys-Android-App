@@ -144,8 +144,12 @@ class SelectQuantityActivity : BaseActivity() {
                  } else {
                      quantity = Constants.getOZToML((enterQtyEdt.text.toString().trim())).toDouble()
                  }*/
-                quantity =
-                    Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
+                quantity = Constants.getMLFromRoundUp(
+                    Constants.getMLFromOz(
+                        (enterQtyEdt.text.toString().trim()).toDouble()
+                    )
+                )
+
 
             } else {
                 quantity = (enterQtyEdt.text.toString().trim()).toDouble()
@@ -161,10 +165,26 @@ class SelectQuantityActivity : BaseActivity() {
         }
 
         mlTv.setOnClickListener {
+            if (!isMlSelect) {
+                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                    val quantity =
+                        Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
+                    enterQtyEdt.setText(Constants.getMLFromRoundUp(quantity).toString())
+                }
+
+            }
             setMlUi()
         }
 
         ozTv.setOnClickListener {
+            if (isMlSelect) {
+                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                    val quantity =
+                        Constants.getOZToML((enterQtyEdt.text.toString().trim()))
+                    enterQtyEdt.setText(quantity.toString())
+                }
+
+            }
             setOzUi()
         }
         moreIv.setOnClickListener {

@@ -27,8 +27,8 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_centerVertical="true"
-                    android:src="@drawable/back_btn_2"
-                    android:contentDescription="@string/app_name" />
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/back_btn_2" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -47,57 +47,71 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_alignParentEnd="true"
-                    android:src="@drawable/close_img"
-                    android:contentDescription="@string/app_name" />
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/close_img" />
             </RelativeLayout>
 
-                <LinearLayout
-                    android:id="@+id/barsysCoasterLayout"
+            <LinearLayout
+                android:id="@+id/barsysCoasterLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/titleLayout"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="30dp"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="75dp"
+                    android:layout_height="75dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/coaster_img" />
+
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="30dp"
-                    android:layout_centerHorizontal="true"
-                    android:layout_below="@+id/titleLayout"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="75dp"
-                        android:layout_height="75dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/coaster_img"
-                        android:contentDescription="@string/app_name" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/sf_pro_display_regular"
-                        android:text="Barsys Coaster"
-                        android:textColor="@color/white"
-                        android:textSize="16dp" />
-                </LinearLayout>
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:gravity="center"
+                    android:text="Barsys Coaster"
+                    android:textColor="@color/white"
+                    android:textSize="16dp" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/availableDevicesTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
+                android:layout_below="@+id/barsysCoasterLayout"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
                 android:text="Available Devices"
-                android:layout_marginStart="20dp"
-                android:layout_below="@+id/barsysCoasterLayout"
+                android:textColor="@color/white"
+                android:textSize="15dp" />
+
+            <TextView
+                android:id="@+id/lookingDeviceTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/availableDevicesTextView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="45dp"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
+                android:visibility="gone"
+                android:text="Looking for nearby devices."
                 android:textColor="@color/white"
                 android:textSize="15dp" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_below="@+id/availableDevicesTextView"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginVertical="10dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"/>
+                android:layout_marginVertical="10dp" />
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
 

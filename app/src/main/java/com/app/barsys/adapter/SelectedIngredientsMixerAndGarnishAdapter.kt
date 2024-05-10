@@ -31,6 +31,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         val cancelImg: ImageView = itemView.findViewById(R.id.cancelImg)
         val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
         val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
+        val optionLayout: RelativeLayout = itemView.findViewById(R.id.optionLayout)
     }
 
     override fun onCreateViewHolder(
@@ -51,6 +52,13 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         holder.title.text = item.title
         var qty = item.qty.toString()
         holder.qtyTv.text = qty
+
+        if (selectedType == 2) {
+            holder.optionLayout.visibility = View.GONE
+        } else {
+            holder.optionLayout.visibility = View.VISIBLE
+        }
+
         holder.cancelImg.setOnClickListener {
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
         }

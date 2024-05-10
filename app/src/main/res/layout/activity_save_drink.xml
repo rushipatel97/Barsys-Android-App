@@ -431,6 +431,7 @@
                     android:layout_toLeftOf="@id/garnishItemCountTv"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text=""
+                    android:visibility="gone"
                     android:textColor="@color/text_color_dark_grey"
                     android:textSize="14dp" />
 

@@ -59,15 +59,15 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         resendCodeTv = findViewById(R.id.resendCodeTv)
         timerTv = findViewById(R.id.timerTv)
 
-        editText1.isCursorVisible = false
+        /*editText1.isCursorVisible = false
         editText2.isCursorVisible = false
         editText3.isCursorVisible = false
-        editText4.isCursorVisible = false
+        editText4.isCursorVisible = false*/
 
-        textWatcher(editText1, editText2, editText1)
-        textWatcher(editText2, editText3, editText1)
-        textWatcher(editText3, editText4, editText2)
-        textWatcher(editText4, editText4, editText3)
+        textWatcher(editText1, editText2, editText1, editText1, editText1)
+        textWatcher(editText2, editText3, editText1, editText1, editText1)
+        textWatcher(editText3, editText4, editText2, editText1, editText1)
+        textWatcher(editText4, editText4, editText3, editText2, editText1)
 
         enableTimer()
 
@@ -127,7 +127,9 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private fun textWatcher(
         editText: EditTextBackEvent,
         nextEditText: EditTextBackEvent,
-        previousEditText: EditTextBackEvent
+        previousEditText: EditTextBackEvent,
+        nextPreviousEditText: EditTextBackEvent,
+        preNextPreviousEditText: EditTextBackEvent,
     ) {
         editText.setOnEditTextImeBackListener(this)
         editText.setOnFocusChangeListener { _, hasFocus ->
@@ -153,6 +155,14 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                     // If text is empty, move focus to the previous EditText
                     previousEditText.requestFocus()
                     previousEditText.setSelection(previousEditText.text!!.length)
+                    if (previousEditText.text!!.isEmpty()) {
+                        nextPreviousEditText.requestFocus()
+                        nextPreviousEditText.setSelection(nextPreviousEditText.text!!.length)
+                        if(nextPreviousEditText.text!!.isEmpty()){
+                            preNextPreviousEditText.requestFocus()
+                            preNextPreviousEditText.setSelection(preNextPreviousEditText.text!!.length)
+                        }
+                    }
                 } else if (s.length > 1) {
                     if (nextEditText.text.toString() != s.toString()) {
                         // Save the new value

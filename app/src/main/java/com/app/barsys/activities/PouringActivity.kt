@@ -7,8 +7,10 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.LinearInterpolator
@@ -53,11 +55,12 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private val sendIds = java.util.ArrayList<Int>()
     private val basesMixers = java.util.ArrayList<Boolean>()
     private var isCancelled = false
+    private var isWaitingForGlass = true
     private var pos = 0
-    private lateinit var recipeModel : RecipeModel
+    private lateinit var recipeModel: RecipeModel
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
-
+    private var countDownTimer: CountDownTimer? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
@@ -82,10 +85,12 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         closeImg.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.isCancellDrink = true
                 mBindedService!!.sendMessage("202")
             }
 
-            finish() }
+            //  finish()
+        }
 
         context = this
 
@@ -93,13 +98,13 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         if (recipeId != 0) {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-        }else{
+        } else {
             mixerItemList =
                 (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
             liquorItemList =
                 (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
 
-           recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+            recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
         }
 
         if (recipeModel == null) {
@@ -108,9 +113,11 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         if (recipeModel.id != 0) {
             recipeModel.curatedIngredientsBaseModels =
-                AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()?.getAll(recipeModel.id) as ArrayList<CuratedIngredientsBaseModel>
+                AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()
+                    ?.getAll(recipeModel.id) as ArrayList<CuratedIngredientsBaseModel>
             recipeModel.curatedMixersBaseModels =
-                AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()?.getAll(recipeModel.id) as ArrayList<CuratedMixersBaseModel>
+                AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()
+                    ?.getAll(recipeModel.id) as ArrayList<CuratedMixersBaseModel>
         }
 
         if (recipeModel.curatedIngredientsBaseModels != null) {
@@ -165,6 +172,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
             runOnUiThread {
                 if (mBindedService != null && mBindedService!!.isCancellDrink) {
                     mBindedService!!.isCancellDrink = false
+                    showDrinkCancelled()
                     Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
@@ -198,14 +206,18 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     fun setReadData(message: String) {
         if (message.contains("217,405") || message.equals("219,405", ignoreCase = true)) {
             //waiting for glass
+            isWaitingForGlass = true
             runOnUiThread { showPlaceGlass() }
+            Log.e("checkGlass", "waiting glass: " + message)
         } else if (message.equals("217,401", ignoreCase = true) || message.equals(
                 "219,401",
                 ignoreCase = true
             )
         ) {
             //glass placed
+            isWaitingForGlass = false
             runOnUiThread { showfullLayout() }
+            Log.e("checkGlass", "placed: " + message)
         } else if (message.equals("218,$pos,405", ignoreCase = true)) {
             // First ingredient can be poured
             runOnUiThread {
@@ -271,26 +283,37 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
                 val intent = Intent(this, PouringCompleteActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
-                if (recipeModel.id == 0){
+                if (recipeModel.id == 0) {
                     intent.putExtra("liquorItemList", liquorItemList)
                     intent.putExtra("mixerItemList", mixerItemList)
                 }
                 startActivity(intent)
                 finish()
             }
+            Log.e("checkGlass", "glass can be removed: " + message)
         } else if (message.equals("202,401", ignoreCase = true)) {
             runOnUiThread {
                 if (mBindedService != null && mBindedService!!.isCancellDrink) {
                     mBindedService!!.isCancellDrink = false
+                    if (!isWaitingForGlass) {
+                        showDrinkCancelled()
+                    } else {
+                        finish()
+                    }
+
                     Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
+                    /*Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
+                    finish()*/
+                    showDrinkCancelled()
+                    Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
                 }
                 isCancelled = true
-                finish()
             }
+            Log.e("checkGlass", "no msg: " + message)
         } else if (message.equals("221,401", ignoreCase = true)) {
             //glass removed
+            Log.e("checkGlass", "glass removed: " + message)
             setResult(RESULT_OK)
             finish()
         }
@@ -373,7 +396,33 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         return stringBuilder.toString()
     }
 
-    private fun showPlaceGlass(){
+    private fun startCountdown() {
+        countDownTimer = object : CountDownTimer(60000, 1000) {
+
+            override fun onTick(millisUntilFinished: Long) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                } else {
+                    showToast("Device Disconnected")
+                    setResult(RESULT_OK)
+                    finish()
+                }
+            }
+
+            override fun onFinish() {
+                // Countdown finished
+                // Check your condition here
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    startCountdown()
+                } else {
+                    showToast("Device Disconnected")
+                    setResult(RESULT_OK)
+                    finish()
+                }
+            }
+        }.start()
+    }
+
+    private fun showPlaceGlass() {
         ingredientNameTextView.visibility = View.VISIBLE
         cocktailsNameTv.visibility = View.VISIBLE
         ingredientNameTextView.text = "Place Glass"
@@ -382,6 +431,22 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         qtyTv.visibility = View.GONE
         infoTv.visibility = View.GONE
         progressLayout.visibility = View.GONE
+    }
+
+    private fun showDrinkCancelled() {
+        ingredientNameTextView.visibility = View.VISIBLE
+        cocktailsNameTv.visibility = View.VISIBLE
+        cocktailsNameTv.text = "Drink Cancelled"
+        ingredientNameTextView.text = "Remove glass to close the screens"
+
+        addTv.visibility = View.GONE
+        qtyTv.visibility = View.GONE
+        infoTv.visibility = View.GONE
+        progressLayout.visibility = View.GONE
+        closeImg.visibility = View.GONE
+
+        startCountdown()
+
     }
 
     private fun showfullLayout() {
@@ -398,5 +463,13 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     }
 
     override fun onProgress(progress: Int, text: String) {
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (countDownTimer != null) {
+            countDownTimer!!.cancel()
+        }
+
     }
 }

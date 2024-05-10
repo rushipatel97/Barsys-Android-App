@@ -166,6 +166,9 @@ public class BLservice implements DataListener {
                                 activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
 
                                 activity.runOnUiThread(() -> {
+                                    if (activity instanceof HomeActivity){
+                                        ((HomeActivity)activity).dismissSearchDialog();
+                                    }
                                     dismissProgressDialog();
                                     Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                                 });
@@ -176,6 +179,9 @@ public class BLservice implements DataListener {
                     activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
 
                     activity.runOnUiThread(() -> {
+                        if (activity instanceof HomeActivity){
+                            ((HomeActivity)activity).dismissSearchDialog();
+                        }
                         dismissProgressDialog();
                         Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                     });
