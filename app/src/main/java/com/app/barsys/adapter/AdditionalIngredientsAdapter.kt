@@ -8,8 +8,10 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.utils.Commons
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -34,8 +36,17 @@ class AdditionalIngredientsAdapter(
 
     override fun onBindViewHolder(holder: BarsViewHolder, position: Int) {
         val garnish = garnishModel[position]
-        holder.nameTextView.text = garnish.name
-        holder.valueTextView.text = garnish.garnishQuantMetric.toString() + " " + garnish.garnishQuantMetricName
+        val name: String = AppDatabase.getDatabase(mContext)!!.garnishDao()!!
+            .getNameById(garnish.fkIngredientGarnish)
+        holder.nameTextView.text = name
+        if (garnish.garnishQuantMetricName == null) {
+            holder.valueTextView.text =
+                garnish.garnishQuantValue.toString() + " " + if (Commons.pickerValue.size > garnish.garnishQuantMetric) Commons.pickerValue[garnish.garnishQuantMetric] else "Piece(s)"
+        } else {
+            holder.valueTextView.text =
+                garnish.garnishQuantValue.toString() + " " + garnish.garnishQuantMetricName.toString()
+        }
+      //  holder.valueTextView.text = garnish.garnishQuantMetric.toString() + " " + garnish.garnishQuantMetricName
     }
 
     override fun getItemCount(): Int {

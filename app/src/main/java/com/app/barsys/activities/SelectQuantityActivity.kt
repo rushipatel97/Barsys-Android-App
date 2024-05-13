@@ -85,26 +85,41 @@ class SelectQuantityActivity : BaseActivity() {
             finish()
         }
         addQtyIv.setOnClickListener {
-            var qty = 0
+            var qty = 0.0
             if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                qty = enterQtyEdt.text.toString().toInt()
+                qty = enterQtyEdt.text.toString().toDouble()
             }
 
             if (isMlSelect && qty < 270) {
-                qty += 1
+                qty += 5.0
             } else if (!isMlSelect && qty < 34) {
-                qty += 1
+                qty += 0.5
             }
 
             enterQtyEdt.setText(qty.toString())
+            enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
 
         }
         removeQtyIv.setOnClickListener {
             if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                var qty = enterQtyEdt.text.toString().toInt()
+                var qty = enterQtyEdt.text.toString().toDouble()
                 if (qty > 0) {
-                    qty--
+                    if (isMlSelect) {
+                        if (qty >= 5) {
+                            qty -= 5
+                        } else {
+                            qty = 0.0
+                        }
+                    } else {
+                        if (qty >= 0.5) {
+                            qty -= 0.5
+                        } else {
+                            qty = 0.0
+                        }
+
+                    }
                     enterQtyEdt.setText(qty.toString())
+                    enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
             }
         }

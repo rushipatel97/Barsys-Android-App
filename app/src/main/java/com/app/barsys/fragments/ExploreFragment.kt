@@ -33,6 +33,7 @@ import com.app.barsys.adapter.ExploreRecipeAdapter
 import com.app.barsys.adapter.MixologistAdapter
 import com.app.barsys.adapter.ProductsAdapter
 import com.app.barsys.adapter.VideoCarouselAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
@@ -156,7 +157,10 @@ class ExploreFragment : Fragment() {
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
-            startActivity(intent)
+            (requireContext() as BaseActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
 
         profileImg.setOnClickListener {

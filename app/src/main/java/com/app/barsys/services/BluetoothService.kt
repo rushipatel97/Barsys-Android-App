@@ -18,6 +18,7 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import com.app.barsys.BuildConfig
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.baseclass.BaseActivity.Companion.activity
 import com.app.barsys.bluetooth.BLservice
@@ -66,6 +67,11 @@ class BluetoothService : Service() {
                 "Searching for Barsys Coaster",
                 Toast.LENGTH_SHORT
             ).show()*/
+
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).openDialog2(HashMap())
+            }
+
             if (bleManager != null) {
                 bleManager!!.disconnect().enqueue()
             }
@@ -89,8 +95,8 @@ class BluetoothService : Service() {
                 startForeground(2, builder.build())
             }
             if (mBindedService != null) {
-               /* mBindedService!!.myProgressDialog =
-                    MyProgressDialog.show(activity, "", "")*/
+                /* mBindedService!!.myProgressDialog =
+                     MyProgressDialog.show(activity, "", "")*/
                 Handler(Looper.getMainLooper()).postDelayed({
                     val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                     mBindedService!!.scanLeDeviceNew(
@@ -125,7 +131,7 @@ class BluetoothService : Service() {
     override fun onDestroy() {
         serviceRunning = false
         connected = false
-        if(bleManager  != null) {
+        if (bleManager != null) {
             bleManager!!.close()
         }
         (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).cancelAll()

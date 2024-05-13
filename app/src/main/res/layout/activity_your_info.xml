@@ -116,15 +116,16 @@
                 android:letterSpacing="0.01"
                 android:text="John Doe"
                 android:textColor="@color/white"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <RelativeLayout
                 android:id="@+id/firstNameLayout"
                 android:layout_width="match_parent"
-                android:visibility="gone"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/userNameTv"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10dp"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/textView2"
@@ -173,9 +174,9 @@
                 android:id="@+id/lastNameLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="visible"
                 android:layout_below="@id/firstNameLayout"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10dp"
+                android:visibility="visible">
 
                 <TextView
                     android:id="@+id/lastNameTv"

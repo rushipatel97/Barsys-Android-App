@@ -10,14 +10,16 @@ import com.app.barsys.R
 import com.app.barsys.adapter.AdditionalIngredientsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Constants
 
 class PouringAdditionalIngredientsActivity : BaseActivity() {
 
     private lateinit var closeImg: ImageView
     private lateinit var nextTv: TextView
-    private lateinit var recipeModel : RecipeModel
+    private var recipeModel: RecipeModel? = null
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
@@ -27,10 +29,20 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
 
         val recipeId = intent.getIntExtra("recipeId", 0)
         if (recipeId > 0) {
-            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-        }else{
-            mixerItemList = (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
-            liquorItemList= (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+            if (recipeModel != null) {
+                recipeModel!!.curatedIngredientsGarnishModels =
+                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                        ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            }else {
+                recipeModel = Constants.setCustomRecipeData(this, recipeId)
+            }
+
+        } else {
+            mixerItemList =
+                (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            liquorItemList =
+                (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
 
             recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
         }
@@ -44,9 +56,10 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
         val cocktailsName: TextView = findViewById(R.id.cocktails_name_tv)
         val recyclerView: RecyclerView = findViewById(R.id.recyclerView)
 
-        cocktailsName.text = recipeModel.name
+        cocktailsName.text = recipeModel!!.name
 
-        val readyAdapter = AdditionalIngredientsAdapter(recipeModel.curatedIngredientsGarnishModels, this)
+        val readyAdapter =
+            AdditionalIngredientsAdapter(recipeModel!!.curatedIngredientsGarnishModels, this)
         recyclerView.layoutManager = LinearLayoutManager(this)
         recyclerView.adapter = readyAdapter
 
@@ -54,12 +67,12 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
 
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
-            intent.putExtra("recipeId", recipeModel.id)
-            if (recipeModel.id == 0){
+            intent.putExtra("recipeId", recipeModel!!.id)
+            if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
             finish()
         }
     }

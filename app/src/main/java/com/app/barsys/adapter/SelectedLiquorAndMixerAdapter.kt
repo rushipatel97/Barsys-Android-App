@@ -63,18 +63,36 @@ class SelectedLiquorAndMixerAdapter(
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
-                selectedQty -= 0.5
-                holder.qtyTv.text = "%.2f".format(selectedQty)
+                if (isMlSelect) {
+                    if (selectedQty >= 5) {
+                        selectedQty -= 5
+                    } else {
+                        selectedQty = 0.0
+                    }
+                } else {
+                    if (selectedQty >= 0.5) {
+                        selectedQty -= 0.5
+                    } else {
+                        selectedQty = 0.0
+                    }
+
+                }
+
+                holder.qtyTv.text = "%.1f".format(selectedQty)
                 updateQuantity.setQuantity(position, selectedQty, false)
             }
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
-            if (selectedQty <= 1000) {
+            if (isMlSelect && selectedQty < 270) {
+                selectedQty += 5.0
+            } else if (!isMlSelect && selectedQty < 34) {
                 selectedQty += 0.5
-                holder.qtyTv.text = "%.2f".format(selectedQty)
-                updateQuantity.setQuantity(position, selectedQty, false)
             }
+
+            holder.qtyTv.text = "%.1f".format(selectedQty)
+            updateQuantity.setQuantity(position, selectedQty, false)
+
         }
     }
 

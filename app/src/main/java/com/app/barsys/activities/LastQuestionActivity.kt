@@ -40,8 +40,9 @@ class LastQuestionActivity : BaseActivity() {
 
             Config.setPrefBoolean(Constants.preferenceTwo, true)
             showToast("Preferences are registered")
-            val intent = Intent(this, InfoActivity::class.java)
+            val intent = Intent(this, HomeActivity::class.java)
             startActivity(intent)
+            finishAffinity()
            // finish()
         }
 

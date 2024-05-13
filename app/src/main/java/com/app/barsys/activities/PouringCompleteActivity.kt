@@ -8,15 +8,17 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Constants
 
 class PouringCompleteActivity : BaseActivity() {
 
     private lateinit var closeImg: ImageView
     private lateinit var nextTv: TextView
     private lateinit var skipTv: TextView
-    private lateinit var recipeModel: RecipeModel
+    private var recipeModel: RecipeModel? = null
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
 
@@ -29,7 +31,16 @@ class PouringCompleteActivity : BaseActivity() {
         val recipeId = intent.getIntExtra("recipeId", 0)
 
         if (recipeId > 0) {
-            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+
+            if (recipeModel != null) {
+                recipeModel!!.curatedIngredientsGarnishModels =
+                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                        ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            } else {
+                recipeModel = Constants.setCustomRecipeData(this, recipeId)
+            }
+
         } else {
             mixerItemList =
                 (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
@@ -48,13 +59,13 @@ class PouringCompleteActivity : BaseActivity() {
         skipTv = findViewById(R.id.skip_tv)
         val cocktailsName: TextView = findViewById(R.id.cocktails_name_tv)
 
-        cocktailsName.text = recipeModel.name
+        cocktailsName.text = recipeModel!!.name
 
         closeImg.setOnClickListener { finish() }
 
         var isAdditionalIngredient = false
 
-        for (additional in recipeModel.curatedIngredientsGarnishModels) {
+        for (additional in recipeModel!!.curatedIngredientsGarnishModels) {
             if (additional.requiredExtra == 1) {
                 isAdditionalIngredient = true
                 break
@@ -68,23 +79,25 @@ class PouringCompleteActivity : BaseActivity() {
 
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
-            intent.putExtra("recipeId", recipeModel.id)
-            if (recipeModel.id == 0) {
+            intent.putExtra("recipeId", recipeModel!!.id)
+            if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            setResult(RESULT_OK)
             finish()
         }
 
         skipTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
-            intent.putExtra("recipeId", recipeModel.id)
-            if (recipeModel.id == 0) {
+            intent.putExtra("recipeId", recipeModel!!.id)
+            if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivity(intent)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            setResult(RESULT_OK)
             finish()
         }
     }

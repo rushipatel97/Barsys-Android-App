@@ -26,6 +26,7 @@ import com.app.barsys.application.BarsysApplication.Companion.message
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
@@ -34,6 +35,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Constants
 
 class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
@@ -57,7 +59,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var isCancelled = false
     private var isWaitingForGlass = true
     private var pos = 0
-    private lateinit var recipeModel: RecipeModel
+    private var recipeModel: RecipeModel? = null
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var countDownTimer: CountDownTimer? = null
@@ -97,7 +99,24 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         val recipeId = intent.getIntExtra("recipeId", 0)
 
         if (recipeId != 0) {
-            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+            if (recipeModel != null) {
+                recipeModel!!.curatedIngredientsGarnishModels =
+                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                        ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+
+                if (recipeModel!!.id != 0) {
+                    recipeModel!!.curatedIngredientsBaseModels =
+                        AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()
+                            ?.getAll(recipeModel!!.id) as ArrayList<CuratedIngredientsBaseModel>
+                    recipeModel!!.curatedMixersBaseModels =
+                        AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()
+                            ?.getAll(recipeModel!!.id) as ArrayList<CuratedMixersBaseModel>
+                }
+            } else {
+                recipeModel = Constants.setCustomRecipeData(this, recipeId)
+            }
+
         } else {
             mixerItemList =
                 (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
@@ -111,19 +130,12 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
             return
         }
 
-        if (recipeModel.id != 0) {
-            recipeModel.curatedIngredientsBaseModels =
-                AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()
-                    ?.getAll(recipeModel.id) as ArrayList<CuratedIngredientsBaseModel>
-            recipeModel.curatedMixersBaseModels =
-                AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()
-                    ?.getAll(recipeModel.id) as ArrayList<CuratedMixersBaseModel>
-        }
 
-        if (recipeModel.curatedIngredientsBaseModels != null) {
+
+        if (recipeModel!!.curatedIngredientsBaseModels != null) {
             message = makeString(
-                recipeModel.curatedIngredientsBaseModels,
-                recipeModel.curatedMixersBaseModels
+                recipeModel!!.curatedIngredientsBaseModels,
+                recipeModel!!.curatedMixersBaseModels
             )
             if (message.equals("", ignoreCase = true)) {
                 finish()
@@ -134,28 +146,28 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
             return
         }
 
-        if (recipeModel == null || recipeModel.name == null) {
+        if (recipeModel == null || recipeModel!!.name == null) {
             finish()
             return
         }
 
-        cocktailsNameTv.text = recipeModel.name
+        cocktailsNameTv.text = recipeModel!!.name
 
         totalCount =
-            recipeModel.curatedIngredientsBaseModels.size + recipeModel.curatedMixersBaseModels.size
+            recipeModel!!.curatedIngredientsBaseModels.size + recipeModel!!.curatedMixersBaseModels.size
         setProgressBar()
 
-        for (i in 0 until recipeModel.curatedIngredientsBaseModels.size) {
-            names.add(recipeModel.curatedIngredientsBaseModels[i].name!!)
-            quantity.add(recipeModel.curatedIngredientsBaseModels[i].baseQuantValue.toString())
-            ids.add(recipeModel.curatedIngredientsBaseModels[i].fkIngredientBase)
+        for (i in 0 until recipeModel!!.curatedIngredientsBaseModels.size) {
+            names.add(recipeModel!!.curatedIngredientsBaseModels[i].name!!)
+            quantity.add(recipeModel!!.curatedIngredientsBaseModels[i].baseQuantValue.toString())
+            ids.add(recipeModel!!.curatedIngredientsBaseModels[i].fkIngredientBase)
             basesMixers.add(true)
         }
 
-        for (i in 0 until recipeModel.curatedMixersBaseModels.size) {
-            names.add(recipeModel.curatedMixersBaseModels[i].name!!)
-            quantity.add(recipeModel.curatedMixersBaseModels[i].mixerQuantValue.toString())
-            ids.add(recipeModel.curatedMixersBaseModels[i].fkIngredientMixer)
+        for (i in 0 until recipeModel!!.curatedMixersBaseModels.size) {
+            names.add(recipeModel!!.curatedMixersBaseModels[i].name!!)
+            quantity.add(recipeModel!!.curatedMixersBaseModels[i].mixerQuantValue.toString())
+            ids.add(recipeModel!!.curatedMixersBaseModels[i].fkIngredientMixer)
             basesMixers.add(false)
         }
 
@@ -244,21 +256,21 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         if (basesMixers.size > pos - 1 && pos - 1 > 0) {
                             updateMake(
                                 0,
-                                recipeModel.id,
+                                recipeModel!!.id,
                                 basesMixers.get(pos - 1),
                                 sendIds,
-                                recipeModel.isFromCreate,
+                                recipeModel!!.isFromCreate,
                                 0
                             )
                         }
                     } else {
                         if (basesMixers.size > pos - 1 && pos - 1 > 0) {
                             updateMake(
-                                recipeModel.id,
+                                recipeModel!!.id,
                                 0,
                                 basesMixers.get(pos - 1),
                                 sendIds,
-                                recipeModel.isFromCreate,
+                                recipeModel!!.isFromCreate,
                                 0
                             )
                         }
@@ -280,15 +292,38 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     isCancelled = false
                     return@runOnUiThread
                 }
+                var isAdditionalIngredient = false
 
-                val intent = Intent(this, PouringCompleteActivity::class.java)
-                intent.putExtra("recipeId", recipeModel.id)
-                if (recipeModel.id == 0) {
-                    intent.putExtra("liquorItemList", liquorItemList)
-                    intent.putExtra("mixerItemList", mixerItemList)
+                for (additional in recipeModel!!.curatedIngredientsGarnishModels) {
+                    if (additional.requiredExtra == 1) {
+                        isAdditionalIngredient = true
+                        break
+                    }
                 }
-                startActivity(intent)
-                finish()
+
+                if (isAdditionalIngredient) {
+                    val intent = Intent(this, PouringCompleteActivity::class.java)
+                    intent.putExtra("recipeId", recipeModel!!.id)
+                    if (recipeModel!!.id == 0) {
+                        intent.putExtra("liquorItemList", liquorItemList)
+                        intent.putExtra("mixerItemList", mixerItemList)
+                    }
+                    startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                    setResult(RESULT_OK)
+                    finish()
+                } else {
+                    val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
+                    intent.putExtra("recipeId", recipeModel!!.id)
+                    if (recipeModel!!.id == 0) {
+                        intent.putExtra("liquorItemList", liquorItemList)
+                        intent.putExtra("mixerItemList", mixerItemList)
+                    }
+                    startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                    setResult(RESULT_OK)
+                    finish()
+                }
+
+
             }
             Log.e("checkGlass", "glass can be removed: " + message)
         } else if (message.equals("202,401", ignoreCase = true)) {
@@ -397,6 +432,9 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     }
 
     private fun startCountdown() {
+        if (countDownTimer != null) {
+            countDownTimer!!.cancel()
+        }
         countDownTimer = object : CountDownTimer(60000, 1000) {
 
             override fun onTick(millisUntilFinished: Long) {
@@ -404,6 +442,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 } else {
                     showToast("Device Disconnected")
                     setResult(RESULT_OK)
+                    countDownTimer!!.cancel()
                     finish()
                 }
             }
@@ -415,6 +454,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     startCountdown()
                 } else {
                     showToast("Device Disconnected")
+                    countDownTimer!!.cancel()
                     setResult(RESULT_OK)
                     finish()
                 }

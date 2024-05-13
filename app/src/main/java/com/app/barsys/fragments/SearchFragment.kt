@@ -195,7 +195,8 @@ class SearchFragment : Fragment() {
         if (which == 1) {
             filterRecipes.clear()
             recipes.clear()
-            recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllSearch("%$searchTerm%", 0) as ArrayList<RecipeModel>
+            recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                ?.getAllSearch("%$searchTerm%", 0) as ArrayList<RecipeModel>
             filterRecipes.addAll(recipes)
 
             if (this::readyAdapter.isInitialized) {

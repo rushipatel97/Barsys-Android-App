@@ -323,6 +323,7 @@
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="9dp"
                         android:text="Barsys App guide"
+                        android:visibility="gone"
                         android:textColor="@color/white"
                         android:textSize="14dp" />
 

@@ -58,6 +58,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         } else {
             holder.optionLayout.visibility = View.VISIBLE
         }
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
         holder.cancelImg.setOnClickListener {
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
@@ -65,15 +66,43 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
-                selectedQty -= 0.5
+                if (selectedType == 3) {
+                    selectedQty -= 0.5
+                } else {
+                    if (isMlSelect) {
+                        if (selectedQty >= 5) {
+                            selectedQty -= 5
+                        } else {
+                            selectedQty = 0.0
+                        }
+                    } else {
+                        if (selectedQty >= 0.5) {
+                            selectedQty -= 0.5
+                        } else {
+                            selectedQty = 0.0
+                        }
+
+                    }
+                }
+
+                // selectedQty -= 0.5
                 holder.qtyTv.text = "%.1f".format(selectedQty)
                 updateQuantity.setQuantity(position, selectedQty, selectedType, false)
             }
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
-            if (selectedQty <= 1000) {
-                selectedQty += 0.5
+            if (selectedQty <= 270) {
+                if (selectedType == 3) {
+                    selectedQty += 0.5
+                } else {
+                    if (isMlSelect && selectedQty < 270) {
+                        selectedQty += 5.0
+                    } else if (!isMlSelect && selectedQty < 34) {
+                        selectedQty += 0.5
+                    }
+                }
+
                 holder.qtyTv.text = "%.1f".format(selectedQty)
                 updateQuantity.setQuantity(position, selectedQty, selectedType, false)
             }

@@ -569,7 +569,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             setOnResume()
             bluetoothClick()
-            openDialog2(HashMap())
+            //openDialog2(HashMap())
         }
 
         dialog.show()

@@ -60,12 +60,12 @@ class AddLiquorMixerAdapter(
         holder.subTitle.text = item.subTitle
 
         holder.itemLayout.setOnClickListener {
-            if (!isFromSearch && isIceSelect == -1) {
+            if (!isFromSearch && isIceSelect == -1 && isGarnishSelect != 1) {
                 val intent = Intent(mContext, SelectQuantityActivity::class.java)
                 intent.putExtra("item", item)
                 intent.putExtra("isGarnishSelect", isGarnishSelect)
                 (mContext as Activity).startActivityForResult(intent, 111)
-            } else if (isIceSelect != -1) {
+            } else if (isIceSelect != -1 || isGarnishSelect == 1) {
                 val intent = Intent()
                 intent.putExtra("isLiquorSelect", isLiquorSelect)
                 intent.putExtra("isGarnishSelect", AddLiquorAndMixerActivity.isGarnishSelect)

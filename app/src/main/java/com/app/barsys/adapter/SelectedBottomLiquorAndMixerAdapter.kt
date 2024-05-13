@@ -22,6 +22,7 @@ class SelectedBottomLiquorAndMixerAdapter(
     interface UpdateQuantity {
         fun setQuantity(position: Int, qty: Double)
     }
+
     inner class SelectedLiquorAndMixerViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.titleTv)
@@ -56,18 +57,33 @@ class SelectedBottomLiquorAndMixerAdapter(
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
-                selectedQty -= 0.5
-                holder.qtyTv.text = "%.2f".format(selectedQty)
-                updateQuantity.setQuantity(position,selectedQty)
+                if (isMlSelect) {
+                    if (selectedQty >= 5) {
+                        selectedQty -= 5
+                    } else {
+                        selectedQty = 0.0
+                    }
+                } else {
+                    if (selectedQty >= 0.5) {
+                        selectedQty -= 0.5
+                    } else {
+                        selectedQty = 0.0
+                    }
+
+                }
+                holder.qtyTv.text = "%.1f".format(selectedQty)
+                updateQuantity.setQuantity(position, selectedQty)
             }
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
-            if (selectedQty <= 1000) {
+            if (isMlSelect && selectedQty < 270) {
+                selectedQty += 5.0
+            } else if (!isMlSelect && selectedQty < 34) {
                 selectedQty += 0.5
-                holder.qtyTv.text = "%.2f".format(selectedQty)
-                updateQuantity.setQuantity(position,selectedQty)
             }
+            holder.qtyTv.text = "%.1f".format(selectedQty)
+            updateQuantity.setQuantity(position, selectedQty)
         }
         if (position == itemList.size - 1) {
             holder.view1.visibility = View.GONE

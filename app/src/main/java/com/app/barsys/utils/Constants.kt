@@ -20,6 +20,10 @@ import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.RecipeModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import org.json.JSONObject
@@ -472,6 +476,76 @@ object Constants {
             ex.printStackTrace()
             return null
         }
+    }
+
+    fun setCustomRecipeData(context: Context, recipeId: Int):RecipeModel {
+        val userRecipeModel =
+            AppDatabase.getDatabase(context)?.userRecipeDao()?.getById(recipeId)!!
+
+        val recipeModel = RecipeModel()
+        recipeModel.name = userRecipeModel.name
+        recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+        recipeModel.isCustom = 1
+        recipeModel.id = userRecipeModel.id
+        recipeModel.image = userRecipeModel.image
+        recipeModel.description = userRecipeModel.description
+        recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+        recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+        recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+        recipeModel.authorName = userRecipeModel.authorName
+        recipeModel.likedByYou = userRecipeModel.likedByYou
+
+        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+        val userCuratedMixersBaseModels =
+            AppDatabase.getDatabase(context)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedMixersBaseModels!!) {
+            val curatedMixer = CuratedMixersBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+            curatedMixer.name = mixer.name
+            mixers.add(curatedMixer)
+        }
+        recipeModel.curatedMixersBaseModels = mixers
+
+        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+        val userCuratedIngredientsBaseModel =
+            AppDatabase.getDatabase(context)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedIngredientsBaseModel!!) {
+            val curatedMixer = CuratedIngredientsBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+            curatedMixer.name = mixer.name
+            bases.add(curatedMixer)
+        }
+        recipeModel.curatedIngredientsBaseModels = bases
+
+        val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+
+        val userCuratedIngredientsGarnishModels =
+            AppDatabase.getDatabase(context)?.userCuratedIngredientsGarnishDao()
+                ?.getAllById(recipeId)
+
+        for (mixer in userCuratedIngredientsGarnishModels!!) {
+            if (mixer.requiredExtra == 1) {
+                val curatedMixer = CuratedIngredientsGarnishModel()
+                curatedMixer.name = AppDatabase.getDatabase(context)?.garnishDao()
+                    ?.getNameById(mixer.fkIngredientGarnish)
+                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                curatedMixer.requiredExtra = mixer.requiredExtra
+                garnishes.add(curatedMixer)
+            }
+
+        }
+        recipeModel.curatedIngredientsGarnishModels = garnishes
+
+        return recipeModel
     }
 
 

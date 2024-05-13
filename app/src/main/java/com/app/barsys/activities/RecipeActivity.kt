@@ -54,7 +54,23 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 bluetoothClick()*/
         recipeId = intent.getIntExtra("recipeId", 0)
         isCustom = intent.getBooleanExtra("isCustom", false)
+       /* val fromCustomizePouring = intent.getBooleanExtra("fromCustomizePouring", false)
 
+        if (fromCustomizePouring) {
+            val intent2 = Intent()
+            val recipeId: Int? = intent?.getIntExtra("recipeId", 0)
+            if (recipeId != 0) {
+                val isCustom: Boolean? =
+                    intent?.getBooleanExtra("isCustom", false)
+                intent2.putExtra("recipeId", recipeId)
+                intent2.putExtra("fromRecipeDetails", true)
+                intent2.putExtra("isCustom", isCustom)
+                setResult(RESULT_OK, intent2)
+                finish()
+                return
+            }
+
+        }*/
         if (isCustom) {
             setCustomRecipeData()
             init()
@@ -231,7 +247,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
-                startActivity(intent)
+                startActivityForResult(intent, Constants.MoreOptionRequestCode)
             } else {
                 showToast("Device not connected")
             }

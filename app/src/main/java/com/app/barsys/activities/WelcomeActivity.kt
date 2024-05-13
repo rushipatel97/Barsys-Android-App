@@ -75,9 +75,9 @@ class WelcomeActivity : AppCompatActivity() {
             return false
         } else if (!preferenceTwo) {
             return false
-        } else if (!preferenceThree) {
+        } /*else if (!preferenceThree) {
             return false
-        }
+        }*/
         return true
     }
 

@@ -6,22 +6,20 @@ import android.content.Intent
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.KeyEvent
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
-import com.google.gson.Gson
 import com.google.gson.JsonElement
 import java.text.ParseException
 import java.text.SimpleDateFormat
@@ -59,6 +57,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         editText5.isCursorVisible = false
         editText6.isCursorVisible = false
         editText7.isCursorVisible = false
+        editText8.isCursorVisible = false
 
 
         textWatcher(editText1, editText2, editText1)
@@ -69,6 +68,16 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         textWatcher(editText6, editText7, editText5)
         textWatcher(editText7, editText8, editText6)
         textWatcher(editText8, editText8, editText7)
+
+        editTextBackKeyListener(editText2, editText1)
+        editTextBackKeyListener(editText3, editText2)
+        editTextBackKeyListener(editText4, editText3)
+        editTextBackKeyListener(editText5, editText4)
+        editTextBackKeyListener(editText6, editText5)
+        editTextBackKeyListener(editText7, editText6)
+        editTextBackKeyListener(editText8, editText7)
+
+
 
         backImageView.setOnClickListener { onBackPressed() }
 
@@ -136,6 +145,21 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
                  val jsonString = Gson().toJson(userModel)
                  signUpCallv1(this, userModel, "signupApiCall")*/
             }
+        }
+    }
+
+    private fun editTextBackKeyListener(
+        editText: EditTextBackEvent,
+        previousEditText: EditTextBackEvent
+    ) {
+        editText.setOnKeyListener { _, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN && (keyCode == KeyEvent.KEYCODE_DEL || keyCode == KeyEvent.KEYCODE_CLEAR)) {
+                if (editText.text!!.isEmpty()) {
+                    previousEditText.requestFocus()
+                    return@setOnKeyListener true
+                }
+            }
+            false
         }
     }
 
