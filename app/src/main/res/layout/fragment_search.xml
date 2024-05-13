@@ -27,6 +27,7 @@
             android:background="@android:color/transparent"
             android:fontFamily="@font/sf_pro_display_regular"
             android:hint="Search"
+            android:imeOptions="actionSearch"
             android:importantForAutofill="no"
             android:inputType="text"
             android:maxLines="1"
@@ -87,10 +88,10 @@
             android:layout_weight="1"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
-            android:visibility="gone"
             android:text="Ingredients"
             android:textColor="@color/white"
-            android:textSize="16dp" />
+            android:textSize="16dp"
+            android:visibility="gone" />
 
     </LinearLayout>
 
@@ -115,16 +116,16 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:visibility="invisible"
-            android:background="@color/like_color"/>
+            android:background="@color/like_color"
+            android:visibility="invisible" />
 
         <View
             android:id="@+id/view3"
             android:layout_width="0dp"
-            android:visibility="gone"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:background="@color/like_color" />
+            android:background="@color/like_color"
+            android:visibility="gone" />
     </LinearLayout>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -136,7 +137,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="10dp"
-        android:paddingBottom="60dp"
         android:nestedScrollingEnabled="false"
-        android:overScrollMode="never" />
+        android:overScrollMode="never"
+        android:paddingBottom="60dp" />
 </RelativeLayout>

@@ -44,7 +44,12 @@ class SearchFragment : Fragment() {
     private lateinit var mixlistAdapter: AllMixListAdapter
     private var playListCategoryModels: ArrayList<PlayListsTable> = ArrayList()
     private var filterPlayListCategoryModels: ArrayList<PlayListsTable> = ArrayList()
-
+    private var pastVisiblesItems = 0
+    private var visibleItemCount = 0
+    private var totalItemCount = 0
+    private var offset = 0
+    private var loading = true
+    private var totalItems = 0
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -71,6 +76,7 @@ class SearchFragment : Fragment() {
         searchIcon.setOnClickListener {
             if (searchEditText.text.isNotEmpty()) {
                 searchEditText.setText("")
+                resetData()
             }
         }
 
@@ -85,7 +91,10 @@ class SearchFragment : Fragment() {
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
-                searchFilter(which, p0.toString())
+                filterRecipes.clear()
+                recipes.clear()
+                resetData()
+                searchFilter(which, p0.toString(), 0)
             }
 
             override fun afterTextChanged(p0: Editable?) {
@@ -94,10 +103,12 @@ class SearchFragment : Fragment() {
         })
 
         textView1.setOnClickListener {
+            resetData()
             setViews(1)
         }
 
         textView2.setOnClickListener {
+            resetData()
             setViews(2)
         }
 
@@ -106,7 +117,38 @@ class SearchFragment : Fragment() {
         }
 
         textView1.performClick()
+
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+
+                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                val totalItemCount = layoutManager.itemCount
+
+
+                // Check if the last visible item is the last item in the list
+                if (lastVisibleItemPosition == totalItemCount - 1) {
+
+                    totalItems = totalItemCount
+                    loading = false
+
+                    offset += 50
+
+                    searchFilter(1, searchEditText.text.toString().trim(), offset)
+
+                }
+            }
+        })
+
     }
+
+    private fun resetData() {
+        totalItems = 0
+        offset = 0
+        loading = false
+    }
+
 
     private fun setViews(which: Int) {
         view1.visibility = View.INVISIBLE
@@ -126,7 +168,7 @@ class SearchFragment : Fragment() {
                 filterRecipes.clear()
 
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
-                    ?.getAllLimit(100) as ArrayList<RecipeModel>
+                    ?.getAllSearchWithIngredient("", 0) as ArrayList<RecipeModel>
                 recipes = Config.getRecipes(requireActivity(), recipes) as ArrayList<RecipeModel>
                 filterRecipes.addAll(recipes)
 
@@ -191,19 +233,22 @@ class SearchFragment : Fragment() {
         }
     }
 
-    fun searchFilter(which: Int, searchTerm: String) {
+    fun searchFilter(which: Int, searchTerm: String, offset: Int) {
         if (which == 1) {
-            filterRecipes.clear()
-            recipes.clear()
-            recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
-                ?.getAllSearch("%$searchTerm%", 0) as ArrayList<RecipeModel>
+            if (searchTerm.isEmpty()) {
+                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                    ?.getAllSearchWithIngredient("", offset) as ArrayList<RecipeModel>
+            } else {
+                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                    ?.getAllSearchWithIngredient("%$searchTerm%", offset) as ArrayList<RecipeModel>
+            }
+
             filterRecipes.addAll(recipes)
 
             if (this::readyAdapter.isInitialized) {
                 readyAdapter.notifyDataSetChanged()
             }
         } else if (which == 2) {
-
             filterPlayListCategoryModels.clear()
             for (lm in playListCategoryModels) {
                 if (lm.name?.contains(searchTerm, true) == true) {
@@ -234,8 +279,9 @@ class SearchFragment : Fragment() {
             if (view1.visibility == View.VISIBLE) {
                 recipes.clear()
                 filterRecipes.clear()
+                resetData()
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
-                    ?.getAllLimit(100) as ArrayList<RecipeModel>
+                    ?.getAllSearchWithIngredient("", 0) as ArrayList<RecipeModel>
                 filterRecipes.addAll(recipes)
 
                 readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
