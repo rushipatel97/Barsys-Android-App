@@ -23,6 +23,7 @@ import com.app.barsys.database.MixersTable
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
@@ -407,12 +408,12 @@ object Constants {
             return "0"
         }
         val f = quantity.toFloat() / 29.5735f
-        return String.format("%.2f", f)
+        return String.format("%.1f", f)
     }
 
     fun getMLFromOz(ounces: Double): Double {
         var quantity = ounces * 29.5735
-        return String.format("%.2f", quantity).toDouble()
+        return String.format("%.1f", quantity).toDouble()
     }
 
     fun getMLFromOzRoundUp(ounces: Double): Double {
@@ -478,7 +479,7 @@ object Constants {
         }
     }
 
-    fun setCustomRecipeData(context: Context, recipeId: Int):RecipeModel {
+    fun setCustomRecipeData(context: Context, recipeId: Int): RecipeModel {
         val userRecipeModel =
             AppDatabase.getDatabase(context)?.userRecipeDao()?.getById(recipeId)!!
 
@@ -548,5 +549,28 @@ object Constants {
         return recipeModel
     }
 
+    fun checkQuantities(items: List<LiquorAndMixerItemModel>): Boolean {
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        return items.all { item ->
+            if (isMlSelect) {
+                item.qty >= 5
+            } else {
+                item.qty >= 0.2
+            }
+        }
+    }
+
+    fun checkAdditionalIngredientQuantities(items: List<LiquorAndMixerItemModel>): Boolean {
+        return items.all { item ->
+            item.qty > 0
+        }
+    }
+
+    fun isLiquorOrMixerItemInList(
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+        item: LiquorAndMixerItemModel
+    ): Boolean {
+        return liquorItemList.any { it.id == item.id }
+    }
 
 }

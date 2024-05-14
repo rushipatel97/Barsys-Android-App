@@ -17,6 +17,7 @@ import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Constants.checkQuantities
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
@@ -128,28 +129,54 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
 
         craftTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-                val intent = Intent(requireActivity(), PouringActivity::class.java)
-                intent.putExtra("liquorItemList", liquorItemList)
-                intent.putExtra("mixerItemList", mixerItemList)
-                intent.putExtra("recipeId", 0)
-                startActivity(intent)
+                if (bothSelectedItemList.isNotEmpty()) {
+                    if (checkQuantities(bothSelectedItemList)) {
+                        val intent = Intent(requireActivity(), PouringActivity::class.java)
+                        intent.putExtra("liquorItemList", liquorItemList)
+                        intent.putExtra("mixerItemList", mixerItemList)
+                        intent.putExtra("recipeId", 0)
+                        startActivity(intent)
+                    } else {
+                        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                        if (isMlSelect) {
+                            Commons.showMessage(context, "Enter Quantity 5ml or above")
+                        } else {
+                            Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                        }
+                    }
+
+                } else {
+                    Commons.showMessage(context, "Please Select Item")
+                }
+
             } else {
                 Toast.makeText(requireContext(), "Device not connected", Toast.LENGTH_SHORT).show()
             }
         }
 
         saveTv.setOnClickListener {
-            dialog?.dismiss()
             if (bothSelectedItemList.isNotEmpty()) {
-                val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
-                intent.putExtra("liquorItemList", liquorItemList)
-                intent.putExtra("mixerItemList", mixerItemList)
-                if (isFromRecipeDetails) {
-                    intent.putExtra("fromRecipeDetails", true)
-                    intent.putExtra("isCustom", isCustom)
-                    intent.putExtra("recipeId", recipeId)
+                if (checkQuantities(bothSelectedItemList)) {
+                    dialog?.dismiss()
+                    val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
+                    intent.putExtra("liquorItemList", liquorItemList)
+                    intent.putExtra("mixerItemList", mixerItemList)
+                    if (isFromRecipeDetails) {
+                        intent.putExtra("fromRecipeDetails", true)
+                        intent.putExtra("isCustom", isCustom)
+                        intent.putExtra("recipeId", recipeId)
+                    }
+                    requireActivity().startActivityForResult(intent, 111)
+                } else {
+                    var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                    if (isMlSelect) {
+                        Commons.showMessage(context, "Enter Quantity 5ml or above")
+                    } else {
+                        Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                    }
+
                 }
-                requireActivity().startActivityForResult(intent, 111)
+
             } else {
                 Commons.showMessage(context, "Please Select Item")
             }

@@ -3,7 +3,9 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -24,11 +26,12 @@ import com.app.barsys.utils.Constants.UserRecipeGetApiCall2
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.JsonElement
 
-class MyDrinksActivity : BaseActivity(), ResponseInterface {
+class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapter.DeleteCount {
 
     private lateinit var myDrinksRv: RecyclerView
     private val filterRecipeModels: ArrayList<UserRecipeModel> = java.util.ArrayList()
     private lateinit var moreIv: ImageView
+    private lateinit var noDataFoundTv: TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_drinks)
@@ -40,6 +43,7 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
     private fun init() {
         myDrinksRv = findViewById(R.id.myDrinksRv)
         moreIv = findViewById(R.id.moreIv)
+        noDataFoundTv = findViewById(R.id.noDataFoundTv)
         val backImg: ImageView = findViewById(R.id.backImg)
 
         backImg.setOnClickListener {
@@ -55,56 +59,64 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
         if (tag.equals(UserRecipeGetApiCall2, ignoreCase = true)) {
             var recipeModels: java.util.ArrayList<UserRecipeModel> =
                 UserRecipeModel().getAllUserRecipe(jsonElement!!)
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
-            val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
-                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
-                    recipeModels[i].userCuratedIngredientsBaseModels.get(k).name =
-                        AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
-                            recipeModels[i].userCuratedIngredientsBaseModels.get(k).fkIngredientBase
-                        )
+            if (recipeModels.isNotEmpty()) {
+                noDataFoundTv.visibility = View.GONE
+                myDrinksRv.visibility = View.VISIBLE
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
+                val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
+                    java.util.ArrayList<UserCuratedIngredientsBaseModel>()
+                for (i in recipeModels.indices) {
+                    for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
+                        recipeModels[i].userCuratedIngredientsBaseModels.get(k).name =
+                            AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
+                                recipeModels[i].userCuratedIngredientsBaseModels.get(k).fkIngredientBase
+                            )
+                    }
+                    ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
                 }
-                ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
-            val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
-                java.util.ArrayList<UserCuratedMixersBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
-                    recipeModels[i].userCuratedMixersBaseModels.get(k).name =
-                        AppDatabase.getDatabase(this)?.mixersDao()?.getName(
-                            recipeModels[i].userCuratedMixersBaseModels.get(k).fkIngredientMixer
-                        )
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
+                val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
+                    java.util.ArrayList<UserCuratedMixersBaseModel>()
+                for (i in recipeModels.indices) {
+                    for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
+                        recipeModels[i].userCuratedMixersBaseModels.get(k).name =
+                            AppDatabase.getDatabase(this)?.mixersDao()?.getName(
+                                recipeModels[i].userCuratedMixersBaseModels.get(k).fkIngredientMixer
+                            )
+                    }
+                    mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
                 }
-                mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
-            val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
-                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
-            for (i in recipeModels.indices) {
-                garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
-            val userId: Int = getPrefInt(Constants.userId)
-            val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
-                this,
-                AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
-            )
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
+                val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
+                    java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
+                for (i in recipeModels.indices) {
+                    garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
+                }
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
+                val userId: Int = getPrefInt(Constants.userId)
+                val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
+                    this,
+                    AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
+                )
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
 
-            recipeModels = AppDatabase.getDatabase(this)?.userRecipeDao()
-                ?.getAll(userId) as ArrayList<UserRecipeModel>
-            filterRecipeModels.clear()
-            filterRecipeModels.addAll(recipeModels)
+                recipeModels = AppDatabase.getDatabase(this)?.userRecipeDao()
+                    ?.getAll(userId) as ArrayList<UserRecipeModel>
+                filterRecipeModels.clear()
+                filterRecipeModels.addAll(recipeModels)
 
-            val readyAdapter = MyDrinkDetailsAdapter(filterRecipeModels, this)
-            myDrinksRv.layoutManager = LinearLayoutManager(this)
-            myDrinksRv.adapter = readyAdapter
+                val readyAdapter = MyDrinkDetailsAdapter(filterRecipeModels, this, this)
+                myDrinksRv.layoutManager = LinearLayoutManager(this)
+                myDrinksRv.adapter = readyAdapter
+            } else {
+                noDataFoundTv.visibility = View.VISIBLE
+                myDrinksRv.visibility = View.GONE
+            }
+
         } else if (tag.equals(Constants.DeleteUserRecipe, ignoreCase = true)) {
 
         }
@@ -145,6 +157,17 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface {
                 return
             }
             getUserCustomRecipeApicall(this, UserRecipeGetApiCall2)
+
+        }
+    }
+
+    override fun onDeleteCount(position: Int) {
+        if (filterRecipeModels.isNotEmpty()) {
+            filterRecipeModels.removeAt(position)
+            if (filterRecipeModels.isEmpty()) {
+                noDataFoundTv.visibility = View.VISIBLE
+                myDrinksRv.visibility = View.GONE
+            }
 
         }
     }

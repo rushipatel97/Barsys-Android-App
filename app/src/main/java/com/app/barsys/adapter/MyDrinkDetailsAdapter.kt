@@ -15,6 +15,7 @@ import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -25,9 +26,12 @@ import com.makeramen.roundedimageview.RoundedImageView
 class MyDrinkDetailsAdapter(
     private val drinkDetailsList: ArrayList<UserRecipeModel>,
     private val mContext: Context,
+    private val deleteCount: DeleteCount,
 ) :
     RecyclerView.Adapter<MyDrinkDetailsAdapter.MyDrinkDetailsViewHolder>() {
-
+    interface DeleteCount {
+        fun onDeleteCount(position: Int)
+    }
     inner class MyDrinkDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val exploreRecipeDetailsIv: RoundedImageView =
             itemView.findViewById(R.id.exploreRecipeDetailsIv)
@@ -110,6 +114,7 @@ class MyDrinkDetailsAdapter(
                             allMixList.id,
                             Constants.DeleteUserRecipe
                         )
+                        deleteCount.onDeleteCount(position)
                         drinkDetailsList.remove(allMixList)
                         notifyDataSetChanged()
                     }

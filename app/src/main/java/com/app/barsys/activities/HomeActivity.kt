@@ -2,11 +2,13 @@ package com.app.barsys.activities
 
 import android.app.Activity
 import android.app.Dialog
+import android.bluetooth.BluetoothAdapter
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.net.Uri
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
@@ -27,6 +29,8 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
+import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
@@ -138,7 +142,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var progressLayout: RelativeLayout
     private lateinit var progressBar: ProgressBar
     var searchableDeviceDialog: Dialog? = null
-
+    private var countDownTimer: CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -162,6 +166,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 if (!isDestroyed) {
                     //fileProgressDialog = Config.customProgressBar(this)
                     progressLayout.visibility = View.VISIBLE
+                    bottomView.visibility = View.GONE
                 }
 
                 getExploreVideos(this, GetExploreVideos)
@@ -547,6 +552,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun openDialog() {
+        isSearchDialogCancel = false;
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -598,20 +604,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun dismissSearchDialog() {
         if (searchableDeviceDialog != null && searchableDeviceDialog!!.isShowing) {
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+            }
             searchableDeviceDialog!!.dismiss()
         }
     }
 
 
     fun openDialog2(hashMap: HashMap<String, BLEdevice>) {
-        if (searchableDeviceDialog != null && searchableDeviceDialog!!.isShowing) {
-            searchableDeviceDialog!!.dismiss()
+        if (searchableDeviceDialog == null || !searchableDeviceDialog!!.isShowing) {
+            //searchableDeviceDialog!!.dismiss()
+            searchableDeviceDialog = Dialog(this, R.style.CustomDialogStyle)
+            searchableDeviceDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            searchableDeviceDialog!!.setCancelable(true)
+            searchableDeviceDialog!!.setContentView(R.layout.dialog_device_listing)
+            searchableDeviceDialog!!.show()
         }
-        searchableDeviceDialog = Dialog(this, R.style.CustomDialogStyle)
-        searchableDeviceDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        searchableDeviceDialog!!.setCancelable(true)
-        searchableDeviceDialog!!.setContentView(R.layout.dialog_device_listing)
-
         val closeImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.closeImageView)
         val backImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.backImageView)
         val recyclerView = searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
@@ -621,6 +630,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             recyclerView.visibility = View.GONE
             backImageView.visibility = View.GONE
         } else {
+            lookingDeviceTv.visibility = View.GONE
+            recyclerView.visibility = View.VISIBLE
+            backImageView.visibility = View.GONE
+
             val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
             for (key in hashMap.keys) {
                 list.add(hashMap[key]!!)
@@ -629,19 +642,80 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             adapter.dialog = searchableDeviceDialog
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter
+
+            if (countDownTimer == null) {
+                startCountdown()
+            }
+
         }
 
-
+        searchableDeviceDialog!!.setOnDismissListener {
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+                countDownTimer = null
+                isSearchDialogCancel = true
+            }
+        }
         backImageView.setOnClickListener {
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+            }
             searchableDeviceDialog!!.dismiss()
             openDialog()
         }
 
         closeImageView.setOnClickListener {
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+            }
             searchableDeviceDialog!!.dismiss()
         }
 
-        searchableDeviceDialog!!.show()
+
+    }
+
+    private fun startCountdown() {
+        if (countDownTimer != null) {
+            countDownTimer!!.cancel()
+        }
+        countDownTimer = object : CountDownTimer(60000, 5000) {
+
+            override fun onTick(millisUntilFinished: Long) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    countDownTimer!!.cancel()
+                } else {
+                    if (mBindedService != null) {
+                        if (!isSearchWorking) {
+                            Log.e("bluetoothCheck", "onTick: ")
+                            val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+                            mBindedService!!.scanLeDeviceNew(
+                                true,
+                                bluetoothAdapter,
+                                activity,
+                                100
+                            )
+                        }
+                    }
+                }
+            }
+
+            override fun onFinish() {
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    countDownTimer!!.cancel()
+                    countDownTimer = null
+                } else {
+                    startCountdown()
+                }
+            }
+        }.start()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (countDownTimer != null) {
+            countDownTimer!!.cancel()
+        }
+
     }
 
     private fun setViewPager() {
@@ -996,6 +1070,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                      fileProgressDialog = null
                  }, 100)*/
                 progressLayout.visibility = View.GONE
+                bottomView.visibility = View.VISIBLE
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
                     myProgressDialog!!.dismiss()
@@ -1158,27 +1233,30 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                setTab(isTabSelected)
-                if (isTabSelected == 2) {
-                    checkFromRecipeDetails(data)
+            Handler().postDelayed(Runnable {
+                val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+                if (isTabSelected != null && isTabSelected != 0) {
+                    setTab(isTabSelected)
+                    if (isTabSelected == 2) {
+                        checkFromRecipeDetails(data)
+                    }
+                    return@Runnable
                 }
-                return
-            }
-            val selectedItem = viewPager.currentItem
+                val selectedItem = viewPager.currentItem
 
-            val fragment: SearchFragment = viewPager
-                .adapter!!
-                .instantiateItem(viewPager, 4) as SearchFragment
-            fragment.updateSearchList()
+                val fragment: SearchFragment = viewPager
+                    .adapter!!
+                    .instantiateItem(viewPager, 4) as SearchFragment
+                fragment.updateSearchList()
 
-            val fragment2: ExploreFragment = viewPager
-                .adapter!!
-                .instantiateItem(viewPager, 2) as ExploreFragment
-            fragment2.updateCrowdFavorites()
+                val fragment2: ExploreFragment = viewPager
+                    .adapter!!
+                    .instantiateItem(viewPager, 2) as ExploreFragment
+                fragment2.updateCrowdFavorites()
 
-            Log.e("selectedItem", ": " + selectedItem)
+                Log.e("selectedItem", ": " + selectedItem)
+            }, 100)
+
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
             if (isTabSelected != null && isTabSelected != 0) {
@@ -1196,6 +1274,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         val fromRecipeDetails: Boolean? =
             data?.getBooleanExtra("fromRecipeDetails", false)
+        val isFromSavedRecipe: Boolean? =
+            data?.getBooleanExtra("isFromSavedRecipe", false)
 
         if (fromRecipeDetails == true) {
             val fragment: CreateFragment = viewPager
@@ -1205,6 +1285,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val isCustom: Boolean? =
                 data?.getBooleanExtra("isCustom", false)
             fragment.addRecipeData(recipeId!!, isCustom!!)
+        } else if (isFromSavedRecipe == true) {
+            val fragment: CreateFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 1) as CreateFragment
+            fragment.clearAllData()
         }
 
 

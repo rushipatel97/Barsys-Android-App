@@ -25,6 +25,11 @@ class BarsysApplication : Application() {
          var hashMap: HashMap<String, BLEdevice> = HashMap()
 
         @kotlin.jvm.JvmField
+        var isSearchWorking: Boolean = false
+        @kotlin.jvm.JvmField
+        var isSearchDialogCancel: Boolean = false
+
+        @kotlin.jvm.JvmField
         var bleManager: BleManager<LeManagerCallbacks>? = null
 
         @kotlin.jvm.JvmField

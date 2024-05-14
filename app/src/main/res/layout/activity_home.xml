@@ -16,7 +16,6 @@
             android:id="@+id/progressLayout"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_above="@+id/bottomView"
             android:visibility="gone">
 
             <ImageView

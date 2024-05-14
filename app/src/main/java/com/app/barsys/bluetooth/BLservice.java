@@ -2,6 +2,8 @@ package com.app.barsys.bluetooth;
 
 import static com.app.barsys.application.BarsysApplication.bleManager;
 import static com.app.barsys.application.BarsysApplication.hashMap;
+import static com.app.barsys.application.BarsysApplication.isSearchDialogCancel;
+import static com.app.barsys.application.BarsysApplication.isSearchWorking;
 import static com.app.barsys.application.BarsysApplication.isSendMessage;
 import static com.app.barsys.application.BarsysApplication.message;
 
@@ -124,11 +126,54 @@ public class BLservice implements DataListener {
                     }
                 }
             }
+            if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_STARTED)) {
+                hashMap.clear();
+                isSearchWorking = true;
+            }
+            if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)) {
+                isSearchWorking = false;
+                bluetoothadapter.cancelDiscovery();
+                if (hashMap.size() > 0) {
+
+                    dismissProgressDialog();
+
+                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
+                        if (hashMap.size() > 0) {
+                            if (activity instanceof HomeActivity) {
+                                if (!isSearchDialogCancel) {
+                                    ((HomeActivity) activity).openDialog2(hashMap);
+                                }
+
+                            }
+                        } else {
+                            activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
+
+                            activity.runOnUiThread(() -> {
+                                if (activity instanceof HomeActivity) {
+                                    ((HomeActivity) activity).dismissSearchDialog();
+                                }
+                                dismissProgressDialog();
+                                Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+                            });
+                        }
+                    }
+                } else {
+                    activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
+
+                    activity.runOnUiThread(() -> {
+                        if (activity instanceof HomeActivity) {
+                            ((HomeActivity) activity).dismissSearchDialog();
+                        }
+                        dismissProgressDialog();
+                        Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+                    });
+                }
+            }
         }
     };
 
     public void scanLeDeviceNew(boolean enable, BluetoothAdapter bluetoothAdapter, Activity activity, int SCAN_PERIOD) {
-        hashMap.clear();
+        //hashMap.clear();
 
         if (activity == null) {
             return;
@@ -141,24 +186,13 @@ public class BLservice implements DataListener {
         }
         if (enable) {
             mHandler.postDelayed(() -> {
-                bluetoothadapter.cancelDiscovery();
-                if (hashMap.size() > 0) {
+               // bluetoothadapter.cancelDiscovery();
+               /* if (hashMap.size() > 0) {
 
                     dismissProgressDialog();
 
                     if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
-                        /*if (hashMap.size() == 1) {
-                            ArrayList<BLEdevice> list = new ArrayList<>();
-                            for (String key : hashMap.keySet()) {
-                                list.add(hashMap.get(key));
-                            }
-                            deviceFinal = list.get(0).bluetoothDevice;
-                            connectToDevice(list.get(0).bluetoothDevice, activity);
-                        } else {*/
                             if (hashMap.size() > 0) {
-                                /*AvailableMachinesDialog availableMachinesDialog = new AvailableMachinesDialog(hashMap, activity, BLservice.this, activity);
-                                availableMachinesDialog.setCancelable(false);
-                                availableMachinesDialog.show(activity.getFragmentManager(), "");*/
                                 if (activity instanceof HomeActivity){
                                     ((HomeActivity)activity).openDialog2(hashMap);
                                 }
@@ -173,7 +207,6 @@ public class BLservice implements DataListener {
                                     Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                                 });
                             }
-                        //}
                     }
                 } else {
                     activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
@@ -185,11 +218,14 @@ public class BLservice implements DataListener {
                         dismissProgressDialog();
                         Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                     });
-                }
+                }*/
             }, SCAN_PERIOD);
 
             this.bluetoothadapter.startDiscovery();
             IntentFilter discoverDevicesIntent = new IntentFilter(BluetoothDevice.ACTION_FOUND);
+            discoverDevicesIntent.addAction(bluetoothadapter.ACTION_DISCOVERY_STARTED);
+            discoverDevicesIntent.addAction(bluetoothadapter.ACTION_DISCOVERY_FINISHED);
+
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent, Context.RECEIVER_EXPORTED);
             } else {
@@ -286,7 +322,7 @@ public class BLservice implements DataListener {
                             if (bleManager != null) {
                                 bleManager.disconnect().enqueue();
                             }
-                        }catch (Exception e){
+                        } catch (Exception e) {
                             e.printStackTrace();
                         }
 
@@ -406,7 +442,7 @@ public class BLservice implements DataListener {
             /*String[] responseByteArray = reponsebuilder.toString().trim().split(",");
             String[] responseStringArray = message.split(",");*/
 
-            if (message.equalsIgnoreCase("200,401")){
+            if (message.equalsIgnoreCase("200,401")) {
                 BarsysApplication.drinkStarted = false;
             }
 
@@ -539,14 +575,14 @@ public class BLservice implements DataListener {
         }*/
     }
 
-    private void callForegroundMethod(){
+    private void callForegroundMethod() {
         bleManager = new LEManager(activity);
-        ((LEManager)bleManager).setGattCallbacks(bleManagerCallback);
-        ((LEManager)bleManager).connect(BLservice.deviceFinal).enqueue();
+        ((LEManager) bleManager).setGattCallbacks(bleManagerCallback);
+        ((LEManager) bleManager).connect(BLservice.deviceFinal).enqueue();
 
         DataReceiver.Companion.bindListener(this);
 
-        if (isSendMessage){
+        if (isSendMessage) {
             byte[] byteArray = message.getBytes(StandardCharsets.UTF_8);
             sendData(byteArray);
         }
@@ -611,18 +647,18 @@ public class BLservice implements DataListener {
 
     private Boolean sendData(byte[] data) {
         // Send data implementation
-         if (bleManager != null) {
-             BarsysApplication.drinkStarted = true;
-            return ((LEManager)bleManager).writeBytes(fastMode, data);
+        if (bleManager != null) {
+            BarsysApplication.drinkStarted = true;
+            return ((LEManager) bleManager).writeBytes(fastMode, data);
         } else {
             return false;
         }
     }
 
-    public void startCommand(){
+    public void startCommand() {
         if (isSendMessage && connected) {
-                byte[] byteArray = message.getBytes();
-                sendData(byteArray);
-            }
+            byte[] byteArray = message.getBytes();
+            sendData(byteArray);
+        }
     }
 }

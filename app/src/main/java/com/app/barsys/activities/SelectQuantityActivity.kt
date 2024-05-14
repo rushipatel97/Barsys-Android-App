@@ -152,20 +152,12 @@ class SelectQuantityActivity : BaseActivity() {
 
             var quantity = 0.0
 
-            if (!isMlSelect /*!= Config.getPrefBooleanDefTrue(Constants.isMlSelect)*/) {
-                /* if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
-                     quantity =
-                         Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
-                 } else {
-                     quantity = Constants.getOZToML((enterQtyEdt.text.toString().trim())).toDouble()
-                 }*/
+            if (!isMlSelect ) {
                 quantity = Constants.getMLFromRoundUp(
                     Constants.getMLFromOz(
                         (enterQtyEdt.text.toString().trim()).toDouble()
                     )
                 )
-
-
             } else {
                 quantity = (enterQtyEdt.text.toString().trim()).toDouble()
             }

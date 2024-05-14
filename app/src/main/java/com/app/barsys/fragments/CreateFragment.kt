@@ -24,8 +24,10 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.isLiquorOrMixerItemInList
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
 import com.bumptech.glide.Glide
 
@@ -223,6 +225,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 val item: LiquorAndMixerItemModel =
                     data.getSerializableExtra("item") as LiquorAndMixerItemModel
                 if (isLiquorSelect) {
+                    val isLiquorExist = isLiquorOrMixerItemInList(liquorItemList, item)
+                    if (isLiquorExist) {
+                        Commons.showMessage(context, "Liquor already in list")
+                        return
+                    }
                     liquorItemList.add(
                         LiquorAndMixerItemModel(
                             item.title,
@@ -237,6 +244,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                     )
                     setLiquorData()
                 } else {
+                    val isMixerExist = isLiquorOrMixerItemInList(mixerItemList, item)
+                    if (isMixerExist) {
+                        Commons.showMessage(context, "Mixer already in list")
+                        return
+                    }
                     mixerItemList.add(
                         LiquorAndMixerItemModel(
                             item.title,
@@ -347,6 +359,27 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             adapter.notifyDataSetChanged()
         }
     }
+
+    fun clearAllData() {
+        liquorItemList.clear()
+        mixerItemList.clear()
+        resetData()
+        if (liquorAdapter != null) {
+            liquorAdapter!!.notifyDataSetChanged()
+        }
+        if (mixerAdapter != null) {
+            mixerAdapter!!.notifyDataSetChanged()
+        }
+
+        liqourButtonTv.performClick()
+
+        if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+            bottomViewRelativeLayout.visibility = View.GONE
+        } else {
+            bottomViewRelativeLayout.visibility = View.VISIBLE
+        }
+    }
+
 
     fun addRecipeData(recipeId: Int, isCustom: Boolean) {
         isFromRecipeDetails = true

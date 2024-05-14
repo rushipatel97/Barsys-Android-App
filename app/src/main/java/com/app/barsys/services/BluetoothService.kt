@@ -94,33 +94,38 @@ class BluetoothService : Service() {
                 notificationManager.createNotificationChannel(notificationChannel)
                 startForeground(2, builder.build())
             }
-            if (mBindedService != null) {
-                /* mBindedService!!.myProgressDialog =
-                     MyProgressDialog.show(activity, "", "")*/
-                Handler(Looper.getMainLooper()).postDelayed({
-                    val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
-                    mBindedService!!.scanLeDeviceNew(
-                        true,
-                        bluetoothAdapter,
-                        activity,
-                        7000
-                    )
-                }, 1000)
-            } else {
-                mBindedService = BLservice()
-                mBindedService!!.btConnect = false
-                mBindedService!!.activity = activity
-                mBindedService!!.isCancellDrink = false
-                mBindedService!!.myProgressDialog =
-                    MyProgressDialog.show(activity, "", "")
-                Handler(Looper.getMainLooper()).postDelayed({
-                    val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
-                    mBindedService!!.scanLeDeviceNew(
-                        true, bluetoothAdapter, activity,  /*1, null,*/
-                        7000
-                    )
-                }, 1000)
-            }
+            startScanDeviceProcess()
+
+        }
+    }
+
+    private fun startScanDeviceProcess() {
+        if (mBindedService != null) {
+            /* mBindedService!!.myProgressDialog =
+                 MyProgressDialog.show(activity, "", "")*/
+            Handler(Looper.getMainLooper()).postDelayed({
+                val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+                mBindedService!!.scanLeDeviceNew(
+                    true,
+                    bluetoothAdapter,
+                    activity,
+                    7000
+                )
+            }, 1000)
+        } else {
+            mBindedService = BLservice()
+            mBindedService!!.btConnect = false
+            mBindedService!!.activity = activity
+            mBindedService!!.isCancellDrink = false
+            mBindedService!!.myProgressDialog =
+                MyProgressDialog.show(activity, "", "")
+            Handler(Looper.getMainLooper()).postDelayed({
+                val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+                mBindedService!!.scanLeDeviceNew(
+                    true, bluetoothAdapter, activity,  /*1, null,*/
+                    7000
+                )
+            }, 1000)
         }
     }
 

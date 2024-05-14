@@ -41,6 +41,7 @@ import com.app.barsys.models.UserGarnish
 import com.app.barsys.models.UserIngredients
 import com.app.barsys.models.UserMixerModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
@@ -48,6 +49,8 @@ import com.app.barsys.utils.Constants.STORAGE_PERMISSION_CODE
 import com.app.barsys.utils.Constants.UploadImage
 import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.UserRecipePutApiCall
+import com.app.barsys.utils.Constants.checkAdditionalIngredientQuantities
+import com.app.barsys.utils.Constants.checkQuantities
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
@@ -420,6 +423,39 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 showToast("Please enter drink name")
                 return@setOnClickListener
             }
+
+            if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+                showToast("Please select liquor or mixer")
+                return@setOnClickListener
+            }
+
+            if (!checkQuantities(liquorItemList)) {
+                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                if (isMlSelect) {
+                    showToast("Enter liquor quantity 5ml or above")
+                } else {
+                    showToast("Enter liquor quantity 0.2 oz or above")
+                }
+                return@setOnClickListener
+            }
+
+            if (!checkQuantities(mixerItemList)) {
+                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                if (isMlSelect) {
+                    showToast("Enter mixer quantity 5ml or above")
+                } else {
+                    showToast("Enter mixer quantity 0.2 oz or above")
+                }
+                return@setOnClickListener
+            }
+            if (additionalIngredientsItemList.isNotEmpty()) {
+                if (!checkAdditionalIngredientQuantities(additionalIngredientsItemList)) {
+                    showToast("Enter Additional Ingredient quantity")
+                    return@setOnClickListener
+                }
+
+            }
+
             if (imageUrl != null) {
                 val part: MultipartBody.Part = getMultipartFromUri(this, imageUrl!!)!!
                 uploadMedia(this, UploadImage, part)
@@ -751,6 +787,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 if (isIceSelect == -1) {
                     isMlSelect = true
                     if (isLiquorSelect) {
+                        val isLiquorExist =
+                            Constants.isLiquorOrMixerItemInList(liquorItemList, item)
+                        if (isLiquorExist) {
+                            Commons.showMessage(this, "Liquor already in list")
+                            return
+                        }
                         liquorItemList.add(
                             LiquorAndMixerItemModel(
                                 item.title,
@@ -766,6 +808,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                         )
                         setIngredientsData()
                     } else {
+                        val isMixerExist = Constants.isLiquorOrMixerItemInList(mixerItemList, item)
+                        if (isMixerExist) {
+                            Commons.showMessage(this, "Mixer already in list")
+                            return
+                        }
                         mixerItemList.add(
                             LiquorAndMixerItemModel(
                                 item.title,
@@ -794,6 +841,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             } else {
                 isMlSelect = true
                 if (isGarnishSelect == 1) {
+                    val isGarnishExist = Constants.isLiquorOrMixerItemInList(garnishItemList, item)
+                    if (isGarnishExist) {
+                        Commons.showMessage(this, "Garnish already in list")
+                        return
+                    }
                     garnishItemList.add(
                         LiquorAndMixerItemModel(
                             item.title,
@@ -809,6 +861,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     )
                     setGarnishData(false)
                 } else if (isGarnishSelect == 0) {
+                    val isGarnishExist =
+                        Constants.isLiquorOrMixerItemInList(additionalIngredientsItemList, item)
+                    if (isGarnishExist) {
+                        Commons.showMessage(this, "Additional Ingredient already in list")
+                        return
+                    }
                     additionalIngredientsItemList.add(
                         LiquorAndMixerItemModel(
                             item.title,
@@ -940,6 +998,10 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 uploadRecipeData()
             }
         } else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
+            val intent = Intent()
+            intent.putExtra("isFromSavedRecipe", true)
+            intent.putExtra("tab", 2)
+            setResult(RESULT_OK, intent)
             finish()
         } else if (tag.equals(UserRecipePutApiCall, ignoreCase = true)) {
             val recipeId = intent.getIntExtra("recipeId", 0)
@@ -973,7 +1035,10 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 .insertAll(userRecipeModel.userCuratedIngredientsGarnishModels)
 
             showToast("Recipe Updated Successfully")
-            setResult(RESULT_OK)
+            val intent = Intent()
+            intent.putExtra("isFromSavedRecipe", true)
+            intent.putExtra("tab", 2)
+            setResult(RESULT_OK, intent)
             finish()
         }
     }

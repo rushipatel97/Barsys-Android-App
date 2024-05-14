@@ -46,7 +46,8 @@ class FavoritesAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
-        holder.likeTv.text = crowdFavorite.likecount.toString()
+        holder.likeTv.visibility=View.GONE
+      //  holder.likeTv.text = crowdFavorite.likecount.toString()
         Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {

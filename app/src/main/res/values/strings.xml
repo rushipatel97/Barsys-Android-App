@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Barsys 3.0</string>
+    <string name="app_name">Barsys</string>
 
     <string name="service_name">OTA Service</string>
     <string name="settings">Settings</string>
