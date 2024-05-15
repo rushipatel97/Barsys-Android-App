@@ -20,6 +20,7 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.addNewLinesIfMissing
 import com.app.barsys.utils.Constants.addNumericPrefixIfMissing
 
 class RecipeDetailsFragment : Fragment {
@@ -168,7 +169,8 @@ class RecipeDetailsFragment : Fragment {
         var stringValue = Html.fromHtml(recipeModel.additionalInstrucutions.trim())
         var numericCounter = 1
         val numericString = stringValue.replace(Regex("\\•"), "${numericCounter++}.")
-        craftInstructionTv.text = addNumericPrefixIfMissing(numericString, 0)
+        var addedNumberPrefix = addNumericPrefixIfMissing(numericString, 0)
+        craftInstructionTv.text = addNewLinesIfMissing(addedNumberPrefix)
         setVisibility()
     }
 

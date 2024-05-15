@@ -867,6 +867,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             incrementApiCall()
         } else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
             val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
+            if (!recipeModels.isNullOrEmpty()) {
+                Constants.normalizeRecipeModels(recipeModels)
+            }
             AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
 
@@ -1071,6 +1074,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                  }, 100)*/
                 progressLayout.visibility = View.GONE
                 bottomView.visibility = View.VISIBLE
+
+                val intent=Intent(this,BarsysGuideActivity::class.java)
+                startActivity(intent)
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
                     myProgressDialog!!.dismiss()

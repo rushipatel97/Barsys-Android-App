@@ -44,7 +44,7 @@
             android:name=".activities.BarsysGuideActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/Theme.Transparent"/>
         <activity
             android:name=".activities.BarsAndMixologistsListActivity"
             android:exported="false"

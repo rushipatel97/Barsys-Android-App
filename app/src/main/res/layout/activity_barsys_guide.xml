@@ -15,49 +15,322 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/barsys_icon_explore" />
 
-    <LinearLayout
-        android:id="@+id/bottomView"
+    <RelativeLayout
+        android:id="@+id/menuLayout"
         android:layout_width="match_parent"
-        android:layout_height="65dp"
-        android:layout_alignParentBottom="true"
-        android:background="@drawable/bottom_option_bg"
-        android:baselineAligned="false"
-        android:weightSum="5">
+        android:layout_height="wrap_content"
+        android:layout_above="@id/bottomOptions"
+        android:visibility="gone">
 
-        <include
-            android:id="@+id/homeView"
-            layout="@layout/commons_bottom"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1" />
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:layout_marginStart="-30dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="-30dp"
+            android:alpha="0.1"
+            android:scaleType="centerCrop"
+            android:src="#D9FF8F7B"
+            app:riv_corner_radius="1000dp" />
 
-        <include
-            android:id="@+id/createView"
-            layout="@layout/commons_bottom"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1" />
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:layout_width="match_parent"
+            android:layout_height="400dp"
+            android:layout_marginStart="-30dp"
+            android:layout_marginTop="50dp"
+            android:layout_marginEnd="-30dp"
+            android:alpha="0.11"
+            android:padding="30dp"
+            android:scaleType="centerCrop"
+            android:src="#D9FF8F7B"
+            app:riv_corner_radius="1000dp" />
 
-        <include
-            android:id="@+id/exploreView"
-            layout="@layout/commons_bottom"
-            android:layout_width="0dp"
+        <RelativeLayout
+            android:layout_width="250dp"
             android:layout_height="match_parent"
-            android:layout_weight="1" />
+            android:layout_alignParentEnd="true">
 
-        <include
-            android:id="@+id/myBarView"
-            layout="@layout/commons_bottom"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1" />
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.5"
+                android:background="@color/black" />
 
-        <include
-            android:id="@+id/moreView"
-            layout="@layout/commons_bottom"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1" />
-    </LinearLayout>
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="50dp"
+                android:layout_marginBottom="200dp"
+                android:src="@drawable/menu_layout_img" />
+        </RelativeLayout>
+
+    </RelativeLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/descriptionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/skipNextLayout"
+        android:background="@color/transparant">
+
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/transparant"
+            android:fontFamily="@font/inter_semibold"
+            android:letterSpacing="0.01"
+            android:text="Explore"
+            android:textColor="@color/like_color"
+            android:textSize="22dp" />
+
+        <TextView
+            android:id="@+id/descriptionTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/titleTv"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="25dp"
+            android:layout_marginEnd="25dp"
+            android:background="@color/transparant"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:letterSpacing="0.01"
+            android:text="Browse mixologist-crafted recipes, check out top bars, and our own cocktail creations"
+            android:textColor="@color/white4"
+            android:textSize="18dp" />
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/exploreArrowIv"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/descriptionLayout"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="110dp"
+        android:src="@drawable/explore_guide_arrow"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/myBarArrowIv"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/descriptionLayout"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="110dp"
+        android:src="@drawable/explore_guide_arrow"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/craftArrowIv"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/descriptionLayout"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="110dp"
+        android:background="@color/transparant"
+        android:rotation="340"
+        android:src="@drawable/craft_guide_arrow"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/createArrowIv"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/descriptionLayout"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="110dp"
+        android:src="@drawable/create_guide_arrow"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/menuArrowIv"
+        android:layout_width="100dp"
+        android:layout_height="300dp"
+        android:layout_above="@+id/descriptionLayout"
+        android:layout_marginStart="60dp"
+        android:background="@color/transparant"
+        android:src="@drawable/menu_guide_arrow"
+        android:visibility="gone" />
+
+    <RelativeLayout
+        android:id="@+id/skipNextLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/bottomOptions"
+        android:layout_marginTop="20dp">
+
+        <TextView
+            android:id="@+id/skipTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:letterSpacing="0.01"
+            android:text="Skip"
+            android:textColor="@color/like_color"
+            android:textSize="16dp" />
+
+        <ImageView
+            android:id="@+id/nextIv"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:src="@drawable/guide_fload_btn" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/bottomOptions"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:layout_alignParentBottom="true">
+
+        <RelativeLayout
+            android:id="@+id/exploreHighLightIv"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginBottom="-30dp"
+            android:visibility="invisible">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.45"
+                app:cardBackgroundColor="#FF8F7B"
+                app:cardCornerRadius="100dp" />
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_centerInParent="true"
+                android:alpha="0.15"
+                android:src="#FF8F7B"
+                app:riv_corner_radius="100dp" />
+
+            <include
+                android:id="@+id/exploreView"
+                layout="@layout/commons_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/myBarHighLightIv"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_alignParentBottom="true"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="-50dp"
+            android:layout_marginBottom="-30dp"
+            android:layout_toRightOf="@id/exploreHighLightIv"
+            android:visibility="invisible">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.45"
+                app:cardBackgroundColor="#FF8F7B"
+                app:cardCornerRadius="100dp" />
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_centerInParent="true"
+                android:alpha="0.15"
+                android:src="#FF8F7B"
+                app:riv_corner_radius="100dp" />
+
+            <include
+                android:id="@+id/myBarView"
+                layout="@layout/commons_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/craftHighLightIv"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="-20dp"
+            android:layout_marginBottom="-30dp"
+            android:visibility="invisible">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.45"
+                app:cardBackgroundColor="#FF8F7B"
+                app:cardCornerRadius="100dp" />
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_centerInParent="true"
+                android:alpha="0.15"
+                android:src="#FF8F7B"
+                app:riv_corner_radius="100dp" />
+
+            <include
+                android:id="@+id/homeView"
+                layout="@layout/commons_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true" />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/createHighLightIv"
+            android:layout_width="140dp"
+            android:layout_height="140dp"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="-50dp"
+            android:layout_marginBottom="-30dp"
+            android:layout_toRightOf="@id/craftHighLightIv"
+            android:visibility="invisible">
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.45"
+                app:cardBackgroundColor="#FF8F7B"
+                app:cardCornerRadius="100dp" />
+
+            <com.makeramen.roundedimageview.RoundedImageView
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:layout_centerInParent="true"
+                android:alpha="0.15"
+                android:src="#FF8F7B"
+                app:riv_corner_radius="100dp" />
+
+            <include
+                android:id="@+id/createView"
+                layout="@layout/commons_bottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true" />
+        </RelativeLayout>
+    </RelativeLayout>
+
 
 </RelativeLayout>

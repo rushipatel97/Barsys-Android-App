@@ -78,7 +78,7 @@ class SelectedLiquorAndMixerAdapter(
 
                 }
 
-                holder.qtyTv.text = "%.1f".format(selectedQty)
+                holder.qtyTv.text = "%.2f".format(selectedQty)
                 updateQuantity.setQuantity(position, selectedQty, false)
             }
         }
@@ -90,7 +90,7 @@ class SelectedLiquorAndMixerAdapter(
                 selectedQty += 0.5
             }
 
-            holder.qtyTv.text = "%.1f".format(selectedQty)
+            holder.qtyTv.text = "%.2f".format(selectedQty)
             updateQuantity.setQuantity(position, selectedQty, false)
 
         }

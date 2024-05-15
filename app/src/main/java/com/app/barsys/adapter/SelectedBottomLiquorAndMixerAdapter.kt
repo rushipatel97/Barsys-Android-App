@@ -71,7 +71,7 @@ class SelectedBottomLiquorAndMixerAdapter(
                     }
 
                 }
-                holder.qtyTv.text = "%.1f".format(selectedQty)
+                holder.qtyTv.text = "%.2f".format(selectedQty)
                 updateQuantity.setQuantity(position, selectedQty)
             }
         }
@@ -82,7 +82,7 @@ class SelectedBottomLiquorAndMixerAdapter(
             } else if (!isMlSelect && selectedQty < 34) {
                 selectedQty += 0.5
             }
-            holder.qtyTv.text = "%.1f".format(selectedQty)
+            holder.qtyTv.text = "%.2f".format(selectedQty)
             updateQuantity.setQuantity(position, selectedQty)
         }
         if (position == itemList.size - 1) {

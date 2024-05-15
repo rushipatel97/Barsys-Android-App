@@ -29,6 +29,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import org.json.JSONObject
 import java.io.IOException
+import java.text.Normalizer
 import java.time.ZoneId
 import java.time.format.TextStyle
 import java.util.Locale
@@ -408,12 +409,12 @@ object Constants {
             return "0"
         }
         val f = quantity.toFloat() / 29.5735f
-        return String.format("%.1f", f)
+        return String.format("%.2f", f)
     }
 
     fun getMLFromOz(ounces: Double): Double {
         var quantity = ounces * 29.5735
-        return String.format("%.1f", quantity).toDouble()
+        return String.format("%.2f", quantity).toDouble()
     }
 
     fun getMLFromOzRoundUp(ounces: Double): Double {
@@ -464,6 +465,16 @@ object Constants {
         }
 
         return reconstructedSentence.toString().trim()
+    }
+    fun addNewLinesIfMissing(input: String): String {
+        // Check if the string contains newline characters
+        return if (!input.contains("\n")) {
+            // Use a regex to dynamically find and add newlines before numbered steps
+            input.replace(Regex("(\\d+\\.)"), "\n\n$1").trim()
+        } else {
+            // Return the original string if it already contains newlines
+            input
+        }
     }
 
     fun readJsonFromAssets(context: Context, fileName: String): JsonElement? {
@@ -571,6 +582,18 @@ object Constants {
         item: LiquorAndMixerItemModel
     ): Boolean {
         return liquorItemList.any { it.id == item.id }
+    }
+    fun getNormalizedString(text: String): String {
+        var normalizedText = text.replace("'", "")
+        normalizedText = Normalizer.normalize(normalizedText, Normalizer.Form.NFD)
+        return normalizedText.replace(Regex("[^\\p{ASCII}]"), "")
+    }
+
+    fun normalizeRecipeModels(recipeModels: ArrayList<RecipeModel>) {
+        for (recipe in recipeModels) {
+            recipe.name = getNormalizedString(recipe.name)
+            recipe.recipesIngredients = getNormalizedString(recipe.recipesIngredients!!)
+        }
     }
 
 }

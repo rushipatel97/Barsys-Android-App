@@ -177,6 +177,7 @@ class SelectQuantityActivity : BaseActivity() {
                     val quantity =
                         Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
                     enterQtyEdt.setText(Constants.getMLFromRoundUp(quantity).toString())
+                    enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
 
             }
@@ -189,6 +190,7 @@ class SelectQuantityActivity : BaseActivity() {
                     val quantity =
                         Constants.getOZToML((enterQtyEdt.text.toString().trim()))
                     enterQtyEdt.setText(quantity.toString())
+                    enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
 
             }

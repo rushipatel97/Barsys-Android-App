@@ -280,8 +280,14 @@ class SearchFragment : Fragment() {
                 recipes.clear()
                 filterRecipes.clear()
                 resetData()
-                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
-                    ?.getAllSearchWithIngredient("", 0) as ArrayList<RecipeModel>
+                val searchTerm = searchEditText.text.toString().trim()
+                if (searchTerm.isEmpty()) {
+                    recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                        ?.getAllSearchWithIngredient("", 0) as ArrayList<RecipeModel>
+                } else {
+                    recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                        ?.getAllSearchWithIngredient("%$searchTerm%", 0) as ArrayList<RecipeModel>
+                }
                 filterRecipes.addAll(recipes)
 
                 readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
