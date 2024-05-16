@@ -83,6 +83,7 @@ public class BLservice implements DataListener {
     public static BluetoothDevice deviceFinal;
     boolean connected = false;
     boolean fastMode = false;
+    private boolean isReceiverRegistered = false;
 
     private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
         @Override
@@ -113,6 +114,19 @@ public class BLservice implements DataListener {
                                     }
                                 }
                                 hashMap.put(device.getName(), blEdevice);
+                                Log.e("checkBluetoothFunction", "deviceFound: ");
+
+                                if (hashMap.size() > 0) {
+                                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
+                                        if (activity instanceof HomeActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((HomeActivity) activity).openDialog2(hashMap);
+                                            }
+
+                                        }
+                                    }
+                                }
 
                                 // Get the UUIDs associated with the device
                                 ParcelUuid[] uuids = device.getUuids();
@@ -132,28 +146,31 @@ public class BLservice implements DataListener {
             }
             if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)) {
                 isSearchWorking = false;
-                bluetoothadapter.cancelDiscovery();
+                //bluetoothadapter.cancelDiscovery();
                 if (hashMap.size() > 0) {
 
                     dismissProgressDialog();
 
                     if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
                         if (hashMap.size() > 0) {
-                            if (activity instanceof HomeActivity) {
+                           /* if (activity instanceof HomeActivity) {
                                 if (!isSearchDialogCancel) {
                                     ((HomeActivity) activity).openDialog2(hashMap);
                                 }
 
-                            }
+                            }*/
                         } else {
                             activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
 
                             activity.runOnUiThread(() -> {
-                                if (activity instanceof HomeActivity) {
-                                    ((HomeActivity) activity).dismissSearchDialog();
+                                if (!isSearchDialogCancel) {
+                                    if (activity instanceof HomeActivity) {
+                                        ((HomeActivity) activity).dismissSearchDialog();
+                                    }
+                                    dismissProgressDialog();
+                                    Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                                 }
-                                dismissProgressDialog();
-                                Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+
                             });
                         }
                     }
@@ -161,11 +178,13 @@ public class BLservice implements DataListener {
                     activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
 
                     activity.runOnUiThread(() -> {
-                        if (activity instanceof HomeActivity) {
-                            ((HomeActivity) activity).dismissSearchDialog();
+                        if (!isSearchDialogCancel) {
+                            if (activity instanceof HomeActivity) {
+                                ((HomeActivity) activity).dismissSearchDialog();
+                            }
+                            dismissProgressDialog();
+                            Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                         }
-                        dismissProgressDialog();
-                        Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                     });
                 }
             }
@@ -180,14 +199,21 @@ public class BLservice implements DataListener {
         }
 
         this.activity = activity;
-        this.bluetoothadapter = bluetoothAdapter;
+        if (this.bluetoothadapter == null) {
+            this.bluetoothadapter = bluetoothAdapter;
+        }
+        if (this.bluetoothadapter.isDiscovering()) {
+            this.bluetoothadapter.cancelDiscovery();
+            Log.e("checkBluetoothFunction", "cancelDiscover: ");
+        }
+
         if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
         if (enable) {
-            mHandler.postDelayed(() -> {
-               // bluetoothadapter.cancelDiscovery();
-               /* if (hashMap.size() > 0) {
+            /*mHandler.postDelayed(() -> {
+                 bluetoothadapter.cancelDiscovery();
+                if (hashMap.size() > 0) {
 
                     dismissProgressDialog();
 
@@ -218,19 +244,33 @@ public class BLservice implements DataListener {
                         dismissProgressDialog();
                         Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
                     });
-                }*/
-            }, SCAN_PERIOD);
+                }
+            }, SCAN_PERIOD);*/
+            mHandler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    if (!BLservice.this.bluetoothadapter.isDiscovering()) {
+                        BLservice.this.bluetoothadapter.startDiscovery();
+                        Log.e("checkBluetoothFunction", "startAgain: ");
+                        if (!isReceiverRegistered) {
+                            Log.e("checkBluetoothFunction", "callBroadCast: ");
+                            IntentFilter discoverDevicesIntent = new IntentFilter(BluetoothDevice.ACTION_FOUND);
+                            discoverDevicesIntent.addAction(BluetoothAdapter.ACTION_DISCOVERY_STARTED);
+                            discoverDevicesIntent.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
 
-            this.bluetoothadapter.startDiscovery();
-            IntentFilter discoverDevicesIntent = new IntentFilter(BluetoothDevice.ACTION_FOUND);
-            discoverDevicesIntent.addAction(bluetoothadapter.ACTION_DISCOVERY_STARTED);
-            discoverDevicesIntent.addAction(bluetoothadapter.ACTION_DISCOVERY_FINISHED);
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                                activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent, Context.RECEIVER_EXPORTED);
+                            } else {
+                                activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent);
+                            }
+                            isReceiverRegistered = true;
+                        }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent, Context.RECEIVER_EXPORTED);
-            } else {
-                activity.registerReceiver(mBroadcastReceiver, discoverDevicesIntent);
-            }
+                    }
+                }
+            }, 100);
+
+
         } else {
             bluetoothadapter.cancelDiscovery();
         }
@@ -443,7 +483,13 @@ public class BLservice implements DataListener {
             String[] responseStringArray = message.split(",");*/
 
             if (message.equalsIgnoreCase("200,401")) {
-                BarsysApplication.drinkStarted = false;
+                mHandler.postDelayed(new Runnable() {
+                    @Override
+                    public void run() {
+                        BarsysApplication.drinkStarted = false;
+                    }
+                }, 2000);
+
             }
 
             if (activity instanceof PouringActivity) {

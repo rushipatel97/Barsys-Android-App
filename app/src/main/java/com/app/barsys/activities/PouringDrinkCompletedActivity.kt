@@ -3,6 +3,7 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -58,6 +59,8 @@ class PouringDrinkCompletedActivity : BaseActivity() {
         val ingredient_tv: TextView = findViewById(R.id.ingredient_tv)
         val makeAgainTv: TextView = findViewById(R.id.make_again_tv)
         val customizeTv: TextView = findViewById(R.id.customize_tv)
+        val item_name_tv: TextView = findViewById(R.id.item_name_tv)
+        val info_tv: TextView = findViewById(R.id.info_tv)
         val doneTv: TextView = findViewById(R.id.done_tv)
 
         cocktailsName.text = recipeModel!!.name
@@ -84,7 +87,10 @@ class PouringDrinkCompletedActivity : BaseActivity() {
             ingredient_tv.text = Config.getNonRequiredGarnish(this, recipeModel!!.id, true)!![0]
         }
 
-
+        if (ingredient_tv.text.toString().trim().isEmpty()) {
+            info_tv.visibility = View.GONE
+            item_name_tv.text = "Your drink is completed. Enjoy!"
+        }
 
         makeAgainTv.setOnClickListener {
 
@@ -98,7 +104,7 @@ class PouringDrinkCompletedActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            startActivity(intent)
             finish()
         }
 

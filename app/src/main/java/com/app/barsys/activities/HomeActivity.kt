@@ -19,6 +19,7 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
@@ -29,6 +30,7 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication.Companion.hashMap
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
 import com.app.barsys.baseclass.BaseActivity
@@ -552,7 +554,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun openDialog() {
-        isSearchDialogCancel = false;
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -575,6 +576,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             setOnResume()
             bluetoothClick()
+            isSearchDialogCancel = false;
             //openDialog2(HashMap())
         }
 
@@ -606,18 +608,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (searchableDeviceDialog != null && searchableDeviceDialog!!.isShowing) {
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
+                isSearchDialogCancel = true
             }
             searchableDeviceDialog!!.dismiss()
         }
     }
 
 
-    fun openDialog2(hashMap: HashMap<String, BLEdevice>) {
+    fun openDialog2(hashMap2: HashMap<String, BLEdevice>) {
         if (searchableDeviceDialog == null || !searchableDeviceDialog!!.isShowing) {
             //searchableDeviceDialog!!.dismiss()
             searchableDeviceDialog = Dialog(this, R.style.CustomDialogStyle)
             searchableDeviceDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            searchableDeviceDialog!!.setCancelable(true)
+            searchableDeviceDialog!!.setCancelable(false)
             searchableDeviceDialog!!.setContentView(R.layout.dialog_device_listing)
             searchableDeviceDialog!!.show()
         }
@@ -625,7 +628,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val backImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.backImageView)
         val recyclerView = searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
         val lookingDeviceTv = searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
-        if (hashMap.isEmpty()) {
+        if (hashMap2.isEmpty()) {
             lookingDeviceTv.visibility = View.VISIBLE
             recyclerView.visibility = View.GONE
             backImageView.visibility = View.GONE
@@ -635,8 +638,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             backImageView.visibility = View.GONE
 
             val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
-            for (key in hashMap.keys) {
-                list.add(hashMap[key]!!)
+            for (key in hashMap2.keys) {
+                list.add(hashMap2[key]!!)
             }
             val adapter = AvailableMachineAdapter(list, mBindedService, activity, null)
             adapter.dialog = searchableDeviceDialog
@@ -659,6 +662,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         backImageView.setOnClickListener {
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
+                isSearchDialogCancel = true
             }
             searchableDeviceDialog!!.dismiss()
             openDialog()
@@ -667,6 +671,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         closeImageView.setOnClickListener {
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
+                isSearchDialogCancel = true
             }
             searchableDeviceDialog!!.dismiss()
         }
@@ -1075,7 +1080,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 progressLayout.visibility = View.GONE
                 bottomView.visibility = View.VISIBLE
 
-                val intent=Intent(this,BarsysGuideActivity::class.java)
+                val intent = Intent(this, BarsysGuideActivity::class.java)
                 startActivity(intent)
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {

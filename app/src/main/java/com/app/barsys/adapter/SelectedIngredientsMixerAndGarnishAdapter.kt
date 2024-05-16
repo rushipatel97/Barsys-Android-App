@@ -67,7 +67,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
                 if (selectedType == 3) {
-                    selectedQty -= 0.5
+                    selectedQty -= 1
                 } else {
                     if (isMlSelect) {
                         if (selectedQty >= 5) {
@@ -94,7 +94,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty <= 270) {
                 if (selectedType == 3) {
-                    selectedQty += 0.5
+                    selectedQty += 1
                 } else {
                     if (isMlSelect && selectedQty < 270) {
                         selectedQty += 5.0

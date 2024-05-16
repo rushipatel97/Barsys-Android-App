@@ -80,7 +80,7 @@
                 android:includeFontPadding="false"
                 android:letterSpacing="0.02"
                 android:lineSpacingExtra="0sp"
-                android:text="A few additional ingredients are required to complete your drink. Please remove the glass and press next to continue."
+                android:text="Please remove the glass from the machine and press next to continue."
                 android:textColor="@color/white"
                 android:textSize="16dp" />
 

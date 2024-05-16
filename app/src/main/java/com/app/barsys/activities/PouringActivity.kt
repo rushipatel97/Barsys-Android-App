@@ -174,8 +174,11 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         activity = this
 
         if (mBindedService != null && mBindedService!!.btConnect) {
-            isSendMessage = true
-            mBindedService!!.startCommand()
+            Handler().postDelayed(Runnable {
+                isSendMessage = true
+                mBindedService!!.startCommand()
+            }, 500)
+
         }
     }
 
@@ -229,6 +232,14 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
             //glass placed
             isWaitingForGlass = false
             runOnUiThread { showfullLayout() }
+            if (message.equals("219,401", ignoreCase = true)) {
+                runOnUiThread {
+                    if (names.size > pos) {
+                        ingredientNameTextView.text = names[pos]
+                        qtyTv.text = quantity[pos] + " ml"
+                    }
+                }
+            }
             Log.e("checkGlass", "placed: " + message)
         } else if (message.equals("218,$pos,405", ignoreCase = true)) {
             // First ingredient can be poured
@@ -308,8 +319,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
                     }
-                    startActivityForResult(intent, Constants.MoreOptionRequestCode)
-                    setResult(RESULT_OK)
+                    startActivity(intent)
                     finish()
                 } else {
                     val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
@@ -318,8 +328,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
                     }
-                    startActivityForResult(intent, Constants.MoreOptionRequestCode)
-                    setResult(RESULT_OK)
+                    startActivity(intent)
                     finish()
                 }
 

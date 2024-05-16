@@ -86,14 +86,21 @@ class SelectQuantityActivity : BaseActivity() {
         }
         addQtyIv.setOnClickListener {
             var qty = 0.0
-            if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                qty = enterQtyEdt.text.toString().toDouble()
-            }
+            if (isGarnishSelect != -1) {
+                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                    qty = enterQtyEdt.text.toString().toDouble()
+                }
+                qty++
+            } else {
+                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                    qty = enterQtyEdt.text.toString().toDouble()
+                }
 
-            if (isMlSelect && qty < 270) {
-                qty += 5.0
-            } else if (!isMlSelect && qty < 34) {
-                qty += 0.5
+                if (isMlSelect && qty < 270) {
+                    qty += 5.0
+                } else if (!isMlSelect && qty < 34) {
+                    qty += 0.5
+                }
             }
 
             enterQtyEdt.setText(qty.toString())
@@ -104,20 +111,25 @@ class SelectQuantityActivity : BaseActivity() {
             if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
                 var qty = enterQtyEdt.text.toString().toDouble()
                 if (qty > 0) {
-                    if (isMlSelect) {
-                        if (qty >= 5) {
-                            qty -= 5
-                        } else {
-                            qty = 0.0
-                        }
+                    if (isGarnishSelect != -1) {
+                        qty--
                     } else {
-                        if (qty >= 0.5) {
-                            qty -= 0.5
+                        if (isMlSelect) {
+                            if (qty >= 5) {
+                                qty -= 5
+                            } else {
+                                qty = 0.0
+                            }
                         } else {
-                            qty = 0.0
-                        }
+                            if (qty >= 0.5) {
+                                qty -= 0.5
+                            } else {
+                                qty = 0.0
+                            }
 
+                        }
                     }
+
                     enterQtyEdt.setText(qty.toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
@@ -152,7 +164,7 @@ class SelectQuantityActivity : BaseActivity() {
 
             var quantity = 0.0
 
-            if (!isMlSelect ) {
+            if (!isMlSelect) {
                 quantity = Constants.getMLFromRoundUp(
                     Constants.getMLFromOz(
                         (enterQtyEdt.text.toString().trim()).toDouble()

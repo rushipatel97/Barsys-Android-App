@@ -84,8 +84,7 @@ class PouringCompleteActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivityForResult(intent, Constants.MoreOptionRequestCode)
-            setResult(RESULT_OK)
+            startActivity(intent)
             finish()
         }
 
@@ -96,8 +95,7 @@ class PouringCompleteActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivityForResult(intent, Constants.MoreOptionRequestCode)
-            setResult(RESULT_OK)
+            startActivity(intent)
             finish()
         }
     }

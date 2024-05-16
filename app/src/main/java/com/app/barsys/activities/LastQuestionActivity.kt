@@ -57,9 +57,9 @@ class LastQuestionActivity : BaseActivity() {
             "Bitter",
             "Umami",
             "Salty",
-            "Astringent",
-            "Spicy",
-            "Minty"
+            "Pungent",
+            "Acidic",
+            "Cool"
         )
         for (i in categoryList.indices) {
             var isItemClick = false

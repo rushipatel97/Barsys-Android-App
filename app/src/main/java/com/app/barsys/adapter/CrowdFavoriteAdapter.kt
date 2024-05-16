@@ -49,6 +49,7 @@ class CrowdFavoriteAdapter(
         Glide.with(mContext).load(crowdFavorite.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
         holder.likeTv.text = crowdFavorite.likecount.toString()
+        holder.likeTv.visibility=View.GONE
 
         if (crowdFavorite.likedByYou == 0) {
             holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
