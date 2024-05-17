@@ -124,6 +124,10 @@ class PouringDrinkCompletedActivity : BaseActivity() {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
+            if (recipeModel!!.id == 0) {
+                val broadcastIntent = Intent("deleteRecipeBroadcastReceiver")
+                sendBroadcast(broadcastIntent)
+            }
             finish()
         }
 
