@@ -63,6 +63,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var countDownTimer: CountDownTimer? = null
+    private var isFromMakeAgain: Boolean = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
@@ -70,9 +71,19 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
 
+        isFromMakeAgain = intent.getBooleanExtra("isFromMakeAgain", false)
         activity = this
-        setOnResume()
+        if (isFromMakeAgain) {
+            Handler().postDelayed(Runnable {
+                setOnResume()
+                mBindedService!!.startCommand()
+            }, 2000)
+
+        } else {
+            setOnResume()
+        }
         init()
+
     }
 
     private fun init() {
@@ -173,13 +184,11 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         activity = this
 
-        if (mBindedService != null && mBindedService!!.btConnect) {
-            Handler().postDelayed(Runnable {
-                isSendMessage = true
-                mBindedService!!.startCommand()
-            }, 500)
-
+        isSendMessage = true
+        if (!isFromMakeAgain) {
+            mBindedService!!.startCommand()
         }
+
     }
 
     fun sendCommand(s: String) {

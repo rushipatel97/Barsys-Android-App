@@ -13,6 +13,7 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
@@ -96,14 +97,20 @@ class PouringDrinkCompletedActivity : BaseActivity() {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
-            val intent = Intent(this, PouringActivity::class.java)
-            intent.putExtra("recipeId", recipeModel!!.id)
-            if (recipeModel!!.id == 0) {
-                intent.putExtra("liquorItemList", liquorItemList)
-                intent.putExtra("mixerItemList", mixerItemList)
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                val intent = Intent(this, PouringActivity::class.java)
+                intent.putExtra("recipeId", recipeModel!!.id)
+                intent.putExtra("isFromMakeAgain", true)
+                if (recipeModel!!.id == 0) {
+                    intent.putExtra("liquorItemList", liquorItemList)
+                    intent.putExtra("mixerItemList", mixerItemList)
+                }
+                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                finish()
+            } else {
+                showToast("Device not connected")
             }
-            startActivity(intent)
-            finish()
+
         }
 
         customizeTv.setOnClickListener {

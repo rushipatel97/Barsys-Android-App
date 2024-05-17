@@ -257,7 +257,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         craftTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
-
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
