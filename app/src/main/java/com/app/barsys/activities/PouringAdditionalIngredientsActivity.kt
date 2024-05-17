@@ -72,7 +72,7 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            startActivity(intent)
             finish()
         }
     }

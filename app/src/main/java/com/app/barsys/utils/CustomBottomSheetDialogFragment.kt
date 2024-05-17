@@ -131,6 +131,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                 if (bothSelectedItemList.isNotEmpty()) {
                     if (checkQuantities(bothSelectedItemList)) {
+                        dialog?.dismiss()
                         val intent = Intent(requireActivity(), PouringActivity::class.java)
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)

@@ -1,12 +1,10 @@
 package com.app.barsys.activities
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -113,24 +111,11 @@ class PouringDrinkCompletedActivity : BaseActivity() {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
-            /*val intent = Intent(this, RecipeActivity::class.java)
-            intent.putExtra("tab", 2)
-            intent.putExtra("recipeId", recipeModel.id)
-            intent.putExtra("fromRecipeDetails", true)
-            intent.putExtra("fromCustomizePouring", true)
-            if (recipeModel.id != 0) {
-                if (recipeModel.isCustom == 1) {
-                    intent.putExtra("isCustom", true)
-                } else {
-                    intent.putExtra("isCustom", false)
-                }
-            } else {
-                intent.putExtra("liquorItemList", liquorItemList)
-                intent.putExtra("mixerItemList", mixerItemList)
+            if (recipeModel!!.id != 0) {
+                val broadcastIntent = Intent("customRecipeBroadcastReceiver")
+                sendBroadcast(broadcastIntent)
             }
 
-           // setResult(Activity.RESULT_OK, intent)
-            startActivityForResult(intent, Constants.MoreOptionRequestCode)*/
             finish()
         }
 

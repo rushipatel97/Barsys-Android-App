@@ -1,7 +1,11 @@
 package com.app.barsys.activities
 
 import android.app.Activity
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
@@ -50,30 +54,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         activity = this
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
-        /*        setOnResume()
-                bluetoothClick()*/
         recipeId = intent.getIntExtra("recipeId", 0)
         isCustom = intent.getBooleanExtra("isCustom", false)
-       /* val fromCustomizePouring = intent.getBooleanExtra("fromCustomizePouring", false)
-
-        if (fromCustomizePouring) {
-            val intent2 = Intent()
-            val recipeId: Int? = intent?.getIntExtra("recipeId", 0)
-            if (recipeId != 0) {
-                val isCustom: Boolean? =
-                    intent?.getBooleanExtra("isCustom", false)
-                intent2.putExtra("recipeId", recipeId)
-                intent2.putExtra("fromRecipeDetails", true)
-                intent2.putExtra("isCustom", isCustom)
-                setResult(RESULT_OK, intent2)
-                finish()
-                return
-            }
-
-        }*/
         if (isCustom) {
             setCustomRecipeData()
             init()
+            setLocalBroadCast()
             return
         } else {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
@@ -85,6 +71,33 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         recipeModel = Config.getRecipe(this, recipeModel)
 
         init()
+        setLocalBroadCast()
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("customRecipeBroadcastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(customRecipeBroadcastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(customRecipeBroadcastReceiver, intentFilter)
+        }
+
+    }
+
+    val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+
+            // Handle the broadcast received from the service
+            if ("customRecipeBroadcastReceiver" == intent.action) {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("fromRecipeDetails", true)
+                intent.putExtra("isCustom", isCustom)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+        }
     }
 
     private fun setCustomRecipeData() {
@@ -374,5 +387,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             setResult(RESULT_OK)
             finish()
         }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // Unregister the BroadcastReceiver
+        unregisterReceiver(customRecipeBroadcastReceiver)
     }
 }
