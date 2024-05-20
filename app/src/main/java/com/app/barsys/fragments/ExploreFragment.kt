@@ -102,8 +102,8 @@ class ExploreFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
         init(view)
 
-        // setVideoViewPager()
-        //setupIndicator()
+        setVideoViewPager()
+        setupIndicator()
         setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()

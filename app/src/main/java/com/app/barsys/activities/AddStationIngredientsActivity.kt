@@ -1,0 +1,237 @@
+package com.app.barsys.activities
+
+import android.content.Context
+import android.content.Intent
+import android.os.AsyncTask
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.EditText
+import android.widget.ImageView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.app.barsys.R
+import com.app.barsys.adapter.AddLiquorMixerAdapter
+import com.app.barsys.adapter.AddLiquorMixerInventoryAdapter
+import com.app.barsys.adapter.AddStationIngredientsAdapter
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.GlassModel
+import com.app.barsys.database.IceModel
+import com.app.barsys.database.IngredientsTable
+import com.app.barsys.database.MixersTable
+import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
+import com.app.barsys.utils.MyProgressDialog
+
+class AddStationIngredientsActivity : BaseActivity() {
+    private lateinit var backImg: ImageView
+    private lateinit var moreIv: ImageView
+    private lateinit var searchIcon: ImageView
+    private lateinit var searchEditText: EditText
+    private lateinit var itemRecyclerview: RecyclerView
+    private var asyncTask: getAllIngredients? = null
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_add_station_ingredients)
+        init()
+        setData("")
+    }
+
+    private fun init() {
+        backImg = findViewById(R.id.back_img)
+        searchEditText = findViewById(R.id.searchEditText)
+        itemRecyclerview = findViewById(R.id.item_recyclerview)
+        searchIcon = findViewById(R.id.searchIcon)
+        moreIv = findViewById(R.id.moreIv)
+
+        backImg.setOnClickListener {
+            finish()
+        }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
+        }
+
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                }
+                setData(p0.toString())
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+        })
+        searchIcon.setOnClickListener {
+            if (searchEditText.text.isNotEmpty()) {
+                searchEditText.setText("")
+            }
+        }
+    }
+
+    private fun setData(searchTerm: String) {
+        asyncTask?.let {
+            if (!it.isCancelled) {
+                it.cancel(true)
+            }
+        }
+
+        asyncTask = getAllIngredients(
+            searchTerm,
+            this,
+            itemRecyclerview
+        )
+        asyncTask?.execute()
+    }
+
+    private class getAllIngredients(
+        private val search: String,
+        private val context: Context,
+        private val itemRecyclerview: RecyclerView
+    ) :
+        AsyncTask<Void, Void, ArrayList<LiquorAndMixerItemModel>>() {
+
+        private var myProgressDialog: MyProgressDialog? = null
+        private var search1 = ""
+
+        init {
+            if (!search.equals("", ignoreCase = true)) {
+                this.search1 = "%$search%"
+            }
+        }
+
+        override fun onPreExecute() {
+            super.onPreExecute()
+
+            if (search.equals("", ignoreCase = true)) {
+                myProgressDialog = MyProgressDialog.show(context, "", "")
+            }
+        }
+
+        override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel>? {
+            var ingredientsModels: List<IngredientsTable> = ArrayList()
+            var filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+            if (search1.equals("", ignoreCase = true)) {
+                ingredientsModels =
+                    AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+                        .getAllBranded()
+
+                val topListLiquors: List<IngredientsTable> =
+                    Constants.getFinalLiquors(context)
+
+                val generic = AppDatabase.getDatabase(context)!!
+                    .ingredientsDao()!!.allGeneric
+
+                ingredientsModels.addAll(0, generic)
+
+                ingredientsModels.addAll(0, topListLiquors)
+            } else {
+                ingredientsModels =
+                    AppDatabase.getDatabase(context)!!.ingredientsDao()
+                        ?.getAllLimit(search1)!!
+            }
+
+            for (lq in ingredientsModels!!) {
+
+                val brandName =
+                    AppDatabase.getDatabase(context)?.ingredientsBrandDao()
+                        ?.getBrandName(lq.brand)
+
+                val finalItem = LiquorAndMixerItemModel(
+                    lq.name,
+                    brandName,
+                    false,
+                    "",
+                    0.0,
+                    lq.id,
+                    lq.brand,
+                    lq.isCustom
+                )
+
+                filterItemList.add(
+                    finalItem
+                )
+            }
+            return filterItemList
+        }
+
+        override fun onPostExecute(filterItemList: ArrayList<LiquorAndMixerItemModel>?) {
+            super.onPostExecute(filterItemList)
+
+            if (myProgressDialog != null && myProgressDialog!!.isShowing()) {
+                myProgressDialog!!.dismiss()
+            }
+            if (search.isEmpty()) {
+                filterItemList!!.sortBy { it.title }
+            } else {
+                filterItemList!!.sortBy {
+                    when {
+                        it.title!!.startsWith(
+                            search,
+                            ignoreCase = true
+                        ) -> -1 // Search term appears at the beginning
+                        it.title!!.contains(
+                            search,
+                            ignoreCase = true
+                        ) -> 0 // Search term appears anywhere
+                        else -> 1 // Search term doesn't appear
+                    }
+                }
+            }
+            var currentHeaderChar = '0'
+
+            for (model in filterItemList!!) {
+                val titleFirstChar = model.title!!.firstOrNull()?.uppercaseChar()
+
+                if (titleFirstChar != null) {
+                    if (titleFirstChar != currentHeaderChar) {
+                        model.showHeader = true
+                        model.firstChar = titleFirstChar.toString()
+                        currentHeaderChar = titleFirstChar
+                    }
+                }
+            }
+            val readyAdapter =
+                AddStationIngredientsAdapter(
+                    filterItemList,
+                    context
+                )
+            val layoutManager =
+                LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            itemRecyclerview.layoutManager = layoutManager
+            itemRecyclerview.adapter = readyAdapter
+            itemRecyclerview.onFlingListener = null
+        }
+    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == 111 && resultCode == RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
+            val item: LiquorAndMixerItemModel =
+                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+            val intent = Intent()
+            intent.putExtra("item", item)
+            setResult(RESULT_OK, intent)
+            finish()
+        }
+    }
+}

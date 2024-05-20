@@ -29,7 +29,10 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var numberPicker: NumberPicker
     private lateinit var swipeLayout: LinearLayout
     private var isMlSelect = true
+    private var isFromStation = false
     private var isGarnishSelect = -1
+    private lateinit var mainQtyBg: View
+    private lateinit var mainFilterQtyBg: View
 
     var pickerValue = arrayOf(
         "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
@@ -51,11 +54,19 @@ class SelectQuantityActivity : BaseActivity() {
         moreIv = findViewById(R.id.moreIv)
         numberPicker = findViewById(R.id.numberPicker)
         swipeLayout = findViewById(R.id.swipeLayout)
+        mainQtyBg = findViewById(R.id.mainQtyBg)
+        mainFilterQtyBg = findViewById(R.id.mainFilterQtyBg)
 
         val item: LiquorAndMixerItemModel =
             intent.getSerializableExtra("item") as LiquorAndMixerItemModel
 
         isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
+        isFromStation = intent.getBooleanExtra("isFromStation", false)
+
+        if (isFromStation) {
+            mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.station_main_bg))
+            mainFilterQtyBg.visibility = View.VISIBLE
+        }
 
         if (isGarnishSelect != -1) {
             numberPicker.visibility = View.VISIBLE

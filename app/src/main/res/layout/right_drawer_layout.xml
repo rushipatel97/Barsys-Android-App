@@ -130,10 +130,40 @@
                     android:visibility="gone" />
 
                 <TextView
-                    android:id="@+id/systemResetTv"
+                    android:id="@+id/stationFlushTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/deviceInfoTv"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_toRightOf="@id/bluetoothIv"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="9dp"
+                    android:text="Station Flush"
+                    android:textColor="@color/white"
+                    android:textSize="14dp"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/stationCleanTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/stationFlushTv"
+                    android:layout_marginStart="25dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_toRightOf="@id/bluetoothIv"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="9dp"
+                    android:text="Station Clean"
+                    android:textColor="@color/white"
+                    android:textSize="14dp"
+                    android:visibility="gone" />
+                <TextView
+                    android:id="@+id/systemResetTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/stationCleanTv"
                     android:layout_marginStart="25dp"
                     android:layout_marginTop="7dp"
                     android:layout_toRightOf="@id/bluetoothIv"

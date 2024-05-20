@@ -6,6 +6,7 @@ import static com.app.barsys.application.BarsysApplication.isSearchDialogCancel;
 import static com.app.barsys.application.BarsysApplication.isSearchWorking;
 import static com.app.barsys.application.BarsysApplication.isSendMessage;
 import static com.app.barsys.application.BarsysApplication.message;
+import static com.app.barsys.application.BarsysApplication.whichDeviceSelect;
 
 import android.Manifest;
 import android.app.Activity;
@@ -37,6 +38,7 @@ import androidx.core.app.ActivityCompat;
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.application.BarsysApplication;
+import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
 import com.app.barsys.otamodule.app.DataListener;
@@ -103,6 +105,9 @@ public class BLservice implements DataListener {
                 if (device != null && device.getName() != null) {
                     String name = device.getName();
                     String bt_target_name = "barsys_c";
+                    if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        bt_target_name = "barsys_360";
+                    }
                     if (name != null) {
                         if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
                             if (!hashMap.containsKey(name)) {
@@ -339,7 +344,15 @@ public class BLservice implements DataListener {
 
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
-                        Toast.makeText(activity, "Connected to Coaster", Toast.LENGTH_SHORT).show();
+                        if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                            Toast.makeText(activity, "Connected to Coaster", Toast.LENGTH_SHORT).show();
+                        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                            if (activity instanceof HomeActivity) {
+                                ((HomeActivity) activity).updateViewPagerForStation();
+                            }
+                            Toast.makeText(activity, "Connected to Barsys360", Toast.LENGTH_SHORT).show();
+                        }
+
                         callForegroundMethod();
                     });
 
@@ -354,9 +367,19 @@ public class BLservice implements DataListener {
                     btConnect = false;
 
                     activity.runOnUiThread(() -> {
-                        if (!activity.isDestroyed()) {
-                            Toast.makeText(activity, "Disconnected from Coaster", Toast.LENGTH_SHORT).show();
+
+                        if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                            if (!activity.isDestroyed()) {
+                                whichDeviceSelect = -1;
+                                Toast.makeText(activity, "Disconnected from Coaster", Toast.LENGTH_SHORT).show();
+                            }
+                        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                            if (!activity.isDestroyed()) {
+                                whichDeviceSelect = -1;
+                                Toast.makeText(activity, "Disconnected from Barsys360", Toast.LENGTH_SHORT).show();
+                            }
                         }
+
 
                         try {
                             if (bleManager != null) {

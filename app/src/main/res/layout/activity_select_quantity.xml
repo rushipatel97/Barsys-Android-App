@@ -7,9 +7,17 @@
     android:background="@color/black">
 
     <View
+        android:id="@+id/mainQtyBg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/create_main_bg" />
+
+    <View
+        android:id="@+id/mainFilterQtyBg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/explore_recipe_bottom_filter"
+        android:visibility="gone" />
 
     <RelativeLayout
         android:id="@+id/topLayout"

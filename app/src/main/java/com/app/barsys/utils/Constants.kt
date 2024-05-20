@@ -209,6 +209,9 @@ object Constants {
     const val GetMixologistsDrinks = "getMixologistsDrinks"
     const val GetDrinkDetail = "getDrinkDetail"
     const val MoreOptionRequestCode = 555
+    const val IS_BARSYS_COSTER = 0
+    const val IS_BARSYS_360 = 1
+    const val IS_BARSYS_2_0 = 2
     var currentInstance: Long = 0
 
     /*Alert Messages*/

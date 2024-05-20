@@ -7,6 +7,7 @@ import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.utils.AppPreferences
 import com.bumptech.glide.Glide
 import com.app.barsys.otamodule.ble.LeManagerCallbacks
+import com.app.barsys.utils.Constants
 import com.google.firebase.FirebaseApp
 import no.nordicsemi.android.ble.BleManager
 
@@ -16,16 +17,17 @@ class BarsysApplication : Application() {
         var isSendMessage: Boolean = false
 
         @kotlin.jvm.JvmField
-         var message: String = ""
+        var message: String = ""
 
         @kotlin.jvm.JvmField
-         var makeId: Int = 0
+        var makeId: Int = 0
 
         @kotlin.jvm.JvmField
-         var hashMap: HashMap<String, BLEdevice> = HashMap()
+        var hashMap: HashMap<String, BLEdevice> = HashMap()
 
         @kotlin.jvm.JvmField
         var isSearchWorking: Boolean = false
+
         @kotlin.jvm.JvmField
         var isSearchDialogCancel: Boolean = false
 
@@ -37,6 +39,9 @@ class BarsysApplication : Application() {
 
         @kotlin.jvm.JvmField
         var drinkStarted: Boolean = false
+
+        @kotlin.jvm.JvmField
+        var whichDeviceSelect: Int = -1
 
         var appContext: Context? = null
             private set

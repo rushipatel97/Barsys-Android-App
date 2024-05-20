@@ -30,9 +30,9 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.application.BarsysApplication.Companion.hashMap
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
@@ -56,6 +56,7 @@ import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.MyBarFragment
 import com.app.barsys.fragments.SearchFragment
+import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -125,6 +126,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var tabTextView4: TextView
     private lateinit var tabTextView5: TextView
     private lateinit var deviceInfoTv: TextView
+    private lateinit var stationFlushTv: TextView
+    private lateinit var stationCleanTv: TextView
     private lateinit var systemResetTv: TextView
     private lateinit var deviceTv: TextView
     private lateinit var deviceLayout: RelativeLayout
@@ -145,6 +148,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var progressBar: ProgressBar
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
+    private lateinit var viewPagerFragmentAdapter: ViewPagerAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -288,6 +292,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         mixlistLayout = findViewById(R.id.mixlist_layout)
         favoriteLayout = findViewById(R.id.favorite_layout)
         drawerLayout = findViewById(R.id.drawer_layout)
+        stationCleanTv = findViewById(R.id.stationCleanTv)
+        stationFlushTv = findViewById(R.id.stationFlushTv)
         deviceInfoTv = findViewById(R.id.deviceInfoTv)
         deviceTv = findViewById(R.id.deviceTv)
         val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
@@ -305,8 +311,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         deviceInfoTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.disconnectble(this)
-
                 drawerLayout.closeDrawer(GravityCompat.END)
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (!this.isDestroyed) {
+                        whichDeviceSelect = -1
+                        updateViewPagerForMyBar()
+                    }
+                }
             } else {
                 showToast("Please connect to coaster")
             }
@@ -432,10 +443,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 deviceInfoTv.visibility = View.VISIBLE
                 deviceIcon.visibility = View.VISIBLE
                 systemResetTv.visibility = View.VISIBLE
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    stationFlushTv.visibility = View.VISIBLE
+                    stationCleanTv.visibility = View.VISIBLE
+                    deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_connected))
+                }
+
             } else {
                 deviceInfoTv.visibility = View.GONE
                 //deviceIcon.visibility = View.GONE
                 systemResetTv.visibility = View.GONE
+                stationFlushTv.visibility = View.GONE
+                stationCleanTv.visibility = View.GONE
                 /* bluetoothIv.imageTintList =
                      ColorStateList.valueOf(resources.getColor(R.color.white))*/
                 // deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
@@ -561,6 +580,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
         val barsysCoasterLayout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
+        val barsys360Layout = dialog.findViewById<LinearLayout>(R.id.barsys360Layout)
 
         closeImageView.setOnClickListener {
             dialog.dismiss()
@@ -577,6 +597,21 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             setOnResume()
             bluetoothClick()
             isSearchDialogCancel = false;
+            whichDeviceSelect = Constants.IS_BARSYS_COSTER
+            //openDialog2(HashMap())
+        }
+        barsys360Layout.setOnClickListener {
+            dialog.dismiss()
+
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            setOnResume()
+            bluetoothClick()
+            isSearchDialogCancel = false;
+            whichDeviceSelect = Constants.IS_BARSYS_360
             //openDialog2(HashMap())
         }
 
@@ -626,8 +661,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         val closeImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.closeImageView)
         val backImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.backImageView)
+        val deviceDemoImg = searchableDeviceDialog!!.findViewById<ImageView>(R.id.deviceDemoImg)
         val recyclerView = searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
         val lookingDeviceTv = searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
+        val deviceTypeName = searchableDeviceDialog!!.findViewById<TextView>(R.id.deviceTypeName)
+
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            deviceTypeName.text = "Barsys 360"
+            deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_img))
+        }
+
         if (hashMap2.isEmpty()) {
             lookingDeviceTv.visibility = View.VISIBLE
             recyclerView.visibility = View.GONE
@@ -724,16 +767,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun setViewPager() {
-        val fragmentAdapter = ViewPagerAdapter(
+        viewPagerFragmentAdapter = ViewPagerAdapter(
             supportFragmentManager
         )
 
-        fragmentAdapter.addFragment(CraftFragment())
-        fragmentAdapter.addFragment(CreateFragment())
-        fragmentAdapter.addFragment(ExploreFragment())
-        fragmentAdapter.addFragment(MyBarFragment())
-        fragmentAdapter.addFragment(SearchFragment())
-        viewPager.adapter = fragmentAdapter
+        viewPagerFragmentAdapter.addFragment(CraftFragment())
+        viewPagerFragmentAdapter.addFragment(CreateFragment())
+        viewPagerFragmentAdapter.addFragment(ExploreFragment())
+        viewPagerFragmentAdapter.addFragment(MyBarFragment())
+        viewPagerFragmentAdapter.addFragment(SearchFragment())
+        viewPager.adapter = viewPagerFragmentAdapter
         viewPager.offscreenPageLimit = 5
 
         viewPager.setCurrentItem(0, false)
@@ -755,11 +798,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 resources, R.drawable.barsys_icon_explore, null
             )
         )
-        imageView4.setImageDrawable(
-            ResourcesCompat.getDrawable(
-                resources, R.drawable.my_bar_img, null
+        if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            imageView4.setImageDrawable(
+                ResourcesCompat.getDrawable(
+                    resources, R.drawable.my_bar_img, null
+                )
             )
-        )
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            imageView4.setImageDrawable(
+                ResourcesCompat.getDrawable(
+                    resources, R.drawable.station_img, null
+                )
+            )
+        }
         imageView5.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.search_img2, null
@@ -813,11 +864,21 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             4 -> {
                 viewPager.setCurrentItem(3, false)
-                imageView4.setImageDrawable(
-                    ResourcesCompat.getDrawable(
-                        resources, R.drawable.my_bar_img, null
+
+                if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                    imageView4.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources, R.drawable.my_bar_img, null
+                        )
                     )
-                )
+                } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    imageView4.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources, R.drawable.station_img, null
+                        )
+                    )
+                }
+
                 imageView4.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView4.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -837,6 +898,36 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+    fun updateViewPagerForStation() {
+        val fragmentManager = supportFragmentManager
+        val oldFragment = viewPagerFragmentAdapter.getItem(3)
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        fragmentTransaction.remove(oldFragment)
+        fragmentTransaction.commitNow()
+
+        viewPagerFragmentAdapter.setFragment(3, StationFragment())
+        viewPagerFragmentAdapter.notifyDataSetChanged()
+
+        // Set the tab and update text
+        setTab(3)
+        tabTextView4.text = "Station"
+    }
+
+    fun updateViewPagerForMyBar() {
+        val fragmentManager = supportFragmentManager
+        val oldFragment = viewPagerFragmentAdapter.getItem(3)
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        fragmentTransaction.remove(oldFragment)
+        fragmentTransaction.commitNow()
+
+        viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+        viewPagerFragmentAdapter.notifyDataSetChanged()
+
+
+        setTab(3)
+        tabTextView4.text = "My Bar"
+    }
+
     private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
@@ -852,8 +943,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             mFragmentList.add(fragment)
         }
 
+        fun setFragment(position: Int, fragment: Fragment) {
+            mFragmentList[position] = fragment
+        }
+
+
         override fun getPageTitle(position: Int): CharSequence? {
             return null
+        }
+
+        override fun getItemPosition(`object`: Any): Int {
+            return POSITION_NONE
         }
     }
 
@@ -1117,10 +1217,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             /* deviceInfoTv.visibility = View.VISIBLE
              deviceIcon.visibility = View.VISIBLE
              systemResetTv.visibility = View.VISIBLE*/
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_connected))
+            }
+
         } else {
             deviceInfoTv.visibility = View.GONE
             deviceIcon.visibility = View.GONE
             systemResetTv.visibility = View.GONE
+            stationFlushTv.visibility = View.GONE
+            stationCleanTv.visibility = View.GONE
+            deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.device_connected_img))
             bluetoothIv.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.white))
             deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
