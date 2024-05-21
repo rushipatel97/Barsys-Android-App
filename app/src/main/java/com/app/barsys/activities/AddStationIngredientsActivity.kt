@@ -3,7 +3,6 @@ package com.app.barsys.activities
 import android.content.Context
 import android.content.Intent
 import android.os.AsyncTask
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -12,13 +11,9 @@ import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.AddLiquorMixerAdapter
-import com.app.barsys.adapter.AddLiquorMixerInventoryAdapter
 import com.app.barsys.adapter.AddStationIngredientsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.database.GlassModel
-import com.app.barsys.database.IceModel
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -33,6 +28,7 @@ class AddStationIngredientsActivity : BaseActivity() {
     private lateinit var searchEditText: EditText
     private lateinit var itemRecyclerview: RecyclerView
     private var asyncTask: getAllIngredients? = null
+    var isSelectedPosition = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_station_ingredients)
@@ -46,6 +42,7 @@ class AddStationIngredientsActivity : BaseActivity() {
         itemRecyclerview = findViewById(R.id.item_recyclerview)
         searchIcon = findViewById(R.id.searchIcon)
         moreIv = findViewById(R.id.moreIv)
+        isSelectedPosition = intent.getIntExtra("isSelectedPosition", 0)
 
         backImg.setOnClickListener {
             finish()
@@ -90,7 +87,8 @@ class AddStationIngredientsActivity : BaseActivity() {
         asyncTask = getAllIngredients(
             searchTerm,
             this,
-            itemRecyclerview
+            itemRecyclerview,
+            isSelectedPosition
         )
         asyncTask?.execute()
     }
@@ -98,7 +96,8 @@ class AddStationIngredientsActivity : BaseActivity() {
     private class getAllIngredients(
         private val search: String,
         private val context: Context,
-        private val itemRecyclerview: RecyclerView
+        private val itemRecyclerview: RecyclerView,
+        private val isSelectedPosition: Int
     ) :
         AsyncTask<Void, Void, ArrayList<LiquorAndMixerItemModel>>() {
 
@@ -121,7 +120,10 @@ class AddStationIngredientsActivity : BaseActivity() {
 
         override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel>? {
             var ingredientsModels: List<IngredientsTable> = ArrayList()
+            var mixersModels: List<MixersTable> = ArrayList()
             var filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+
+            //set Liquor Data
             if (search1.equals("", ignoreCase = true)) {
                 ingredientsModels =
                     AppDatabase.getDatabase(context)!!.ingredientsDao()!!
@@ -159,6 +161,39 @@ class AddStationIngredientsActivity : BaseActivity() {
                     lq.isCustom
                 )
 
+                filterItemList.add(
+                    finalItem
+                )
+            }
+            // Set Mixer Data
+            if (search1.equals("", ignoreCase = true)) {
+
+                mixersModels =
+                    AppDatabase.getDatabase(context)!!.mixersDao()!!.getAllExcept()
+
+            } else {
+
+                mixersModels =
+                    AppDatabase.getDatabase(context)!!.mixersDao()!!
+                        .getIngredientsByNames(search1)
+            }
+            if (search.equals("", ignoreCase = true)) {
+                val topMixersLiquors: List<MixersTable> = Constants.getFinalMixers(context)
+
+                mixersModels.addAll(0, topMixersLiquors)
+            }
+            for (lq in mixersModels!!) {
+
+                val finalItem = LiquorAndMixerItemModel(
+                    lq.name,
+                    "",
+                    false,
+                    "",
+                    0.0,
+                    lq.id,
+                    0,
+                    lq.isCustom
+                )
                 filterItemList.add(
                     finalItem
                 )
@@ -202,10 +237,12 @@ class AddStationIngredientsActivity : BaseActivity() {
                     }
                 }
             }
+
             val readyAdapter =
                 AddStationIngredientsAdapter(
                     filterItemList,
-                    context
+                    context,
+                    isSelectedPosition
                 )
             val layoutManager =
                 LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
@@ -214,6 +251,7 @@ class AddStationIngredientsActivity : BaseActivity() {
             itemRecyclerview.onFlingListener = null
         }
     }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -226,10 +264,17 @@ class AddStationIngredientsActivity : BaseActivity() {
                 finish()
                 return
             }
-            val item: LiquorAndMixerItemModel =
-                data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+            val removeStation = data?.getBooleanExtra("removeStation", false)
             val intent = Intent()
-            intent.putExtra("item", item)
+            if (removeStation == true) {
+                intent.putExtra("removeStation", removeStation)
+            } else {
+                val item: LiquorAndMixerItemModel =
+                    data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+
+                intent.putExtra("item", item)
+            }
+
             setResult(RESULT_OK, intent)
             finish()
         }

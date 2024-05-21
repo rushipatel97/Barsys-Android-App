@@ -376,6 +376,9 @@ public class BLservice implements DataListener {
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (!activity.isDestroyed()) {
                                 whichDeviceSelect = -1;
+                                if (activity instanceof HomeActivity) {
+                                    ((HomeActivity) activity).updateViewPagerForMyBar();
+                                }
                                 Toast.makeText(activity, "Disconnected from Barsys360", Toast.LENGTH_SHORT).show();
                             }
                         }

@@ -19,7 +19,8 @@ import com.google.gson.Gson
 
 class AddStationIngredientsAdapter(
     private val itemList: List<LiquorAndMixerItemModel>?,
-    private val mContext: Context
+    private val mContext: Context,
+    private val isSelectedPosition: Int
 
 ) :
     RecyclerView.Adapter<AddStationIngredientsAdapter.AddLiquorMixerViewHolder>() {
@@ -55,6 +56,7 @@ class AddStationIngredientsAdapter(
             val intent = Intent(mContext, SelectQuantityActivity::class.java)
             intent.putExtra("item", item)
             intent.putExtra("isFromStation", true)
+            intent.putExtra("isSelectedPosition", isSelectedPosition)
             (mContext as Activity).startActivityForResult(intent, 111)
         }
 

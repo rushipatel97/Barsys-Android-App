@@ -1,19 +1,31 @@
 package com.app.barsys.fragments
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
+import androidx.fragment.app.Fragment
 import com.app.barsys.R
 import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.models.StationModel
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.PostStations
+import com.app.barsys.utils.Constants.PutStations
+import com.app.barsys.utils.Constants.userId
+import com.shunan.circularprogressbar.CircularProgressBar
 
 class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
@@ -24,7 +36,27 @@ class StationFragment : Fragment() {
     private lateinit var layoutFourStation: LinearLayout
     private lateinit var layoutFiveStation: LinearLayout
     private lateinit var layoutSixStation: LinearLayout
+    private lateinit var qtyOneStationProgress: CircularProgressBar
+    private lateinit var qtyTwoStationProgress: CircularProgressBar
+    private lateinit var qtyThreeStationProgress: CircularProgressBar
+    private lateinit var qtyFourStationProgress: CircularProgressBar
+    private lateinit var qtyFiveStationProgress: CircularProgressBar
+    private lateinit var qtySixStationProgress: CircularProgressBar
+    private lateinit var qtyOneStation: TextView
+    private lateinit var qtyTwoStation: TextView
+    private lateinit var qtyThreeStation: TextView
+    private lateinit var qtyFourStation: TextView
+    private lateinit var qtyFiveStation: TextView
+    private lateinit var qtySixStation: TextView
+    private lateinit var nameOneStation: TextView
+    private lateinit var nameTwoStation: TextView
+    private lateinit var nameThreeStation: TextView
+    private lateinit var nameFourStation: TextView
+    private lateinit var nameFiveStation: TextView
+    private lateinit var nameSixStation: TextView
     private var isSelectedPosition = -1
+    private var stationIngredientsList = ArrayList<StationModel>()
+    private var isFromUpdateOrInsert = false
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -36,6 +68,7 @@ class StationFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
+        (requireActivity() as BaseActivity).getStations(requireContext(), Constants.GetStations)
     }
 
     private fun init(view: View) {
@@ -47,6 +80,24 @@ class StationFragment : Fragment() {
         layoutFourStation = view.findViewById(R.id.layoutFourStation)
         layoutFiveStation = view.findViewById(R.id.layoutFiveStation)
         layoutSixStation = view.findViewById(R.id.layoutSixStation)
+        qtyOneStationProgress = view.findViewById(R.id.qtyOneStationProgress)
+        qtyTwoStationProgress = view.findViewById(R.id.qtyTwoStationProgress)
+        qtyThreeStationProgress = view.findViewById(R.id.qtyThreeStationProgress)
+        qtyFourStationProgress = view.findViewById(R.id.qtyFourStationProgress)
+        qtyFiveStationProgress = view.findViewById(R.id.qtyFiveStationProgress)
+        qtySixStationProgress = view.findViewById(R.id.qtySixStationProgress)
+        qtyOneStation = view.findViewById(R.id.qtyOneStation)
+        qtyTwoStation = view.findViewById(R.id.qtyTwoStation)
+        qtyThreeStation = view.findViewById(R.id.qtyThreeStation)
+        qtyFourStation = view.findViewById(R.id.qtyFourStation)
+        qtyFiveStation = view.findViewById(R.id.qtyFiveStation)
+        qtySixStation = view.findViewById(R.id.qtySixStation)
+        nameOneStation = view.findViewById(R.id.nameOneStation)
+        nameTwoStation = view.findViewById(R.id.nameTwoStation)
+        nameThreeStation = view.findViewById(R.id.nameThreeStation)
+        nameFourStation = view.findViewById(R.id.nameFourStation)
+        nameFiveStation = view.findViewById(R.id.nameFiveStation)
+        nameSixStation = view.findViewById(R.id.nameSixStation)
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -81,21 +132,178 @@ class StationFragment : Fragment() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (!isFromUpdateOrInsert) {
+            stationIngredientsList.clear()
+            stationIngredientsList = AppDatabase.getDatabase(requireContext())
+                ?.stationDao()!!.all as ArrayList<StationModel>
+
+            if (stationIngredientsList.isNotEmpty()) {
+                for (station in stationIngredientsList) {
+                    setStationData(station.station_name!!.toInt(), station)
+                }
+            }
+        } else {
+            isFromUpdateOrInsert = false
+        }
+
+
+    }
+
     private fun setIntent(position: Int) {
         isSelectedPosition = position
+        isFromUpdateOrInsert = true
         val intent = Intent(requireActivity(), AddStationIngredientsActivity::class.java)
+        intent.putExtra("isSelectedPosition", isSelectedPosition)
         startActivityForResult(intent, 111)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        val tabPosition = data?.getIntExtra("tab", 0)
-        if (tabPosition != 0) {
-            if (activity is HomeActivity) {
-                (activity as HomeActivity).setTab(tabPosition!!)
-            }
-        } else {
+        if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            val tabPosition = data?.getIntExtra("tab", 0)
+            if (tabPosition != 0) {
+                if (activity is HomeActivity) {
+                    (activity as HomeActivity).setTab(tabPosition!!)
+                }
+            } else {
+                val removeStation = data?.getBooleanExtra("removeStation", false)
+                if (removeStation == false) {
+                    val item: LiquorAndMixerItemModel =
+                        data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                    val stationModel = StationModel()
+                    stationModel.station_name = isSelectedPosition.toString()
+                    stationModel.fkUserId = getPrefInt(userId)
+                    stationModel.ingredient = item.id
+                    stationModel.quentity = item.qty.toInt()
+                    var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                        .getName(item.id)
+                    if (itemName.isNullOrEmpty() || !itemName.equals(item.title, true)) {
+                        stationModel.type = "1"
+                    } else {
+                        stationModel.type = "0"
+                    }
 
+                    val isLiquorExist =
+                        Constants.isStationInList(stationIngredientsList, stationModel)
+                    if (isLiquorExist) {
+                        Commons.showMessage(context, "Item already in list")
+                        return
+                    }
+
+                    stationIngredientsList.add(stationModel)
+                    setStationData(isSelectedPosition, stationModel)
+
+
+                    val stationModel1 =
+                        AppDatabase.getDatabase(requireContext())!!.stationDao()
+                            .getAll(stationModel.station_name!!)
+
+                    if (stationModel1 != null) {
+                        stationModel.id = stationModel1.id
+                        (requireActivity() as BaseActivity).updateStations(
+                            requireContext(),
+                            stationModel,
+                            PutStations
+                        )
+                    } else {
+                        (requireActivity() as BaseActivity).addStations(
+                            requireContext(),
+                            stationModel,
+                            PostStations
+                        )
+                    }
+                } else {
+                    cleanStation(isSelectedPosition)
+                }
+
+            }
         }
+
+    }
+
+    private fun cleanStation(isSelectedPosition: Int) {
+        val stationModel1 =
+            AppDatabase.getDatabase(requireContext())!!.stationDao()
+                .getAll(isSelectedPosition.toString())
+
+        (requireActivity() as BaseActivity).deleteStations(
+            requireContext(),
+            stationModel1.id,
+            Constants.DeleteStations
+        )
+        AppDatabase.getDatabase(requireContext())?.stationDao()!!.delete(stationModel1)
+
+        if (isSelectedPosition == 1) {
+            qtyOneStationProgress.progress = 0
+            qtyOneStation.text = "+"
+            nameOneStation.text = "A"
+        } else if (isSelectedPosition == 2) {
+            qtyTwoStationProgress.progress = 0
+            qtyTwoStation.text = "+"
+            nameTwoStation.text = "B"
+        } else if (isSelectedPosition == 3) {
+            qtyThreeStationProgress.progress = 0
+            qtyThreeStation.text = "+"
+            nameThreeStation.text = "C"
+        } else if (isSelectedPosition == 4) {
+            qtyFourStationProgress.progress = 0
+            qtyFourStation.text = "+"
+            nameFourStation.text = "D"
+        } else if (isSelectedPosition == 5) {
+            qtyFiveStationProgress.progress = 0
+            qtyFiveStation.text = "+"
+            nameFiveStation.text = "E"
+        } else if (isSelectedPosition == 6) {
+            qtySixStationProgress.progress = 0
+            qtySixStation.text = "+"
+            nameSixStation.text = "F"
+        }
+    }
+
+
+    private fun setStationData(isSelectedPosition: Int, itemModel: StationModel) {
+        if (isSelectedPosition == 1) {
+            qtyOneStationProgress.progress = (itemModel.quentity.toInt() / 10)
+            setQtyNameOfStation(itemModel, qtyOneStation, nameOneStation)
+        } else if (isSelectedPosition == 2) {
+            qtyTwoStationProgress.progress = (itemModel.quentity.toInt() / 10)
+            setQtyNameOfStation(itemModel, qtyTwoStation, nameTwoStation)
+        } else if (isSelectedPosition == 3) {
+            qtyThreeStationProgress.progress = (itemModel.quentity.toInt() / 10)
+            setQtyNameOfStation(itemModel, qtyThreeStation, nameThreeStation)
+        } else if (isSelectedPosition == 4) {
+            qtyFourStationProgress.progress = (itemModel.quentity.toInt() / 10)
+            setQtyNameOfStation(itemModel, qtyFourStation, nameFourStation)
+        } else if (isSelectedPosition == 5) {
+            qtyFiveStationProgress.progress = (itemModel.quentity.toInt() / 10)
+            setQtyNameOfStation(itemModel, qtyFiveStation, nameFiveStation)
+        } else if (isSelectedPosition == 6) {
+            qtySixStationProgress.progress = (itemModel.quentity.toInt() / 10)
+            setQtyNameOfStation(itemModel, qtySixStation, nameSixStation)
+        }
+    }
+
+    private fun setQtyNameOfStation(
+        itemModel: StationModel,
+        qtyTextView: TextView,
+        nameTextView: TextView
+    ) {
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        if (!isMlSelect) {
+            qtyTextView.text = Constants.getOZToML(itemModel.quentity.toString()) + "oz"
+        } else {
+            qtyTextView.text = itemModel.quentity.toString() + "ml"
+        }
+
+        var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+            .getName(itemModel.ingredient)
+        if (itemName.isNullOrEmpty()) {
+            itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+                .getName(itemModel.ingredient)
+        }
+        nameTextView.text = itemName
+
     }
 }

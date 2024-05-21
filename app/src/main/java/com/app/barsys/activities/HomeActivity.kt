@@ -68,6 +68,7 @@ import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
@@ -1156,6 +1157,27 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             )
             AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
             incrementApiCall()
+        } else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
+            val stationModel = StationModel().getStation(jsonElement!!)
+            AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
+            showToast("Station Add Successfully!")
+        } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
+            val stationModel = StationModel().getStation(jsonElement!!)
+            AppDatabase.getDatabase(this)?.stationDao()!!.update(
+                stationModel!!.station_name!!, stationModel.ingredient,
+                stationModel.quentity, stationModel.type!!
+            )
+            showToast("Station Update Successfully!")
+        } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
+            val stationModel = StationModel().getAllStations(jsonElement!!)
+
+            if (stationModel!!.isNotEmpty()) {
+                AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+                AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(stationModel!!)
+            }
+
+        } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
+            showToast("Station Delete Successfully!")
         }
     }
 

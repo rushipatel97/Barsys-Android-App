@@ -1,5 +1,7 @@
 package com.app.barsys.activities
 
+import android.app.AlertDialog
+import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -9,6 +11,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -25,11 +28,14 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var ozTv: TextView
     private lateinit var itemNameTv: TextView
     private lateinit var addTv: TextView
+    private lateinit var removeTv: TextView
+    private lateinit var changeItemTv: TextView
     private lateinit var enterQtyEdt: EditText
     private lateinit var numberPicker: NumberPicker
     private lateinit var swipeLayout: LinearLayout
     private var isMlSelect = true
     private var isFromStation = false
+    private var isSelectedPosition = 0
     private var isGarnishSelect = -1
     private lateinit var mainQtyBg: View
     private lateinit var mainFilterQtyBg: View
@@ -56,6 +62,8 @@ class SelectQuantityActivity : BaseActivity() {
         swipeLayout = findViewById(R.id.swipeLayout)
         mainQtyBg = findViewById(R.id.mainQtyBg)
         mainFilterQtyBg = findViewById(R.id.mainFilterQtyBg)
+        removeTv = findViewById(R.id.removeTv)
+        changeItemTv = findViewById(R.id.changeItemTv)
 
         val item: LiquorAndMixerItemModel =
             intent.getSerializableExtra("item") as LiquorAndMixerItemModel
@@ -64,6 +72,15 @@ class SelectQuantityActivity : BaseActivity() {
         isFromStation = intent.getBooleanExtra("isFromStation", false)
 
         if (isFromStation) {
+            isSelectedPosition = intent.getIntExtra("isSelectedPosition", 0)
+            val stationModel1 =
+                AppDatabase.getDatabase(this)!!.stationDao()
+                    .getAll(isSelectedPosition.toString())
+
+            if (stationModel1 != null) {
+                removeTv.visibility = View.VISIBLE
+            }
+            changeItemTv.visibility = View.VISIBLE
             mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.station_main_bg))
             mainFilterQtyBg.visibility = View.VISIBLE
         }
@@ -88,12 +105,33 @@ class SelectQuantityActivity : BaseActivity() {
             }
         }
 
-
-
         itemNameTv.text = item.title
 
         backImg.setOnClickListener {
             finish()
+        }
+        changeItemTv.setOnClickListener {
+            finish()
+        }
+        removeTv.setOnClickListener {
+            val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+            builder.setTitle("Alert!")
+            builder.setMessage("Are you sure you want to delete?")
+
+            builder.setPositiveButton("Yes") { dialogInterface: DialogInterface, i: Int ->
+                val intent = Intent()
+                intent.putExtra("removeStation", true)
+                setResult(RESULT_OK, intent)
+                finish()
+                dialogInterface.dismiss()
+            }
+
+            builder.setNegativeButton("No") { dialogInterface: DialogInterface, i: Int ->
+                dialogInterface.dismiss()
+            }
+
+            builder.show()
+
         }
         addQtyIv.setOnClickListener {
             var qty = 0.0
@@ -106,12 +144,20 @@ class SelectQuantityActivity : BaseActivity() {
                 if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
                     qty = enterQtyEdt.text.toString().toDouble()
                 }
-
-                if (isMlSelect && qty < 270) {
-                    qty += 5.0
-                } else if (!isMlSelect && qty < 34) {
-                    qty += 0.5
+                if (isFromStation) {
+                    if (isMlSelect && qty < 950) {
+                        qty += 50.0
+                    } else if (!isMlSelect && qty < 34) {
+                        qty += 1.0
+                    }
+                } else {
+                    if (isMlSelect && qty < 950) {
+                        qty += 5.0
+                    } else if (!isMlSelect && qty < 34) {
+                        qty += 0.5
+                    }
                 }
+
             }
 
             enterQtyEdt.setText(qty.toString())
@@ -125,20 +171,38 @@ class SelectQuantityActivity : BaseActivity() {
                     if (isGarnishSelect != -1) {
                         qty--
                     } else {
-                        if (isMlSelect) {
-                            if (qty >= 5) {
-                                qty -= 5
+                        if (isFromStation) {
+                            if (isMlSelect) {
+                                if (qty >= 50.0) {
+                                    qty -= 50.0
+                                } else {
+                                    qty = 0.0
+                                }
                             } else {
-                                qty = 0.0
+                                if (qty >= 1.0) {
+                                    qty -= 1.0
+                                } else {
+                                    qty = 0.0
+                                }
+
                             }
                         } else {
-                            if (qty >= 0.5) {
-                                qty -= 0.5
+                            if (isMlSelect) {
+                                if (qty >= 5) {
+                                    qty -= 5
+                                } else {
+                                    qty = 0.0
+                                }
                             } else {
-                                qty = 0.0
-                            }
+                                if (qty >= 0.5) {
+                                    qty -= 0.5
+                                } else {
+                                    qty = 0.0
+                                }
 
+                            }
                         }
+
                     }
 
                     enterQtyEdt.setText(qty.toString())
@@ -162,9 +226,9 @@ class SelectQuantityActivity : BaseActivity() {
             }
 
             if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
-                    .trim()).toDouble() > 270
+                    .trim()).toDouble() > 950
             ) {
-                showToast("Please enter quantity 270 or below")
+                showToast("Please enter quantity 950 or below")
                 return@setOnClickListener
             } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
                     .trim()).toDouble() > 34

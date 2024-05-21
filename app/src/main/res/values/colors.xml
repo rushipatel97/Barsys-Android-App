@@ -32,4 +32,5 @@
     <color name="dark_red">#FF3131</color>
     <color name="dark_yellow">#F2B348</color>
     <color name="green">#35A854</color>
+    <color name="progress_bg">#353535</color>
 </resources>

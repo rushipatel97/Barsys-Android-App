@@ -2,6 +2,7 @@ package com.app.barsys.interfaces
 
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
 import com.google.gson.JsonElement
@@ -52,6 +53,12 @@ interface BarsysInterfaces {
         @Body objects: Any,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body stationModel: StationModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
 
     @POST
     fun allPostServiceCall(
@@ -83,6 +90,12 @@ interface BarsysInterfaces {
     fun allPutServiceCall(
         @Url url: String,
         @Body objects: Any,
+        @Header("Accesstoken") header: String?
+    ): Call<JsonElement>
+    @PUT
+    fun allPutServiceCall(
+        @Url url: String,
+        @Body stationModel: StationModel,
         @Header("Accesstoken") header: String?
     ): Call<JsonElement>
 

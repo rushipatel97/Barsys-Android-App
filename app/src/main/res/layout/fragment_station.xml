@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@drawable/station_main_bg"
     tools:context=".fragments.StationFragment">
+
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/explore_recipe_bottom_filter"/>
+        android:background="@drawable/explore_recipe_bottom_filter" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -21,9 +22,10 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
+
             <RelativeLayout
-                android:layout_width="match_parent"
                 android:id="@+id/topLayout"
+                android:layout_width="match_parent"
                 android:layout_height="65dp">
 
                 <ImageView
@@ -40,8 +42,8 @@
                     android:id="@+id/profileImg"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:layout_centerVertical="true"
                     android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
                     android:layout_marginEnd="20dp"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/user_create"
@@ -52,8 +54,8 @@
             <ImageView
                 android:id="@+id/barsys360Iv"
                 android:layout_width="212dp"
-                android:layout_below="@+id/topLayout"
                 android:layout_height="208dp"
+                android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="20dp"
                 android:src="@drawable/barsys_360_img" />
@@ -88,24 +90,46 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/qtyOneStation"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:background="@drawable/station_ellips_bg"
-                        android:fontFamily="@font/sf_pro_display_medium"
-                        android:gravity="center"
-                        android:text="+"
-                        android:textColor="@color/white"
-                        android:textSize="26dp" />
+                    <RelativeLayout
+                        android:layout_width="95dp"
+                        android:layout_height="95dp">
+
+                        <com.shunan.circularprogressbar.CircularProgressBar
+                            android:id="@+id/qtyOneStationProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            app:maxProgress="100"
+                            app:progressBackgroundColor="@color/progress_bg"
+                            app:progressBackgroundWidth="7dp"
+                            app:progressCap="flat"
+                            app:progressColor="@color/like_color"
+                            app:progressValue="0"
+                            app:progressWidth="7dp"
+                            app:showDot="false" />
+
+
+                        <TextView
+                            android:id="@+id/qtyOneStation"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_centerInParent="true"
+                            android:fontFamily="@font/sf_pro_display_medium"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/white"
+                            android:textSize="16dp" />
+                    </RelativeLayout>
+
 
                     <TextView
                         android:id="@+id/nameOneStation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="A"
                         android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="A"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -119,24 +143,45 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/qtyTwoStation"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:background="@drawable/station_ellips_bg"
-                        android:fontFamily="@font/sf_pro_display_medium"
-                        android:gravity="center"
-                        android:text="+"
-                        android:textColor="@color/white"
-                        android:textSize="26dp" />
+                    <RelativeLayout
+                        android:layout_width="95dp"
+                        android:layout_height="95dp">
+
+                        <com.shunan.circularprogressbar.CircularProgressBar
+                            android:id="@+id/qtyTwoStationProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            app:maxProgress="100"
+                            app:progressBackgroundColor="@color/progress_bg"
+                            app:progressBackgroundWidth="7dp"
+                            app:progressCap="flat"
+                            app:progressColor="@color/like_color"
+                            app:progressValue="0"
+                            app:progressWidth="7dp"
+                            app:showDot="false" />
+
+
+                        <TextView
+                            android:id="@+id/qtyTwoStation"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_centerInParent="true"
+                            android:fontFamily="@font/sf_pro_display_medium"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/white"
+                            android:textSize="16dp" />
+                    </RelativeLayout>
 
                     <TextView
                         android:id="@+id/nameTwoStation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="B"
                         android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="B"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -150,24 +195,45 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/qtyThreeStation"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:background="@drawable/station_ellips_bg"
-                        android:fontFamily="@font/sf_pro_display_medium"
-                        android:gravity="center"
-                        android:text="+"
-                        android:textColor="@color/white"
-                        android:textSize="26dp" />
+                    <RelativeLayout
+                        android:layout_width="95dp"
+                        android:layout_height="95dp">
+
+                        <com.shunan.circularprogressbar.CircularProgressBar
+                            android:id="@+id/qtyThreeStationProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            app:maxProgress="100"
+                            app:progressBackgroundColor="@color/progress_bg"
+                            app:progressBackgroundWidth="7dp"
+                            app:progressCap="flat"
+                            app:progressColor="@color/like_color"
+                            app:progressValue="0"
+                            app:progressWidth="7dp"
+                            app:showDot="false" />
+
+
+                        <TextView
+                            android:id="@+id/qtyThreeStation"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_centerInParent="true"
+                            android:fontFamily="@font/sf_pro_display_medium"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/white"
+                            android:textSize="16dp" />
+                    </RelativeLayout>
 
                     <TextView
                         android:id="@+id/nameThreeStation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="C"
                         android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="C"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -194,24 +260,45 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/qtyFourStation"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:background="@drawable/station_ellips_bg"
-                        android:fontFamily="@font/sf_pro_display_medium"
-                        android:gravity="center"
-                        android:text="+"
-                        android:textColor="@color/white"
-                        android:textSize="26dp" />
+                    <RelativeLayout
+                        android:layout_width="95dp"
+                        android:layout_height="95dp">
+
+                        <com.shunan.circularprogressbar.CircularProgressBar
+                            android:id="@+id/qtyFourStationProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            app:maxProgress="100"
+                            app:progressBackgroundColor="@color/progress_bg"
+                            app:progressBackgroundWidth="7dp"
+                            app:progressCap="flat"
+                            app:progressColor="@color/like_color"
+                            app:progressValue="0"
+                            app:progressWidth="7dp"
+                            app:showDot="false" />
+
+
+                        <TextView
+                            android:id="@+id/qtyFourStation"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_centerInParent="true"
+                            android:fontFamily="@font/sf_pro_display_medium"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/white"
+                            android:textSize="16dp" />
+                    </RelativeLayout>
 
                     <TextView
                         android:id="@+id/nameFourStation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="D"
                         android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="D"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -225,24 +312,45 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/qtyFiveStation"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:background="@drawable/station_ellips_bg"
-                        android:fontFamily="@font/sf_pro_display_medium"
-                        android:gravity="center"
-                        android:text="+"
-                        android:textColor="@color/white"
-                        android:textSize="26dp" />
+                    <RelativeLayout
+                        android:layout_width="95dp"
+                        android:layout_height="95dp">
+
+                        <com.shunan.circularprogressbar.CircularProgressBar
+                            android:id="@+id/qtyFiveStationProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            app:maxProgress="100"
+                            app:progressBackgroundColor="@color/progress_bg"
+                            app:progressBackgroundWidth="7dp"
+                            app:progressCap="flat"
+                            app:progressColor="@color/like_color"
+                            app:progressValue="0"
+                            app:progressWidth="7dp"
+                            app:showDot="false" />
+
+
+                        <TextView
+                            android:id="@+id/qtyFiveStation"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_centerInParent="true"
+                            android:fontFamily="@font/sf_pro_display_medium"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/white"
+                            android:textSize="16dp" />
+                    </RelativeLayout>
 
                     <TextView
                         android:id="@+id/nameFiveStation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="E"
                         android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="E"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -256,24 +364,45 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/qtySixStation"
-                        android:layout_width="86dp"
-                        android:layout_height="86dp"
-                        android:background="@drawable/station_ellips_bg"
-                        android:fontFamily="@font/sf_pro_display_medium"
-                        android:gravity="center"
-                        android:text="+"
-                        android:textColor="@color/white"
-                        android:textSize="26dp" />
+                    <RelativeLayout
+                        android:layout_width="95dp"
+                        android:layout_height="95dp">
+
+                        <com.shunan.circularprogressbar.CircularProgressBar
+                            android:id="@+id/qtySixStationProgress"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:layout_centerInParent="true"
+                            app:maxProgress="100"
+                            app:progressBackgroundColor="@color/progress_bg"
+                            app:progressBackgroundWidth="7dp"
+                            app:progressCap="flat"
+                            app:progressColor="@color/like_color"
+                            app:progressValue="0"
+                            app:progressWidth="7dp"
+                            app:showDot="false" />
+
+
+                        <TextView
+                            android:id="@+id/qtySixStation"
+                            android:layout_width="80dp"
+                            android:layout_height="80dp"
+                            android:layout_centerInParent="true"
+                            android:fontFamily="@font/sf_pro_display_medium"
+                            android:gravity="center"
+                            android:text="+"
+                            android:textColor="@color/white"
+                            android:textSize="16dp" />
+                    </RelativeLayout>
 
                     <TextView
                         android:id="@+id/nameSixStation"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="F"
                         android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="F"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 

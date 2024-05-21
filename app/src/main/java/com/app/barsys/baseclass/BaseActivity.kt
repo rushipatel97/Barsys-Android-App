@@ -26,7 +26,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.activities.DOBActivity
-import com.app.barsys.activities.EnterNameActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.LoginActivity
 import com.app.barsys.application.BarsysApplication
@@ -53,6 +52,7 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.SessionModel
 import com.app.barsys.models.StatEvent
 import com.app.barsys.models.StatEventIngredients
+import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.otamodule.data.OTAUploadCode
@@ -75,6 +75,7 @@ import com.app.barsys.utils.Config.Companion.setPrefLong
 import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryBaseGetApiCall
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryMixerGetApiCall
+import com.app.barsys.utils.Constants.DeleteStations
 import com.app.barsys.utils.Constants.DeleteUserRecipe
 import com.app.barsys.utils.Constants.DonotShowProgress
 import com.app.barsys.utils.Constants.Followuser
@@ -109,8 +110,10 @@ import com.app.barsys.utils.Constants.PlayListApiCall4
 import com.app.barsys.utils.Constants.PopularDrinks
 import com.app.barsys.utils.Constants.PostCountApiCall
 import com.app.barsys.utils.Constants.PostShareApiCall
+import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
 import com.app.barsys.utils.Constants.PostViewList
+import com.app.barsys.utils.Constants.PutStations
 import com.app.barsys.utils.Constants.RecipeApiCall
 import com.app.barsys.utils.Constants.SearchMappingApiCall
 import com.app.barsys.utils.Constants.Session
@@ -970,6 +973,44 @@ open class BaseActivity : AppCompatActivity() {
         context.startActivity(Intent.createChooser(intent, "Share MixsList"))
     }
 
+    open fun addStations(context: Context?, stationModel: StationModel?, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allPostServiceCall("tbl/station", stationModel!!, accessToken!!)
+        callService(call, tag!!, context!!)
+    }
+
+    open fun updateStations(context: Context?, stationModel: StationModel?, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allPutServiceCall(
+            "tbl/station/" + stationModel!!.id,
+            stationModel!!,
+            accessToken
+        )
+        callService(call, tag!!, context!!)
+    }
+    open fun deleteStations(context: Context?, stationId: Int?, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces =
+            ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.deleteServiceCall(
+            "tbl/station/" + stationId,
+            accessToken
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    fun getStations(context: Context, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall("tbl/station", accessToken!!)
+        callService(call, tag, context)
+    }
+
     open fun updateStatUserEventMake(
         context: Context, id: Int, statEventLike: StatEvent, tag: String
     ) {
@@ -1165,6 +1206,9 @@ open class BaseActivity : AppCompatActivity() {
         strings.add(Followuser)
         strings.add(Unfollowuser)
         strings.add(DonotShowProgress)
+        strings.add(PutStations)
+        strings.add(PostStations)
+        strings.add(DeleteStations)
         strings.add("accessTokenUpdate")
         strings.add("searchProducts")
         strings.add("getcartId")
@@ -1348,7 +1392,7 @@ open class BaseActivity : AppCompatActivity() {
         try {
             isRegistered = false
             unregisterReceiver(receiver)
-        }catch (e : Exception){
+        } catch (e: Exception) {
             e.printStackTrace()
         }
     }
@@ -1767,11 +1811,11 @@ open class BaseActivity : AppCompatActivity() {
                         intent.putExtra("phoneNumber", phone_number)
                         startActivity(intent)
                         finish()
-                       /* val intent = Intent(this, EnterNameActivity::class.java)
-                        intent.putExtra("isFromLogin", true)
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        startActivity(intent)
-                        finish()*/
+                        /* val intent = Intent(this, EnterNameActivity::class.java)
+                         intent.putExtra("isFromLogin", true)
+                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                         startActivity(intent)
+                         finish()*/
                     }
                     //}
                 }
@@ -1915,11 +1959,14 @@ open class BaseActivity : AppCompatActivity() {
         context.startActivity(Intent.createChooser(intent, "Share Recipe"))
     }
 
-    fun createCustomRecipeModel(mixerItemList: ArrayList<LiquorAndMixerItemModel>, liquorItemList: ArrayList<LiquorAndMixerItemModel>): RecipeModel{
+    fun createCustomRecipeModel(
+        mixerItemList: ArrayList<LiquorAndMixerItemModel>,
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>
+    ): RecipeModel {
 
         val recipeModel = RecipeModel()
 
-        for (mx in mixerItemList){
+        for (mx in mixerItemList) {
             val curatedMixersBaseModels = CuratedMixersBaseModel()
             curatedMixersBaseModels.id = mx.id
             curatedMixersBaseModels.name = mx.title
@@ -1928,7 +1975,7 @@ open class BaseActivity : AppCompatActivity() {
             recipeModel.curatedMixersBaseModels.add(curatedMixersBaseModels)
         }
 
-        for (lq in liquorItemList){
+        for (lq in liquorItemList) {
             val curatedMixersBaseModels = CuratedIngredientsBaseModel()
             curatedMixersBaseModels.id = lq.id
             curatedMixersBaseModels.name = lq.title

@@ -110,4 +110,6 @@ dependencies {
     implementation("io.coil-kt:coil:1.2.0")
     implementation("io.coil-kt:coil-svg:1.2.0")
 
+    implementation ("com.shunan.circularprogressview:circular-progress-view:1.1.4")
+
 }

@@ -23,6 +23,7 @@ import com.app.barsys.dao.PlayListRecipeDao
 import com.app.barsys.dao.PlaylistDao
 import com.app.barsys.dao.RecipeDao
 import com.app.barsys.dao.SearchMappingDao
+import com.app.barsys.dao.StationDao
 import com.app.barsys.dao.UserBaseDao
 import com.app.barsys.dao.UserCuratedIngredientsBaseDao
 import com.app.barsys.dao.UserCuratedIngredientsGarnishDao
@@ -41,6 +42,7 @@ import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
@@ -52,11 +54,11 @@ import kotlin.concurrent.Volatile
         CuratedIngredientsBaseModel::class, CuratedIngredientsGarnishModel::class,
         CuratedMixersBaseModel::class, PlayListsTable::class, PlayListCategoryModel::class,
         MixologistModel::class, IngredientsBrand::class, GarnishTable::class, SearchMappingModel::class,
-               MixersTable::class, IngredientsTable::class, IceModel::class, GlassModel::class,
+        MixersTable::class, IngredientsTable::class, IceModel::class, GlassModel::class,
         InterCuratedMixerMapping::class, InterCuratedBaseMapping::class, UserInventoryMixerModel::class,
-               UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
-               UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
-               UserPlayListsTable::class, UserFavoritesModel::class],
+        UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
+        UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
+        UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class],
     version = 1
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -88,6 +90,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun userInventoryMixerDao(): UserInventoryMixerDao
     abstract fun userBaseDao(): UserBaseDao
+    abstract fun stationDao(): StationDao
     abstract fun userCuratedMixerBaseDao(): UserCuratedMixerBaseDao
     abstract fun userRecipeDao(): UserRecipeDao
     abstract fun userCuratedIngredientsBaseDao(): UserCuratedIngredientsBaseDao

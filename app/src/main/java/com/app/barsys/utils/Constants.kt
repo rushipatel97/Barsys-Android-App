@@ -25,6 +25,7 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import org.json.JSONObject
@@ -163,6 +164,8 @@ object Constants {
     const val DeleteStationCleaning = "deleteStationCleaning"
     const val GetStations = "getStations"
     const val PostStations = "PostStations"
+    const val PutStations = "PutStations"
+    const val DeleteStations = "DeleteStations"
     const val CwsCategories = "cwscategories"
     const val DeleteUserAccount = "deleteUserAccount"
     const val IsTermAccepted = "isTermAccepted"
@@ -585,6 +588,12 @@ object Constants {
         item: LiquorAndMixerItemModel
     ): Boolean {
         return liquorItemList.any { it.id == item.id }
+    }
+    fun isStationInList(
+        liquorItemList: ArrayList<StationModel>,
+        item: StationModel
+    ): Boolean {
+        return liquorItemList.any { it.ingredient == item.ingredient }
     }
     fun getNormalizedString(text: String): String {
         var normalizedText = text.replace("'", "")
