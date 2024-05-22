@@ -472,6 +472,7 @@ object Constants {
 
         return reconstructedSentence.toString().trim()
     }
+
     fun addNewLinesIfMissing(input: String): String {
         // Check if the string contains newline characters
         return if (!input.contains("\n")) {
@@ -589,12 +590,14 @@ object Constants {
     ): Boolean {
         return liquorItemList.any { it.id == item.id }
     }
+
     fun isStationInList(
         liquorItemList: ArrayList<StationModel>,
         item: StationModel
     ): Boolean {
-        return liquorItemList.any { it.ingredient == item.ingredient }
+        return liquorItemList.any { it.ingredient == item.ingredient && it.station_name != item.station_name }
     }
+
     fun getNormalizedString(text: String): String {
         var normalizedText = text.replace("'", "")
         normalizedText = Normalizer.normalize(normalizedText, Normalizer.Form.NFD)

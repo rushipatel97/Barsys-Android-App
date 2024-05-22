@@ -327,6 +327,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         storeLayout.setOnClickListener {
             showToast("In Development")
         }
+        stationCleanTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, StationSelectionActivity::class.java)
+            intent.putExtra("isFromStationCleanUp", true)
+            startActivity(intent)
+        }
+        stationFlushTv.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, StationSelectionActivity::class.java)
+            intent.putExtra("isFromStationCleanUp", false)
+            startActivity(intent)
+        }
 
         privacy_policy_Tv.setOnClickListener {
             val intent = Intent(
@@ -1161,6 +1173,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
             showToast("Station Add Successfully!")
+            upDateCreateScreenForStation()
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.update(
@@ -1168,6 +1181,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 stationModel.quentity, stationModel.type!!
             )
             showToast("Station Update Successfully!")
+            upDateCreateScreenForStation()
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
 
@@ -1175,9 +1189,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
                 AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(stationModel!!)
             }
+            upDateCreateScreenForStation()
 
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast("Station Delete Successfully!")
+            upDateCreateScreenForStation()
         }
     }
 
@@ -1434,6 +1450,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
 
     }
+
+    fun upDateCreateScreenForStation() {
+        val fragment: CreateFragment = viewPager
+            .adapter!!
+            .instantiateItem(viewPager, 1) as CreateFragment
+        fragment.setStationData()
+    }
+
 
     override fun onProgress(progress: Int, text: String) {
     }

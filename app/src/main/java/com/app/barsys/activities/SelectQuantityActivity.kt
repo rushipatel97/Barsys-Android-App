@@ -79,8 +79,8 @@ class SelectQuantityActivity : BaseActivity() {
 
             if (stationModel1 != null) {
                 removeTv.visibility = View.VISIBLE
+                changeItemTv.visibility = View.VISIBLE
             }
-            changeItemTv.visibility = View.VISIBLE
             mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.station_main_bg))
             mainFilterQtyBg.visibility = View.VISIBLE
         }
@@ -111,6 +111,10 @@ class SelectQuantityActivity : BaseActivity() {
             finish()
         }
         changeItemTv.setOnClickListener {
+            val intent = Intent()
+            intent.putExtra("isSelectedPosition", isSelectedPosition)
+            intent.putExtra("isFromChangeItem", true)
+            setResult(RESULT_OK,intent)
             finish()
         }
         removeTv.setOnClickListener {

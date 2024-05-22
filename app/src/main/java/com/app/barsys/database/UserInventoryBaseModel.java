@@ -57,6 +57,9 @@ public class UserInventoryBaseModel {
     public UserInventoryBaseModel() {
 
     }
+    public UserInventoryBaseModel(int fkIngredientBase) {
+        this.fkIngredientBase = fkIngredientBase;
+    }
 
     public UserInventoryBaseModel(int id, int isActive, int fkNewIngredientBase, int fkbrand, int fkNewBrand,
                                   int fkUserId, int fkIngredientBase, String image, int originalQuanity, int remaingQuantity, String barcode) {

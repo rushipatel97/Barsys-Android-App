@@ -3,6 +3,7 @@ package com.app.barsys.fragments
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,6 +15,7 @@ import com.app.barsys.R
 import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -154,26 +156,80 @@ class StationFragment : Fragment() {
     private fun setIntent(position: Int) {
         isSelectedPosition = position
         isFromUpdateOrInsert = true
-        val intent = Intent(requireActivity(), AddStationIngredientsActivity::class.java)
-        intent.putExtra("isSelectedPosition", isSelectedPosition)
-        startActivityForResult(intent, 111)
+        val stationModel1 =
+            AppDatabase.getDatabase(requireContext())!!.stationDao()
+                .getAll(isSelectedPosition.toString())
+
+        if (stationModel1 != null) {
+            var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                .getName(stationModel1.ingredient)
+            var liquorAndMixerItemModel: LiquorAndMixerItemModel
+            if (itemName.isNullOrEmpty()) {
+                itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+                    .getName(stationModel1.ingredient)
+                val ingredientId = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+                    .getIngredientIdByName(itemName)
+                liquorAndMixerItemModel =
+                    LiquorAndMixerItemModel(
+                        itemName,
+                        stationModel1.quentity.toDouble(),
+                        ingredientId
+                    )
+            } else {
+                val ingredientId = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                    .getIngredientIdByName(itemName)
+                liquorAndMixerItemModel =
+                    LiquorAndMixerItemModel(
+                        itemName,
+                        stationModel1.quentity.toDouble(),
+                        ingredientId
+                    )
+            }
+            val intent = Intent(requireActivity(), SelectQuantityActivity::class.java)
+            intent.putExtra("item", liquorAndMixerItemModel)
+            intent.putExtra("isFromStation", true)
+            intent.putExtra("isSelectedPosition", isSelectedPosition)
+            startActivityForResult(intent, 111)
+        } else {
+            val intent = Intent(requireActivity(), AddStationIngredientsActivity::class.java)
+            intent.putExtra("isSelectedPosition", isSelectedPosition)
+            startActivityForResult(intent, 111)
+        }
+
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val tabPosition = data?.getIntExtra("tab", 0)
+            val isFromChangeItem = data?.getBooleanExtra("isFromChangeItem", false)
             if (tabPosition != 0) {
                 if (activity is HomeActivity) {
                     (activity as HomeActivity).setTab(tabPosition!!)
                 }
+            } else if (isFromChangeItem == true) {
+                val intent =
+                    Intent(requireActivity(), AddStationIngredientsActivity::class.java)
+                intent.putExtra("isSelectedPosition", isSelectedPosition)
+                startActivityForResult(intent, 111)
+
+                Handler().postDelayed(Runnable {
+                    isFromUpdateOrInsert = true
+                }, 100)
+
+
             } else {
                 val removeStation = data?.getBooleanExtra("removeStation", false)
                 if (removeStation == false) {
                     val item: LiquorAndMixerItemModel =
                         data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+
                     val stationModel = StationModel()
                     stationModel.station_name = isSelectedPosition.toString()
+                    val stationModel1 =
+                        AppDatabase.getDatabase(requireContext())!!.stationDao()
+                            .getAll(stationModel.station_name!!)
+
                     stationModel.fkUserId = getPrefInt(userId)
                     stationModel.ingredient = item.id
                     stationModel.quentity = item.qty.toInt()
@@ -195,11 +251,6 @@ class StationFragment : Fragment() {
                     stationIngredientsList.add(stationModel)
                     setStationData(isSelectedPosition, stationModel)
 
-
-                    val stationModel1 =
-                        AppDatabase.getDatabase(requireContext())!!.stationDao()
-                            .getAll(stationModel.station_name!!)
-
                     if (stationModel1 != null) {
                         stationModel.id = stationModel1.id
                         (requireActivity() as BaseActivity).updateStations(
@@ -217,7 +268,6 @@ class StationFragment : Fragment() {
                 } else {
                     cleanStation(isSelectedPosition)
                 }
-
             }
         }
 

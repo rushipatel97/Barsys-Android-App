@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".activities.StationSelectionActivity">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/station_main_bg" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/explore_recipe_bottom_filter" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="65dp">
+
+        <ImageView
+            android:id="@+id/backImg"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/left_arrow" />
+
+        <TextView
+            android:id="@+id/titleTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:layout_toRightOf="@id/backImg"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:letterSpacing="0.01"
+            android:lineSpacingExtra="0sp"
+            android:text="Station Cleaning"
+            android:textColor="@color/white"
+            android:textSize="20sp" />
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/subTitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topLayout"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="60dp"
+        android:layout_marginTop="50dp"
+        android:layout_marginEnd="60dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:letterSpacing="0.01"
+        android:text="Please select the station you would like to clean"
+        android:textColor="@color/white"
+        android:textSize="16dp" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:gravity="center">
+
+        <LinearLayout
+            android:id="@+id/firstOptionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/layoutOneStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="95dp"
+                    android:layout_height="95dp">
+
+                    <com.shunan.circularprogressbar.CircularProgressBar
+                        android:id="@+id/oneStationProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerInParent="true"
+                        app:maxProgress="100"
+                        app:progressBackgroundColor="@color/progress_bg"
+                        app:progressBackgroundWidth="7dp"
+                        app:progressCap="flat"
+                        app:progressColor="@color/like_color"
+                        app:progressValue="0"
+                        app:progressWidth="7dp"
+                        app:showDot="false" />
+
+
+                    <ImageView
+                        android:id="@+id/oneStationIv"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/station_clean_icon" />
+                </RelativeLayout>
+
+
+                <TextView
+                    android:id="@+id/nameOneStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center"
+                    android:text="Station A"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutTwoStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="95dp"
+                    android:layout_height="95dp">
+
+                    <com.shunan.circularprogressbar.CircularProgressBar
+                        android:id="@+id/twoStationProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerInParent="true"
+                        app:maxProgress="100"
+                        app:progressBackgroundColor="@color/progress_bg"
+                        app:progressBackgroundWidth="7dp"
+                        app:progressCap="flat"
+                        app:progressColor="@color/like_color"
+                        app:progressValue="0"
+                        app:progressWidth="7dp"
+                        app:showDot="false" />
+
+
+                    <ImageView
+                        android:id="@+id/twoStationIv"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/station_clean_icon" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/nameTwoStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center"
+                    android:text="Station B"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutThreeStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="95dp"
+                    android:layout_height="95dp">
+
+                    <com.shunan.circularprogressbar.CircularProgressBar
+                        android:id="@+id/threeStationProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerInParent="true"
+                        app:maxProgress="100"
+                        app:progressBackgroundColor="@color/progress_bg"
+                        app:progressBackgroundWidth="7dp"
+                        app:progressCap="flat"
+                        app:progressColor="@color/like_color"
+                        app:progressValue="0"
+                        app:progressWidth="7dp"
+                        app:showDot="false" />
+
+
+                    <ImageView
+                        android:id="@+id/threeStationIv"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/station_clean_icon" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/nameThreeStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center"
+                    android:text="Station C"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/secondOptionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/firstOptionLayout"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="20dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/layoutFourStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="95dp"
+                    android:layout_height="95dp">
+
+                    <com.shunan.circularprogressbar.CircularProgressBar
+                        android:id="@+id/fourStationProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerInParent="true"
+                        app:maxProgress="100"
+                        app:progressBackgroundColor="@color/progress_bg"
+                        app:progressBackgroundWidth="7dp"
+                        app:progressCap="flat"
+                        app:progressColor="@color/like_color"
+                        app:progressValue="0"
+                        app:progressWidth="7dp"
+                        app:showDot="false" />
+
+
+                    <ImageView
+                        android:id="@+id/fourStationIv"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/station_clean_icon" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/nameFourStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center"
+                    android:text="Station D"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutFiveStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="95dp"
+                    android:layout_height="95dp">
+
+                    <com.shunan.circularprogressbar.CircularProgressBar
+                        android:id="@+id/fiveStationProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerInParent="true"
+                        app:maxProgress="100"
+                        app:progressBackgroundColor="@color/progress_bg"
+                        app:progressBackgroundWidth="7dp"
+                        app:progressCap="flat"
+                        app:progressColor="@color/like_color"
+                        app:progressValue="0"
+                        app:progressWidth="7dp"
+                        app:showDot="false" />
+
+
+                    <ImageView
+                        android:id="@+id/fiveStationIv"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/station_clean_icon" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/nameFiveStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center"
+                    android:text="Station E"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layoutSixStation"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <RelativeLayout
+                    android:layout_width="95dp"
+                    android:layout_height="95dp">
+
+                    <com.shunan.circularprogressbar.CircularProgressBar
+                        android:id="@+id/sixStationProgress"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerInParent="true"
+                        app:maxProgress="100"
+                        app:progressBackgroundColor="@color/progress_bg"
+                        app:progressBackgroundWidth="7dp"
+                        app:progressCap="flat"
+                        app:progressColor="@color/like_color"
+                        app:progressValue="0"
+                        app:progressWidth="7dp"
+                        app:showDot="false" />
+
+
+                    <ImageView
+                        android:id="@+id/sixStationIv"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_centerInParent="true"
+                        android:src="@drawable/station_clean_icon" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/nameSixStation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center"
+                    android:text="Station F"
+                    android:textColor="@color/white"
+                    android:textSize="12dp" />
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/instructionTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/buttonsLayout"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="20dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:lineSpacingExtra="0sp"
+        android:text="*Please make sure there no items placed on the glass tray before starting the cleaning process"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
+
+    <LinearLayout
+        android:id="@+id/buttonsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="70dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/startTv"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:background="@drawable/capsule_shape_round_corner_16"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:letterSpacing="0.17"
+            android:text="Start"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+</RelativeLayout>

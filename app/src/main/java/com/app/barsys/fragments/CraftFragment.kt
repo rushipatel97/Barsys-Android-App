@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,11 +18,13 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.ReadyToPourAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class CraftFragment : Fragment() {
 
@@ -30,6 +33,7 @@ class CraftFragment : Fragment() {
     private lateinit var userImg: ImageView
     private lateinit var readyToPourRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
+    private lateinit var placeHolderTextView: TextView
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -56,6 +60,7 @@ class CraftFragment : Fragment() {
         userImg = view.findViewById(R.id.userImg)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
+        placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
@@ -118,14 +123,45 @@ class CraftFragment : Fragment() {
             lemonadeIntegers = java.util.ArrayList<Int>()
             limeIntegers = java.util.ArrayList<Int>()
             orangeIntegers = java.util.ArrayList<Int>()
-            val baseIds: List<UserInventoryBaseModel> =
-                AppDatabase.getDatabase(requireActivity())?.userInventoryBaseDao()?.allCurated!!
-            val mixerIds: List<UserInventoryMixerModel> =
-                AppDatabase.getDatabase(requireActivity())?.userInventoryMixerDao()?.allCurated!!
+            var baseIds: ArrayList<UserInventoryBaseModel>? = null
+            var mixerIds: ArrayList<UserInventoryMixerModel>? = null
+
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                val stationModelList =
+                    AppDatabase.getDatabase(requireContext())!!.stationDao().all
+                if (mixerIds.isNullOrEmpty()) {
+                    mixerIds = ArrayList()
+                }
+                if (baseIds.isNullOrEmpty()) {
+                    baseIds = ArrayList()
+                }
+                for (itemModel in stationModelList) {
+                    var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                        .getName(itemModel.ingredient)
+
+                    if (itemName.isNullOrEmpty()) {
+                        val userInventoryMixerModel = UserInventoryMixerModel(itemModel.ingredient)
+                        mixerIds.add(userInventoryMixerModel)
+
+                    } else {
+                        val userInventoryBaseModel = UserInventoryBaseModel(itemModel.ingredient)
+
+                        baseIds.add(userInventoryBaseModel)
+                    }
+                }
+
+            } else {
+                baseIds =
+                    (AppDatabase.getDatabase(requireActivity())
+                        ?.userInventoryBaseDao()?.allCurated as ArrayList<UserInventoryBaseModel>?)!!
+                mixerIds = (AppDatabase.getDatabase(requireActivity())
+                    ?.userInventoryMixerDao()?.allCurated as ArrayList<UserInventoryMixerModel>?)!!
+            }
+
             val allIds: MutableList<Int> = java.util.ArrayList()
             val mixerallIds: MutableList<Int> =
                 java.util.ArrayList()
-            for (i in baseIds.indices) {
+            for (i in baseIds!!.indices) {
                 val integers = java.util.ArrayList<Int>()
                 var name: String?
                 name = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
@@ -166,7 +202,7 @@ class CraftFragment : Fragment() {
                     getIdsForStyles(integers, id, activity)
                 }
             }
-            for (i in mixerIds.indices) {
+            for (i in mixerIds!!.indices) {
                 var text: String?
                 text = AppDatabase.getDatabase(requireActivity())?.mixersDao()
                     ?.getName(mixerIds[i].fkIngredientMixer)
@@ -271,12 +307,46 @@ class CraftFragment : Fragment() {
             AppDatabase.getDatabase(requireActivity())?.recipeDao()
                 ?.getAllById(finalIntergersForResume)!!
         if (recipeModels.isEmpty()) {
-            val baseIds: List<UserInventoryBaseModel> = AppDatabase.getDatabase(
-                requireActivity()
-            )?.userInventoryBaseDao()?.allCurated!!
-            val mixerIds: List<UserInventoryMixerModel> = AppDatabase.getDatabase(
-                requireActivity()
-            )?.userInventoryMixerDao()?.allCurated!!
+            /* val baseIds: List<UserInventoryBaseModel> = AppDatabase.getDatabase(
+                 requireActivity()
+             )?.userInventoryBaseDao()?.allCurated!!
+             val mixerIds: List<UserInventoryMixerModel> = AppDatabase.getDatabase(
+                 requireActivity()
+             )?.userInventoryMixerDao()?.allCurated!!*/
+            var baseIds: ArrayList<UserInventoryBaseModel>? = null
+            var mixerIds: ArrayList<UserInventoryMixerModel>? = null
+
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                val stationModelList =
+                    AppDatabase.getDatabase(requireContext())!!.stationDao().all
+                if (mixerIds.isNullOrEmpty()) {
+                    mixerIds = ArrayList()
+                }
+                if (baseIds.isNullOrEmpty()) {
+                    baseIds = ArrayList()
+                }
+                for (itemModel in stationModelList) {
+                    var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                        .getName(itemModel.ingredient)
+
+                    if (itemName.isNullOrEmpty()) {
+                        val userInventoryMixerModel = UserInventoryMixerModel(itemModel.ingredient)
+                        mixerIds.add(userInventoryMixerModel)
+
+                    } else {
+                        val userInventoryBaseModel = UserInventoryBaseModel(itemModel.ingredient)
+
+                        baseIds.add(userInventoryBaseModel)
+                    }
+                }
+
+            } else {
+                baseIds =
+                    (AppDatabase.getDatabase(requireActivity())
+                        ?.userInventoryBaseDao()?.allCurated as ArrayList<UserInventoryBaseModel>?)!!
+                mixerIds = (AppDatabase.getDatabase(requireActivity())
+                    ?.userInventoryMixerDao()?.allCurated as ArrayList<UserInventoryMixerModel>?)!!
+            }
             val allIds = java.util.ArrayList<Int>()
             for (i in baseIds.indices) {
                 allIds.add(baseIds[i].fkIngredientBase)
@@ -317,6 +387,12 @@ class CraftFragment : Fragment() {
         } else {
             placeHolderLayout.visibility = View.VISIBLE
             readyToPourRv.visibility = View.GONE
+
+            if(BarsysApplication.whichDeviceSelect==Constants.IS_BARSYS_360){
+                placeHolderTextView.text="Please add Liquor & Mixer on Station to get recommendations"
+            }else{
+                placeHolderTextView.text="Please add Liquor & Mixer on My Bar to get recommendations"
+            }
         }
     }
 }

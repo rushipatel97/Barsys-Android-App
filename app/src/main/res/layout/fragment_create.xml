@@ -10,193 +10,284 @@
         android:layout_marginTop="-26dp"
         android:background="@drawable/create_main_bg" />
 
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="65dp">
+
+        <ImageView
+            android:id="@+id/barsys_img"
+            android:layout_width="25dp"
+            android:layout_height="29dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="30dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/barsys_icon_explore" />
+
+        <ImageView
+            android:id="@+id/likeImg"
+            android:layout_width="24dp"
+            android:layout_height="21dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:layout_toStartOf="@+id/userImg"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/heart_create" />
+
+        <ImageView
+            android:id="@+id/userImg"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/user_create"
+            android:tint="@color/white"
+            app:tint="@color/white" />
+    </RelativeLayout>
+
     <ScrollView
+        android:id="@+id/myBarCreateLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true">
+        android:layout_below="@id/topLayout"
+        android:fillViewport="true"
+        android:visibility="visible">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <RelativeLayout
-                android:id="@+id/topLayout"
-                android:layout_width="match_parent"
-                android:layout_height="65dp">
-
-                <ImageView
-                    android:id="@+id/barsys_img"
-                    android:layout_width="25dp"
-                    android:layout_height="29dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="30dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/barsys_icon_explore" />
-
-                <ImageView
-                    android:id="@+id/likeImg"
-                    android:layout_width="24dp"
-                    android:layout_height="21dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="15dp"
-                    android:layout_toStartOf="@+id/userImg"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/heart_create" />
-
-                <ImageView
-                    android:id="@+id/userImg"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="20dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/user_create"
-                    android:tint="@color/white"
-                    app:tint="@color/white" />
-            </RelativeLayout>
-
-            <LinearLayout
-                android:id="@+id/optionLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/topLayout"
-                android:layout_marginTop="10dp"
-                android:gravity="center"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/liqourButtonTv"
-                    android:layout_width="136dp"
-                    android:layout_height="35dp"
-                    android:layout_marginEnd="5dp"
-                    android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:gravity="center"
-                    android:text="Liquor"
-                    android:textColor="@color/white"
-                    android:textSize="13dp" />
-
-                <TextView
-                    android:id="@+id/mixerButtonTv"
-                    android:layout_width="136dp"
-                    android:layout_height="35dp"
-                    android:layout_marginStart="5dp"
-                    android:background="@drawable/capsule_shape_round_corner_16"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:gravity="center"
-                    android:text="Mixer"
-                    android:textColor="@color/white"
-                    android:textSize="13dp" />
-
-            </LinearLayout>
-
-            <RelativeLayout
-                android:id="@+id/addItemLayout"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_below="@+id/optionLayout"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/capsule_shape_gray_fill_round_corner_12">
-
-                <ImageView
-                    android:id="@+id/addicon"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="20dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/add_icon" />
-
-                <TextView
-                    android:id="@+id/selectionTextTv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="10dp"
-                    android:layout_toEndOf="@id/addicon"
-                    android:fontFamily="@font/sf_pro_display_semibold"
-                    android:letterSpacing="0.01"
-                    android:text="Add Liquor"
-                    android:textColor="@color/white"
-                    android:textSize="16dp" />
-
-                <TextView
-                    android:id="@+id/itemTotalQtyTextTv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="10dp"
-                    android:layout_toLeftOf="@id/itemCountTv"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:text="0.75 ml"
-                    android:textColor="@color/text_color_dark_grey"
-                    android:textSize="14dp" />
-
-                <TextView
-                    android:id="@+id/itemCountTv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginEnd="20dp"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:text="(0)"
-                    android:textColor="@color/text_color_dark_grey"
-                    android:textSize="14dp" />
-            </RelativeLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/addItemLayout"
-                android:layout_marginStart="11dp"
-                android:layout_marginTop="-10dp"
-                android:layout_marginEnd="11dp"
-                android:background="@drawable/box_bottom_curve_gray">
+                android:layout_marginBottom="80dp"
+                android:layout_marginTop="10dp">
 
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/singleItemSelectRv"
+                <LinearLayout
+                    android:id="@+id/optionLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_marginBottom="15dp"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never" />
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/liqourButtonTv"
+                        android:layout_width="136dp"
+                        android:layout_height="35dp"
+                        android:layout_marginEnd="5dp"
+                        android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center"
+                        android:text="Liquor"
+                        android:textColor="@color/white"
+                        android:textSize="13dp" />
+
+                    <TextView
+                        android:id="@+id/mixerButtonTv"
+                        android:layout_width="136dp"
+                        android:layout_height="35dp"
+                        android:layout_marginStart="5dp"
+                        android:background="@drawable/capsule_shape_round_corner_16"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center"
+                        android:text="Mixer"
+                        android:textColor="@color/white"
+                        android:textSize="13dp" />
+
+                </LinearLayout>
+
+                <RelativeLayout
+                    android:id="@+id/addItemLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_below="@+id/optionLayout"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/capsule_shape_gray_fill_round_corner_12">
+
+                    <ImageView
+                        android:id="@+id/addicon"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="20dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/add_icon" />
+
+                    <TextView
+                        android:id="@+id/selectionTextTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_toEndOf="@id/addicon"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:letterSpacing="0.01"
+                        android:text="Add Liquor"
+                        android:textColor="@color/white"
+                        android:textSize="16dp" />
+
+                    <TextView
+                        android:id="@+id/itemTotalQtyTextTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="10dp"
+                        android:layout_toLeftOf="@id/itemCountTv"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:text="0.75 ml"
+                        android:textColor="@color/text_color_dark_grey"
+                        android:textSize="14dp" />
+
+                    <TextView
+                        android:id="@+id/itemCountTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="20dp"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:text="(0)"
+                        android:textColor="@color/text_color_dark_grey"
+                        android:textSize="14dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/addItemLayout"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="-10dp"
+                    android:layout_marginEnd="11dp"
+                    android:background="@drawable/box_bottom_curve_gray">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/singleItemSelectRv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="5dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_marginBottom="15dp"
+                        android:nestedScrollingEnabled="false"
+                        android:overScrollMode="never" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/bottomViewRelativeLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="25dp"
+                    android:layout_alignParentBottom="true">
+
+                    <ImageView
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_above="@+id/viewBottom"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginBottom="-5dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/up_arrow"
+                        app:tint="@color/white" />
+
+                    <View
+                        android:id="@+id/viewBottom"
+                        android:layout_width="125dp"
+                        android:layout_height="2dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_centerHorizontal="true"
+                        android:background="@color/white"
+                        android:src="@android:drawable/arrow_up_float"
+                        android:visibility="gone"
+                        app:tint="@color/white" />
+                </RelativeLayout>
             </RelativeLayout>
 
-            <RelativeLayout
-                android:id="@+id/bottomViewRelativeLayout"
-                android:layout_width="match_parent"
-                android:layout_height="25dp"
-                android:layout_alignParentBottom="true"
-                android:layout_marginBottom="70dp">
-
-                <ImageView
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_above="@+id/viewBottom"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginBottom="-5dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/up_arrow"
-                    app:tint="@color/white" />
-
-                <View
-                    android:id="@+id/viewBottom"
-                    android:layout_width="125dp"
-                    android:layout_height="2dp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerHorizontal="true"
-                    android:background="@color/white"
-                    android:src="@android:drawable/arrow_up_float"
-                    android:visibility="gone"
-                    app:tint="@color/white" />
-            </RelativeLayout>
         </RelativeLayout>
     </ScrollView>
+
+    <RelativeLayout
+        android:id="@+id/stationCreateLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="80dp"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:id="@+id/itemLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/bottomOptionLayout"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/stationCreateRv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="20dp"/>
+            <TextView
+                android:id="@+id/placeHolderTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="25dp"
+                android:layout_marginTop="40dp"
+                android:layout_marginEnd="25dp"
+                android:visibility="gone"
+                android:gravity="center"
+                android:letterSpacing="-0.01"
+                android:text="Please add Liquor &amp; Mixer on Station to get recommendations"
+                android:textColor="@color/text_color_dark_grey3"
+                android:textSize="14dp" />
+
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/bottomOptionLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentBottom="true"
+            android:layout_marginStart="50dp"
+            android:layout_marginEnd="50dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/craftTv"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_above="@id/saveTv"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center"
+                android:letterSpacing="0.17"
+                android:text="Craft"
+                android:textColor="@color/white"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/saveTv"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="@drawable/capsule_red_shape_fill_round_corner"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center"
+                android:letterSpacing="0.17"
+                android:text="Save"
+                android:textColor="@color/black"
+                android:textSize="16dp" />
+        </LinearLayout>
+    </RelativeLayout>
 </RelativeLayout>

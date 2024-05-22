@@ -58,6 +58,10 @@ public class UserInventoryMixerModel {
 
     }
 
+    public UserInventoryMixerModel(int fkIngredientMixer) {
+        this.fkIngredientMixer = fkIngredientMixer;
+    }
+
     public UserInventoryMixerModel(int id, int isActive, int fkNewIngredientMixer, int fkbrand, int fkNewBrand,
                                    int fkUserId, int fkIngredientMixer, String image, int originalQuanity, int remaingQuantity, String barcode) {
         this.id = id;

@@ -1,0 +1,144 @@
+package com.app.barsys.activities
+
+import android.content.Intent
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
+import com.shunan.circularprogressbar.CircularProgressBar
+
+class StationSelectionActivity : BaseActivity() {
+    lateinit var backImg: ImageView
+    lateinit var titleTv: TextView
+    lateinit var subTitleTv: TextView
+    lateinit var startTv: TextView
+    lateinit var instructionTv: TextView
+    lateinit var layoutOneStation: LinearLayout
+    lateinit var layoutTwoStation: LinearLayout
+    lateinit var layoutThreeStation: LinearLayout
+    lateinit var layoutFourStation: LinearLayout
+    lateinit var layoutFiveStation: LinearLayout
+    lateinit var layoutSixStation: LinearLayout
+    lateinit var oneStationProgress: CircularProgressBar
+    lateinit var twoStationProgress: CircularProgressBar
+    lateinit var threeStationProgress: CircularProgressBar
+    lateinit var fourStationProgress: CircularProgressBar
+    lateinit var fiveStationProgress: CircularProgressBar
+    lateinit var sixStationProgress: CircularProgressBar
+    lateinit var oneStationIv: ImageView
+    lateinit var twoStationIv: ImageView
+    lateinit var threeStationIv: ImageView
+    lateinit var fourStationIv: ImageView
+    lateinit var fiveStationIv: ImageView
+    lateinit var sixStationIv: ImageView
+    private var isFromStationCleanUp = true
+    private var whichStationSelected = 0
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_station_selection)
+        init()
+    }
+
+    private fun init() {
+        backImg = findViewById(R.id.backImg)
+        titleTv = findViewById(R.id.titleTv)
+        subTitleTv = findViewById(R.id.subTitleTv)
+        layoutOneStation = findViewById(R.id.layoutOneStation)
+        layoutTwoStation = findViewById(R.id.layoutTwoStation)
+        layoutThreeStation = findViewById(R.id.layoutThreeStation)
+        layoutFourStation = findViewById(R.id.layoutFourStation)
+        layoutFiveStation = findViewById(R.id.layoutFiveStation)
+        layoutSixStation = findViewById(R.id.layoutSixStation)
+        oneStationProgress = findViewById(R.id.oneStationProgress)
+        twoStationProgress = findViewById(R.id.twoStationProgress)
+        threeStationProgress = findViewById(R.id.threeStationProgress)
+        fourStationProgress = findViewById(R.id.fourStationProgress)
+        fiveStationProgress = findViewById(R.id.fiveStationProgress)
+        sixStationProgress = findViewById(R.id.sixStationProgress)
+        oneStationIv = findViewById(R.id.oneStationIv)
+        twoStationIv = findViewById(R.id.twoStationIv)
+        threeStationIv = findViewById(R.id.threeStationIv)
+        fourStationIv = findViewById(R.id.fourStationIv)
+        fiveStationIv = findViewById(R.id.fiveStationIv)
+        sixStationIv = findViewById(R.id.sixStationIv)
+        startTv = findViewById(R.id.startTv)
+        instructionTv = findViewById(R.id.instructionTv)
+        whichStationSelected = 0
+
+        isFromStationCleanUp = intent.getBooleanExtra("isFromStationCleanUp", true)
+
+        if (!isFromStationCleanUp) {
+            titleTv.text = "Station Flush"
+            subTitleTv.text = "Please select the station you would like to flush"
+            instructionTv.text =
+                "*Please make sure there no items placed on the glass tray before starting the flushing process"
+            oneStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
+            twoStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
+            threeStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
+            fourStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
+            fiveStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
+            sixStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
+        }
+
+        backImg.setOnClickListener {
+            finish()
+        }
+
+        layoutOneStation.setOnClickListener {
+            setStationSelection(1)
+        }
+        layoutTwoStation.setOnClickListener {
+            setStationSelection(2)
+        }
+        layoutThreeStation.setOnClickListener {
+            setStationSelection(3)
+        }
+        layoutFourStation.setOnClickListener {
+            setStationSelection(4)
+        }
+        layoutFiveStation.setOnClickListener {
+            setStationSelection(5)
+        }
+        layoutSixStation.setOnClickListener {
+            setStationSelection(6)
+        }
+
+        startTv.setOnClickListener {
+            if (whichStationSelected != 0) {
+                val intent = Intent(this, StationCleanAndFlushActivity::class.java)
+                startActivity(intent)
+                finish()
+            } else {
+                showToast("Please select any station!")
+            }
+        }
+    }
+
+    private fun setStationSelection(position: Int) {
+        whichStationSelected = position
+
+        oneStationProgress.progress = 0
+        twoStationProgress.progress = 0
+        threeStationProgress.progress = 0
+        fourStationProgress.progress = 0
+        fiveStationProgress.progress = 0
+        sixStationProgress.progress = 0
+
+        if (position == 1) {
+            oneStationProgress.progress = 100
+        } else if (position == 2) {
+            twoStationProgress.progress = 100
+        } else if (position == 3) {
+            threeStationProgress.progress = 100
+        } else if (position == 4) {
+            fourStationProgress.progress = 100
+        } else if (position == 5) {
+            fiveStationProgress.progress = 100
+        } else if (position == 6) {
+            sixStationProgress.progress = 100
+        }
+    }
+}

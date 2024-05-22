@@ -12,7 +12,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.RelativeLayout
+import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -21,13 +23,20 @@ import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.activities.PouringActivity
+import com.app.barsys.activities.SaveDrinkActivity
+import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -35,17 +44,23 @@ import com.app.barsys.utils.Constants.isLiquorOrMixerItemInList
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
 
 class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
-    CustomBottomSheetDialogFragment.UpdateList {
+    CustomBottomSheetDialogFragment.UpdateList, SelectedBottomLiquorAndMixerAdapter.UpdateQuantity {
 
     private lateinit var liqourButtonTv: TextView
     private lateinit var mixerButtonTv: TextView
     private lateinit var selectionTextTv: TextView
     private lateinit var itemTotalQtyTextTv: TextView
     private lateinit var itemCountTv: TextView
+    private lateinit var craftTv: TextView
+    private lateinit var saveTv: TextView
+    private lateinit var placeHolderTextView: TextView
     private lateinit var userImg: ImageView
     private lateinit var addItemLayout: RelativeLayout
     private lateinit var singleItemSelectRv: RecyclerView
+    private lateinit var stationCreateRv: RecyclerView
     lateinit var bottomViewRelativeLayout: RelativeLayout
+    lateinit var myBarCreateLayout: ScrollView
+    lateinit var stationCreateLayout: RelativeLayout
     private var isLiquorSelect = true
     private var bottomSheetFragment: CustomBottomSheetDialogFragment? = null
     private var currentTime = 0L
@@ -60,6 +75,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     var isFromRecipeDetails = false
     var isCustom = false
     var isSelectedMl = true
+
+    var liquorStationItemList = ArrayList<LiquorAndMixerItemModel>()
+    var mixerStationItemList = ArrayList<LiquorAndMixerItemModel>()
+    var bothSelectedStationItemList = ArrayList<LiquorAndMixerItemModel>()
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -132,6 +151,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         singleItemSelectRv = view.findViewById(R.id.singleItemSelectRv)
         bottomViewRelativeLayout = view.findViewById(R.id.bottomViewRelativeLayout)
         userImg = view.findViewById(R.id.userImg)
+        stationCreateLayout = view.findViewById(R.id.stationCreateLayout)
+        myBarCreateLayout = view.findViewById(R.id.myBarCreateLayout)
+        stationCreateRv = view.findViewById(R.id.stationCreateRv)
+        craftTv = view.findViewById(R.id.craftTv)
+        saveTv = view.findViewById(R.id.saveTv)
+        placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         bottomViewRelativeLayout.visibility = View.GONE
 
         itemTotalQtyTextTv.text =
@@ -301,15 +326,26 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         if (bottomSheetFragment != null && bottomViewRelativeLayout.visibility == View.VISIBLE) {
             bottomSheetFragment?.dismissAllowingStateLoss()
         }
-        itemTotalQtyTextTv.text =
-            (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) "ml" else "oz")
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
-        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+            if (isSelectedMl != isMlSelect) {
+                isSelectedMl = isMlSelect
+                setStationData()
+            }
 
-        if (isSelectedMl != isMlSelect) {
-            isSelectedMl = isMlSelect
-            liqourButtonTv.performClick()
+        } else {
+            itemTotalQtyTextTv.text =
+                (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) "ml" else "oz")
+
+            var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
+            if (isSelectedMl != isMlSelect) {
+                isSelectedMl = isMlSelect
+                liqourButtonTv.performClick()
+            }
         }
+
 
     }
 
@@ -401,6 +437,131 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         } else {
             bottomViewRelativeLayout.visibility = View.VISIBLE
         }
+    }
+
+    fun setStationData() {
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            stationCreateLayout.visibility = View.VISIBLE
+            myBarCreateLayout.visibility = View.GONE
+
+            mixerStationItemList.clear()
+            liquorStationItemList.clear()
+            bothSelectedStationItemList.clear()
+
+            val stationModelList =
+                AppDatabase.getDatabase(requireContext())!!.stationDao().all
+
+            for (itemModel in stationModelList) {
+                var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                    .getName(itemModel.ingredient)
+
+                if (itemName.isNullOrEmpty()) {
+                    itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+                        .getName(itemModel.ingredient)
+                    val liquorAndMixerItemModel =
+                        LiquorAndMixerItemModel(
+                            itemName,
+                            itemModel.quentity.toDouble(),
+                            itemModel.id
+                        )
+                    mixerStationItemList.add(liquorAndMixerItemModel)
+                } else {
+                    val liquorAndMixerItemModel =
+                        LiquorAndMixerItemModel(
+                            itemName,
+                            itemModel.quentity.toDouble(),
+                            itemModel.id
+                        )
+                    liquorStationItemList.add(liquorAndMixerItemModel)
+                }
+            }
+
+            if (liquorStationItemList.isNotEmpty() || mixerStationItemList.isNotEmpty()) {
+                if (liquorStationItemList.isNotEmpty()) {
+                    bothSelectedStationItemList.addAll(liquorStationItemList)
+                }
+                if (mixerStationItemList.isNotEmpty()) {
+                    bothSelectedStationItemList.addAll(mixerStationItemList)
+                }
+            }
+
+            if (bothSelectedStationItemList.isNotEmpty()) {
+                placeHolderTextView.visibility=View.GONE
+                stationCreateRv.visibility=View.VISIBLE
+
+                val readyAdapter =
+                    SelectedBottomLiquorAndMixerAdapter(
+                        bothSelectedStationItemList,
+                        requireActivity(),
+                        this
+                    )
+                stationCreateRv.layoutManager =
+                    LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
+                stationCreateRv.adapter = readyAdapter
+            }else{
+                placeHolderTextView.visibility=View.VISIBLE
+                stationCreateRv.visibility=View.GONE
+            }
+
+            craftTv.setOnClickListener {
+                if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                    if (bothSelectedStationItemList.isNotEmpty()) {
+                        if (Constants.checkQuantities(bothSelectedStationItemList)) {
+                            val intent = Intent(requireActivity(), PouringActivity::class.java)
+                            intent.putExtra("liquorItemList", liquorStationItemList)
+                            intent.putExtra("mixerItemList", mixerStationItemList)
+                            intent.putExtra("recipeId", 0)
+                            startActivity(intent)
+                        } else {
+                            var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                            if (isMlSelect) {
+                                Commons.showMessage(context, "Enter Quantity 5ml or above")
+                            } else {
+                                Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                            }
+                        }
+
+                    } else {
+                        Commons.showMessage(context, "Please Select Item")
+                    }
+
+                } else {
+                    Toast.makeText(requireContext(), "Device not connected", Toast.LENGTH_SHORT)
+                        .show()
+                }
+            }
+            saveTv.setOnClickListener {
+                if (bothSelectedStationItemList.isNotEmpty()) {
+                    if (Constants.checkQuantities(bothSelectedStationItemList)) {
+                        val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
+                        intent.putExtra("liquorItemList", liquorStationItemList)
+                        intent.putExtra("mixerItemList", mixerStationItemList)
+                        requireActivity().startActivityForResult(intent, 111)
+                    } else {
+                        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                        if (isMlSelect) {
+                            Commons.showMessage(context, "Enter Quantity 5ml or above")
+                        } else {
+                            Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                        }
+
+                    }
+
+                } else {
+                    Commons.showMessage(context, "Please Select Item")
+                }
+            }
+        } else {
+            stationCreateLayout.visibility = View.GONE
+            myBarCreateLayout.visibility = View.VISIBLE
+
+            if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+                bottomViewRelativeLayout.visibility = View.GONE
+            } else {
+                bottomViewRelativeLayout.visibility = View.VISIBLE
+            }
+        }
+
     }
 
 
@@ -520,5 +681,24 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             bottomViewRelativeLayout.visibility = View.VISIBLE
         }
 
+    }
+
+    override fun setQuantity(position: Int, qty: Double) {
+        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        bothSelectedStationItemList[position].qty = qty
+        liquorStationItemList.filter { it.id == bothSelectedStationItemList[position].id }
+            .map {
+                it.qty =
+                    if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
+                        bothSelectedStationItemList[position].qty
+                    )
+            }
+        mixerStationItemList.filter { it.id == bothSelectedStationItemList[position].id }
+            .map {
+                it.qty =
+                    if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
+                        bothSelectedStationItemList[position].qty
+                    )
+            }
     }
 }
