@@ -11,29 +11,29 @@ import com.app.barsys.baseclass.BaseActivity
 import com.shunan.circularprogressbar.CircularProgressBar
 
 class StationSelectionActivity : BaseActivity() {
-    lateinit var backImg: ImageView
-    lateinit var titleTv: TextView
-    lateinit var subTitleTv: TextView
-    lateinit var startTv: TextView
-    lateinit var instructionTv: TextView
-    lateinit var layoutOneStation: LinearLayout
-    lateinit var layoutTwoStation: LinearLayout
-    lateinit var layoutThreeStation: LinearLayout
-    lateinit var layoutFourStation: LinearLayout
-    lateinit var layoutFiveStation: LinearLayout
-    lateinit var layoutSixStation: LinearLayout
-    lateinit var oneStationProgress: CircularProgressBar
-    lateinit var twoStationProgress: CircularProgressBar
-    lateinit var threeStationProgress: CircularProgressBar
-    lateinit var fourStationProgress: CircularProgressBar
-    lateinit var fiveStationProgress: CircularProgressBar
-    lateinit var sixStationProgress: CircularProgressBar
-    lateinit var oneStationIv: ImageView
-    lateinit var twoStationIv: ImageView
-    lateinit var threeStationIv: ImageView
-    lateinit var fourStationIv: ImageView
-    lateinit var fiveStationIv: ImageView
-    lateinit var sixStationIv: ImageView
+    private lateinit var backImg: ImageView
+    private lateinit var titleTv: TextView
+    private lateinit var subTitleTv: TextView
+    private lateinit var startTv: TextView
+    private lateinit var instructionTv: TextView
+    private lateinit var layoutOneStation: LinearLayout
+    private lateinit var layoutTwoStation: LinearLayout
+    private lateinit var layoutThreeStation: LinearLayout
+    private lateinit var layoutFourStation: LinearLayout
+    private lateinit var layoutFiveStation: LinearLayout
+    private lateinit var layoutSixStation: LinearLayout
+    private lateinit var oneStationProgress: CircularProgressBar
+    private lateinit var twoStationProgress: CircularProgressBar
+    private lateinit var threeStationProgress: CircularProgressBar
+    private lateinit var fourStationProgress: CircularProgressBar
+    private lateinit var fiveStationProgress: CircularProgressBar
+    private lateinit var sixStationProgress: CircularProgressBar
+    private lateinit var oneStationIv: ImageView
+    private lateinit var twoStationIv: ImageView
+    private lateinit var threeStationIv: ImageView
+    private lateinit var fourStationIv: ImageView
+    private lateinit var fiveStationIv: ImageView
+    private lateinit var sixStationIv: ImageView
     private var isFromStationCleanUp = true
     private var whichStationSelected = 0
     override fun onCreate(savedInstanceState: Bundle?) {
