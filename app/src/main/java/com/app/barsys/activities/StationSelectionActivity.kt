@@ -8,6 +8,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.shunan.circularprogressbar.CircularProgressBar
 
 class StationSelectionActivity : BaseActivity() {
@@ -108,9 +109,16 @@ class StationSelectionActivity : BaseActivity() {
 
         startTv.setOnClickListener {
             if (whichStationSelected != 0) {
-                val intent = Intent(this, StationCleanAndFlushActivity::class.java)
-                startActivity(intent)
-                finish()
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    val intent = Intent(this, StationCleanAndFlushActivity::class.java)
+                    intent.putExtra("whichStationSelected", whichStationSelected)
+                    intent.putExtra("isFromStationCleanUp", isFromStationCleanUp)
+                    startActivity(intent)
+                    finish()
+                } else {
+                    showToast("Device not connected!")
+                }
+
             } else {
                 showToast("Please select any station!")
             }

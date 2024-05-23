@@ -37,6 +37,7 @@ import androidx.core.app.ActivityCompat;
 
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
+import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
 import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
@@ -300,6 +301,8 @@ public class BLservice implements DataListener {
 
         if (!activity.isDestroyed() && activity instanceof PouringActivity) {
             ((PouringActivity) activity).sendCommand("Bluetooth");
+        }else if(!activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity){
+            ((StationCleanAndFlushActivity) activity).sendCommand("Bluetooth");
         }
 
         Intent intent = new Intent();
@@ -394,6 +397,8 @@ public class BLservice implements DataListener {
 
                         if (activity != null && !activity.isDestroyed() && activity instanceof PouringActivity) {
                             ((PouringActivity) activity).sendCommand("BluetoothDisconnect");
+                        }else if (activity != null && !activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity) {
+                            ((StationCleanAndFlushActivity) activity).sendCommand("BluetoothDisconnect");
                         }
                     });
 
@@ -520,6 +525,8 @@ public class BLservice implements DataListener {
 
             if (activity instanceof PouringActivity) {
                 ((PouringActivity) activity).setReadData(message);
+            }else if (activity instanceof StationCleanAndFlushActivity) {
+                ((StationCleanAndFlushActivity) activity).setReadData(message);
             }
             Log.d(BarsysTAG, message);
         }
