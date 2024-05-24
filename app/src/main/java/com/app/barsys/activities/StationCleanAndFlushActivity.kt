@@ -128,6 +128,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                         showToast("Device not connected!")
                     }
 
+                } else if (buttonTwoTv.text.toString().equals("Finish", true)) {
+                    finish()
                 }
 
             }
@@ -161,6 +163,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 ignoreCase = true
             )
         ) {
+            // waiting for glass
             runOnUiThread { showPlaceGlassScreen() }
 
         } else if (message.equals("218," + whichStationSelected + ",405", ignoreCase = true)) {
@@ -197,7 +200,6 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                     runOnUiThread { showProcessCompletedScreen() }
                 } else {
                     runOnUiThread { showProcessCompletedFlushScreen() }
-
                 }
             }
 
@@ -239,7 +241,11 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         infoTv.visibility = View.GONE
         yesNoLayout.visibility = View.GONE
         buttonOneTv.visibility = View.INVISIBLE
-        buttonTwoTv.visibility = View.VISIBLE
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            buttonTwoTv.visibility = View.INVISIBLE
+        } else {
+            buttonTwoTv.visibility = View.VISIBLE
+        }
 
         itemNameTv.text = "Remove Glass"
         instructionTv.text =
@@ -306,15 +312,14 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
     private fun showProcessCompletedScreen() {
         itemNameTv.visibility = View.VISIBLE
-        instructionTv.visibility = View.VISIBLE
+        instructionTv.visibility = View.GONE
         infoTv.visibility = View.GONE
         yesNoLayout.visibility = View.GONE
         buttonOneTv.visibility = View.GONE
-        buttonTwoTv.visibility = View.GONE
+        buttonTwoTv.visibility = View.VISIBLE
 
         itemNameTv.text = "Process Completed"
-        instructionTv.text = "Please lift the glass"
-
+        buttonTwoTv.text = "Finish"
     }
 
 
