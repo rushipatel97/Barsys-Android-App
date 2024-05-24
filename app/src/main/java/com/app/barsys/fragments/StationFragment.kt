@@ -283,6 +283,7 @@ class StationFragment : Fragment() {
             stationModel1.id,
             Constants.DeleteStations
         )
+
         AppDatabase.getDatabase(requireContext())?.stationDao()!!.delete(stationModel1)
 
         if (isSelectedPosition == 1) {

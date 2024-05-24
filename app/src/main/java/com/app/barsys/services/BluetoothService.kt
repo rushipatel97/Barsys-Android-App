@@ -118,7 +118,7 @@ class BluetoothService : Service() {
             mBindedService!!.activity = activity
             mBindedService!!.isCancellDrink = false
             mBindedService!!.myProgressDialog =
-                MyProgressDialog.show(activity, "", "")
+                MyProgressDialog.show(activity!!, "", "")
             Handler(Looper.getMainLooper()).postDelayed({
                 val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                 mBindedService!!.scanLeDeviceNew(

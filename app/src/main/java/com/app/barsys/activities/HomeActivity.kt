@@ -100,6 +100,7 @@ import com.app.barsys.utils.Constants.SearchMappingApiCall
 import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
+import com.app.barsys.utils.Constants.convertIfAlphabetical
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
 import com.bumptech.glide.Glide
@@ -1186,8 +1187,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val stationModel = StationModel().getAllStations(jsonElement!!)
 
             if (stationModel!!.isNotEmpty()) {
-                AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-                AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(stationModel!!)
+                val convertedList = stationModel.map { station ->
+                    convertIfAlphabetical(station)
+                } as ArrayList<StationModel>
+
+                if (convertedList.isNotEmpty()) {
+                    AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+                    AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
+                }
+
             }
             upDateCreateScreenForStation()
 

@@ -110,6 +110,7 @@ public class BLservice implements DataListener {
                         bt_target_name = "barsys_360";
                     }
                     if (name != null) {
+                        Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
                         if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
                             if (!hashMap.containsKey(name)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
@@ -301,7 +302,7 @@ public class BLservice implements DataListener {
 
         if (!activity.isDestroyed() && activity instanceof PouringActivity) {
             ((PouringActivity) activity).sendCommand("Bluetooth");
-        }else if(!activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity){
+        } else if (!activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity) {
             ((StationCleanAndFlushActivity) activity).sendCommand("Bluetooth");
         }
 
@@ -397,7 +398,7 @@ public class BLservice implements DataListener {
 
                         if (activity != null && !activity.isDestroyed() && activity instanceof PouringActivity) {
                             ((PouringActivity) activity).sendCommand("BluetoothDisconnect");
-                        }else if (activity != null && !activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity) {
+                        } else if (activity != null && !activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity) {
                             ((StationCleanAndFlushActivity) activity).sendCommand("BluetoothDisconnect");
                         }
                     });
@@ -525,7 +526,7 @@ public class BLservice implements DataListener {
 
             if (activity instanceof PouringActivity) {
                 ((PouringActivity) activity).setReadData(message);
-            }else if (activity instanceof StationCleanAndFlushActivity) {
+            } else if (activity instanceof StationCleanAndFlushActivity) {
                 ((StationCleanAndFlushActivity) activity).setReadData(message);
             }
             Log.d(BarsysTAG, message);

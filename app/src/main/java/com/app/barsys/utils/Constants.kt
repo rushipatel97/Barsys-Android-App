@@ -610,5 +610,20 @@ object Constants {
             recipe.recipesIngredients = getNormalizedString(recipe.recipesIngredients!!)
         }
     }
+    fun convertIfAlphabetical(station: StationModel): StationModel {
+        val name = station.station_name
+        return if (name!!.all { it.isLetter() }) {
+            val number = charToNumber(name[0])
+            station.station_name=number.toString()
+            return station
+        } else {
+            station // Return the original station if it is not alphabetical
+        }
+    }
+
+    // Function to convert character to number
+    fun charToNumber(char: Char): Int {
+        return char.toUpperCase().toInt() - 'A'.toInt() + 1
+    }
 
 }

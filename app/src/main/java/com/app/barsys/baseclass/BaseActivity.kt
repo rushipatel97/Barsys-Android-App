@@ -178,7 +178,7 @@ import java.util.Locale
 
 open class BaseActivity : AppCompatActivity() {
     companion object {
-        lateinit var activity: Activity
+        var activity: Activity? = null
     }
 
     private val BLUETOOTH_PERMISSIONS_S = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -214,24 +214,24 @@ open class BaseActivity : AppCompatActivity() {
     private fun checkPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             ActivityCompat.checkSelfPermission(
-                activity, Manifest.permission.ACCESS_COARSE_LOCATION
+                activity!!, Manifest.permission.ACCESS_COARSE_LOCATION
             ) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
-                activity, Manifest.permission.BLUETOOTH_SCAN
+                activity!!, Manifest.permission.BLUETOOTH_SCAN
             ) == PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(
-                activity, Manifest.permission.BLUETOOTH_CONNECT
+                activity!!, Manifest.permission.BLUETOOTH_CONNECT
             ) == PackageManager.PERMISSION_GRANTED
         } else {
             ActivityCompat.checkSelfPermission(
-                activity, Manifest.permission.ACCESS_COARSE_LOCATION
+                activity!!, Manifest.permission.ACCESS_COARSE_LOCATION
             ) == PackageManager.PERMISSION_GRANTED
         }
     }
 
     private fun askPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            ActivityCompat.requestPermissions(activity, BLUETOOTH_PERMISSIONS_S, 23)
+            ActivityCompat.requestPermissions(activity!!, BLUETOOTH_PERMISSIONS_S, 23)
         } else {
-            ActivityCompat.requestPermissions(activity, BLUETOOTH_PERMISSIONS, 22)
+            ActivityCompat.requestPermissions(activity!!, BLUETOOTH_PERMISSIONS, 22)
         }
     }
 
@@ -993,6 +993,7 @@ open class BaseActivity : AppCompatActivity() {
         )
         callService(call, tag!!, context!!)
     }
+
     open fun deleteStations(context: Context?, stationId: Int?, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces =
@@ -1268,11 +1269,11 @@ open class BaseActivity : AppCompatActivity() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (ActivityCompat.checkSelfPermission(
-                    activity, Manifest.permission.BLUETOOTH_CONNECT
+                    activity!!, Manifest.permission.BLUETOOTH_CONNECT
                 ) != PackageManager.PERMISSION_GRANTED
             ) {
                 ActivityCompat.requestPermissions(
-                    activity, BLUETOOTH_PERMISSIONS_S1, 24
+                    activity!!, BLUETOOTH_PERMISSIONS_S1, 24
                 )
                 return
             }
@@ -1287,7 +1288,7 @@ open class BaseActivity : AppCompatActivity() {
                     hashMap, applicationContext, mBindedService, activity
                 )
                 availableMachinesDialog.isCancelable = false
-                availableMachinesDialog.show(activity.fragmentManager, "")
+                availableMachinesDialog.show(activity!!.fragmentManager, "")
             } else {
                 startSearchForBluetooth()
             }
@@ -1298,9 +1299,9 @@ open class BaseActivity : AppCompatActivity() {
         if (BluetoothAdapter.getDefaultAdapter().isEnabled) {
             if (checkPermission()) {
                 if (checkPermission()) {
-                    if (!checkGPSStatus(activity)) {
+                    if (!checkGPSStatus(activity!!)) {
                         Toast.makeText(
-                            activity, "Please enable GPS to find coaster", Toast.LENGTH_SHORT
+                            activity!!, "Please enable GPS to find coaster", Toast.LENGTH_SHORT
                         ).show()
                         val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
                         startActivityForResult(intent, 29)
@@ -1429,7 +1430,7 @@ open class BaseActivity : AppCompatActivity() {
                             return
                         }
                         ActivityCompat.requestPermissions(
-                            activity, arrayOf(
+                            activity!!, arrayOf(
                                 Manifest.permission.ACCESS_COARSE_LOCATION,
                                 Manifest.permission.ACCESS_FINE_LOCATION
                             ), 22
@@ -1459,7 +1460,7 @@ open class BaseActivity : AppCompatActivity() {
                                     hashMap, applicationContext, mBindedService, activity
                                 )
                                 availableMachinesDialog.isCancelable = false
-                                availableMachinesDialog.show(activity.fragmentManager, "")
+                                availableMachinesDialog.show(activity!!.fragmentManager, "")
                             } else {
                                 startSearchForBluetooth()
                             }
@@ -1475,7 +1476,7 @@ open class BaseActivity : AppCompatActivity() {
                             return
                         }
                         ActivityCompat.requestPermissions(
-                            activity, BLUETOOTH_PERMISSIONS_S1, 24
+                            activity!!, BLUETOOTH_PERMISSIONS_S1, 24
                         )
                     }
                 }
@@ -1547,7 +1548,7 @@ open class BaseActivity : AppCompatActivity() {
                 startSearchForBluetooth()
             } else {
                 ActivityCompat.requestPermissions(
-                    activity, BLUETOOTH_PERMISSIONS_S, 23
+                    activity!!, BLUETOOTH_PERMISSIONS_S, 23
                 )
             }
         }

@@ -3,6 +3,7 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("kotlin-kapt")
     id("com.google.gms.google-services")
+    id("com.google.firebase.crashlytics")
 }
 
 android {
@@ -111,5 +112,8 @@ dependencies {
     implementation("io.coil-kt:coil-svg:1.2.0")
 
     implementation ("com.shunan.circularprogressview:circular-progress-view:1.1.4")
+
+    implementation ("com.google.firebase:firebase-crashlytics:19.0.0")
+    implementation ("com.google.firebase:firebase-analytics:22.0.0")
 
 }
