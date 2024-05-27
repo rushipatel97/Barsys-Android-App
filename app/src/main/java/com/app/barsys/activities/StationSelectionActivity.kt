@@ -120,7 +120,7 @@ class StationSelectionActivity : BaseActivity() {
                 }
 
             } else {
-                showToast("Please select any station!")
+                showToast("No station selected. Please select a station first.")
             }
         }
     }

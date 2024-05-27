@@ -74,6 +74,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         buttonOneTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                // Pause Button Press
                 BluetoothService.mBindedService!!.sendMessage("227,406,")
                 isPressWhichButton = 0
             } else {
@@ -83,7 +84,6 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         }
         if (isFromStationCleanUp) {
             runOnUiThread { showPourCleaningSolutionScreen() }
-
         } else {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                 BluetoothService.mBindedService!!.sendMessage("227," + whichStationSelected + ",")
@@ -216,7 +216,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         itemNameTv.text = "Pour Cleaning Solution"
         instructionTv.text =
-            "Please pour cleaning solution into " + stationNameTv.text.toString() + "."
+            "Please fill " + stationNameTv.text.toString() + " with the cleaning solution before proceeding."
+
         buttonTwoTv.text = "Continue"
         isContinueFromCancel = false
     }
@@ -230,8 +231,14 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         buttonTwoTv.visibility = View.VISIBLE
 
         itemNameTv.text = "Place Glass"
-        instructionTv.text =
-            "Place an empty glass on the glass tray to begin the cleaning process."
+        if (isFromStationCleanUp) {
+            instructionTv.text =
+                "Place an empty glass on the glass tray to begin the cleaning process."
+        } else {
+            instructionTv.text =
+                "Place an empty glass on the glass tray to resume the flushing process."
+        }
+
         buttonTwoTv.text = "Cancel"
     }
 

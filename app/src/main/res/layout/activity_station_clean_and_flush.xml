@@ -4,8 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_marginTop="-15dp"
-    android:background="@drawable/pouring_screen_bg">
+    android:background="@color/black">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/pouring_screen_bg" />
 
     <ScrollView
         android:layout_width="match_parent"
