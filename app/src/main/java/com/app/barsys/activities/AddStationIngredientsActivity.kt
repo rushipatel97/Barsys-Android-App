@@ -63,7 +63,7 @@ class AddStationIngredientsActivity : BaseActivity() {
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
-                setData(p0.toString())
+                setData(p0.toString().trim())
             }
 
             override fun afterTextChanged(p0: Editable?) {

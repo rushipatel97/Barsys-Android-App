@@ -110,7 +110,7 @@ public class BLservice implements DataListener {
                         bt_target_name = "barsys_360";
                     }
                     if (name != null) {
-                        //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
+                       // Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
                         if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
                             if (!hashMap.containsKey(name)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());

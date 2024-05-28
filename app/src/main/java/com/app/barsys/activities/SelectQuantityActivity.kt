@@ -81,6 +81,17 @@ class SelectQuantityActivity : BaseActivity() {
                 removeTv.visibility = View.VISIBLE
                 changeItemTv.visibility = View.VISIBLE
             }
+            if (item.qty != 0.0) {
+                isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                if (!isMlSelect) {
+                    val quantity =
+                        Constants.getOZToML(item.qty.toString())
+                    enterQtyEdt.setText(quantity.toString())
+                } else {
+                    enterQtyEdt.setText(item.qty.toString())
+                }
+
+            }
             mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.station_main_bg))
             mainFilterQtyBg.visibility = View.VISIBLE
         }
@@ -114,7 +125,7 @@ class SelectQuantityActivity : BaseActivity() {
             val intent = Intent()
             intent.putExtra("isSelectedPosition", isSelectedPosition)
             intent.putExtra("isFromChangeItem", true)
-            setResult(RESULT_OK,intent)
+            setResult(RESULT_OK, intent)
             finish()
         }
         removeTv.setOnClickListener {

@@ -7,14 +7,18 @@ import android.os.Handler
 import android.os.Looper
 import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
 
-class WelcomeActivity : AppCompatActivity() {
+class WelcomeActivity : BaseActivity() {
 
     lateinit var progressBar: ProgressBar
     private val handler = Handler(Looper.getMainLooper())
@@ -24,6 +28,11 @@ class WelcomeActivity : AppCompatActivity() {
         setContentView(R.layout.welcome_screen_layout)
         progressBar = findViewById(R.id.progressBar)
         progressBar.progress = 0
+
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            BluetoothService.mBindedService!!.disconnectble(this)
+            BarsysApplication.whichDeviceSelect = -1
+        }
         handler.postDelayed(runnable, delayMillis)
     }
 

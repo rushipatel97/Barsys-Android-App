@@ -50,12 +50,13 @@ class SelectedBottomLiquorAndMixerAdapter(
         holder.title.text = item.title
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            holder.qtyTv.text = Constants.getOZToML(item.qty.toString())
+            holder.qtyTv.text = Constants.getOZToML(item.qty.toString()) + " Oz"
         } else {
-            holder.qtyTv.text = item.qty.toString()
+            holder.qtyTv.text = item.qty.toString() + " Ml"
         }
         holder.minusSignTv.setOnClickListener {
-            var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
+            var qtyList = holder.qtyTv.text.toString().split(" ")
+            var selectedQty: Double = qtyList[0].toDouble()
             if (selectedQty > 0) {
                 if (isMlSelect) {
                     if (selectedQty >= 5) {
@@ -71,18 +72,30 @@ class SelectedBottomLiquorAndMixerAdapter(
                     }
 
                 }
-                holder.qtyTv.text = "%.2f".format(selectedQty)
+                var postFix = "Ml"
+                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                if (!isMlSelect) {
+                    postFix = "Oz"
+                }
+                holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
                 updateQuantity.setQuantity(position, selectedQty)
             }
         }
         holder.plusSignLayout.setOnClickListener {
-            var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
+            var qtyList = holder.qtyTv.text.toString().split(" ")
+            var selectedQty: Double = qtyList[0].toDouble()
             if (isMlSelect && selectedQty < 270) {
                 selectedQty += 5.0
             } else if (!isMlSelect && selectedQty < 34) {
                 selectedQty += 0.5
             }
-            holder.qtyTv.text = "%.2f".format(selectedQty)
+            var postFix = "Ml"
+            var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+            if (!isMlSelect) {
+                postFix = "Oz"
+            }
+
+            holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
             updateQuantity.setQuantity(position, selectedQty)
         }
         if (position == itemList.size - 1) {

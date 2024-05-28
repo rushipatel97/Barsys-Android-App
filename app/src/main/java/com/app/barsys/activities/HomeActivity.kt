@@ -622,10 +622,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             ProgressReceiver.bindListener(this)
             ConnectionReceiver.bindListener(this)
 
+            whichDeviceSelect = Constants.IS_BARSYS_360
+
             setOnResume()
             bluetoothClick()
             isSearchDialogCancel = false;
-            whichDeviceSelect = Constants.IS_BARSYS_360
+
             //openDialog2(HashMap())
         }
 
@@ -688,11 +690,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (hashMap2.isEmpty()) {
             lookingDeviceTv.visibility = View.VISIBLE
             recyclerView.visibility = View.GONE
-            backImageView.visibility = View.GONE
+            backImageView.visibility = View.VISIBLE
         } else {
             lookingDeviceTv.visibility = View.GONE
             recyclerView.visibility = View.VISIBLE
-            backImageView.visibility = View.GONE
+            backImageView.visibility = View.VISIBLE
 
             val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
             for (key in hashMap2.keys) {
@@ -717,9 +719,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
         }
         backImageView.setOnClickListener {
+            isSearchDialogCancel = true
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
-                isSearchDialogCancel = true
+                countDownTimer = null
             }
             searchableDeviceDialog!!.dismiss()
             openDialog()

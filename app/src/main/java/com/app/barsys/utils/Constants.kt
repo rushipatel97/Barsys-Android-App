@@ -598,6 +598,27 @@ object Constants {
         return liquorItemList.any { it.ingredient == item.ingredient && it.station_name != item.station_name }
     }
 
+    fun isStationInIngredientsList(
+        liquorItemList: ArrayList<CuratedIngredientsBaseModel>,
+        item: StationModel
+    ): Boolean {
+        return liquorItemList.any { it.fkIngredientBase == item.ingredient }
+    }
+
+    fun isStationInMixerList(
+        liquorItemList: ArrayList<CuratedMixersBaseModel>,
+        item: StationModel
+    ): Boolean {
+        return liquorItemList.any { it.fkIngredientMixer == item.ingredient }
+    }
+
+    fun isStationInCustomList(
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+        item: StationModel
+    ): Boolean {
+        return liquorItemList.any { it.id == item.ingredient }
+    }
+
     fun getNormalizedString(text: String): String {
         var normalizedText = text.replace("'", "")
         normalizedText = Normalizer.normalize(normalizedText, Normalizer.Form.NFD)
@@ -610,11 +631,12 @@ object Constants {
             recipe.recipesIngredients = getNormalizedString(recipe.recipesIngredients!!)
         }
     }
+
     fun convertIfAlphabetical(station: StationModel): StationModel {
         val name = station.station_name
         return if (name!!.all { it.isLetter() }) {
             val number = charToNumber(name[0])
-            station.station_name=number.toString()
+            station.station_name = number.toString()
             return station
         } else {
             station // Return the original station if it is not alphabetical

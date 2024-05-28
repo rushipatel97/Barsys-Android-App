@@ -278,13 +278,17 @@ class StationFragment : Fragment() {
             AppDatabase.getDatabase(requireContext())!!.stationDao()
                 .getAll(isSelectedPosition.toString())
 
+        if (stationIngredientsList.contains(stationModel1)) {
+            stationIngredientsList.remove(stationModel1)
+        }
+
+        AppDatabase.getDatabase(requireContext())?.stationDao()!!.delete(stationModel1)
+
         (requireActivity() as BaseActivity).deleteStations(
             requireContext(),
             stationModel1.id,
             Constants.DeleteStations
         )
-
-        AppDatabase.getDatabase(requireContext())?.stationDao()!!.delete(stationModel1)
 
         if (isSelectedPosition == 1) {
             qtyOneStationProgress.progress = 0
@@ -348,10 +352,12 @@ class StationFragment : Fragment() {
             qtyTextView.text = itemModel.quentity.toString() + "ml"
         }
 
-        var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-            .getName(itemModel.ingredient)
-        if (itemName.isNullOrEmpty()) {
+        var itemName = ""
+        if (itemModel.type.equals("1")) {
             itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+                .getName(itemModel.ingredient)
+        } else {
+            itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
                 .getName(itemModel.ingredient)
         }
         nameTextView.text = itemName

@@ -15,6 +15,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutRecipeFragment
@@ -257,9 +258,40 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         craftTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
-                val intent = Intent(this, PouringActivity::class.java)
-                intent.putExtra("recipeId", recipeModel.id)
-                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    val stationModelList =
+                        AppDatabase.getDatabase(this)!!.stationDao().all
+                    var isItemAvailable=false
+                    if (stationModelList.isNotEmpty()) {
+                        for (station in stationModelList) {
+                            isItemAvailable= Constants.isStationInIngredientsList(
+                                recipeModel.curatedIngredientsBaseModels,
+                                station
+                            )
+                            if (!isItemAvailable) {
+                                isItemAvailable = Constants.isStationInMixerList(
+                                    recipeModel.curatedMixersBaseModels,
+                                    station
+                                )
+                            }
+                        }
+
+                        if (isItemAvailable) {
+                            val intent = Intent(this, PouringActivity::class.java)
+                            intent.putExtra("recipeId", recipeModel.id)
+                            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                        } else {
+                            showToast("Ingredients not available into station")
+                        }
+                    } else {
+                        showToast("Please Add Ingredients into station")
+                    }
+                } else {
+                    val intent = Intent(this, PouringActivity::class.java)
+                    intent.putExtra("recipeId", recipeModel.id)
+                    startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                }
+
             } else {
                 showToast("Device not connected")
             }

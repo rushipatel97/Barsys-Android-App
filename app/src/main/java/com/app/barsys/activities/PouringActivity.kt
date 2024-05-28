@@ -23,6 +23,7 @@ import androidx.appcompat.app.AlertDialog
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication.Companion.isSendMessage
 import com.app.barsys.application.BarsysApplication.Companion.message
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -144,6 +145,12 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
 
         if (recipeModel!!.curatedIngredientsBaseModels != null) {
+            var messageFor360 = makeStringFor360(
+                recipeModel!!.curatedIngredientsBaseModels,
+                recipeModel!!.curatedMixersBaseModels
+            )
+
+            Log.e("messageFor360", ": " + messageFor360)
             message = makeString(
                 recipeModel!!.curatedIngredientsBaseModels,
                 recipeModel!!.curatedMixersBaseModels
@@ -231,7 +238,12 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         if (message.contains("217,405") || message.equals("219,405", ignoreCase = true)) {
             //waiting for glass
             isWaitingForGlass = true
-            runOnUiThread { showPlaceGlass() }
+            if (message.contains("217,405")) {
+                runOnUiThread { showPlaceGlass() }
+            } else {
+                runOnUiThread { showPlaceGlassWithInfo() }
+            }
+
             Log.e("checkGlass", "waiting glass: " + message)
         } else if (message.equals("217,401", ignoreCase = true) || message.equals(
                 "219,401",
@@ -449,6 +461,42 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         return stringBuilder.toString()
     }
 
+    private fun makeStringFor360(
+        cocktailIngredientModels: List<CuratedIngredientsBaseModel>,
+        curatedMixersBaseModels: List<CuratedMixersBaseModel>
+    ): String {
+        //200,1,20,2,0,3,15,4,0,5,25,6,55,0,0
+
+        val stationModelList =
+            AppDatabase.getDatabase(this)!!.stationDao().all
+        val result = mutableListOf<String>()
+        result.add("200")
+
+        for (station in stationModelList) {
+            val ingredient =
+                cocktailIngredientModels.find { it.fkIngredientBase == station.ingredient }
+            if (ingredient != null) {
+                result.add(station.station_name.toString())
+                result.add(ingredient.baseQuantValue.toString())
+            }
+        }
+
+        for (station in stationModelList) {
+            val ingredient =
+                curatedMixersBaseModels.find { it.fkIngredientMixer == station.ingredient }
+            if (ingredient != null) {
+                result.add(station.station_name.toString())
+                result.add(ingredient.mixerQuantValue.toString())
+            }
+        }
+
+        while (result.size < 15) {
+            result.add("0")
+        }
+
+        return result.joinToString(",")
+    }
+
     private fun startCountdown() {
         if (countDownTimer != null) {
             countDownTimer!!.cancel()
@@ -491,6 +539,18 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         progressLayout.visibility = View.GONE
     }
 
+    private fun showPlaceGlassWithInfo() {
+        ingredientNameTextView.visibility = View.VISIBLE
+        cocktailsNameTv.visibility = View.VISIBLE
+        ingredientNameTextView.text = "Place Glass"
+
+        addTv.visibility = View.GONE
+        qtyTv.visibility = View.GONE
+        infoTv.visibility = View.VISIBLE
+        infoTv.text = "Place the glass again to resume the drink"
+        progressLayout.visibility = View.GONE
+    }
+
     private fun showDrinkCancelled() {
         ingredientNameTextView.visibility = View.VISIBLE
         cocktailsNameTv.visibility = View.VISIBLE
@@ -508,11 +568,17 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     }
 
     private fun showfullLayout() {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            addTv.visibility = View.GONE
+            infoTv.visibility = View.GONE
+        } else {
+            addTv.visibility = View.VISIBLE
+            infoTv.visibility = View.VISIBLE
+            infoTv.text = "Pour until the coaster flashes green."
+        }
         cocktailsNameTv.visibility = View.VISIBLE
-        addTv.visibility = View.VISIBLE
         qtyTv.visibility = View.VISIBLE
         ingredientNameTextView.visibility = View.VISIBLE
-        infoTv.visibility = View.VISIBLE
         progressLayout.visibility = View.VISIBLE
     }
 
