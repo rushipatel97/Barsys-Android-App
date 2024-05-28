@@ -513,6 +513,7 @@ public class BLservice implements DataListener {
 
             /*String[] responseByteArray = reponsebuilder.toString().trim().split(",");
             String[] responseStringArray = message.split(",");*/
+            Log.e("checkMsgForCoaster", ": "+message );
 
             if (message.equalsIgnoreCase("200,401")) {
                 mHandler.postDelayed(new Runnable() {

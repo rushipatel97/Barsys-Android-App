@@ -261,10 +261,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     val stationModelList =
                         AppDatabase.getDatabase(this)!!.stationDao().all
-                    var isItemAvailable=false
+                    var isItemAvailable = false
+                    var isQtyAvailable = false
                     if (stationModelList.isNotEmpty()) {
                         for (station in stationModelList) {
-                            isItemAvailable= Constants.isStationInIngredientsList(
+                            isItemAvailable = Constants.isStationInIngredientsList(
                                 recipeModel.curatedIngredientsBaseModels,
                                 station
                             )
@@ -274,14 +275,29 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                     station
                                 )
                             }
+                            isQtyAvailable = Constants.isQtyInIngredientsList(
+                                recipeModel.curatedIngredientsBaseModels,
+                                station
+                            )
+                            if (!isQtyAvailable) {
+                                isQtyAvailable = Constants.isQtyInMixerList(
+                                    recipeModel.curatedMixersBaseModels,
+                                    station
+                                )
+                            }
                         }
 
-                        if (isItemAvailable) {
+                        if (isItemAvailable && isQtyAvailable) {
                             val intent = Intent(this, PouringActivity::class.java)
                             intent.putExtra("recipeId", recipeModel.id)
                             startActivityForResult(intent, Constants.MoreOptionRequestCode)
                         } else {
-                            showToast("Ingredients not available into station")
+                            if (!isItemAvailable) {
+                                showToast("Ingredients not available into station")
+                            } else {
+                                showToast("Ingredients Quantity not much available into station")
+                            }
+
                         }
                     } else {
                         showToast("Please Add Ingredients into station")

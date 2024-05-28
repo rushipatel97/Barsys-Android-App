@@ -10,10 +10,8 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import android.telephony.TelephonyManager
 import android.view.View
 import android.widget.TextView
-import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
@@ -28,12 +26,8 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
-import org.json.JSONObject
 import java.io.IOException
 import java.text.Normalizer
-import java.time.ZoneId
-import java.time.format.TextStyle
-import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.ceil
 import kotlin.math.round
@@ -603,6 +597,29 @@ object Constants {
         item: StationModel
     ): Boolean {
         return liquorItemList.any { it.fkIngredientBase == item.ingredient }
+    }
+
+    fun isQtyInIngredientsList(
+        liquorItemList: ArrayList<CuratedIngredientsBaseModel>,
+        item: StationModel
+    ): Boolean {
+        val isIngredientBaseMatched = liquorItemList.any { it.fkIngredientBase == item.ingredient }
+
+        if (isIngredientBaseMatched) {
+            return liquorItemList.any { it.baseQuantValue <= item.quentity }
+        }
+        return false
+    }
+    fun isQtyInMixerList(
+        liquorItemList: ArrayList<CuratedMixersBaseModel>,
+        item: StationModel
+    ): Boolean {
+        val isIngredientBaseMatched = liquorItemList.any { it.fkIngredientMixer == item.ingredient }
+
+        if (isIngredientBaseMatched) {
+            return liquorItemList.any { it.mixerQuantValue <= item.quentity }
+        }
+        return false
     }
 
     fun isStationInMixerList(

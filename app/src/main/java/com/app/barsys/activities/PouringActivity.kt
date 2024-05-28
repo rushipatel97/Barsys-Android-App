@@ -142,19 +142,22 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
             return
         }
 
-
-
         if (recipeModel!!.curatedIngredientsBaseModels != null) {
-            var messageFor360 = makeStringFor360(
-                recipeModel!!.curatedIngredientsBaseModels,
-                recipeModel!!.curatedMixersBaseModels
-            )
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
 
-            Log.e("messageFor360", ": " + messageFor360)
-            message = makeString(
-                recipeModel!!.curatedIngredientsBaseModels,
-                recipeModel!!.curatedMixersBaseModels
-            )
+                message = makeStringFor360(
+                    recipeModel!!.curatedIngredientsBaseModels,
+                    recipeModel!!.curatedMixersBaseModels
+                )
+                Log.e("messageFor360", ": " + message)
+            } else {
+                message = makeString(
+                    recipeModel!!.curatedIngredientsBaseModels,
+                    recipeModel!!.curatedMixersBaseModels
+                )
+            }
+
+
             if (message.equals("", ignoreCase = true)) {
                 finish()
                 return
