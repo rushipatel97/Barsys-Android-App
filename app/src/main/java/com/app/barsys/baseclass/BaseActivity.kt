@@ -385,6 +385,10 @@ open class BaseActivity : AppCompatActivity() {
         }*/
     }
 
+    open fun updateStationQuantity(message: String) {
+
+    }
+
 
     open fun addUserInventoryMixer(
         context: Context?, userInventoryMixerModel: UserInventoryMixerModel, tag: String?

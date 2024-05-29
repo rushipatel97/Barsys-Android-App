@@ -601,25 +601,28 @@ object Constants {
 
     fun isQtyInIngredientsList(
         liquorItemList: ArrayList<CuratedIngredientsBaseModel>,
-        item: StationModel
+        item: StationModel,
+        isIngredientsQtyAvailable: Boolean
     ): Boolean {
-        val isIngredientBaseMatched = liquorItemList.any { it.fkIngredientBase == item.ingredient }
-
-        if (isIngredientBaseMatched) {
-            return liquorItemList.any { it.baseQuantValue <= item.quentity }
+        val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
+            it.fkIngredientBase == item.ingredient && it.baseQuantValue <= item.quentity
         }
-        return false
+
+        // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
+        return isIngredientBaseMatchedAndQuantitySufficient || isIngredientsQtyAvailable
     }
+
     fun isQtyInMixerList(
         liquorItemList: ArrayList<CuratedMixersBaseModel>,
-        item: StationModel
+        item: StationModel,
+        isMixerQtyAvailable: Boolean
     ): Boolean {
-        val isIngredientBaseMatched = liquorItemList.any { it.fkIngredientMixer == item.ingredient }
-
-        if (isIngredientBaseMatched) {
-            return liquorItemList.any { it.mixerQuantValue <= item.quentity }
+        val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
+            it.fkIngredientMixer == item.ingredient && it.mixerQuantValue <= item.quentity
         }
-        return false
+
+        // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
+        return isIngredientBaseMatchedAndQuantitySufficient || isMixerQtyAvailable
     }
 
     fun isStationInMixerList(
@@ -629,11 +632,15 @@ object Constants {
         return liquorItemList.any { it.fkIngredientMixer == item.ingredient }
     }
 
-    fun isStationInCustomList(
+    fun isStationQtyInCustomList(
         liquorItemList: ArrayList<LiquorAndMixerItemModel>,
-        item: StationModel
+        item: StationModel,
+        isQtyAvailable: Boolean
     ): Boolean {
-        return liquorItemList.any { it.id == item.ingredient }
+        val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
+            it.id == item.id && it.qty <= item.quentity
+        }
+        return isIngredientBaseMatchedAndQuantitySufficient || isQtyAvailable
     }
 
     fun getNormalizedString(text: String): String {
@@ -663,6 +670,26 @@ object Constants {
     // Function to convert character to number
     fun charToNumber(char: Char): Int {
         return char.toUpperCase().toInt() - 'A'.toInt() + 1
+    }
+
+    fun parseMessage(message: String): List<Pair<Int, Double>>{
+        val parts = message.split(",")
+
+        val dataParts = parts.subList(2, parts.size - 1)
+        if (dataParts.size % 2 != 0) {
+            throw IllegalArgumentException("Data parts are not in pairs")
+        }
+
+        val result = mutableListOf<Pair<Int, Double>>()
+        for (i in dataParts.indices step 2) {
+            val stationName = dataParts[i].toIntOrNull()
+            val quantity = dataParts[i + 1].toDoubleOrNull()
+
+            if (stationName != null && quantity != null && quantity != 0.0) {
+                result.add(Pair(stationName, quantity))
+            }
+        }
+        return result
     }
 
 }

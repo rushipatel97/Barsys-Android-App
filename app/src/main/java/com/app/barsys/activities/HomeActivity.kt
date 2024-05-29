@@ -137,6 +137,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var myDrinkLayout: LinearLayout
     private lateinit var mixlistLayout: LinearLayout
     private lateinit var favoriteLayout: LinearLayout
+    private lateinit var myBarLayout: LinearLayout
     private var fileProgressDialog: LottieProgressDialog? = null
     private var myProgressDialog: MyProgressDialog? = null
     private var isFromOpen: Boolean = false
@@ -199,6 +200,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getFirebaseResult()
             }
         }
+
+       /* val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
+        try {
+            val parsedData = Constants.parseMessage(message)
+            parsedData.forEach { (stationName, quantity) ->
+                Log.e("checkStationData", "Station Name: "+stationName )
+                Log.e("checkStationData", "Quantities: "+quantity )
+            }
+
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }*/
 
     }
 
@@ -298,6 +311,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         stationFlushTv = findViewById(R.id.stationFlushTv)
         deviceInfoTv = findViewById(R.id.deviceInfoTv)
         deviceTv = findViewById(R.id.deviceTv)
+        myBarLayout = findViewById(R.id.myBarLayout)
         val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
         val contactUsTv = findViewById<TextView>(R.id.contactUsTv)
         val FAQTv = findViewById<TextView>(R.id.FAQTv)
@@ -339,6 +353,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val intent = Intent(this, StationSelectionActivity::class.java)
             intent.putExtra("isFromStationCleanUp", false)
             startActivity(intent)
+        }
+        myBarLayout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, MyBarActivity::class.java)
+            startActivityForResult(intent, 111)
         }
 
         privacy_policy_Tv.setOnClickListener {
@@ -1266,8 +1285,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             /* deviceInfoTv.visibility = View.VISIBLE
              deviceIcon.visibility = View.VISIBLE
              systemResetTv.visibility = View.VISIBLE*/
+
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_connected))
+                myBarLayout.visibility = View.VISIBLE
+            } else {
+                myBarLayout.visibility = View.GONE
             }
 
         } else {
@@ -1276,6 +1299,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             systemResetTv.visibility = View.GONE
             stationFlushTv.visibility = View.GONE
             stationCleanTv.visibility = View.GONE
+            myBarLayout.visibility = View.GONE
             deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.device_connected_img))
             bluetoothIv.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.white))

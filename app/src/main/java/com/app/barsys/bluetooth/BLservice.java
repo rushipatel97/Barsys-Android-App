@@ -39,6 +39,7 @@ import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
+import com.app.barsys.baseclass.BaseActivity;
 import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
@@ -50,6 +51,7 @@ import com.app.barsys.otamodule.ble.LeManagerCallbacks;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import no.nordicsemi.android.ble.data.Data;
@@ -88,6 +90,7 @@ public class BLservice implements DataListener {
     boolean fastMode = false;
     private boolean isReceiverRegistered = false;
 
+
     private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -110,7 +113,7 @@ public class BLservice implements DataListener {
                         bt_target_name = "barsys_360";
                     }
                     if (name != null) {
-                       // Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
+                        // Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
                         if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
                             if (!hashMap.containsKey(name)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
@@ -504,7 +507,7 @@ public class BLservice implements DataListener {
             super.onCharacteristicChanged(gatt, characteristic);
 
             final byte[] rawValues = characteristic.getValue();
-            final String message = convert(rawValues).replaceAll("([\\r\\n\\t])", "");
+            String message = convert(rawValues).replaceAll("([\\r\\n\\t])", "");
 
             StringBuilder reponsebuilder = new StringBuilder();
             for (byte value : rawValues) {
@@ -513,7 +516,9 @@ public class BLservice implements DataListener {
 
             /*String[] responseByteArray = reponsebuilder.toString().trim().split(",");
             String[] responseStringArray = message.split(",");*/
-            Log.e("checkMsgForCoaster", ": "+message );
+            Log.e("checkMsgForCoaster", ": " + message);
+
+            String[] parts = message.split(",");
 
             if (message.equalsIgnoreCase("200,401")) {
                 mHandler.postDelayed(new Runnable() {
@@ -523,6 +528,12 @@ public class BLservice implements DataListener {
                     }
                 }, 2000);
 
+            } else if (parts.length < 4 && parts[0].equals("222") && parts[1].equals("209") && parts[parts.length - 1].equals("d")) {
+               /* if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (activity instanceof BaseActivity) {
+                        ((BaseActivity) activity).updateStationQuantity(message);
+                    }
+                }*/
             }
 
             if (activity instanceof PouringActivity) {

@@ -191,7 +191,6 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         } else if (message.equals("219,405", ignoreCase = true)) {
             runOnUiThread { showPlaceGlassScreen() }
-
         } else if (message.equals("221,401", ignoreCase = true)) {
             if (isPressWhichButton == 0) {
                 runOnUiThread { showPlaceGlassScreen() }
@@ -203,6 +202,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 }
             }
 
+        } else if (message.equals("227," + whichStationSelected + ",401", ignoreCase = true)) {
+            finish()
         }
     }
 

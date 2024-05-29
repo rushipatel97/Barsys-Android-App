@@ -29,8 +29,6 @@ import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.database.UserInventoryBaseModel
-import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -461,7 +459,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                     val liquorAndMixerItemModel =
                         LiquorAndMixerItemModel(
                             itemName,
-                            itemModel.quentity.toDouble(),
+                            0.0,
                             itemModel.id
                         )
                     mixerStationItemList.add(liquorAndMixerItemModel)
@@ -469,7 +467,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                     val liquorAndMixerItemModel =
                         LiquorAndMixerItemModel(
                             itemName,
-                            itemModel.quentity.toDouble(),
+                            0.0,
                             itemModel.id
                         )
                     liquorStationItemList.add(liquorAndMixerItemModel)
@@ -486,8 +484,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
 
             if (bothSelectedStationItemList.isNotEmpty()) {
-                placeHolderTextView.visibility=View.GONE
-                stationCreateRv.visibility=View.VISIBLE
+                placeHolderTextView.visibility = View.GONE
+                stationCreateRv.visibility = View.VISIBLE
 
                 val readyAdapter =
                     SelectedBottomLiquorAndMixerAdapter(
@@ -498,20 +496,44 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 stationCreateRv.layoutManager =
                     LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
                 stationCreateRv.adapter = readyAdapter
-            }else{
-                placeHolderTextView.visibility=View.VISIBLE
-                stationCreateRv.visibility=View.GONE
+            } else {
+                placeHolderTextView.visibility = View.VISIBLE
+                stationCreateRv.visibility = View.GONE
             }
 
             craftTv.setOnClickListener {
                 if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                     if (bothSelectedStationItemList.isNotEmpty()) {
                         if (Constants.checkQuantities(bothSelectedStationItemList)) {
-                            val intent = Intent(requireActivity(), PouringActivity::class.java)
-                            intent.putExtra("liquorItemList", liquorStationItemList)
-                            intent.putExtra("mixerItemList", mixerStationItemList)
-                            intent.putExtra("recipeId", 0)
-                            startActivity(intent)
+                            var isLiquorQtyAvailable = false
+                            var isMixerQtyAvailable = false
+                            for (station in stationModelList) {
+
+                                isLiquorQtyAvailable = Constants.isStationQtyInCustomList(
+                                    liquorStationItemList,
+                                    station,
+                                    isLiquorQtyAvailable
+                                )
+
+                                isMixerQtyAvailable = Constants.isStationQtyInCustomList(
+                                    mixerStationItemList,
+                                    station,
+                                    isMixerQtyAvailable
+                                )
+                            }
+                            if (isLiquorQtyAvailable && isMixerQtyAvailable) {
+                                val intent = Intent(requireActivity(), PouringActivity::class.java)
+                                intent.putExtra("liquorItemList", liquorStationItemList)
+                                intent.putExtra("mixerItemList", mixerStationItemList)
+                                intent.putExtra("recipeId", 0)
+                                startActivity(intent)
+                            } else {
+                                Commons.showMessage(
+                                    context,
+                                    "Ingredients Quantity not much available into station"
+                                )
+                            }
+
                         } else {
                             var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                             if (isMlSelect) {

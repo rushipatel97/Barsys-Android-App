@@ -15,18 +15,23 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorInventoryAdapter
 import com.app.barsys.adapter.SelectedMixerInventoryAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.utils.Constants
 
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     SelectedMixerInventoryAdapter.DeleteItem {
 
     private lateinit var likeImg: ImageView
+    private lateinit var backImg: ImageView
     private lateinit var userImg: ImageView
+    private lateinit var barsysImg: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
@@ -54,7 +59,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
 
     private fun init(view: View) {
         likeImg = view.findViewById(R.id.likeImg)
+        backImg = view.findViewById(R.id.backImg)
         userImg = view.findViewById(R.id.userImg)
+        barsysImg = view.findViewById(R.id.barsysImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
         myLiquorSelectRv = view.findViewById(R.id.myLiquorSelectRv)
@@ -83,6 +90,19 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             startActivity(intent)
         }
 
+        backImg.setOnClickListener {
+            requireActivity().finish()
+        }
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            backImg.visibility = View.VISIBLE
+            barsysImg.visibility = View.GONE
+            userImg.visibility = View.GONE
+        } else {
+            backImg.visibility = View.GONE
+            barsysImg.visibility = View.VISIBLE
+            userImg.visibility = View.VISIBLE
+        }
+
         userImg.setOnClickListener {
             if (activity is HomeActivity) {
                 (activity as HomeActivity).callDrawerMethod()
@@ -102,6 +122,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             } else {
                 if (activity is HomeActivity) {
                     (activity as HomeActivity).setTab(tabPosition!!)
+                } else if (activity is MyBarActivity) {
+                    (activity as MyBarActivity).updateTabScreen(tabPosition!!)
                 }
             }
 
@@ -184,7 +206,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     }
 
     override fun getDeleteItemPosition(position: Int, playListId: Int) {
-       setAdapters()
+        setAdapters()
     }
 
 }

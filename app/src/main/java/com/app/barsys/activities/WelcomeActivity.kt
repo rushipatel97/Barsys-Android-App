@@ -28,10 +28,10 @@ class WelcomeActivity : BaseActivity() {
         setContentView(R.layout.welcome_screen_layout)
         progressBar = findViewById(R.id.progressBar)
         progressBar.progress = 0
+        BarsysApplication.whichDeviceSelect = -1
 
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             BluetoothService.mBindedService!!.disconnectble(this)
-            BarsysApplication.whichDeviceSelect = -1
         }
         handler.postDelayed(runnable, delayMillis)
     }

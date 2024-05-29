@@ -262,7 +262,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     val stationModelList =
                         AppDatabase.getDatabase(this)!!.stationDao().all
                     var isItemAvailable = false
-                    var isQtyAvailable = false
+                    var isIngredientsQtyAvailable = false
+                    var isMixerQtyAvailable = false
                     if (stationModelList.isNotEmpty()) {
                         for (station in stationModelList) {
                             isItemAvailable = Constants.isStationInIngredientsList(
@@ -275,19 +276,19 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                     station
                                 )
                             }
-                            isQtyAvailable = Constants.isQtyInIngredientsList(
+                            isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
                                 recipeModel.curatedIngredientsBaseModels,
-                                station
+                                station,
+                                isIngredientsQtyAvailable
                             )
-                            if (!isQtyAvailable) {
-                                isQtyAvailable = Constants.isQtyInMixerList(
-                                    recipeModel.curatedMixersBaseModels,
-                                    station
-                                )
-                            }
+                            isMixerQtyAvailable = Constants.isQtyInMixerList(
+                                recipeModel.curatedMixersBaseModels,
+                                station,
+                                isMixerQtyAvailable
+                            )
                         }
 
-                        if (isItemAvailable && isQtyAvailable) {
+                        if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                             val intent = Intent(this, PouringActivity::class.java)
                             intent.putExtra("recipeId", recipeModel.id)
                             startActivityForResult(intent, Constants.MoreOptionRequestCode)

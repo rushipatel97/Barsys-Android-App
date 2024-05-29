@@ -36,15 +36,15 @@
                         android:id="@+id/profileImg"
                         android:layout_width="32dp"
                         android:layout_height="32dp"
-                        app:riv_corner_radius="100dp"
-                        android:scaleType="centerCrop"
                         android:layout_centerVertical="true"
-                        android:src="@drawable/user_profile_drawer_img" />
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/user_profile_drawer_img"
+                        app:riv_corner_radius="100dp" />
 
                     <LinearLayout
-                        android:layout_centerVertical="true"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
                         android:layout_toEndOf="@id/profileImg"
                         android:gravity="center_vertical"
                         android:orientation="vertical">
@@ -64,10 +64,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="15dp"
+                            android:layout_marginTop="5dp"
                             android:fontFamily="@font/sf_pro_display_regular"
                             android:letterSpacing="0.01"
                             android:text="View Profile"
-                            android:layout_marginTop="5dp"
                             android:textColor="@color/white"
                             android:textSize="10dp" />
                     </LinearLayout>
@@ -79,8 +79,8 @@
                     android:layout_height="27dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:src="@drawable/close_img"
-                    android:contentDescription="@string/app_name" />
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/close_img" />
             </RelativeLayout>
 
             <RelativeLayout
@@ -144,6 +144,7 @@
                     android:textColor="@color/white"
                     android:textSize="14dp"
                     android:visibility="gone" />
+
                 <TextView
                     android:id="@+id/stationCleanTv"
                     android:layout_width="wrap_content"
@@ -159,6 +160,7 @@
                     android:textColor="@color/white"
                     android:textSize="14dp"
                     android:visibility="gone" />
+
                 <TextView
                     android:id="@+id/systemResetTv"
                     android:layout_width="wrap_content"
@@ -305,11 +307,40 @@
                     android:textSize="14dp" />
             </LinearLayout>
 
+            <LinearLayout
+                android:id="@+id/myBarLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/store_layout"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/my_bar_img" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="9dp"
+                    android:text="My Bar"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+            </LinearLayout>
+
             <RelativeLayout
                 android:id="@+id/help_layout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/store_layout"
+                android:layout_below="@id/myBarLayout"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="25dp"
                 android:layout_marginEnd="20dp"
@@ -353,9 +384,9 @@
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="9dp"
                         android:text="Barsys App guide"
-                        android:visibility="gone"
                         android:textColor="@color/white"
-                        android:textSize="14dp" />
+                        android:textSize="14dp"
+                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/FAQTv"
@@ -445,9 +476,9 @@
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="9dp"
                         android:text="Your Profile"
-                        android:visibility="gone"
                         android:textColor="@color/white"
-                        android:textSize="14dp" />
+                        android:textSize="14dp"
+                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/preferenceTv"
