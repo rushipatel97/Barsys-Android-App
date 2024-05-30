@@ -34,6 +34,7 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -460,7 +461,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         LiquorAndMixerItemModel(
                             itemName,
                             0.0,
-                            itemModel.id
+                            itemModel.ingredient
                         )
                     mixerStationItemList.add(liquorAndMixerItemModel)
                 } else {
@@ -468,7 +469,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         LiquorAndMixerItemModel(
                             itemName,
                             0.0,
-                            itemModel.id
+                            itemModel.ingredient
                         )
                     liquorStationItemList.add(liquorAndMixerItemModel)
                 }
@@ -507,20 +508,35 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         if (Constants.checkQuantities(bothSelectedStationItemList)) {
                             var isLiquorQtyAvailable = false
                             var isMixerQtyAvailable = false
-                            for (station in stationModelList) {
-
-                                isLiquorQtyAvailable = Constants.isStationQtyInCustomList(
-                                    liquorStationItemList,
-                                    station,
-                                    isLiquorQtyAvailable
-                                )
-
-                                isMixerQtyAvailable = Constants.isStationQtyInCustomList(
-                                    mixerStationItemList,
-                                    station,
-                                    isMixerQtyAvailable
-                                )
+                            if (liquorStationItemList.isNotEmpty()) {
+                                for (station in liquorStationItemList) {
+                                    isLiquorQtyAvailable = Constants.isStationQtyInCustomList(
+                                        stationModelList as ArrayList<StationModel>,
+                                        station,
+                                        isLiquorQtyAvailable
+                                    )
+                                    if(!isLiquorQtyAvailable){
+                                        break
+                                    }
+                                }
+                            } else {
+                                isLiquorQtyAvailable = true
                             }
+                            if (mixerStationItemList.isNotEmpty()) {
+                                for (station in mixerStationItemList) {
+                                    isMixerQtyAvailable = Constants.isStationQtyInCustomList(
+                                        stationModelList as ArrayList<StationModel>,
+                                        station,
+                                        isLiquorQtyAvailable
+                                    )
+                                    if(!isMixerQtyAvailable){
+                                        break
+                                    }
+                                }
+                            } else {
+                                isMixerQtyAvailable = true
+                            }
+
                             if (isLiquorQtyAvailable && isMixerQtyAvailable) {
                                 val intent = Intent(requireActivity(), PouringActivity::class.java)
                                 intent.putExtra("liquorItemList", liquorStationItemList)

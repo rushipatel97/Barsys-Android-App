@@ -201,7 +201,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
         }
 
-       /* val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
+        /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
             val parsedData = Constants.parseMessage(message)
             parsedData.forEach { (stationName, quantity) ->

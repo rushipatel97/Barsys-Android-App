@@ -80,6 +80,12 @@ public interface IngredientsDao {
     @Query("SELECT baseSponsorImage FROM ingredients WHERE id = :id")
     String getImage(int id);
 
+    @Query("SELECT * FROM ingredients WHERE parent_ingredient_id = :parent_ingredient_id")
+    List<IngredientsTable> getIngredientsByParentId(int parent_ingredient_id);
+
+    @Query("SELECT * FROM ingredients WHERE id = :id")
+    IngredientsTable getIngredientById(int id);
+
     @Insert
     void insert(IngredientsTable ingredients);
 

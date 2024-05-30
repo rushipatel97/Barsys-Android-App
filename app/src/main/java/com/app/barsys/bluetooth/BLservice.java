@@ -528,12 +528,12 @@ public class BLservice implements DataListener {
                     }
                 }, 2000);
 
-            } else if (parts.length < 4 && parts[0].equals("222") && parts[1].equals("209") && parts[parts.length - 1].equals("d")) {
-               /* if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            } else if (parts[0].equals("222") && parts[1].equals("209") && parts[parts.length - 1].equals("d")) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (activity instanceof BaseActivity) {
                         ((BaseActivity) activity).updateStationQuantity(message);
                     }
-                }*/
+                }
             }
 
             if (activity instanceof PouringActivity) {

@@ -33,4 +33,6 @@ interface StationDao {
     fun update(iceModel: StationModel)
     @Query("UPDATE stations SET ingredient = :ingredient, quentity = :quentity, type = :type WHERE station_name = :station_name")
     fun update(station_name: String, ingredient: Int, quentity: Int, type: String)
+    @Query("UPDATE stations SET  quentity = :quentity WHERE station_name = :station_name")
+    fun update(station_name: String, quentity: Int)
 }

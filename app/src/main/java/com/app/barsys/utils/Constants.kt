@@ -593,54 +593,54 @@ object Constants {
     }
 
     fun isStationInIngredientsList(
-        liquorItemList: ArrayList<CuratedIngredientsBaseModel>,
-        item: StationModel
+        liquorItemList: ArrayList<StationModel>,
+        item: CuratedIngredientsBaseModel
     ): Boolean {
-        return liquorItemList.any { it.fkIngredientBase == item.ingredient }
+        return liquorItemList.any { it.ingredient == item.fkIngredientBase }
     }
 
     fun isQtyInIngredientsList(
-        liquorItemList: ArrayList<CuratedIngredientsBaseModel>,
-        item: StationModel,
+        liquorItemList: ArrayList<StationModel>,
+        item: CuratedIngredientsBaseModel,
         isIngredientsQtyAvailable: Boolean
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
-            it.fkIngredientBase == item.ingredient && it.baseQuantValue <= item.quentity
+            it.ingredient == item.fkIngredientBase && it.quentity >= item.baseQuantValue
         }
 
         // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
-        return isIngredientBaseMatchedAndQuantitySufficient || isIngredientsQtyAvailable
+        return isIngredientBaseMatchedAndQuantitySufficient
     }
 
     fun isQtyInMixerList(
-        liquorItemList: ArrayList<CuratedMixersBaseModel>,
-        item: StationModel,
+        liquorItemList: ArrayList<StationModel>,
+        item: CuratedMixersBaseModel,
         isMixerQtyAvailable: Boolean
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
-            it.fkIngredientMixer == item.ingredient && it.mixerQuantValue <= item.quentity
+            it.ingredient == item.fkIngredientMixer && it.quentity >= item.mixerQuantValue
         }
 
         // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
-        return isIngredientBaseMatchedAndQuantitySufficient || isMixerQtyAvailable
+        return isIngredientBaseMatchedAndQuantitySufficient
     }
 
     fun isStationInMixerList(
-        liquorItemList: ArrayList<CuratedMixersBaseModel>,
-        item: StationModel
+        liquorItemList: ArrayList<StationModel>,
+        item: CuratedMixersBaseModel
     ): Boolean {
-        return liquorItemList.any { it.fkIngredientMixer == item.ingredient }
+        return liquorItemList.any { it.ingredient == item.fkIngredientMixer }
     }
 
     fun isStationQtyInCustomList(
-        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
-        item: StationModel,
+        liquorItemList: ArrayList<StationModel>,
+        item: LiquorAndMixerItemModel,
         isQtyAvailable: Boolean
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
-            it.id == item.id && it.qty <= item.quentity
+            it.ingredient == item.id && it.quentity >= item.qty
         }
-        return isIngredientBaseMatchedAndQuantitySufficient || isQtyAvailable
+        return isIngredientBaseMatchedAndQuantitySufficient
     }
 
     fun getNormalizedString(text: String): String {
@@ -672,7 +672,7 @@ object Constants {
         return char.toUpperCase().toInt() - 'A'.toInt() + 1
     }
 
-    fun parseMessage(message: String): List<Pair<Int, Double>>{
+    fun parseMessage(message: String): List<Pair<Int, Double>> {
         val parts = message.split(",")
 
         val dataParts = parts.subList(2, parts.size - 1)
@@ -691,5 +691,65 @@ object Constants {
         }
         return result
     }
+
+    fun getParentChain(context: Context, ids: List<Int>): List<IngredientsTable> {
+        val result = mutableListOf<IngredientsTable>()
+        for (id in ids) {
+            getParentChainRecursive(context, id, result)
+        }
+        return result
+    }
+
+    private fun getParentChainRecursive(
+        context: Context,
+        id: Int,
+        result: MutableList<IngredientsTable>
+    ) {
+        val ingredient = AppDatabase.getDatabase(context)?.ingredientsDao()?.getIngredientById(id)
+        if (ingredient != null && !result.contains(ingredient)) {
+            result.add(ingredient)
+            if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+                    "flavored",
+                    true
+                ) && !ingredient.name.contains(
+                    "infused", true
+                )
+            ) {
+                getParentChainRecursive(context, ingredient.parent_ingredient_id, result)
+            }
+        }
+    }
+
+    fun getChildChain(context: Context, ids: List<Int>): List<IngredientsTable> {
+        val result = mutableListOf<IngredientsTable>()
+        for (id in ids) {
+            getChildChainRecursive(context, id, result)
+        }
+        return result
+    }
+
+    private fun getChildChainRecursive(
+        context: Context,
+        id: Int,
+        result: MutableList<IngredientsTable>
+    ) {
+        val children =
+            AppDatabase.getDatabase(context)?.ingredientsDao()?.getIngredientsByParentId(id)
+        if (children != null) {
+            for (child in children) {
+                if (!result.contains(child)) {
+                    result.add(child)
+                    if (!child.name.contains("flavored", true) && !child.name.contains(
+                            "infused",
+                            true
+                        )
+                    ) {
+                        getChildChainRecursive(context, child.id, result)
+                    }
+                }
+            }
+        }
+    }
+
 
 }

@@ -73,6 +73,7 @@ import com.app.barsys.utils.Config.Companion.setPrefBoolean
 import com.app.barsys.utils.Config.Companion.setPrefInt
 import com.app.barsys.utils.Config.Companion.setPrefLong
 import com.app.barsys.utils.Config.Companion.setPrefString
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryBaseGetApiCall
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.DeleteStations
@@ -386,7 +387,29 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     open fun updateStationQuantity(message: String) {
+        try {
+            val parsedData = Constants.parseMessage(message)
+            parsedData.forEach { (stationName, quantity) ->
 
+                AppDatabase.getDatabase(this)?.stationDao()!!.update(
+                    stationName.toString(), quantity.toInt()
+                )
+                Log.e("checkStationData", "Station Name: " + stationName)
+                Log.e("checkStationData", "Quantities: " + quantity)
+                val stationModel =
+                    AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
+                if (stationModel != null) {
+                    updateStations(
+                        this,
+                        stationModel,
+                        PutStations
+                    )
+                }
+            }
+
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
     }
 
 

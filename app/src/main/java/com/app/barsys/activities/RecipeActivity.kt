@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -25,6 +26,7 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
@@ -129,6 +131,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             curatedMixer.mixerQuantValue = mixer.mixerQuantValue
             curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
             curatedMixer.name = mixer.name
+            curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer
             mixers.add(curatedMixer)
         }
         recipeModel.curatedMixersBaseModels = mixers
@@ -143,6 +146,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             curatedMixer.id = mixer.id
             curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
             curatedMixer.name = mixer.name
+            curatedMixer.fkIngredientBase = mixer.fkIngredientBase
             bases.add(curatedMixer)
         }
         recipeModel.curatedIngredientsBaseModels = bases
@@ -265,7 +269,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     var isIngredientsQtyAvailable = false
                     var isMixerQtyAvailable = false
                     if (stationModelList.isNotEmpty()) {
-                        for (station in stationModelList) {
+                        val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
+                            it.fkIngredientBase != 0
+                        }
+                        /*for (station in stationModelList) {
                             isItemAvailable = Constants.isStationInIngredientsList(
                                 recipeModel.curatedIngredientsBaseModels,
                                 station
@@ -276,16 +283,55 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                     station
                                 )
                             }
-                            isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
-                                recipeModel.curatedIngredientsBaseModels,
-                                station,
-                                isIngredientsQtyAvailable
-                            )
-                            isMixerQtyAvailable = Constants.isQtyInMixerList(
-                                recipeModel.curatedMixersBaseModels,
-                                station,
-                                isMixerQtyAvailable
-                            )
+
+                        }*/
+
+                        if (filteredIngredients.isNotEmpty()) {
+                            for (liquor in filteredIngredients) {
+                                isItemAvailable = Constants.isStationInIngredientsList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    liquor
+                                )
+                            }
+                        }
+
+                        if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                isItemAvailable = Constants.isStationInMixerList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    mixer
+                                )
+                            }
+                        }
+
+                        if (filteredIngredients.isNotEmpty()) {
+                            for (liquor in filteredIngredients) {
+                                isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    liquor,
+                                    isIngredientsQtyAvailable
+                                )
+                                if (!isIngredientsQtyAvailable) {
+                                    break
+                                }
+                            }
+                        } else {
+                            isIngredientsQtyAvailable = true
+                        }
+
+                        if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                isMixerQtyAvailable = Constants.isQtyInMixerList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    mixer,
+                                    isMixerQtyAvailable
+                                )
+                                if (!isMixerQtyAvailable) {
+                                    break
+                                }
+                            }
+                        } else {
+                            isMixerQtyAvailable = true
                         }
 
                         if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {

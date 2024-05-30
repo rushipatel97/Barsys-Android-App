@@ -161,10 +161,9 @@ class StationFragment : Fragment() {
                 .getAll(isSelectedPosition.toString())
 
         if (stationModel1 != null) {
-            var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                .getName(stationModel1.ingredient)
+            var itemName = ""
             var liquorAndMixerItemModel: LiquorAndMixerItemModel
-            if (itemName.isNullOrEmpty()) {
+            if (stationModel1.type.equals("1")) {
                 itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
                     .getName(stationModel1.ingredient)
                 val ingredientId = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
@@ -176,6 +175,8 @@ class StationFragment : Fragment() {
                         ingredientId
                     )
             } else {
+                itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                    .getName(stationModel1.ingredient)
                 val ingredientId = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
                     .getIngredientIdByName(itemName)
                 liquorAndMixerItemModel =
