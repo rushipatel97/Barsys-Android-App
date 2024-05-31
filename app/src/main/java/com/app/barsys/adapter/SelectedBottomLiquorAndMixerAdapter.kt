@@ -99,7 +99,7 @@ class SelectedBottomLiquorAndMixerAdapter(
             updateQuantity.setQuantity(position, selectedQty)
         }
         if (position == itemList.size - 1) {
-            holder.view1.visibility = View.GONE
+            holder.view1.visibility = View.INVISIBLE
         } else {
             holder.view1.visibility = View.VISIBLE
         }

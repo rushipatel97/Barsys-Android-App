@@ -538,9 +538,13 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             }
 
                             if (isLiquorQtyAvailable && isMixerQtyAvailable) {
+                                val filteredLiquorStationItemList = liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                                val filteredMixerStationItemList = mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+
+
                                 val intent = Intent(requireActivity(), PouringActivity::class.java)
-                                intent.putExtra("liquorItemList", liquorStationItemList)
-                                intent.putExtra("mixerItemList", mixerStationItemList)
+                                intent.putExtra("liquorItemList", filteredLiquorStationItemList)
+                                intent.putExtra("mixerItemList", filteredMixerStationItemList)
                                 intent.putExtra("recipeId", 0)
                                 startActivity(intent)
                             } else {
@@ -571,9 +575,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             saveTv.setOnClickListener {
                 if (bothSelectedStationItemList.isNotEmpty()) {
                     if (Constants.checkQuantities(bothSelectedStationItemList)) {
+                        val filteredLiquorStationItemList = liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                        val filteredMixerStationItemList = mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+
                         val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
-                        intent.putExtra("liquorItemList", liquorStationItemList)
-                        intent.putExtra("mixerItemList", mixerStationItemList)
+                        intent.putExtra("liquorItemList", filteredLiquorStationItemList)
+                        intent.putExtra("mixerItemList", filteredMixerStationItemList)
                         requireActivity().startActivityForResult(intent, 111)
                     } else {
                         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)

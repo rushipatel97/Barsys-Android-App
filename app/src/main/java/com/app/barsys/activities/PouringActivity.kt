@@ -65,6 +65,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var countDownTimer: CountDownTimer? = null
     private var isFromMakeAgain: Boolean = false
+    private var isFromBarsys360: Boolean = false
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
@@ -73,7 +74,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         ConnectionReceiver.bindListener(this)
 
         isFromMakeAgain = intent.getBooleanExtra("isFromMakeAgain", false)
-        activity = this
+        //activity = this
         if (isFromMakeAgain) {
             Handler().postDelayed(Runnable {
                 setOnResume()
@@ -144,6 +145,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         if (recipeModel!!.curatedIngredientsBaseModels != null) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                isFromBarsys360 = true
 
                 message = makeStringFor360(
                     recipeModel!!.curatedIngredientsBaseModels,
@@ -151,6 +153,8 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 )
                 Log.e("messageFor360", ": " + message)
             } else {
+                isFromBarsys360 = false
+
                 message = makeString(
                     recipeModel!!.curatedIngredientsBaseModels,
                     recipeModel!!.curatedMixersBaseModels
@@ -420,8 +424,14 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     }
 
     private fun showBluetoothDisconnected() {
+        var message =
+            "The coaster is disconnected, please connect to the coaster to craft the recipe."
+        if (isFromBarsys360) {
+            message =
+                "The Barsys360 is disconnected, please connect to the Barsys360 to craft the recipe."
+        }
         AlertDialog.Builder(this, R.style.Theme_AppCompat_Dialog_Alert)
-            .setMessage("The coaster is disconnected, please connect to the coaster to craft the recipe.")
+            .setMessage(message)
             .setCancelable(false)
             .setPositiveButton(
                 android.R.string.ok
@@ -598,5 +608,35 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
             countDownTimer!!.cancel()
         }
 
+    }
+
+    fun updateToStationQuantity(message: String) {
+        try {
+            Log.e("checkMsgForCoaster", "callMethod2: ")
+            val parsedData = Constants.parseMessage(message)
+            Log.e("checkMsgForCoaster", ": "+parsedData.size)
+            parsedData.forEach { (stationName, quantity) ->
+
+                AppDatabase.getDatabase(this)?.stationDao()!!.update(
+                    stationName.toString(), quantity.toInt()
+                )
+                Log.e("checkMsgForCoaster", "Station Name: " + stationName)
+                Log.e("checkMsgForCoaster", "Quantities: " + quantity)
+                val stationModel =
+                    AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
+                if (stationModel != null) {
+                    updateStations(
+                        this,
+                        stationModel,
+                        Constants.PutStations
+                    )
+                }
+            }
+
+        } catch (e: IllegalArgumentException) {
+            runOnUiThread {
+                Toast.makeText(activity, "" + e.message, Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }

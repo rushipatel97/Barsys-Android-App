@@ -563,7 +563,7 @@ object Constants {
 
     fun checkQuantities(items: List<LiquorAndMixerItemModel>): Boolean {
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
-        return items.all { item ->
+        return items.any { item ->
             if (isMlSelect) {
                 item.qty >= 5
             } else {

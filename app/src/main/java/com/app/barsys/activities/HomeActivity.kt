@@ -653,6 +653,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.show()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+        } else {
+            if (tabTextView4.text.toString().equals("Station", true)) {
+                whichDeviceSelect = -1
+                updateViewPagerForMyBar()
+            }
+        }
+    }
+
     private fun openLogOutDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -748,9 +759,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         closeImageView.setOnClickListener {
+            isSearchDialogCancel = true
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
-                isSearchDialogCancel = true
             }
             searchableDeviceDialog!!.dismiss()
         }
@@ -935,33 +946,39 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun updateViewPagerForStation() {
-        val fragmentManager = supportFragmentManager
-        val oldFragment = viewPagerFragmentAdapter.getItem(3)
-        val fragmentTransaction = fragmentManager.beginTransaction()
-        fragmentTransaction.remove(oldFragment)
-        fragmentTransaction.commitNow()
+        activity?.runOnUiThread {
+            val fragmentManager = supportFragmentManager
+            val oldFragment = viewPagerFragmentAdapter.getItem(3)
+            val fragmentTransaction = fragmentManager.beginTransaction()
+            fragmentTransaction.remove(oldFragment)
+            fragmentTransaction.commitNow()
 
-        viewPagerFragmentAdapter.setFragment(3, StationFragment())
-        viewPagerFragmentAdapter.notifyDataSetChanged()
+            viewPagerFragmentAdapter.setFragment(3, StationFragment())
+            viewPagerFragmentAdapter.notifyDataSetChanged()
 
-        // Set the tab and update text
-        setTab(3)
-        tabTextView4.text = "Station"
+            // Set the tab and update text
+            setTab(3)
+            tabTextView4.text = "Station"
+        }
+
     }
 
     fun updateViewPagerForMyBar() {
-        val fragmentManager = supportFragmentManager
-        val oldFragment = viewPagerFragmentAdapter.getItem(3)
-        val fragmentTransaction = fragmentManager.beginTransaction()
-        fragmentTransaction.remove(oldFragment)
-        fragmentTransaction.commitNow()
+        activity?.runOnUiThread {
+            val fragmentManager = supportFragmentManager
+            val oldFragment = viewPagerFragmentAdapter.getItem(3)
+            val fragmentTransaction = fragmentManager.beginTransaction()
+            fragmentTransaction.remove(oldFragment)
+            fragmentTransaction.commitNow()
 
-        viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-        viewPagerFragmentAdapter.notifyDataSetChanged()
+            viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+            viewPagerFragmentAdapter.notifyDataSetChanged()
 
 
-        setTab(3)
-        tabTextView4.text = "My Bar"
+            setTab(3)
+            tabTextView4.text = "My Bar"
+        }
+
     }
 
     private class ViewPagerAdapter(manager: FragmentManager) :
@@ -1328,7 +1345,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onConnectionChanged(state: Boolean) {
-
+        if (state == false && whichDeviceSelect == Constants.IS_BARSYS_360) {
+            whichDeviceSelect = -1
+            if (!isDestroyed) {
+                updateViewPagerForMyBar()
+            }
+        }
+        Log.e("checkDeviceConnection", "state: " + state)
+        Log.e("checkDeviceConnection", "whichDeviceSelect: " + whichDeviceSelect)
     }
 
     private fun getFirebaseResult() {

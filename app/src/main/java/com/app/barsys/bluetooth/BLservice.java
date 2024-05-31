@@ -37,6 +37,7 @@ import androidx.core.app.ActivityCompat;
 
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
+import com.app.barsys.activities.PouringDrinkCompletedActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
 import com.app.barsys.baseclass.BaseActivity;
@@ -530,8 +531,17 @@ public class BLservice implements DataListener {
 
             } else if (parts[0].equals("222") && parts[1].equals("209") && parts[parts.length - 1].equals("d")) {
                 if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    if (activity instanceof BaseActivity) {
-                        ((BaseActivity) activity).updateStationQuantity(message);
+                    Log.e("checkMsgForCoaster", "found: ");
+                    if (activity instanceof PouringActivity) {
+                        Log.e("checkMsgForCoaster", "callMethod: ");
+                        ((PouringActivity) activity).updateToStationQuantity(message);
+                    } else {
+                        if (activity instanceof PouringActivity) {
+                            Log.e("checkMsgForCoaster", "PouringActivity: ");
+                        }else {
+                            Log.e("checkMsgForCoaster", "notMatch: ");
+                        }
+
                     }
                 }
             }

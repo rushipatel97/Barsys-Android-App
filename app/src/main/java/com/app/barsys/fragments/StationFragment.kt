@@ -279,11 +279,9 @@ class StationFragment : Fragment() {
             AppDatabase.getDatabase(requireContext())!!.stationDao()
                 .getAll(isSelectedPosition.toString())
 
-        if (stationIngredientsList.contains(stationModel1)) {
-            stationIngredientsList.remove(stationModel1)
-        }
-
         AppDatabase.getDatabase(requireContext())?.stationDao()!!.delete(stationModel1)
+
+        stationIngredientsList.removeAll { it.ingredient == stationModel1.ingredient }
 
         (requireActivity() as BaseActivity).deleteStations(
             requireContext(),
@@ -294,27 +292,27 @@ class StationFragment : Fragment() {
         if (isSelectedPosition == 1) {
             qtyOneStationProgress.progress = 0
             qtyOneStation.text = "+"
-            nameOneStation.text = "A"
+            nameOneStation.text = "Ingredient 1"
         } else if (isSelectedPosition == 2) {
             qtyTwoStationProgress.progress = 0
             qtyTwoStation.text = "+"
-            nameTwoStation.text = "B"
+            nameTwoStation.text = "Ingredient 2"
         } else if (isSelectedPosition == 3) {
             qtyThreeStationProgress.progress = 0
             qtyThreeStation.text = "+"
-            nameThreeStation.text = "C"
+            nameThreeStation.text = "Ingredient 3"
         } else if (isSelectedPosition == 4) {
             qtyFourStationProgress.progress = 0
             qtyFourStation.text = "+"
-            nameFourStation.text = "D"
+            nameFourStation.text = "Ingredient 4"
         } else if (isSelectedPosition == 5) {
             qtyFiveStationProgress.progress = 0
             qtyFiveStation.text = "+"
-            nameFiveStation.text = "E"
+            nameFiveStation.text = "Ingredient 5"
         } else if (isSelectedPosition == 6) {
             qtySixStationProgress.progress = 0
             qtySixStation.text = "+"
-            nameSixStation.text = "F"
+            nameSixStation.text = "Ingredient 6"
         }
     }
 

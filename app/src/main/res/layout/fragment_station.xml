@@ -90,6 +90,17 @@
                     android:gravity="center"
                     android:orientation="vertical">
 
+                    <TextView
+                        android:id="@+id/stationATextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="Station A"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
+
                     <RelativeLayout
                         android:layout_width="95dp"
                         android:layout_height="95dp">
@@ -129,7 +140,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="A"
+                        android:text="Ingredient 1"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -142,6 +153,17 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/stationBTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="Station B"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
 
                     <RelativeLayout
                         android:layout_width="95dp"
@@ -181,7 +203,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="B"
+                        android:text="Ingredient 2"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -194,6 +216,17 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/stationCTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="Station C"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
 
                     <RelativeLayout
                         android:layout_width="95dp"
@@ -233,7 +266,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="C"
+                        android:text="Ingredient 3"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -259,6 +292,17 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/stationDTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="Station D"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
 
                     <RelativeLayout
                         android:layout_width="95dp"
@@ -298,7 +342,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="D"
+                        android:text="Ingredient 4"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -311,6 +355,17 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/stationETextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="Station E"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
 
                     <RelativeLayout
                         android:layout_width="95dp"
@@ -350,7 +405,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="E"
+                        android:text="Ingredient 5"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -363,6 +418,17 @@
                     android:layout_weight="1"
                     android:gravity="center"
                     android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/stationFTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/sf_pro_display_semibold"
+                        android:gravity="center"
+                        android:text="Station F"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
 
                     <RelativeLayout
                         android:layout_width="95dp"
@@ -402,7 +468,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="F"
+                        android:text="Ingredient 6"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 

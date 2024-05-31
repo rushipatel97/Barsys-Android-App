@@ -2,6 +2,7 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -13,20 +14,25 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.otamodule.app.ConnectionListener
+import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
-class PouringDrinkCompletedActivity : BaseActivity() {
+class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
 
     private lateinit var closeImg: ImageView
     private var recipeModel: RecipeModel? = null
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var isDeviceConnected = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_drink_completed)
+        ConnectionReceiver.bindListener(this)
+        activity = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
         if (recipeId > 0) {
@@ -50,6 +56,33 @@ class PouringDrinkCompletedActivity : BaseActivity() {
         }
 
         init()
+    }
+
+    fun updateToStationQuantity(message: String) {
+        try {
+            Log.e("checkMsgForCoaster", "callMethod2: ")
+            val parsedData = Constants.parseMessage(message)
+            parsedData.forEach { (stationName, quantity) ->
+
+                AppDatabase.getDatabase(this)?.stationDao()!!.update(
+                    stationName.toString(), quantity.toInt()
+                )
+                Log.e("checkStationData", "Station Name: " + stationName)
+                Log.e("checkStationData", "Quantities: " + quantity)
+                val stationModel =
+                    AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
+                if (stationModel != null) {
+                    updateStations(
+                        this,
+                        stationModel,
+                        Constants.PutStations
+                    )
+                }
+            }
+
+        } catch (e: IllegalArgumentException) {
+            println(e.message)
+        }
     }
 
     private fun init() {
@@ -93,7 +126,10 @@ class PouringDrinkCompletedActivity : BaseActivity() {
 
         makeAgainTv.setOnClickListener {
 
-            if (BarsysApplication.drinkStarted) {
+            if (!isDeviceConnected) {
+                showToast("No Device is connected")
+                return@setOnClickListener
+            } else if (BarsysApplication.drinkStarted) {
                 showToast("Please lift glass to complete the previous make process.")
                 return@setOnClickListener
             }
@@ -132,8 +168,11 @@ class PouringDrinkCompletedActivity : BaseActivity() {
                 return@setOnClickListener
             }
             if (recipeModel!!.id == 0) {
-                val broadcastIntent = Intent("deleteRecipeBroadcastReceiver")
-                sendBroadcast(broadcastIntent)
+                if (BarsysApplication.whichDeviceSelect != Constants.IS_BARSYS_360) {
+                    val broadcastIntent = Intent("deleteRecipeBroadcastReceiver")
+                    sendBroadcast(broadcastIntent)
+                }
+
             }
             finish()
         }
@@ -146,4 +185,12 @@ class PouringDrinkCompletedActivity : BaseActivity() {
             finish()
         }
     }
+
+    override fun onConnectionChanged(state: Boolean) {
+        isDeviceConnected = state
+        if (!isDeviceConnected) {
+            BarsysApplication.drinkStarted = false
+        }
+    }
+
 }
