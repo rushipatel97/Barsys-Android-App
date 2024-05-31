@@ -531,17 +531,8 @@ public class BLservice implements DataListener {
 
             } else if (parts[0].equals("222") && parts[1].equals("209") && parts[parts.length - 1].equals("d")) {
                 if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    Log.e("checkMsgForCoaster", "found: ");
                     if (activity instanceof PouringActivity) {
-                        Log.e("checkMsgForCoaster", "callMethod: ");
                         ((PouringActivity) activity).updateToStationQuantity(message);
-                    } else {
-                        if (activity instanceof PouringActivity) {
-                            Log.e("checkMsgForCoaster", "PouringActivity: ");
-                        }else {
-                            Log.e("checkMsgForCoaster", "notMatch: ");
-                        }
-
                     }
                 }
             }

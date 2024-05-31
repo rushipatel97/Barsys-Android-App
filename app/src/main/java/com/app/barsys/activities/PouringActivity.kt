@@ -612,16 +612,12 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
     fun updateToStationQuantity(message: String) {
         try {
-            Log.e("checkMsgForCoaster", "callMethod2: ")
             val parsedData = Constants.parseMessage(message)
-            Log.e("checkMsgForCoaster", ": "+parsedData.size)
             parsedData.forEach { (stationName, quantity) ->
 
                 AppDatabase.getDatabase(this)?.stationDao()!!.update(
                     stationName.toString(), quantity.toInt()
                 )
-                Log.e("checkMsgForCoaster", "Station Name: " + stationName)
-                Log.e("checkMsgForCoaster", "Quantities: " + quantity)
                 val stationModel =
                     AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
                 if (stationModel != null) {
