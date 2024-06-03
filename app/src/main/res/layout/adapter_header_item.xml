@@ -4,12 +4,11 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <com.google.android.exoplayer2.ui.PlayerView
+    <com.app.barsys.utils.CenterCropPlayerView
         android:id="@+id/playerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_centerVertical="true"
-        app:resize_mode="fixed_height" />
+        android:layout_centerVertical="true"/>
 
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/thumbnail"

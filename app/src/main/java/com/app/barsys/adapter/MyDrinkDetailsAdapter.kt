@@ -26,7 +26,7 @@ import com.makeramen.roundedimageview.RoundedImageView
 class MyDrinkDetailsAdapter(
     private val drinkDetailsList: ArrayList<UserRecipeModel>,
     private val mContext: Context,
-    private val deleteCount: DeleteCount,
+    private val deleteCount: DeleteCount
 ) :
     RecyclerView.Adapter<MyDrinkDetailsAdapter.MyDrinkDetailsViewHolder>() {
     interface DeleteCount {

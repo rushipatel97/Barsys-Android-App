@@ -50,5 +50,20 @@
             android:layout_marginStart="20dp"
             android:nestedScrollingEnabled="false"
             android:overScrollMode="never" />
+
     </RelativeLayout>
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:letterSpacing="0.01"
+        android:text="No Favorites Drinks Found!"
+        android:textColor="@color/white"
+        android:textSize="16dp"
+        android:visibility="gone" />
 </RelativeLayout>

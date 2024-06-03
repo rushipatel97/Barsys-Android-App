@@ -21,7 +21,8 @@ import com.makeramen.roundedimageview.RoundedImageView
 
 class FavoritesAdapter(
     private val crowdFavoriteList: ArrayList<RecipeModel>,
-    private val mContext: Context
+    private val mContext: Context,
+    private val deleteCount: DeleteCount,
 ) :
     RecyclerView.Adapter<FavoritesAdapter.FavoritesViewHolder>() {
     inner class FavoritesViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -31,7 +32,9 @@ class FavoritesAdapter(
         val likeTv: TextView = itemView.findViewById(R.id.likeTv)
         val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
     }
-
+    interface DeleteCount {
+        fun onDeleteCount(position: Int)
+    }
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FavoritesViewHolder {
 
         val view = LayoutInflater.from(parent.context)
@@ -75,6 +78,7 @@ class FavoritesAdapter(
                 likeUnlikeModel,
                 Constants.PostUserFavoritesApiCall
             )
+            deleteCount.onDeleteCount(position)
             Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
             notifyDataSetChanged()
         }

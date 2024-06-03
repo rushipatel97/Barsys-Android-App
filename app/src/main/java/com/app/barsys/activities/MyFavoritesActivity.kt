@@ -3,7 +3,9 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -18,13 +20,14 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.gson.JsonElement
 
-class MyFavoritesActivity : BaseActivity(), ResponseInterface {
+class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.DeleteCount {
 
     private lateinit var backImg: ImageView
     private lateinit var myFavoritesRv: RecyclerView
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
     private val userRecipeModels: ArrayList<UserRecipeModel> = ArrayList()
-
+    private val userFavoritesModelList: ArrayList<UserFavoritesModel> = ArrayList()
+    private lateinit var noDataFoundTv: TextView
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_favorites)
@@ -37,44 +40,60 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)?.favRecipeDao()?.getAll()!!
         recipeModels.clear()
         userRecipeModels.clear()
+        userFavoritesModelList.clear()
+        userFavoritesModelList.addAll(userFavoritesModels)
+        if (userFavoritesModels.size > 0) {
+            noDataFoundTv.visibility = View.GONE
+            myFavoritesRv.visibility = View.VISIBLE
+            for (i in userFavoritesModels.indices) {
+                val recipeModel: RecipeModel? =
+                    AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(
+                        userFavoritesModels[i].fkCuratedRecipeDisp
+                    )
+                if (recipeModel != null) {
+                    recipeModels.add(recipeModel)
+                }
+                val userRecipeModel: UserRecipeModel? =
+                    AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(
+                        userFavoritesModels[i].fkCustomRecipeDisp
+                    )
+                if (userRecipeModel != null) {
+                    userRecipeModels.add(userRecipeModel)
+                }
+            }
 
-        for (i in userFavoritesModels.indices) {
-            val recipeModel: RecipeModel? =
-                AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(
-                    userFavoritesModels[i].fkCuratedRecipeDisp
-                )
-            if (recipeModel != null) {
+            for (uRV in userRecipeModels) {
+                val recipeModel = RecipeModel()
+                recipeModel.id = uRV.id
+                recipeModel.name = uRV.name
+                recipeModel.image = uRV.image
+                recipeModel.likecount = 1
+                recipeModel.isCustom = 1
+                recipeModel.likedByYou = uRV.likedByYou
                 recipeModels.add(recipeModel)
             }
-            val userRecipeModel: UserRecipeModel? =
-                AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(
-                    userFavoritesModels[i].fkCustomRecipeDisp
+
+            val readyAdapter =
+                FavoritesAdapter(
+                    Config.getRecipes(this, recipeModels) as ArrayList<RecipeModel>,
+                    this,
+                    this
                 )
-            if (userRecipeModel != null) {
-                userRecipeModels.add(userRecipeModel)
-            }
+            myFavoritesRv.layoutManager =
+                LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            myFavoritesRv.adapter = readyAdapter
+            myFavoritesRv.onFlingListener = null
+        } else {
+            noDataFoundTv.visibility = View.VISIBLE
+            myFavoritesRv.visibility = View.GONE
         }
 
-        for (uRV in userRecipeModels) {
-            val recipeModel = RecipeModel()
-            recipeModel.id = uRV.id
-            recipeModel.name = uRV.name
-            recipeModel.image = uRV.image
-            recipeModel.likecount = 1
-            recipeModel.isCustom = 1
-            recipeModel.likedByYou = uRV.likedByYou
-            recipeModels.add(recipeModel)
-        }
-
-        val readyAdapter = FavoritesAdapter(Config.getRecipes(this, recipeModels) as ArrayList<RecipeModel>, this)
-        myFavoritesRv.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
-        myFavoritesRv.adapter = readyAdapter
-        myFavoritesRv.onFlingListener = null
     }
 
     private fun init() {
         backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
+        noDataFoundTv = findViewById(R.id.noDataFoundTv)
 
 
         backImg.setOnClickListener { finish() }
@@ -118,5 +137,16 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface {
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
 
+    }
+
+    override fun onDeleteCount(position: Int) {
+        if (userFavoritesModelList.isNotEmpty()) {
+            userFavoritesModelList.removeAt(position)
+            if (userFavoritesModelList.isEmpty()) {
+                noDataFoundTv.visibility = View.VISIBLE
+                myFavoritesRv.visibility = View.GONE
+            }
+
+        }
     }
 }

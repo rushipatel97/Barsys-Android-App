@@ -20,6 +20,7 @@ import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.utils.CenterCropPlayerView
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
@@ -48,7 +49,7 @@ class VideoCarouselAdapter(
 
     inner class VideoViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val thumbnail: RoundedImageView = itemView.findViewById(R.id.thumbnail)
-        val playerView: PlayerView = itemView.findViewById(R.id.playerView)
+        val playerView: CenterCropPlayerView = itemView.findViewById(R.id.playerView)
         val player = SimpleExoPlayer.Builder(mContext).build()
         val zoomIn = ObjectAnimator.ofPropertyValuesHolder(
             thumbnail,
@@ -86,7 +87,8 @@ class VideoCarouselAdapter(
         viewHolderMap[position] = holder
         holder.playerView.player = holder.player
         holder.playerView.useController = false
-        holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
+       // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
+       // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT)
         Glide.with(mContext)
             .load(videoUrl.thumbimage) // Replace with your placeholder image resource
             .into(object : CustomTarget<Drawable>() {
