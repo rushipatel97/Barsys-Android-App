@@ -17,6 +17,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.shawnlin.numberpicker.NumberPicker
+import kotlin.math.round
 
 class SelectQuantityActivity : BaseActivity() {
 
@@ -88,7 +89,11 @@ class SelectQuantityActivity : BaseActivity() {
                         Constants.getOZToML(item.qty.toString())
                     enterQtyEdt.setText(quantity.toString())
                 } else {
-                    enterQtyEdt.setText(item.qty.toString())
+                    var quantity = item.qty
+                    if (quantity >= 100) {
+                        quantity = round(quantity)
+                    }
+                    enterQtyEdt.setText(quantity.toInt().toString())
                 }
 
             }
@@ -174,8 +179,13 @@ class SelectQuantityActivity : BaseActivity() {
                 }
 
             }
+           /* if (qty >= 100) {
+                enterQtyEdt.setText(qty.toInt().toString())
+            } else {
+                enterQtyEdt.setText(qty.toString())
+            }*/
 
-            enterQtyEdt.setText(qty.toString())
+            enterQtyEdt.setText(qty.toInt().toString())
             enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
 
         }
@@ -219,8 +229,13 @@ class SelectQuantityActivity : BaseActivity() {
                         }
 
                     }
+                   /* if (qty >= 100) {
+                        enterQtyEdt.setText(qty.toInt().toString())
+                    } else {
+                        enterQtyEdt.setText(qty.toString())
+                    }*/
 
-                    enterQtyEdt.setText(qty.toString())
+                    enterQtyEdt.setText(qty.toInt().toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
             }
@@ -278,7 +293,15 @@ class SelectQuantityActivity : BaseActivity() {
                 if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
                     val quantity =
                         Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
-                    enterQtyEdt.setText(Constants.getMLFromRoundUp(quantity).toString())
+                    var roundUpValue = Constants.getMLFromRoundUp(quantity)
+
+                    /*if (roundUpValue >= 100) {
+                        enterQtyEdt.setText(roundUpValue.toInt().toString())
+                    } else {
+                        enterQtyEdt.setText(roundUpValue.toString())
+                    }*/
+
+                    enterQtyEdt.setText(roundUpValue.toInt().toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
 

@@ -140,7 +140,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="Ingredient 1"
+                        android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -203,7 +203,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="Ingredient 2"
+                        android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -266,7 +266,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="Ingredient 3"
+                        android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -342,7 +342,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="Ingredient 4"
+                        android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -405,7 +405,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="Ingredient 5"
+                        android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 
@@ -468,7 +468,7 @@
                         android:layout_marginTop="5dp"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:gravity="center"
-                        android:text="Ingredient 6"
+                        android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
 

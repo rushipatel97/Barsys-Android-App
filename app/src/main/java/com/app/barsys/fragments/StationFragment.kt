@@ -292,27 +292,27 @@ class StationFragment : Fragment() {
         if (isSelectedPosition == 1) {
             qtyOneStationProgress.progress = 0
             qtyOneStation.text = "+"
-            nameOneStation.text = "Ingredient 1"
+            nameOneStation.text = ""
         } else if (isSelectedPosition == 2) {
             qtyTwoStationProgress.progress = 0
             qtyTwoStation.text = "+"
-            nameTwoStation.text = "Ingredient 2"
+            nameTwoStation.text = ""
         } else if (isSelectedPosition == 3) {
             qtyThreeStationProgress.progress = 0
             qtyThreeStation.text = "+"
-            nameThreeStation.text = "Ingredient 3"
+            nameThreeStation.text = ""
         } else if (isSelectedPosition == 4) {
             qtyFourStationProgress.progress = 0
             qtyFourStation.text = "+"
-            nameFourStation.text = "Ingredient 4"
+            nameFourStation.text = ""
         } else if (isSelectedPosition == 5) {
             qtyFiveStationProgress.progress = 0
             qtyFiveStation.text = "+"
-            nameFiveStation.text = "Ingredient 5"
+            nameFiveStation.text = ""
         } else if (isSelectedPosition == 6) {
             qtySixStationProgress.progress = 0
             qtySixStation.text = "+"
-            nameSixStation.text = "Ingredient 6"
+            nameSixStation.text = ""
         }
     }
 
