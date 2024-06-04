@@ -116,4 +116,6 @@ dependencies {
     implementation ("com.google.firebase:firebase-crashlytics:19.0.0")
     implementation ("com.google.firebase:firebase-analytics:22.0.0")
 
+    implementation ("com.google.android.gms:play-services-auth-api-phone:18.1.0")
+
 }

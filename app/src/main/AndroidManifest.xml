@@ -44,7 +44,7 @@
             android:name=".activities.MyBarActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.StationCleanAndFlushActivity"
             android:exported="false"

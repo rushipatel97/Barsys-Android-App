@@ -1,16 +1,22 @@
 package com.app.barsys.activities
 
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.KeyEvent
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import android.widget.Toast
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
@@ -21,8 +27,13 @@ import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.EditTextImeBackListener
+import com.app.barsys.utils.MySMSBroadcastReceiver
+import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import com.google.android.gms.common.api.CommonStatusCodes
+import com.google.android.gms.common.api.Status
+import java.util.regex.Pattern
 
 class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
 
@@ -39,7 +50,9 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private lateinit var tryAgainBtn: TextView
     private var isFromLogin: Boolean = false
     var countDownTimer: CountDownTimer? = null
+    var smsBroadcastReceiver: MySMSBroadcastReceiver? = null
 
+    var SMS_CODE_RETRIVE = 2002
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_confirm_code)
@@ -75,7 +88,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         editTextBackKeyListener(editText4, editText3)
 
         enableTimer()
-
+        startSMSListener()
 
         continueTv.setOnClickListener {
             val editText1Str = editText1.text.toString().trim()
@@ -194,6 +207,60 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         }
     }
 
+    private fun startSMSListener() {
+        val client = SmsRetriever.getClient(this)
+        client.startSmsUserConsent(null)
+        val task = client.startSmsRetriever()
+
+        task.addOnFailureListener {
+            Toast.makeText(this, "Error", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        registerBroadcastReciver()
+
+    }
+
+    private fun registerBroadcastReciver() {
+        smsBroadcastReceiver = MySMSBroadcastReceiver()
+        smsBroadcastReceiver!!.smsBroadCastReceiverListener =
+            object : MySMSBroadcastReceiver.SmsBroadCastReceiverListener {
+                override fun onSuccess(smsIntent: Intent?) {
+                    startActivityForResult(smsIntent!!, SMS_CODE_RETRIVE)
+                }
+
+                override fun onFailure() {
+                    Log.e("checkOtp", "onFailure: ")
+                }
+
+            }
+        val intentFilter = IntentFilter(SmsRetriever.SMS_RETRIEVED_ACTION)
+
+        registerReceiver(
+            smsBroadcastReceiver,
+            intentFilter,
+            RECEIVER_EXPORTED
+        )
+    }
+
+    override fun onStop() {
+        super.onStop()
+        unregisterReceiver(smsBroadcastReceiver)
+    }
+
+    private fun extractOTP(message: String): String {
+        // Regex to extract the OTP
+        val pattern = Pattern.compile("\\d{4}")
+        val matcher = pattern.matcher(message)
+        return if (matcher.find()) {
+            matcher.group(0) ?: ""
+        } else {
+            ""
+        }
+    }
+
     override fun onImeBack(ctrl: EditTextBackEvent?, text: String?) {
         if (text.equals("keyboard", ignoreCase = true)) {
             hideKeyboard(this)
@@ -281,5 +348,23 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             return false
         }*/
         return true
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SMS_CODE_RETRIVE && resultCode == RESULT_OK && data != null) {
+            val message = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
+            if (!message.isNullOrEmpty()) {
+                var otp = extractOTP(message)
+                Log.e("checkOtp", "otp: " + otp)
+                if (!otp.isNullOrEmpty() && otp.length > 3) {
+                    editText1.setText(otp[0].toString())
+                    editText2.setText(otp[1].toString())
+                    editText3.setText(otp[2].toString())
+                    editText4.setText(otp[3].toString())
+                }
+            }
+
+        }
     }
 }
