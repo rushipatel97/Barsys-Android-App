@@ -50,10 +50,10 @@ class ReadyToPourAdapter(
         holder.readyToPourTitleTv.text = readyToPour.name
         holder.infoTv.text = Html.fromHtml(readyToPour.description)
 
-        /* val count =
-             (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)*/
+         val count =
+             (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)
 
-        val count = holder.infoTv.text.split(",").size
+       // val count = holder.infoTv.text.split(",").size
         holder.countTv.text = "(" + count + ")"
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)
 

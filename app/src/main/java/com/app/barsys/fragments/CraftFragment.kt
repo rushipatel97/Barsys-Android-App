@@ -28,6 +28,7 @@ import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
@@ -481,7 +482,9 @@ class CraftFragment : Fragment() {
             val recipeTempModel = Config.getRecipe(requireContext(), item!!)
             item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
             item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
-            item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
+           // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
+            item.curatedIngredientsGarnishModels = (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
+                ?.getAllRequired(recipeTempModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
         }
 
         if (recipeModels.isNotEmpty()) {
