@@ -59,7 +59,7 @@ class CraftFragment : Fragment() {
     private var tempBaseIds: ArrayList<UserInventoryBaseModel>? = arrayListOf()
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
-    private var isCraftScreenVisible = false
+    public var isCraftScreenVisible = false
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -380,6 +380,7 @@ class CraftFragment : Fragment() {
                     }
                 }
             })
+            isCraftScreenVisible = false
         }
 
 
@@ -501,10 +502,5 @@ class CraftFragment : Fragment() {
                     "Please add Liquor & Mixer on My Bar to get recommendations"
             }
         }
-    }
-
-    override fun setMenuVisibility(menuVisible: Boolean) {
-        super.setMenuVisibility(menuVisible)
-        isCraftScreenVisible = menuVisible
     }
 }

@@ -29,6 +29,7 @@ class AddStationIngredientsActivity : BaseActivity() {
     private lateinit var itemRecyclerview: RecyclerView
     private var asyncTask: getAllIngredients? = null
     var isSelectedPosition = 0
+    var tempAllIngredientsList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_add_station_ingredients)
@@ -75,9 +76,39 @@ class AddStationIngredientsActivity : BaseActivity() {
                 searchEditText.setText("")
             }
         }
+        tempAllIngredientsList.clear()
     }
 
     private fun setData(searchTerm: String) {
+        if (searchTerm.isEmpty() && tempAllIngredientsList.isNotEmpty()) {
+            tempAllIngredientsList!!.sortBy { it.title }
+            var currentHeaderChar = '0'
+
+            for (model in tempAllIngredientsList!!) {
+                val titleFirstChar = model.title!!.firstOrNull()?.uppercaseChar()
+
+                if (titleFirstChar != null) {
+                    if (titleFirstChar != currentHeaderChar) {
+                        model.showHeader = true
+                        model.firstChar = titleFirstChar.toString()
+                        currentHeaderChar = titleFirstChar
+                    }
+                }
+            }
+
+            val readyAdapter =
+                AddStationIngredientsAdapter(
+                    tempAllIngredientsList,
+                    this,
+                    isSelectedPosition
+                )
+            val layoutManager =
+                LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            itemRecyclerview.layoutManager = layoutManager
+            itemRecyclerview.adapter = readyAdapter
+            itemRecyclerview.onFlingListener = null
+            return
+        }
         asyncTask?.let {
             if (!it.isCancelled) {
                 it.cancel(true)
@@ -88,7 +119,8 @@ class AddStationIngredientsActivity : BaseActivity() {
             searchTerm,
             this,
             itemRecyclerview,
-            isSelectedPosition
+            isSelectedPosition,
+            tempAllIngredientsList
         )
         asyncTask?.execute()
     }
@@ -97,7 +129,8 @@ class AddStationIngredientsActivity : BaseActivity() {
         private val search: String,
         private val context: Context,
         private val itemRecyclerview: RecyclerView,
-        private val isSelectedPosition: Int
+        private val isSelectedPosition: Int,
+        private val tempAllIngredientsList: ArrayList<LiquorAndMixerItemModel>
     ) :
         AsyncTask<Void, Void, ArrayList<LiquorAndMixerItemModel>>() {
 
@@ -208,6 +241,7 @@ class AddStationIngredientsActivity : BaseActivity() {
                 myProgressDialog!!.dismiss()
             }
             if (search.isEmpty()) {
+                tempAllIngredientsList.addAll(filterItemList!!)
                 filterItemList!!.sortBy { it.title }
             } else {
                 filterItemList!!.sortBy {

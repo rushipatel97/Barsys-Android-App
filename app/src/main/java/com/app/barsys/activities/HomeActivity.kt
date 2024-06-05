@@ -29,6 +29,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
@@ -265,6 +266,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView3.text = "Explore"
         tabTextView4.text = "MyBar"
         tabTextView5.text = "Search"
+
     }
 
     private fun initDrawer() {
@@ -656,6 +658,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onResume() {
         super.onResume()
         if (mBindedService != null && mBindedService!!.btConnect) {
+            ConnectionReceiver.bindListener(this)
         } else {
             if (tabTextView4.text.toString().equals("Station", true)) {
                 whichDeviceSelect = -1
@@ -851,6 +854,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     resources, R.drawable.my_bar_img, null
                 )
             )
+
+            if (whichTab == 4) {
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+
+                if (currentFragment is StationFragment) {
+                    updateViewPagerForMyBar()
+                }
+            }
+
         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             imageView4.setImageDrawable(
                 ResourcesCompat.getDrawable(
@@ -876,6 +888,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         when (whichTab) {
             1 -> {
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                if (currentFragment is CraftFragment) {
+                    currentFragment.isCraftScreenVisible = true
+                }
+
                 viewPager.setCurrentItem(0, false)
                 imageView1.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -946,7 +964,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun updateViewPagerForStation() {
-        activity?.runOnUiThread {
+        runOnUiThread {
             val fragmentManager = supportFragmentManager
             val oldFragment = viewPagerFragmentAdapter.getItem(3)
             val fragmentTransaction = fragmentManager.beginTransaction()
@@ -964,7 +982,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun updateViewPagerForMyBar() {
-        activity?.runOnUiThread {
+        runOnUiThread {
             val fragmentManager = supportFragmentManager
             val oldFragment = viewPagerFragmentAdapter.getItem(3)
             val fragmentTransaction = fragmentManager.beginTransaction()
@@ -980,6 +998,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
     }
+
 
     private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
@@ -998,11 +1017,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         fun setFragment(position: Int, fragment: Fragment) {
             mFragmentList[position] = fragment
+            notifyDataSetChanged()
         }
 
 
         override fun getPageTitle(position: Int): CharSequence? {
             return null
+        }
+
+        fun getCurrentFragment(position: Int): Fragment? {
+            return mFragmentList[position]
         }
 
         override fun getItemPosition(`object`: Any): Int {

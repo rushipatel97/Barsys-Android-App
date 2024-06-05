@@ -104,9 +104,12 @@ public class BLservice implements DataListener {
                     return;
                 }
 
-                if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                    return;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                        return;
+                    }
                 }
+
                 if (device != null && device.getName() != null) {
                     String name = device.getName();
                     String bt_target_name = "barsys_c";
@@ -114,7 +117,7 @@ public class BLservice implements DataListener {
                         bt_target_name = "barsys_360";
                     }
                     if (name != null) {
-                        // Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
+                        //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
                         if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
                             if (!hashMap.containsKey(name)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
@@ -217,10 +220,12 @@ public class BLservice implements DataListener {
             this.bluetoothadapter.cancelDiscovery();
             Log.e("checkBluetoothFunction", "cancelDiscover: ");
         }
-
-        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
-            return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_SCAN) != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
         }
+
         if (enable) {
             /*mHandler.postDelayed(() -> {
                  bluetoothadapter.cancelDiscovery();
@@ -294,9 +299,12 @@ public class BLservice implements DataListener {
         }
 
         this.activity = activity;
-        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-            return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
         }
+
         connectedGatt = device.connectGatt(activity, false, mGattCallback);
 
         SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(activity);
@@ -320,8 +328,10 @@ public class BLservice implements DataListener {
             return false;
         }
 
-        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-            return false;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                return false;
+            }
         }
         if (connectedGatt != null) {
             connectedGatt.disconnect();
@@ -343,9 +353,12 @@ public class BLservice implements DataListener {
                 return;
             }
 
-            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                    return;
+                }
             }
+
             switch (newState) {
                 case BluetoothProfile.STATE_CONNECTED:
                     btConnect = true;
@@ -426,8 +439,10 @@ public class BLservice implements DataListener {
                 return;
             }
 
-            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                    return;
+                }
             }
 
             List<BluetoothGattService> services = gatt.getServices();
@@ -578,8 +593,10 @@ public class BLservice implements DataListener {
             return;
         }
 
-        if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-            return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                return;
+            }
         }
 
         if (characteristic == null) {

@@ -332,6 +332,9 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 isSelectedMl = isMlSelect
                 setStationData()
             }
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect && myBarCreateLayout.visibility == View.VISIBLE) {
+                setStationData()
+            }
 
         } else {
             itemTotalQtyTextTv.text =
@@ -515,7 +518,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                         station,
                                         isLiquorQtyAvailable
                                     )
-                                    if(!isLiquorQtyAvailable){
+                                    if (!isLiquorQtyAvailable) {
                                         break
                                     }
                                 }
@@ -529,7 +532,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                         station,
                                         isLiquorQtyAvailable
                                     )
-                                    if(!isMixerQtyAvailable){
+                                    if (!isMixerQtyAvailable) {
                                         break
                                     }
                                 }
@@ -538,8 +541,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             }
 
                             if (isLiquorQtyAvailable && isMixerQtyAvailable) {
-                                val filteredLiquorStationItemList = liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
-                                val filteredMixerStationItemList = mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                                val filteredLiquorStationItemList =
+                                    liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                                val filteredMixerStationItemList =
+                                    mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
 
 
                                 val intent = Intent(requireActivity(), PouringActivity::class.java)
@@ -575,8 +580,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             saveTv.setOnClickListener {
                 if (bothSelectedStationItemList.isNotEmpty()) {
                     if (Constants.checkQuantities(bothSelectedStationItemList)) {
-                        val filteredLiquorStationItemList = liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
-                        val filteredMixerStationItemList = mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                        val filteredLiquorStationItemList =
+                            liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                        val filteredMixerStationItemList =
+                            mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
 
                         val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                         intent.putExtra("liquorItemList", filteredLiquorStationItemList)

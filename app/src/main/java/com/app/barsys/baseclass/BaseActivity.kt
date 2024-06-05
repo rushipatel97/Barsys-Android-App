@@ -199,7 +199,10 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     private val BLUETOOTH_PERMISSIONS = arrayOf(
-        Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION
+        Manifest.permission.BLUETOOTH,
+        Manifest.permission.BLUETOOTH_ADMIN,
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION
     )
 
     private val filter = IntentFilter()
