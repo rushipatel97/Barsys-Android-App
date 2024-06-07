@@ -454,10 +454,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 AppDatabase.getDatabase(requireContext())!!.stationDao().all
 
             for (itemModel in stationModelList) {
-                var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                    .getName(itemModel.ingredient)
-
-                if (itemName.isNullOrEmpty()) {
+                var itemName = ""
+                if (itemModel.type.equals("1")) {
                     itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
                         .getName(itemModel.ingredient)
                     val liquorAndMixerItemModel =
@@ -468,6 +466,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         )
                     mixerStationItemList.add(liquorAndMixerItemModel)
                 } else {
+                    itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                        .getName(itemModel.ingredient)
                     val liquorAndMixerItemModel =
                         LiquorAndMixerItemModel(
                             itemName,

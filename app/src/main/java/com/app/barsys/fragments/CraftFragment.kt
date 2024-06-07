@@ -159,16 +159,11 @@ class CraftFragment : Fragment() {
                     baseIds = ArrayList()
                 }
                 for (itemModel in stationModelList) {
-                    var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                        .getName(itemModel.ingredient)
-
-                    if (itemName.isNullOrEmpty()) {
+                    if (itemModel.type.equals("1")) {
                         val userInventoryMixerModel = UserInventoryMixerModel(itemModel.ingredient)
                         mixerIds.add(userInventoryMixerModel)
-
                     } else {
                         val userInventoryBaseModel = UserInventoryBaseModel(itemModel.ingredient)
-
                         baseIds.add(userInventoryBaseModel)
                     }
                 }
@@ -482,9 +477,10 @@ class CraftFragment : Fragment() {
             val recipeTempModel = Config.getRecipe(requireContext(), item!!)
             item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
             item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
-           // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
-            item.curatedIngredientsGarnishModels = (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
-                ?.getAllRequired(recipeTempModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
+            item.curatedIngredientsGarnishModels =
+                (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
+                    ?.getAllRequired(recipeTempModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
         }
 
         if (recipeModels.isNotEmpty()) {
