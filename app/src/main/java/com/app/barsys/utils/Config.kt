@@ -469,17 +469,23 @@ class Config {
             }
             return recipeModels
         }
-        fun getMixologistRecipe(context: Context, recipeModels: List<UserRecipeModel>): List<UserRecipeModel> {
+
+        fun getMixologistRecipe(
+            context: Context,
+            recipeModels: List<UserRecipeModel>
+        ): List<UserRecipeModel> {
             for (recipeModel in recipeModels) {
                 val stringBuilder = StringBuilder()
 
                 recipeModel.userCuratedIngredientsBaseModels?.forEach { ingredientModel ->
-                    val name = AppDatabase.getDatabase(context)!!.ingredientsDao()!!.getName(ingredientModel.fkIngredientBase)
+                    val name = AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+                        .getName(ingredientModel.fkIngredientBase)
                     stringBuilder.append("$name, ")
                 }
 
                 recipeModel.userCuratedMixersBaseModels?.forEach { mixerModel ->
-                    val name = AppDatabase.getDatabase(context)!!.mixersDao()!!.getName(mixerModel.fkIngredientMixer)
+                    val name = AppDatabase.getDatabase(context)!!.mixersDao()!!
+                        .getName(mixerModel.fkIngredientMixer)
                     stringBuilder.append("$name, ")
                 }
 
