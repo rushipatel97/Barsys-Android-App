@@ -4,7 +4,6 @@ import android.content.Intent
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -20,7 +19,6 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
-import com.app.barsys.activities.BarsActivity
 import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
@@ -45,7 +43,6 @@ import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.CustomPageTransformer
-import com.app.barsys.utils.MoreOptionCustomDialog
 
 class ExploreFragment : Fragment() {
 
@@ -168,6 +165,7 @@ class ExploreFragment : Fragment() {
                 (activity as HomeActivity).callDrawerMethod()
             }
         }
+        isPlayingVideo1 = true
     }
 
     private fun playAndPauseVideoByScroll() {
@@ -413,9 +411,15 @@ class ExploreFragment : Fragment() {
 
     private fun setVideoViewPager() {
         exploreVideoModels = AppDatabase.getDatabase(requireContext())!!.exploreVideosDao()!!.getAll
+
+        if (videoCarouselAdapter != null) {
+            pauseVideo()
+            videoCarouselAdapter = null
+        }
         videoCarouselAdapter = VideoCarouselAdapter(
             exploreVideoModels, requireContext(), isSoundOn
         )
+
         videoViewPager.adapter = videoCarouselAdapter
         val viewPagerRect = Rect()
         videoViewPager.getGlobalVisibleRect(viewPagerRect)

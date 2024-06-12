@@ -19,7 +19,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
@@ -29,7 +28,6 @@ import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
@@ -828,6 +826,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         viewPagerFragmentAdapter.addFragment(SearchFragment())
         viewPager.adapter = viewPagerFragmentAdapter
         viewPager.offscreenPageLimit = 5
+
+        viewPager.isSaveFromParentEnabled = false
 
         viewPager.setCurrentItem(0, false)
     }

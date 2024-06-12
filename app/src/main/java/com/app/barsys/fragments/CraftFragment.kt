@@ -2,7 +2,6 @@ package com.app.barsys.fragments
 
 import android.content.Context
 import android.content.Intent
-import android.os.AsyncTask
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -12,7 +11,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -20,26 +18,17 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
-import com.app.barsys.adapter.AddStationIngredientsAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
-import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MyProgressDialog
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class CraftFragment : Fragment() {
 
@@ -189,8 +178,10 @@ class CraftFragment : Fragment() {
                     placeHolderLayout.visibility = View.VISIBLE
                     readyToPourRv.visibility = View.GONE
                 }
-                callback.onLogicCompleted()
-                return@postDelayed
+                if (readyToPourRv.adapter != null) {
+                    callback.onLogicCompleted()
+                    return@postDelayed
+                }
             } else {
                 Log.e("checkMatchData", "not match: ")
                 tempBaseIds!!.clear()
@@ -358,7 +349,7 @@ class CraftFragment : Fragment() {
             this.finalIntergersForResume = integers
             callback.onLogicCompleted()
             getRecipes()
-        }, 300)
+        }, 10)
     }
 
     override fun onResume() {
