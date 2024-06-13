@@ -3,6 +3,7 @@ package com.app.barsys.activities
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
@@ -16,7 +17,6 @@ import androidx.appcompat.widget.AppCompatImageView
 import coil.ImageLoader
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
-
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
@@ -202,7 +202,14 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             it.code.lowercase().trim() == countryCode.lowercase().trim()
         }?.dial_code
 
-        flagImageView.loadUrl(countyFlag!!)
+        if (!countyFlag.isNullOrEmpty()) {
+            flagImageView.loadUrl(countyFlag)
+        } else {
+            Handler().postDelayed(Runnable {
+                flagImageView.loadUrl(countyFlag!!)
+            }, 100)
+        }
+
 
         if (countyDialCode?.isNotEmpty() == true) {
             codeTextView.text = countyDialCode

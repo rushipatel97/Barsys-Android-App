@@ -205,6 +205,8 @@ object Constants {
     const val GetMixologists = "getMixologists"
     const val GetMixologistsDrinks = "getMixologistsDrinks"
     const val GetDrinkDetail = "getDrinkDetail"
+    const val GetPreferenceQuestion = "getPreferenceQuestion"
+    const val AddPreferenceQuestion = "addPreferenceQuestion"
     const val MoreOptionRequestCode = 555
     const val IS_BARSYS_COSTER = 0
     const val IS_BARSYS_360 = 1

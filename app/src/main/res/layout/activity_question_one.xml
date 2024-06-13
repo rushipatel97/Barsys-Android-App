@@ -53,6 +53,7 @@
                     android:textSize="24sp" />
 
                 <TextView
+                    android:id="@+id/questionTextView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="20dp"
@@ -62,7 +63,8 @@
                     android:lineSpacingExtra="3sp"
                     android:text="What are you looking to get from Barsys?"
                     android:textColor="@color/white"
-                    android:textSize="14sp" />
+                    android:textSize="14sp"
+                    android:visibility="gone" />
             </LinearLayout>
         </RelativeLayout>
 
@@ -72,7 +74,7 @@
             android:layout_height="420dp"
             android:layout_alignParentBottom="true"
             android:background="@drawable/box_curve_black"
-            android:visibility="visible">
+            android:visibility="gone">
 
             <LinearLayout
                 android:id="@+id/que_1"
@@ -97,6 +99,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/answerOneTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sf_pro_display_semibold"
@@ -106,6 +109,7 @@
                         android:textSize="14dp" />
 
                     <TextView
+                        android:id="@+id/answerOneSubTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
@@ -143,6 +147,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/answerTwoTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sf_pro_display_semibold"
@@ -152,6 +157,7 @@
                         android:textSize="14dp" />
 
                     <TextView
+                        android:id="@+id/answerTwoSubTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
@@ -189,6 +195,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/answerThreeTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sf_pro_display_semibold"
@@ -198,6 +205,7 @@
                         android:textSize="14dp" />
 
                     <TextView
+                        android:id="@+id/answerThreeSubTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="5dp"
@@ -227,19 +235,33 @@
                 android:textColor="@color/white"
                 android:textSize="16sp" />
         </RelativeLayout>
+
+        <TextView
+            android:id="@+id/noDataFoundTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="5dp"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:gravity="center"
+            android:visibility="gone"
+            android:letterSpacing="0.02"
+            android:text="No Question Found."
+            android:textColor="@color/white"
+            android:textSize="20sp" />
     </RelativeLayout>
 
     <RelativeLayout
         android:id="@+id/alterDialog"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         android:layout_centerInParent="true"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:background="@drawable/rounded_rectangle"
         android:gravity="center"
-        android:padding="25dp">
+        android:padding="25dp"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/textView1"

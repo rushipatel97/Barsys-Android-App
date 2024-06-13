@@ -41,6 +41,7 @@ import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -62,6 +63,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons.Companion.showMessage
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getJsonBoolean
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
 import com.app.barsys.utils.Config.Companion.getJsonObject
@@ -331,6 +333,28 @@ open class BaseActivity : AppCompatActivity() {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "user/recipe", accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getPreferenceQuestions(context: Context?, filter: String?, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getPreferenceQuestions?filter=" + filter, accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun addPreferenceQuestions(
+        context: Context?,
+        addPreferenceQuestionsModel: AddPreferenceQuestionsModel,
+        tag: String?
+    ) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.serviceCall(
+            "addPreferenceQuestionAnswer", addPreferenceQuestionsModel, accessToken!!
         )
         callService(call, tag!!, context!!)
     }
@@ -1785,6 +1809,7 @@ open class BaseActivity : AppCompatActivity() {
                     val phone_number = getJsonString(user, "phone_number")
                     val dateOfBirth: Long = getJsonLong(user, "dateOfBirth")
                     val userImage = getJsonString(user, "userDisplayImage")
+                    val isPreferenceQuestionDone = getJsonInt(user, "isPreferenceQuestionDone")
 
                     setPrefInt(userId, id)
                     setPrefString(userName, username)
@@ -1797,6 +1822,11 @@ open class BaseActivity : AppCompatActivity() {
                     setPrefLong(userDob, dateOfBirth)
                     val introScreen: Boolean = getPrefBoolean(introScreens)
                     updateDeviceToken(this, "accessTokenUpdate")
+
+                    if (isPreferenceQuestionDone == 1) {
+                        Config.setPrefBoolean(Constants.preferenceOne, true)
+                        Config.setPrefBoolean(Constants.preferenceTwo, true)
+                    }
 
                     if (isFromLogin) {
                         setPrefBoolean(codeVerified, false)

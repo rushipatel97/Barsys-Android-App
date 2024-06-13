@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.widget.ProgressBar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
@@ -46,6 +47,7 @@ class WelcomeActivity : BaseActivity() {
                 handler.removeCallbacks(this)
 
                 val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
+                Log.e("token", "run: "+getPrefString(authToken) )
 
                 if (getPrefString(authToken) != "" && codeVerified) {
                     if (checkAllDataUpdated()) {
@@ -74,7 +76,6 @@ class WelcomeActivity : BaseActivity() {
         val userName = Config.getPrefString(Constants.userName)
         val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
         val preferenceTwo = Config.getPrefBoolean(Constants.preferenceTwo)
-        val preferenceThree = Config.getPrefBoolean(Constants.preferenceThree)
 
         if (dateOfBirth == 0L) {
             return false
@@ -84,9 +85,7 @@ class WelcomeActivity : BaseActivity() {
             return false
         } else if (!preferenceTwo) {
             return false
-        } /*else if (!preferenceThree) {
-            return false
-        }*/
+        }
         return true
     }
 

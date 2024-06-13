@@ -273,9 +273,8 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals("signupOtp", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
+                Config.setPrefBoolean(Constants.codeVerified, true)
                 if (isFromLogin) {
-                    Config.setPrefBoolean(Constants.codeVerified, true)
-
                     if (checkAllDataUpdated()) {
                         val intent = Intent(this, HomeActivity::class.java)
                         startActivity(intent)
@@ -314,7 +313,6 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         val userName = Config.getPrefString(Constants.userName)
         val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
         val preferenceTwo = Config.getPrefBoolean(Constants.preferenceTwo)
-        val preferenceThree = Config.getPrefBoolean(Constants.preferenceThree)
 
         if (dateOfBirth == 0L) {
             val phoneNumber = intent.getStringExtra("phoneNumber")
@@ -341,12 +339,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             startActivity(intent)
             finish()
             return false
-        } /*else if (!preferenceThree) {
-            val intent = Intent(this, InfoActivity::class.java)
-            startActivity(intent)
-            finish()
-            return false
-        }*/
+        }
         return true
     }
 
