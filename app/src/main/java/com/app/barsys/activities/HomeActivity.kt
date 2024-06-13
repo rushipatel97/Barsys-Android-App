@@ -1481,6 +1481,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                     return@Runnable
                 }
+
                 val selectedItem = viewPager.currentItem
 
                 val fragment: SearchFragment = viewPager
@@ -1492,6 +1493,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     .adapter!!
                     .instantiateItem(viewPager, 2) as ExploreFragment
                 fragment2.updateCrowdFavorites()
+
+                val recipeId: Int? = data?.getIntExtra("id", 0)
+
+                if (recipeId != 0) {
+                    val isLikeByYou: Int? = data?.getIntExtra("isLike", 0)
+
+                    val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                    if (currentFragment is CraftFragment) {
+                        currentFragment.updateList(recipeId!!,isLikeByYou!!)
+                    }
+
+                    /*val fragment3: CraftFragment = viewPager
+                        .adapter!!
+                        .instantiateItem(viewPager, 0) as CraftFragment
+                    fragment3.updateList(recipeId!!,isLikeByYou!!)*/
+                }
 
                 Log.e("selectedItem", ": " + selectedItem)
             }, 100)

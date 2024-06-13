@@ -130,7 +130,11 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
             if (id1 != 0) {
                 recipeModels.removeIf { it.id == id1 }
                 myFavoritesRv.adapter?.notifyDataSetChanged()
-                setResult(RESULT_OK)
+
+                val returnIntent = Intent()
+                returnIntent.putExtra("isLike", false)
+                returnIntent.putExtra("id", id1)
+                setResult(Activity.RESULT_OK, returnIntent)
             }
         }
     }

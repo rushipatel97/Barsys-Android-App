@@ -429,7 +429,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 return@setOnClickListener
             }
 
-            if (!checkQuantities(liquorItemList)) {
+            if (liquorItemList.isNotEmpty() && !checkQuantities(liquorItemList)) {
                 var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (isMlSelect) {
                     showToast("Enter liquor quantity 5ml or above")
@@ -439,7 +439,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 return@setOnClickListener
             }
 
-            if (!checkQuantities(mixerItemList)) {
+            if (mixerItemList.isNotEmpty() && !checkQuantities(mixerItemList)) {
                 var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (isMlSelect) {
                     showToast("Enter mixer quantity 5ml or above")
@@ -448,6 +448,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 }
                 return@setOnClickListener
             }
+
             if (additionalIngredientsItemList.isNotEmpty()) {
                 if (!checkAdditionalIngredientQuantities(additionalIngredientsItemList)) {
                     showToast("Enter Additional Ingredient quantity")

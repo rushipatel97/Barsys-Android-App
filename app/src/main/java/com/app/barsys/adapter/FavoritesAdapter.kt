@@ -1,5 +1,6 @@
 package com.app.barsys.adapter
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
@@ -62,7 +63,11 @@ class FavoritesAdapter(
                 } else {
                     likeUnlikeModel = LikeUnlikeModel(crowdFavorite.id, 0, crowdFavorite.likedByYou)
                 }
-                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK)
+                val returnIntent = Intent()
+                returnIntent.putExtra("isLike", false)
+                returnIntent.putExtra("id", crowdFavorite.id)
+
+                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
                 crowdFavoriteList.removeAt(position)
             } else {
                 crowdFavorite.likedByYou = 1

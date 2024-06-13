@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -50,6 +51,7 @@ class CraftFragment : Fragment() {
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
     public var isCraftScreenVisible = false
+    var recipeModels: List<RecipeModel?> = ArrayList()
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -402,7 +404,7 @@ class CraftFragment : Fragment() {
     }
 
     private fun getRecipes() {
-        var recipeModels: List<RecipeModel?> =
+        recipeModels =
             AppDatabase.getDatabase(requireActivity())?.recipeDao()
                 ?.getAllById(finalIntergersForResume)!!
 
@@ -492,5 +494,13 @@ class CraftFragment : Fragment() {
                     "Please add Liquor & Mixer on My Bar to get recommendations"
             }
         }
+    }
+
+    fun updateList(recipeId: Int, isLikeByYou: Int) {
+        if (!recipeModels.isNullOrEmpty()) {
+            recipeModels.filter { it!!.id == recipeId }.map { it!!.likedByYou = isLikeByYou }
+            readyToPourRv.adapter!!.notifyDataSetChanged()
+        }
+
     }
 }
