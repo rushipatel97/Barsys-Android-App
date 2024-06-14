@@ -63,7 +63,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             holder.optionLayout.visibility = View.VISIBLE
         }
         if (selectedType == 3) {
-            holder.qtyTextTv.visibility = View.GONE
+            holder.qtyTextTv.visibility = View.VISIBLE
 
             if (item.garnishQuantMetric.isNotEmpty() && item.garnishQuantMetric.isDigitsOnly()) {
                 holder.qtyTextTv.text =
