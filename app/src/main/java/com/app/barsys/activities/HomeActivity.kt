@@ -76,6 +76,7 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
@@ -676,7 +677,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         logOutTv.setOnClickListener {
             dialog.dismiss()
-            logout()
+            whichDeviceSelect = -1
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                BluetoothService.mBindedService!!.disconnectble(this)
+            }
+
+            Handler().postDelayed(Runnable {
+                logout()
+            }, 100)
+
         }
 
         noTv.setOnClickListener {
@@ -864,11 +873,21 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            imageView4.setImageDrawable(
-                ResourcesCompat.getDrawable(
-                    resources, R.drawable.station_img, null
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                imageView4.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.station_img, null
+                    )
                 )
-            )
+            } else {
+                whichDeviceSelect = -1
+                imageView4.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.my_bar_img, null
+                    )
+                )
+            }
+
         }
         imageView5.setImageDrawable(
             ResourcesCompat.getDrawable(
@@ -1375,6 +1394,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 updateViewPagerForMyBar()
             }
         }
+        if (state == false && drawerLayout.isDrawerOpen(GravityCompat.END)) {
+            deviceInfoTv.visibility = View.GONE
+            deviceIcon.visibility = View.GONE
+            systemResetTv.visibility = View.GONE
+            stationFlushTv.visibility = View.GONE
+            stationCleanTv.visibility = View.GONE
+            myBarLayout.visibility = View.GONE
+            deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.device_connected_img))
+            bluetoothIv.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+            rightArrowDevice.imageTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            rightArrowDevice.rotation = 0f
+            deviceTv.setTextColor(resources.getColor(R.color.white))
+        }
         Log.e("checkDeviceConnection", "state: " + state)
         Log.e("checkDeviceConnection", "whichDeviceSelect: " + whichDeviceSelect)
     }
@@ -1502,7 +1537,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                     if (currentFragment is CraftFragment) {
-                        currentFragment.updateList(recipeId!!,isLikeByYou!!)
+                        if (recipeId != null && isLikeByYou != null) {
+                            currentFragment.updateList(recipeId!!, isLikeByYou!!)
+                        }
                     }
 
                     /*val fragment3: CraftFragment = viewPager

@@ -5,11 +5,14 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.text.isDigitsOnly
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
@@ -28,10 +31,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.titleTv)
         val qtyTv: TextView = itemView.findViewById(R.id.qtyTv)
+        val qtyTextTv: TextView = itemView.findViewById(R.id.qtyTextTv)
         val cancelImg: ImageView = itemView.findViewById(R.id.cancelImg)
         val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
         val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
-        val optionLayout: RelativeLayout = itemView.findViewById(R.id.optionLayout)
+        val optionLayout: LinearLayout = itemView.findViewById(R.id.optionLayout)
     }
 
     override fun onCreateViewHolder(
@@ -58,6 +62,17 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         } else {
             holder.optionLayout.visibility = View.VISIBLE
         }
+        if (selectedType == 3) {
+            holder.qtyTextTv.visibility = View.GONE
+
+            if (item.garnishQuantMetric.isNotEmpty() && item.garnishQuantMetric.isDigitsOnly()) {
+                holder.qtyTextTv.text =
+                    if (Commons.pickerValue.size > item.garnishQuantMetric.toInt()) Commons.pickerValue[item.garnishQuantMetric.toInt()] else "Piece(s)"
+            }
+        } else {
+            holder.qtyTextTv.visibility = View.GONE
+        }
+
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
         holder.cancelImg.setOnClickListener {

@@ -369,7 +369,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 if (!isMlSelect) {
                     liquorItemList[position].qty = Constants.getMLFromOz(qty)
                 } else {
-                    liquorItemList[position].qty = qty
+                    liquorItemList[position].qty = String.format("%.2f", qty).toDouble()
                 }
 
             } else {
@@ -377,7 +377,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 if (!isMlSelect) {
                     mixerItemList[position].qty = Constants.getMLFromOz(qty)
                 } else {
-                    mixerItemList[position].qty = qty
+                    mixerItemList[position].qty = String.format("%.2f", qty).toDouble()
                 }
 
             }
@@ -414,7 +414,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             itemList.forEach { item ->
                 tempList.filter { it.id == item.id }
                     .firstOrNull()?.let { matchedItem ->
-                        item.qty = matchedItem.qty
+                        item.qty = String.format("%.2f", matchedItem.qty).toDouble()
                     }
             }
             adapter.notifyDataSetChanged()

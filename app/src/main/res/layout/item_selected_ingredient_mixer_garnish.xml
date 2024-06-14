@@ -15,25 +15,72 @@
         android:id="@+id/titleTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerVertical="true"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="10dp"
-        android:layout_toLeftOf="@id/optionLayout"
-        android:layout_toRightOf="@+id/cancelImg"
+        android:layout_centerVertical="true"
+        android:gravity="center_vertical"
+        android:layout_toStartOf="@id/optionLayout"
+        android:layout_toEndOf="@+id/cancelImg"
         android:fontFamily="@font/sf_pro_display_regular"
         android:letterSpacing="0.01"
         android:text="Patron XO Cafe Liqueur"
         android:textColor="@color/white4"
         android:textSize="14dp" />
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/optionLayout"
-        android:layout_width="100dp"
+        android:layout_width="wrap_content"
         android:layout_height="17dp"
-        android:layout_marginEnd="5dp"
         android:layout_alignParentEnd="true"
+        android:layout_marginEnd="5dp"
         android:layout_centerVertical="true"
-        android:gravity="center_vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/minusSignTv"
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="5dp"
+            android:layout_toLeftOf="@id/qtyLayout"
+            android:src="@drawable/ic_minus" />
+
+
+        <LinearLayout
+            android:id="@+id/qtyLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_toLeftOf="@id/plusSignLayout"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/qtyTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_toLeftOf="@id/plusSignLayout"
+                android:fontFamily="@font/sf_pro_display_semibold"
+                android:text="0.75"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/qtyTextTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_toLeftOf="@id/plusSignLayout"
+                android:fontFamily="@font/sf_pro_display_semibold"
+                android:text="Pices"
+                android:textColor="@color/white"
+                android:textSize="14dp"
+                android:visibility="gone" />
+        </LinearLayout>
 
         <RelativeLayout
             android:id="@+id/plusSignLayout"
@@ -56,27 +103,7 @@
                 android:background="@color/like_color" />
         </RelativeLayout>
 
-        <TextView
-            android:id="@+id/qtyTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
-            android:layout_marginEnd="5dp"
-            android:layout_toLeftOf="@id/plusSignLayout"
-            android:fontFamily="@font/sf_pro_display_semibold"
-            android:text="0.75"
-            android:textColor="@color/white"
-            android:textSize="14dp" />
 
-        <ImageView
-            android:id="@+id/minusSignTv"
-            android:layout_width="14dp"
-            android:layout_height="14dp"
-            android:layout_centerVertical="true"
-            android:layout_marginEnd="5dp"
-            android:layout_toLeftOf="@id/qtyTv"
-            android:src="@drawable/ic_minus" />
-
-    </RelativeLayout>
+    </LinearLayout>
 
 </RelativeLayout>
