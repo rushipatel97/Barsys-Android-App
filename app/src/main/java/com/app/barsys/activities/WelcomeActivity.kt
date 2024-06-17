@@ -6,7 +6,11 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.View
+import android.widget.LinearLayout
 import android.widget.ProgressBar
+import android.widget.RelativeLayout
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import com.app.barsys.R
@@ -24,9 +28,17 @@ class WelcomeActivity : BaseActivity() {
     lateinit var progressBar: ProgressBar
     private val handler = Handler(Looper.getMainLooper())
     private val delayMillis: Long = 100
+    private lateinit var existingUserTv: TextView
+    private lateinit var newUserTv: TextView
+    private lateinit var downloadingTv: TextView
+    private lateinit var nextTv: TextView
+    private lateinit var migrationInfoLayout: LinearLayout
+    private lateinit var migrationOptionLayout: LinearLayout
+    private lateinit var migrationOptionMainLayout: RelativeLayout
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.welcome_screen_layout)
+        init()
         progressBar = findViewById(R.id.progressBar)
         progressBar.progress = 0
         BarsysApplication.whichDeviceSelect = -1
@@ -35,6 +47,16 @@ class WelcomeActivity : BaseActivity() {
             BluetoothService.mBindedService!!.disconnectble(this)
         }
         handler.postDelayed(runnable, delayMillis)
+    }
+
+    private fun init() {
+        existingUserTv = findViewById(R.id.existingUserTv)
+        newUserTv = findViewById(R.id.newUserTv)
+        migrationInfoLayout = findViewById(R.id.migrationInfoLayout)
+        migrationOptionLayout = findViewById(R.id.migrationOptionLayout)
+        nextTv = findViewById(R.id.nextTv)
+        downloadingTv = findViewById(R.id.downloadingTv)
+        migrationOptionMainLayout = findViewById(R.id.migrationOptionMainLayout)
     }
 
     private val runnable = object : Runnable {
@@ -47,7 +69,7 @@ class WelcomeActivity : BaseActivity() {
                 handler.removeCallbacks(this)
 
                 val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
-                Log.e("token", "run: "+getPrefString(authToken) )
+                Log.e("token", "run: " + getPrefString(authToken))
 
                 if (getPrefString(authToken) != "" && codeVerified) {
                     if (checkAllDataUpdated()) {
@@ -62,6 +84,7 @@ class WelcomeActivity : BaseActivity() {
                     }
 
                 } else {
+                    // showUserMigrationOption()
                     val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
                     intent.putExtra("isFromLogin", true)
                     startActivity(intent)
@@ -69,6 +92,31 @@ class WelcomeActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    private fun showUserMigrationOption() {
+        migrationOptionMainLayout.visibility = View.VISIBLE
+        migrationOptionLayout.visibility = View.VISIBLE
+        downloadingTv.visibility = View.GONE
+        progressBar.visibility = View.GONE
+
+        existingUserTv.setOnClickListener {
+            migrationOptionLayout.visibility = View.GONE
+            migrationInfoLayout.visibility = View.VISIBLE
+        }
+        nextTv.setOnClickListener {
+            val intent = Intent(this@WelcomeActivity, LoginActivityNew::class.java)
+            intent.putExtra("isFromLogin", true)
+            startActivity(intent)
+            finish()
+        }
+        newUserTv.setOnClickListener {
+            val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+            intent.putExtra("isFromLogin", true)
+            startActivity(intent)
+            finish()
+        }
+
     }
 
     private fun checkAllDataUpdated(): Boolean {

@@ -392,12 +392,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         barsysGuidTv.setOnClickListener { v: View? ->
-            val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
-            )
-            intent.putExtra("url", "https://thebarsys.com")
-            intent.putExtra("terms", "App Guide")
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, BarsysGuideActivity::class.java)
             startActivity(intent)
         }
 

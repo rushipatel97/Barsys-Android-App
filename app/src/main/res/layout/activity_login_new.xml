@@ -7,12 +7,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_marginBottom="-2dp"
-        android:background="@drawable/login_bg">
+        android:background="@drawable/login_with_email_bg">
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="530dp"
-            android:background="@drawable/login_top_bg" />
+            android:layout_height="390dp"
+            android:background="@drawable/dob_top_filter" />
 
         <RelativeLayout
             android:id="@+id/topLayout"
@@ -103,11 +103,10 @@
                         android:layout_height="50dp"
                         android:backgroundTint="@color/transparant"
                         android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center|start"
                         android:importantForAutofill="no"
                         android:inputType="textEmailAddress"
                         android:letterSpacing="0.01"
-                        android:gravity="center|start"
-                        android:hint="Enter Email"
                         android:paddingBottom="22dp"
                         android:textColor="@color/white"
                         android:textColorHint="@color/white"
@@ -127,9 +126,9 @@
                 android:id="@+id/headerTv2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_below="@+id/enterValueLayout"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="10dp"
-                android:layout_below="@+id/enterValueLayout"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:letterSpacing="0.02"
                 android:text="Password"
@@ -154,12 +153,11 @@
                         android:layout_height="50dp"
                         android:backgroundTint="@color/transparant"
                         android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center|start"
                         android:importantForAutofill="no"
                         android:inputType="textPassword"
                         android:letterSpacing="0.01"
                         android:maxLength="10"
-                        android:gravity="center|start"
-                        android:hint="Enter Password"
                         android:paddingBottom="22dp"
                         android:textColor="@color/white"
                         android:textColorHint="@color/white"
@@ -181,28 +179,46 @@
                 android:layout_height="50dp"
                 android:layout_below="@+id/enterValue2Layout"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginEnd="20dp"
+                android:layout_toStartOf="@+id/iOsLoginImageView"
                 android:background="@drawable/capsule_shape_round_corner"
                 android:clipToOutline="true"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
                 android:lineSpacingExtra="6sp"
                 android:text="Login"
-                android:layout_toStartOf="@+id/googleLoginImageView"
                 android:textColor="@color/white"
                 android:textSize="16sp" />
 
+            <RelativeLayout
+                android:id="@+id/iOsLoginImageView"
+                android:layout_width="47dp"
+                android:layout_height="47dp"
+                android:layout_below="@+id/enterValue2Layout"
+                android:layout_marginTop="33dp"
+                android:layout_marginEnd="20dp"
+                android:layout_toStartOf="@+id/googleLoginImageView"
+                android:background="@drawable/apple_logo_bg"
+                android:contentDescription="@string/app_name">
+
+                <ImageView
+                    android:layout_width="21dp"
+                    android:layout_height="24dp"
+                    android:layout_centerInParent="true"
+                    android:src="@drawable/apple_logo" />
+            </RelativeLayout>
+
             <ImageView
                 android:id="@+id/googleLoginImageView"
-                android:layout_alignParentEnd="true"
+                android:layout_width="47dp"
+                android:layout_height="47dp"
                 android:layout_below="@+id/enterValue2Layout"
-                android:layout_marginTop="25dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="33dp"
                 android:layout_marginEnd="20dp"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:src="@drawable/google"
-                android:contentDescription="@string/app_name" />
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/google" />
 
             <RelativeLayout
                 android:id="@+id/signupRelativeLayout"
@@ -214,7 +230,7 @@
                 android:layout_marginEnd="20dp">
 
                 <TextView
-                    android:id="@+id/need_account_tv"
+                    android:id="@+id/forgotPasswordTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
@@ -222,21 +238,21 @@
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="6sp"
-                    android:text="Didn’t have account ?"
+                    android:text="Forgot Password ?"
                     android:textColor="@color/text_color_dark_grey"
                     android:textSize="12sp"
                     android:translationY="-2.8sp" />
 
                 <TextView
-                    android:id="@+id/signUp_tv"
+                    android:id="@+id/retriveTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginTop="40dp"
-                    android:layout_toEndOf="@+id/need_account_tv"
+                    android:layout_toEndOf="@+id/forgotPasswordTv"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="6sp"
-                    android:text="Sign up"
+                    android:text="Retrive"
                     android:textColor="@color/text_color_dark_orange"
                     android:textSize="12sp"
                     android:translationY="-2.8sp" />

@@ -7,7 +7,7 @@ import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
 object ApiClient {
-   // private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
+    //private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
     private const val BASE_URL = "https://api.barsys.ai/api/"
 
     //private static final String BASE_URL = "http://100.25.0.153/public/api/"; Old Not to use
