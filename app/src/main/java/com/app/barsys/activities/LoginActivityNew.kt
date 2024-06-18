@@ -2,6 +2,7 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.util.Patterns
 import android.widget.ImageView
 import android.widget.RelativeLayout
@@ -52,8 +53,7 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
         backBtn.setOnClickListener { finish() }
 
         signupRelativeLayout.setOnClickListener {
-            val intent = Intent(this, DOBActivity::class.java)
-            intent.putExtra("isFromLogin", false)
+            val intent = Intent(this, ForgotPasswordActivity::class.java)
             startActivity(intent)
         }
 
@@ -87,15 +87,17 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
         }
 
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail()
-            .requestIdToken(clientId).requestServerAuthCode(clientId).requestEmail().build()
+            /*.requestIdToken(clientId).requestServerAuthCode(clientId).requestEmail()*/.build()
         mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(LoginApiCall, ignoreCase = true)) {
-            parseLoginSignup(jsonElement, true, "")
+            parseLoginSignup(jsonElement, true, "", true)
+            Log.e("getResposen", "success: " + jsonElement)
         } else if (tag.equals(GoogleApiCall, ignoreCase = true)) {
             parseLoginSignupGoogle(jsonElement)
+            Log.e("getResposen", "success: " + jsonElement)
         }
     }
 

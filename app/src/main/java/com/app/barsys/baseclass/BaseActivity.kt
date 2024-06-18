@@ -395,6 +395,19 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun verifyAndUpdatePhoneNumberOTP(
+        context: Context?, phoneNumber: String, otp: String, tag: String?
+    ) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call =
+            apiService.serviceCall(
+                "user/verifyandupdatephonenumberotp?phone_number=$phoneNumber&otp=$otp",
+                accessToken!!
+            )
+        callService(call, tag!!, context!!)
+    }
+
     open fun addUserInventoryBase(
         context: Context?, userInventoryBaseModel: UserInventoryBaseModel, tag: String?
     ) {
@@ -1046,6 +1059,18 @@ open class BaseActivity : AppCompatActivity() {
             accessToken
         )
         callService(call, tag!!, context!!)
+    }
+
+    fun forgotPassword(context: Context, emailAddress: String, tag: String) {
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.serviceCall("user/forgotpasswordemail?email=$emailAddress")
+        callService(call, tag, context)
+    }
+
+    fun forgotPasswordphone(context: Context, phoneNumber: String, tag: String) {
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.serviceCall("user/forgotpasswordphone?phone=$phoneNumber")
+        callService(call, tag, context)
     }
 
     open fun deleteStations(context: Context?, stationId: Int?, tag: String?) {
@@ -1732,14 +1757,16 @@ open class BaseActivity : AppCompatActivity() {
                     val username = getJsonString(user, "username")
                     val email = getJsonString(user, "email")
                     val phone_number = getJsonString(user, "phone_number")
+                    val is_phone_verify = getJsonInt(user, "is_phone_verify")
                     val dateOfBirth: Long = getJsonLong(user, "dateOfBirth")
                     val usertype = getJsonInt(user, "usertype")
                     val hasHardware = getJsonInt(user, "hasHardware")
+                    val isPreferenceQuestionDone = getJsonInt(user, "isPreferenceQuestionDone")
                     val magentoStoreUserId = getJsonInt(user, "magentoStoreUserId")
                     val userImage = getJsonString(user, "userDisplayImage")
 
                     setPrefInt(userId, id)
-                    setPrefString(userName, username)
+                    //setPrefString(userName, username)
                     setPrefString(emailAddress, email)
                     setPrefInt(userType, usertype)
                     setPrefInt(userHardware, hasHardware)
@@ -1747,36 +1774,53 @@ open class BaseActivity : AppCompatActivity() {
                     setPrefString(userDisplayImage, userImage)
                     setPrefString(phoneNumber, phone_number)
                     setPrefString(userEmail, email)
-                    updateDeviceToken(this, "accessTokenUpdate")
-                    if (phone_number.equals("", ignoreCase = true) || dateOfBirth == 0L) {
-                        if (dateOfBirth == 0L) {
-                            val intent = Intent(
-                                this, DOBActivity::class.java
-                            )
-                            intent.putExtra("isGoogleLogin", true)
-                            intent.putExtra("isFromLogin", true)
-                            intent.putExtra("getUser", getUser)
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                            startActivity(intent)
-                            finish()
-                        } else {
-                            val intent = Intent(
-                                this, LoginActivity::class.java
-                            )
-                            intent.putExtra("dateOfBirth", dateOfBirth)
-                            intent.putExtra("isGoogleLogin", true)
-                            intent.putExtra("isFromLogin", true)
-                            intent.putExtra("getUser", getUser)
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                            startActivity(intent)
-                            finish()
-                        }
-                    } else {
-                        val intent = Intent(this, HomeActivity::class.java)
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                        startActivity(intent)
-                        finish()
+                    //setPrefLong(userDob, dateOfBirth)
+                    // updateDeviceToken(this, "accessTokenUpdate")
+
+                    if (isPreferenceQuestionDone == 1) {
+                        Config.setPrefBoolean(Constants.preferenceOne, true)
+                        Config.setPrefBoolean(Constants.preferenceTwo, true)
                     }
+                    if (is_phone_verify == 0) {
+                        val intent = Intent(this, LoginActivity::class.java)
+                        intent.putExtra("isFromUserMigrationLogin", true)
+                        intent.putExtra("phone_number", phone_number)
+                        intent.putExtra("is_phone_verify", is_phone_verify)
+                        startActivity(intent)
+                    } else {
+                        showToast("User migration are already completed")
+                    }
+
+
+                    /* if (phone_number.equals("", ignoreCase = true) || dateOfBirth == 0L) {
+                         if (dateOfBirth == 0L) {
+                             val intent = Intent(
+                                 this, DOBActivity::class.java
+                             )
+                             intent.putExtra("isGoogleLogin", true)
+                             intent.putExtra("isFromLogin", true)
+                             intent.putExtra("getUser", getUser)
+                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                             startActivity(intent)
+                             finish()
+                         } else {
+                             val intent = Intent(
+                                 this, LoginActivity::class.java
+                             )
+                             intent.putExtra("dateOfBirth", dateOfBirth)
+                             intent.putExtra("isGoogleLogin", true)
+                             intent.putExtra("isFromLogin", true)
+                             intent.putExtra("getUser", getUser)
+                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                             startActivity(intent)
+                             finish()
+                         }
+                     } else {
+                         val intent = Intent(this, HomeActivity::class.java)
+                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                         startActivity(intent)
+                         finish()
+                     }*/
                 }
             }
         }
@@ -1785,7 +1829,8 @@ open class BaseActivity : AppCompatActivity() {
     open fun parseLoginSignup(
         jsonElement: JsonElement?,
         isFromLogin: Boolean,
-        phoneString: String
+        phoneString: String,
+        isFromUserMigrationLogin: Boolean = false
     ) {
         if (jsonElement != null) {
             val authenticationToken: String =
@@ -1807,31 +1852,48 @@ open class BaseActivity : AppCompatActivity() {
                     val hasHardware: Int = getJsonInt(user, "hasHardware")
                     val magentoStoreUserId: Int = getJsonInt(user, "magentoStoreUserId")
                     val phone_number = getJsonString(user, "phone_number")
+                    val is_phone_verify = getJsonInt(user, "is_phone_verify")
                     val dateOfBirth: Long = getJsonLong(user, "dateOfBirth")
                     val userImage = getJsonString(user, "userDisplayImage")
                     val isPreferenceQuestionDone = getJsonInt(user, "isPreferenceQuestionDone")
 
                     setPrefInt(userId, id)
-                    setPrefString(userName, username)
                     setPrefString(userDisplayImage, userImage)
                     setPrefString(phoneNumber, phone_number)
                     setPrefString(userEmail, email)
                     setPrefInt(userType, usertype)
                     setPrefInt(userHardware, hasHardware)
                     setPrefInt(usermagentoStoreUserId, magentoStoreUserId)
-                    setPrefLong(userDob, dateOfBirth)
                     val introScreen: Boolean = getPrefBoolean(introScreens)
                     updateDeviceToken(this, "accessTokenUpdate")
 
-                    if (isPreferenceQuestionDone == 1) {
-                        Config.setPrefBoolean(Constants.preferenceOne, true)
-                        Config.setPrefBoolean(Constants.preferenceTwo, true)
+                    if (!isFromUserMigrationLogin) {
+                        setPrefString(userName, username)
+                        setPrefLong(userDob, dateOfBirth)
+
+                        if (isPreferenceQuestionDone == 1) {
+                            Config.setPrefBoolean(Constants.preferenceOne, true)
+                            Config.setPrefBoolean(Constants.preferenceTwo, true)
+                        }
                     }
 
-                    if (isFromLogin) {
+                    if (isFromLogin && !isFromUserMigrationLogin) {
                         setPrefBoolean(codeVerified, false)
                         verifyphonenumber(this, phoneString, "verifyPhoneAcc", authenticationToken)
                         return
+                    } else {
+                        if (isFromUserMigrationLogin) {
+                            if (is_phone_verify == 0) {
+                                val intent = Intent(this, LoginActivity::class.java)
+                                intent.putExtra("isFromUserMigrationLogin", true)
+                                intent.putExtra("phone_number", phone_number)
+                                intent.putExtra("is_phone_verify", is_phone_verify)
+                                startActivity(intent)
+                            } else {
+                                showToast("User migration are already completed")
+                            }
+                            return
+                        }
                     }
 
                     /*if (*//*phone_number.equals("", ignoreCase = true) || *//*dateOfBirth == 0L) {

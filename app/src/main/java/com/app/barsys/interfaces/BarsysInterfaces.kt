@@ -35,12 +35,19 @@ interface BarsysInterfaces {
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
 
+    @GET
+    fun serviceCall(
+        @Url url: String,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
     @POST
     fun serviceCall(
         @Url url: String,
         @Body userModel: UserModelUpdate,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+
     @POST
     fun serviceCall(
         @Url url: String,
@@ -60,6 +67,7 @@ interface BarsysInterfaces {
         @Body objects: Any,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+
     @POST
     fun allPostServiceCall(
         @Url url: String,
@@ -99,6 +107,7 @@ interface BarsysInterfaces {
         @Body objects: Any,
         @Header("Accesstoken") header: String?
     ): Call<JsonElement>
+
     @PUT
     fun allPutServiceCall(
         @Url url: String,

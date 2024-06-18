@@ -41,6 +41,16 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name=".activities.ForgotPasswordView"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"/>
+        <activity
+            android:name=".activities.ForgotPasswordActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
             android:name=".activities.MyBarActivity"
             android:exported="false"
             android:screenOrientation="portrait"

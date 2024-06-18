@@ -46,6 +46,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
     private lateinit var downArrowIv: AppCompatImageView
     private lateinit var signupRelativeLayout: RelativeLayout
     private var isFromLogin = true
+    private var isFromUserMigrationLogin = false
     private var phoneString = ""
     private var userModel: UserModel? = null
     private lateinit var termsOfServiceCb: AppCompatCheckBox
@@ -57,6 +58,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         setContentView(R.layout.activity_login)
 
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
+        isFromUserMigrationLogin = intent.getBooleanExtra("isFromUserMigrationLogin", false)
 
         bottomLayout = findViewById(R.id.bottomLayout)
         nextTv = findViewById(R.id.nextTv)
@@ -82,6 +84,10 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         if (isFromLogin) {
             titleTextView.text = "Login"
             relativeLayoutSignup.visibility = View.GONE
+        } else if (isFromUserMigrationLogin) {
+            titleTextView.text = "PhoneNumber Verification"
+            relativeLayoutSignup.visibility = View.GONE
+            signupRelativeLayout.visibility = View.GONE
         } else {
             titleTextView.text = "Sign Up"
             relativeLayoutSignup.visibility = View.VISIBLE
@@ -120,7 +126,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             phoneString = phoneEditText.text.toString()
             if (phoneString.isNotEmpty()) {
                 if (isMobileNumber(phoneString)) {
-                    if (!isFromLogin) {
+                    if (!isFromLogin && !isFromUserMigrationLogin) {
                         if (!termsOfServiceCb.isChecked) {
                             Commons.showMessage(this, "Please select Terms of Service")
                             return@setOnClickListener
@@ -135,6 +141,14 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     phoneString = phoneString.replace("+", "%2B")
                     if (isFromLogin) {
                         loginApiCallv1(this, phoneString, "loginV1")
+                    } else if (isFromUserMigrationLogin) {
+                        var is_phone_verify = intent.getIntExtra("is_phone_verify", -1)
+
+                        if (is_phone_verify == 1) {
+                            showToast("Phone number already verify")
+                        } else {
+                            verifyphonenumberv1(this, phoneString, "verifyPhone")
+                        }
                     } else {
                         loginApiCallv1(this, phoneString, "loginV1")
                         // verifyphonenumberv1(this, phoneString, "verifyPhone")
@@ -265,6 +279,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             if (jsonElement!!.asBoolean) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java)
                 intent.putExtra("isFromLogin", isFromLogin)
+                intent.putExtra("isFromUserMigrationLogin", isFromUserMigrationLogin)
                 intent.putExtra("phoneNumber", phoneString)
                 startActivity(intent)
 

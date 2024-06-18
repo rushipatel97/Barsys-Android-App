@@ -49,6 +49,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private lateinit var titleLayout: LinearLayout
     private lateinit var tryAgainBtn: TextView
     private var isFromLogin: Boolean = false
+    private var isFromUserMigrationLogin: Boolean = false
     var countDownTimer: CountDownTimer? = null
     var smsBroadcastReceiver: MySMSBroadcastReceiver? = null
 
@@ -58,6 +59,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         setContentView(R.layout.activity_confirm_code)
 
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
+        isFromUserMigrationLogin = intent.getBooleanExtra("isFromUserMigrationLogin", false)
 
         val backImageView: ImageView = findViewById(R.id.back_btn)
         backImageView.setOnClickListener { finish() }
@@ -98,7 +100,17 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             val finalStr = editText1Str + editText2Str + editText3Str + editText4Str
             if (finalStr.length >= 4) {
                 val phoneNumber = intent.getStringExtra("phoneNumber")
-                verifyphonenumberOTP(this, phoneNumber!!, finalStr, "signupOtp")
+                if (isFromUserMigrationLogin) {
+                    verifyAndUpdatePhoneNumberOTP(
+                        this,
+                        phoneNumber!!,
+                        finalStr,
+                        "verifyAndUpdatePhoneNumberOTP"
+                    )
+                } else {
+                    verifyphonenumberOTP(this, phoneNumber!!, finalStr, "signupOtp")
+                }
+
             } else {
                 alterDialog.visibility = View.VISIBLE
                 bottomLayout.visibility = View.GONE
@@ -305,6 +317,12 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
             showToast("Mobile Number is registered")
+        } else if (tag.equals("verifyAndUpdatePhoneNumberOTP", ignoreCase = true)) {
+            val phoneNumber = intent.getStringExtra("phoneNumber")
+            Config.setPrefBoolean(Constants.codeVerified, true)
+            loginApiCallv1(this, phoneNumber!!, "loginV1")
+        } else if (tag.equals("loginV1", ignoreCase = true)) {
+            parseLoginSignup(jsonElement, false, "")
         }
     }
 

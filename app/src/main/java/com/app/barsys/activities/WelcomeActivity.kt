@@ -77,18 +77,21 @@ class WelcomeActivity : BaseActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                        val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                        showUserMigrationOption()
+
+                        /*val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
                         intent.putExtra("isFromLogin", true)
                         startActivity(intent)
-                        finish()
+                        finish()*/
                     }
 
                 } else {
-                    // showUserMigrationOption()
-                    val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
-                    intent.putExtra("isFromLogin", true)
-                    startActivity(intent)
-                    finish()
+                    showUserMigrationOption()
+
+                    /*  val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                      intent.putExtra("isFromLogin", true)
+                      startActivity(intent)
+                      finish()*/
                 }
             }
         }
@@ -106,7 +109,6 @@ class WelcomeActivity : BaseActivity() {
         }
         nextTv.setOnClickListener {
             val intent = Intent(this@WelcomeActivity, LoginActivityNew::class.java)
-            intent.putExtra("isFromLogin", true)
             startActivity(intent)
             finish()
         }
