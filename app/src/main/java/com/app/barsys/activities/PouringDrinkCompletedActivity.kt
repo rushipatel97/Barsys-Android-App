@@ -173,7 +173,21 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     sendBroadcast(broadcastIntent)
                 }
 
+            } else {
+                try {
+                    updateMake(
+                        recipeModel!!.id,
+                        0,
+                        false,
+                        ArrayList(),
+                        recipeModel!!.isFromCreate,
+                        1
+                    )
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             }
+
             finish()
         }
 

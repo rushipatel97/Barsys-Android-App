@@ -7,7 +7,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -63,12 +62,14 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             setCustomRecipeData()
             init()
             setLocalBroadCast()
+            statsEventApiCall(0, recipeModel.id, 2)
             return
         } else {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
             recipeModel.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                     ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            statsEventApiCall(recipeModel.id, 0, 2)
         }
 
         recipeModel = Config.getRecipe(this, recipeModel)

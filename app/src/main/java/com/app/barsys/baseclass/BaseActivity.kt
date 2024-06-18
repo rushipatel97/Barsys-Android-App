@@ -408,6 +408,34 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun forgotPasswordVerifyOtp(
+        context: Context,
+        isPhone: String,
+        otp: String,
+        fkUserId: Int,
+        tag: String
+    ) {
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call =
+            apiService.serviceCall("user/forgotpasswordverifyotp?is_phone=$isPhone&otp=$otp&fk_user_id=$fkUserId")
+        callService(call, tag, context)
+    }
+
+    open fun changePasswordByOtp(
+        context: Context,
+        fkUserId: Int,
+        isPhone: String,
+        token: String,
+        newPassword: String,
+        tag: String
+    ) {
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call =
+            apiService.serviceCall("user/changepasswordbyotp?fk_user_id=$fkUserId&new_password=$newPassword&token=$token&is_phone=$isPhone")
+        callService(call, tag, context)
+    }
+
+
     open fun addUserInventoryBase(
         context: Context?, userInventoryBaseModel: UserInventoryBaseModel, tag: String?
     ) {
@@ -628,6 +656,25 @@ open class BaseActivity : AppCompatActivity() {
                 0
             )
             statUserEventLike(this, statEventLike, StatUserEventLike)
+        } else if (whichEvent == 2) {
+            val statEventLike = StatEvent(
+                0,
+                fkRecipeId,
+                fkCustomRecipeId,
+                0,
+                publishedBy,
+                sessionId,
+                0,
+                0,
+                time,
+                0,
+                day,
+                month,
+                year,
+                isLike,
+                statEventIngredients
+            )
+            statUserEventView(this, statEventLike, StatUserEventView)
         } else if (whichEvent == 3) {
             val statEventLike = StatEvent(
                 0,
@@ -660,6 +707,14 @@ open class BaseActivity : AppCompatActivity() {
             "stat/user/event/like", statEventLike!!, accessToken!!
         )
         callService(call, tag!!, context!!)
+    }
+
+    open fun statUserEventView(context: Context, statEventLike: StatEvent, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call =
+            apiService.allPostServiceCall("stat/user/event/view", statEventLike, accessToken!!)
+        callService(call, tag, context)
     }
 
     open fun statUserEventMake(context: Context?, statEventLike: StatEvent?, tag: String?) {

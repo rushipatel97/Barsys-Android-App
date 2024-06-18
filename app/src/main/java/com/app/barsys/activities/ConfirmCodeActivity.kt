@@ -50,9 +50,10 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
     private lateinit var tryAgainBtn: TextView
     private var isFromLogin: Boolean = false
     private var isFromUserMigrationLogin: Boolean = false
+    private var isForgotPassword: Boolean = false
     var countDownTimer: CountDownTimer? = null
     var smsBroadcastReceiver: MySMSBroadcastReceiver? = null
-
+    var otp = ""
     var SMS_CODE_RETRIVE = 2002
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +61,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
 
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
         isFromUserMigrationLogin = intent.getBooleanExtra("isFromUserMigrationLogin", false)
+        isForgotPassword = intent.getBooleanExtra("isForgotPassword", false)
 
         val backImageView: ImageView = findViewById(R.id.back_btn)
         backImageView.setOnClickListener { finish() }
@@ -107,6 +109,19 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                         finalStr,
                         "verifyAndUpdatePhoneNumberOTP"
                     )
+                } else if (isForgotPassword) {
+                    otp = finalStr
+                    val isPhone = intent.getBooleanExtra("isPhone", false)
+                    val fkUserId = intent.getIntExtra("fkUserId", 0)
+                    val isPhoneStr = if (isPhone) "1" else "0"
+                    forgotPasswordVerifyOtp(
+                        this,
+                        isPhoneStr,
+                        finalStr,
+                        fkUserId,
+                        "forgotpasswordOtp"
+                    )
+
                 } else {
                     verifyphonenumberOTP(this, phoneNumber!!, finalStr, "signupOtp")
                 }
@@ -323,6 +338,20 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
             loginApiCallv1(this, phoneNumber!!, "loginV1")
         } else if (tag.equals("loginV1", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
+        } else if (tag.equals("forgotpasswordOtp", ignoreCase = true)) {
+            val token = Config.getJsonString(jsonElement!!.asJsonObject, "token")
+            val fkUserId = intent.getIntExtra("fkUserId", 0)
+            val isPhone = intent.getBooleanExtra("isPhone", false)
+
+            val intent = Intent(this, ChangePasswordActivity::class.java).apply {
+                putExtra("otp", otp)
+                putExtra("token", token)
+                putExtra("fkUserId", fkUserId)
+                putExtra("isPhone", isPhone)
+            }
+            startActivity(intent)
+            finish()
+
         }
     }
 

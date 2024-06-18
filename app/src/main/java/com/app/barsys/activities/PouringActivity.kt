@@ -126,10 +126,11 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()
                             ?.getAll(recipeModel!!.id) as ArrayList<CuratedMixersBaseModel>
                 }
+                statsEventApiCall(recipeId, 0, 3)
             } else {
                 recipeModel = Constants.setCustomRecipeData(this, recipeId)
+                statsEventApiCall(0, recipeId, 3)
             }
-
         } else {
             mixerItemList =
                 (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!

@@ -77,21 +77,21 @@ class WelcomeActivity : BaseActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                        showUserMigrationOption()
+                       // showUserMigrationOption()
 
-                        /*val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                        val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
                         intent.putExtra("isFromLogin", true)
                         startActivity(intent)
-                        finish()*/
+                        finish()
                     }
 
                 } else {
-                    showUserMigrationOption()
+                   // showUserMigrationOption()
 
-                    /*  val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                      val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
                       intent.putExtra("isFromLogin", true)
                       startActivity(intent)
-                      finish()*/
+                      finish()
                 }
             }
         }
