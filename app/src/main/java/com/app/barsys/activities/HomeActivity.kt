@@ -199,6 +199,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setTab(3)
                 getFirebaseResult()
             }
+            callSessionApi()
         }
 
         /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"

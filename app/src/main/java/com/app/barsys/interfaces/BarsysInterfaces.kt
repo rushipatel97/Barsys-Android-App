@@ -3,6 +3,9 @@ package com.app.barsys.interfaces
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.AddPreferenceQuestionsModel
+import com.app.barsys.models.PostShareModel
+import com.app.barsys.models.SearchModel
+import com.app.barsys.models.SessionModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
@@ -51,6 +54,13 @@ interface BarsysInterfaces {
     @POST
     fun serviceCall(
         @Url url: String,
+        @Body postShareModel: PostShareModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun serviceCall(
+        @Url url: String,
         @Body addPreferenceQuestionsModel: AddPreferenceQuestionsModel,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
@@ -71,7 +81,20 @@ interface BarsysInterfaces {
     @POST
     fun allPostServiceCall(
         @Url url: String,
+        @Body sessionModel: SessionModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
         @Body stationModel: StationModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body searchModel: SearchModel,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
 

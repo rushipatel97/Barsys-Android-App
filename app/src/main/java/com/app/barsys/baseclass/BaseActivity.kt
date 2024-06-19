@@ -49,7 +49,9 @@ import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.OryUserModel
 import com.app.barsys.models.PostRecipeModel
+import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
 import com.app.barsys.models.StatEvent
 import com.app.barsys.models.StatEventIngredients
@@ -652,8 +654,7 @@ open class BaseActivity : AppCompatActivity() {
                 month,
                 year,
                 isLike,
-                statEventIngredients,
-                0
+                statEventIngredients
             )
             statUserEventLike(this, statEventLike, StatUserEventLike)
         } else if (whichEvent == 2) {
@@ -672,7 +673,7 @@ open class BaseActivity : AppCompatActivity() {
                 month,
                 year,
                 isLike,
-                statEventIngredients
+                statEventIngredients, 0
             )
             statUserEventView(this, statEventLike, StatUserEventView)
         } else if (whichEvent == 3) {
@@ -708,6 +709,15 @@ open class BaseActivity : AppCompatActivity() {
         )
         callService(call, tag!!, context!!)
     }
+
+    open fun postShare(context: Context, postShareModel: PostShareModel, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.serviceCall("postshare", postShareModel, accessToken!!)
+        callService(call, tag, context)
+    }
+
 
     open fun statUserEventView(context: Context, statEventLike: StatEvent, tag: String) {
         val accessToken = getPrefString(authToken)
@@ -968,7 +978,8 @@ open class BaseActivity : AppCompatActivity() {
         isBase: Boolean,
         ids: java.util.ArrayList<Int>,
         isFromCreate: Int,
-        completeProcess: Int
+        completeProcess: Int,
+        statEventIngredients: ArrayList<StatEventIngredients>
     ) {
         val sessionId: Int = getPrefInt(userSessionId)
         val calendar = Calendar.getInstance()
@@ -976,7 +987,7 @@ open class BaseActivity : AppCompatActivity() {
         val month = calendar[Calendar.MONTH] + 1
         val year = calendar[Calendar.YEAR]
         val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
-        var statEventIngredients: java.util.ArrayList<StatEventIngredients> = ArrayList()
+        //var statEventIngredients: java.util.ArrayList<StatEventIngredients> = ArrayList()
         var publishedBy = 0
         var isLike: Int = 0
         if (fkRecipeId != 0) {
@@ -992,7 +1003,7 @@ open class BaseActivity : AppCompatActivity() {
                 AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                     ?.getAll(fkRecipeId) as ArrayList<CuratedIngredientsGarnishModel>
             isLike = recipeModel.likedByYou
-            statEventIngredients = getIngredients(recipeModel)
+            //statEventIngredients = getIngredients(recipeModel)
             publishedBy = AppDatabase.getDatabase(this)?.recipeDao()?.getPublishedBy(fkRecipeId)!!
         }
         for (i in statEventIngredients.indices) {
@@ -1085,7 +1096,28 @@ open class BaseActivity : AppCompatActivity() {
                 }
             }
     }
+    fun addSearchEvent(searchTerm: String) {
+        val sessionId = getPrefInt(userSessionId)
 
+        val calendar = Calendar.getInstance()
+        val day = calendar.get(Calendar.DATE)
+        val month = calendar.get(Calendar.MONTH) + 1
+        val year = calendar.get(Calendar.YEAR)
+        val time = calendar.timeInMillis / 1000
+
+        val searchModel = SearchModel(0, searchTerm, sessionId, time, day, month, year)
+        addSearchEvent(this, searchModel, StatSearchEvent)
+    }
+    fun callSessionApi() {
+        val date = System.currentTimeMillis() / 1000
+        val sessionModel = SessionModel(0, "None", "None", date, 0, getPrefInt(userId))
+        addSession(this, sessionModel, Session)
+
+      /*  val isTermAcceptedB = AppPreferences.instance.pref!!.getBoolean("IsTermAccepted", false)
+        if (!isTermAcceptedB) {
+            istermaccepted(this, IsTermAccepted)
+        }*/
+    }
     fun sendLinkFormixsList(uri: Uri, context: Context) {
         val intent = Intent(android.content.Intent.ACTION_SEND)
         val shareBody =
@@ -1155,6 +1187,21 @@ open class BaseActivity : AppCompatActivity() {
             apiService.allPutServiceCall("stat/user/event/make/$id", statEventLike, accessToken)
         callService(call, tag, context)
     }
+
+    open fun addSearchEvent(context: Context, statEventLike: SearchModel, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call =
+            apiService.allPostServiceCall("stat/user/event/search", statEventLike, accessToken!!)
+        callService(call, tag, context)
+    }
+    open fun addSession(context: Context, sessionModel: SessionModel, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allPostServiceCall("stat/user/app/session/information", sessionModel, accessToken!!)
+        callService(call, tag, context)
+    }
+
 
     open fun getMixologistDrinks(context: Context?, id: Int, tag: String?) {
         val accessToken = getPrefString(authToken)

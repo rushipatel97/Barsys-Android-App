@@ -20,10 +20,12 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
+import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LikeUnlikeModel
+import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
@@ -32,9 +34,14 @@ import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.PostShareApiCall
+import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
@@ -229,6 +236,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     recipeModel.description, recipeModel.image, this
                 )
             }
+
+            val fkUserId: Int = getPrefInt(userId)
+            val postShareModel = PostShareModel(fkUserId, recipeModel.id, "2")
+            postShare(this, postShareModel, PostShareApiCall)
         }
 
         likeImg.setOnClickListener {

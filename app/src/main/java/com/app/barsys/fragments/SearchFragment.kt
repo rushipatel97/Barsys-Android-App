@@ -17,6 +17,7 @@ import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.adapter.AddLiquorMixerAdapter
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.RecipeAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -93,6 +94,10 @@ class SearchFragment : Fragment() {
                 }
                 filterRecipes.clear()
                 recipes.clear()
+
+                if (p0.toString().trim().isNotEmpty()) {
+                    (requireActivity() as BaseActivity).addSearchEvent(p0.toString().trim())
+                }
                 resetData()
                 searchFilter(which, p0.toString(), 0)
             }

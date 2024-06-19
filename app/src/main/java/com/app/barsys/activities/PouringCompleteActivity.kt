@@ -11,6 +11,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.utils.Constants
 
 class PouringCompleteActivity : BaseActivity() {
@@ -58,6 +59,7 @@ class PouringCompleteActivity : BaseActivity() {
         nextTv = findViewById(R.id.next_tv)
         skipTv = findViewById(R.id.skip_tv)
         val cocktailsName: TextView = findViewById(R.id.cocktails_name_tv)
+        val statEventIngredients: ArrayList<StatEventIngredients>? = intent.getParcelableArrayListExtra("statEventIngredients")
 
         cocktailsName.text = recipeModel!!.name
 
@@ -80,6 +82,7 @@ class PouringCompleteActivity : BaseActivity() {
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
             intent.putExtra("recipeId", recipeModel!!.id)
+            intent.putExtra("statEventIngredients",statEventIngredients)
             if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
@@ -91,6 +94,7 @@ class PouringCompleteActivity : BaseActivity() {
         skipTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             intent.putExtra("recipeId", recipeModel!!.id)
+            intent.putExtra("statEventIngredients",statEventIngredients)
             if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)

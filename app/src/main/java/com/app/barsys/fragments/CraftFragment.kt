@@ -77,7 +77,7 @@ class CraftFragment : Fragment() {
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
-            startActivity(intent)
+            requireActivity().startActivityForResult(intent,Constants.MoreOptionRequestCode)
         }
         userImg.setOnClickListener {
             if (activity is HomeActivity) {

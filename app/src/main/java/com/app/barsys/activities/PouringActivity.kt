@@ -21,24 +21,31 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.isSendMessage
 import com.app.barsys.application.BarsysApplication.Companion.message
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StatEvent
+import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 
-class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
+class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, ConnectionListener {
 
     private lateinit var closeImg: ImageView
     private lateinit var nowCraftTv: TextView
@@ -66,6 +73,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
     private var countDownTimer: CountDownTimer? = null
     private var isFromMakeAgain: Boolean = false
     private var isFromBarsys360: Boolean = false
+    private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
@@ -300,7 +308,8 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                 basesMixers.get(pos - 1),
                                 sendIds,
                                 recipeModel!!.isFromCreate,
-                                0
+                                0,
+                                statEventIngredients
                             )
                         }
                     } else {
@@ -311,7 +320,8 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                 basesMixers.get(pos - 1),
                                 sendIds,
                                 recipeModel!!.isFromCreate,
-                                0
+                                0,
+                                statEventIngredients
                             )
                         }
                     }
@@ -344,6 +354,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 if (isAdditionalIngredient) {
                     val intent = Intent(this, PouringCompleteActivity::class.java)
                     intent.putExtra("recipeId", recipeModel!!.id)
+                    intent.putExtra("statEventIngredients",statEventIngredients)
                     if (recipeModel!!.id == 0) {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
@@ -353,6 +364,7 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 } else {
                     val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
                     intent.putExtra("recipeId", recipeModel!!.id)
+                    intent.putExtra("statEventIngredients",statEventIngredients)
                     if (recipeModel!!.id == 0) {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
@@ -633,6 +645,20 @@ class PouringActivity : BaseActivity(), ProgressListener, ConnectionListener {
         } catch (e: IllegalArgumentException) {
             runOnUiThread {
                 Toast.makeText(activity, "" + e.message, Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.StatUserEventMake, true)) {
+            if (jsonElement is JsonObject) {
+                BarsysApplication.makeId = Config.getJsonInt(jsonElement as JsonObject, "id")
+                var statEvent = StatEvent.getStatEventModel(jsonElement)
+                statEventIngredients.clear()
+                if (statEvent != null && !statEvent.stat_user_event_make_ingredient.isNullOrEmpty()) {
+                    statEventIngredients = statEvent.stat_user_event_make_ingredient
+                }
+
             }
         }
     }

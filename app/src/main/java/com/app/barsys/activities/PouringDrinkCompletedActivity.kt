@@ -13,6 +13,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -94,6 +95,8 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         val item_name_tv: TextView = findViewById(R.id.item_name_tv)
         val info_tv: TextView = findViewById(R.id.info_tv)
         val doneTv: TextView = findViewById(R.id.done_tv)
+        val statEventIngredients: ArrayList<StatEventIngredients>? =
+            intent.getParcelableArrayListExtra("statEventIngredients")
 
         cocktailsName.text = recipeModel!!.name
 
@@ -181,7 +184,8 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                         false,
                         ArrayList(),
                         recipeModel!!.isFromCreate,
-                        1
+                        1,
+                        statEventIngredients!!
                     )
                 } catch (e: Exception) {
                     e.printStackTrace()

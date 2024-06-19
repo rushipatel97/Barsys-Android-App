@@ -1,5 +1,11 @@
 package com.app.barsys.models;
 
+import static com.app.barsys.models.StatEventIngredients.getAllStateEventIngredients;
+
+import com.app.barsys.utils.Config;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
+
 import java.util.ArrayList;
 
 public class StatEvent {
@@ -90,5 +96,21 @@ public class StatEvent {
         this.isCreateScreenRecipe = isCreateScreenRecipe;
         this.fkCuratedRecipeDisp = fkCuratedRecipeDisp;
         this.stat_user_event_make_ingredient = stat_user_event_make_ingredient;
+    }
+
+    public StatEvent() {
+
+    }
+
+    public static StatEvent getStatEventModel(JsonObject jsonObject) {
+        StatEvent recipeModel = new StatEvent();
+        recipeModel.decodeJson(jsonObject);
+        return recipeModel;
+    }
+    public void decodeJson(JsonObject jsonObject) {
+        JsonArray curated_recipe_ingredient_base = Config.Companion.getJsonArray(jsonObject, "stat_user_event_make_ingredient");
+        if (curated_recipe_ingredient_base != null) {
+            stat_user_event_make_ingredient = getAllStateEventIngredients(curated_recipe_ingredient_base);
+        }
     }
 }
