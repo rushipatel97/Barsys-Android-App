@@ -3,12 +3,15 @@ package com.app.barsys.interfaces
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.AddPreferenceQuestionsModel
+import com.app.barsys.models.IngredientViewListModel
+import com.app.barsys.models.PostCountListModel
 import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
+import com.app.barsys.models.ViewListModel
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
 import retrofit2.Call
@@ -81,6 +84,27 @@ interface BarsysInterfaces {
     @POST
     fun allPostServiceCall(
         @Url url: String,
+        @Body postCountListModel: PostCountListModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body viewListModel: ViewListModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
+        @Body ingredientViewListModel: IngredientViewListModel,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun allPostServiceCall(
+        @Url url: String,
         @Body sessionModel: SessionModel,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
@@ -91,6 +115,7 @@ interface BarsysInterfaces {
         @Body stationModel: StationModel,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+
     @POST
     fun allPostServiceCall(
         @Url url: String,

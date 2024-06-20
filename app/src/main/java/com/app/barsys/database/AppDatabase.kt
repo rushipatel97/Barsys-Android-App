@@ -13,6 +13,7 @@ import com.app.barsys.dao.FavRecipeDao
 import com.app.barsys.dao.GarnishDao
 import com.app.barsys.dao.GlassDao
 import com.app.barsys.dao.IceDao
+import com.app.barsys.dao.IngredientCountDao
 import com.app.barsys.dao.IngredientsBrandDao
 import com.app.barsys.dao.IngredientsDao
 import com.app.barsys.dao.InterCuratedBaseDao
@@ -21,6 +22,8 @@ import com.app.barsys.dao.MixersDao
 import com.app.barsys.dao.MixologistsDao
 import com.app.barsys.dao.PlayListRecipeDao
 import com.app.barsys.dao.PlaylistDao
+import com.app.barsys.dao.PostCountDao
+import com.app.barsys.dao.RecipeCountDao
 import com.app.barsys.dao.RecipeDao
 import com.app.barsys.dao.SearchMappingDao
 import com.app.barsys.dao.StationDao
@@ -38,9 +41,12 @@ import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.models.IngredientCountModel
 import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
+import com.app.barsys.models.PostCountModel
+import com.app.barsys.models.RecipeCountModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
@@ -58,7 +64,8 @@ import kotlin.concurrent.Volatile
         InterCuratedMixerMapping::class, InterCuratedBaseMapping::class, UserInventoryMixerModel::class,
         UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
         UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
-        UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class],
+        UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class,
+        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class],
     version = 1
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -78,6 +85,9 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun ingredientsDao(): IngredientsDao?
 
     abstract fun iceDao(): IceDao?
+    abstract fun recipeCountDao(): RecipeCountDao?
+    abstract fun ingredientCountDao(): IngredientCountDao?
+    abstract fun postCountDao(): PostCountDao?
 
     abstract fun glassDao(): GlassDao?
     abstract fun mixersDao(): MixersDao?

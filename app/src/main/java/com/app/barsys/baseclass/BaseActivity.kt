@@ -34,6 +34,7 @@ import com.app.barsys.bluetooth.AvailableMachinesDialog
 import com.app.barsys.bluetooth.BLservice
 import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.AppDatabase.Companion.getDatabase
 import com.app.barsys.database.UserFavoritesModel
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
@@ -45,11 +46,16 @@ import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.IngredientCountModel.CREATOR.getIngredientList
+import com.app.barsys.models.IngredientViewListModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.OryUserModel
+import com.app.barsys.models.PostCountListModel
+import com.app.barsys.models.PostCountModel.CREATOR.getPostCountList
 import com.app.barsys.models.PostRecipeModel
 import com.app.barsys.models.PostShareModel
+import com.app.barsys.models.RecipeCountModel.CREATOR.getRecipeList
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
@@ -58,6 +64,7 @@ import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
+import com.app.barsys.models.ViewListModel
 import com.app.barsys.otamodule.data.OTAUploadCode
 import com.app.barsys.rest.ApiClient
 import com.app.barsys.services.BluetoothService
@@ -65,7 +72,6 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons.Companion.showMessage
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.getJsonBoolean
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
 import com.app.barsys.utils.Config.Companion.getJsonObject
@@ -184,6 +190,9 @@ import java.util.Locale
 open class BaseActivity : AppCompatActivity() {
     companion object {
         var activity: Activity? = null
+        var isCountRecipeApiCall = true
+        var isCountIngredientApiCall = true
+        var isCountPostApiCall = true
     }
 
     private val BLUETOOTH_PERMISSIONS_S = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -891,6 +900,18 @@ open class BaseActivity : AppCompatActivity() {
         // Return null if file not found or unsupported URI
         return null
     }
+    fun getRecipeModels(context: Context, fkPlayList: Int, limit: Int): List<RecipeModel> {
+        if (fkPlayList == 4 || fkPlayList == 5 || fkPlayList == 6 || fkPlayList == 7) {
+            val integers: List<Int>
+            integers = if (limit == 0) {
+                AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllIds(fkPlayList)
+            } else {
+                AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllRecipes(fkPlayList)
+            }
+            return AppDatabase.getDatabase(context)!!.recipeDao()!!.getAllById(integers)
+        }
+        return emptyList()
+    }
 
     private fun getPathFromUri(context: Context, uri: Uri): String? {
         var filePath: String? = null
@@ -1096,6 +1117,7 @@ open class BaseActivity : AppCompatActivity() {
                 }
             }
     }
+
     fun addSearchEvent(searchTerm: String) {
         val sessionId = getPrefInt(userSessionId)
 
@@ -1108,16 +1130,18 @@ open class BaseActivity : AppCompatActivity() {
         val searchModel = SearchModel(0, searchTerm, sessionId, time, day, month, year)
         addSearchEvent(this, searchModel, StatSearchEvent)
     }
+
     fun callSessionApi() {
         val date = System.currentTimeMillis() / 1000
         val sessionModel = SessionModel(0, "None", "None", date, 0, getPrefInt(userId))
         addSession(this, sessionModel, Session)
 
-      /*  val isTermAcceptedB = AppPreferences.instance.pref!!.getBoolean("IsTermAccepted", false)
-        if (!isTermAcceptedB) {
-            istermaccepted(this, IsTermAccepted)
-        }*/
+        /*  val isTermAcceptedB = AppPreferences.instance.pref!!.getBoolean("IsTermAccepted", false)
+          if (!isTermAcceptedB) {
+              istermaccepted(this, IsTermAccepted)
+          }*/
     }
+
     fun sendLinkFormixsList(uri: Uri, context: Context) {
         val intent = Intent(android.content.Intent.ACTION_SEND)
         val shareBody =
@@ -1195,10 +1219,45 @@ open class BaseActivity : AppCompatActivity() {
             apiService.allPostServiceCall("stat/user/event/search", statEventLike, accessToken!!)
         callService(call, tag, context)
     }
+
     open fun addSession(context: Context, sessionModel: SessionModel, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val call = apiService.allPostServiceCall("stat/user/app/session/information", sessionModel, accessToken!!)
+        val call = apiService.allPostServiceCall(
+            "stat/user/app/session/information",
+            sessionModel,
+            accessToken!!
+        )
+        callService(call, tag, context)
+    }
+
+    open fun viewListForRecipe(context: Context, viewListModel: ViewListModel, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call =
+            apiService.allPostServiceCall("stat/user/event/viewlist", viewListModel, accessToken!!)
+        callService(call, tag, context)
+    }
+
+    open fun ingredientViewList(
+        context: Context,
+        viewListModel: IngredientViewListModel,
+        tag: String
+    ) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allPostServiceCall(
+            "stat/user/ingredientevent/viewlist",
+            viewListModel,
+            accessToken!!
+        )
+        callService(call, tag, context)
+    }
+
+    open fun postViewList(context: Context, postCountListModel: PostCountListModel, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allPostServiceCall("postview", postCountListModel, accessToken!!)
         callService(call, tag, context)
     }
 
@@ -1290,6 +1349,63 @@ open class BaseActivity : AppCompatActivity() {
                         if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
                             return
                         }
+                        if (tag.equals(ViewListForRecipe, ignoreCase = true)) {
+                            isCountRecipeApiCall = true
+                            val recipeCountModels = getRecipeList(response.body()!!)
+                            // Delete only data which is uploaded.
+                            recipeCountModels?.let {
+                                if (it.isNotEmpty()) {
+                                    for (recipeCountModel in it) {
+                                        AppDatabase.getDatabase(context)!!.recipeCountDao()!!.deleteForId(recipeCountModel.fkRecipeDisp)
+                                    }
+                                }
+                            }
+                        } else if (tag.equals(IngredientViewList, ignoreCase = true)) {
+                            isCountIngredientApiCall = true
+                            val ingredientCountModelList = getIngredientList(response.body()!!)
+                            // Delete only data which is uploaded.
+                            ingredientCountModelList?.let {
+                                if (it.isNotEmpty()) {
+                                    for (ingredientCountModel in it) {
+                                        when {
+                                            ingredientCountModel.fkIngredientBase != 0 -> {
+                                                val ingredientCountModelBase = AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getBase(ingredientCountModel.fkIngredientBase)
+                                                ingredientCountModelBase?.let {
+                                                    AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.delete(it)
+                                                }
+                                            }
+                                            ingredientCountModel.fkIngredientGarnish != 0 -> {
+                                                val ingredientCountModelGarnish = AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getGarnish(ingredientCountModel.fkIngredientGarnish)
+                                                ingredientCountModelGarnish?.let {
+                                                    AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.delete(it)
+                                                }
+                                            }
+                                            ingredientCountModel.fkIngredientMixer != 0 -> {
+                                                val ingredientCountModelMixer = AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getMixer(ingredientCountModel.fkIngredientMixer)
+                                                ingredientCountModelMixer?.let {
+                                                    AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.delete(it)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        } else if (tag.equals(PostViewList, ignoreCase = true)) {
+                            isCountPostApiCall = true
+                            val postCountModelList = getPostCountList(response.body()!!)
+                            // Delete only data which is uploaded.
+                            postCountModelList?.let {
+                                if (it.isNotEmpty()) {
+                                    for (postCountModel in it) {
+                                        val postCountModelToDelete = AppDatabase.getDatabase(context)!!.postCountDao()!!.getPost(postCountModel.fk_post_id, postCountModel.post_type!!.toInt())
+                                        postCountModelToDelete?.let {
+                                            AppDatabase.getDatabase(context)!!.postCountDao()!!.delete(it)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
 
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)

@@ -1,0 +1,34 @@
+package com.app.barsys.dao
+
+import androidx.room.*
+import com.app.barsys.models.RecipeCountModel
+
+@Dao
+interface RecipeCountDao {
+    @Query("SELECT * FROM recipeCountModel")
+    fun getAll(): List<RecipeCountModel>
+
+    @Query("SELECT * FROM recipeCountModel WHERE fkRecipeDisp == :id")
+    fun get(id: Int): RecipeCountModel
+
+    @Query("SELECT * FROM recipeCountModel ORDER BY id DESC LIMIT 3")
+    fun getAllLimit(): List<RecipeCountModel>
+
+    @Insert
+    fun insert(recipeCount: RecipeCountModel)
+
+    @Insert
+    fun insertAll(recipeCount: List<RecipeCountModel>)
+
+    @Query("DELETE FROM recipeCountModel")
+    fun deleteAll()
+
+    @Delete
+    fun delete(recipeCount: RecipeCountModel)
+
+    @Query("DELETE FROM recipeCountModel WHERE fkRecipeDisp == :id")
+    fun deleteForId(id: Int)
+
+    @Update
+    fun update(recipeCount: RecipeCountModel)
+}
