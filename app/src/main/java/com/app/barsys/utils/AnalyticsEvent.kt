@@ -23,6 +23,7 @@ import com.app.barsys.models.PostCountListModel
 import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.RecipeCountModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.models.ViewListModel
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants.IngredientViewList
@@ -249,6 +250,50 @@ class AnalyticsEvent {
                             if (!displayItemList.contains(id)) {
                                 displayItemList.add(id)
                                 setRecipeCountIntoDataBase(context, id)
+                                Log.e("viewCount", "name: $name")
+                            }
+                            if (dy > 0 && lastDy[0] <= 0) {
+                                displayItemList.clear()
+                            } else if (dy < 0 && lastDy[0] >= 0) {
+                                displayItemList.clear()
+                            }
+
+                            lastDy[0] = dy
+                        }
+                    }
+                }
+            }
+        })
+    }
+
+    fun setCustomRecipeCountFromVerticalRecyclerView(
+        recyclerView: RecyclerView,
+        context: Context,
+        recipeModels: List<UserRecipeModel>,
+        layoutManager: LinearLayoutManager
+    ) {
+        val lastDisplayedItemPosition =
+            intArrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
+        val displayItemList = ArrayList<Int>()
+        val lastDy = intArrayOf(0)
+
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+                val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+
+                if (firstVisibleItemPosition != RecyclerView.NO_POSITION && lastVisibleItemPosition != RecyclerView.NO_POSITION) {
+                    for (currentDisplayedItemPosition in firstVisibleItemPosition..lastVisibleItemPosition) {
+                        if (currentDisplayedItemPosition != lastDisplayedItemPosition[0]) {
+                            var name = ""
+                            lastDisplayedItemPosition[0] = currentDisplayedItemPosition
+                            name = recipeModels[currentDisplayedItemPosition].name
+                            val id = recipeModels[currentDisplayedItemPosition].id
+
+                            if (!displayItemList.contains(id)) {
+                                displayItemList.add(id)
+                                setRecipeCountIntoDataBase(context, id, true)
                                 Log.e("viewCount", "name: $name")
                             }
                             if (dy > 0 && lastDy[0] <= 0) {
@@ -569,15 +614,28 @@ class AnalyticsEvent {
         })
     }
 
-    fun setRecipeCountIntoDataBase(context: Context, id: Int) {
-        var recipeCountModel = AppDatabase.getDatabase(context)!!.recipeCountDao()!!.get(id)
+    fun setRecipeCountIntoDataBase(context: Context, id: Int, isCustom: Boolean = false) {
+
+        var recipeCountModel: RecipeCountModel
+
+        if (isCustom) {
+            recipeCountModel = AppDatabase.getDatabase(context)!!.recipeCountDao()!!.getCustom(id)
+        } else {
+            recipeCountModel = AppDatabase.getDatabase(context)!!.recipeCountDao()!!.get(id)
+        }
+
         if (recipeCountModel != null) {
             recipeCountModel.count = recipeCountModel.count + 1
             Log.e("viewCount", "update: ${recipeCountModel.count}")
             AppDatabase.getDatabase(context)!!.recipeCountDao()!!.update(recipeCountModel)
         } else {
             val fkUserId = getPrefInt(userId)  // Assuming getPrefInt is a function to get userId
-            recipeCountModel = RecipeCountModel(id, fkUserId, 1)
+            if (isCustom) {
+                recipeCountModel = RecipeCountModel(0, fkUserId, 1, id)
+            } else {
+                recipeCountModel = RecipeCountModel(id, fkUserId, 1)
+            }
+
             Log.e("viewCount", "insert: 1")
             AppDatabase.getDatabase(context)!!.recipeCountDao()!!.insert(recipeCountModel)
         }

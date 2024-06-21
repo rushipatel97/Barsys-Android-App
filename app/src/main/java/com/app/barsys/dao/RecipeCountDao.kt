@@ -10,6 +10,8 @@ interface RecipeCountDao {
 
     @Query("SELECT * FROM recipeCountModel WHERE fkRecipeDisp == :id")
     fun get(id: Int): RecipeCountModel
+    @Query("SELECT * FROM recipeCountModel WHERE fkCustomRecipeDisp == :id")
+    fun getCustom(id: Int): RecipeCountModel
 
     @Query("SELECT * FROM recipeCountModel ORDER BY id DESC LIMIT 3")
     fun getAllLimit(): List<RecipeCountModel>

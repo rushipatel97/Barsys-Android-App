@@ -31,6 +31,13 @@ data class RecipeCountModel(
         this.fkCustomRecipeDisp = 0
     }
 
+    constructor(fkRecipeDisp: Int, fkUserId: Int, count: Int, fkCustomRecipeDisp: Int) : this() {
+        this.fkRecipeDisp = fkRecipeDisp
+        this.fkUserId = fkUserId
+        this.count = count
+        this.fkCustomRecipeDisp=fkCustomRecipeDisp
+    }
+
     private constructor(parcel: Parcel) : this(
         id = parcel.readInt(),
         fkRecipeDisp = parcel.readInt(),

@@ -27,6 +27,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MyProgressDialog
@@ -51,7 +52,7 @@ class CraftFragment : Fragment() {
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
     public var isCraftScreenVisible = false
-    var recipeModels: List<RecipeModel?> = ArrayList()
+    var recipeModels: List<RecipeModel> = ArrayList()
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -482,6 +483,13 @@ class CraftFragment : Fragment() {
             val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
             readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
             readyToPourRv.setAdapter(stationReadyAdapter)
+
+            AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                readyToPourRv,
+                requireContext(),
+                Config.getRecipes(requireContext(), recipeModels),
+                readyToPourRv.layoutManager as LinearLayoutManager
+            )
         } else {
             placeHolderLayout.visibility = View.VISIBLE
             readyToPourRv.visibility = View.GONE

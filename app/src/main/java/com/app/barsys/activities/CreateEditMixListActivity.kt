@@ -27,6 +27,7 @@ import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
@@ -236,6 +237,13 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         mixListRecipeRv.layoutManager = layoutManager
         mixListRecipeRv.adapter = readyAdapter
         mixListRecipeRv.onFlingListener = null
+
+        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+            mixListRecipeRv,
+            this,
+            recipeModelsList,
+            mixListRecipeRv.layoutManager as LinearLayoutManager
+        )
     }
 
     private fun init() {

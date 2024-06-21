@@ -17,6 +17,7 @@ import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
@@ -88,6 +89,12 @@ class MixListDetailsActivity : BaseActivity() {
         mixListDetailsRv.layoutManager = layoutManager
         mixListDetailsRv.adapter = readyAdapter
         mixListDetailsRv.onFlingListener = null
+        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+            mixListDetailsRv,
+            this,
+            Config.getRecipes(this, recipeModels),
+            mixListDetailsRv.layoutManager as LinearLayoutManager
+        )
     }
 
     private fun setCustomRecipeData(recipeId: Int): RecipeModel {

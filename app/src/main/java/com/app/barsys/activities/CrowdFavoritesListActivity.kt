@@ -14,6 +14,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.MoreOptionCustomDialog
 
@@ -36,10 +37,16 @@ class CrowdFavoritesListActivity : BaseActivity() {
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
         val readyAdapter =
-            CrowdFavoriteAdapter(Config.getRecipes(this, crwodFav), this,false)
+            CrowdFavoriteAdapter(Config.getRecipes(this, crwodFav), this, false)
         crowdFavoriteListRv.layoutManager = layoutManager
         crowdFavoriteListRv.adapter = readyAdapter
         crowdFavoriteListRv.onFlingListener = null
+        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+            crowdFavoriteListRv,
+            this,
+            Config.getRecipes(this, crwodFav),
+            crowdFavoriteListRv.layoutManager as LinearLayoutManager
+        )
     }
 
     private fun init() {
@@ -52,6 +59,7 @@ class CrowdFavoritesListActivity : BaseActivity() {
             customDialog.show()
         }
     }
+
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)

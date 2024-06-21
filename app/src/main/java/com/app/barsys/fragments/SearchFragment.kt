@@ -22,6 +22,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 
 class SearchFragment : Fragment() {
@@ -181,6 +182,13 @@ class SearchFragment : Fragment() {
                 recyclerView.layoutManager = LinearLayoutManager(requireActivity())
                 recyclerView.adapter = readyAdapter
                 recyclerView.onFlingListener = null
+
+                AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                    recyclerView,
+                    requireContext(),
+                    filterRecipes,
+                    recyclerView.layoutManager as LinearLayoutManager
+                )
             }
 
             2 -> {

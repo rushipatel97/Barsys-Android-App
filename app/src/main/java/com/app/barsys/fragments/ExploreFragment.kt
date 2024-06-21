@@ -39,6 +39,7 @@ import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -336,6 +337,13 @@ class ExploreFragment : Fragment() {
             val intent = Intent(requireActivity(), CrowdFavoritesListActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
+        AnalyticsEvent().setRecipeCountFromRecyclerGridView(
+            recyclerViewTwo,
+            requireActivity(),
+            Config.getRecipes(requireActivity(), crwodFav),
+            recyclerViewTwo.layoutManager as LinearLayoutManager
+        )
+
     }
 
     private fun setBlogPostLayout() {

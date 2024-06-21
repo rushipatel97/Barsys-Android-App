@@ -10,7 +10,10 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CocktailMixologistAdapter
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Config
 
 class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fragment() {
     private lateinit var cocktailMixologistRv: RecyclerView
@@ -28,12 +31,20 @@ class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fr
         cocktailMixologistRv = view.findViewById(R.id.cocktailMixologistRv)
     }
 
-    fun setAdapter(recipeModels : ArrayList<UserRecipeModel>) {
+    fun setAdapter(recipeModels: ArrayList<UserRecipeModel>) {
 
         val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext())
-        val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        val layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailMixologistRv.layoutManager = layoutManager
         cocktailMixologistRv.adapter = readyAdapter
         cocktailMixologistRv.onFlingListener = null
+
+        AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+            cocktailMixologistRv,
+            requireContext(),
+            recipeModels as List<UserRecipeModel>,
+            cocktailMixologistRv.layoutManager as LinearLayoutManager
+        )
     }
 }

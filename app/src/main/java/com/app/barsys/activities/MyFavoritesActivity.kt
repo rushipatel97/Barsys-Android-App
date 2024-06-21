@@ -16,6 +16,7 @@ import com.app.barsys.database.UserFavoritesModel
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.gson.JsonElement
@@ -83,6 +84,14 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
             myFavoritesRv.adapter = readyAdapter
             myFavoritesRv.onFlingListener = null
+
+            AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                myFavoritesRv,
+                this,
+                Config.getRecipes(this, recipeModels),
+                myFavoritesRv.layoutManager as LinearLayoutManager
+            )
+
         } else {
             noDataFoundTv.visibility = View.VISIBLE
             myFavoritesRv.visibility = View.GONE

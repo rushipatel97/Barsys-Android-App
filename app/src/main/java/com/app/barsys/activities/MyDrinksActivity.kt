@@ -19,6 +19,7 @@ import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
@@ -112,6 +113,13 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
                 val readyAdapter = MyDrinkDetailsAdapter(filterRecipeModels, this, this)
                 myDrinksRv.layoutManager = LinearLayoutManager(this)
                 myDrinksRv.adapter = readyAdapter
+
+                AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+                    myDrinksRv,
+                    this,
+                    filterRecipeModels,
+                    myDrinksRv.layoutManager as LinearLayoutManager
+                )
             } else {
                 noDataFoundTv.visibility = View.VISIBLE
                 myDrinksRv.visibility = View.GONE

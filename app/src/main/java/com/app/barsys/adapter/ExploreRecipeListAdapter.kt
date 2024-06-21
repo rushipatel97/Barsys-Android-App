@@ -18,6 +18,7 @@ import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
@@ -69,13 +70,23 @@ class ExploreRecipeListAdapter(
             val layoutManager = LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, false)
             holder.recyclerViewOne.layoutManager = layoutManager
             holder.recyclerViewOne.adapter = readyAdapter
+
+            AnalyticsEvent().setRecipeCountFromRecyclerGridView(
+                holder.recyclerViewOne,
+                mContext,
+                Config.getRecipes(mContext, recipeModels),
+                holder.recyclerViewOne.layoutManager as LinearLayoutManager
+            )
         }
 
         holder.seeAllLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)
             intent.putExtra("playListId", exploreRecipeModel.playListId)
             intent.putExtra("isFromMyMixList", false)
-            (mContext as ExploreRecipeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            (mContext as ExploreRecipeActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
     }
 

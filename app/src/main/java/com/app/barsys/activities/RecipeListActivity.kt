@@ -13,6 +13,7 @@ import com.app.barsys.adapter.RecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 
 class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
     private lateinit var recipeRv: RecyclerView
@@ -35,6 +36,13 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
         val readyAdapter = RecipeListAdapter(filterRecipeModels, this, this)
         recipeRv.layoutManager = LinearLayoutManager(this)
         recipeRv.adapter = readyAdapter
+
+        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+            recipeRv,
+            this,
+            filterRecipeModels,
+            recipeRv.layoutManager as LinearLayoutManager
+        )
     }
 
     private fun init() {

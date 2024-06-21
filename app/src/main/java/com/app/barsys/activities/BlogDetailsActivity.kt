@@ -16,6 +16,7 @@ import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
@@ -138,6 +139,13 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
                 val stationReadyHomeAdapter = RecipeAdapter(recipeModel, this)
                 recipesRecyclerView!!.layoutManager = LinearLayoutManager(this)
                 recipesRecyclerView!!.adapter = stationReadyHomeAdapter
+
+                AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                    recipesRecyclerView!!,
+                    this,
+                    recipeModel,
+                    recipesRecyclerView!!.layoutManager as LinearLayoutManager
+                )
             } else {
                 recipesRecyclerView!!.visibility = View.GONE
                 recipeTextView!!.visibility = View.GONE
