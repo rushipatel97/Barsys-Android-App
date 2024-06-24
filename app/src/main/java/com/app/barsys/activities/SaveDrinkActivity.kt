@@ -41,6 +41,7 @@ import com.app.barsys.models.UserGarnish
 import com.app.barsys.models.UserIngredients
 import com.app.barsys.models.UserMixerModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
@@ -144,6 +145,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         garnishRv.layoutManager = layoutManager
         garnishRv.adapter = readyAdapter
         garnishRv.onFlingListener = null
+
+        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+            garnishRv, this, null,
+            null, garnishItemList,
+            garnishRv.layoutManager as LinearLayoutManager
+        )
     }
 
 
@@ -173,6 +180,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         additionalGarnishRv.layoutManager = layoutManager
         additionalGarnishRv.adapter = readyAdapter
         additionalGarnishRv.onFlingListener = null
+
+        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+            additionalGarnishRv, this, null,
+            null, additionalIngredientsItemList,
+            additionalGarnishRv.layoutManager as LinearLayoutManager
+        )
     }
 
     private fun setGlassSpinner() {
@@ -740,6 +753,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         ingredientsRv.adapter = readyAdapter
         ingredientsRv.onFlingListener = null
 
+        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+            ingredientsRv, this, liquorItemList,
+            null, null,
+            ingredientsRv.layoutManager as LinearLayoutManager
+        )
+
     }
 
     private fun setMixerData() {
@@ -764,6 +783,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         mixerRv.layoutManager = layoutManager
         mixerRv.adapter = readyAdapter
         mixerRv.onFlingListener = null
+
+        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+            mixerRv, this, null,
+            mixerItemList, null,
+            mixerRv.layoutManager as LinearLayoutManager
+        )
     }
 
     @Deprecated("Deprecated in Java")

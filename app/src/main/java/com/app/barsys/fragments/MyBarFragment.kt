@@ -23,6 +23,8 @@ import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
 
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
@@ -188,6 +190,24 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             myLiquorSelectRv.visibility = View.VISIBLE
             myLiquorTextTv.text = "Add Liquor"
             liquorCountTv.text = "(" + userInventoryBaseModels.size.toString() + ")"
+
+            var liquorAndMixerItemModel: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+            for (item in userInventoryBaseModels) {
+                liquorAndMixerItemModel!!.add(
+                    LiquorAndMixerItemModel(
+                        item.name,
+                        0.0,
+                        item.fkIngredientBase
+                    )
+                )
+            }
+
+            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                myLiquorSelectRv, requireContext(), liquorAndMixerItemModel,
+                null, null,
+                myLiquorSelectRv.layoutManager as LinearLayoutManager
+            )
+
         } else {
             myLiquorSelectRv.visibility = View.GONE
             myLiquorTextTv.text = "My Liquor"
@@ -198,6 +218,23 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             myMixerSelectRv.visibility = View.VISIBLE
             myMixerTextTv.text = "Add Mixer"
             mixerCountTv.text = "(" + userInventoryMixerModels.size.toString() + ")"
+
+            var liquorAndMixerItemModel: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+            for (item in userInventoryMixerModels) {
+                liquorAndMixerItemModel!!.add(
+                    LiquorAndMixerItemModel(
+                        item.name,
+                        0.0,
+                        item.fkIngredientMixer
+                    )
+                )
+            }
+
+            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                myMixerSelectRv, requireContext(), null,
+                liquorAndMixerItemModel, null,
+                myMixerSelectRv.layoutManager as LinearLayoutManager
+            )
         } else {
             myMixerTextTv.text = "My Mixer"
             mixerCountTv.text = "(0)"

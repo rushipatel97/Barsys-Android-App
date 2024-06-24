@@ -36,6 +36,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -103,6 +104,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
             singleItemSelectRv.adapter = liquorAdapter
             singleItemSelectRv.onFlingListener = null
+
+            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                singleItemSelectRv, requireContext(), liquorItemList,
+                null, null,
+                singleItemSelectRv.layoutManager as LinearLayoutManager
+            )
         } else {
             itemCountTv.text = "(" + liquorItemList.size + ")"
             singleItemSelectRv.visibility = View.GONE
@@ -131,6 +138,13 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
             singleItemSelectRv.adapter = mixerAdapter
             singleItemSelectRv.onFlingListener = null
+
+            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                singleItemSelectRv, requireContext(), null,
+                mixerItemList, null,
+                singleItemSelectRv.layoutManager as LinearLayoutManager
+            )
+
         } else {
             itemCountTv.text = "(" + mixerItemList.size + ")"
             singleItemSelectRv.visibility = View.GONE

@@ -16,8 +16,10 @@ import com.app.barsys.adapter.AdditionalGarnishAdapter
 import com.app.barsys.adapter.RecipeIngredientAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.addNewLinesIfMissing
@@ -138,6 +140,7 @@ class RecipeDetailsFragment : Fragment {
 
         ingredientCountTv.text =
             "(" + recipeModel.curatedIngredientsBaseModels.size.toString() + ")"
+
         val readyAdapter =
             RecipeIngredientAdapter(
                 recipeModel.curatedIngredientsBaseModels,
@@ -150,10 +153,46 @@ class RecipeDetailsFragment : Fragment {
         ingredientRv.adapter = readyAdapter
         ingredientRv.onFlingListener = null
 
+        var liquorAndMixerItemModel: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+        for (item in recipeModel.curatedIngredientsBaseModels) {
+            liquorAndMixerItemModel!!.add(
+                LiquorAndMixerItemModel(
+                    item.name,
+                    0.0,
+                    item.fkIngredientBase
+                )
+            )
+        }
+
+        AnalyticsEvent().setStationIngredientCountFromVerticalRecyclerView(
+            ingredientRv, requireContext(), liquorAndMixerItemModel,
+            ingredientRv.layoutManager as LinearLayoutManager
+        )
+
         val garnishAdditional =
             AdditionalGarnishAdapter(recipeModel.curatedIngredientsGarnishModels, requireActivity())
         additionalIngredientsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
         additionalIngredientsRecyclerView.adapter = garnishAdditional
+
+        var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+        for (item in recipeModel.curatedIngredientsGarnishModels) {
+            liquorAndMixerItemModel1!!.add(
+                LiquorAndMixerItemModel(
+                    "",
+                    0.0,
+                    item.fkIngredientGarnish
+                )
+            )
+        }
+
+        if (liquorAndMixerItemModel1!!.isNotEmpty()) {
+            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                additionalIngredientsRecyclerView, requireContext(), null,
+                null, liquorAndMixerItemModel1,
+                additionalIngredientsRecyclerView.layoutManager as LinearLayoutManager
+            )
+        }
+
 
         headerOptionLayout.setOnClickListener {
             if (ingredientRv.visibility == View.VISIBLE) {
