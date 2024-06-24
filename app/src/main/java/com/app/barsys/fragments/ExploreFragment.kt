@@ -221,15 +221,7 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
-        /*productsList.add(
-            BlogPostModel(
-                R.drawable.product_img_4,
-                "Mixer Glass",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "3"
-            )
-        )*/
+
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter = ProductsAdapter(productsList, requireContext())

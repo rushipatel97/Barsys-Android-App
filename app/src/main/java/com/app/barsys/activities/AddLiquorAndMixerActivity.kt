@@ -25,6 +25,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.getFinalLiquors
 import com.app.barsys.utils.Constants.getFinalMixers
@@ -245,8 +246,14 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             } else {
                 filterItemList!!.sortBy {
                     when {
-                        it.title!!.startsWith(search, ignoreCase = true) -> -1 // Search term appears at the beginning
-                        it.title!!.contains(search, ignoreCase = true) -> 0 // Search term appears anywhere
+                        it.title!!.startsWith(
+                            search,
+                            ignoreCase = true
+                        ) -> -1 // Search term appears at the beginning
+                        it.title!!.contains(
+                            search,
+                            ignoreCase = true
+                        ) -> 0 // Search term appears anywhere
                         else -> 1 // Search term doesn't appear
                     }
                 }
@@ -295,6 +302,33 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 itemRecyclerview.layoutManager = layoutManager
                 itemRecyclerview.adapter = readyAdapter
                 itemRecyclerview.onFlingListener = null
+            }
+
+            if (isGarnishSelect == -1) {
+                if (isIceSelect == -1) {
+                    if (isLiquorSelect) {
+                        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                            itemRecyclerview, context, filterItemList,
+                            null, null,
+                            itemRecyclerview.layoutManager as LinearLayoutManager
+                        )
+                    } else {
+                        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                            itemRecyclerview, context, null,
+                            filterItemList, null,
+                            itemRecyclerview.layoutManager as LinearLayoutManager
+                        )
+                    }
+                }
+
+            } else {
+                if (Companion.isGarnishSelect == 1 || Companion.isGarnishSelect == 0) {
+                    AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                        itemRecyclerview, context, null,
+                        null, filterItemList,
+                        itemRecyclerview.layoutManager as LinearLayoutManager
+                    )
+                }
             }
 
 

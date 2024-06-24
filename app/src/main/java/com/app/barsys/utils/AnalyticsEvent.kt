@@ -19,6 +19,7 @@ import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.IngredientCountModel
 import com.app.barsys.models.IngredientViewListModel
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.PostCountListModel
 import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.RecipeCountModel
@@ -313,9 +314,9 @@ class AnalyticsEvent {
     fun setIngredientCountFromVerticalRecyclerView(
         recyclerView: RecyclerView,
         context: Context,
-        baseList: List<IngredientsTable>?,
-        mixersList: List<MixersTable>?,
-        garnishList: List<GarnishTable>?,
+        baseList: List<LiquorAndMixerItemModel>?,
+        mixersList: List<LiquorAndMixerItemModel>?,
+        garnishList: List<LiquorAndMixerItemModel>?,
         layoutManager: LinearLayoutManager
     ) {
         var lastDisplayedItemPosition = RecyclerView.NO_POSITION
@@ -339,21 +340,82 @@ class AnalyticsEvent {
 
                             when {
                                 baseList != null && baseList.isNotEmpty() -> {
-                                    name = baseList[currentDisplayedItemPosition].name
+                                    name = baseList[currentDisplayedItemPosition].title!!
                                     id = baseList[currentDisplayedItemPosition].id
                                     whichType = 0
                                 }
 
                                 mixersList != null && mixersList.isNotEmpty() -> {
-                                    name = mixersList[currentDisplayedItemPosition].name
+                                    name = mixersList[currentDisplayedItemPosition].title!!
                                     id = mixersList[currentDisplayedItemPosition].id
                                     whichType = 1
                                 }
 
                                 garnishList != null && garnishList.isNotEmpty() -> {
-                                    name = garnishList[currentDisplayedItemPosition].name
+                                    name = garnishList[currentDisplayedItemPosition].title!!
                                     id = garnishList[currentDisplayedItemPosition].id
                                     whichType = 2
+                                }
+                            }
+
+                            if (!displayItemList.contains(id)) {
+                                displayItemList.add(id)
+                                setIngredientCountIntoDataBase(context, id, whichType)
+                                Log.e("ingredientCount", "name: $name")
+                            }
+
+                            if (dy > 0 && lastDy <= 0) {
+                                displayItemList.clear()
+                            } else if (dy < 0 && lastDy >= 0) {
+                                displayItemList.clear()
+                            }
+
+                            lastDy = dy
+                        }
+                    }
+                }
+            }
+        })
+    }
+    fun setStationIngredientCountFromVerticalRecyclerView(
+        recyclerView: RecyclerView,
+        context: Context,
+        baseList: List<LiquorAndMixerItemModel>?,
+        layoutManager: LinearLayoutManager
+    ) {
+        var lastDisplayedItemPosition = RecyclerView.NO_POSITION
+        val displayItemList = mutableListOf<Int>()
+        var lastDy = 0
+
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+
+                val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+
+                if (firstVisibleItemPosition != RecyclerView.NO_POSITION && lastVisibleItemPosition != RecyclerView.NO_POSITION) {
+                    for (currentDisplayedItemPosition in firstVisibleItemPosition..lastVisibleItemPosition) {
+                        if (currentDisplayedItemPosition != lastDisplayedItemPosition) {
+                            var name = ""
+                            lastDisplayedItemPosition = currentDisplayedItemPosition
+                            var id = 0
+                            var whichType = 0
+
+                            when {
+                                baseList != null && baseList.isNotEmpty() -> {
+
+                                    name = baseList[currentDisplayedItemPosition].title!!
+                                    id = baseList[currentDisplayedItemPosition].id
+
+                                    var itemName = AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+                                        .getName(id)
+                                    if (itemName.isNullOrEmpty() || !itemName.equals(name, true)) {
+                                        whichType = 1
+                                    } else {
+                                        whichType = 0
+                                    }
+
                                 }
                             }
 
