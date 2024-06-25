@@ -16,6 +16,7 @@ import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
@@ -37,6 +38,8 @@ class MixListDetailsActivity : BaseActivity() {
 
         init()
         setData()
+
+
     }
 
     private fun setData() {
@@ -89,12 +92,17 @@ class MixListDetailsActivity : BaseActivity() {
         mixListDetailsRv.layoutManager = layoutManager
         mixListDetailsRv.adapter = readyAdapter
         mixListDetailsRv.onFlingListener = null
+
         AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
             mixListDetailsRv,
             this,
             Config.getRecipes(this, recipeModels),
             mixListDetailsRv.layoutManager as LinearLayoutManager
         )
+
+        val fkUserId = Config.getPrefInt(Constants.userId)
+        val postCountModel = PostCountModel(fkUserId, playListId, "1", 1)
+        postCount(this, postCountModel, Constants.PostCountApiCall)
     }
 
     private fun setCustomRecipeData(recipeId: Int): RecipeModel {

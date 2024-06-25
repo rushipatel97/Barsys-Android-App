@@ -16,10 +16,12 @@ import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.PostCountModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.PostCountApiCall
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
@@ -45,6 +47,10 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
         updateViewOfNews(this, blogPostId, "updateviewofnews")
         fkUserId = getPrefInt(userId)
         getNewsdetails(this, blogPostId, "getNewsdetails")
+
+        val postCountModel = PostCountModel(fkUserId, blogPostId, "2", 1)
+        postCount(this, postCountModel, PostCountApiCall)
+
     }
 
     private fun init() {
@@ -108,7 +114,8 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
 
             blogsModel = BlogsModel.getBlog(jsonElement)
 
-            Glide.with(this).load(blogsModel!!.image_url).placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageView)
+            Glide.with(this).load(blogsModel!!.image_url)
+                .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageView)
             textView.text = blogsModel!!.title
             readTimeTextView.text = blogsModel!!.readtime
 
@@ -200,7 +207,8 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
             }
 
             if (!blogsModel!!.video_url.isNullOrEmpty()) {
-                Glide.with(this).load(blogsModel!!.thumbimage).placeholder(resources.getDrawable(R.drawable.thumbnail)).into(videoImageView)
+                Glide.with(this).load(blogsModel!!.thumbimage)
+                    .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(videoImageView)
                 videoImageView.visibility = View.VISIBLE
                 playIcon.visibility = View.VISIBLE
             } else {

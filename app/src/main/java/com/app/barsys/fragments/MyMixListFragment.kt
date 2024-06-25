@@ -16,6 +16,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.userId
@@ -56,6 +57,11 @@ class MyMixListFragment : Fragment() {
             myMixListRv.layoutManager = layoutManager
             myMixListRv.adapter = readyAdapter
             myMixListRv.onFlingListener = null
+
+            AnalyticsEvent().setCustomPostCountFromVerticalRecyclerView(
+                myMixListRv, requireContext(), null, userPlayListsTables,
+                myMixListRv.layoutManager as LinearLayoutManager
+            )
         } else {
             noDataFoundTv.visibility = View.VISIBLE
             myMixListRv.visibility = View.GONE

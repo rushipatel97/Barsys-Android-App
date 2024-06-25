@@ -52,6 +52,7 @@ import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.OryUserModel
 import com.app.barsys.models.PostCountListModel
+import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.PostCountModel.CREATOR.getPostCountList
 import com.app.barsys.models.PostRecipeModel
 import com.app.barsys.models.PostShareModel
@@ -733,6 +734,12 @@ open class BaseActivity : AppCompatActivity() {
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call =
             apiService.allPostServiceCall("stat/user/event/view", statEventLike, accessToken!!)
+        callService(call, tag, context)
+    }
+    open fun postCount(context: Context, postCountModel: PostCountModel, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.serviceCall("postclicked", postCountModel, accessToken!!)
         callService(call, tag, context)
     }
 

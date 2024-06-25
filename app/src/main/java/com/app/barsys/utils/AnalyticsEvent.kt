@@ -16,6 +16,7 @@ import com.app.barsys.database.GarnishTable
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.IngredientCountModel
 import com.app.barsys.models.IngredientViewListModel
@@ -582,6 +583,70 @@ class AnalyticsEvent {
 
                                 playList != null && playList.isNotEmpty() -> {
                                     name = playList[currentDisplayedItemPosition].name!!
+                                    id = playList[currentDisplayedItemPosition].playListId
+                                    whichType = 1
+                                }/*categoryPlayList != null && categoryPlayList.isNotEmpty() -> {
+                                    name = categoryPlayList[currentDisplayedItemPosition].playListName
+                                    id = categoryPlayList[currentDisplayedItemPosition].playListId
+                                    whichType = 1
+                                }*/
+                            }
+
+                            if (!displayItemList.contains(id)) {
+                                displayItemList.add(id)
+                                setNewsPlayListCountIntoDataBase(context, id, whichType)
+                                Log.e("newsCount", "name: $name")
+                            }
+
+                            if (dy > 0 && lastDy <= 0) {
+                                displayItemList.clear()
+                            } else if (dy < 0 && lastDy >= 0) {
+                                displayItemList.clear()
+                            }
+
+                            lastDy = dy
+                        }
+                    }
+                }
+            }
+        })
+    }
+    fun setCustomPostCountFromVerticalRecyclerView(
+        recyclerView: RecyclerView,
+        context: Context,
+        blogList: List<BlogsModel>?,
+        playList: List<UserPlayListsTable>?,
+        // categoryPlayList: List<CategoryPlayListsTable>?,
+        layoutManager: LinearLayoutManager
+    ) {
+        var lastDisplayedItemPosition = arrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
+        val displayItemList = mutableListOf<Int>()
+        var lastDy = 0
+
+        recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                super.onScrolled(recyclerView, dx, dy)
+
+                val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
+                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+
+                if (firstVisibleItemPosition != RecyclerView.NO_POSITION && lastVisibleItemPosition != RecyclerView.NO_POSITION) {
+                    for (currentDisplayedItemPosition in firstVisibleItemPosition..lastVisibleItemPosition) {
+                        if (currentDisplayedItemPosition != lastDisplayedItemPosition[0]) {
+                            var name = ""
+                            lastDisplayedItemPosition[0] = currentDisplayedItemPosition
+                            var id = 0
+                            var whichType = 0
+
+                            when {
+                                blogList != null && blogList.isNotEmpty() -> {
+                                    name = blogList[currentDisplayedItemPosition].title!!
+                                    id = blogList[currentDisplayedItemPosition].id
+                                    whichType = 0
+                                }
+
+                                playList != null && playList.isNotEmpty() -> {
+                                    name = playList[currentDisplayedItemPosition].playListName!!
                                     id = playList[currentDisplayedItemPosition].playListId
                                     whichType = 1
                                 }/*categoryPlayList != null && categoryPlayList.isNotEmpty() -> {

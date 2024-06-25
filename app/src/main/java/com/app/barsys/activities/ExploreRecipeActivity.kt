@@ -11,6 +11,7 @@ import com.app.barsys.adapter.ExploreRecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -47,6 +48,11 @@ class ExploreRecipeActivity : BaseActivity() {
             )
             recipeListRv.layoutManager = layoutManager
             recipeListRv.adapter = readyAdapter
+
+            AnalyticsEvent().setPostCountFromVerticalRecyclerView(
+                recipeListRv, this@ExploreRecipeActivity, null, playListCategoryModels,
+                recipeListRv.layoutManager as LinearLayoutManager
+            )
         }
 
 

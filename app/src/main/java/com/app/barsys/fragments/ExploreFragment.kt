@@ -265,6 +265,11 @@ class ExploreFragment : Fragment() {
         recyclerViewThree.adapter = readyAdapter
         recyclerViewThree.onFlingListener = null
 
+        AnalyticsEvent().setPostCountFromRecyclerGridView(
+            recyclerViewThree, requireContext(), null, playListCategoryModels,
+            recyclerViewThree.layoutManager as LinearLayoutManager
+        )
+
         seeAllLayout.visibility = View.VISIBLE
         seeAllLayout.setOnClickListener {
             val intent = Intent(context, ExploreRecipeActivity::class.java)
@@ -351,6 +356,12 @@ class ExploreFragment : Fragment() {
         recyclerViewOne.layoutManager = layoutManager
         recyclerViewOne.adapter = readyAdapter
         recyclerViewOne.onFlingListener = null
+
+        AnalyticsEvent().setPostCountFromRecyclerGridView(
+            recyclerViewOne, requireContext(), blogsModels, null,
+            recyclerViewOne.layoutManager as LinearLayoutManager
+        )
+
         seeAllLayoutBlogPost.setOnClickListener {
             val intent = Intent(context, BlogListActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)

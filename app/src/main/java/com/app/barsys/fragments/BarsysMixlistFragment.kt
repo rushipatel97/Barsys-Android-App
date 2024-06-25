@@ -13,6 +13,7 @@ import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.utils.AnalyticsEvent
 
 
 class BarsysMixlistFragment : Fragment() {
@@ -43,6 +44,12 @@ class BarsysMixlistFragment : Fragment() {
             barsysMixListRv.layoutManager = layoutManager
             barsysMixListRv.adapter = readyAdapter
             barsysMixListRv.onFlingListener = null
+
+            AnalyticsEvent().setPostCountFromVerticalRecyclerView(
+                barsysMixListRv, requireContext(), null, playListCategoryModels,
+                barsysMixListRv.layoutManager as LinearLayoutManager
+            )
+
         }else{
             noDataFoundTv.visibility=View.VISIBLE
         }

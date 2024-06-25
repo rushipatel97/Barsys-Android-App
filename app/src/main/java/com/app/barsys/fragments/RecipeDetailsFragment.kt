@@ -153,7 +153,7 @@ class RecipeDetailsFragment : Fragment {
         ingredientRv.adapter = readyAdapter
         ingredientRv.onFlingListener = null
 
-        var liquorAndMixerItemModel: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+        /*var liquorAndMixerItemModel: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
         for (item in recipeModel.curatedIngredientsBaseModels) {
             liquorAndMixerItemModel!!.add(
                 LiquorAndMixerItemModel(
@@ -167,14 +167,14 @@ class RecipeDetailsFragment : Fragment {
         AnalyticsEvent().setStationIngredientCountFromVerticalRecyclerView(
             ingredientRv, requireContext(), liquorAndMixerItemModel,
             ingredientRv.layoutManager as LinearLayoutManager
-        )
+        )*/
 
         val garnishAdditional =
             AdditionalGarnishAdapter(recipeModel.curatedIngredientsGarnishModels, requireActivity())
         additionalIngredientsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
         additionalIngredientsRecyclerView.adapter = garnishAdditional
 
-        var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+       /* var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
         for (item in recipeModel.curatedIngredientsGarnishModels) {
             liquorAndMixerItemModel1!!.add(
                 LiquorAndMixerItemModel(
@@ -191,7 +191,7 @@ class RecipeDetailsFragment : Fragment {
                 null, liquorAndMixerItemModel1,
                 additionalIngredientsRecyclerView.layoutManager as LinearLayoutManager
             )
-        }
+        }*/
 
 
         headerOptionLayout.setOnClickListener {

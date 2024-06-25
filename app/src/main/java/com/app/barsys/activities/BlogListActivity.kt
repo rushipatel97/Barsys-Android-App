@@ -14,6 +14,7 @@ import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.BlogsModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 
@@ -38,6 +39,11 @@ class BlogListActivity : BaseActivity() {
         blogPostListRv.layoutManager = layoutManager
         blogPostListRv.adapter = readyAdapter
         blogPostListRv.onFlingListener = null
+
+        AnalyticsEvent().setPostCountFromVerticalRecyclerView(
+            blogPostListRv, this, blogsModels, null,
+            blogPostListRv.layoutManager as LinearLayoutManager
+        )
     }
 
     private fun init() {

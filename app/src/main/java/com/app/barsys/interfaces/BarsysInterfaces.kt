@@ -5,6 +5,7 @@ import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.IngredientViewListModel
 import com.app.barsys.models.PostCountListModel
+import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
@@ -51,6 +52,12 @@ interface BarsysInterfaces {
     fun serviceCall(
         @Url url: String,
         @Body userModel: UserModelUpdate,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+    @POST
+    fun serviceCall(
+        @Url url: String,
+        @Body postCountModel: PostCountModel,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
 

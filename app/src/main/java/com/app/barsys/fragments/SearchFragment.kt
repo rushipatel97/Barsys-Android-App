@@ -206,6 +206,11 @@ class SearchFragment : Fragment() {
                     LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
                 recyclerView.adapter = mixlistAdapter
                 recyclerView.onFlingListener = null
+
+                AnalyticsEvent().setPostCountFromVerticalRecyclerView(
+                    recyclerView, requireContext(), null, filterPlayListCategoryModels,
+                    recyclerView.layoutManager as LinearLayoutManager
+                )
             }
 
             else -> {
