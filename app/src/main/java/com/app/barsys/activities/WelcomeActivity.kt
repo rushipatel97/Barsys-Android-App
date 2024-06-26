@@ -77,21 +77,21 @@ class WelcomeActivity : BaseActivity() {
                         startActivity(intent)
                         finish()
                     } else {
-                       // showUserMigrationOption()
+                        showUserMigrationOption()
 
-                        val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                        /*val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
                         intent.putExtra("isFromLogin", true)
                         startActivity(intent)
-                        finish()
+                        finish()*/
                     }
 
                 } else {
-                   // showUserMigrationOption()
+                    showUserMigrationOption()
 
-                      val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
-                      intent.putExtra("isFromLogin", true)
-                      startActivity(intent)
-                      finish()
+                    /*val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                    intent.putExtra("isFromLogin", true)
+                    startActivity(intent)
+                    finish()*/
                 }
             }
         }
@@ -110,13 +110,18 @@ class WelcomeActivity : BaseActivity() {
         nextTv.setOnClickListener {
             val intent = Intent(this@WelcomeActivity, LoginActivityNew::class.java)
             startActivity(intent)
-            finish()
+            Handler().postDelayed(Runnable {
+                migrationOptionLayout.visibility = View.VISIBLE
+                migrationInfoLayout.visibility = View.GONE
+            }, 100)
+
+            //finish()
         }
         newUserTv.setOnClickListener {
             val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
             intent.putExtra("isFromLogin", true)
             startActivity(intent)
-            finish()
+            //finish()
         }
 
     }

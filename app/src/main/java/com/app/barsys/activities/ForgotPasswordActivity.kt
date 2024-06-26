@@ -35,17 +35,6 @@ class ForgotPasswordActivity : BaseActivity(), ResponseInterface, EditTextImeBac
         val backImageView: ImageView = findViewById(R.id.backImageView)
         backImageView.setOnClickListener { finish() }
 
-        val relativeLayout: ScrollView = findViewById(R.id.relativeLayout)
-
-        edittext.setOnFocusChangeListener { v, hasFocus ->
-            if (hasFocus) {
-                relativeLayout.minimumHeight = dpToPx(620, this)
-                relativeLayout.requestLayout()
-            } else {
-                relativeLayout.minimumHeight = dpToPx(480, this)
-                relativeLayout.requestLayout()
-            }
-        }
 
         sendButton.setOnClickListener {
             hideKeyboard(this)

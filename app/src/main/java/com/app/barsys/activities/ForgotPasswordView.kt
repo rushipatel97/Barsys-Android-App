@@ -39,7 +39,7 @@ class ForgotPasswordView : BaseActivity(), ResponseInterface {
             if (!isDestroyed) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java).apply {
                     putExtra("fkUserId", fkUserId)
-                    putExtra("isFromUserMigrationLogin", true)
+                    putExtra("isFromUserMigrationLogin", false)
                     putExtra("isForgotPassword", true)
                     putExtra("isPhone", phone)
                 }

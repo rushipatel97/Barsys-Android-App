@@ -2196,7 +2196,7 @@ open class BaseActivity : AppCompatActivity() {
             val b = StringBuilder()
             b.append("code=").append(googleAccount.serverAuthCode).append('&').append("client_id=")
                 .append(clientId).append('&').append("client_secret=")
-                .append("LYfzA-zRoLkZ1oxcirwgSDHT").append('&').append("redirect_uri=").append("")
+                .append("5C3_9C3k6ek2dWHtYvl4MqOk").append('&').append("redirect_uri=").append("")
                 .append('&').append("grant_type=").append("authorization_code")
             val postData = b.toString().toByteArray(StandardCharsets.UTF_8)
             os = conn!!.outputStream

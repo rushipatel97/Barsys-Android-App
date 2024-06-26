@@ -39,6 +39,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
 
     private lateinit var bottomLayout: RelativeLayout
     private lateinit var alterDialog: RelativeLayout
+    private lateinit var resendLayout: RelativeLayout
     private lateinit var editText1: EditTextBackEvent
     private lateinit var editText2: EditTextBackEvent
     private lateinit var editText3: EditTextBackEvent
@@ -76,6 +77,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         tryAgainBtn = findViewById(R.id.try_again_btn)
         resendCodeTv = findViewById(R.id.resendCodeTv)
         timerTv = findViewById(R.id.timerTv)
+        resendLayout = findViewById(R.id.resendLayout)
 
         editText1.isCursorVisible = false
         editText2.isCursorVisible = false
@@ -91,7 +93,12 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         editTextBackKeyListener(editText3, editText2)
         editTextBackKeyListener(editText4, editText3)
 
-        enableTimer()
+        if (!isForgotPassword) {
+            enableTimer()
+        } else {
+            resendLayout.visibility = View.GONE
+        }
+
         startSMSListener()
 
         continueTv.setOnClickListener {

@@ -44,7 +44,7 @@
             android:name=".activities.ChangePasswordActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.ForgotPasswordView"
             android:exported="false"

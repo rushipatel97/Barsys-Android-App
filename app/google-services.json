@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "47447659942-rt2l1ienbkd9a5jtd44rldi375pd00cc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.barsys",
+            "certificate_hash": "160999e9437076f4313cc725f693a7023a20d34e"
+          }
+        },
+        {
           "client_id": "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -32,11 +40,10 @@
               "client_type": 3
             },
             {
-              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_id": "47447659942-01a7fcb0mp00stneddbaa89cjg5dmhl3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.llc.barsys",
-                "app_store_id": "1279140665"
+                "bundle_id": "com.Barsys.Test"
               }
             }
           ]
@@ -77,11 +84,10 @@
               "client_type": 3
             },
             {
-              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_id": "47447659942-01a7fcb0mp00stneddbaa89cjg5dmhl3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.llc.barsys",
-                "app_store_id": "1279140665"
+                "bundle_id": "com.Barsys.Test"
               }
             }
           ]
@@ -122,11 +128,10 @@
               "client_type": 3
             },
             {
-              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_id": "47447659942-01a7fcb0mp00stneddbaa89cjg5dmhl3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.llc.barsys",
-                "app_store_id": "1279140665"
+                "bundle_id": "com.Barsys.Test"
               }
             }
           ]
@@ -199,11 +204,10 @@
               "client_type": 3
             },
             {
-              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_id": "47447659942-01a7fcb0mp00stneddbaa89cjg5dmhl3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.llc.barsys",
-                "app_store_id": "1279140665"
+                "bundle_id": "com.Barsys.Test"
               }
             }
           ]
@@ -300,11 +304,10 @@
               "client_type": 3
             },
             {
-              "client_id": "47447659942-4v6iegn0ucqjth1saqaahmc54hd6md38.apps.googleusercontent.com",
+              "client_id": "47447659942-01a7fcb0mp00stneddbaa89cjg5dmhl3.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.llc.barsys",
-                "app_store_id": "1279140665"
+                "bundle_id": "com.Barsys.Test"
               }
             }
           ]

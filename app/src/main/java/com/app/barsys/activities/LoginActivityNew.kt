@@ -25,6 +25,14 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.Task
 import com.google.gson.JsonElement
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.FormBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.Response
+import org.json.JSONObject
+import java.io.IOException
 
 class LoginActivityNew : BaseActivity(), ResponseInterface {
 
@@ -87,7 +95,7 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
         }
 
         val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN).requestEmail()
-            /*.requestIdToken(clientId).requestServerAuthCode(clientId).requestEmail()*/.build()
+            .requestIdToken(clientId).requestServerAuthCode(clientId).requestEmail().build()
         mGoogleSignInClient = GoogleSignIn.getClient(this, gso)
     }
 
@@ -113,10 +121,12 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
         try {
             val account = completedTask.getResult(ApiException::class.java)
             if (account != null) {
+                val token = requestAccessToken(account)
+
                 googleCall(
                     this,
                     account.email!!,
-                    account.givenName!!, requestAccessToken(account), Constants.GoogleApiCall
+                    account.givenName!!, token, Constants.GoogleApiCall
                 )
             }
         } catch (e: ApiException) {

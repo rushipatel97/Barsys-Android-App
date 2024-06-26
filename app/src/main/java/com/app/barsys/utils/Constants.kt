@@ -37,7 +37,8 @@ object Constants {
     var positionTab = 0
 
     //public final static String clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com";
-    const val clientId = "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com"
+    //const val clientId = "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com"
+    const val clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com"
     const val baseImagePath = "https://m2.cwspirits.com/media/catalog/product"
     const val yearsMessage =
         "Are you 21+?\n\nAre you 21 years or old and want to continue to CWS Spirits?"
