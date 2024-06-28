@@ -27,16 +27,26 @@ class UserModelUpdate : Parcelable {
     var twitter_profile_url: String? = null
     var instagram_profile_url: String? = null
     var termsAccepted: String? = null
+    var is_user_migration_dob_updated: String? = null
+    var is_user_migration_user_name_updated: String? = null
+    var is_user_migration_preference_updated: String? = null
     var countrating = 0.0
 
-    constructor(phone_number: String?, dateOfBirth: Long) {
+    constructor(phone_number: String?, dateOfBirth: Long, is_user_migration_dob_updated: String) {
         this.phone_number = phone_number
         this.dateOfBirth = dateOfBirth
+        this.is_user_migration_dob_updated = is_user_migration_dob_updated
     }
 
-    constructor(username: String?, dateOfBirth: Long, temp: String) {
+    constructor(
+        username: String?,
+        dateOfBirth: Long,
+        is_user_migration_user_name_updated: String,
+        temp: String
+    ) {
         this.username = username
         this.dateOfBirth = dateOfBirth
+        this.is_user_migration_user_name_updated = is_user_migration_user_name_updated
     }
 
 
@@ -60,6 +70,11 @@ class UserModelUpdate : Parcelable {
         twitter_profile_url = getJsonString(jsonObject, "twitter_profile_url")
         instagram_profile_url = getJsonString(jsonObject, "instagram_profile_url")
         termsAccepted = getJsonString(jsonObject, "termsAccepted")
+        is_user_migration_dob_updated = getJsonString(jsonObject, "is_user_migration_dob_updated")
+        is_user_migration_user_name_updated =
+            getJsonString(jsonObject, "is_user_migration_user_name_updated")
+        is_user_migration_preference_updated =
+            getJsonString(jsonObject, "is_user_migration_preference_updated")
         countrating = getJsonDouble(jsonObject, "countrating")
     }
 
@@ -85,6 +100,9 @@ class UserModelUpdate : Parcelable {
         dest.writeString(twitter_profile_url)
         dest.writeString(instagram_profile_url)
         dest.writeString(termsAccepted)
+        dest.writeString(is_user_migration_dob_updated)
+        dest.writeString(is_user_migration_user_name_updated)
+        dest.writeString(is_user_migration_preference_updated)
         dest.writeDouble(countrating)
     }
 
@@ -127,6 +145,9 @@ class UserModelUpdate : Parcelable {
         twitter_profile_url = `in`.readString()
         instagram_profile_url = `in`.readString()
         termsAccepted = `in`.readString()
+        is_user_migration_dob_updated = `in`.readString()
+        is_user_migration_user_name_updated = `in`.readString()
+        is_user_migration_preference_updated = `in`.readString()
         countrating = `in`.readDouble()
     }
 

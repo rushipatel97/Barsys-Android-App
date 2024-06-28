@@ -123,7 +123,7 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
             if (account != null) {
                 val token = requestAccessToken(account)
 
-                googleCall(
+                googleCallV1(
                     this,
                     account.email!!,
                     account.givenName!!, token, Constants.GoogleApiCall

@@ -317,6 +317,14 @@ open class BaseActivity : AppCompatActivity() {
             apiService.serviceCall("user/gmail/login?gmAccessToken=$token&email=$emailAddress&username=$userName")
         callService(call, tag!!, context!!)
     }
+    open fun googleCallV1(
+        context: Context?, emailAddress: String, userName: String, token: String, tag: String?
+    ) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/gmail/loginv1?gmAccessToken=$token&email=$emailAddress&username=$userName")
+        callService(call, tag!!, context!!)
+    }
 
     open fun signUpApiCall(context: Context?, userModel: UserModel, tag: String?) {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
@@ -736,6 +744,7 @@ open class BaseActivity : AppCompatActivity() {
             apiService.allPostServiceCall("stat/user/event/view", statEventLike, accessToken!!)
         callService(call, tag, context)
     }
+
     open fun postCount(context: Context, postCountModel: PostCountModel, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -907,6 +916,7 @@ open class BaseActivity : AppCompatActivity() {
         // Return null if file not found or unsupported URI
         return null
     }
+
     fun getRecipeModels(context: Context, fkPlayList: Int, limit: Int): List<RecipeModel> {
         if (fkPlayList == 4 || fkPlayList == 5 || fkPlayList == 6 || fkPlayList == 7) {
             val integers: List<Int>
@@ -1363,7 +1373,8 @@ open class BaseActivity : AppCompatActivity() {
                             recipeCountModels?.let {
                                 if (it.isNotEmpty()) {
                                     for (recipeCountModel in it) {
-                                        AppDatabase.getDatabase(context)!!.recipeCountDao()!!.deleteForId(recipeCountModel.fkRecipeDisp)
+                                        AppDatabase.getDatabase(context)!!.recipeCountDao()!!
+                                            .deleteForId(recipeCountModel.fkRecipeDisp)
                                     }
                                 }
                             }
@@ -1376,21 +1387,35 @@ open class BaseActivity : AppCompatActivity() {
                                     for (ingredientCountModel in it) {
                                         when {
                                             ingredientCountModel.fkIngredientBase != 0 -> {
-                                                val ingredientCountModelBase = AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getBase(ingredientCountModel.fkIngredientBase)
+                                                val ingredientCountModelBase =
+                                                    AppDatabase.getDatabase(context)!!
+                                                        .ingredientCountDao()!!
+                                                        .getBase(ingredientCountModel.fkIngredientBase)
                                                 ingredientCountModelBase?.let {
-                                                    AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.delete(it)
+                                                    AppDatabase.getDatabase(context)!!
+                                                        .ingredientCountDao()!!.delete(it)
                                                 }
                                             }
+
                                             ingredientCountModel.fkIngredientGarnish != 0 -> {
-                                                val ingredientCountModelGarnish = AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getGarnish(ingredientCountModel.fkIngredientGarnish)
+                                                val ingredientCountModelGarnish =
+                                                    AppDatabase.getDatabase(context)!!
+                                                        .ingredientCountDao()!!
+                                                        .getGarnish(ingredientCountModel.fkIngredientGarnish)
                                                 ingredientCountModelGarnish?.let {
-                                                    AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.delete(it)
+                                                    AppDatabase.getDatabase(context)!!
+                                                        .ingredientCountDao()!!.delete(it)
                                                 }
                                             }
+
                                             ingredientCountModel.fkIngredientMixer != 0 -> {
-                                                val ingredientCountModelMixer = AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getMixer(ingredientCountModel.fkIngredientMixer)
+                                                val ingredientCountModelMixer =
+                                                    AppDatabase.getDatabase(context)!!
+                                                        .ingredientCountDao()!!
+                                                        .getMixer(ingredientCountModel.fkIngredientMixer)
                                                 ingredientCountModelMixer?.let {
-                                                    AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.delete(it)
+                                                    AppDatabase.getDatabase(context)!!
+                                                        .ingredientCountDao()!!.delete(it)
                                                 }
                                             }
                                         }
@@ -1404,9 +1429,15 @@ open class BaseActivity : AppCompatActivity() {
                             postCountModelList?.let {
                                 if (it.isNotEmpty()) {
                                     for (postCountModel in it) {
-                                        val postCountModelToDelete = AppDatabase.getDatabase(context)!!.postCountDao()!!.getPost(postCountModel.fk_post_id, postCountModel.post_type!!.toInt())
+                                        val postCountModelToDelete =
+                                            AppDatabase.getDatabase(context)!!.postCountDao()!!
+                                                .getPost(
+                                                    postCountModel.fk_post_id,
+                                                    postCountModel.post_type!!.toInt()
+                                                )
                                         postCountModelToDelete?.let {
-                                            AppDatabase.getDatabase(context)!!.postCountDao()!!.delete(it)
+                                            AppDatabase.getDatabase(context)!!.postCountDao()!!
+                                                .delete(it)
                                         }
                                     }
                                 }
@@ -2080,6 +2111,10 @@ open class BaseActivity : AppCompatActivity() {
                     val is_phone_verify = getJsonInt(user, "is_phone_verify")
                     val dateOfBirth: Long = getJsonLong(user, "dateOfBirth")
                     val userImage = getJsonString(user, "userDisplayImage")
+                    val is_user_migration_dob_updated =
+                        getJsonString(user, "is_user_migration_dob_updated")
+                    val is_user_migration_user_name_updated =
+                        getJsonString(user, "is_user_migration_user_name_updated")
                     val isPreferenceQuestionDone = getJsonInt(user, "isPreferenceQuestionDone")
 
                     setPrefInt(userId, id)
@@ -2093,8 +2128,13 @@ open class BaseActivity : AppCompatActivity() {
                     updateDeviceToken(this, "accessTokenUpdate")
 
                     if (!isFromUserMigrationLogin) {
-                        setPrefString(userName, username)
-                        setPrefLong(userDob, dateOfBirth)
+
+                        if (is_user_migration_dob_updated.equals("1")) {
+                            setPrefLong(userDob, dateOfBirth)
+                        }
+                        if (is_user_migration_user_name_updated.equals("1")) {
+                            setPrefString(userName, username)
+                        }
 
                         if (isPreferenceQuestionDone == 1) {
                             Config.setPrefBoolean(Constants.preferenceOne, true)

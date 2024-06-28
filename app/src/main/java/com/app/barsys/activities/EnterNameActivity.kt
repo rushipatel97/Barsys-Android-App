@@ -32,7 +32,7 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
         nextTv.setOnClickListener {
             val fullName = firstNameEt.text.toString()
             if (fullName.isNotEmpty()) {
-                val userUpdateModel = UserModelUpdate(fullName, dateOfBirth, "")
+                val userUpdateModel = UserModelUpdate(fullName, dateOfBirth,"1", "")
                 updateUser(this, userUpdateModel, "updateUser")
             } else {
                 Commons.showMessage(this, "Please Enter Name")

@@ -137,7 +137,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
                 val dateFormat = SimpleDateFormat("ddMMyyyy", Locale.getDefault())
                 val date: Date = dateFormat.parse(finalStr) ?: Date()
                 val timeInMillis: Long = date.time
-                val userUpdateModel = UserModelUpdate(phoneNumber, timeInMillis)
+                val userUpdateModel = UserModelUpdate(phoneNumber, timeInMillis, "1")
                 updateUser(this, userUpdateModel, "updateUser")
                 /* val userModel = UserModel("", "", "", 0, 0)
                  userModel.dateOfBirth = finalStr
