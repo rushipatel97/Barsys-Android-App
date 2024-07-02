@@ -147,7 +147,8 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                         if (is_phone_verify == 1) {
                             showToast("Phone number already verify")
                         } else {
-                            verifyphonenumberv1(this, phoneString, "verifyPhone")
+                            loginApiCallv1(this, phoneString, "loginV1")
+                            //  verifyphonenumberv1(this, phoneString, "verifyPhone")
                         }
                     } else {
                         loginApiCallv1(this, phoneString, "loginV1")
