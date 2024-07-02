@@ -11,6 +11,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.widget.AppCompatCheckBox
 import androidx.appcompat.widget.AppCompatImageView
@@ -271,9 +272,11 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             if (isFromLogin) {
                 parseLoginSignup(jsonElement, true, phoneString)
             } else {
-                Commons.showMessage(
-                    this, "User Already Registered."
-                )
+                Toast.makeText(
+                    this,
+                    resources.getString(R.string.error_msg_number_registerd),
+                    Toast.LENGTH_LONG
+                ).show()
             }
 
         } else if (tag.equals("verifyPhone", ignoreCase = true)) {
