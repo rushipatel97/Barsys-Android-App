@@ -34,16 +34,17 @@ class ProductsAdapter(
     override fun onBindViewHolder(holder: ProductsViewHolder, position: Int) {
         val bars = productsList[position]
 
-        Glide.with(mContext).load(bars.imageUrl).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.barsIv)
+        Glide.with(mContext).load(bars.imageUrl)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.barsIv)
         holder.titleTv.text = bars.title
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, TermsConditionsScreen::class.java)
-            var url = "https://thebarsys.com/products/barsys-2-0"
-            if (position == 0){
-                url = "https://thebarsys.com/products/barsys-360"
-            }else if (position == 1){
-                url = "https://thebarsys.com/products/coaster-2-0"
+            var url = "https://thebarsys.com/product-details.html"
+            if (position == 0) {
+                url = "https://thebarsys.com/barsys-360-product-details.html"
+            } else if (position == 1) {
+                url = "https://thebarsys.com/coaster-2-0-product-details.html"
             }
             intent.putExtra("url", url)
             intent.putExtra("terms", bars.title)

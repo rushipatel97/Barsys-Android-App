@@ -367,7 +367,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/policies/privacy-policy")
+            intent.putExtra("url", "https://thebarsys.com/privacy-policy.html")
             intent.putExtra("terms", "Privacy Policy")
             startActivity(intent)
         }
@@ -377,7 +377,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/policies/terms-of-service")
+            intent.putExtra("url", "https://thebarsys.com/terms-of-service.html")
             intent.putExtra("terms", "Terms of Service")
             startActivity(intent)
         }
@@ -387,7 +387,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/pages/faqs")
+            intent.putExtra("url", "https://thebarsys.com/faqs.html")
             intent.putExtra("terms", "FAQs")
             startActivity(intent)
         }
@@ -403,7 +403,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/pages/contact-us")
+            intent.putExtra("url", "https://thebarsys.com/contact.html")
             intent.putExtra("terms", "Contact Us")
             startActivity(intent)
             /* val emailIntent = Intent(

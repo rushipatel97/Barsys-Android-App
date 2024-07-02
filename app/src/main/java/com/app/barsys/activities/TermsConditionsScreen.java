@@ -1,7 +1,11 @@
 package com.app.barsys.activities;
 
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.View;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
@@ -35,15 +39,35 @@ public class TermsConditionsScreen extends AppCompatActivity {
             return;
         }
 
-        webView.getSettings().setJavaScriptEnabled(true);
+        WebSettings webSettings = webView.getSettings();
+        webSettings.setJavaScriptEnabled(true);
+        webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
+        webSettings.setDomStorageEnabled(true);
+        webSettings.setUseWideViewPort(true);
+        webSettings.setLoadWithOverviewMode(true);
 
-        new Handler().postDelayed(() -> {
-            webView.loadUrl(url);
-            webView.setWebViewClient(new WebViewClient() {
-                public void onPageFinished(WebView view, String url) {
+        webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
 
-                }
-            });
-        }, 500);
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                super.onPageStarted(view, url, favicon);
+                // Show a loading indicator
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                // Hide the loading indicator
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onProgressChanged(WebView view, int newProgress) {
+                // Update progress bar or other UI elements to show loading progress
+            }
+        });
+        webView.loadUrl(url);
     }
 }
