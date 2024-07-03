@@ -105,11 +105,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             singleItemSelectRv.adapter = liquorAdapter
             singleItemSelectRv.onFlingListener = null
 
-            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+           /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
                 singleItemSelectRv, requireContext(), liquorItemList,
                 null, null,
                 singleItemSelectRv.layoutManager as LinearLayoutManager
-            )
+            )*/
         } else {
             itemCountTv.text = "(" + liquorItemList.size + ")"
             singleItemSelectRv.visibility = View.GONE
@@ -139,11 +139,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             singleItemSelectRv.adapter = mixerAdapter
             singleItemSelectRv.onFlingListener = null
 
-            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+           /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
                 singleItemSelectRv, requireContext(), null,
                 mixerItemList, null,
                 singleItemSelectRv.layoutManager as LinearLayoutManager
-            )
+            )*/
 
         } else {
             itemCountTv.text = "(" + mixerItemList.size + ")"

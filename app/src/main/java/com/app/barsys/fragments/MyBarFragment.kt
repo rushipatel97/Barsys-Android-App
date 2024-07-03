@@ -202,11 +202,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 )
             }
 
-            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+          /*  AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
                 myLiquorSelectRv, requireContext(), liquorAndMixerItemModel,
                 null, null,
                 myLiquorSelectRv.layoutManager as LinearLayoutManager
-            )
+            )*/
 
         } else {
             myLiquorSelectRv.visibility = View.GONE
@@ -230,11 +230,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 )
             }
 
-            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+            /*AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
                 myMixerSelectRv, requireContext(), null,
                 liquorAndMixerItemModel, null,
                 myMixerSelectRv.layoutManager as LinearLayoutManager
-            )
+            )*/
         } else {
             myMixerTextTv.text = "My Mixer"
             mixerCountTv.text = "(0)"

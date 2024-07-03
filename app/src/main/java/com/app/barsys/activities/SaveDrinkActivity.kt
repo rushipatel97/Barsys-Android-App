@@ -146,11 +146,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         garnishRv.adapter = readyAdapter
         garnishRv.onFlingListener = null
 
-        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-            garnishRv, this, null,
-            null, garnishItemList,
-            garnishRv.layoutManager as LinearLayoutManager
-        )
+        /*  AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+              garnishRv, this, null,
+              null, garnishItemList,
+              garnishRv.layoutManager as LinearLayoutManager
+          )*/
     }
 
 
@@ -181,11 +181,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         additionalGarnishRv.adapter = readyAdapter
         additionalGarnishRv.onFlingListener = null
 
-        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-            additionalGarnishRv, this, null,
-            null, additionalIngredientsItemList,
-            additionalGarnishRv.layoutManager as LinearLayoutManager
-        )
+        /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+             additionalGarnishRv, this, null,
+             null, additionalIngredientsItemList,
+             additionalGarnishRv.layoutManager as LinearLayoutManager
+         )*/
     }
 
     private fun setGlassSpinner() {
@@ -753,11 +753,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         ingredientsRv.adapter = readyAdapter
         ingredientsRv.onFlingListener = null
 
-        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+        /*AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
             ingredientsRv, this, liquorItemList,
             null, null,
             ingredientsRv.layoutManager as LinearLayoutManager
-        )
+        )*/
 
     }
 
@@ -784,11 +784,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         mixerRv.adapter = readyAdapter
         mixerRv.onFlingListener = null
 
-        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+        /*AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
             mixerRv, this, null,
             mixerItemList, null,
             mixerRv.layoutManager as LinearLayoutManager
-        )
+        )*/
     }
 
     @Deprecated("Deprecated in Java")

@@ -109,10 +109,10 @@ class AddStationIngredientsActivity : BaseActivity() {
             itemRecyclerview.adapter = readyAdapter
             itemRecyclerview.onFlingListener = null
 
-            AnalyticsEvent().setStationIngredientCountFromVerticalRecyclerView(
+            /*AnalyticsEvent().setStationIngredientCountFromVerticalRecyclerView(
                 itemRecyclerview, this, tempAllIngredientsList,
                 itemRecyclerview.layoutManager as LinearLayoutManager
-            )
+            )*/
             return
         }
         asyncTask?.let {
@@ -290,10 +290,10 @@ class AddStationIngredientsActivity : BaseActivity() {
             itemRecyclerview.adapter = readyAdapter
             itemRecyclerview.onFlingListener = null
 
-            AnalyticsEvent().setStationIngredientCountFromVerticalRecyclerView(
+            /*AnalyticsEvent().setStationIngredientCountFromVerticalRecyclerView(
                 itemRecyclerview, context, filterItemList,
                 itemRecyclerview.layoutManager as LinearLayoutManager
-            )
+            )*/
         }
     }
 

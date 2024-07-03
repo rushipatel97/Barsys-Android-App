@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
@@ -43,17 +44,25 @@ class AboutRecipeFragment : Fragment {
         val infoLayout2: LinearLayout = view.findViewById(R.id.infoLayout2)
         val infoLayout3: LinearLayout = view.findViewById(R.id.infoLayout3)
         val infoLayout4: LinearLayout = view.findViewById(R.id.infoLayout4)
+        val nameLayout: RelativeLayout = view.findViewById(R.id.nameLayout)
 
 
         if (recipeModel.fkPublishedBy != 0) {
             val brand = AppDatabase.getDatabase(requireActivity())?.ingredientsBrandDao()
                 ?.getIngredientById(recipeModel.fkPublishedBy)
             if (brand != null) {
+                nameLayout.visibility = View.VISIBLE
+
                 person_name_tv.text = brand.brandName
                 Glide.with(requireActivity()).load(brand.brandIcon)
                     .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(person_img)
+            } else {
+                nameLayout.visibility = View.GONE
             }
+        } else {
+            nameLayout.visibility = View.GONE
         }
+
         if (recipeModel.about.isNotEmpty()) {
             descriptionTv.text = Html.fromHtml(recipeModel.about).trim()
         } else {

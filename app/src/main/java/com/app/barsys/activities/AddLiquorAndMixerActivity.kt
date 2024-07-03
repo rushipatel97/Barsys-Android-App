@@ -304,7 +304,7 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 itemRecyclerview.onFlingListener = null
             }
 
-            if (isGarnishSelect == -1) {
+           /* if (isGarnishSelect == -1) {
                 if (isIceSelect == -1) {
                     if (isLiquorSelect) {
                         AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
@@ -329,7 +329,7 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                         itemRecyclerview.layoutManager as LinearLayoutManager
                     )
                 }
-            }
+            }*/
 
 
         }
