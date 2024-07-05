@@ -1374,6 +1374,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onDrawerStateChanged(newState: Int) {
+        if (progressLayout.visibility == View.VISIBLE) {
+            drawerLayout.closeDrawers()
+        }
     }
 
     fun callDrawerMethod() {
