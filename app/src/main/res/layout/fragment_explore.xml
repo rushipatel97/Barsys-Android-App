@@ -133,11 +133,19 @@
                     android:layout_marginTop="25dp" />
 
                 <include
-                    android:id="@+id/layout1"
+                    android:id="@+id/layout7"
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/layout3"
+                    android:layout_marginTop="25dp" />
+
+                <include
+                    android:id="@+id/layout1"
+                    layout="@layout/activity_sub_view_one"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/layout7"
                     android:layout_marginTop="25dp" />
 
                 <include
@@ -179,8 +187,8 @@
             android:id="@+id/profileImg"
             android:layout_width="24dp"
             android:layout_height="24dp"
-            android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:layout_marginEnd="20dp"
             android:layout_toStartOf="@+id/sound_img"
             android:contentDescription="@string/app_name"
@@ -195,10 +203,10 @@
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:layout_marginEnd="15dp"
-            android:visibility="gone"
             android:contentDescription="@string/app_name"
             android:src="@drawable/ic_volume_up"
             android:tint="@color/white"
+            android:visibility="gone"
             app:tint="@color/white" />
     </RelativeLayout>
 </RelativeLayout>

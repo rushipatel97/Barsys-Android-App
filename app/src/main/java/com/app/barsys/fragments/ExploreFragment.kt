@@ -28,6 +28,7 @@ import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ExploreRecipeAdapter
+import com.app.barsys.adapter.MedyoOptionAdapter
 import com.app.barsys.adapter.MixologistAdapter
 import com.app.barsys.adapter.ProductsAdapter
 import com.app.barsys.adapter.VideoCarouselAdapter
@@ -56,18 +57,21 @@ class ExploreFragment : Fragment() {
     private lateinit var optionLayoutFour: RelativeLayout
     private lateinit var optionLayoutFive: RelativeLayout
     private lateinit var optionLayoutSix: RelativeLayout
+    private lateinit var optionLayoutSeven: RelativeLayout
     private lateinit var recyclerViewOne: RecyclerView
     private lateinit var recyclerViewTwo: RecyclerView
     private lateinit var recyclerViewThree: RecyclerView
     private lateinit var recyclerViewFour: RecyclerView
     private lateinit var recyclerViewFive: RecyclerView
     private lateinit var recyclerViewSix: RecyclerView
+    private lateinit var recyclerViewSeven: RecyclerView
     private lateinit var layout1: View
     private lateinit var layout2: View
     private lateinit var layout3: View
     private lateinit var layout4: View
     private lateinit var layout5: View
     private lateinit var layout6: View
+    private lateinit var layout7: View
     private lateinit var layoutTitleTextOne: TextView
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
@@ -75,9 +79,11 @@ class ExploreFragment : Fragment() {
     private lateinit var seeAllLayoutMixologist: RelativeLayout
     private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
+    private lateinit var seeAllLayoutMedyo: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
     private lateinit var layoutTitleTextSix: TextView
+    private lateinit var layoutTitleTextSeven: TextView
     private lateinit var mainScrollView: ScrollView
     private var exploreVideoModels: List<ExploreVideoModel> = ArrayList()
     private lateinit var soundImg: ImageView
@@ -107,6 +113,7 @@ class ExploreFragment : Fragment() {
         setExploreRecipes()
         setBarsysMixologist()
         setBrandRecipe()
+        setMedyoData()
         //setBars()
         playAndPauseVideoByScroll()
 
@@ -124,6 +131,7 @@ class ExploreFragment : Fragment() {
         layout4 = view.findViewById(R.id.layout4) // Barsys Mixologist
         layout5 = view.findViewById(R.id.layout5) // Products
         layout6 = view.findViewById(R.id.layout6) // Bars
+        layout7 = view.findViewById(R.id.layout7) // Medyo
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
@@ -132,14 +140,17 @@ class ExploreFragment : Fragment() {
         optionLayoutFour = layout4.findViewById(R.id.optionlayout)
         optionLayoutFive = layout5.findViewById(R.id.optionlayout)
         optionLayoutSix = layout6.findViewById(R.id.optionlayout)
+        optionLayoutSeven = layout7.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
         seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
         seeAllLayoutMixologist = layout4.findViewById(R.id.seeAllLayout)
+        seeAllLayoutMedyo = layout7.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
+        layoutTitleTextSeven = layout7.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
         seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
@@ -149,6 +160,7 @@ class ExploreFragment : Fragment() {
         val seeAllLayoutProducts = layout5.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
+        recyclerViewSeven = layout7.findViewById(R.id.recyclerViewOne)
 
         layout6.visibility = View.GONE
         seeAllLayoutProducts.visibility = View.GONE
@@ -230,6 +242,65 @@ class ExploreFragment : Fragment() {
         recyclerViewFive.onFlingListener = null
     }
 
+    private fun setMedyoData() {
+        layoutTitleTextSeven.text = "Explore Recipes"
+        seeAllLayoutMedyo.visibility = View.GONE
+
+        val productsList: ArrayList<BlogPostModel> = ArrayList()
+        productsList.add(
+            BlogPostModel(
+                R.drawable.medyo_img_1,
+                "Cocktail",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.medyo_img_2,
+                "Popular Cocktail",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.medyo_img_3,
+                "Cocktail Popular In The Week",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.medyo_img_4,
+                "Blogs",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.medyo_img_5,
+                "Popular Blogs",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+
+        val readyAdapter = MedyoOptionAdapter(productsList, requireContext())
+        recyclerViewSeven.layoutManager = layoutManager
+        recyclerViewSeven.adapter = readyAdapter
+        recyclerViewSeven.onFlingListener = null
+    }
+
     private fun setBarsysMixologist() {
         layoutTitleTextFour.text = "Bars & Mixologists"
         val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
@@ -251,7 +322,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setExploreRecipes() {
-        layoutTitleTextThree.text = "Explore Recipes"
+        layoutTitleTextThree.text = "MixList"
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
                 .playlistDao()!!.allLimit5

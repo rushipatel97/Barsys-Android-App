@@ -317,6 +317,7 @@ open class BaseActivity : AppCompatActivity() {
             apiService.serviceCall("user/gmail/login?gmAccessToken=$token&email=$emailAddress&username=$userName")
         callService(call, tag!!, context!!)
     }
+
     open fun googleCallV1(
         context: Context?, emailAddress: String, userName: String, token: String, tag: String?
     ) {
@@ -1284,6 +1285,51 @@ open class BaseActivity : AppCompatActivity() {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "users/mixologist/recipe/$id", accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getCocktailMedyo(context: Context?, userId: String, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "medyo/recommendations/cocktail?userId=" + userId, accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getPopularCocktailMedyo(context: Context?, userId: String, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "medyo/recommendations/cocktailpopular?userId=" + userId, accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getWeeklyCocktailMedyo(context: Context?, userId: String, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "medyo/recommendations/cocktailpopularweeky?userId=" + userId, accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getBlogsMedyo(context: Context?, userId: String, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "medyo/recommendations/blogs?userId=" + userId, accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getPopularBlogsMedyo(context: Context?, userId: String, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "medyo/recommendations/blogspopular?userId=" + userId, accessToken!!
         )
         callService(call, tag!!, context!!)
     }

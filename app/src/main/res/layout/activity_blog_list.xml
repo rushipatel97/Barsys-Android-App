@@ -48,6 +48,19 @@
         android:layout_marginBottom="15dp"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never" />
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:visibility="gone"
+        android:letterSpacing="0.02"
+        android:text="No Data Found."
+        android:textColor="@color/white"
+        android:textSize="20sp" />
 
     <ImageView
         android:id="@+id/moreIv"
