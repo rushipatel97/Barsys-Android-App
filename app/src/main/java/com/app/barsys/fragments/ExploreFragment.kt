@@ -268,7 +268,7 @@ class ExploreFragment : Fragment() {
         productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_3,
-                "Cocktail Popular In The Week",
+                "Cocktail Of The Week",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
                 "3"

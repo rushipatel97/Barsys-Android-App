@@ -1,5 +1,7 @@
 package com.app.barsys.activities
 
+import android.app.Activity
+import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
@@ -17,11 +19,13 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 
 class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
     private lateinit var backImg: ImageView
+    private lateinit var moreIv: ImageView
     private lateinit var titleTv: TextView
     private lateinit var noDataFoundTv: TextView
     private lateinit var medyoDetailsRv: RecyclerView
@@ -34,6 +38,7 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
     private fun init() {
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
+        moreIv = findViewById(R.id.moreIv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)
         medyoDetailsRv = findViewById(R.id.medyoDetailsRv)
         backImg.setOnClickListener { finish() }
@@ -43,6 +48,11 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
 
         titleTv.text = title
         val fkUserId = Config.getPrefInt(Constants.userId)
+
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionCustomDialog(this, moreIv)
+            customDialog.show()
+        }
 
         if (position == 0) {
             getCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
@@ -96,5 +106,31 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
             return null
         }
 
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                if (isTabSelected == 2) {
+                    val fromRecipeDetails: Boolean? =
+                        data?.getBooleanExtra("fromRecipeDetails", false)
+
+                    if (fromRecipeDetails == true) {
+                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean? =
+                            data?.getBooleanExtra("isCustom", false)
+                        intent.putExtra("recipeId", recipeId)
+                        intent.putExtra("fromRecipeDetails", true)
+                        intent.putExtra("isCustom", isCustom)
+                    }
+                }
+                setResult(RESULT_OK, intent)
+                finish()
+            }
+        }
     }
 }

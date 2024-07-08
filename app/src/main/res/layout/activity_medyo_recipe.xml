@@ -45,6 +45,7 @@
         android:layout_marginBottom="15dp"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never" />
+
     <TextView
         android:id="@+id/noDataFoundTv"
         android:layout_width="wrap_content"
@@ -53,11 +54,11 @@
         android:layout_marginTop="5dp"
         android:fontFamily="@font/sf_pro_display_regular"
         android:gravity="center"
-        android:visibility="gone"
         android:letterSpacing="0.02"
         android:text="No Data Found."
         android:textColor="@color/white"
-        android:textSize="20sp" />/
+        android:textSize="20sp"
+        android:visibility="gone" />
 
     <ImageView
         android:id="@+id/moreIv"
@@ -68,5 +69,5 @@
         android:layout_marginBottom="20dp"
         android:contentDescription="@string/app_name"
         android:src="@drawable/more_white_bg"
-        android:visibility="gone" />
+        android:visibility="visible" />
 </RelativeLayout>
