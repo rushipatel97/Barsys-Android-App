@@ -33,6 +33,20 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_medyo_recipe)
         init()
+        setData()
+    }
+
+    private fun setData() {
+        val position = intent.getIntExtra("position", 0)
+        val fkUserId = Config.getPrefInt(Constants.userId)
+
+        if (position == 0) {
+            getCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+        } else if (position == 1) {
+            getPopularCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+        } else if (position == 2) {
+            getWeeklyCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+        }
     }
 
     private fun init() {
@@ -44,23 +58,15 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
         backImg.setOnClickListener { finish() }
 
         val title = intent.getStringExtra("title")
-        val position = intent.getIntExtra("position", 0)
 
         titleTv.text = title
-        val fkUserId = Config.getPrefInt(Constants.userId)
 
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
         }
 
-        if (position == 0) {
-            getCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
-        } else if (position == 1) {
-            getPopularCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
-        } else if (position == 2) {
-            getWeeklyCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
-        }
+
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
@@ -130,6 +136,8 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
                 }
                 setResult(RESULT_OK, intent)
                 finish()
+            } else {
+                setData()
             }
         }
     }
