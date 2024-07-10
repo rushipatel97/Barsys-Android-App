@@ -602,6 +602,19 @@ object Constants {
         return liquorItemList.any { it.ingredient == item.fkIngredientBase }
     }
 
+    fun isStationInParentIngredientsList(
+        allIds: MutableList<Int>, liquorItemList: ArrayList<StationModel>
+    ): Boolean {
+        for (id in allIds) {
+            for (station in liquorItemList) {
+                if (station.ingredient == id) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     fun isQtyInIngredientsList(
         liquorItemList: ArrayList<StationModel>,
         item: CuratedIngredientsBaseModel,
@@ -622,6 +635,18 @@ object Constants {
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
             it.ingredient == item.fkIngredientMixer && it.quentity >= item.mixerQuantValue
+        }
+
+        // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
+        return isIngredientBaseMatchedAndQuantitySufficient
+    }
+    fun isQtyInParentChildList(
+        liquorItemList: ArrayList<StationModel>,
+        item: Int,
+        qty: Double
+    ): Boolean {
+        val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
+            it.ingredient == item && it.quentity >= item
         }
 
         // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
