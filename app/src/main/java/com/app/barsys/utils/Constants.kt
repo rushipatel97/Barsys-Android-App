@@ -646,7 +646,7 @@ object Constants {
         qty: Double
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
-            it.ingredient == item && it.quentity >= item
+            it.ingredient == item && it.quentity >= qty
         }
 
         // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
