@@ -42,6 +42,8 @@ import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.google.common.reflect.TypeToken
+import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 
@@ -73,6 +75,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var countDownTimer: CountDownTimer? = null
     private var isFromMakeAgain: Boolean = false
     private var isFromBarsys360: Boolean = false
+    private var isFromParentChildCheck: Boolean = false
     private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -155,11 +158,26 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         if (recipeModel!!.curatedIngredientsBaseModels != null) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 isFromBarsys360 = true
+                isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
 
-                message = makeStringFor360(
-                    recipeModel!!.curatedIngredientsBaseModels,
-                    recipeModel!!.curatedMixersBaseModels
-                )
+                if (isFromParentChildCheck) {
+                    val json = intent.getStringExtra("parentChildMapJson")
+                    val gson = Gson()
+                    val type = object : TypeToken<HashMap<Int, Int>>() {}.type
+                    val parentChildMap: HashMap<Int, Int> = gson.fromJson(json, type)
+                    message = makeStringFor360(
+                        recipeModel!!.curatedIngredientsBaseModels,
+                        recipeModel!!.curatedMixersBaseModels,
+                        parentChildMap
+                    )
+                } else {
+                    message = makeStringFor360(
+                        recipeModel!!.curatedIngredientsBaseModels,
+                        recipeModel!!.curatedMixersBaseModels
+                    )
+                }
+
+
                 Log.e("messageFor360", ": " + message)
             } else {
                 isFromBarsys360 = false
@@ -354,20 +372,30 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (isAdditionalIngredient) {
                     val intent = Intent(this, PouringCompleteActivity::class.java)
                     intent.putExtra("recipeId", recipeModel!!.id)
-                    intent.putExtra("statEventIngredients",statEventIngredients)
+                    intent.putExtra("statEventIngredients", statEventIngredients)
                     if (recipeModel!!.id == 0) {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
+                    }
+                    if (isFromParentChildCheck) {
+                        val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
+                        intent.putExtra("isFromParentChildCheck", true)
+                        intent.putExtra("parentChildMapJson", parentChildMapJson)
                     }
                     startActivity(intent)
                     finish()
                 } else {
                     val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
                     intent.putExtra("recipeId", recipeModel!!.id)
-                    intent.putExtra("statEventIngredients",statEventIngredients)
+                    intent.putExtra("statEventIngredients", statEventIngredients)
                     if (recipeModel!!.id == 0) {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
+                    }
+                    if (isFromParentChildCheck) {
+                        val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
+                        intent.putExtra("isFromParentChildCheck", true)
+                        intent.putExtra("parentChildMapJson", parentChildMapJson)
                     }
                     startActivity(intent)
                     finish()
@@ -513,6 +541,66 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             if (ingredient != null) {
                 result.add(station.station_name.toString())
                 result.add(ingredient.mixerQuantValue.toString())
+            }
+        }
+
+        while (result.size < 15) {
+            result.add("0")
+        }
+
+        return result.joinToString(",")
+    }
+
+    private fun makeStringFor360(
+        cocktailIngredientModels: List<CuratedIngredientsBaseModel>,
+        curatedMixersBaseModels: List<CuratedMixersBaseModel>,
+        parentChildMap: HashMap<Int, Int>
+    ): String {
+        //200,1,20,2,0,3,15,4,0,5,25,6,55,0,0
+
+        val stationModelList =
+            AppDatabase.getDatabase(this)!!.stationDao().all
+        val result = mutableListOf<String>()
+        result.add("200")
+
+
+        for (station in stationModelList) {
+            val ingredient =
+                cocktailIngredientModels.find { it.fkIngredientBase == station.ingredient }
+            if (ingredient != null) {
+                result.add(station.station_name.toString())
+                result.add(ingredient.baseQuantValue.toString())
+            } else {
+                for ((originalId, stationId) in parentChildMap) {
+                    if (stationId == station.ingredient) {
+                        val ingredient1 =
+                            cocktailIngredientModels.find { it.fkIngredientBase == originalId }
+                        if (ingredient1 != null) {
+                            result.add(station.station_name.toString())
+                            result.add(ingredient1.baseQuantValue.toString())
+                        }
+                    }
+                }
+            }
+        }
+
+        for (station in stationModelList) {
+            val ingredient =
+                curatedMixersBaseModels.find { it.fkIngredientMixer == station.ingredient }
+            if (ingredient != null) {
+                result.add(station.station_name.toString())
+                result.add(ingredient.mixerQuantValue.toString())
+            } else {
+                for ((originalId, stationId) in parentChildMap) {
+                    if (stationId == station.ingredient) {
+                        val ingredient1 =
+                            curatedMixersBaseModels.find { it.fkIngredientMixer == originalId }
+                        if (ingredient1 != null) {
+                            result.add(station.station_name.toString())
+                            result.add(ingredient1.mixerQuantValue.toString())
+                        }
+                    }
+                }
             }
         }
 

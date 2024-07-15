@@ -45,6 +45,7 @@ import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.bumptech.glide.Glide
+import com.google.gson.Gson
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
@@ -372,11 +373,19 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                         }
 
                                         if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
+                                            val gson = Gson()
+                                            val parentChildMapJson = gson.toJson(parentChildMap)
+
                                             val intent = Intent(
                                                 applicationContext,
                                                 PouringActivity::class.java
                                             )
                                             intent.putExtra("recipeId", recipeModel.id)
+                                            intent.putExtra("isFromParentChildCheck", true)
+                                            intent.putExtra(
+                                                "parentChildMapJson",
+                                                parentChildMapJson
+                                            )
                                             startActivityForResult(
                                                 intent,
                                                 Constants.MoreOptionRequestCode
@@ -618,8 +627,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val id: Int =
                     AppDatabase.getDatabase(this)?.mixersDao()
                         ?.getIngredientIdByName("Cranberry Juice")!!
-                mixerallIds.add(id)
-                addMixers(text)
+                if (!mixerallIds.contains(id)) {
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
+
                 parentChildMap[mixer.fkIngredientMixer] = id
             } else if (text.lowercase()
                     .contains(
@@ -630,8 +642,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val id: Int =
                     AppDatabase.getDatabase(this)?.mixersDao()
                         ?.getIngredientIdByName("Grapefruit Juice")!!
-                mixerallIds.add(id)
-                addMixers(text)
+                if (!mixerallIds.contains(id)) {
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
                 parentChildMap[mixer.fkIngredientMixer] = id
             } else if (text.lowercase()
                     .contains("Lemonade".lowercase(), ignoreCase = true)
@@ -639,8 +653,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val id: Int =
                     AppDatabase.getDatabase(this)?.mixersDao()
                         ?.getIngredientIdByName("Lemonade")!!
-                mixerallIds.add(id)
-                addMixers(text)
+                if (!mixerallIds.contains(id)) {
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
                 parentChildMap[mixer.fkIngredientMixer] = id
             } else if (text.lowercase()
                     .contains("Lime Juice".lowercase(), ignoreCase = true)
@@ -648,8 +664,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val id: Int =
                     AppDatabase.getDatabase(this)?.mixersDao()
                         ?.getIngredientIdByName("Lime Juice")!!
-                mixerallIds.add(id)
-                addMixers(text)
+                if (!mixerallIds.contains(id)) {
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
                 parentChildMap[mixer.fkIngredientMixer] = id
             } else if (text.lowercase()
                     .contains("Orange Juice".lowercase(), ignoreCase = true)
@@ -657,8 +675,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val id: Int =
                     AppDatabase.getDatabase(this)?.mixersDao()
                         ?.getIngredientIdByName("Orange Juice")!!
-                mixerallIds.add(id)
-                addMixers(text)
+                if (!mixerallIds.contains(id)) {
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
                 parentChildMap[mixer.fkIngredientMixer] = id
             } else if (text.lowercase()
                     .contains("Sugar Syrup".lowercase(), ignoreCase = true)
@@ -666,8 +686,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 val id: Int =
                     AppDatabase.getDatabase(this)?.mixersDao()
                         ?.getIngredientIdByName("Sugar Syrup")!!
-                mixerallIds.add(id)
-                addMixers(text)
+                if (!mixerallIds.contains(id)) {
+                    mixerallIds.add(id)
+                    addMixers(text)
+                }
                 parentChildMap[mixer.fkIngredientMixer] = id
             }
         }

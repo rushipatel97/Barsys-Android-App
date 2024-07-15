@@ -75,6 +75,12 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
+            val isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
+            if (isFromParentChildCheck) {
+                val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
+                intent.putExtra("isFromParentChildCheck", true)
+                intent.putExtra("parentChildMapJson", parentChildMapJson)
+            }
             startActivity(intent)
             finish()
         }

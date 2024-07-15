@@ -20,6 +20,8 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.google.common.reflect.TypeToken
+import com.google.gson.Gson
 
 class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
 
@@ -28,7 +30,8 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var isDeviceConnected = true
-
+    private var isFromParentChildCheck: Boolean = false
+    private var parentChildMap = HashMap<Int, Int>()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_drink_completed)
@@ -54,6 +57,14 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
 
             recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+        }
+
+        isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
+        if (isFromParentChildCheck) {
+            val json = intent.getStringExtra("parentChildMapJson")
+            val gson = Gson()
+            val type = object : TypeToken<HashMap<Int, Int>>() {}.type
+            parentChildMap = gson.fromJson(json, type)
         }
 
         init()
@@ -143,6 +154,12 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 if (recipeModel!!.id == 0) {
                     intent.putExtra("liquorItemList", liquorItemList)
                     intent.putExtra("mixerItemList", mixerItemList)
+                }
+                val isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
+                if (isFromParentChildCheck) {
+                    val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
+                    intent.putExtra("isFromParentChildCheck", true)
+                    intent.putExtra("parentChildMapJson", parentChildMapJson)
                 }
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 finish()
