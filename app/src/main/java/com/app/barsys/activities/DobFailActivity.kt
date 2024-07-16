@@ -14,8 +14,13 @@ class DobFailActivity : AppCompatActivity() {
 
         val backImageView: ImageView = findViewById(R.id.back_btn)
         val backHomeBtn: TextView = findViewById(R.id.back_home_btn)
+        val textView1: TextView = findViewById(R.id.textView1)
 
         backImageView.setOnClickListener { v: View? -> finish() }
         backHomeBtn.setOnClickListener { v: View? -> finish() }
+
+        val drinking_age = intent.getStringExtra("drinking_age")
+
+        textView1.text = "Oops! You need to be $drinking_age+ to enter the app."
     }
 }

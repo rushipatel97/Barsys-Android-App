@@ -1572,13 +1572,27 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             data?.getBooleanExtra("isFromSavedRecipe", false)
 
         if (fromRecipeDetails == true) {
+            val isFromParentChildCheck: Boolean? =
+                data?.getBooleanExtra("isFromParentChildCheck", false)
             val fragment: CreateFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 1) as CreateFragment
-            val recipeId: Int? = data?.getIntExtra("recipeId", 0)
-            val isCustom: Boolean? =
-                data?.getBooleanExtra("isCustom", false)
-            fragment.addRecipeData(recipeId!!, isCustom!!)
+            if (isFromParentChildCheck == true) {
+                val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+
+
+                val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                val isCustom: Boolean? =
+                    data?.getBooleanExtra("isCustom", false)
+                fragment.customizeRecipe360Data(parentChildMapJson, recipeId, isCustom)
+            } else {
+                val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                val isCustom: Boolean? =
+                    data?.getBooleanExtra("isCustom", false)
+                fragment.addRecipeData(recipeId!!, isCustom!!)
+            }
+
+
         } else if (isFromSavedRecipe == true) {
             val fragment: CreateFragment = viewPager
                 .adapter!!

@@ -1,1305 +1,1829 @@
 [
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1e8.svg",
-		"country": "Ascension Island",
-		"code": "ac"
+		"name": "Ascension Island",
+		"code": "AC",
+		"emoji": "🇦🇨",
+		"unicode": "U+1F1E6 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1e9.svg",
-		"country": "Andorra",
-		"code": "ad"
+		"name": "Andorra",
+		"code": "AD",
+		"emoji": "🇦🇩",
+		"unicode": "U+1F1E6 U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1ea.svg",
-		"country": "United Arab Emirates",
-		"code": "ae"
+		"name": "United Arab Emirates",
+		"code": "AE",
+		"emoji": "🇦🇪",
+		"unicode": "U+1F1E6 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1eb.svg",
-		"country": "Afghanistan",
-		"code": "af"
+		"name": "Afghanistan",
+		"code": "AF",
+		"emoji": "🇦🇫",
+		"unicode": "U+1F1E6 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1ec.svg",
-		"country": "Antigua & Barbuda",
-		"code": "ag"
+		"name": "Antigua & Barbuda",
+		"code": "AG",
+		"emoji": "🇦🇬",
+		"unicode": "U+1F1E6 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1ee.svg",
-		"country": "Anguilla",
-		"code": "ai"
+		"name": "Anguilla",
+		"code": "AI",
+		"emoji": "🇦🇮",
+		"unicode": "U+1F1E6 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f1.svg",
-		"country": "Albania",
-		"code": "al"
+		"name": "Albania",
+		"code": "AL",
+		"emoji": "🇦🇱",
+		"unicode": "U+1F1E6 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f2.svg",
-		"country": "Armenia",
-		"code": "am"
+		"name": "Armenia",
+		"code": "AM",
+		"emoji": "🇦🇲",
+		"unicode": "U+1F1E6 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f4.svg",
-		"country": "Angola",
-		"code": "ad"
+		"name": "Angola",
+		"code": "AO",
+		"emoji": "🇦🇴",
+		"unicode": "U+1F1E6 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f6.svg",
-		"country": "Antarctica",
-		"code": "aq"
+		"name": "Antarctica",
+		"code": "AQ",
+		"emoji": "🇦🇶",
+		"unicode": "U+1F1E6 U+1F1F6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AQ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f7.svg",
-		"country": "Argentina",
-		"code": "ar"
+		"name": "Argentina",
+		"code": "AR",
+		"emoji": "🇦🇷",
+		"unicode": "U+1F1E6 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f8.svg",
-		"country": "American Samoa",
-		"code": "as"
+		"name": "American Samoa",
+		"code": "AS",
+		"emoji": "🇦🇸",
+		"unicode": "U+1F1E6 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1f9.svg",
-		"country": "Austria",
-		"code": "at"
+		"name": "Austria",
+		"code": "AT",
+		"emoji": "🇦🇹",
+		"unicode": "U+1F1E6 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1fa.svg",
-		"country": "Australia",
-		"code": "au"
+		"name": "Australia",
+		"code": "AU",
+		"emoji": "🇦🇺",
+		"unicode": "U+1F1E6 U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1fc.svg",
-		"country": "Aruba",
-		"code": "aw"
+		"name": "Aruba",
+		"code": "AW",
+		"emoji": "🇦🇼",
+		"unicode": "U+1F1E6 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1fd.svg",
-		"country": "Åland Islands",
-		"code": "ax"
+		"name": "Åland Islands",
+		"code": "AX",
+		"emoji": "🇦🇽",
+		"unicode": "U+1F1E6 U+1F1FD",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AX.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e6-1f1ff.svg",
-		"country": "Azerbaijan",
-		"code": "az"
+		"name": "Azerbaijan",
+		"code": "AZ",
+		"emoji": "🇦🇿",
+		"unicode": "U+1F1E6 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/AZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1e6.svg",
-		"country": "Bosnia & Herzegovina",
-		"code": "ba"
+		"name": "Bosnia & Herzegovina",
+		"code": "BA",
+		"emoji": "🇧🇦",
+		"unicode": "U+1F1E7 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1e7.svg",
-		"country": "Barbados",
-		"code": "bb"
+		"name": "Barbados",
+		"code": "BB",
+		"emoji": "🇧🇧",
+		"unicode": "U+1F1E7 U+1F1E7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BB.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1e9.svg",
-		"country": "Bangladesh",
-		"code": "bd"
+		"name": "Bangladesh",
+		"code": "BD",
+		"emoji": "🇧🇩",
+		"unicode": "U+1F1E7 U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1ea.svg",
-		"country": "Belgium",
-		"code": "be"
+		"name": "Belgium",
+		"code": "BE",
+		"emoji": "🇧🇪",
+		"unicode": "U+1F1E7 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1eb.svg",
-		"country": "Burkina Faso",
-		"code": "bf"
+		"name": "Burkina Faso",
+		"code": "BF",
+		"emoji": "🇧🇫",
+		"unicode": "U+1F1E7 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1ec.svg",
-		"country": "Bulgaria",
-		"code": "bg"
+		"name": "Bulgaria",
+		"code": "BG",
+		"emoji": "🇧🇬",
+		"unicode": "U+1F1E7 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1ed.svg",
-		"country": "Bahrain",
-		"code": "bh"
+		"name": "Bahrain",
+		"code": "BH",
+		"emoji": "🇧🇭",
+		"unicode": "U+1F1E7 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1ee.svg",
-		"country": "Burundi",
-		"code": "bi"
+		"name": "Burundi",
+		"code": "BI",
+		"emoji": "🇧🇮",
+		"unicode": "U+1F1E7 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1ef.svg",
-		"country": "Benin",
-		"code": "bj"
+		"name": "Benin",
+		"code": "BJ",
+		"emoji": "🇧🇯",
+		"unicode": "U+1F1E7 U+1F1EF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BJ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f1.svg",
-		"country": "St. Barthélemy",
-		"code": "bl"
+		"name": "St. Barthélemy",
+		"code": "BL",
+		"emoji": "🇧🇱",
+		"unicode": "U+1F1E7 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f2.svg",
-		"country": "Bermuda",
-		"code": "bm"
+		"name": "Bermuda",
+		"code": "BM",
+		"emoji": "🇧🇲",
+		"unicode": "U+1F1E7 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f3.svg",
-		"country": "Brunei",
-		"code": "bn"
+		"name": "Brunei",
+		"code": "BN",
+		"emoji": "🇧🇳",
+		"unicode": "U+1F1E7 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f4.svg",
-		"country": "Bolivia",
-		"code": "bo"
+		"name": "Bolivia",
+		"code": "BO",
+		"emoji": "🇧🇴",
+		"unicode": "U+1F1E7 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f6.svg",
-		"country": "Caribbean Netherlands"
+		"name": "Caribbean Netherlands",
+		"code": "BQ",
+		"emoji": "🇧🇶",
+		"unicode": "U+1F1E7 U+1F1F6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BQ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f7.svg",
-		"country": "Brazil",
-		"code": "br"
+		"name": "Brazil",
+		"code": "BR",
+		"emoji": "🇧🇷",
+		"unicode": "U+1F1E7 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f8.svg",
-		"country": "Bahamas",
-		"code": "bs"
+		"name": "Bahamas",
+		"code": "BS",
+		"emoji": "🇧🇸",
+		"unicode": "U+1F1E7 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1f9.svg",
-		"country": "Bhutan",
-		"code": "bt"
+		"name": "Bhutan",
+		"code": "BT",
+		"emoji": "🇧🇹",
+		"unicode": "U+1F1E7 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1fb.svg",
-		"country": "Bouvet Island",
-		"code": "bv"
+		"name": "Bouvet Island",
+		"code": "BV",
+		"emoji": "🇧🇻",
+		"unicode": "U+1F1E7 U+1F1FB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BV.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1fc.svg",
-		"country": "Botswana",
-		"code": "bw"
+		"name": "Botswana",
+		"code": "BW",
+		"emoji": "🇧🇼",
+		"unicode": "U+1F1E7 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1fe.svg",
-		"country": "Belarus",
-		"code": "by"
+		"name": "Belarus",
+		"code": "BY",
+		"emoji": "🇧🇾",
+		"unicode": "U+1F1E7 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e7-1f1ff.svg",
-		"country": "Belize",
-		"code": "bz"
+		"name": "Belize",
+		"code": "BZ",
+		"emoji": "🇧🇿",
+		"unicode": "U+1F1E7 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/BZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1e6.svg",
-		"country": "Canada",
-		"code": "ca"
+		"name": "Canada",
+		"code": "CA",
+		"emoji": "🇨🇦",
+		"unicode": "U+1F1E8 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1e8.svg",
-		"country": "Cocos (Keeling) Islands",
-		"code": "cc"
+		"name": "Cocos (Keeling) Islands",
+		"code": "CC",
+		"emoji": "🇨🇨",
+		"unicode": "U+1F1E8 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1e9.svg",
-		"country": "Congo - Kinshasa",
-		"code": "cg"
+		"name": "Congo - Kinshasa",
+		"code": "CD",
+		"emoji": "🇨🇩",
+		"unicode": "U+1F1E8 U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1eb.svg",
-		"country": "Central African Republic",
-		"code": "cf"
+		"name": "Central African Republic",
+		"code": "CF",
+		"emoji": "🇨🇫",
+		"unicode": "U+1F1E8 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1ec.svg",
-		"country": "Congo - Brazzaville",
-		"code": "cd"
+		"name": "Congo - Brazzaville",
+		"code": "CG",
+		"emoji": "🇨🇬",
+		"unicode": "U+1F1E8 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1ed.svg",
-		"country": "Switzerland",
-		"code": "ch"
+		"name": "Switzerland",
+		"code": "CH",
+		"emoji": "🇨🇭",
+		"unicode": "U+1F1E8 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1ee.svg",
-		"country": "Côte d’Ivoire",
-		"code": "ci"
+		"name": "Côte d’Ivoire",
+		"code": "CI",
+		"emoji": "🇨🇮",
+		"unicode": "U+1F1E8 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f0.svg",
-		"country": "Cook Islands",
-		"code": "ck"
+		"name": "Cook Islands",
+		"code": "CK",
+		"emoji": "🇨🇰",
+		"unicode": "U+1F1E8 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f1.svg",
-		"country": "Chile",
-		"code": "cl"
+		"name": "Chile",
+		"code": "CL",
+		"emoji": "🇨🇱",
+		"unicode": "U+1F1E8 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f2.svg",
-		"country": "Cameroon",
-		"code": "cm"
+		"name": "Cameroon",
+		"code": "CM",
+		"emoji": "🇨🇲",
+		"unicode": "U+1F1E8 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f3.svg",
-		"country": "China",
-		"code": "cn"
+		"name": "China",
+		"code": "CN",
+		"emoji": "🇨🇳",
+		"unicode": "U+1F1E8 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f4.svg",
-		"country": "Colombia",
-		"code": "co"
+		"name": "Colombia",
+		"code": "CO",
+		"emoji": "🇨🇴",
+		"unicode": "U+1F1E8 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f5.svg",
-		"country": "Clipperton Island",
-		"code": "cp"
+		"name": "Clipperton Island",
+		"code": "CP",
+		"emoji": "🇨🇵",
+		"unicode": "U+1F1E8 U+1F1F5",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CP.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1f7.svg",
-		"country": "Costa Rica",
-		"code": "cr"
+		"name": "Costa Rica",
+		"code": "CR",
+		"emoji": "🇨🇷",
+		"unicode": "U+1F1E8 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1fa.svg",
-		"country": "Cuba",
-		"code": "cu"
+		"name": "Cuba",
+		"code": "CU",
+		"emoji": "🇨🇺",
+		"unicode": "U+1F1E8 U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1fb.svg",
-		"country": "Cape Verde",
-		"code": "cv"
+		"name": "Cape Verde",
+		"code": "CV",
+		"emoji": "🇨🇻",
+		"unicode": "U+1F1E8 U+1F1FB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CV.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1fc.svg",
-		"country": "Curaçao",
-		"code": "cw"
+		"name": "Curaçao",
+		"code": "CW",
+		"emoji": "🇨🇼",
+		"unicode": "U+1F1E8 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1fd.svg",
-		"country": "Christmas Island",
-		"code": "cx"
+		"name": "Christmas Island",
+		"code": "CX",
+		"emoji": "🇨🇽",
+		"unicode": "U+1F1E8 U+1F1FD",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CX.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1fe.svg",
-		"country": "Cyprus",
-		"code": "cy"
+		"name": "Cyprus",
+		"code": "CY",
+		"emoji": "🇨🇾",
+		"unicode": "U+1F1E8 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e8-1f1ff.svg",
-		"country": "Czechia",
-		"code": "cz"
+		"name": "Czechia",
+		"code": "CZ",
+		"emoji": "🇨🇿",
+		"unicode": "U+1F1E8 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/CZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1ea.svg",
-		"country": "Germany",
-		"code": "de"
+		"name": "Germany",
+		"code": "DE",
+		"emoji": "🇩🇪",
+		"unicode": "U+1F1E9 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1ec.svg",
-		"country": "Diego Garcia",
-		"code": "dg"
+		"name": "Diego Garcia",
+		"code": "DG",
+		"emoji": "🇩🇬",
+		"unicode": "U+1F1E9 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1ef.svg",
-		"country": "Djibouti",
-		"code": "dj"
+		"name": "Djibouti",
+		"code": "DJ",
+		"emoji": "🇩🇯",
+		"unicode": "U+1F1E9 U+1F1EF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DJ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1f0.svg",
-		"country": "Denmark",
-		"code": "dk"
+		"name": "Denmark",
+		"code": "DK",
+		"emoji": "🇩🇰",
+		"unicode": "U+1F1E9 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1f2.svg",
-		"country": "Dominica",
-		"code": "dm"
+		"name": "Dominica",
+		"code": "DM",
+		"emoji": "🇩🇲",
+		"unicode": "U+1F1E9 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1f4.svg",
-		"country": "Dominican Republic",
-		"code": "do"
+		"name": "Dominican Republic",
+		"code": "DO",
+		"emoji": "🇩🇴",
+		"unicode": "U+1F1E9 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1e9-1f1ff.svg",
-		"country": "Algeria",
-		"code": "dz"
+		"name": "Algeria",
+		"code": "DZ",
+		"emoji": "🇩🇿",
+		"unicode": "U+1F1E9 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/DZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1e6.svg",
-		"country": "Ceuta & Melilla",
-		"code": "ea"
+		"name": "Ceuta & Melilla",
+		"code": "EA",
+		"emoji": "🇪🇦",
+		"unicode": "U+1F1EA U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/EA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1e8.svg",
-		"country": "Ecuador",
-		"code": "ec"
+		"name": "Ecuador",
+		"code": "EC",
+		"emoji": "🇪🇨",
+		"unicode": "U+1F1EA U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/EC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1ea.svg",
-		"country": "Estonia",
-		"code": "ee"
+		"name": "Estonia",
+		"code": "EE",
+		"emoji": "🇪🇪",
+		"unicode": "U+1F1EA U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/EE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1ec.svg",
-		"country": "Egypt",
-		"code": "eg"
+		"name": "Egypt",
+		"code": "EG",
+		"emoji": "🇪🇬",
+		"unicode": "U+1F1EA U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/EG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1ed.svg",
-		"country": "Western Sahara",
-		"code": "eh"
+		"name": "Western Sahara",
+		"code": "EH",
+		"emoji": "🇪🇭",
+		"unicode": "U+1F1EA U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/EH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1f7.svg",
-		"country": "Eritrea",
-		"code": "er"
+		"name": "Eritrea",
+		"code": "ER",
+		"emoji": "🇪🇷",
+		"unicode": "U+1F1EA U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ER.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1f8.svg",
-		"country": "Spain",
-		"code": "es"
+		"name": "Spain",
+		"code": "ES",
+		"emoji": "🇪🇸",
+		"unicode": "U+1F1EA U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ES.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1f9.svg",
-		"country": "Ethiopia",
-		"code": "et"
+		"name": "Ethiopia",
+		"code": "ET",
+		"emoji": "🇪🇹",
+		"unicode": "U+1F1EA U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ET.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ea-1f1fa.svg",
-		"country": "European Union",
-		"code": "eu"
+		"name": "European Union",
+		"code": "EU",
+		"emoji": "🇪🇺",
+		"unicode": "U+1F1EA U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/EU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1eb-1f1ee.svg",
-		"country": "Finland",
-		"code": "fi"
+		"name": "Finland",
+		"code": "FI",
+		"emoji": "🇫🇮",
+		"unicode": "U+1F1EB U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/FI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1eb-1f1ef.svg",
-		"country": "Fiji",
-		"code": "fj"
+		"name": "Fiji",
+		"code": "FJ",
+		"emoji": "🇫🇯",
+		"unicode": "U+1F1EB U+1F1EF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/FJ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1eb-1f1f0.svg",
-		"country": "Falkland Islands",
-		"code": "fk"
+		"name": "Falkland Islands",
+		"code": "FK",
+		"emoji": "🇫🇰",
+		"unicode": "U+1F1EB U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/FK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1eb-1f1f2.svg",
-		"country": "Micronesia",
-		"code": "fm"
+		"name": "Micronesia",
+		"code": "FM",
+		"emoji": "🇫🇲",
+		"unicode": "U+1F1EB U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/FM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1eb-1f1f4.svg",
-		"country": "Faroe Islands",
-		"code": "fo"
+		"name": "Faroe Islands",
+		"code": "FO",
+		"emoji": "🇫🇴",
+		"unicode": "U+1F1EB U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/FO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1eb-1f1f7.svg",
-		"country": "France",
-		"code": "fr"
+		"name": "France",
+		"code": "FR",
+		"emoji": "🇫🇷",
+		"unicode": "U+1F1EB U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/FR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1e6.svg",
-		"country": "Gabon",
-		"code": "ga"
+		"name": "Gabon",
+		"code": "GA",
+		"emoji": "🇬🇦",
+		"unicode": "U+1F1EC U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1e7.svg",
-		"country": "United Kingdom",
-		"code": "gb"
+		"name": "United Kingdom",
+		"code": "GB",
+		"emoji": "🇬🇧",
+		"unicode": "U+1F1EC U+1F1E7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GB.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1e9.svg",
-		"country": "Grenada",
-		"code": "gd"
+		"name": "Grenada",
+		"code": "GD",
+		"emoji": "🇬🇩",
+		"unicode": "U+1F1EC U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1ea.svg",
-		"country": "Georgia",
-		"code": "ge"
+		"name": "Georgia",
+		"code": "GE",
+		"emoji": "🇬🇪",
+		"unicode": "U+1F1EC U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1eb.svg",
-		"country": "French Guiana",
-		"code": "gf"
+		"name": "French Guiana",
+		"code": "GF",
+		"emoji": "🇬🇫",
+		"unicode": "U+1F1EC U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1ec.svg",
-		"country": "Guernsey",
-		"code": "gg"
+		"name": "Guernsey",
+		"code": "GG",
+		"emoji": "🇬🇬",
+		"unicode": "U+1F1EC U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1ed.svg",
-		"country": "Ghana",
-		"code": "gh"
+		"name": "Ghana",
+		"code": "GH",
+		"emoji": "🇬🇭",
+		"unicode": "U+1F1EC U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1ee.svg",
-		"country": "Gibraltar",
-		"code": "gi"
+		"name": "Gibraltar",
+		"code": "GI",
+		"emoji": "🇬🇮",
+		"unicode": "U+1F1EC U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f1.svg",
-		"country": "Greenland",
-		"code": "gl"
+		"name": "Greenland",
+		"code": "GL",
+		"emoji": "🇬🇱",
+		"unicode": "U+1F1EC U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f2.svg",
-		"country": "Gambia",
-		"code": "gm"
+		"name": "Gambia",
+		"code": "GM",
+		"emoji": "🇬🇲",
+		"unicode": "U+1F1EC U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f3.svg",
-		"country": "Guinea",
-		"code": "gn"
+		"name": "Guinea",
+		"code": "GN",
+		"emoji": "🇬🇳",
+		"unicode": "U+1F1EC U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f5.svg",
-		"country": "Guadeloupe",
-		"code": "gp"
+		"name": "Guadeloupe",
+		"code": "GP",
+		"emoji": "🇬🇵",
+		"unicode": "U+1F1EC U+1F1F5",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GP.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f6.svg",
-		"country": "Equatorial Guinea",
-		"code": "gq"
+		"name": "Equatorial Guinea",
+		"code": "GQ",
+		"emoji": "🇬🇶",
+		"unicode": "U+1F1EC U+1F1F6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GQ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f7.svg",
-		"country": "Greece",
-		"code": "gr"
+		"name": "Greece",
+		"code": "GR",
+		"emoji": "🇬🇷",
+		"unicode": "U+1F1EC U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f8.svg",
-		"country": "South Georgia & South', Sandwich Islands",
-		"code": "gs"
+		"name": "South Georgia & South Sandwich Islands",
+		"code": "GS",
+		"emoji": "🇬🇸",
+		"unicode": "U+1F1EC U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1f9.svg",
-		"country": "Guatemala",
-		"code": "gt"
+		"name": "Guatemala",
+		"code": "GT",
+		"emoji": "🇬🇹",
+		"unicode": "U+1F1EC U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1fa.svg",
-		"country": "Guam",
-		"code": "gu"
+		"name": "Guam",
+		"code": "GU",
+		"emoji": "🇬🇺",
+		"unicode": "U+1F1EC U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1fc.svg",
-		"country": "Guinea-Bissau",
-		"code": "gw"
+		"name": "Guinea-Bissau",
+		"code": "GW",
+		"emoji": "🇬🇼",
+		"unicode": "U+1F1EC U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ec-1f1fe.svg",
-		"country": "Guyana",
-		"code": "gy"
+		"name": "Guyana",
+		"code": "GY",
+		"emoji": "🇬🇾",
+		"unicode": "U+1F1EC U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/GY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ed-1f1f0.svg",
-		"country": "Hong Kong SAR China",
-		"code": "hk"
+		"name": "Hong Kong SAR China",
+		"code": "HK",
+		"emoji": "🇭🇰",
+		"unicode": "U+1F1ED U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/HK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ed-1f1f2.svg",
-		"country": "Heard & McDonald Islands",
-		"code": "hm"
+		"name": "Heard & McDonald Islands",
+		"code": "HM",
+		"emoji": "🇭🇲",
+		"unicode": "U+1F1ED U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/HM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ed-1f1f3.svg",
-		"country": "Honduras",
-		"code": "hn"
+		"name": "Honduras",
+		"code": "HN",
+		"emoji": "🇭🇳",
+		"unicode": "U+1F1ED U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/HN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ed-1f1f7.svg",
-		"country": "Croatia",
-		"code": "hr"
+		"name": "Croatia",
+		"code": "HR",
+		"emoji": "🇭🇷",
+		"unicode": "U+1F1ED U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/HR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ed-1f1f9.svg",
-		"country": "Haiti",
-		"code": "ht"
+		"name": "Haiti",
+		"code": "HT",
+		"emoji": "🇭🇹",
+		"unicode": "U+1F1ED U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/HT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ed-1f1fa.svg",
-		"country": "Hungary",
-		"code": "hu"
+		"name": "Hungary",
+		"code": "HU",
+		"emoji": "🇭🇺",
+		"unicode": "U+1F1ED U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/HU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1e8.svg",
-		"country": "Canary Islands",
-		"code": "ic"
+		"name": "Canary Islands",
+		"code": "IC",
+		"emoji": "🇮🇨",
+		"unicode": "U+1F1EE U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1e9.svg",
-		"country": "Indonesia",
-		"code": "id"
+		"name": "Indonesia",
+		"code": "ID",
+		"emoji": "🇮🇩",
+		"unicode": "U+1F1EE U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ID.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1ea.svg",
-		"country": "Ireland",
-		"code": "ie"
+		"name": "Ireland",
+		"code": "IE",
+		"emoji": "🇮🇪",
+		"unicode": "U+1F1EE U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f1.svg",
-		"country": "Israel",
-		"code": "il"
+		"name": "Israel",
+		"code": "IL",
+		"emoji": "🇮🇱",
+		"unicode": "U+1F1EE U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f2.svg",
-		"country": "Isle of Man",
-		"code": "im"
+		"name": "Isle of Man",
+		"code": "IM",
+		"emoji": "🇮🇲",
+		"unicode": "U+1F1EE U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f3.svg",
-		"country": "India",
-		"code": "in"
+		"name": "India",
+		"code": "IN",
+		"emoji": "🇮🇳",
+		"unicode": "U+1F1EE U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f4.svg",
-		"country": "British Indian Ocean Territory",
-		"code": "io"
+		"name": "British Indian Ocean Territory",
+		"code": "IO",
+		"emoji": "🇮🇴",
+		"unicode": "U+1F1EE U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f6.svg",
-		"country": "Iraq",
-		"code": "iq"
+		"name": "Iraq",
+		"code": "IQ",
+		"emoji": "🇮🇶",
+		"unicode": "U+1F1EE U+1F1F6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IQ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f7.svg",
-		"country": "Iran"
+		"name": "Iran",
+		"code": "IR",
+		"emoji": "🇮🇷",
+		"unicode": "U+1F1EE U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f8.svg",
-		"country": "Iceland",
-		"code": "is"
+		"name": "Iceland",
+		"code": "IS",
+		"emoji": "🇮🇸",
+		"unicode": "U+1F1EE U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ee-1f1f9.svg",
-		"country": "Italy",
-		"code": "it"
+		"name": "Italy",
+		"code": "IT",
+		"emoji": "🇮🇹",
+		"unicode": "U+1F1EE U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/IT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ef-1f1ea.svg",
-		"country": "Jersey",
-		"code": "je"
+		"name": "Jersey",
+		"code": "JE",
+		"emoji": "🇯🇪",
+		"unicode": "U+1F1EF U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/JE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ef-1f1f2.svg",
-		"country": "Jamaica",
-		"code": "jm"
+		"name": "Jamaica",
+		"code": "JM",
+		"emoji": "🇯🇲",
+		"unicode": "U+1F1EF U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/JM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ef-1f1f4.svg",
-		"country": "Jordan",
-		"code": "jo"
+		"name": "Jordan",
+		"code": "JO",
+		"emoji": "🇯🇴",
+		"unicode": "U+1F1EF U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/JO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ef-1f1f5.svg",
-		"country": "Japan",
-		"code": "jp"
+		"name": "Japan",
+		"code": "JP",
+		"emoji": "🇯🇵",
+		"unicode": "U+1F1EF U+1F1F5",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/JP.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1ea.svg",
-		"country": "Kenya",
-		"code": "ke"
+		"name": "Kenya",
+		"code": "KE",
+		"emoji": "🇰🇪",
+		"unicode": "U+1F1F0 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1ec.svg",
-		"country": "Kyrgyzstan",
-		"code": "kg"
+		"name": "Kyrgyzstan",
+		"code": "KG",
+		"emoji": "🇰🇬",
+		"unicode": "U+1F1F0 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1ed.svg",
-		"country": "Cambodia",
-		"code": "kh"
+		"name": "Cambodia",
+		"code": "KH",
+		"emoji": "🇰🇭",
+		"unicode": "U+1F1F0 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1ee.svg",
-		"country": "Kiribati",
-		"code": "ki"
+		"name": "Kiribati",
+		"code": "KI",
+		"emoji": "🇰🇮",
+		"unicode": "U+1F1F0 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1f2.svg",
-		"country": "Comoros",
-		"code": "km"
+		"name": "Comoros",
+		"code": "KM",
+		"emoji": "🇰🇲",
+		"unicode": "U+1F1F0 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1f3.svg",
-		"country": "St. Kitts & Nevis",
-		"code": "kn"
+		"name": "St. Kitts & Nevis",
+		"code": "KN",
+		"emoji": "🇰🇳",
+		"unicode": "U+1F1F0 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1f5.svg",
-		"country": "North Korea",
-		"code": "kp"
+		"name": "North Korea",
+		"code": "KP",
+		"emoji": "🇰🇵",
+		"unicode": "U+1F1F0 U+1F1F5",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KP.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1f7.svg",
-		"country": "South Korea",
-		"code": "kr"
+		"name": "South Korea",
+		"code": "KR",
+		"emoji": "🇰🇷",
+		"unicode": "U+1F1F0 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1fc.svg",
-		"country": "Kuwait",
-		"code": "kw"
+		"name": "Kuwait",
+		"code": "KW",
+		"emoji": "🇰🇼",
+		"unicode": "U+1F1F0 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1fe.svg",
-		"country": "Cayman Islands",
-		"code": "ky"
+		"name": "Cayman Islands",
+		"code": "KY",
+		"emoji": "🇰🇾",
+		"unicode": "U+1F1F0 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f0-1f1ff.svg",
-		"country": "Kazakhstan",
-		"code": "kz"
+		"name": "Kazakhstan",
+		"code": "KZ",
+		"emoji": "🇰🇿",
+		"unicode": "U+1F1F0 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/KZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1e6.svg",
-		"country": "Laos",
-		"code": "la"
+		"name": "Laos",
+		"code": "LA",
+		"emoji": "🇱🇦",
+		"unicode": "U+1F1F1 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1e7.svg",
-		"country": "Lebanon",
-		"code": "lb"
+		"name": "Lebanon",
+		"code": "LB",
+		"emoji": "🇱🇧",
+		"unicode": "U+1F1F1 U+1F1E7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LB.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1e8.svg",
-		"country": "St. Lucia",
-		"code": "lc"
+		"name": "St. Lucia",
+		"code": "LC",
+		"emoji": "🇱🇨",
+		"unicode": "U+1F1F1 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1ee.svg",
-		"country": "Liechtenstein",
-		"code": "li"
+		"name": "Liechtenstein",
+		"code": "LI",
+		"emoji": "🇱🇮",
+		"unicode": "U+1F1F1 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1f0.svg",
-		"country": "Sri Lanka",
-		"code": "lk"
+		"name": "Sri Lanka",
+		"code": "LK",
+		"emoji": "🇱🇰",
+		"unicode": "U+1F1F1 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1f7.svg",
-		"country": "Liberia",
-		"code": "lr"
+		"name": "Liberia",
+		"code": "LR",
+		"emoji": "🇱🇷",
+		"unicode": "U+1F1F1 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1f8.svg",
-		"country": "Lesotho",
-		"code": "ls"
+		"name": "Lesotho",
+		"code": "LS",
+		"emoji": "🇱🇸",
+		"unicode": "U+1F1F1 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1f9.svg",
-		"country": "Lithuania",
-		"code": "lt"
+		"name": "Lithuania",
+		"code": "LT",
+		"emoji": "🇱🇹",
+		"unicode": "U+1F1F1 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1fa.svg",
-		"country": "Luxembourg",
-		"code": "lu"
+		"name": "Luxembourg",
+		"code": "LU",
+		"emoji": "🇱🇺",
+		"unicode": "U+1F1F1 U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1fb.svg",
-		"country": "Latvia",
-		"code": "lv"
+		"name": "Latvia",
+		"code": "LV",
+		"emoji": "🇱🇻",
+		"unicode": "U+1F1F1 U+1F1FB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LV.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f1-1f1fe.svg",
-		"country": "Libya",
-		"code": "ly"
+		"name": "Libya",
+		"code": "LY",
+		"emoji": "🇱🇾",
+		"unicode": "U+1F1F1 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/LY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1e6.svg",
-		"country": "Morocco",
-		"code": "ma"
+		"name": "Morocco",
+		"code": "MA",
+		"emoji": "🇲🇦",
+		"unicode": "U+1F1F2 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1e8.svg",
-		"country": "Monaco",
-		"code": "mc"
+		"name": "Monaco",
+		"code": "MC",
+		"emoji": "🇲🇨",
+		"unicode": "U+1F1F2 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1e9.svg",
-		"country": "Moldova",
-		"code": "md"
+		"name": "Moldova",
+		"code": "MD",
+		"emoji": "🇲🇩",
+		"unicode": "U+1F1F2 U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1ea.svg",
-		"country": "Montenegro",
-		"code": "me"
+		"name": "Montenegro",
+		"code": "ME",
+		"emoji": "🇲🇪",
+		"unicode": "U+1F1F2 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ME.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1eb.svg",
-		"country": "St. Martin",
-		"code": "mf"
+		"name": "St. Martin",
+		"code": "MF",
+		"emoji": "🇲🇫",
+		"unicode": "U+1F1F2 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1ec.svg",
-		"country": "Madagascar",
-		"code": "mg"
+		"name": "Madagascar",
+		"code": "MG",
+		"emoji": "🇲🇬",
+		"unicode": "U+1F1F2 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1ed.svg",
-		"country": "Marshall Islands",
-		"code": "mh"
+		"name": "Marshall Islands",
+		"code": "MH",
+		"emoji": "🇲🇭",
+		"unicode": "U+1F1F2 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f0.svg",
-		"country": "North Macedonia",
-		"code": "mk"
+		"name": "North Macedonia",
+		"code": "MK",
+		"emoji": "🇲🇰",
+		"unicode": "U+1F1F2 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f1.svg",
-		"country": "Mali",
-		"code": "ml"
+		"name": "Mali",
+		"code": "ML",
+		"emoji": "🇲🇱",
+		"unicode": "U+1F1F2 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ML.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f2.svg",
-		"country": "Myanmar (Burma)",
-		"code": "mm"
+		"name": "Myanmar (Burma)",
+		"code": "MM",
+		"emoji": "🇲🇲",
+		"unicode": "U+1F1F2 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f3.svg",
-		"country": "Mongolia",
-		"code": "mn"
+		"name": "Mongolia",
+		"code": "MN",
+		"emoji": "🇲🇳",
+		"unicode": "U+1F1F2 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f4.svg",
-		"country": "Macao Sar China",
-		"code": "mo"
+		"name": "Macao SAR China",
+		"code": "MO",
+		"emoji": "🇲🇴",
+		"unicode": "U+1F1F2 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f5.svg",
-		"country": "Northern Mariana Islands",
-		"code": "mp"
+		"name": "Northern Mariana Islands",
+		"code": "MP",
+		"emoji": "🇲🇵",
+		"unicode": "U+1F1F2 U+1F1F5",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MP.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f6.svg",
-		"country": "Martinique",
-		"code": "mq"
+		"name": "Martinique",
+		"code": "MQ",
+		"emoji": "🇲🇶",
+		"unicode": "U+1F1F2 U+1F1F6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MQ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f7.svg",
-		"country": "Mauritania",
-		"code": "mr"
+		"name": "Mauritania",
+		"code": "MR",
+		"emoji": "🇲🇷",
+		"unicode": "U+1F1F2 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f8.svg",
-		"country": "Montserrat",
-		"code": "ms"
+		"name": "Montserrat",
+		"code": "MS",
+		"emoji": "🇲🇸",
+		"unicode": "U+1F1F2 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1f9.svg",
-		"country": "Malta",
-		"code": "mt"
+		"name": "Malta",
+		"code": "MT",
+		"emoji": "🇲🇹",
+		"unicode": "U+1F1F2 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1fa.svg",
-		"country": "Mauritius",
-		"code": "mu"
+		"name": "Mauritius",
+		"code": "MU",
+		"emoji": "🇲🇺",
+		"unicode": "U+1F1F2 U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1fb.svg",
-		"country": "Maldives",
-		"code": "mv"
+		"name": "Maldives",
+		"code": "MV",
+		"emoji": "🇲🇻",
+		"unicode": "U+1F1F2 U+1F1FB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MV.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1fc.svg",
-		"country": "Malawi",
-		"code": "mw"
+		"name": "Malawi",
+		"code": "MW",
+		"emoji": "🇲🇼",
+		"unicode": "U+1F1F2 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1fd.svg",
-		"country": "Mexico",
-		"code": "mx"
+		"name": "Mexico",
+		"code": "MX",
+		"emoji": "🇲🇽",
+		"unicode": "U+1F1F2 U+1F1FD",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MX.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1fe.svg",
-		"country": "Malaysia",
-		"code": "my"
+		"name": "Malaysia",
+		"code": "MY",
+		"emoji": "🇲🇾",
+		"unicode": "U+1F1F2 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f2-1f1ff.svg",
-		"country": "Mozambique",
-		"code": "mz"
+		"name": "Mozambique",
+		"code": "MZ",
+		"emoji": "🇲🇿",
+		"unicode": "U+1F1F2 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/MZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1e6.svg",
-		"country": "Namibia",
-		"code": "na"
+		"name": "Namibia",
+		"code": "NA",
+		"emoji": "🇳🇦",
+		"unicode": "U+1F1F3 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1e8.svg",
-		"country": "New Caledonia",
-		"code": "nc"
+		"name": "New Caledonia",
+		"code": "NC",
+		"emoji": "🇳🇨",
+		"unicode": "U+1F1F3 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1ea.svg",
-		"country": "Niger",
-		"code": "ne"
+		"name": "Niger",
+		"code": "NE",
+		"emoji": "🇳🇪",
+		"unicode": "U+1F1F3 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1eb.svg",
-		"country": "Norfolk Island",
-		"code": "nf"
+		"name": "Norfolk Island",
+		"code": "NF",
+		"emoji": "🇳🇫",
+		"unicode": "U+1F1F3 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1ec.svg",
-		"country": "Nigeria",
-		"code": "ng"
+		"name": "Nigeria",
+		"code": "NG",
+		"emoji": "🇳🇬",
+		"unicode": "U+1F1F3 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1ee.svg",
-		"country": "Nicaragua",
-		"code": "ni"
+		"name": "Nicaragua",
+		"code": "NI",
+		"emoji": "🇳🇮",
+		"unicode": "U+1F1F3 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1f1.svg",
-		"country": "Netherlands",
-		"code": "nl"
+		"name": "Netherlands",
+		"code": "NL",
+		"emoji": "🇳🇱",
+		"unicode": "U+1F1F3 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1f4.svg",
-		"country": "Norway",
-		"code": "no"
+		"name": "Norway",
+		"code": "NO",
+		"emoji": "🇳🇴",
+		"unicode": "U+1F1F3 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1f5.svg",
-		"country": "Nepal",
-		"code": "np"
+		"name": "Nepal",
+		"code": "NP",
+		"emoji": "🇳🇵",
+		"unicode": "U+1F1F3 U+1F1F5",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NP.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1f7.svg",
-		"country": "Nauru",
-		"code": "nr"
+		"name": "Nauru",
+		"code": "NR",
+		"emoji": "🇳🇷",
+		"unicode": "U+1F1F3 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1fa.svg",
-		"country": "Niue",
-		"code": "nu"
+		"name": "Niue",
+		"code": "NU",
+		"emoji": "🇳🇺",
+		"unicode": "U+1F1F3 U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f3-1f1ff.svg",
-		"country": "New Zealand",
-		"code": "nz"
+		"name": "New Zealand",
+		"code": "NZ",
+		"emoji": "🇳🇿",
+		"unicode": "U+1F1F3 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/NZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f4-1f1f2.svg",
-		"country": "Oman",
-		"code": "om"
+		"name": "Oman",
+		"code": "OM",
+		"emoji": "🇴🇲",
+		"unicode": "U+1F1F4 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/OM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1e6.svg",
-		"country": "Panama",
-		"code": "pa"
+		"name": "Panama",
+		"code": "PA",
+		"emoji": "🇵🇦",
+		"unicode": "U+1F1F5 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1ea.svg",
-		"country": "Peru",
-		"code": "pe"
+		"name": "Peru",
+		"code": "PE",
+		"emoji": "🇵🇪",
+		"unicode": "U+1F1F5 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1eb.svg",
-		"country": "French Polynesia",
-		"code": "pf"
+		"name": "French Polynesia",
+		"code": "PF",
+		"emoji": "🇵🇫",
+		"unicode": "U+1F1F5 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1ec.svg",
-		"country": "Papua New Guinea",
-		"code": "pg"
+		"name": "Papua New Guinea",
+		"code": "PG",
+		"emoji": "🇵🇬",
+		"unicode": "U+1F1F5 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1ed.svg",
-		"country": "Philippines",
-		"code": "ph"
+		"name": "Philippines",
+		"code": "PH",
+		"emoji": "🇵🇭",
+		"unicode": "U+1F1F5 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f0.svg",
-		"country": "Pakistan",
-		"code": "pk"
+		"name": "Pakistan",
+		"code": "PK",
+		"emoji": "🇵🇰",
+		"unicode": "U+1F1F5 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f1.svg",
-		"country": "Poland",
-		"code": "pl"
+		"name": "Poland",
+		"code": "PL",
+		"emoji": "🇵🇱",
+		"unicode": "U+1F1F5 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f2.svg",
-		"country": "St. Pierre & Miquelon",
-		"code": "pm"
+		"name": "St. Pierre & Miquelon",
+		"code": "PM",
+		"emoji": "🇵🇲",
+		"unicode": "U+1F1F5 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f3.svg",
-		"country": "Pitcairn Islands",
-		"code": "pn"
+		"name": "Pitcairn Islands",
+		"code": "PN",
+		"emoji": "🇵🇳",
+		"unicode": "U+1F1F5 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f7.svg",
-		"country": "Puerto Rico",
-		"code": "pr"
+		"name": "Puerto Rico",
+		"code": "PR",
+		"emoji": "🇵🇷",
+		"unicode": "U+1F1F5 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f8.svg",
-		"country": "Palestinian Territories",
-		"code": "ps"
+		"name": "Palestinian Territories",
+		"code": "PS",
+		"emoji": "🇵🇸",
+		"unicode": "U+1F1F5 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1f9.svg",
-		"country": "Portugal",
-		"code": "pt"
+		"name": "Portugal",
+		"code": "PT",
+		"emoji": "🇵🇹",
+		"unicode": "U+1F1F5 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1fc.svg",
-		"country": "Palau",
-		"code": "pw"
+		"name": "Palau",
+		"code": "PW",
+		"emoji": "🇵🇼",
+		"unicode": "U+1F1F5 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f5-1f1fe.svg",
-		"country": "Paraguay",
-		"code": "py"
+		"name": "Paraguay",
+		"code": "PY",
+		"emoji": "🇵🇾",
+		"unicode": "U+1F1F5 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/PY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f6-1f1e6.svg",
-		"country": "Qatar",
-		"code": "qa"
+		"name": "Qatar",
+		"code": "QA",
+		"emoji": "🇶🇦",
+		"unicode": "U+1F1F6 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/QA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f7-1f1ea.svg",
-		"country": "Réunion",
-		"code": "re"
+		"name": "Réunion",
+		"code": "RE",
+		"emoji": "🇷🇪",
+		"unicode": "U+1F1F7 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/RE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f7-1f1f4.svg",
-		"country": "Romania",
-		"code": "ro"
+		"name": "Romania",
+		"code": "RO",
+		"emoji": "🇷🇴",
+		"unicode": "U+1F1F7 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/RO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f7-1f1f8.svg",
-		"country": "Serbia",
-		"code": "yu"
+		"name": "Serbia",
+		"code": "RS",
+		"emoji": "🇷🇸",
+		"unicode": "U+1F1F7 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/RS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f7-1f1fa.svg",
-		"country": "Russia",
-		"code": "ru"
+		"name": "Russia",
+		"code": "RU",
+		"emoji": "🇷🇺",
+		"unicode": "U+1F1F7 U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/RU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f7-1f1fc.svg",
-		"country": "Rwanda",
-		"code": "rw"
+		"name": "Rwanda",
+		"code": "RW",
+		"emoji": "🇷🇼",
+		"unicode": "U+1F1F7 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/RW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1e6.svg",
-		"country": "Saudi Arabia",
-		"code": "sa"
+		"name": "Saudi Arabia",
+		"code": "SA",
+		"emoji": "🇸🇦",
+		"unicode": "U+1F1F8 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1e7.svg",
-		"country": "Solomon Islands",
-		"code": "sb"
+		"name": "Solomon Islands",
+		"code": "SB",
+		"emoji": "🇸🇧",
+		"unicode": "U+1F1F8 U+1F1E7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SB.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1e8.svg",
-		"country": "Seychelles",
-		"code": "sc"
+		"name": "Seychelles",
+		"code": "SC",
+		"emoji": "🇸🇨",
+		"unicode": "U+1F1F8 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1e9.svg",
-		"country": "Sudan",
-		"code": "sd"
+		"name": "Sudan",
+		"code": "SD",
+		"emoji": "🇸🇩",
+		"unicode": "U+1F1F8 U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1ea.svg",
-		"country": "Sweden",
-		"code": "se"
+		"name": "Sweden",
+		"code": "SE",
+		"emoji": "🇸🇪",
+		"unicode": "U+1F1F8 U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1ec.svg",
-		"country": "Singapore",
-		"code": "sg"
+		"name": "Singapore",
+		"code": "SG",
+		"emoji": "🇸🇬",
+		"unicode": "U+1F1F8 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1ed.svg",
-		"country": "St. Helena",
-		"code": "sh"
+		"name": "St. Helena",
+		"code": "SH",
+		"emoji": "🇸🇭",
+		"unicode": "U+1F1F8 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1ee.svg",
-		"country": "Slovenia",
-		"code": "si"
+		"name": "Slovenia",
+		"code": "SI",
+		"emoji": "🇸🇮",
+		"unicode": "U+1F1F8 U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1ef.svg",
-		"country": "Svalbard & Jan Mayen",
-		"code": "sj"
+		"name": "Svalbard & Jan Mayen",
+		"code": "SJ",
+		"emoji": "🇸🇯",
+		"unicode": "U+1F1F8 U+1F1EF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SJ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f0.svg",
-		"country": "Slovakia",
-		"code": "sk"
+		"name": "Slovakia",
+		"code": "SK",
+		"emoji": "🇸🇰",
+		"unicode": "U+1F1F8 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f1.svg",
-		"country": "Sierra Leone",
-		"code": "sl"
+		"name": "Sierra Leone",
+		"code": "SL",
+		"emoji": "🇸🇱",
+		"unicode": "U+1F1F8 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f2.svg",
-		"country": "San Marino",
-		"code": "sm"
+		"name": "San Marino",
+		"code": "SM",
+		"emoji": "🇸🇲",
+		"unicode": "U+1F1F8 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f3.svg",
-		"country": "Senegal",
-		"code": "sn"
+		"name": "Senegal",
+		"code": "SN",
+		"emoji": "🇸🇳",
+		"unicode": "U+1F1F8 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f4.svg",
-		"country": "Somalia",
-		"code": "so"
+		"name": "Somalia",
+		"code": "SO",
+		"emoji": "🇸🇴",
+		"unicode": "U+1F1F8 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f7.svg",
-		"country": "Suriname",
-		"code": "sr"
+		"name": "Suriname",
+		"code": "SR",
+		"emoji": "🇸🇷",
+		"unicode": "U+1F1F8 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f8.svg",
-		"country": "South Sudan",
-		"code": "ss"
+		"name": "South Sudan",
+		"code": "SS",
+		"emoji": "🇸🇸",
+		"unicode": "U+1F1F8 U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1f9.svg",
-		"country": "São Tomé & Príncipe",
-		"code": "st"
+		"name": "São Tomé & Príncipe",
+		"code": "ST",
+		"emoji": "🇸🇹",
+		"unicode": "U+1F1F8 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ST.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1fb.svg",
-		"country": "El Salvador",
-		"code": "sv"
+		"name": "El Salvador",
+		"code": "SV",
+		"emoji": "🇸🇻",
+		"unicode": "U+1F1F8 U+1F1FB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SV.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1fd.svg",
-		"country": "Sint Maarten",
-		"code": "sx"
+		"name": "Sint Maarten",
+		"code": "SX",
+		"emoji": "🇸🇽",
+		"unicode": "U+1F1F8 U+1F1FD",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SX.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1fe.svg",
-		"country": "Syria",
-		"code": "sy"
+		"name": "Syria",
+		"code": "SY",
+		"emoji": "🇸🇾",
+		"unicode": "U+1F1F8 U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f8-1f1ff.svg",
-		"country": "Eswatini",
-		"code": "sz"
+		"name": "Eswatini",
+		"code": "SZ",
+		"emoji": "🇸🇿",
+		"unicode": "U+1F1F8 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1e6.svg",
-		"country": "Tristan Da Cunha",
-		"code": "sh"
+		"name": "Tristan da Cunha",
+		"code": "TA",
+		"emoji": "🇹🇦",
+		"unicode": "U+1F1F9 U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1e8.svg",
-		"country": "Turks & Caicos Islands",
-		"code": "tc"
+		"name": "Turks & Caicos Islands",
+		"code": "TC",
+		"emoji": "🇹🇨",
+		"unicode": "U+1F1F9 U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1e9.svg",
-		"country": "Chad",
-		"code": "td"
+		"name": "Chad",
+		"code": "TD",
+		"emoji": "🇹🇩",
+		"unicode": "U+1F1F9 U+1F1E9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TD.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1eb.svg",
-		"country": "French Southern Territories",
-		"code": "tf"
+		"name": "French Southern Territories",
+		"code": "TF",
+		"emoji": "🇹🇫",
+		"unicode": "U+1F1F9 U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1ec.svg",
-		"country": "Togo",
-		"code": "tg"
+		"name": "Togo",
+		"code": "TG",
+		"emoji": "🇹🇬",
+		"unicode": "U+1F1F9 U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1ed.svg",
-		"country": "Thailand",
-		"code": "th"
+		"name": "Thailand",
+		"code": "TH",
+		"emoji": "🇹🇭",
+		"unicode": "U+1F1F9 U+1F1ED",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TH.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1ef.svg",
-		"country": "Tajikistan",
-		"code": "tj"
+		"name": "Tajikistan",
+		"code": "TJ",
+		"emoji": "🇹🇯",
+		"unicode": "U+1F1F9 U+1F1EF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TJ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f0.svg",
-		"country": "Tokelau",
-		"code": "tk"
+		"name": "Tokelau",
+		"code": "TK",
+		"emoji": "🇹🇰",
+		"unicode": "U+1F1F9 U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f1.svg",
-		"country": "Timor-Leste",
-		"code": "tl"
+		"name": "Timor-Leste",
+		"code": "TL",
+		"emoji": "🇹🇱",
+		"unicode": "U+1F1F9 U+1F1F1",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TL.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f2.svg",
-		"country": "Turkmenistan",
-		"code": "tm"
+		"name": "Turkmenistan",
+		"code": "TM",
+		"emoji": "🇹🇲",
+		"unicode": "U+1F1F9 U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f3.svg",
-		"country": "Tunisia",
-		"code": "tn"
+		"name": "Tunisia",
+		"code": "TN",
+		"emoji": "🇹🇳",
+		"unicode": "U+1F1F9 U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f4.svg",
-		"country": "Tonga",
-		"code": "to"
+		"name": "Tonga",
+		"code": "TO",
+		"emoji": "🇹🇴",
+		"unicode": "U+1F1F9 U+1F1F4",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TO.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f7.svg",
-		"country": "Turkey",
-		"code": "tr"
+		"name": "Turkey",
+		"code": "TR",
+		"emoji": "🇹🇷",
+		"unicode": "U+1F1F9 U+1F1F7",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TR.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1f9.svg",
-		"country": "Trinidad & Tobago",
-		"code": "tt"
+		"name": "Trinidad & Tobago",
+		"code": "TT",
+		"emoji": "🇹🇹",
+		"unicode": "U+1F1F9 U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1fb.svg",
-		"country": "Tuvalu",
-		"code": "tv"
+		"name": "Tuvalu",
+		"code": "TV",
+		"emoji": "🇹🇻",
+		"unicode": "U+1F1F9 U+1F1FB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TV.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1fc.svg",
-		"country": "Taiwan",
-		"code": "tw"
+		"name": "Taiwan",
+		"code": "TW",
+		"emoji": "🇹🇼",
+		"unicode": "U+1F1F9 U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1f9-1f1ff.svg",
-		"country": "Tanzania",
-		"code": "tz"
+		"name": "Tanzania",
+		"code": "TZ",
+		"emoji": "🇹🇿",
+		"unicode": "U+1F1F9 U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/TZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1e6.svg",
-		"country": "Ukraine",
-		"code": "ua"
+		"name": "Ukraine",
+		"code": "UA",
+		"emoji": "🇺🇦",
+		"unicode": "U+1F1FA U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/UA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1ec.svg",
-		"country": "Uganda",
-		"code": "ug"
+		"name": "Uganda",
+		"code": "UG",
+		"emoji": "🇺🇬",
+		"unicode": "U+1F1FA U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/UG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1f2.svg",
-		"country": "U.S. Outlying Islands",
-		"code": "um"
+		"name": "U.S. Outlying Islands",
+		"code": "UM",
+		"emoji": "🇺🇲",
+		"unicode": "U+1F1FA U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/UM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1f3.svg",
-		"country": "United Nations",
-		"code": "un"
+		"name": "United Nations",
+		"code": "UN",
+		"emoji": "🇺🇳",
+		"unicode": "U+1F1FA U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/UN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1f8.svg",
-		"country": "United States",
-		"code": "us"
+		"name": "United States",
+		"code": "US",
+		"emoji": "🇺🇸",
+		"unicode": "U+1F1FA U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/US.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1fe.svg",
-		"country": "Uruguay",
-		"code": "uy"
+		"name": "Uruguay",
+		"code": "UY",
+		"emoji": "🇺🇾",
+		"unicode": "U+1F1FA U+1F1FE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/UY.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fa-1f1ff.svg",
-		"country": "Uzbekistan",
-		"code": "uz"
+		"name": "Uzbekistan",
+		"code": "UZ",
+		"emoji": "🇺🇿",
+		"unicode": "U+1F1FA U+1F1FF",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/UZ.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1e6.svg",
-		"country": "Vatican City",
-		"code": "va"
+		"name": "Vatican City",
+		"code": "VA",
+		"emoji": "🇻🇦",
+		"unicode": "U+1F1FB U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1e8.svg",
-		"country": "St. Vincent & Grenadines",
-		"code": "vc"
+		"name": "St. Vincent & Grenadines",
+		"code": "VC",
+		"emoji": "🇻🇨",
+		"unicode": "U+1F1FB U+1F1E8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VC.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1ea.svg",
-		"country": "Venezuela",
-		"code": "ve"
+		"name": "Venezuela",
+		"code": "VE",
+		"emoji": "🇻🇪",
+		"unicode": "U+1F1FB U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1ec.svg",
-		"country": "British Virgin Islands",
-		"code": "vg"
+		"name": "British Virgin Islands",
+		"code": "VG",
+		"emoji": "🇻🇬",
+		"unicode": "U+1F1FB U+1F1EC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VG.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1ee.svg",
-		"country": "U.S. Virgin Islands",
-		"code": "vi"
+		"name": "U.S. Virgin Islands",
+		"code": "VI",
+		"emoji": "🇻🇮",
+		"unicode": "U+1F1FB U+1F1EE",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VI.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1f3.svg",
-		"country": "Vietnam",
-		"code": "vn"
+		"name": "Vietnam",
+		"code": "VN",
+		"emoji": "🇻🇳",
+		"unicode": "U+1F1FB U+1F1F3",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VN.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fb-1f1fa.svg",
-		"country": "Vanuatu",
-		"code": "vu"
+		"name": "Vanuatu",
+		"code": "VU",
+		"emoji": "🇻🇺",
+		"unicode": "U+1F1FB U+1F1FA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/VU.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fc-1f1eb.svg",
-		"country": "Wallis & Futuna",
-		"code": "wf"
+		"name": "Wallis & Futuna",
+		"code": "WF",
+		"emoji": "🇼🇫",
+		"unicode": "U+1F1FC U+1F1EB",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/WF.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fc-1f1f8.svg",
-		"country": "Samoa",
-		"code": "ws"
+		"name": "Samoa",
+		"code": "WS",
+		"emoji": "🇼🇸",
+		"unicode": "U+1F1FC U+1F1F8",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/WS.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fd-1f1f0.svg",
-		"country": "Kosovo",
-		"code": "xk"
+		"name": "Kosovo",
+		"code": "XK",
+		"emoji": "🇽🇰",
+		"unicode": "U+1F1FD U+1F1F0",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/XK.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fe-1f1ea.svg",
-		"country": "Yemen",
-		"code": "ye"
+		"name": "Yemen",
+		"code": "YE",
+		"emoji": "🇾🇪",
+		"unicode": "U+1F1FE U+1F1EA",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/YE.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1fe-1f1f9.svg",
-		"country": "Mayotte",
-		"code": "yt"
+		"name": "Mayotte",
+		"code": "YT",
+		"emoji": "🇾🇹",
+		"unicode": "U+1F1FE U+1F1F9",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/YT.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ff-1f1e6.svg",
-		"country": "South Africa",
-		"code": "za"
+		"name": "South Africa",
+		"code": "ZA",
+		"emoji": "🇿🇦",
+		"unicode": "U+1F1FF U+1F1E6",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ZA.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ff-1f1f2.svg",
-		"country": "Zambia",
-		"code": "zm"
+		"name": "Zambia",
+		"code": "ZM",
+		"emoji": "🇿🇲",
+		"unicode": "U+1F1FF U+1F1F2",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ZM.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f1ff-1f1fc.svg",
-		"country": "Zimbabwe",
-		"code": "zw"
+		"name": "Zimbabwe",
+		"code": "ZW",
+		"emoji": "🇿🇼",
+		"unicode": "U+1F1FF U+1F1FC",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ZW.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f3f4-e0067-e0062-e0065-e006e-e0067-e007f.svg",
-		"country": "England",
-		"code": "uk"
+		"name": "England",
+		"code": "ENGLAND",
+		"emoji": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+		"unicode": "U+1F3F4 U+E0067 U+E0062 U+E0065 U+E006E U+E0067 U+E007F",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/ENGLAND.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f3f4-e0067-e0062-e0073-e0063-e0074-e007f.svg",
-		"country": "Scotland",
-		"code": "uk"
+		"name": "Scotland",
+		"code": "SCOTLAND",
+		"emoji": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+		"unicode": "U+1F3F4 U+E0067 U+E0062 U+E0073 U+E0063 U+E0074 U+E007F",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/SCOTLAND.svg"
 	},
 	{
-		"flag": "https://twemoji.maxcdn.com/2/svg/1f3f4-e0067-e0062-e0077-e006c-e0073-e007f.svg",
-		"country": "Wales",
-		"code": "uk"
+		"name": "Wales",
+		"code": "WALES",
+		"emoji": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+		"unicode": "U+1F3F4 U+E0067 U+E0062 U+E0077 U+E006C U+E0073 U+E007F",
+		"image": "https://cdn.jsdelivr.net/npm/country-flag-emoji-json@2.0.0/dist/images/WALES.svg"
 	}
 ]

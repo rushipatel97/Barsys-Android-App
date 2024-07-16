@@ -10,9 +10,11 @@ import android.view.KeyEvent
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.text.isDigitsOnly
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.CountryDetailsModel
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -31,7 +33,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
 
     private lateinit var bottomLayout: RelativeLayout
     private var isFromLogin = false
-
+    private var drinking_age = ""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dobactivity)
@@ -128,6 +130,11 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
 
             if (!isMoreThan25YearsApart(date)) {
                 val intent = Intent(this, DobFailActivity::class.java)
+                if (!drinking_age.isNullOrEmpty() && drinking_age.isDigitsOnly()) {
+                    intent.putExtra("drinking_age", drinking_age)
+                } else {
+                    intent.putExtra("drinking_age", "25")
+                }
                 startActivity(intent)
                 return@setOnClickListener
             }
@@ -201,15 +208,37 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         calendarParsed.time = parsedDate
 
         val yearDifference = calendarCurrent.get(Calendar.YEAR) - calendarParsed.get(Calendar.YEAR)
+        val jsonCountryCodes = Constants.readJsonFromAssets(this, "country_codes.json")
+        val countryDetailsList = CountryDetailsModel().getAllCountryDetails(jsonCountryCodes!!)
+        val dialUpCode = Config.getPrefString("dialCode")
 
-        return if (yearDifference > 25) {
-            true
-        } else if (yearDifference == 25) {
-            calendarCurrent.add(Calendar.YEAR, -25)
-            calendarCurrent.timeInMillis > calendarParsed.timeInMillis
-        } else {
-            false
+
+        if (!dialUpCode.isNullOrEmpty()) {
+            drinking_age = countryDetailsList.firstOrNull {
+                it.dial_code.lowercase().trim() == dialUpCode.lowercase().trim()
+            }?.drinking_age!!
+
         }
+        if (!drinking_age.isNullOrEmpty() && drinking_age.isDigitsOnly()) {
+            return if (yearDifference > drinking_age.toInt()) {
+                true
+            } else if (yearDifference == drinking_age.toInt()) {
+                calendarCurrent.add(Calendar.YEAR, -drinking_age.toInt())
+                calendarCurrent.timeInMillis > calendarParsed.timeInMillis
+            } else {
+                false
+            }
+        } else {
+            return if (yearDifference > 25) {
+                true
+            } else if (yearDifference == 25) {
+                calendarCurrent.add(Calendar.YEAR, -25)
+                calendarCurrent.timeInMillis > calendarParsed.timeInMillis
+            } else {
+                false
+            }
+        }
+
     }
 
 

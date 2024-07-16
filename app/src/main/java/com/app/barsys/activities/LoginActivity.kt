@@ -26,6 +26,7 @@ import com.app.barsys.models.CountryTimeZone
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.getCountryFromTimezone
@@ -155,6 +156,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                         loginApiCallv1(this, phoneString, "loginV1")
                         // verifyphonenumberv1(this, phoneString, "verifyPhone")
                     }
+                    Config.setPrefString("dialCode", codeTextView.text.toString().trim())
                 } else {
                     Commons.showMessage(this, "Please enter proper Mobile Number")
                 }
@@ -212,7 +214,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
 
         val countyFlag = countryDetailsList.firstOrNull {
             it.code.lowercase().trim() == countryCode.lowercase().trim()
-        }?.flag
+        }?.image
 
         val countyDialCode: String? = countryDetailsDialCodeList.firstOrNull {
             it.code.lowercase().trim() == countryCode.lowercase().trim()

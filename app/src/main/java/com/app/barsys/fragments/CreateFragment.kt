@@ -36,12 +36,13 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.isLiquorOrMixerItemInList
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
+import com.google.common.reflect.TypeToken
+import com.google.gson.Gson
 
 class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     CustomBottomSheetDialogFragment.UpdateList, SelectedBottomLiquorAndMixerAdapter.UpdateQuantity {
@@ -74,7 +75,9 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     var isMlSelect = true
     var isFromRecipeDetails = false
     var isCustom = false
+    var isFromParentChildCheck = false
     var isSelectedMl = true
+    private var parentChildMap = HashMap<Int, Int>()
 
     var liquorStationItemList = ArrayList<LiquorAndMixerItemModel>()
     var mixerStationItemList = ArrayList<LiquorAndMixerItemModel>()
@@ -105,11 +108,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             singleItemSelectRv.adapter = liquorAdapter
             singleItemSelectRv.onFlingListener = null
 
-           /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                singleItemSelectRv, requireContext(), liquorItemList,
-                null, null,
-                singleItemSelectRv.layoutManager as LinearLayoutManager
-            )*/
+            /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                 singleItemSelectRv, requireContext(), liquorItemList,
+                 null, null,
+                 singleItemSelectRv.layoutManager as LinearLayoutManager
+             )*/
         } else {
             itemCountTv.text = "(" + liquorItemList.size + ")"
             singleItemSelectRv.visibility = View.GONE
@@ -139,11 +142,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             singleItemSelectRv.adapter = mixerAdapter
             singleItemSelectRv.onFlingListener = null
 
-           /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                singleItemSelectRv, requireContext(), null,
-                mixerItemList, null,
-                singleItemSelectRv.layoutManager as LinearLayoutManager
-            )*/
+            /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                 singleItemSelectRv, requireContext(), null,
+                 mixerItemList, null,
+                 singleItemSelectRv.layoutManager as LinearLayoutManager
+             )*/
 
         } else {
             itemCountTv.text = "(" + mixerItemList.size + ")"
@@ -455,7 +458,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         }
     }
 
-    fun setStationData() {
+    fun setStationData(recipeModel: RecipeModel? = null) {
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             stationCreateLayout.visibility = View.VISIBLE
             myBarCreateLayout.visibility = View.GONE
@@ -463,32 +466,64 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             mixerStationItemList.clear()
             liquorStationItemList.clear()
             bothSelectedStationItemList.clear()
-
             val stationModelList =
                 AppDatabase.getDatabase(requireContext())!!.stationDao().all
 
-            for (itemModel in stationModelList) {
-                var itemName = ""
-                if (itemModel.type.equals("1")) {
-                    itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
-                        .getName(itemModel.ingredient)
-                    val liquorAndMixerItemModel =
+            if (isFromParentChildCheck && recipeModel != null) {
+                isFromParentChildCheck = false
+                for (rM in recipeModel.curatedIngredientsBaseModels) {
+                    liquorStationItemList.add(
                         LiquorAndMixerItemModel(
-                            itemName,
+                            rM.name,
+                            "",
+                            false,
+                            "",
                             0.0,
-                            itemModel.ingredient
+                            rM.fkIngredientBase,
+                            0,
+                            0
                         )
-                    mixerStationItemList.add(liquorAndMixerItemModel)
-                } else {
-                    itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                        .getName(itemModel.ingredient)
-                    val liquorAndMixerItemModel =
+                    )
+                }
+
+                for (rM in recipeModel.curatedMixersBaseModels) {
+                    mixerStationItemList.add(
                         LiquorAndMixerItemModel(
-                            itemName,
+                            rM.name,
+                            "",
+                            false,
+                            "",
                             0.0,
-                            itemModel.ingredient
+                            rM.fkIngredientMixer,
+                            0,
+                            0
                         )
-                    liquorStationItemList.add(liquorAndMixerItemModel)
+                    )
+                }
+            } else {
+                for (itemModel in stationModelList) {
+                    var itemName = ""
+                    if (itemModel.type.equals("1")) {
+                        itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+                            .getName(itemModel.ingredient)
+                        val liquorAndMixerItemModel =
+                            LiquorAndMixerItemModel(
+                                itemName,
+                                0.0,
+                                itemModel.ingredient
+                            )
+                        mixerStationItemList.add(liquorAndMixerItemModel)
+                    } else {
+                        itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+                            .getName(itemModel.ingredient)
+                        val liquorAndMixerItemModel =
+                            LiquorAndMixerItemModel(
+                                itemName,
+                                0.0,
+                                itemModel.ingredient
+                            )
+                        liquorStationItemList.add(liquorAndMixerItemModel)
+                    }
                 }
             }
 
@@ -527,11 +562,21 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             var isMixerQtyAvailable = false
                             if (liquorStationItemList.isNotEmpty()) {
                                 for (station in liquorStationItemList) {
-                                    isLiquorQtyAvailable = Constants.isStationQtyInCustomList(
-                                        stationModelList as ArrayList<StationModel>,
-                                        station,
-                                        isLiquorQtyAvailable
-                                    )
+                                    if (isFromRecipeDetails && parentChildMap.isNotEmpty()) {
+                                        isLiquorQtyAvailable =
+                                            Constants.isStationQtyInCustomListParentCheck(
+                                                stationModelList as ArrayList<StationModel>,
+                                                station,
+                                                parentChildMap
+                                            )
+                                    } else {
+                                        isLiquorQtyAvailable = Constants.isStationQtyInCustomList(
+                                            stationModelList as ArrayList<StationModel>,
+                                            station,
+                                            isLiquorQtyAvailable
+                                        )
+                                    }
+
                                     if (!isLiquorQtyAvailable) {
                                         break
                                     }
@@ -541,11 +586,22 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             }
                             if (mixerStationItemList.isNotEmpty()) {
                                 for (station in mixerStationItemList) {
-                                    isMixerQtyAvailable = Constants.isStationQtyInCustomList(
-                                        stationModelList as ArrayList<StationModel>,
-                                        station,
-                                        isLiquorQtyAvailable
-                                    )
+                                    if (isFromRecipeDetails && parentChildMap.isNotEmpty()) {
+                                        isMixerQtyAvailable =
+                                            Constants.isStationQtyInCustomListParentCheck(
+                                                stationModelList as ArrayList<StationModel>,
+                                                station,
+                                                parentChildMap
+                                            )
+
+                                    } else {
+                                        isMixerQtyAvailable = Constants.isStationQtyInCustomList(
+                                            stationModelList as ArrayList<StationModel>,
+                                            station,
+                                            isLiquorQtyAvailable
+                                        )
+                                    }
+
                                     if (!isMixerQtyAvailable) {
                                         break
                                     }
@@ -565,6 +621,13 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                 intent.putExtra("liquorItemList", filteredLiquorStationItemList)
                                 intent.putExtra("mixerItemList", filteredMixerStationItemList)
                                 intent.putExtra("recipeId", 0)
+
+                                if (isFromRecipeDetails) {
+                                    val parentChildMapJson =
+                                        intent.getStringExtra("parentChildMapJson")
+                                    intent.putExtra("isFromParentChildCheck", true)
+                                    intent.putExtra("parentChildMapJson", parentChildMapJson)
+                                }
                                 startActivity(intent)
                             } else {
                                 Commons.showMessage(
@@ -602,6 +665,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                         intent.putExtra("liquorItemList", filteredLiquorStationItemList)
                         intent.putExtra("mixerItemList", filteredMixerStationItemList)
+                        if (isFromRecipeDetails) {
+                            intent.putExtra("fromRecipeDetails", true)
+                            intent.putExtra("isCustom", isCustom)
+                            intent.putExtra("recipeId", recipeId)
+                        }
                         requireActivity().startActivityForResult(intent, 111)
                     } else {
                         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
@@ -688,6 +756,70 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
         }
 
+    }
+
+    fun customizeRecipe360Data(parentChildMapJson: String?, recipeId: Int?, isCustom: Boolean?) {
+        val gson = Gson()
+        val type = object : TypeToken<HashMap<Int, Int>>() {}.type
+        if (!parentChildMapJson.isNullOrEmpty()) {
+            parentChildMap = gson.fromJson(parentChildMapJson, type)
+        }
+
+        isFromParentChildCheck = true
+        isFromRecipeDetails = true
+        this.recipeId = recipeId!!
+        this.isCustom = isCustom!!
+
+        if (isCustom) {
+            var recipeModel = RecipeModel()
+
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+            val userCuratedMixersBaseModels =
+                AppDatabase.getDatabase(requireContext())?.userCuratedMixerBaseDao()
+                    ?.getAll(recipeId)
+
+            for (mixer in userCuratedMixersBaseModels!!) {
+                val curatedMixer = CuratedMixersBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+                curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer
+                curatedMixer.fkNewIngredientMixer = mixer.fkNewIngredientMixer
+                curatedMixer.name = mixer.name
+                mixers.add(curatedMixer)
+            }
+            recipeModel.curatedMixersBaseModels = mixers
+
+            val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+            val userCuratedIngredientsBaseModel =
+                AppDatabase.getDatabase(requireContext())?.userCuratedIngredientsBaseDao()
+                    ?.getAll(recipeId)
+
+            for (mixer in userCuratedIngredientsBaseModel!!) {
+                val curatedMixer = CuratedIngredientsBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                curatedMixer.fkIngredientBase = mixer.fkIngredientBase!!
+                curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase!!
+                curatedMixer.name = mixer.name
+                bases.add(curatedMixer)
+            }
+            recipeModel.curatedIngredientsBaseModels = bases
+            setStationData(recipeModel)
+
+        } else {
+            var recipeModel =
+                AppDatabase.getDatabase(requireContext())?.recipeDao()?.getFromId(recipeId)
+            if (recipeModel != null) {
+                recipeModel = Config.getRecipe(requireContext(), recipeModel)
+                recipeModel.curatedIngredientsGarnishModels =
+                    AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
+                        ?.getAll(recipeId) as ArrayList<CuratedIngredientsGarnishModel>
+                setStationData(recipeModel)
+            }
+        }
     }
 
     private fun setRecipeModelData(recipeModel: RecipeModel) {

@@ -615,6 +615,24 @@ object Constants {
         return false
     }
 
+    fun isStationInParentIngredientsList2(
+        allIds: MutableList<Int>, liquorItemList: ArrayList<StationModel>
+    ): Boolean {
+        for (id in allIds) {
+            var matchFound = false
+            for (station in liquorItemList) {
+                if (station.ingredient == id) {
+                    matchFound = true
+                    break
+                }
+            }
+            if (!matchFound) {
+                return false
+            }
+        }
+        return true
+    }
+
     fun isQtyInIngredientsList(
         liquorItemList: ArrayList<StationModel>,
         item: CuratedIngredientsBaseModel,
@@ -640,6 +658,7 @@ object Constants {
         // Return true if the above condition is met, otherwise return the value of isIngredientsQtyAvailable
         return isIngredientBaseMatchedAndQuantitySufficient
     }
+
     fun isQtyInParentChildList(
         liquorItemList: ArrayList<StationModel>,
         item: Int,
@@ -667,6 +686,30 @@ object Constants {
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
             it.ingredient == item.id && it.quentity >= item.qty
+        }
+        return isIngredientBaseMatchedAndQuantitySufficient
+    }
+
+    fun isStationQtyInCustomListParentCheck(
+        stationItemList: ArrayList<StationModel>,
+        item: LiquorAndMixerItemModel,
+        parentChildMap: HashMap<Int, Int>
+    ): Boolean {
+        var isIngredientBaseMatchedAndQuantitySufficient = stationItemList.any {
+            it.ingredient == item.id && it.quentity >= item.qty
+        }
+
+        if (!isIngredientBaseMatchedAndQuantitySufficient) {
+            for ((originalId, stationId) in parentChildMap) {
+                if (item.id == originalId) {
+                    for (stationItem in stationItemList) {
+                        if (stationItem.ingredient == stationId && stationItem.quentity >= item.qty) {
+                            isIngredientBaseMatchedAndQuantitySufficient = true
+                        }
+                    }
+                }
+
+            }
         }
         return isIngredientBaseMatchedAndQuantitySufficient
     }

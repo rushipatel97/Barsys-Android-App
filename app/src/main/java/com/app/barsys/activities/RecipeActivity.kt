@@ -41,6 +41,7 @@ import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostShareApiCall
 import com.app.barsys.utils.Constants.isStationInParentIngredientsList
+import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
@@ -220,19 +221,18 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         }
 
         customizeImageView.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                checkParentChildLogic()
+            } else {
+                val intent = Intent()
+                intent.putExtra("tab", 2)
+                intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("fromRecipeDetails", true)
+                intent.putExtra("isCustom", isCustom)
+                setResult(RESULT_OK, intent)
+                finish()
+            }
 
-            /* val intent = Intent(this, SaveDrinkActivity::class.java)
-             intent.putExtra("recipeId", recipeModel.id)
-             intent.putExtra("fromRecipeDetails", true)
-             intent.putExtra("isCustom", isCustom)
-             startActivityForResult(intent, Constants.MoreOptionRequestCode)*/
-            val intent = Intent()
-            intent.putExtra("tab", 2)
-            intent.putExtra("recipeId", recipeModel.id)
-            intent.putExtra("fromRecipeDetails", true)
-            intent.putExtra("isCustom", isCustom)
-            setResult(RESULT_OK, intent)
-            finish()
         }
 
         shareImageView.setOnClickListener {
@@ -302,6 +302,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     val allIds: MutableList<Int> = java.util.ArrayList()
                     mixerallIds.clear()
                     mixerallIds = java.util.ArrayList()
+                    parentChildMap.clear()
 
                     if (stationModelList.isNotEmpty()) {
                         val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
@@ -513,6 +514,100 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         }
     }
 
+    private fun checkParentChildLogic() {
+        val stationModelList =
+            AppDatabase.getDatabase(this)!!.stationDao().all
+
+        var isCheckParentChild = false
+        isItemAvailable = false
+        val allIds: MutableList<Int> = java.util.ArrayList()
+        mixerallIds.clear()
+        mixerallIds = java.util.ArrayList()
+        parentChildMap.clear()
+
+        if (stationModelList.isNotEmpty()) {
+            val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
+                it.fkIngredientBase != 0
+            }
+
+            if (filteredIngredients.isNotEmpty()) {
+                for (liquor in filteredIngredients) {
+                    allIds.add(liquor.fkIngredientBase)
+
+                    isItemAvailable = Constants.isStationInIngredientsList(
+                        stationModelList as ArrayList<StationModel>,
+                        liquor
+                    )
+                }
+            }
+
+            if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                for (mixer in recipeModel.curatedMixersBaseModels) {
+                    isItemAvailable = Constants.isStationInMixerList(
+                        stationModelList as ArrayList<StationModel>,
+                        mixer
+                    )
+                }
+            }
+
+            if (!isItemAvailable) {
+                isCheckParentChild = true
+                myProgressDialog = MyProgressDialog.show(this, "", "")
+                setLogic(object : LogicCallback {
+                    override fun onLogicCompleted() {
+                        // UI thread par ProgressDialog ko dismiss karna
+                        Handler(Looper.getMainLooper()).post {
+                            isCheckParentChild = false
+
+                            if (isItemAvailable) {
+                                val gson = Gson()
+                                val parentChildMapJson = gson.toJson(parentChildMap)
+
+                                val intent = Intent()
+                                intent.putExtra("recipeId", recipeModel.id)
+                                intent.putExtra("isFromParentChildCheck", true)
+                                intent.putExtra("parentChildMapJson", parentChildMapJson)
+                                intent.putExtra("tab", 2)
+                                intent.putExtra("recipeId", recipeModel.id)
+                                intent.putExtra("fromRecipeDetails", true)
+                                intent.putExtra("isCustom", isCustom)
+                                setResult(RESULT_OK, intent)
+                                finish()
+                            } else {
+                                showToast("Ingredients not available into station")
+
+                            }
+
+                            if (myProgressDialog != null && myProgressDialog!!.isShowing) {
+                                myProgressDialog!!.dismiss()
+                            }
+                        }
+                    }
+                }, allIds, stationModelList)
+
+            }
+
+            if (!isCheckParentChild) {
+                if (isItemAvailable) {
+                    val intent = Intent()
+                    intent.putExtra("tab", 2)
+                    intent.putExtra("recipeId", recipeModel.id)
+                    intent.putExtra("fromRecipeDetails", true)
+                    intent.putExtra("isCustom", isCustom)
+                    intent.putExtra("isFromParentChildCheck", true)
+                    intent.putExtra("parentChildMapJson", "")
+                    setResult(RESULT_OK, intent)
+                    finish()
+                } else {
+                    showToast("Ingredients not available into station")
+                }
+            }
+
+        } else {
+            showToast("Please Add Ingredients into station")
+        }
+    }
+
     private fun setLogic(
         callback: LogicCallback,
         allIds: MutableList<Int>,
@@ -581,21 +676,70 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             }
 
 
-            parentChain?.let { allIds.addAll(it.map { item -> item.id }) }
-            childChain?.let { allIds.addAll(it.map { item -> item.id }) }
+            /*  parentChain?.let { allIds.addAll(it.map { item -> item.id }) }
+              childChain?.let { allIds.addAll(it.map { item -> item.id }) }
 
-            isItemAvailable = isStationInParentIngredientsList(
-                allIds,
-                stationModelList as ArrayList<StationModel>
-            )
+              isItemAvailable = isStationInParentIngredientsList(
+                  allIds,
+                  stationModelList as ArrayList<StationModel>
+              )*/
+            var isMatchOriginalId = false
+            var isMatchStationId = false
+            outer@ for (id in allIds) {
+                isMatchOriginalId = false
+
+                for ((originalId, stationId) in parentChildMap) {
+                    if (id == originalId) {
+                        isMatchOriginalId = true
+                        for (station in stationModelList) {
+                            isMatchStationId = false
+                            if (station.ingredient == stationId) {
+                                isMatchStationId = true
+                                isItemAvailable = true
+                                break
+                            }
+                        }
+                        if (!isMatchStationId) {
+                            isItemAvailable = false
+                            break@outer
+                        }
+                    }
+                }
+
+                if (!isMatchOriginalId) {
+                    isItemAvailable = false
+                    break@outer
+                }
+            }
+
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
 
                 mixerallIds = getParentChildMixListData(mixerallIds)
 
                 if (mixerallIds.isNotEmpty()) {
-                    isItemAvailable = isStationInParentIngredientsList(
-                        mixerallIds,
+                    var mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()
+
+                    for ((originalId, stationId) in parentChildMap) {
+                        for (id in mixerallIds) {
+                            if (mixerallIds.contains(originalId)) {
+                                if (id == originalId) {
+                                    mixerallIdsTemp.add(stationId)
+                                } else {
+                                    mixerallIdsTemp.add(id)
+                                }
+                            }
+
+                        }
+                    }
+
+                    if (mixerallIdsTemp.isEmpty()) {
+                        mixerallIdsTemp.addAll(mixerallIds)
+                    }
+
+
+                    isItemAvailable = isStationInParentIngredientsList2(
+                        mixerallIdsTemp,
                         stationModelList as ArrayList<StationModel>
                     )
                 }

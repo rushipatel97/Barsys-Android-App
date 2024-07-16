@@ -91,6 +91,14 @@ class ExploreRecipeActivity : BaseActivity() {
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
+
+                        val isFromParentChildCheck: Boolean? =
+                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                        if (isFromParentChildCheck == true) {
+                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            intent.putExtra("parentChildMapJson", parentChildMapJson)
+                            intent.putExtra("isFromParentChildCheck", true)
+                        }
                     }
                 }
 
