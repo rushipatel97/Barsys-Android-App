@@ -162,14 +162,22 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
                 if (isFromParentChildCheck) {
                     val json = intent.getStringExtra("parentChildMapJson")
-                    val gson = Gson()
-                    val type = object : TypeToken<HashMap<Int, Int>>() {}.type
-                    val parentChildMap: HashMap<Int, Int> = gson.fromJson(json, type)
-                    message = makeStringFor360(
-                        recipeModel!!.curatedIngredientsBaseModels,
-                        recipeModel!!.curatedMixersBaseModels,
-                        parentChildMap
-                    )
+                    if (!json.isNullOrEmpty()) {
+                        val gson = Gson()
+                        val type = object : TypeToken<HashMap<Int, Int>>() {}.type
+                        val parentChildMap: HashMap<Int, Int> = gson.fromJson(json, type)
+                        message = makeStringFor360(
+                            recipeModel!!.curatedIngredientsBaseModels,
+                            recipeModel!!.curatedMixersBaseModels,
+                            parentChildMap
+                        )
+                    } else {
+                        message = makeStringFor360(
+                            recipeModel!!.curatedIngredientsBaseModels,
+                            recipeModel!!.curatedMixersBaseModels
+                        )
+                    }
+
                 } else {
                     message = makeStringFor360(
                         recipeModel!!.curatedIngredientsBaseModels,

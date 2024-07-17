@@ -699,16 +699,23 @@ object Constants {
             it.ingredient == item.id && it.quentity >= item.qty
         }
 
+        var isMatchStationID = false
+
         if (!isIngredientBaseMatchedAndQuantitySufficient) {
             for ((originalId, stationId) in parentChildMap) {
                 if (item.id == originalId) {
+                    isMatchStationID = false
                     for (stationItem in stationItemList) {
                         if (stationItem.ingredient == stationId && stationItem.quentity >= item.qty) {
+                            isMatchStationID = true
                             isIngredientBaseMatchedAndQuantitySufficient = true
                         }
                     }
                 }
 
+            }
+            if (!isMatchStationID) {
+                isIngredientBaseMatchedAndQuantitySufficient = false
             }
         }
         return isIngredientBaseMatchedAndQuantitySufficient

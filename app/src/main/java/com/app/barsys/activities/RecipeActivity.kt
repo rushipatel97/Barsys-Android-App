@@ -423,6 +423,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         } else {
                             isIngredientsQtyAvailable = true
                         }
+                        mixerallIds.clear()
 
                         if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
                             for (mixer in recipeModel.curatedMixersBaseModels) {
@@ -521,8 +522,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         var isCheckParentChild = false
         isItemAvailable = false
         val allIds: MutableList<Int> = java.util.ArrayList()
-        mixerallIds.clear()
         mixerallIds = java.util.ArrayList()
+        mixerallIds.clear()
         parentChildMap.clear()
 
         if (stationModelList.isNotEmpty()) {
@@ -543,10 +544,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
                 for (mixer in recipeModel.curatedMixersBaseModels) {
+                    mixerallIds.add(mixer.fkIngredientMixer)
                     isItemAvailable = Constants.isStationInMixerList(
                         stationModelList as ArrayList<StationModel>,
                         mixer
                     )
+                }
+            } else {
+                for (mixer in recipeModel.curatedMixersBaseModels) {
+                    mixerallIds.add(mixer.fkIngredientMixer)
                 }
             }
 
@@ -724,9 +730,14 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         for (id in mixerallIds) {
                             if (mixerallIds.contains(originalId)) {
                                 if (id == originalId) {
-                                    mixerallIdsTemp.add(stationId)
+                                    if(!mixerallIdsTemp.contains(stationId)){
+                                        mixerallIdsTemp.add(stationId)
+                                    }
+
                                 } else {
-                                    mixerallIdsTemp.add(id)
+                                    if(!mixerallIdsTemp.contains(id)){
+                                        mixerallIdsTemp.add(id)
+                                    }
                                 }
                             }
 

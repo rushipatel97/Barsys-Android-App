@@ -999,18 +999,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun updateViewPagerForMyBar() {
         runOnUiThread {
-            val fragmentManager = supportFragmentManager
-            val oldFragment = viewPagerFragmentAdapter.getItem(3)
-            val fragmentTransaction = fragmentManager.beginTransaction()
-            fragmentTransaction.remove(oldFragment)
-            fragmentTransaction.commitNow()
+            try {
+                val fragmentManager = supportFragmentManager
+                val oldFragment = viewPagerFragmentAdapter.getItem(3)
+                val fragmentTransaction = fragmentManager.beginTransaction()
+                fragmentTransaction.remove(oldFragment)
+                fragmentTransaction.commitNow()
 
-            viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-            viewPagerFragmentAdapter.notifyDataSetChanged()
+                viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()
 
 
-            setTab(3)
-            tabTextView4.text = "My Bar"
+                setTab(3)
+                tabTextView4.text = "My Bar"
+            } catch (e: Exception) {
+
+            }
+
         }
 
     }

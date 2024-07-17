@@ -78,6 +78,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     var isFromParentChildCheck = false
     var isSelectedMl = true
     private var parentChildMap = HashMap<Int, Int>()
+    private var parentChildMapJson = ""
 
     var liquorStationItemList = ArrayList<LiquorAndMixerItemModel>()
     var mixerStationItemList = ArrayList<LiquorAndMixerItemModel>()
@@ -623,8 +624,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                 intent.putExtra("recipeId", 0)
 
                                 if (isFromRecipeDetails) {
-                                    val parentChildMapJson =
-                                        intent.getStringExtra("parentChildMapJson")
                                     intent.putExtra("isFromParentChildCheck", true)
                                     intent.putExtra("parentChildMapJson", parentChildMapJson)
                                 }
@@ -762,6 +761,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         val gson = Gson()
         val type = object : TypeToken<HashMap<Int, Int>>() {}.type
         if (!parentChildMapJson.isNullOrEmpty()) {
+            this.parentChildMapJson=parentChildMapJson
             parentChildMap = gson.fromJson(parentChildMapJson, type)
         }
 
