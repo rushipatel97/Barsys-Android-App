@@ -9,10 +9,12 @@ import java.util.concurrent.TimeUnit
 object ApiClient {
     // private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
     private const val BASE_URL = "https://api.barsys.ai/api/"
+    private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
 
     //private static final String BASE_URL = "http://100.25.0.153/public/api/"; Old Not to use
     //private static final String BASE_URL = "http://34.74.248.75/api/"; Old Not to Use
     private var retrofit: Retrofit? = null
+    private var retrofitMedyo: Retrofit? = null
     val client: Retrofit?
         get() {
             if (retrofit == null) {
@@ -25,5 +27,18 @@ object ApiClient {
                     .build()
             }
             return retrofit
+        }
+    val clientMedyo: Retrofit?
+        get() {
+            if (retrofitMedyo == null) {
+                val httpClient: OkHttpClient = OkHttpClient.Builder()
+                    .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
+                retrofitMedyo = Retrofit.Builder()
+                    .baseUrl(BASE_URL_MEDYO)
+                    .client(httpClient)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build()
+            }
+            return retrofitMedyo
         }
 }

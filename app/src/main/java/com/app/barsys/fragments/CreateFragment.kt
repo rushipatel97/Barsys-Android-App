@@ -568,13 +568,15 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                             Constants.isStationQtyInCustomListParentCheck(
                                                 stationModelList as ArrayList<StationModel>,
                                                 station,
-                                                parentChildMap
+                                                parentChildMap,
+                                                "0"
                                             )
                                     } else {
                                         isLiquorQtyAvailable = Constants.isStationQtyInCustomList(
                                             stationModelList as ArrayList<StationModel>,
                                             station,
-                                            isLiquorQtyAvailable
+                                            isLiquorQtyAvailable,
+                                            "0"
                                         )
                                     }
 
@@ -592,14 +594,16 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                             Constants.isStationQtyInCustomListParentCheck(
                                                 stationModelList as ArrayList<StationModel>,
                                                 station,
-                                                parentChildMap
+                                                parentChildMap,
+                                                "1"
                                             )
 
                                     } else {
                                         isMixerQtyAvailable = Constants.isStationQtyInCustomList(
                                             stationModelList as ArrayList<StationModel>,
                                             station,
-                                            isLiquorQtyAvailable
+                                            isLiquorQtyAvailable,
+                                            "1"
                                         )
                                     }
 

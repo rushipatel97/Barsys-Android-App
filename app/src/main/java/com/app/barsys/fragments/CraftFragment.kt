@@ -23,6 +23,7 @@ import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
+import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -249,14 +250,14 @@ class CraftFragment : Fragment() {
             childChain?.let { allIds.addAll(it.map { item -> item.id }) }
 
             for (i in mixerIds!!.indices) {
-                var text: String?
+              /*  var text: String?
                 text = AppDatabase.getDatabase(requireActivity())?.mixersDao()
                     ?.getName(mixerIds[i].fkIngredientMixer)
                 if (text == null) {
                     text = ""
-                }
+                }*/
                 mixerallIds.add(mixerIds[i].fkIngredientMixer)
-                if (text.lowercase().equals("Cranberry Juice".lowercase(), ignoreCase = true)) {
+               /* if (text.lowercase().equals("Cranberry Juice".lowercase(), ignoreCase = true)) {
                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
                         ?.getIngredientIdByName("Cranberry Juice")!!
                     mixerallIds.add(id)
@@ -288,14 +289,23 @@ class CraftFragment : Fragment() {
                         ?.getIngredientIdByName("Sugar Syrup")!!
                     mixerallIds.add(id)
                     addMixers(text)
-                }
+                }*/
             }
-            // allIds.addAll(agedBlendedIntegers)
-            mixerallIds.addAll(cranberryIntegers)
+
+          /*  mixerallIds.addAll(cranberryIntegers)
             mixerallIds.addAll(grapeFruitIntegers)
             mixerallIds.addAll(lemonadeIntegers)
             mixerallIds.addAll(limeIntegers)
-            mixerallIds.addAll(orangeIntegers)
+            mixerallIds.addAll(orangeIntegers)*/
+
+            val parentChainMixer: List<MixersTable> =
+                Constants.getParentMixerChain(requireContext(), mixerallIds)
+            val childChainMixer: List<MixersTable> =
+                Constants.getChildChainMixer(requireContext(), mixerallIds)
+
+            parentChainMixer?.let { mixerallIds.addAll(it.map { item -> item.id }) }
+            childChainMixer?.let { mixerallIds.addAll(it.map { item -> item.id }) }
+
             val hashSet = HashSet(allIds)
             allIds.clear()
             allIds.addAll(hashSet)

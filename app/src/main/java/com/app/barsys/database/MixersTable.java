@@ -33,6 +33,9 @@ public class MixersTable implements Parcelable {
     @ColumnInfo(name = "addedByAdminId")
     public int addedByAdminId;
 
+    @ColumnInfo(name = "parent_ingredient_id")
+    public int parent_ingredient_id;
+
     @ColumnInfo(name = "lastModifiedByAdminId")
     public int lastModifiedByAdminId;
 
@@ -67,6 +70,7 @@ public class MixersTable implements Parcelable {
         fkBaseSponsor = Config.Companion.getJsonString(jsonObject, "fkBaseSponsor");
         baseSponsorImage = Config.Companion.getJsonString(jsonObject, "baseSponsorImage");
         addedByAdminId = Config.Companion.getJsonInt(jsonObject, "addedByAdminId");
+        parent_ingredient_id = Config.Companion.getJsonInt(jsonObject, "parent_ingredient_id");
         lastModifiedByAdminId = Config.Companion.getJsonInt(jsonObject, "lastModifiedByAdminId");
         created = Config.Companion.getJsonString(jsonObject, "created");
         updated = Config.Companion.getJsonString(jsonObject, "updated");

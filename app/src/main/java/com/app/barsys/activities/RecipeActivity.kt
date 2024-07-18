@@ -22,6 +22,7 @@ import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
+import com.app.barsys.database.MixersTable
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -40,7 +41,6 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostShareApiCall
-import com.app.barsys.utils.Constants.isStationInParentIngredientsList
 import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
@@ -721,26 +721,35 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
 
-                mixerallIds = getParentChildMixListData(mixerallIds)
+                mixerallIds = getParentChildMixListData(mixerallIds, stationModelList)
 
                 if (mixerallIds.isNotEmpty()) {
                     var mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()
 
-                    for ((originalId, stationId) in parentChildMap) {
+                  /*  for ((originalId, stationId) in parentChildMap) {
                         for (id in mixerallIds) {
                             if (mixerallIds.contains(originalId)) {
                                 if (id == originalId) {
-                                    if(!mixerallIdsTemp.contains(stationId)){
+                                    if (!mixerallIdsTemp.contains(stationId)) {
                                         mixerallIdsTemp.add(stationId)
                                     }
 
                                 } else {
-                                    if(!mixerallIdsTemp.contains(id)){
+                                    if (!mixerallIdsTemp.contains(id)) {
                                         mixerallIdsTemp.add(id)
                                     }
                                 }
                             }
 
+                        }
+                    }*/
+                    for (id in mixerallIds) {
+                        if (parentChildMap.containsKey(id)) {
+                            // If the id is found in parentChildMap, add the corresponding StationId to mixerallIdsTemp
+                            mixerallIdsTemp.add(parentChildMap[id]!!)
+                        } else {
+                            // If the id is not found in parentChildMap, add the OriginalId itself to mixerallIdsTemp
+                            mixerallIdsTemp.add(id)
                         }
                     }
 
@@ -756,104 +765,171 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 }
 
             }
-            for ((id1, id2) in parentChildMap) {
-                Log.e("checkParentChild", "originalId: " + id1 + " stationId " + id2)
-            }
 
             callback.onLogicCompleted()
         }, 10);
 
     }
 
-    private fun getParentChildMixListData(mixerallIds: MutableList<Int>): MutableList<Int> {
-        for (mixer in recipeModel.curatedMixersBaseModels) {
-            var text: String?
-            text = AppDatabase.getDatabase(this)?.mixersDao()
-                ?.getName(mixer.fkIngredientMixer)
-            if (text == null) {
-                text = ""
-            }
-            // mixerallIds.add(mixer.fkIngredientMixer)
-            if (text.lowercase().contains(
-                    "Cranberry Juice".lowercase(),
-                    ignoreCase = true
-                )
-            ) {
-                val id: Int =
-                    AppDatabase.getDatabase(this)?.mixersDao()
-                        ?.getIngredientIdByName("Cranberry Juice")!!
-                if (!mixerallIds.contains(id)) {
-                    mixerallIds.add(id)
-                    addMixers(text)
-                }
+    private fun getParentChildMixListData(
+        mixerallIds: MutableList<Int>,
+        stationModelList: List<StationModel>
+    ): MutableList<Int> {
+        /* for (mixer in recipeModel.curatedMixersBaseModels) {
+             var text: String?
+             text = AppDatabase.getDatabase(this)?.mixersDao()
+                 ?.getName(mixer.fkIngredientMixer)
+             if (text == null) {
+                 text = ""
+             }
+             // mixerallIds.add(mixer.fkIngredientMixer)
+             if (text.lowercase().contains(
+                     "Cranberry Juice".lowercase(),
+                     ignoreCase = true
+                 )
+             ) {
+                 val id: Int =
+                     AppDatabase.getDatabase(this)?.mixersDao()
+                         ?.getIngredientIdByName("Cranberry Juice")!!
+                 if (!mixerallIds.contains(id)) {
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }
 
-                parentChildMap[mixer.fkIngredientMixer] = id
-            } else if (text.lowercase()
-                    .contains(
-                        "Grapefruit Juice".lowercase(),
-                        ignoreCase = true
-                    )
-            ) {
-                val id: Int =
-                    AppDatabase.getDatabase(this)?.mixersDao()
-                        ?.getIngredientIdByName("Grapefruit Juice")!!
-                if (!mixerallIds.contains(id)) {
-                    mixerallIds.add(id)
-                    addMixers(text)
+                 parentChildMap[mixer.fkIngredientMixer] = id
+             } else if (text.lowercase()
+                     .contains(
+                         "Grapefruit Juice".lowercase(),
+                         ignoreCase = true
+                     )
+             ) {
+                 val id: Int =
+                     AppDatabase.getDatabase(this)?.mixersDao()
+                         ?.getIngredientIdByName("Grapefruit Juice")!!
+                 if (!mixerallIds.contains(id)) {
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }
+                 parentChildMap[mixer.fkIngredientMixer] = id
+             } else if (text.lowercase()
+                     .contains("Lemonade".lowercase(), ignoreCase = true)
+             ) {
+                 val id: Int =
+                     AppDatabase.getDatabase(this)?.mixersDao()
+                         ?.getIngredientIdByName("Lemonade")!!
+                 if (!mixerallIds.contains(id)) {
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }
+                 parentChildMap[mixer.fkIngredientMixer] = id
+             } else if (text.lowercase()
+                     .contains("Lime Juice".lowercase(), ignoreCase = true)
+             ) {
+                 val id: Int =
+                     AppDatabase.getDatabase(this)?.mixersDao()
+                         ?.getIngredientIdByName("Lime Juice")!!
+                 if (!mixerallIds.contains(id)) {
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }
+                 parentChildMap[mixer.fkIngredientMixer] = id
+             } else if (text.lowercase()
+                     .contains("Orange Juice".lowercase(), ignoreCase = true)
+             ) {
+                 val id: Int =
+                     AppDatabase.getDatabase(this)?.mixersDao()
+                         ?.getIngredientIdByName("Orange Juice")!!
+                 if (!mixerallIds.contains(id)) {
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }
+                 parentChildMap[mixer.fkIngredientMixer] = id
+             } else if (text.lowercase()
+                     .contains("Sugar Syrup".lowercase(), ignoreCase = true)
+             ) {
+                 val id: Int =
+                     AppDatabase.getDatabase(this)?.mixersDao()
+                         ?.getIngredientIdByName("Sugar Syrup")!!
+                 if (!mixerallIds.contains(id)) {
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }
+                 parentChildMap[mixer.fkIngredientMixer] = id
+             }
+         }
+
+         mixerallIds.addAll(cranberryIntegers)
+         mixerallIds.addAll(grapeFruitIntegers)
+         mixerallIds.addAll(lemonadeIntegers)
+         mixerallIds.addAll(limeIntegers)
+         mixerallIds.addAll(orangeIntegers)*/
+        val parentChainMixer: List<MixersTable> =
+            Constants.getParentMixerChain(this, mixerallIds)
+        val childChainMixer: List<MixersTable> =
+            Constants.getChildChainMixer(this, mixerallIds)
+
+        if (parentChainMixer.isNotEmpty()) {
+            for (id in mixerallIds) {
+                var ingredient =
+                    AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+                outer@ while (true) {
+                    if (ingredient != null) {
+                        if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+                                "flavored",
+                                true
+                            ) && !ingredient.name.contains(
+                                "infused", true
+                            )
+                        ) {
+                            for (stationItem in stationModelList) {
+                                if (id == stationItem.ingredient || ingredient.parent_ingredient_id == stationItem.ingredient) {
+                                    parentChildMap[id] = stationItem.ingredient
+
+                                    if (!mixerallIds.contains(stationItem.ingredient)) {
+                                        mixerallIds.add(stationItem.ingredient)
+                                    }
+                                    break@outer
+                                }
+                            }
+                            ingredient =
+                                AppDatabase.getDatabase(this)?.mixersDao()
+                                    ?.getIngredientsById(ingredient.parent_ingredient_id)
+                        } else {
+                            break@outer
+                        }
+                    }
                 }
-                parentChildMap[mixer.fkIngredientMixer] = id
-            } else if (text.lowercase()
-                    .contains("Lemonade".lowercase(), ignoreCase = true)
-            ) {
-                val id: Int =
-                    AppDatabase.getDatabase(this)?.mixersDao()
-                        ?.getIngredientIdByName("Lemonade")!!
-                if (!mixerallIds.contains(id)) {
-                    mixerallIds.add(id)
-                    addMixers(text)
+            }
+        }
+        if (childChainMixer.isNotEmpty()) {
+            for (id in mixerallIds) {
+                val children =
+                    AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
+                if (children != null) {
+                    outer@ for (child in children) {
+                        if (!child.name.contains("flavored", true) && !child.name.contains(
+                                "infused",
+                                true
+                            )
+                        ) {
+                            for (stationItem in stationModelList) {
+                                if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
+                                    parentChildMap[id] = stationItem.ingredient
+                                    if (!mixerallIds.contains(stationItem.ingredient)) {
+                                        mixerallIds.add(stationItem.ingredient)
+                                    }
+                                    break@outer
+                                }
+                            }
+                        } else {
+                            break@outer
+                        }
+                    }
                 }
-                parentChildMap[mixer.fkIngredientMixer] = id
-            } else if (text.lowercase()
-                    .contains("Lime Juice".lowercase(), ignoreCase = true)
-            ) {
-                val id: Int =
-                    AppDatabase.getDatabase(this)?.mixersDao()
-                        ?.getIngredientIdByName("Lime Juice")!!
-                if (!mixerallIds.contains(id)) {
-                    mixerallIds.add(id)
-                    addMixers(text)
-                }
-                parentChildMap[mixer.fkIngredientMixer] = id
-            } else if (text.lowercase()
-                    .contains("Orange Juice".lowercase(), ignoreCase = true)
-            ) {
-                val id: Int =
-                    AppDatabase.getDatabase(this)?.mixersDao()
-                        ?.getIngredientIdByName("Orange Juice")!!
-                if (!mixerallIds.contains(id)) {
-                    mixerallIds.add(id)
-                    addMixers(text)
-                }
-                parentChildMap[mixer.fkIngredientMixer] = id
-            } else if (text.lowercase()
-                    .contains("Sugar Syrup".lowercase(), ignoreCase = true)
-            ) {
-                val id: Int =
-                    AppDatabase.getDatabase(this)?.mixersDao()
-                        ?.getIngredientIdByName("Sugar Syrup")!!
-                if (!mixerallIds.contains(id)) {
-                    mixerallIds.add(id)
-                    addMixers(text)
-                }
-                parentChildMap[mixer.fkIngredientMixer] = id
             }
         }
 
-        mixerallIds.addAll(cranberryIntegers)
-        mixerallIds.addAll(grapeFruitIntegers)
-        mixerallIds.addAll(lemonadeIntegers)
-        mixerallIds.addAll(limeIntegers)
-        mixerallIds.addAll(orangeIntegers)
+
         return mixerallIds
     }
 

@@ -7,6 +7,7 @@ import androidx.room.Query;
 import androidx.room.Update;
 
 
+import com.app.barsys.database.IngredientsTable;
 import com.app.barsys.database.MixersTable;
 
 import java.util.ArrayList;
@@ -40,6 +41,12 @@ public interface MixersDao {
 
     @Query("SELECT * FROM mixers WHERE name = :name")
     MixersTable getIngredientsByName(String name);
+
+    @Query("SELECT * FROM mixers WHERE id = :id")
+    MixersTable getIngredientsById(int id);
+
+    @Query("SELECT * FROM mixers WHERE parent_ingredient_id = :parent_ingredient_id")
+    List<MixersTable> getIngredientsByParentId(int parent_ingredient_id);
 
     @Query("SELECT * FROM mixers WHERE name LIKE :name")
     List<MixersTable> getIngredientsByNames(String name);

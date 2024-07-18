@@ -536,7 +536,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
         for (station in stationModelList) {
             val ingredient =
-                cocktailIngredientModels.find { it.fkIngredientBase == station.ingredient }
+                cocktailIngredientModels.find {
+                    it.fkIngredientBase == station.ingredient && station.type.equals(
+                        "0"
+                    )
+                }
             if (ingredient != null) {
                 result.add(station.station_name.toString())
                 result.add(ingredient.baseQuantValue.toString())
@@ -545,7 +549,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
         for (station in stationModelList) {
             val ingredient =
-                curatedMixersBaseModels.find { it.fkIngredientMixer == station.ingredient }
+                curatedMixersBaseModels.find {
+                    it.fkIngredientMixer == station.ingredient && station.type.equals(
+                        "1"
+                    )
+                }
             if (ingredient != null) {
                 result.add(station.station_name.toString())
                 result.add(ingredient.mixerQuantValue.toString())
@@ -574,7 +582,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
         for (station in stationModelList) {
             val ingredient =
-                cocktailIngredientModels.find { it.fkIngredientBase == station.ingredient }
+                cocktailIngredientModels.find { it.fkIngredientBase == station.ingredient && station.type.equals("0") }
             if (ingredient != null) {
                 result.add(station.station_name.toString())
                 result.add(ingredient.baseQuantValue.toString())
@@ -582,7 +590,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 for ((originalId, stationId) in parentChildMap) {
                     if (stationId == station.ingredient) {
                         val ingredient1 =
-                            cocktailIngredientModels.find { it.fkIngredientBase == originalId }
+                            cocktailIngredientModels.find { it.fkIngredientBase == originalId  && station.type.equals("0")}
                         if (ingredient1 != null) {
                             result.add(station.station_name.toString())
                             result.add(ingredient1.baseQuantValue.toString())
@@ -594,7 +602,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
         for (station in stationModelList) {
             val ingredient =
-                curatedMixersBaseModels.find { it.fkIngredientMixer == station.ingredient }
+                curatedMixersBaseModels.find { it.fkIngredientMixer == station.ingredient  && station.type.equals("1")}
             if (ingredient != null) {
                 result.add(station.station_name.toString())
                 result.add(ingredient.mixerQuantValue.toString())
@@ -602,7 +610,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 for ((originalId, stationId) in parentChildMap) {
                     if (stationId == station.ingredient) {
                         val ingredient1 =
-                            curatedMixersBaseModels.find { it.fkIngredientMixer == originalId }
+                            curatedMixersBaseModels.find { it.fkIngredientMixer == originalId  && station.type.equals("1")}
                         if (ingredient1 != null) {
                             result.add(station.station_name.toString())
                             result.add(ingredient1.mixerQuantValue.toString())
