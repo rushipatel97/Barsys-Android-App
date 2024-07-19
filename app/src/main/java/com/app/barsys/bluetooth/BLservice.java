@@ -113,12 +113,15 @@ public class BLservice implements DataListener {
                 if (device != null && device.getName() != null) {
                     String name = device.getName();
                     String bt_target_name = "barsys_c";
+                    String bt_target_name2 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                         bt_target_name = "barsys_360";
+                        bt_target_name2 = "basys_360";
                     }
                     if (name != null) {
                         //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (name.toUpperCase().contains(bt_target_name.toUpperCase())) {
+                        if (name.toUpperCase().contains(bt_target_name.toUpperCase()) ||
+                                name.toUpperCase().contains(bt_target_name2.toUpperCase())) {
                             if (!hashMap.containsKey(name)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
                                 if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
