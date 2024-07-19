@@ -226,7 +226,7 @@ class ExploreFragment : Fragment() {
         )
         productsList.add(
             BlogPostModel(
-                R.drawable.product_img_3,
+                R.drawable.product_img_3_new,
                 "Barsys 2.0 +",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
@@ -285,7 +285,7 @@ class ExploreFragment : Fragment() {
         )
         productsList.add(
             BlogPostModel(
-                R.drawable.medyo_img_5,
+                R.drawable.medyo_img_5_new,
                 "Popular Blogs",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
