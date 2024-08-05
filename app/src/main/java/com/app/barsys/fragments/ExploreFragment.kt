@@ -87,7 +87,7 @@ class ExploreFragment : Fragment() {
     private lateinit var mainScrollView: ScrollView
     private var exploreVideoModels: List<ExploreVideoModel> = ArrayList()
     private lateinit var soundImg: ImageView
-    private var isSoundOn = true
+    private var isSoundOn = false
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
     private var isLike = false
