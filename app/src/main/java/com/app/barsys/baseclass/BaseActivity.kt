@@ -28,6 +28,7 @@ import androidx.core.content.ContextCompat
 import com.app.barsys.activities.DOBActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.LoginActivity
+import com.app.barsys.activities.WelcomeActivity
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.hashMap
 import com.app.barsys.bluetooth.AvailableMachinesDialog
@@ -1375,7 +1376,7 @@ open class BaseActivity : AppCompatActivity() {
         val strings = homePageTags()
 
         if (myProgressDialog == null || !myProgressDialog!!.isShowing) {
-            if (context is Activity && !context.isDestroyed && tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
+            if (context is Activity && context !is WelcomeActivity && !context.isDestroyed && tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
                     tag
                 ) && !tag.startsWith(PlayListApiCall)
             ) {

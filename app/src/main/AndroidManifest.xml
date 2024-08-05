@@ -48,7 +48,7 @@
             android:name=".activities.MedyoRecipeActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.ChangePasswordActivity"
             android:exported="false"
@@ -344,6 +344,10 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_path" />
         </provider>
+
+        <meta-data
+            android:name="com.urbanairship.autopilot"
+            android:value="com.app.barsys.utils.NotificationAutopilot" />
     </application>
 
 </manifest>

@@ -28,5 +28,7 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="title_activity_maps">MapsActivity</string>
+    <string name="airship_app_key">flnZkLdwRfqTDkvsDcoAVA</string>
+    <string name="airship_secret_key">SDOhajw3T9uL9UwvK2Ufew</string>
     <string name="error_msg_number_registerd">Number already registered,Please use a different number.</string>
 </resources>

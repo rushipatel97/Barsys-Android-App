@@ -121,4 +121,15 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-auth-api-phone:18.1.0")
 
+    val airshipVersion = "17.8.0"
+    // ADM & FCM push providers
+    implementation("com.urbanairship.android:urbanairship-fcm:$airshipVersion")
+    implementation("com.urbanairship.android:urbanairship-adm:$airshipVersion")
+
+    // In-App Messaging
+    implementation("com.urbanairship.android:urbanairship-automation:$airshipVersion")
+
+    // Message Center
+    implementation("com.urbanairship.android:urbanairship-message-center:$airshipVersion")
+
 }

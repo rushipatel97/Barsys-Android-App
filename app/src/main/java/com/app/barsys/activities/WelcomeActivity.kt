@@ -16,14 +16,20 @@ import androidx.core.view.GravityCompat
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.ExploreVideoModel
+import com.app.barsys.models.MixologistModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
+import com.google.gson.JsonElement
 
-class WelcomeActivity : BaseActivity() {
+class WelcomeActivity : BaseActivity(), ResponseInterface {
 
     lateinit var progressBar: ProgressBar
     private val handler = Handler(Looper.getMainLooper())
@@ -35,6 +41,8 @@ class WelcomeActivity : BaseActivity() {
     private lateinit var migrationInfoLayout: LinearLayout
     private lateinit var migrationOptionLayout: LinearLayout
     private lateinit var migrationOptionMainLayout: RelativeLayout
+    private var apiCount = 0
+    private var versionCount = 0
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.welcome_screen_layout)
@@ -46,7 +54,23 @@ class WelcomeActivity : BaseActivity() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             BluetoothService.mBindedService!!.disconnectble(this)
         }
-        handler.postDelayed(runnable, delayMillis)
+        val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
+        Log.e("deviceToken", "onCreate: " + getPrefString(authToken))
+
+        if (getPrefString(authToken) != "" && codeVerified) {
+            if (checkAllDataUpdated()) {
+                versionCount = 3
+
+                getExploreVideos(this, Constants.GetExploreVideos)
+                getBlogs(this, Constants.GetBlogs)
+                getMixologists(this, Constants.UserMixlogists)
+            } else {
+                handler.postDelayed(runnable, delayMillis)
+            }
+        } else {
+            handler.postDelayed(runnable, delayMillis)
+        }
+
     }
 
     private fun init() {
@@ -68,31 +92,12 @@ class WelcomeActivity : BaseActivity() {
             if (progress == 100) {
                 handler.removeCallbacks(this)
 
-                val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
-                Log.e("token", "run: " + getPrefString(authToken))
+                // showUserMigrationOption()
 
-                if (getPrefString(authToken) != "" && codeVerified) {
-                    if (checkAllDataUpdated()) {
-                        val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
-                        startActivity(intent)
-                        finish()
-                    } else {
-                        // showUserMigrationOption()
-
-                        val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
-                        intent.putExtra("isFromLogin", true)
-                        startActivity(intent)
-                        finish()
-                    }
-
-                } else {
-                    // showUserMigrationOption()
-
-                    val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
-                    intent.putExtra("isFromLogin", true)
-                    startActivity(intent)
-                    finish()
-                }
+                val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                intent.putExtra("isFromLogin", true)
+                startActivity(intent)
+                finish()
             }
         }
     }
@@ -146,6 +151,46 @@ class WelcomeActivity : BaseActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        handler.removeCallbacks(runnable)
+        if (handler != null && runnable != null) {
+            handler.removeCallbacks(runnable)
+        }
+
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.GetExploreVideos, ignoreCase = true)) {
+            val exploreVideoModels: ArrayList<ExploreVideoModel> =
+                ExploreVideoModel.getAllExploreVideos(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.insertAll(exploreVideoModels)
+            incrementApiCall()
+        } else if (tag.equals(Constants.GetBlogs, ignoreCase = true)) {
+            val blogsModels: ArrayList<BlogsModel> = BlogsModel.getBlogs(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.blogsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.blogsDao()!!.insertAll(blogsModels)
+
+            incrementApiCall()
+        } else if (tag.equals(Constants.UserMixlogists, ignoreCase = true)) {
+            val mixologistModels: ArrayList<MixologistModel> =
+                MixologistModel.getMixologists(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
+
+            incrementApiCall()
+        }
+    }
+
+    private fun incrementApiCall() {
+        apiCount += 1
+        val progress = (apiCount.toDouble() / versionCount.toDouble() * 100).toInt()
+
+        Handler(Looper.getMainLooper()).post {
+            progressBar.progress = progress
+        }
+        if (apiCount == versionCount) {
+            val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+            startActivity(intent)
+            finish()
+        }
     }
 }
