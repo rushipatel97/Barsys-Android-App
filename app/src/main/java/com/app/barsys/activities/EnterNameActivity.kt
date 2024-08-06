@@ -35,7 +35,7 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
                 val userUpdateModel = UserModelUpdate(fullName, dateOfBirth,"1", "")
                 updateUser(this, userUpdateModel, "updateUser")
             } else {
-                Commons.showMessage(this, "Please Enter Name")
+                Commons.showMessage(this, resources.getString(R.string.str_please_enter_name))
             }
         }
     }

@@ -294,7 +294,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 if (isLiquorSelect) {
                     val isLiquorExist = isLiquorOrMixerItemInList(liquorItemList, item)
                     if (isLiquorExist) {
-                        Commons.showMessage(context, "Liquor already in list")
+                        Commons.showMessage(context, requireContext().resources.getString(R.string.str_liquor_already_in_list))
                         return
                     }
                     liquorItemList.add(
@@ -313,7 +313,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 } else {
                     val isMixerExist = isLiquorOrMixerItemInList(mixerItemList, item)
                     if (isMixerExist) {
-                        Commons.showMessage(context, "Mixer already in list")
+                        Commons.showMessage(context, requireContext().resources.getString(R.string.str_mixer_already_in_list))
                         return
                     }
                     mixerItemList.add(
@@ -638,25 +638,28 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             } else {
                                 Commons.showMessage(
                                     context,
-                                    "Ingredients Quantity not much available into station"
+                                    requireContext().resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station)
                                 )
                             }
 
                         } else {
                             var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                             if (isMlSelect) {
-                                Commons.showMessage(context, "Enter Quantity 5ml or above")
+                                Commons.showMessage(context,
+                                    requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above))
                             } else {
-                                Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                                Commons.showMessage(context,
+                                    requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above))
                             }
                         }
 
                     } else {
-                        Commons.showMessage(context, "Please Select Item")
+                        Commons.showMessage(context, requireContext().resources.getString(R.string.str_please_select_item))
                     }
 
                 } else {
-                    Toast.makeText(requireContext(), "Device not connected", Toast.LENGTH_SHORT)
+                    Toast.makeText(requireContext(),
+                        requireContext().resources.getString(R.string.str_device_not_connected), Toast.LENGTH_SHORT)
                         .show()
                 }
             }
@@ -680,15 +683,15 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                     } else {
                         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                         if (isMlSelect) {
-                            Commons.showMessage(context, "Enter Quantity 5ml or above")
+                            Commons.showMessage(context, requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above))
                         } else {
-                            Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                            Commons.showMessage(context, requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above))
                         }
 
                     }
 
                 } else {
-                    Commons.showMessage(context, "Please Select Item")
+                    Commons.showMessage(context, requireContext().resources.getString(R.string.str_please_select_item))
                 }
             }
         } else {

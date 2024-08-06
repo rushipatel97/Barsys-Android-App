@@ -467,7 +467,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 }
 
             } else {
-                showToast("Device not connected")
+                showToast(resources.getString(R.string.str_device_not_connected))
             }
         }
 

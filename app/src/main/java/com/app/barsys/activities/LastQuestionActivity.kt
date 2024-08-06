@@ -126,7 +126,7 @@ class LastQuestionActivity : BaseActivity(), ResponseInterface {
 
         continueTv.setOnClickListener {
             if (selectedCategories < 3) {
-                Commons.showMessage(this, "Select atleast 3 Categories")
+                Commons.showMessage(this, resources.getString(R.string.str_select_atleast_3_categories))
                 return@setOnClickListener
             }
 

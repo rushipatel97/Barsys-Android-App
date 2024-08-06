@@ -130,12 +130,12 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                 if (isMobileNumber(phoneString)) {
                     if (!isFromLogin && !isFromUserMigrationLogin) {
                         if (!termsOfServiceCb.isChecked) {
-                            Commons.showMessage(this, "Please select Terms of Service")
+                            Commons.showMessage(this, resources.getString(R.string.str_please_select_terms_of_service))
                             return@setOnClickListener
                         }
 
                         if (!privacyPolicyCb.isChecked) {
-                            Commons.showMessage(this, "Please Privacy Policy")
+                            Commons.showMessage(this, resources.getString(R.string.str_please_privacy_policy))
                             return@setOnClickListener
                         }
                     }
@@ -147,7 +147,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                         var is_phone_verify = intent.getIntExtra("is_phone_verify", -1)
 
                         if (is_phone_verify == 1) {
-                            showToast("Phone number already verify")
+                            showToast(resources.getString(R.string.str_phone_number_already_verify))
                         } else {
                             loginApiCallv1(this, phoneString, "loginV1")
                             //  verifyphonenumberv1(this, phoneString, "verifyPhone")
@@ -158,10 +158,11 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     }
                     Config.setPrefString("dialCode", codeTextView.text.toString().trim())
                 } else {
-                    Commons.showMessage(this, "Please enter proper Mobile Number")
+                    Commons.showMessage(this,
+                        resources.getString(R.string.str_please_enter_proper_mobile_number))
                 }
             } else {
-                Commons.showMessage(this, "Please enter Mobile Number")
+                Commons.showMessage(this, resources.getString(R.string.str_please_enter_mobile_number))
             }
         }
 

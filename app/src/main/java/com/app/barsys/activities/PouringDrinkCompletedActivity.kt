@@ -164,7 +164,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 finish()
             } else {
-                showToast("Device not connected")
+                showToast(resources.getString(R.string.str_device_not_connected))
             }
 
         }

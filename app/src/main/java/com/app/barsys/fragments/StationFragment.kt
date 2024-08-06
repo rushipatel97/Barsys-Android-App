@@ -245,7 +245,7 @@ class StationFragment : Fragment() {
                     val isLiquorExist =
                         Constants.isStationInList(stationIngredientsList, stationModel)
                     if (isLiquorExist) {
-                        Commons.showMessage(context, "Item already in list")
+                        Commons.showMessage(context, requireContext().resources.getString(R.string.str_item_already_in_list))
                         return
                     }
 

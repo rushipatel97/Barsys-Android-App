@@ -116,7 +116,7 @@ class StationSelectionActivity : BaseActivity() {
                     startActivity(intent)
                     finish()
                 } else {
-                    showToast("Device not connected!")
+                    showToast(resources.getString(R.string.str_device_not_connected))
                 }
 
             } else {

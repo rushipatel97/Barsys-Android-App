@@ -78,7 +78,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 BluetoothService.mBindedService!!.sendMessage("227,406,")
                 isPressWhichButton = 0
             } else {
-                showToast("Device not connected!")
+                showToast(resources.getString(R.string.str_device_not_connected))
             }
 
         }
@@ -90,7 +90,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 runOnUiThread { showPlaceGlassScreen() }
 
             } else {
-                showToast("Device not connected!")
+                showToast(resources.getString(R.string.str_device_not_connected))
             }
 
         }
@@ -102,7 +102,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                     if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                         BluetoothService.mBindedService!!.sendMessage("202")
                     } else {
-                        showToast("Device not connected!")
+                        showToast(resources.getString(R.string.str_device_not_connected))
                     }
 
                 } else if (buttonTwoTv.text.toString().equals("Continue", true)) {
@@ -116,7 +116,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                             BluetoothService.mBindedService!!.sendMessage("227," + whichStationSelected + ",")
                             runOnUiThread { showPlaceGlassScreen() }
                         } else {
-                            showToast("Device not connected!")
+                            showToast(resources.getString(R.string.str_device_not_connected))
                         }
 
                     }
@@ -125,7 +125,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                         BluetoothService.mBindedService!!.sendMessage("227,222,")
                         isPressWhichButton = 1
                     } else {
-                        showToast("Device not connected!")
+                        showToast(resources.getString(R.string.str_device_not_connected))
                     }
 
                 } else if (buttonTwoTv.text.toString().equals("Finish", true)) {

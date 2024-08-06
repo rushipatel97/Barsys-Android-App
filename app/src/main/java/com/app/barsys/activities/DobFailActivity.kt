@@ -21,6 +21,8 @@ class DobFailActivity : AppCompatActivity() {
 
         val drinking_age = intent.getStringExtra("drinking_age")
 
-        textView1.text = "Oops! You need to be $drinking_age+ to enter the app."
+        val warningMessage = getString(R.string.age_warning, drinking_age)
+
+        textView1.text = warningMessage
     }
 }

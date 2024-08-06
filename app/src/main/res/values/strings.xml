@@ -23,7 +23,7 @@
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="not_connect">Device not connected</string>
-    <string name="no_internet_message">Please check your internet connection</string> // No Internet Error Message
+    <string name="no_internet_message">Please check your internet connection</string> <!--No Internet Error Message-->
     <string name="process_cancelled">Process Cancelled</string>
     <string name="remove_glass_str">Remove the glass from the glass tray to continue.</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -32,4 +32,47 @@
     <string name="airship_app_key">fInZkLdwRfqTDkvsDcoAVA</string>
     <string name="airship_secret_key">SDOhajw3T9uL9UwvK2Ufew</string>
     <string name="error_msg_number_registerd">Number already registered,Please use a different number.</string>
+    <string name="age_warning">Oops! You need to be %s+ to enter the app.</string> <!--use into DOB Fail Screen-->
+
+   <!-- below String in Login Screen-->
+    <string name="str_please_select_terms_of_service">Please select Terms of Service</string>
+    <string name="str_please_privacy_policy">Please Privacy Policy</string>
+    <string name="str_phone_number_already_verify">Phone number already verify</string>
+    <string name="str_please_enter_proper_mobile_number">Please enter proper Mobile Number</string>
+    <string name="str_please_enter_mobile_number">Please enter Mobile Number</string>
+
+    <!--below String in Enter Name Screen-->
+    <string name="str_please_enter_name">Please Enter Name</string>
+
+    <!--below String in DOB Screen-->
+    <string name="str_invalid_date">Invalid date</string>
+    <string name="str_please_enter_valid_month">Please enter valid month.</string>
+    <string name="str_please_enter_a_valid_date">Please enter a valid date.</string>
+    <string name="str_please_enter_a_valid_year">Please enter a valid year.</string>
+
+    <!--below String in Last Question Screen-->
+    <string name="str_select_atleast_3_categories">Select atleast 3 Categories</string>
+
+    <!-- below String in LoginNew Screen-->
+    <string name="str_please_enter_email_address">Please enter email Address</string>
+    <string name="str_please_enter_valid_email_address">Please enter valid email address</string>
+    <string name="str_please_enter_password">Please enter password</string>
+
+    <!-- below String in SaveDrink Screen-->
+    <string name="str_liquor_already_in_list">Liquor already in list</string>
+    <string name="str_mixer_already_in_list">Mixer already in list</string>
+    <string name="str_garnish_already_in_list">Garnish already in list</string>
+    <string name="str_additional_ingredient_already_in_list">Additional Ingredient already in list</string>
+
+    <!-- below String in Create Screen-->
+    <string name="str_ingredients_quantity_not_much_available_into_station">Ingredients Quantity not much available into station</string>
+    <string name="str_enter_quantity_5ml_or_above">Enter Quantity 5ml or above</string>
+    <string name="str_enter_quantity_0_2_oz_or_above">Enter Quantity 0.2 oz or above</string>
+    <string name="str_please_select_item">Please Select Item</string>
+
+    <!--common error message which use to device not found-->
+    <string name="str_device_not_connected">Device not connected</string>
+
+    <!-- below String in Station Screen-->
+    <string name="str_item_already_in_list">Item already in list</string>
 </resources>

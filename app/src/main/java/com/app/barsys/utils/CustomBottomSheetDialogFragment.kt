@@ -140,18 +140,31 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                     } else {
                         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                         if (isMlSelect) {
-                            Commons.showMessage(context, "Enter Quantity 5ml or above")
+                            Commons.showMessage(
+                                context,
+                                requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above)
+                            )
                         } else {
-                            Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                            Commons.showMessage(
+                                context,
+                                requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above)
+                            )
                         }
                     }
 
                 } else {
-                    Commons.showMessage(context, "Please Select Item")
+                    Commons.showMessage(
+                        context,
+                        requireContext().resources.getString(R.string.str_please_select_item)
+                    )
                 }
 
             } else {
-                Toast.makeText(requireContext(), "Device not connected", Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    requireContext(),
+                    requireContext().resources.getString(R.string.str_device_not_connected),
+                    Toast.LENGTH_SHORT
+                ).show()
             }
         }
 
@@ -171,15 +184,24 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 } else {
                     var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                     if (isMlSelect) {
-                        Commons.showMessage(context, "Enter Quantity 5ml or above")
+                        Commons.showMessage(
+                            context,
+                            requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above)
+                        )
                     } else {
-                        Commons.showMessage(context, "Enter Quantity 0.2 oz or above")
+                        Commons.showMessage(
+                            context,
+                            requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above)
+                        )
                     }
 
                 }
 
             } else {
-                Commons.showMessage(context, "Please Select Item")
+                Commons.showMessage(
+                    context,
+                    requireContext().resources.getString(R.string.str_please_select_item)
+                )
             }
 
         }

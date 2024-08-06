@@ -816,7 +816,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                         val isLiquorExist =
                             Constants.isLiquorOrMixerItemInList(liquorItemList, item)
                         if (isLiquorExist) {
-                            Commons.showMessage(this, "Liquor already in list")
+                            Commons.showMessage(this, resources.getString(R.string.str_liquor_already_in_list))
                             return
                         }
                         liquorItemList.add(
@@ -836,7 +836,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     } else {
                         val isMixerExist = Constants.isLiquorOrMixerItemInList(mixerItemList, item)
                         if (isMixerExist) {
-                            Commons.showMessage(this, "Mixer already in list")
+                            Commons.showMessage(this, resources.getString(R.string.str_mixer_already_in_list))
                             return
                         }
                         mixerItemList.add(
@@ -869,7 +869,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 if (isGarnishSelect == 1) {
                     val isGarnishExist = Constants.isLiquorOrMixerItemInList(garnishItemList, item)
                     if (isGarnishExist) {
-                        Commons.showMessage(this, "Garnish already in list")
+                        Commons.showMessage(this, resources.getString(R.string.str_garnish_already_in_list))
                         return
                     }
                     garnishItemList.add(
@@ -890,7 +890,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                     val isGarnishExist =
                         Constants.isLiquorOrMixerItemInList(additionalIngredientsItemList, item)
                     if (isGarnishExist) {
-                        Commons.showMessage(this, "Additional Ingredient already in list")
+                        Commons.showMessage(this,
+                            resources.getString(R.string.str_additional_ingredient_already_in_list))
                         return
                     }
                     additionalIngredientsItemList.add(

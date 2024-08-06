@@ -73,17 +73,17 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
             val passwordEditTextStr = passwordEditText.text.toString()
 
             if (phoneString.isEmpty()) {
-                Commons.showMessage(this, "Please enter email Address")
+                Commons.showMessage(this, resources.getString(R.string.str_please_enter_email_address))
                 return@setOnClickListener
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(phoneString).matches()) {
-                Commons.showMessage(this, "Please enter valid email address")
+                Commons.showMessage(this, resources.getString(R.string.str_please_enter_valid_email_address))
                 return@setOnClickListener
             }
 
             if (passwordEditTextStr.isEmpty()) {
-                Commons.showMessage(this, "Please enter password")
+                Commons.showMessage(this, resources.getString(R.string.str_please_enter_password))
                 return@setOnClickListener
             }
 
