@@ -25,6 +25,7 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.app.barsys.R
 import com.app.barsys.activities.DOBActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.LoginActivity
@@ -1368,7 +1369,7 @@ open class BaseActivity : AppCompatActivity() {
     private fun callService(call: Call<JsonElement>, tag: String, context: Context) {
         if (!isNetworkConnected(context)) {
             if (context is Activity && !context.isDestroyed) {
-                showMessage(context, noInternet)
+                showMessage(context, context.resources.getString(R.string.no_internet_message))
                 return
             }
         }

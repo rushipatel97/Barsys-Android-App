@@ -5,15 +5,17 @@ import androidx.core.content.ContextCompat
 import com.app.barsys.R
 import com.urbanairship.AirshipConfigOptions
 import com.urbanairship.Autopilot
+import com.urbanairship.UAirship
 import com.urbanairship.push.notifications.NotificationProvider
+
 
 class NotificationAutopilot : Autopilot() {
     override fun createAirshipConfigOptions(context: Context): AirshipConfigOptions? {
         val builder = AirshipConfigOptions.newBuilder()
 
         // Set default credentials. Alternatively you can set production and development separately
-        builder.setAppKey(context.resources.getString(R.string.airship_app_key))
-            .setAppSecret(context.resources.getString(R.string.airship_secret_key))
+        builder.setDevelopmentAppKey(context.resources.getString(R.string.airship_app_key))
+            .setDevelopmentAppSecret(context.resources.getString(R.string.airship_secret_key))
 
         // Set site. Either SITE_US or SITE_EU
         builder.setSite(AirshipConfigOptions.SITE_EU)
@@ -29,4 +31,9 @@ class NotificationAutopilot : Autopilot() {
         // Other config
         return builder.build()
     }
+
+    override fun onAirshipReady(airship: UAirship) {
+        airship.pushManager.userNotificationsEnabled = true
+    }
+
 }
