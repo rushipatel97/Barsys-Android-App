@@ -10,6 +10,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -97,8 +98,14 @@ class SelectQuantityActivity : BaseActivity() {
                 }
 
             }
-            mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.station_main_bg))
+            mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
             mainFilterQtyBg.visibility = View.VISIBLE
+        }else{
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
+            } else {
+                mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_coaster_main_bg))
+            }
         }
 
         if (isGarnishSelect != -1) {

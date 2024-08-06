@@ -7,6 +7,7 @@ import android.os.AsyncTask
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.appcompat.app.AppCompatActivity
@@ -15,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AddLiquorMixerAdapter
 import com.app.barsys.adapter.AddLiquorMixerInventoryAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.GlassModel
@@ -41,6 +43,7 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
     private lateinit var searchIcon: ImageView
     private lateinit var searchEditText: EditText
     private lateinit var itemRecyclerview: RecyclerView
+    private lateinit var mainBGLayout: View
     private var asyncTask: getAllIngredients? = null
 
     companion object {
@@ -360,6 +363,7 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
         itemRecyclerview = findViewById(R.id.item_recyclerview)
         searchIcon = findViewById(R.id.searchIcon)
         moreIv = findViewById(R.id.moreIv)
+        mainBGLayout = findViewById(R.id.mainBGLayout)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
         isFromMyBar = intent.getBooleanExtra("isFromMyBar", false)
         isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
@@ -371,6 +375,12 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
+        }
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
+        } else {
+            mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }
 
         searchEditText.addTextChangedListener(object : TextWatcher {

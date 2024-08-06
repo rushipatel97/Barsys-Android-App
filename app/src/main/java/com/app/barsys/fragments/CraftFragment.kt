@@ -12,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -38,6 +39,7 @@ class CraftFragment : Fragment() {
     private var isLike = false
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
+    private lateinit var mainLayout: RelativeLayout
     private lateinit var readyToPourRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
@@ -77,6 +79,7 @@ class CraftFragment : Fragment() {
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
+        mainLayout = view.findViewById(R.id.mainLayout)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             requireActivity().startActivityForResult(intent,Constants.MoreOptionRequestCode)
@@ -381,6 +384,12 @@ class CraftFragment : Fragment() {
                 }
             })
             isCraftScreenVisible = false
+        }
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
+        }else{
+            mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }
 
 

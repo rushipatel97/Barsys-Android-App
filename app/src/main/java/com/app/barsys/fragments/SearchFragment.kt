@@ -17,6 +17,7 @@ import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.adapter.AddLiquorMixerAdapter
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.RecipeAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
@@ -24,6 +25,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class SearchFragment : Fragment() {
 
@@ -34,6 +36,7 @@ class SearchFragment : Fragment() {
     private lateinit var view1: View
     private lateinit var view2: View
     private lateinit var view3: View
+    private lateinit var mainBGLayout: View
     private lateinit var searchEditText: EditText
     private lateinit var searchIcon: ImageView
     private var which = 1
@@ -73,6 +76,7 @@ class SearchFragment : Fragment() {
         view1 = view.findViewById(R.id.view1)
         view2 = view.findViewById(R.id.view2)
         view3 = view.findViewById(R.id.view3)
+        mainBGLayout = view.findViewById(R.id.mainBGLayout)
         searchEditText = view.findViewById(R.id.searchEditText)
         searchIcon = view.findViewById(R.id.searchIcon)
         searchIcon.setOnClickListener {
@@ -248,6 +252,15 @@ class SearchFragment : Fragment() {
                 recyclerView.adapter = liquorMixerAdapter
                 recyclerView.onFlingListener = null
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
+        } else {
+            mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }
     }
 

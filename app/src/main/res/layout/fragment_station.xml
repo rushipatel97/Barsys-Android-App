@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/station_main_bg"
+    android:background="@drawable/barsys_360_main_bg"
     tools:context=".fragments.StationFragment">
 
     <View
@@ -58,7 +58,7 @@
                 android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="20dp"
-                android:src="@drawable/barsys_360_img" />
+                android:src="@drawable/barsys_360_device_img" />
 
             <TextView
                 android:id="@+id/titleTv"

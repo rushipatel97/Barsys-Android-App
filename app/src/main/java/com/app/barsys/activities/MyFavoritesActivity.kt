@@ -10,6 +10,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.FavoritesAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserFavoritesModel
@@ -24,6 +25,7 @@ import com.google.gson.JsonElement
 class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.DeleteCount {
 
     private lateinit var backImg: ImageView
+    private lateinit var mainBGLayout: View
     private lateinit var myFavoritesRv: RecyclerView
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
     private val userRecipeModels: ArrayList<UserRecipeModel> = ArrayList()
@@ -103,6 +105,13 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)
+        mainBGLayout = findViewById(R.id.mainBGLayout)
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
+        } else {
+            mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_coaster_main_bg))
+        }
 
 
         backImg.setOnClickListener { finish() }

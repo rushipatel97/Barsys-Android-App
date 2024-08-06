@@ -115,7 +115,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="500dp"
-                android:background="@drawable/transparent_black_bg">
+                android:background="@drawable/mixlist_main_bg">
 
                 <androidx.viewpager.widget.ViewPager
                     android:id="@+id/mixologistViewPager"

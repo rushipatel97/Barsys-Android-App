@@ -5,9 +5,10 @@
     android:background="@color/black">
 
     <View
+        android:id="@+id/mainBGLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/create_main_bg" />
+        android:background="@drawable/barsys_coaster_main_bg" />
 
     <RelativeLayout
         android:id="@+id/topLayout"

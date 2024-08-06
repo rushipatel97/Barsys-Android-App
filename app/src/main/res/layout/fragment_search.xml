@@ -4,10 +4,10 @@
     android:layout_height="match_parent">
 
     <View
+        android:id="@+id/mainBGLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="-26dp"
-        android:background="@drawable/create_main_bg" />
+        android:background="@drawable/barsys_coaster_main_bg" />
 
     <RelativeLayout
         android:id="@+id/searchLayout"

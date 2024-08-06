@@ -71,6 +71,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
     private lateinit var likeImg: ImageView
+    private lateinit var mainBGLayout: View
     private var recipeId = 0
     var isMlSelect = true
     var isFromRecipeDetails = false
@@ -174,6 +175,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         craftTv = view.findViewById(R.id.craftTv)
         saveTv = view.findViewById(R.id.saveTv)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
+        mainBGLayout = view.findViewById(R.id.mainBGLayout)
         bottomViewRelativeLayout.visibility = View.GONE
 
         itemTotalQtyTextTv.text =
@@ -463,6 +465,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             stationCreateLayout.visibility = View.VISIBLE
             myBarCreateLayout.visibility = View.GONE
+            mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
 
             mixerStationItemList.clear()
             liquorStationItemList.clear()
@@ -691,6 +694,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         } else {
             stationCreateLayout.visibility = View.GONE
             myBarCreateLayout.visibility = View.VISIBLE
+            mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
 
             if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
                 bottomViewRelativeLayout.visibility = View.GONE
