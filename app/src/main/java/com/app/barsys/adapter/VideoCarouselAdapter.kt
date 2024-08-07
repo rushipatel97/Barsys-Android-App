@@ -36,7 +36,7 @@ import com.makeramen.roundedimageview.RoundedImageView
 class VideoCarouselAdapter(
     private val videoUrls: List<ExploreVideoModel>,
     private val mContext: Context,
-    private var isSoundOn: Boolean
+    private var isSoundOn: Boolean = false
 ) :
     RecyclerView.Adapter<VideoCarouselAdapter.VideoViewHolder>() {
 
@@ -87,8 +87,8 @@ class VideoCarouselAdapter(
         viewHolderMap[position] = holder
         holder.playerView.player = holder.player
         holder.playerView.useController = false
-       // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
-       // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT)
+        // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
+        // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT)
         Glide.with(mContext)
             .load(videoUrl.thumbimage) // Replace with your placeholder image resource
             .into(object : CustomTarget<Drawable>() {

@@ -62,9 +62,12 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
         if (isFromParentChildCheck) {
             val json = intent.getStringExtra("parentChildMapJson")
-            val gson = Gson()
-            val type = object : TypeToken<HashMap<Int, Int>>() {}.type
-            parentChildMap = gson.fromJson(json, type)
+            if (!json.isNullOrEmpty()) {
+                val gson = Gson()
+                val type = object : TypeToken<HashMap<Int, Int>>() {}.type
+                parentChildMap = gson.fromJson(json, type)
+            }
+
         }
 
         init()
