@@ -433,21 +433,21 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             val drinkName: String = drinkNameEt.getText().toString().trim()
 
             if (drinkName.equals("", ignoreCase = true)) {
-                showToast("Please enter drink name")
+                showToast(resources.getString(R.string.str_please_enter_drink_name))
                 return@setOnClickListener
             }
 
             if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
-                showToast("Please select liquor or mixer")
+                showToast(resources.getString(R.string.str_please_select_liquor_or_mixer))
                 return@setOnClickListener
             }
 
             if (liquorItemList.isNotEmpty() && !checkQuantities(liquorItemList)) {
                 var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (isMlSelect) {
-                    showToast("Enter liquor quantity 5ml or above")
+                    showToast(resources.getString(R.string.str_enter_liquor_quantity_5ml_or_above))
                 } else {
-                    showToast("Enter liquor quantity 0.2 oz or above")
+                    showToast(resources.getString(R.string.str_enter_liquor_quantity_0_2_oz_or_above))
                 }
                 return@setOnClickListener
             }
@@ -455,16 +455,16 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             if (mixerItemList.isNotEmpty() && !checkQuantities(mixerItemList)) {
                 var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (isMlSelect) {
-                    showToast("Enter mixer quantity 5ml or above")
+                    showToast(resources.getString(R.string.str_enter_mixer_quantity_5ml_or_above))
                 } else {
-                    showToast("Enter mixer quantity 0.2 oz or above")
+                    showToast(resources.getString(R.string.str_enter_mixer_quantity_0_2_oz_or_above))
                 }
                 return@setOnClickListener
             }
 
             if (additionalIngredientsItemList.isNotEmpty()) {
                 if (!checkAdditionalIngredientQuantities(additionalIngredientsItemList)) {
-                    showToast("Enter Additional Ingredient quantity")
+                    showToast(resources.getString(R.string.str_enter_additional_ingredient_quantity))
                     return@setOnClickListener
                 }
 
@@ -1061,7 +1061,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             AppDatabase.getDatabase(this)!!.userCuratedIngredientsGarnishDao()
                 .insertAll(userRecipeModel.userCuratedIngredientsGarnishModels)
 
-            showToast("Recipe Updated Successfully")
+            showToast(resources.getString(R.string.str_recipe_updated_successfully))
             val intent = Intent()
             intent.putExtra("isFromSavedRecipe", true)
             intent.putExtra("tab", 2)

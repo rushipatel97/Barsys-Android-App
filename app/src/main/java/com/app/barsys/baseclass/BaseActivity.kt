@@ -2093,7 +2093,7 @@ open class BaseActivity : AppCompatActivity() {
                         intent.putExtra("is_phone_verify", is_phone_verify)
                         startActivity(intent)
                     } else {
-                        showToast("User migration are already completed")
+                        showToast(this.resources.getString(R.string.str_user_migration_are_already_completed))
                     }
 
 
@@ -2204,7 +2204,7 @@ open class BaseActivity : AppCompatActivity() {
                                 intent.putExtra("is_phone_verify", is_phone_verify)
                                 startActivity(intent)
                             } else {
-                                showToast("User migration are already completed")
+                                showToast(this.resources.getString(R.string.str_user_migration_are_already_completed))
                             }
                             return
                         }

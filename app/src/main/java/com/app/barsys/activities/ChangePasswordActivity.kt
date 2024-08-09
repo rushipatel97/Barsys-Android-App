@@ -143,7 +143,7 @@ class ChangePasswordActivity : BaseActivity(), ResponseInterface, EditTextImeBac
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals("changePassword", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
-                showToast("Password Changed")
+                showToast(resources.getString(R.string.str_password_changed))
                 invalidTextView.visibility = View.GONE
                 val intent = Intent(this, LoginActivityNew::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

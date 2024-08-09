@@ -251,13 +251,13 @@ class SelectQuantityActivity : BaseActivity() {
         addTv.setOnClickListener {
 
             if (enterQtyEdt.text.toString().trim() == "") {
-                showToast("Please enter quantity")
+                showToast(resources.getString(R.string.str_please_enter_quantity))
                 return@setOnClickListener
             }
 
             if (enterQtyEdt.text.toString().trim().contains("0")) {
                 if ((enterQtyEdt.text.toString().trim()).toDouble() == 0.0) {
-                    showToast("Please enter quantity")
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
                     return@setOnClickListener
                 }
             }
@@ -265,12 +265,12 @@ class SelectQuantityActivity : BaseActivity() {
             if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
                     .trim()).toDouble() > 950
             ) {
-                showToast("Please enter quantity 950 or below")
+                showToast(resources.getString(R.string.str_please_enter_quantity_950_or_below))
                 return@setOnClickListener
             } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
                     .trim()).toDouble() > 34
             ) {
-                showToast("Please enter quantity 34 or below")
+                showToast(resources.getString(R.string.str_please_enter_quantity_34_or_below))
                 return@setOnClickListener
             }
 

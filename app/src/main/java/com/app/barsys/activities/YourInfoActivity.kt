@@ -74,11 +74,11 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
 
         saveTv.setOnClickListener {
             if (nameET.text.toString().isEmpty()) {
-                showToast("Enter Name")
+                showToast(resources.getString(R.string.str_enter_name))
                 return@setOnClickListener
             }
             if (emailET.text.toString().isEmpty()) {
-                showToast("Enter Email Address")
+                showToast(resources.getString(R.string.str_enter_email_address))
                 return@setOnClickListener
             }
             if (imageUrl != null) {
@@ -232,7 +232,7 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
             Config.setPrefString(Constants.userDisplayImage, profileImageString)
             Config.setPrefString(Constants.userEmail, emailET.text.toString())
             Config.setPrefString(Constants.userName, nameET.text.toString())
-            showToast("Update Successfully!")
+            showToast(resources.getString(R.string.str_update_successfully))
         }
     }
 }

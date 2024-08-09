@@ -993,14 +993,22 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     override fun setQuantity(position: Int, qty: Double) {
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         bothSelectedStationItemList[position].qty = qty
-        liquorStationItemList.filter { it.id == bothSelectedStationItemList[position].id }
+        liquorStationItemList.filter {
+            it.id == bothSelectedStationItemList[position].id && it.title.equals(
+                bothSelectedStationItemList[position].title
+            )
+        }
             .map {
                 it.qty =
                     if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
                         bothSelectedStationItemList[position].qty
                     )
             }
-        mixerStationItemList.filter { it.id == bothSelectedStationItemList[position].id }
+        mixerStationItemList.filter {
+            it.id == bothSelectedStationItemList[position].id && it.title.equals(
+                bothSelectedStationItemList[position].title
+            )
+        }
             .map {
                 it.qty =
                     if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(

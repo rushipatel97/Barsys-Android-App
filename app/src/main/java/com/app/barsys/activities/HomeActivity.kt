@@ -337,7 +337,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 }
             } else {
-                showToast("Please connect to coaster")
+                showToast(resources.getString(R.string.str_please_connect_to_coaster))
             }
         }
 
@@ -434,7 +434,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 val alert = builder.create()
                 alert.show()
             } else {
-                showToast("Please connect to coaster")
+                showToast(resources.getString(R.string.str_please_connect_to_coaster))
             }
         }
 
@@ -1206,9 +1206,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.userPlaylistDao().insertAll(userPlayListsTables)
             incrementApiCall()
         } else if (tag.equals(DeleteUserInventoryMixerGetApiCall, ignoreCase = true)) {
-            showToast("Mixer Ingredient Removed")
+            showToast(resources.getString(R.string.str_mixer_ingredient_removed))
         } else if (tag.equals(Constants.DeleteUserInventoryBaseGetApiCall, ignoreCase = true)) {
-            showToast("Liquor Ingredient Removed")
+            showToast(resources.getString(R.string.str_liquor_ingredient_removed))
         } else if (tag.equals(Constants.UserRecipeGetApiCall2, ignoreCase = true)) {
             var recipeModels: java.util.ArrayList<UserRecipeModel> =
                 UserRecipeModel().getAllUserRecipe(jsonElement!!)
@@ -1257,7 +1257,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
-            showToast("Station Add Successfully!")
+            showToast(resources.getString(R.string.str_station_add_successfully))
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
@@ -1265,7 +1265,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
             )
-            showToast("Station Update Successfully!")
+            showToast(resources.getString(R.string.str_station_update_successfully))
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
@@ -1284,7 +1284,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             upDateCreateScreenForStation()
 
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-            showToast("Station Delete Successfully!")
+            showToast(resources.getString(R.string.str_station_delete_successfully))
             upDateCreateScreenForStation()
         }
     }

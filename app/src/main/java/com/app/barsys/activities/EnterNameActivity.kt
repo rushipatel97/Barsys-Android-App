@@ -44,7 +44,7 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
         if (tag.equals("updateUser")) {
             val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
             Config.setPrefString(Constants.userName, userModelUpdate!!.username)
-            showToast("User Name is registered")
+            showToast(resources.getString(R.string.str_user_name_is_registered))
 
             val intent = Intent(this, QuestionOneActivity::class.java)
             startActivity(intent)

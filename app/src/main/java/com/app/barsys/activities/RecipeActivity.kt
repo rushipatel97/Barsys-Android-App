@@ -312,20 +312,36 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         if (filteredIngredients.isNotEmpty()) {
                             for (liquor in filteredIngredients) {
                                 allIds.add(liquor.fkIngredientBase)
-
+                            }
+                            for (liquor in filteredIngredients) {
                                 isItemAvailable = Constants.isStationInIngredientsList(
                                     stationModelList as ArrayList<StationModel>,
                                     liquor
                                 )
+                                if (!isItemAvailable) {
+                                    break
+                                }
                             }
                         }
+                        mixerallIds.clear()
 
                         if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                mixerallIds.add(mixer.fkIngredientMixer)
+                            }
+
                             for (mixer in recipeModel.curatedMixersBaseModels) {
                                 isItemAvailable = Constants.isStationInMixerList(
                                     stationModelList as ArrayList<StationModel>,
                                     mixer
                                 )
+                                if (!isItemAvailable) {
+                                    break
+                                }
+                            }
+                        } else {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                mixerallIds.add(mixer.fkIngredientMixer)
                             }
                         }
 
@@ -393,9 +409,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                             )
                                         } else {
                                             if (!isItemAvailable) {
-                                                showToast("Ingredients not available into station")
+                                                showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
                                             } else {
-                                                showToast("Ingredients Quantity not much available into station")
+                                                showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                             }
 
                                         }
@@ -423,12 +439,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                         } else {
                             isIngredientsQtyAvailable = true
                         }
-                        mixerallIds.clear()
 
                         if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
                             for (mixer in recipeModel.curatedMixersBaseModels) {
-                                mixerallIds.add(mixer.fkIngredientMixer)
-
                                 isMixerQtyAvailable = Constants.isQtyInMixerList(
                                     stationModelList as ArrayList<StationModel>,
                                     mixer,
@@ -449,16 +462,16 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                             } else {
                                 if (!isItemAvailable) {
-                                    showToast("Ingredients not available into station")
+                                    showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
                                 } else {
-                                    showToast("Ingredients Quantity not much available into station")
+                                    showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                 }
 
                             }
                         }
 
                     } else {
-                        showToast("Please Add Ingredients into station")
+                        showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                     }
                 } else {
                     val intent = Intent(this, PouringActivity::class.java)
@@ -534,21 +547,30 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
             if (filteredIngredients.isNotEmpty()) {
                 for (liquor in filteredIngredients) {
                     allIds.add(liquor.fkIngredientBase)
-
+                }
+                for (liquor in filteredIngredients) {
                     isItemAvailable = Constants.isStationInIngredientsList(
                         stationModelList as ArrayList<StationModel>,
                         liquor
                     )
+                    if (!isItemAvailable) {
+                        break
+                    }
                 }
             }
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
                 for (mixer in recipeModel.curatedMixersBaseModels) {
                     mixerallIds.add(mixer.fkIngredientMixer)
+                }
+                for (mixer in recipeModel.curatedMixersBaseModels) {
                     isItemAvailable = Constants.isStationInMixerList(
                         stationModelList as ArrayList<StationModel>,
                         mixer
                     )
+                    if (!isItemAvailable) {
+                        break
+                    }
                 }
             } else {
                 for (mixer in recipeModel.curatedMixersBaseModels) {
@@ -580,7 +602,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                 setResult(RESULT_OK, intent)
                                 finish()
                             } else {
-                                showToast("Ingredients not available into station")
+                                showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
 
                             }
 
@@ -605,12 +627,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     setResult(RESULT_OK, intent)
                     finish()
                 } else {
-                    showToast("Ingredients not available into station")
+                    showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
                 }
             }
 
         } else {
-            showToast("Please Add Ingredients into station")
+            showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
         }
     }
 
@@ -718,6 +740,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 }
             }
 
+            if (allIds.isEmpty() && !isItemAvailable) {
+                isItemAvailable = true
+            }
+
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
 
@@ -725,24 +751,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
                 if (mixerallIds.isNotEmpty()) {
                     var mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()
-
-                  /*  for ((originalId, stationId) in parentChildMap) {
-                        for (id in mixerallIds) {
-                            if (mixerallIds.contains(originalId)) {
-                                if (id == originalId) {
-                                    if (!mixerallIdsTemp.contains(stationId)) {
-                                        mixerallIdsTemp.add(stationId)
-                                    }
-
-                                } else {
-                                    if (!mixerallIdsTemp.contains(id)) {
-                                        mixerallIdsTemp.add(id)
-                                    }
-                                }
-                            }
-
-                        }
-                    }*/
                     for (id in mixerallIds) {
                         if (parentChildMap.containsKey(id)) {
                             // If the id is found in parentChildMap, add the corresponding StationId to mixerallIdsTemp
@@ -775,134 +783,117 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         mixerallIds: MutableList<Int>,
         stationModelList: List<StationModel>
     ): MutableList<Int> {
-        /* for (mixer in recipeModel.curatedMixersBaseModels) {
-             var text: String?
-             text = AppDatabase.getDatabase(this)?.mixersDao()
-                 ?.getName(mixer.fkIngredientMixer)
-             if (text == null) {
-                 text = ""
-             }
-             // mixerallIds.add(mixer.fkIngredientMixer)
-             if (text.lowercase().contains(
-                     "Cranberry Juice".lowercase(),
-                     ignoreCase = true
-                 )
-             ) {
-                 val id: Int =
-                     AppDatabase.getDatabase(this)?.mixersDao()
-                         ?.getIngredientIdByName("Cranberry Juice")!!
-                 if (!mixerallIds.contains(id)) {
-                     mixerallIds.add(id)
-                     addMixers(text)
-                 }
-
-                 parentChildMap[mixer.fkIngredientMixer] = id
-             } else if (text.lowercase()
-                     .contains(
-                         "Grapefruit Juice".lowercase(),
-                         ignoreCase = true
-                     )
-             ) {
-                 val id: Int =
-                     AppDatabase.getDatabase(this)?.mixersDao()
-                         ?.getIngredientIdByName("Grapefruit Juice")!!
-                 if (!mixerallIds.contains(id)) {
-                     mixerallIds.add(id)
-                     addMixers(text)
-                 }
-                 parentChildMap[mixer.fkIngredientMixer] = id
-             } else if (text.lowercase()
-                     .contains("Lemonade".lowercase(), ignoreCase = true)
-             ) {
-                 val id: Int =
-                     AppDatabase.getDatabase(this)?.mixersDao()
-                         ?.getIngredientIdByName("Lemonade")!!
-                 if (!mixerallIds.contains(id)) {
-                     mixerallIds.add(id)
-                     addMixers(text)
-                 }
-                 parentChildMap[mixer.fkIngredientMixer] = id
-             } else if (text.lowercase()
-                     .contains("Lime Juice".lowercase(), ignoreCase = true)
-             ) {
-                 val id: Int =
-                     AppDatabase.getDatabase(this)?.mixersDao()
-                         ?.getIngredientIdByName("Lime Juice")!!
-                 if (!mixerallIds.contains(id)) {
-                     mixerallIds.add(id)
-                     addMixers(text)
-                 }
-                 parentChildMap[mixer.fkIngredientMixer] = id
-             } else if (text.lowercase()
-                     .contains("Orange Juice".lowercase(), ignoreCase = true)
-             ) {
-                 val id: Int =
-                     AppDatabase.getDatabase(this)?.mixersDao()
-                         ?.getIngredientIdByName("Orange Juice")!!
-                 if (!mixerallIds.contains(id)) {
-                     mixerallIds.add(id)
-                     addMixers(text)
-                 }
-                 parentChildMap[mixer.fkIngredientMixer] = id
-             } else if (text.lowercase()
-                     .contains("Sugar Syrup".lowercase(), ignoreCase = true)
-             ) {
-                 val id: Int =
-                     AppDatabase.getDatabase(this)?.mixersDao()
-                         ?.getIngredientIdByName("Sugar Syrup")!!
-                 if (!mixerallIds.contains(id)) {
-                     mixerallIds.add(id)
-                     addMixers(text)
-                 }
-                 parentChildMap[mixer.fkIngredientMixer] = id
-             }
-         }
-
-         mixerallIds.addAll(cranberryIntegers)
-         mixerallIds.addAll(grapeFruitIntegers)
-         mixerallIds.addAll(lemonadeIntegers)
-         mixerallIds.addAll(limeIntegers)
-         mixerallIds.addAll(orangeIntegers)*/
         val parentChainMixer: List<MixersTable> =
             Constants.getParentMixerChain(this, mixerallIds)
         val childChainMixer: List<MixersTable> =
             Constants.getChildChainMixer(this, mixerallIds)
+        var mixerallIdsToAdd: MutableList<Int> = java.util.ArrayList()
 
         if (parentChainMixer.isNotEmpty()) {
-            for (id in mixerallIds) {
-                var ingredient =
-                    AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+            /* for (id in mixerallIds) {
+                 var ingredient =
+                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+                 outer@ while (true) {
+                     if (ingredient != null) {
+                         if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+                                 "flavored",
+                                 true
+                             ) && !ingredient.name.contains(
+                                 "infused", true
+                             )
+                         ) {
+                             for (stationItem in stationModelList) {
+                                 if (id == stationItem.ingredient || ingredient.parent_ingredient_id == stationItem.ingredient) {
+                                     parentChildMap[id] = stationItem.ingredient
+
+                                     if (!mixerallIds.contains(stationItem.ingredient)) {
+                                         mixerallIds.add(stationItem.ingredient)
+                                     }
+                                     break@outer
+                                     Log.e("justCheck", "getParentChildMixListData: ")
+                                 }
+                             }
+                             ingredient =
+                                 AppDatabase.getDatabase(this)?.mixersDao()
+                                     ?.getIngredientsById(ingredient.parent_ingredient_id)
+                         } else {
+                             break@outer
+                         }
+                     }
+                 }
+             }*/
+            val iterator = mixerallIds.iterator()
+            while (iterator.hasNext()) {
+                val id = iterator.next()
+                var ingredient = AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+
                 outer@ while (true) {
                     if (ingredient != null) {
                         if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
                                 "flavored",
                                 true
-                            ) && !ingredient.name.contains(
-                                "infused", true
-                            )
+                            ) && !ingredient.name.contains("infused", true)
                         ) {
                             for (stationItem in stationModelList) {
-                                if (id == stationItem.ingredient || ingredient.parent_ingredient_id == stationItem.ingredient) {
+                                if ((id == stationItem.ingredient && stationItem.type.equals("1")) || (ingredient.parent_ingredient_id == stationItem.ingredient && stationItem.type.equals(
+                                        "1"
+                                    ))
+                                ) {
                                     parentChildMap[id] = stationItem.ingredient
 
                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                        mixerallIds.add(stationItem.ingredient)
+                                        // Instead of modifying the list directly, collect the items to add
+                                        mixerallIdsToAdd.add(stationItem.ingredient)
                                     }
                                     break@outer
                                 }
                             }
-                            ingredient =
-                                AppDatabase.getDatabase(this)?.mixersDao()
-                                    ?.getIngredientsById(ingredient.parent_ingredient_id)
+                            ingredient = AppDatabase.getDatabase(this)?.mixersDao()
+                                ?.getIngredientsById(ingredient.parent_ingredient_id)
                         } else {
                             break@outer
                         }
                     }
                 }
             }
+
+            mixerallIds.addAll(mixerallIdsToAdd)
+
         }
+
+        /* if (childChainMixer.isNotEmpty()) {
+             for (id in mixerallIds) {
+                 val children =
+                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
+                 if (children != null) {
+                     outer@ for (child in children) {
+                         if (!child.name.contains("flavored", true) && !child.name.contains(
+                                 "infused",
+                                 true
+                             )
+                         ) {
+                             for (stationItem in stationModelList) {
+                                 if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
+                                     parentChildMap[id] = stationItem.ingredient
+                                     if (!mixerallIds.contains(stationItem.ingredient)) {
+                                         mixerallIds.add(stationItem.ingredient)
+                                     }
+                                     break@outer
+                                 }
+                             }
+                         } else {
+                             break@outer
+                         }
+                     }
+                 }
+             }
+         }*/
         if (childChainMixer.isNotEmpty()) {
-            for (id in mixerallIds) {
+            val iterator = mixerallIds.iterator()
+            val mixerallIdsToAdd2 = mutableListOf<Int>() // Collect items to add later
+
+            while (iterator.hasNext()) {
+                val id = iterator.next()
                 val children =
                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
                 if (children != null) {
@@ -913,10 +904,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                             )
                         ) {
                             for (stationItem in stationModelList) {
-                                if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
+                                if ((id == stationItem.ingredient && stationItem.type.equals("1")) || child.id == stationItem.ingredient) {
                                     parentChildMap[id] = stationItem.ingredient
                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                        mixerallIds.add(stationItem.ingredient)
+                                        mixerallIdsToAdd2.add(stationItem.ingredient) // Collect the item to add later
                                     }
                                     break@outer
                                 }
@@ -927,8 +918,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                     }
                 }
             }
-        }
 
+            mixerallIds.addAll(mixerallIdsToAdd2)
+        }
 
         return mixerallIds
     }

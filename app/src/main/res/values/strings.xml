@@ -64,7 +64,7 @@
     <string name="str_garnish_already_in_list">Garnish already in list</string>
     <string name="str_additional_ingredient_already_in_list">Additional Ingredient already in list</string>
 
-    <!-- below String in Create Screen-->
+    <!-- below String in Create Screen,Recipe screen-->
     <string name="str_ingredients_quantity_not_much_available_into_station">Ingredients Quantity not much available into station</string>
     <string name="str_enter_quantity_5ml_or_above">Enter Quantity 5ml or above</string>
     <string name="str_enter_quantity_0_2_oz_or_above">Enter Quantity 0.2 oz or above</string>
@@ -73,6 +73,90 @@
     <!--common error message which use to device not found-->
     <string name="str_device_not_connected">Device not connected</string>
 
-    <!-- below String in Station Screen-->
+    <!-- below String in Station Screen Recipe Screen-->
     <string name="str_item_already_in_list">Item already in list</string>
+    <string name="str_ingredients_not_available_into_station">Ingredients not available into station</string>
+    <string name="str_please_add_ingredients_into_station">Please Add Ingredients into station</string>
+
+    <!--AddLiquorAndMixer Screen-->
+    <string name="str_mixer_ingredient_added">Mixer Ingredient Added</string>
+    <string name="str_liquor_ingredient_added">Liquor Ingredient Added</string>
+
+    <!--ChangePassword and Confirm Code screen-->
+    <string name="str_password_changed">Password Changed</string>
+    <string name="str_please_enter_valid_otp">Please enter valid otp</string>
+    <string name="str_mobile_number_is_registered">Mobile Number is registered</string>
+
+    <!--CreateEditMixlist Screen-->
+    <string name="str_please_enter_playlist_name">Please enter playlist name</string>
+    <string name="str_please_add_at_least_one_recipe">Please add at least one recipe</string>
+    <string name="str_recipe_already_added">Recipe Already added</string>
+
+    <!--DOB Screen-->
+    <string name="str_dob_is_registered">DOB is registered</string>
+
+    <!--EnterName Screen-->
+    <string name="str_user_name_is_registered">User Name is registered</string>
+
+    <!--ForgotPassword Screen-->
+    <string name="str_resent_successfully">Resent Successfully</string>
+
+    <!--Home Screen-->
+    <string name="str_please_connect_to_coaster">Please connect to coaster</string>
+    <string name="str_mixer_ingredient_removed">Mixer Ingredient Removed</string>
+    <string name="str_liquor_ingredient_removed">Liquor Ingredient Removed</string>
+    <string name="str_station_add_successfully">Station Add Successfully!</string>
+    <string name="str_station_update_successfully">Station Update Successfully!</string>
+    <string name="str_station_delete_successfully">Station Delete Successfully!</string>
+
+    <!--Preference Screen-->
+    <string name="str_preferences_are_registered">Preferences are registered</string>
+
+    <!--Pouring Screen-->
+    <string name="str_device_disconnected">Device Disconnected</string>
+
+    <!--PouringDrinkComplete Screen-->
+    <string name="str_no_device_is_connected">No Device is connected</string>
+    <string name="str_please_lift_glass_to_complete_the_previous_make_process">Please lift glass to complete the previous make process.</string>
+
+    <!--SaveDrink Screen-->
+    <string name="str_please_enter_drink_name">Please enter drink name</string>
+    <string name="str_please_select_liquor_or_mixer">Please select liquor or mixer</string>
+    <string name="str_enter_liquor_quantity_5ml_or_above">Enter liquor quantity 5ml or above</string>
+    <string name="str_enter_liquor_quantity_0_2_oz_or_above">Enter liquor quantity 0.2 oz or above</string>
+    <string name="str_enter_mixer_quantity_5ml_or_above">Enter mixer quantity 5ml or above</string>
+    <string name="str_enter_mixer_quantity_0_2_oz_or_above">Enter mixer quantity 0.2 oz or above</string>
+    <string name="str_enter_additional_ingredient_quantity">Enter Additional Ingredient quantity</string>
+    <string name="str_recipe_updated_successfully">Recipe Updated Successfully</string>
+
+    <!--SelectQuantity Screen-->
+    <string name="str_please_enter_quantity">Please enter quantity</string>
+    <string name="str_please_enter_quantity_950_or_below">Please enter quantity 950 or below</string>
+    <string name="str_please_enter_quantity_34_or_below">Please enter quantity 34 or below</string>
+
+    <!--StationSelection Screen-->
+    <string name="str_no_station_selected_please_select_a_station_first">No station selected. Please select a station first.</string>
+
+    <!--YourInfo Screen-->
+    <string name="str_enter_name">Enter Name</string>
+    <string name="str_enter_email_address">Enter Email Address</string>
+    <string name="str_update_successfully">Update Successfully!</string>
+
+    <!--BaseActivity screen-->
+    <string name="str_user_migration_are_already_completed">User migration are already completed</string>
+
+    <!--CreateEditMixlist Screen-->
+    <string name="str_playlist_updated_successfully">Playlist Updated Successfully</string>
+    <string name="str_playlist_added_successfully">Playlist Added Successfully</string>
+
+    <!--Pouring Screen-->
+    <string name="str_drink_cancelled_successfully">Drink Cancelled Successfully</string>
+    <string name="str_system_reset_successfully">System Reset Successfully</string>
+    <string name="str_no_device_found">No device found</string>
+
+    <!--BLservice-->
+    <string name="str_connected_to_coaster">Connected to Coaster</string>
+    <string name="str_connected_to_barsys360">Connected to Barsys360</string>
+    <string name="str_disconnected_from_coaster">Disconnected from Coaster</string>
+    <string name="str_disconnected_from_barsys360">Disconnected from Barsys360</string>
 </resources>

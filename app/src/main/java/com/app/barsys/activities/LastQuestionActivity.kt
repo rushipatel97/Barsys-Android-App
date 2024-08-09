@@ -183,7 +183,7 @@ class LastQuestionActivity : BaseActivity(), ResponseInterface {
                 setAnswerData(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList)
             } else {
                 Config.setPrefBoolean(Constants.preferenceTwo, true)
-                showToast("Preferences are registered")
+                showToast(resources.getString(R.string.str_preferences_are_registered))
                 val intent = Intent(this, HomeActivity::class.java)
                 startActivity(intent)
                 finishAffinity()

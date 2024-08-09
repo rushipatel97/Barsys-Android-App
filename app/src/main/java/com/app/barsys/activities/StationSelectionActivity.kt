@@ -120,7 +120,7 @@ class StationSelectionActivity : BaseActivity() {
                 }
 
             } else {
-                showToast("No station selected. Please select a station first.")
+                showToast(resources.getString(R.string.str_no_station_selected_please_select_a_station_first))
             }
         }
     }

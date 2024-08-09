@@ -144,10 +144,10 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         makeAgainTv.setOnClickListener {
 
             if (!isDeviceConnected) {
-                showToast("No Device is connected")
+                showToast(resources.getString(R.string.str_no_device_is_connected))
                 return@setOnClickListener
             } else if (BarsysApplication.drinkStarted) {
-                showToast("Please lift glass to complete the previous make process.")
+                showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
             }
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
@@ -174,7 +174,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
 
         customizeTv.setOnClickListener {
             if (BarsysApplication.drinkStarted) {
-                showToast("Please lift glass to complete the previous make process.")
+                showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
             }
             if (recipeModel!!.id != 0) {
@@ -187,7 +187,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
 
         doneTv.setOnClickListener {
             if (BarsysApplication.drinkStarted) {
-                showToast("Please lift glass to complete the previous make process.")
+                showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
             }
             if (recipeModel!!.id == 0) {
@@ -217,7 +217,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
 
         closeImg.setOnClickListener {
             if (BarsysApplication.drinkStarted) {
-                showToast("Please lift glass to complete the previous make process.")
+                showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
             }
             finish()

@@ -285,17 +285,17 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             val playListName: String = mixListNameEt.text.toString().trim()
 
             if (playListName.equals("", ignoreCase = true)) {
-                showToast("Please enter playlist name")
+                showToast(resources.getString(R.string.str_please_enter_playlist_name))
                 return@setOnClickListener
             }
             if (isFromEdit) {
                 if (recipeModelsList.isEmpty() && integers.isEmpty()) {
-                    showToast("Please add at least one recipe")
+                    showToast(resources.getString(R.string.str_please_add_at_least_one_recipe))
                     return@setOnClickListener
                 }
             } else {
                 if (integers.isEmpty()) {
-                    showToast("Please add at least one recipe")
+                    showToast(resources.getString(R.string.str_please_add_at_least_one_recipe))
                     return@setOnClickListener
                 }
             }
@@ -331,13 +331,13 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
 
             if (item != null) {
                 if (integers.contains(item.id)) {
-                    showToast("Recipe Already added")
+                    showToast(resources.getString(R.string.str_recipe_already_added))
                     return
                 }
                 if (recipeModelsList != null) {
                     for (i in recipeModelsList.indices) {
                         if (recipeModelsList.get(i).id == item.id) {
-                            showToast("Recipe Already added")
+                            showToast(resources.getString(R.string.str_recipe_already_added))
                             return
                         }
                     }
@@ -423,13 +423,15 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             cnt++
             if (isFromEdit) {
                 if (cnt == integers.size + addDeletedIds.size /*+ addCustomDeletedIds.size*/) {
-                    Toast.makeText(this, "Playlist Updated Successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this,
+                        resources.getString(R.string.str_playlist_updated_successfully), Toast.LENGTH_SHORT).show()
                     setResult(RESULT_OK)
                     finish()
                 }
             } else {
                 if (cnt == integers.size) {
-                    Toast.makeText(this, "Playlist Added Successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this,
+                        resources.getString(R.string.str_playlist_added_successfully), Toast.LENGTH_SHORT).show()
                     setResult(RESULT_OK)
                     finish()
                 }
@@ -469,7 +471,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
               }*/
 
             if (/*addCustomDeletedIds.isEmpty() &&*/ addDeletedIds.isEmpty() && integers.isEmpty()) {
-                Toast.makeText(this, "Playlist Updated Successfully", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, resources.getString(R.string.str_playlist_updated_successfully), Toast.LENGTH_SHORT).show()
                 setResult(RESULT_OK)
                 finish()
             }

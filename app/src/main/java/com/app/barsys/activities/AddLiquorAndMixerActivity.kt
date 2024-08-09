@@ -450,11 +450,11 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 val count = AppDatabase.getDatabase(this)!!.userInventoryMixerDao()
                     .getCount(inventoryMixerModel.id)
                 if (count > 0) {
-                    showToast("Mixer Already In List")
+                    showToast(resources.getString(R.string.str_mixer_already_in_list))
                     AppDatabase.getDatabase(this)!!.userInventoryMixerDao()
                         .update(inventoryMixerModel)
                 } else {
-                    showToast("Mixer Ingredient Added")
+                    showToast(resources.getString(R.string.str_mixer_ingredient_added))
                     AppDatabase.getDatabase(this)!!.userInventoryMixerDao()
                         .insert(inventoryMixerModel)
                 }
@@ -464,11 +464,11 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 val count = AppDatabase.getDatabase(this)!!.userInventoryBaseDao()
                     .getCount(userInventoryBaseModel.id)
                 if (count > 0) {
-                    showToast("Liquor Already In List")
+                    showToast(resources.getString(R.string.str_liquor_already_in_list))
                     AppDatabase.getDatabase(this)!!.userInventoryBaseDao()
                         .update(userInventoryBaseModel)
                 } else {
-                    showToast("Liquor Ingredient Added")
+                    showToast(resources.getString(R.string.str_liquor_ingredient_added))
                     AppDatabase.getDatabase(this)!!.userInventoryBaseDao()
                         .insert(userInventoryBaseModel)
                 }

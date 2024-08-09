@@ -246,9 +246,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (mBindedService != null && mBindedService!!.isCancellDrink) {
                     mBindedService!!.isCancellDrink = false
                     showDrinkCancelled()
-                    Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this,
+                        resources.getString(R.string.str_drink_cancelled_successfully), Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this,
+                        resources.getString(R.string.str_system_reset_successfully), Toast.LENGTH_SHORT).show()
                 }
             }
         } else if (s.equals("Bluetooth", ignoreCase = true)) {
@@ -422,12 +424,12 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         finish()
                     }
 
-                    Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, resources.getString(R.string.str_drink_cancelled_successfully), Toast.LENGTH_SHORT).show()
                 } else {
                     /*Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
                     finish()*/
                     showDrinkCancelled()
-                    Toast.makeText(this, "Drink Cancelled Successfully", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, resources.getString(R.string.str_drink_cancelled_successfully), Toast.LENGTH_SHORT).show()
                 }
                 isCancelled = true
             }
@@ -652,7 +654,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             override fun onTick(millisUntilFinished: Long) {
                 if (mBindedService != null && mBindedService!!.btConnect) {
                 } else {
-                    showToast("Device Disconnected")
+                    showToast(resources.getString(R.string.str_device_disconnected))
                     setResult(RESULT_OK)
                     countDownTimer!!.cancel()
                     finish()
@@ -665,7 +667,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (mBindedService != null && mBindedService!!.btConnect) {
                     startCountdown()
                 } else {
-                    showToast("Device Disconnected")
+                    showToast(resources.getString(R.string.str_device_disconnected))
                     countDownTimer!!.cancel()
                     setResult(RESULT_OK)
                     finish()

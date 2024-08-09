@@ -599,7 +599,7 @@ object Constants {
         liquorItemList: ArrayList<StationModel>,
         item: CuratedIngredientsBaseModel
     ): Boolean {
-        return liquorItemList.any { it.ingredient == item.fkIngredientBase }
+        return liquorItemList.any { it.ingredient == item.fkIngredientBase && it.type.equals("0") }
     }
 
     fun isStationInParentIngredientsList(
@@ -676,7 +676,7 @@ object Constants {
         liquorItemList: ArrayList<StationModel>,
         item: CuratedMixersBaseModel
     ): Boolean {
-        return liquorItemList.any { it.ingredient == item.fkIngredientMixer }
+        return liquorItemList.any { it.ingredient == item.fkIngredientMixer && it.type.equals("1") }
     }
 
     fun isStationQtyInCustomList(
@@ -708,7 +708,10 @@ object Constants {
                 if (item.id == originalId) {
                     isMatchStationID = false
                     for (stationItem in stationItemList) {
-                        if (stationItem.ingredient == stationId && stationItem.quentity >= item.qty &&  stationItem.type.equals(typeName)) {
+                        if (stationItem.ingredient == stationId && stationItem.quentity >= item.qty && stationItem.type.equals(
+                                typeName
+                            )
+                        ) {
                             isMatchStationID = true
                             isIngredientBaseMatchedAndQuantitySufficient = true
                         }
@@ -762,11 +765,11 @@ object Constants {
 
         val result = mutableListOf<Pair<Int, Double>>()
         for (i in dataParts.indices step 2) {
-            val stationName = dataParts[i].toIntOrNull()
+            val stationName = dataParts[i].toDoubleOrNull()
             val quantity = dataParts[i + 1].toDoubleOrNull()
 
             if (stationName != null && quantity != null && quantity != 0.0) {
-                result.add(Pair(stationName, quantity))
+                result.add(Pair(stationName.toInt(), quantity))
             }
         }
         return result

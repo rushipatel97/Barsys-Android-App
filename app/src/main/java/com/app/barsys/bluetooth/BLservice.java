@@ -35,6 +35,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 
+import com.app.barsys.R;
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.PouringDrinkCompletedActivity;
@@ -185,7 +186,7 @@ public class BLservice implements DataListener {
                                         ((HomeActivity) activity).dismissSearchDialog();
                                     }
                                     dismissProgressDialog();
-                                    Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+                                    Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();
                                 }
 
                             });
@@ -200,7 +201,7 @@ public class BLservice implements DataListener {
                                 ((HomeActivity) activity).dismissSearchDialog();
                             }
                             dismissProgressDialog();
-                            Toast.makeText(activity, "No device found", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();
                         }
                     });
                 }
@@ -369,12 +370,12 @@ public class BLservice implements DataListener {
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                            Toast.makeText(activity, "Connected to Coaster", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForStation();
                             }
-                            Toast.makeText(activity, "Connected to Barsys360", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
                         }
 
                         callForegroundMethod();
@@ -395,7 +396,7 @@ public class BLservice implements DataListener {
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (!activity.isDestroyed()) {
                                 whichDeviceSelect = -1;
-                                Toast.makeText(activity, "Disconnected from Coaster", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();
                             }
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (!activity.isDestroyed()) {
@@ -403,7 +404,7 @@ public class BLservice implements DataListener {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).updateViewPagerForMyBar();
                                 }
-                                Toast.makeText(activity, "Disconnected from Barsys360", Toast.LENGTH_SHORT).show();
+                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
                             }
                         }
 
@@ -550,6 +551,14 @@ public class BLservice implements DataListener {
             } else if (parts[0].equals("222") && parts[1].equals("209") && parts[parts.length - 1].equals("d")) {
                 if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (activity instanceof PouringActivity) {
+                        Log.e("checkMsgForCoaster", "PouringActivity: complete ");
+                        ((PouringActivity) activity).updateToStationQuantity(message);
+                    }
+                }
+            } else if (parts[0].equals("222") && parts[1].equals("224") && parts[parts.length - 1].equals("d")) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (activity instanceof PouringActivity) {
+                        Log.e("checkMsgForCoaster", "PouringActivity: cancel ");
                         ((PouringActivity) activity).updateToStationQuantity(message);
                     }
                 }

@@ -50,6 +50,6 @@ class ForgotPasswordView : BaseActivity(), ResponseInterface {
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        showToast("Resent Successfully")
+        showToast(resources.getString(R.string.str_resent_successfully))
     }
 }

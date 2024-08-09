@@ -139,7 +139,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                             finishAffinity()
                         }
                     } else {
-                        showToast("Please enter valid otp")
+                        showToast(resources.getString(R.string.str_please_enter_valid_otp))
                     }
                 } else {
                     verifyphonenumberOTP(this, phoneNumber!!, finalStr, "signupOtp")
@@ -346,11 +346,11 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                     //finishAffinity()
                 }
             } else {
-                showToast("Please enter valid otp");
+                showToast(resources.getString(R.string.str_please_enter_valid_otp));
             }
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
-            showToast("Mobile Number is registered")
+            showToast(resources.getString(R.string.str_mobile_number_is_registered))
         } else if (tag.equals("verifyAndUpdatePhoneNumberOTP", ignoreCase = true)) {
             val phoneNumber = intent.getStringExtra("phoneNumber")
             Config.setPrefBoolean(Constants.codeVerified, true)
