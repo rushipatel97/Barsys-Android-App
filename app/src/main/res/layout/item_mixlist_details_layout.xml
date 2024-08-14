@@ -28,7 +28,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="fitXY"
-            android:src="@drawable/mixlist_details_item_filter"
+            android:src="@drawable/explore_top_filter"
             app:riv_corner_radius="16dp" />
 
         <ImageView

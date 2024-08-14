@@ -11,6 +11,7 @@
     <color name="transparant_black">#90000000</color>
     <color name="white">#FFFFFF</color>
     <color name="white_transparent">#80FFFFFF</color>
+    <color name="white_transparent2">#BFFFFFFF</color>
     <color name="white2">#F1F1F1</color>
     <color name="white4">#F1F1F3</color>
     <color name="white3">#DADADA</color>

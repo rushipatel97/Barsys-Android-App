@@ -557,9 +557,9 @@ class Config {
 
         fun setLikeDislike(likedByYou: Int, likeIv: ImageView) {
             if (likedByYou == 0) {
-                likeIv.setImageResource(R.drawable.heart_crowd_fav)
+                likeIv.setImageResource(R.drawable.heart_recipes)
             } else {
-                likeIv.setImageResource(R.drawable.heart_red_header_icon)
+                likeIv.setImageResource(R.drawable.heart_recipes_like)
             }
         }
     }

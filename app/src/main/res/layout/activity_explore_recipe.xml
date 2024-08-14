@@ -4,13 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/mixlist_details_bg"
     tools:context=".activities.ExploreRecipeActivity">
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/transparent_black_bg" />
+        android:background="@drawable/mixlist_main_bg" />
 
     <RelativeLayout
         android:id="@+id/topLayout"

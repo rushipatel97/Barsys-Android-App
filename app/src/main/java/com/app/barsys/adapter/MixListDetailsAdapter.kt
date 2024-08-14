@@ -9,6 +9,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
@@ -33,9 +34,16 @@ class MixListDetailsAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MixListDetailsViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_mixlist_details_layout, parent, false)
-        return MixListDetailsViewHolder(view)
+        if (mContext is ExploreRecipeActivity) {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_mixlist_details_small_view_layout, parent, false)
+            return MixListDetailsViewHolder(view)
+        } else {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_mixlist_details_layout, parent, false)
+            return MixListDetailsViewHolder(view)
+        }
+
     }
 
     override fun onBindViewHolder(holder: MixListDetailsViewHolder, position: Int) {

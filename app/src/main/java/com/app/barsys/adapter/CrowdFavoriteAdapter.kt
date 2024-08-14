@@ -32,29 +32,39 @@ class CrowdFavoriteAdapter(
         val crowdFavIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
         val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
         val crowdFavTitleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
-        val likeTv: TextView = itemView.findViewById(R.id.likeTv)
+        val ingredientsTv: TextView = itemView.findViewById(R.id.ingredientsTv)
         val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CrowdFavoriteViewHolder {
 
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_crowd_favorite_layout, parent, false)
-        return CrowdFavoriteViewHolder(view)
+        if (mContext is CrowdFavoritesListActivity) {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_crowd_favorite_layout, parent, false)
+            return CrowdFavoriteViewHolder(view)
+        } else {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_crowd_favorite_explore_layout, parent, false)
+            return CrowdFavoriteViewHolder(view)
+        }
+
+
     }
 
     override fun onBindViewHolder(holder: CrowdFavoriteViewHolder, position: Int) {
         val crowdFavorite = crowdFavoriteList[position]
 
-        Glide.with(mContext).load(crowdFavorite.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.crowdFavIv)
+        Glide.with(mContext).load(crowdFavorite.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
-        holder.likeTv.text = crowdFavorite.likecount.toString()
-        holder.likeTv.visibility=View.GONE
+        holder.ingredientsTv.text = crowdFavorite.recipesIngredients.toString()
+
 
         if (crowdFavorite.likedByYou == 0) {
-            holder.likeIv.setImageResource(R.drawable.heart_crowd_fav)
+            holder.likeIv.setImageResource(R.drawable.heart_recipes)
         } else {
-            holder.likeIv.setImageResource(R.drawable.heart_red_header_icon)
+            holder.likeIv.setImageResource(R.drawable.heart_recipes_like)
         }
 
         holder.likeIv.setOnClickListener {
@@ -72,16 +82,23 @@ class CrowdFavoriteAdapter(
                 likeUnlikeModel,
                 Constants.PostUserFavoritesApiCall
             )
+
             Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
         }
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            if(isFromHomeActivity){
-                (mContext as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
-            }else{
-                (mContext as CrowdFavoritesListActivity).startActivityForResult(intent,Constants.MoreOptionRequestCode)
+            if (isFromHomeActivity) {
+                (mContext as HomeActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
+            } else {
+                (mContext as CrowdFavoritesListActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
             }
 
         }

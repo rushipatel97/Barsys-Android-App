@@ -568,7 +568,7 @@ public class BLservice implements DataListener {
                 if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (activity instanceof PouringActivity) {
                         Log.e("checkMsgForCoaster", "PouringActivity: cancel ");
-                        ((PouringActivity) activity).updateToStationQuantity(message);
+                      //  ((PouringActivity) activity).updateToStationQuantity(message);
                     }
                 }
             }
