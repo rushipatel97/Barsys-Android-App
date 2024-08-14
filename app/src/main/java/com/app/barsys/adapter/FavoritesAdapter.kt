@@ -30,7 +30,7 @@ class FavoritesAdapter(
         val crowdFavIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
         val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
         val crowdFavTitleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
-        val likeTv: TextView = itemView.findViewById(R.id.likeTv)
+        val ingredientsTv: TextView = itemView.findViewById(R.id.ingredientsTv)
         val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
     }
     interface DeleteCount {
@@ -50,8 +50,8 @@ class FavoritesAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.crowdFavIv)
         holder.crowdFavTitleTv.text = crowdFavorite.name
-        holder.likeTv.visibility=View.GONE
-      //  holder.likeTv.text = crowdFavorite.likecount.toString()
+        holder.ingredientsTv.text = crowdFavorite.recipesIngredients.toString()
+
         Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {

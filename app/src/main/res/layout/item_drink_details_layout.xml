@@ -34,7 +34,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="fitXY"
-                android:src="@drawable/explore_recipe_filter_bg"
+                android:src="@drawable/explore_top_filter"
                 app:riv_corner_radius="16dp" />
 
             <ImageView
@@ -51,6 +51,7 @@
                 android:layout_height="51dp"
                 android:layout_alignParentBottom="true"
                 android:scaleType="fitXY"
+                android:visibility="gone"
                 android:src="@drawable/explore_recipe_bottom_filter"
                 app:riv_corner_radius_bottom_left="16dp"
                 app:riv_corner_radius_bottom_right="16dp" />

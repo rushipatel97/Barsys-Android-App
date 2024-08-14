@@ -26,6 +26,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
+import com.makeramen.roundedimageview.RoundedImageView
 
 class MixologistActivity : BaseActivity(), ResponseInterface {
 
@@ -35,7 +36,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
     private lateinit var aboutTv: TextView
     private lateinit var cocktailsTv: TextView
     private lateinit var mixologistViewPager: ViewPager
-    private lateinit var imageViewPager: ImageView
+    private lateinit var imageViewPager: RoundedImageView
     private lateinit var titleTv: TextView
     private var mixologist: MixologistModel? = null
     private lateinit var cocktailFragment: CocktailsMixoLogistFragment
