@@ -64,6 +64,7 @@ object Constants {
     const val userEmail = "userEmail"
     const val userType = "userType"
     const val userDob = "userDob"
+    const val deviceName360 = "deviceName360"
     const val userHardware = "userHardware"
     const val usermagentoStoreUserId = "usermagentoStoreUserId"
     const val ingredientBaseVersion = "ingredientBaseVersion"
@@ -79,6 +80,7 @@ object Constants {
     const val followingRecipeIds = "followingRecipeIds"
     const val STORAGE_PERMISSION_CODE = 101
     const val REQUEST_CAMERA_PERMISSION = 102
+    const val NOTIFICATION_PERMISSION_REQUEST_CODE = 105
 
     /*Version Keys*/
     const val ingredientBase = "Ingredient Base Version"

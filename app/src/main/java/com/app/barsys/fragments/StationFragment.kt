@@ -70,7 +70,11 @@ class StationFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
-        (requireActivity() as BaseActivity).getStations(requireContext(), Constants.GetStations)
+        // (requireActivity() as BaseActivity).getStations(requireContext(), Constants.GetStations)
+        (requireActivity() as BaseActivity).getStationsWithDeviceName(
+            requireContext(),
+            Constants.GetStations
+        )
     }
 
     private fun init(view: View) {
@@ -153,6 +157,46 @@ class StationFragment : Fragment() {
 
     }
 
+    var lastClickTime: Long = 0
+    fun updateStationData() {
+        val currentTime = System.currentTimeMillis()
+        if (currentTime - lastClickTime >= 5000) {
+            lastClickTime = currentTime
+            clearAllData()
+            Handler().postDelayed(Runnable {
+                stationIngredientsList.clear()
+                stationIngredientsList = AppDatabase.getDatabase(requireContext())
+                    ?.stationDao()!!.all as ArrayList<StationModel>
+                if (stationIngredientsList.isNotEmpty()) {
+                    for (station in stationIngredientsList) {
+                        setStationData(station.station_name!!.toInt(), station)
+                    }
+                }
+            }, 20)
+        }
+    }
+
+    private fun clearAllData() {
+        qtyOneStationProgress.progress = 0
+        qtyOneStation.text = "+"
+        nameOneStation.text = ""
+        qtyTwoStationProgress.progress = 0
+        qtyTwoStation.text = "+"
+        nameTwoStation.text = ""
+        qtyThreeStationProgress.progress = 0
+        qtyThreeStation.text = "+"
+        nameThreeStation.text = ""
+        qtyFourStationProgress.progress = 0
+        qtyFourStation.text = "+"
+        nameFourStation.text = ""
+        qtyFiveStationProgress.progress = 0
+        qtyFiveStation.text = "+"
+        nameFiveStation.text = ""
+        qtySixStationProgress.progress = 0
+        qtySixStation.text = "+"
+        nameSixStation.text = ""
+    }
+
     private fun setIntent(position: Int) {
         isSelectedPosition = position
         isFromUpdateOrInsert = true
@@ -227,11 +271,17 @@ class StationFragment : Fragment() {
 
                     val stationModel = StationModel()
                     stationModel.station_name = isSelectedPosition.toString()
+
+                    var deviceName360 = Config.getPrefString(Constants.deviceName360)
+                    if (!deviceName360.isNullOrEmpty()) {
+                        stationModel.device_name = deviceName360
+                    }
+
                     val stationModel1 =
                         AppDatabase.getDatabase(requireContext())!!.stationDao()
                             .getAll(stationModel.station_name!!)
 
-                    stationModel.fkUserId = getPrefInt(userId)
+                    //stationModel.fkUserId = getPrefInt(userId)
                     stationModel.ingredient = item.id
                     stationModel.quentity = item.qty.toInt()
                     var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
@@ -245,7 +295,10 @@ class StationFragment : Fragment() {
                     val isLiquorExist =
                         Constants.isStationInList(stationIngredientsList, stationModel)
                     if (isLiquorExist) {
-                        Commons.showMessage(context, requireContext().resources.getString(R.string.str_item_already_in_list))
+                        Commons.showMessage(
+                            context,
+                            requireContext().resources.getString(R.string.str_item_already_in_list)
+                        )
                         return
                     }
 

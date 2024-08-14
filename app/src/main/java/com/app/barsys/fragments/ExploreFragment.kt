@@ -1,6 +1,8 @@
 package com.app.barsys.fragments
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
@@ -12,6 +14,8 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -44,6 +48,7 @@ import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 
 class ExploreFragment : Fragment() {
@@ -94,6 +99,10 @@ class ExploreFragment : Fragment() {
     private var lastPosition = 0
     private var isPlayingVideo1 = true
     private var videoCarouselAdapter: VideoCarouselAdapter? = null
+    private var buttonPressCount = 0
+    private val requiredPressCount = 5
+    private val timeWindowMillis = 3000L
+    private var lastButtonPressTime: Long = 0
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -125,6 +134,7 @@ class ExploreFragment : Fragment() {
         dotsIndicatorLayout = view.findViewById(R.id.dots_indicator_layout)
         mainScrollView = view.findViewById(R.id.mainScrollView)
         soundImg = view.findViewById(R.id.sound_img)
+        val barsysImg: ImageView = view.findViewById(R.id.barsysImg)
         layout1 = view.findViewById(R.id.layout1) // BlogPost
         layout2 = view.findViewById(R.id.layout2) // Crowd Favorites
         layout3 = view.findViewById(R.id.layout3) // Explore Recipes
@@ -178,6 +188,18 @@ class ExploreFragment : Fragment() {
                 (activity as HomeActivity).callDrawerMethod()
             }
         }
+        barsysImg.setOnClickListener {
+            val currentTime = System.currentTimeMillis()
+            if (currentTime - lastButtonPressTime > timeWindowMillis) {
+                buttonPressCount = 0
+            }
+            lastButtonPressTime = currentTime
+            buttonPressCount++
+            if (buttonPressCount == requiredPressCount) {
+                requestNotificationPermission()
+                buttonPressCount = 0
+            }
+        }
         isPlayingVideo1 = true
     }
 
@@ -199,6 +221,22 @@ class ExploreFragment : Fragment() {
                     isPlayingVideo1 = true
                     playAgainVideo()
                 }
+            }
+        }
+    }
+    private fun requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    requireContext(),
+                    Manifest.permission.POST_NOTIFICATIONS
+                )
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(
+                    requireActivity(),
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    NOTIFICATION_PERMISSION_REQUEST_CODE
+                )
             }
         }
     }

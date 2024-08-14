@@ -372,6 +372,15 @@ public class BLservice implements DataListener {
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+
+                            String machineName = gatt.getDevice().getName();
+                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) ||
+                                    machineName.toUpperCase().contains("basys_360".toUpperCase())) {
+                                if (activity instanceof HomeActivity) {
+                                    ((HomeActivity) activity).saveDeviceName360(machineName.trim());
+                                }
+                            }
+
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForStation();
                             }

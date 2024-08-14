@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide
 import com.app.barsys.otamodule.ble.LeManagerCallbacks
 import com.app.barsys.utils.Constants
 import com.google.firebase.FirebaseApp
+import com.urbanairship.UAirship
 import no.nordicsemi.android.ble.BleManager
 
 class BarsysApplication : Application() {
@@ -62,6 +63,7 @@ class BarsysApplication : Application() {
         AppPreferences.instance.init()
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         FirebaseApp.initializeApp(this)
+        UAirship.takeOff(this)
         // FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
     }
 

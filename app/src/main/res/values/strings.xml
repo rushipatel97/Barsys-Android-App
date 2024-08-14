@@ -159,4 +159,6 @@
     <string name="str_connected_to_barsys360">Connected to Barsys360</string>
     <string name="str_disconnected_from_coaster">Disconnected from Coaster</string>
     <string name="str_disconnected_from_barsys360">Disconnected from Barsys360</string>
+
+    <string name="str_the_notification_permission_needs_to_be_enabled_to_access_the_features_of_the_notification_please_enable_it">The Notification permission needs to be enabled to access the features of the Notification. Please Enable It.</string>
 </resources>

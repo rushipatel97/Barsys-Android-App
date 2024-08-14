@@ -18,6 +18,9 @@ class StationModel {
     @ColumnInfo(name = "station_name")
     var station_name: String? = null
 
+    @ColumnInfo(name = "device_name")
+    var device_name: String? = null
+
     @ColumnInfo(name = "fkUserId")
     var fkUserId = 0
 
@@ -55,6 +58,7 @@ class StationModel {
     private fun decodeJson(jsonObject: JsonObject) {
         id = Config.getJsonInt(jsonObject, "id")
         station_name = Config.getJsonString(jsonObject, "station_name")
+        device_name = Config.getJsonString(jsonObject, "device_name")
         ingredient = Config.getJsonInt(jsonObject, "ingredient")
         quentity = Config.getJsonInt(jsonObject, "quentity")
         fkUserId = Config.getJsonInt(jsonObject, "fkUserId")

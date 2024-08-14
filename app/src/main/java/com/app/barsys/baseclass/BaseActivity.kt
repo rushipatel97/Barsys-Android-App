@@ -1222,6 +1222,19 @@ open class BaseActivity : AppCompatActivity() {
         val call = apiService.allGetServiceCall("tbl/station", accessToken!!)
         callService(call, tag, context)
     }
+    fun getStationsWithDeviceName(context: Context, tag: String) {
+        val accessToken = getPrefString(authToken)
+        var deviceName = ""
+        deviceName = getPrefString(Constants.deviceName360).toString()
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        if (deviceName.isNotEmpty()) {
+            val call = apiService.allGetServiceCall("tbl/stationv1/" + deviceName, accessToken!!)
+            callService(call, tag, context)
+        } else {
+            val call = apiService.allGetServiceCall("tbl/station", accessToken!!)
+            callService(call, tag, context)
+        }
+    }
 
     open fun updateStatUserEventMake(
         context: Context, id: Int, statEventLike: StatEvent, tag: String

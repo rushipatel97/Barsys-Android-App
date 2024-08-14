@@ -5,12 +5,15 @@ import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.Log
 import android.view.View
 import android.view.Window
@@ -108,6 +111,7 @@ import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
+import com.urbanairship.UAirship
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -201,6 +205,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
             callSessionApi()
         }
+        val channelId = UAirship.shared().channel.id
+        Log.e("channelId", "onCreate: " + channelId)
 
         /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
@@ -663,6 +669,38 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == Constants.NOTIFICATION_PERMISSION_REQUEST_CODE) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                if (grantResults.size > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                } else {
+                    showDialogForPermission()
+                }
+            }
+        }
+    }
+
+    private fun showDialogForPermission() {
+        val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
+        builder.setMessage(resources.getString(R.string.str_the_notification_permission_needs_to_be_enabled_to_access_the_features_of_the_notification_please_enable_it))
+            .setCancelable(false)
+            .setPositiveButton("Ok") { dialog: DialogInterface, _: Int ->
+                dialog.cancel()
+                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                val uri = Uri.fromParts("package", packageName, null)
+                intent.setData(uri)
+                startActivity(intent)
+            }
+            .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
+        val alert = builder.create()
+        alert.show()
+    }
+
     private fun openLogOutDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -997,6 +1035,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     }
 
+    fun saveDeviceName360(machineName: String) {
+        Config.setPrefString(Constants.deviceName360, machineName)
+        //Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
+    }
+
     fun updateViewPagerForMyBar() {
         runOnUiThread {
             try {
@@ -1280,8 +1323,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
                 }
 
+            } else {
+                AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
             }
             upDateCreateScreenForStation()
+            upDateStationScreen()
 
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_station_delete_successfully))
@@ -1613,6 +1659,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             .adapter!!
             .instantiateItem(viewPager, 1) as CreateFragment
         fragment.setStationData()
+    }
+    fun upDateStationScreen() {
+        try {
+            val fragment2: StationFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 3) as StationFragment
+            fragment2.updateStationData()
+        } catch (e: Exception) {
+            Log.e("getError", ": " + e.message)
+        }
     }
 
 
