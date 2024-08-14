@@ -137,11 +137,11 @@ class ExploreFragment : Fragment() {
         val barsysImg: ImageView = view.findViewById(R.id.barsysImg)
         layout1 = view.findViewById(R.id.layout1) // BlogPost
         layout2 = view.findViewById(R.id.layout2) // Crowd Favorites
-        layout3 = view.findViewById(R.id.layout3) // Explore Recipes
+        layout3 = view.findViewById(R.id.layout3) // MixLists
         layout4 = view.findViewById(R.id.layout4) // Barsys Mixologist
         layout5 = view.findViewById(R.id.layout5) // Products
         layout6 = view.findViewById(R.id.layout6) // Bars
-        layout7 = view.findViewById(R.id.layout7) // Medyo
+        layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
@@ -224,6 +224,7 @@ class ExploreFragment : Fragment() {
             }
         }
     }
+
     private fun requestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(

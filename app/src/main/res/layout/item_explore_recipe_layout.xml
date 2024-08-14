@@ -6,8 +6,8 @@
 
     <RelativeLayout
         android:id="@+id/exploreRecipeLayout"
-        android:layout_width="160dp"
-        android:layout_height="104dp"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
         android:layout_marginEnd="15dp"
         android:gravity="center">
 
@@ -19,13 +19,21 @@
             android:src="@drawable/explore_recipe_1"
             app:riv_corner_radius="12dp" />
 
+        <com.makeramen.roundedimageview.RoundedImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentBottom="true"
+            android:scaleType="centerCrop"
+            android:src="@drawable/explore_top_filter"
+            app:riv_corner_radius="12dp"/>
+
         <RelativeLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
+            android:layout_alignParentBottom="true"
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
-            android:gravity="center">
+            android:layout_marginBottom="10dp">
 
             <TextView
                 android:id="@+id/titleTv"
@@ -33,10 +41,9 @@
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/sf_pro_display_semibold"
-                android:gravity="center"
                 android:text="Weekly Cocktails"
                 android:textColor="@color/white"
-                android:textSize="10dp" />
+                android:textSize="14dp" />
 
             <TextView
                 android:id="@+id/subTitleTv"
@@ -48,7 +55,8 @@
                 android:gravity="center"
                 android:text="Explore Recipe of Weekly Cocktails"
                 android:textColor="@color/white"
-                android:textSize="8dp" />
+                android:textSize="8dp"
+                android:visibility="gone" />
         </RelativeLayout>
 
 

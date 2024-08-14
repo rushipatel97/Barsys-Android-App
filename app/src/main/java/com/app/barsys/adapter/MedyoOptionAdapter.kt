@@ -35,7 +35,7 @@ class MedyoOptionAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeViewHolder {
 
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_explore_recipe_layout, parent, false)
+            .inflate(R.layout.item_medyo_layout, parent, false)
         return ExploreRecipeViewHolder(view)
     }
 
