@@ -57,9 +57,11 @@ class MoreOptionMixListCustomDialog(
         // Set dialog position relative to anchorView
         val windowParams = window?.attributes
         windowParams?.width = WindowManager.LayoutParams.WRAP_CONTENT
-        windowParams?.gravity = Gravity.END or Gravity.TOP // Aligns to the right and top
+        windowParams?.gravity = Gravity.START or Gravity.TOP // Aligns to the right and top
         windowParams?.y =
-            anchorY + anchorView.height // Adjust vertical position to below the anchorView
+            anchorY
+        windowParams?.x =
+            anchorX
         window?.attributes = windowParams
     }
 

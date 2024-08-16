@@ -29,18 +29,17 @@ class RecipeListAdapter(
 
     inner class RecipeListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val recipeIv: RoundedImageView =
-            itemView.findViewById(R.id.exploreRecipeDetailsIv)
-        val titleTv: TextView = itemView.findViewById(R.id.titleTv)
-        val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
-        val heart_tv: ImageView = itemView.findViewById(R.id.heartTv)
-        val arrowIv: ImageView = itemView.findViewById(R.id.arrowIv)
+            itemView.findViewById(R.id.crowdFavIv)
+        val titleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
+        val subTitleTv: TextView = itemView.findViewById(R.id.ingredientsTv)
+        val heart_tv: ImageView = itemView.findViewById(R.id.likeIv)
         val mainRecipeLayout: RelativeLayout = itemView.findViewById(R.id.mainRecipeLayout)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecipeListViewHolder {
 
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_explore_recipe_details_layout, parent, false)
+            .inflate(R.layout.item_favorite_layout, parent, false)
         return RecipeListViewHolder(view)
     }
 

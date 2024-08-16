@@ -6,7 +6,7 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="135dp"
+        android:layout_height="160dp"
         android:layout_marginTop="18dp">
 
         <com.makeramen.roundedimageview.RoundedImageView
@@ -21,7 +21,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:scaleType="fitXY"
-            android:src="@drawable/mixlist_details_item_filter"
+            android:src="@drawable/explore_top_filter"
             app:riv_corner_radius="16dp" />
 
         <ImageView
@@ -36,9 +36,9 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:layout_toStartOf="@id/deleteIv"
             android:layout_alignParentBottom="true"
-            android:layout_marginBottom="15dp">
+            android:layout_marginBottom="15dp"
+            android:layout_toStartOf="@id/deleteIv">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -67,7 +67,7 @@
                     android:letterSpacing="0.03"
                     android:lineSpacingExtra="0dp"
                     android:text="Explore what our community is making"
-                    android:textColor="@color/white"
+                    android:textColor="@color/white_transparent2"
                     android:textSize="10dp" />
             </LinearLayout>
 
@@ -76,8 +76,8 @@
 
         <ImageView
             android:id="@+id/deleteIv"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
             android:layout_marginEnd="15dp"

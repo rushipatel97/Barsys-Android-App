@@ -6,13 +6,13 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.utils.AnalyticsEvent
 
 
@@ -38,20 +38,26 @@ class BarsysMixlistFragment : Fragment() {
             AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all!!
 
         if (playListCategoryModels.size > 0) {
-            noDataFoundTv.visibility=View.GONE
+            noDataFoundTv.visibility = View.GONE
+            /*   val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
+               val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+               barsysMixListRv.layoutManager = layoutManager
+               barsysMixListRv.adapter = readyAdapter
+               barsysMixListRv.onFlingListener = null*/
             val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
-            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            val layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
             barsysMixListRv.layoutManager = layoutManager
             barsysMixListRv.adapter = readyAdapter
             barsysMixListRv.onFlingListener = null
+
 
             AnalyticsEvent().setPostCountFromVerticalRecyclerView(
                 barsysMixListRv, requireContext(), null, playListCategoryModels,
                 barsysMixListRv.layoutManager as LinearLayoutManager
             )
 
-        }else{
-            noDataFoundTv.visibility=View.VISIBLE
+        } else {
+            noDataFoundTv.visibility = View.VISIBLE
         }
 
 

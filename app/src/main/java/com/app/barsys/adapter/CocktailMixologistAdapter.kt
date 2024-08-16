@@ -26,17 +26,17 @@ class CocktailMixologistAdapter(
 ) :
     RecyclerView.Adapter<CocktailMixologistAdapter.ReadyToPourViewHolder>() {
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.readyToPourIv)
+        val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
         val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
-        val readyToPourTitleTv: TextView = itemView.findViewById(R.id.readyToPourTitleTv)
-        val infoTv: TextView = itemView.findViewById(R.id.infoTv)
-        val countTv: TextView = itemView.findViewById(R.id.countTv)
+        val readyToPourTitleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
+        val infoTv: TextView = itemView.findViewById(R.id.ingredientsTv)
+       // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ReadyToPourViewHolder {
 
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_ready_to_pour_layout, parent, false)
+            .inflate(R.layout.item_favorite_layout, parent, false)
         return ReadyToPourViewHolder(view)
     }
 
@@ -46,8 +46,9 @@ class CocktailMixologistAdapter(
         Glide.with(mContext).load(cocktailsMixologist.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.readyToPourIv)
 
         holder.readyToPourTitleTv.text = cocktailsMixologist.name
-        holder.countTv.text = "(" +
-                (cocktailsMixologist.userCuratedIngredientsBaseModels.size + cocktailsMixologist.userCuratedMixersBaseModels.size ).toString() + ")"
+        /*holder.countTv.text = "(" +
+                (cocktailsMixologist.userCuratedIngredientsBaseModels.size + cocktailsMixologist.userCuratedMixersBaseModels.size ).toString() + ")"*/
+
         holder.infoTv.text = Html.fromHtml(cocktailsMixologist.recipesIngredients)
         setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
 

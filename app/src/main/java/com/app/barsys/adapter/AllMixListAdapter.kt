@@ -27,14 +27,13 @@ class AllMixListAdapter(
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
-        val mixListSubTitleTv: TextView = itemView.findViewById(R.id.mixListSubTitleTv)
         val mixListMainLayout: RelativeLayout = itemView.findViewById(R.id.mixListMainLayout)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AllMixListViewHolder {
 
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_mixlist_layout, parent, false)
+            .inflate(R.layout.item_mixlist_gridview_layout, parent, false)
         return AllMixListViewHolder(view)
     }
 
@@ -43,10 +42,8 @@ class AllMixListAdapter(
 
         Glide.with(mContext).load(allMixList.playListImage)
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
-            .apply(RequestOptions().override(500, 700))
             .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
-        holder.mixListSubTitleTv.text = allMixList.description
 
         holder.mixListMainLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)

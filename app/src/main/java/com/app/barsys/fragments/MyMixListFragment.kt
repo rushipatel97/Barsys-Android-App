@@ -7,10 +7,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
+import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.MyMixListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -53,7 +55,7 @@ class MyMixListFragment : Fragment() {
                 requireContext(),
                 (requireActivity() as AllMixListActivity)
             )
-            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
+            val layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
             myMixListRv.layoutManager = layoutManager
             myMixListRv.adapter = readyAdapter
             myMixListRv.onFlingListener = null
