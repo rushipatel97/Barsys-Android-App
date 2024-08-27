@@ -32,7 +32,7 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
         nextTv.setOnClickListener {
             val fullName = firstNameEt.text.toString()
             if (fullName.isNotEmpty()) {
-                val userUpdateModel = UserModelUpdate(fullName, dateOfBirth,"1", "")
+                val userUpdateModel = UserModelUpdate(fullName, dateOfBirth, "1", "")
                 updateUser(this, userUpdateModel, "updateUser")
             } else {
                 Commons.showMessage(this, resources.getString(R.string.str_please_enter_name))
@@ -46,8 +46,15 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
             Config.setPrefString(Constants.userName, userModelUpdate!!.username)
             showToast(resources.getString(R.string.str_user_name_is_registered))
 
-            val intent = Intent(this, QuestionOneActivity::class.java)
-            startActivity(intent)
+            val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
+            if (!preferenceOne) {
+                val intent = Intent(this, QuestionOneActivity::class.java)
+                startActivity(intent)
+            } else {
+                val intent = Intent(this, HomeActivity::class.java)
+                startActivity(intent)
+                finishAffinity()
+            }
         }
     }
 }

@@ -312,16 +312,26 @@ class AddStationIngredientsActivity : BaseActivity() {
             val removeStation = data?.getBooleanExtra("removeStation", false)
             val intent = Intent()
             if (removeStation == true) {
+                val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
                 intent.putExtra("removeStation", removeStation)
+                intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
+                setResult(RESULT_OK, intent)
+                finish()
             } else {
-                val item: LiquorAndMixerItemModel =
-                    data?.getSerializableExtra("item") as LiquorAndMixerItemModel
-
-                intent.putExtra("item", item)
+                val isFromChangeItem = data?.getBooleanExtra("isFromChangeItem", false)
+                if (isFromChangeItem!!) {
+                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    isSelectedPosition = isSelectedPositionTemp!!
+                } else {
+                    val item: LiquorAndMixerItemModel =
+                        data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                    intent.putExtra("item", item)
+                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
+                    setResult(RESULT_OK, intent)
+                    finish()
+                }
             }
-
-            setResult(RESULT_OK, intent)
-            finish()
         }
     }
 }

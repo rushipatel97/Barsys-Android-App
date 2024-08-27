@@ -253,9 +253,10 @@ class StationFragment : Fragment() {
                     (activity as HomeActivity).setTab(tabPosition!!)
                 }
             } else if (isFromChangeItem == true) {
+                val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
                 val intent =
                     Intent(requireActivity(), AddStationIngredientsActivity::class.java)
-                intent.putExtra("isSelectedPosition", isSelectedPosition)
+                intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                 startActivityForResult(intent, 111)
 
                 Handler().postDelayed(Runnable {
@@ -268,9 +269,10 @@ class StationFragment : Fragment() {
                 if (removeStation == false) {
                     val item: LiquorAndMixerItemModel =
                         data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
 
                     val stationModel = StationModel()
-                    stationModel.station_name = isSelectedPosition.toString()
+                    stationModel.station_name = isSelectedPositionTemp.toString()
 
                     var deviceName360 = Config.getPrefString(Constants.deviceName360)
                     if (!deviceName360.isNullOrEmpty()) {
@@ -303,7 +305,7 @@ class StationFragment : Fragment() {
                     }
 
                     stationIngredientsList.add(stationModel)
-                    setStationData(isSelectedPosition, stationModel)
+                    setStationData(isSelectedPositionTemp!!, stationModel)
 
                     if (stationModel1 != null) {
                         stationModel.id = stationModel1.id
@@ -320,7 +322,8 @@ class StationFragment : Fragment() {
                         )
                     }
                 } else {
-                    cleanStation(isSelectedPosition)
+                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    cleanStation(isSelectedPositionTemp!!)
                 }
             }
         }

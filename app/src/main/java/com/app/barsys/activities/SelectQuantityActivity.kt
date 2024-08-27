@@ -4,6 +4,7 @@ import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -100,7 +101,7 @@ class SelectQuantityActivity : BaseActivity() {
             }
             mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
             mainFilterQtyBg.visibility = View.VISIBLE
-        }else{
+        } else {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
             } else {
@@ -148,6 +149,10 @@ class SelectQuantityActivity : BaseActivity() {
             builder.setPositiveButton("Yes") { dialogInterface: DialogInterface, i: Int ->
                 val intent = Intent()
                 intent.putExtra("removeStation", true)
+                if (isFromStation) {
+                    intent.putExtra("isSelectedPosition", isSelectedPosition)
+                    Log.e("checkItemPosition", "delete: " + isSelectedPosition)
+                }
                 setResult(RESULT_OK, intent)
                 finish()
                 dialogInterface.dismiss()
@@ -186,11 +191,11 @@ class SelectQuantityActivity : BaseActivity() {
                 }
 
             }
-           /* if (qty >= 100) {
-                enterQtyEdt.setText(qty.toInt().toString())
-            } else {
-                enterQtyEdt.setText(qty.toString())
-            }*/
+            /* if (qty >= 100) {
+                 enterQtyEdt.setText(qty.toInt().toString())
+             } else {
+                 enterQtyEdt.setText(qty.toString())
+             }*/
 
             enterQtyEdt.setText(qty.toInt().toString())
             enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -236,11 +241,11 @@ class SelectQuantityActivity : BaseActivity() {
                         }
 
                     }
-                   /* if (qty >= 100) {
-                        enterQtyEdt.setText(qty.toInt().toString())
-                    } else {
-                        enterQtyEdt.setText(qty.toString())
-                    }*/
+                    /* if (qty >= 100) {
+                         enterQtyEdt.setText(qty.toInt().toString())
+                     } else {
+                         enterQtyEdt.setText(qty.toString())
+                     }*/
 
                     enterQtyEdt.setText(qty.toInt().toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -291,6 +296,10 @@ class SelectQuantityActivity : BaseActivity() {
 
             val intent = Intent()
             intent.putExtra("item", item)
+            if (isFromStation) {
+                intent.putExtra("isSelectedPosition", isSelectedPosition)
+                Log.e("checkItemPosition", ": " + isSelectedPosition)
+            }
             setResult(RESULT_OK, intent)
             finish()
         }

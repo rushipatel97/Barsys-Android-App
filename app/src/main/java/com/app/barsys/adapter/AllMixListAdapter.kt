@@ -9,6 +9,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
@@ -28,13 +29,20 @@ class AllMixListAdapter(
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
         val mixListMainLayout: RelativeLayout = itemView.findViewById(R.id.mixListMainLayout)
+        val mixListSubTitleTv: TextView = itemView.findViewById(R.id.mixListSubTitleTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AllMixListViewHolder {
 
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_mixlist_gridview_layout, parent, false)
-        return AllMixListViewHolder(view)
+        if (mContext is AllMixListActivity) {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_mixlist_gridview_layout, parent, false)
+            return AllMixListViewHolder(view)
+        } else {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_mixlist_layout, parent, false)
+            return AllMixListViewHolder(view)
+        }
     }
 
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
@@ -44,6 +52,9 @@ class AllMixListAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
+        if (!(mContext is AllMixListActivity)) {
+            holder.mixListSubTitleTv.text = allMixList.description
+        }
 
         holder.mixListMainLayout.setOnClickListener {
             val intent = Intent(mContext, MixListDetailsActivity::class.java)

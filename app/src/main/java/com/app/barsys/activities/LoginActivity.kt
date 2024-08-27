@@ -130,12 +130,18 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                 if (isMobileNumber(phoneString)) {
                     if (!isFromLogin && !isFromUserMigrationLogin) {
                         if (!termsOfServiceCb.isChecked) {
-                            Commons.showMessage(this, resources.getString(R.string.str_please_select_terms_of_service))
+                            Commons.showMessage(
+                                this,
+                                resources.getString(R.string.str_please_select_terms_of_service)
+                            )
                             return@setOnClickListener
                         }
 
                         if (!privacyPolicyCb.isChecked) {
-                            Commons.showMessage(this, resources.getString(R.string.str_please_privacy_policy))
+                            Commons.showMessage(
+                                this,
+                                resources.getString(R.string.str_please_privacy_policy)
+                            )
                             return@setOnClickListener
                         }
                     }
@@ -158,11 +164,16 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     }
                     Config.setPrefString("dialCode", codeTextView.text.toString().trim())
                 } else {
-                    Commons.showMessage(this,
-                        resources.getString(R.string.str_please_enter_proper_mobile_number))
+                    Commons.showMessage(
+                        this,
+                        resources.getString(R.string.str_please_enter_proper_mobile_number)
+                    )
                 }
             } else {
-                Commons.showMessage(this, resources.getString(R.string.str_please_enter_mobile_number))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_enter_mobile_number)
+                )
             }
         }
 
@@ -225,7 +236,10 @@ class LoginActivity : BaseActivity(), ResponseInterface {
             flagImageView.loadUrl(countyFlag)
         } else {
             Handler().postDelayed(Runnable {
-                flagImageView.loadUrl(countyFlag!!)
+                if (!countyFlag.isNullOrEmpty()) {
+                    flagImageView.loadUrl(countyFlag!!)
+                }
+
             }, 100)
         }
 

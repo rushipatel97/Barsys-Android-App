@@ -59,7 +59,19 @@
                 android:text="Weekly Cocktails"
                 android:textColor="@color/white"
                 android:textSize="16dp" />
-
+            <TextView
+                android:id="@+id/mixListSubTitleTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="2dp"
+                android:layout_toStartOf="@id/moreOptionIv"
+                android:fontFamily="@font/sf_pro_display_semibold"
+                android:text="Weekly Cocktails"
+                android:textColor="@color/white"
+                android:textSize="16dp"
+                android:visibility="gone" />
             <ImageView
                 android:id="@+id/moreOptionIv"
                 android:layout_width="8dp"
