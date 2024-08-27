@@ -1036,8 +1036,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun saveDeviceName360(machineName: String) {
-       // Config.setPrefString(Constants.deviceName360, machineName)
-        Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
+        Config.setPrefString(Constants.deviceName360, machineName)
+        //Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
     }
 
     fun updateViewPagerForMyBar() {
