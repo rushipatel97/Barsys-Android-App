@@ -34,11 +34,10 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     lateinit var progressBar: ProgressBar
     private val handler = Handler(Looper.getMainLooper())
     private val delayMillis: Long = 100
-    private lateinit var existingUserTv: TextView
-    private lateinit var newUserTv: TextView
+    private lateinit var createNewAccountTv: TextView
+    private lateinit var migrateAccountTv: TextView
     private lateinit var downloadingTv: TextView
     private lateinit var nextTv: TextView
-    private lateinit var migrationInfoLayout: LinearLayout
     private lateinit var migrationOptionLayout: LinearLayout
     private lateinit var migrationOptionMainLayout: RelativeLayout
     private var apiCount = 0
@@ -74,11 +73,10 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
-        existingUserTv = findViewById(R.id.existingUserTv)
-        newUserTv = findViewById(R.id.newUserTv)
-        migrationInfoLayout = findViewById(R.id.migrationInfoLayout)
+        createNewAccountTv = findViewById(R.id.createNewAccountTv)
+        migrateAccountTv = findViewById(R.id.migrateAccountTv)
         migrationOptionLayout = findViewById(R.id.migrationOptionLayout)
-        nextTv = findViewById(R.id.nextTv)
+        nextTv = findViewById(R.id.nextButtonTv)
         downloadingTv = findViewById(R.id.downloadingTv)
         migrationOptionMainLayout = findViewById(R.id.migrationOptionMainLayout)
     }
@@ -92,12 +90,12 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             if (progress == 100) {
                 handler.removeCallbacks(this)
 
-                // showUserMigrationOption()
+                showUserMigrationOption()
 
-                val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
-                intent.putExtra("isFromLogin", true)
-                startActivity(intent)
-                finish()
+                /* val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+                 intent.putExtra("isFromLogin", true)
+                 startActivity(intent)
+                 finish()*/
             }
         }
     }
@@ -105,28 +103,22 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     private fun showUserMigrationOption() {
         migrationOptionMainLayout.visibility = View.VISIBLE
         migrationOptionLayout.visibility = View.VISIBLE
+        nextTv.visibility = View.VISIBLE
         downloadingTv.visibility = View.GONE
         progressBar.visibility = View.GONE
 
-        existingUserTv.setOnClickListener {
-            migrationOptionLayout.visibility = View.GONE
-            migrationInfoLayout.visibility = View.VISIBLE
-        }
         nextTv.setOnClickListener {
-            val intent = Intent(this@WelcomeActivity, LoginActivityNew::class.java)
-            startActivity(intent)
-            Handler().postDelayed(Runnable {
-                migrationOptionLayout.visibility = View.VISIBLE
-                migrationInfoLayout.visibility = View.GONE
-            }, 100)
-
-            //finish()
-        }
-        newUserTv.setOnClickListener {
             val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
             intent.putExtra("isFromLogin", true)
             startActivity(intent)
-            //finish()
+        }
+        migrateAccountTv.setOnClickListener {
+
+        }
+        createNewAccountTv.setOnClickListener {
+            val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
+            intent.putExtra("isFromLogin", false)
+            startActivity(intent)
         }
 
     }
