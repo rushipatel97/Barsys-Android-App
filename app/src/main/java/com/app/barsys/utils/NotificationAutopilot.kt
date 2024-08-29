@@ -14,10 +14,10 @@ class NotificationAutopilot : Autopilot() {
         val builder = AirshipConfigOptions.newBuilder()
 
         // Set default credentials. Alternatively you can set production and development separately
-        builder.setDevelopmentAppKey(context.resources.getString(R.string.airship_app_key))
-            .setAppKey(context.resources.getString(R.string.airship_app_key))
-            .setDevelopmentAppSecret(context.resources.getString(R.string.airship_secret_key))
-            .setAppSecret(context.resources.getString(R.string.airship_secret_key))
+        builder.setDevelopmentAppKey(context.resources.getString(R.string.airship_app_staging_key))
+            .setAppKey(context.resources.getString(R.string.airship_app_staging_key))
+            .setDevelopmentAppSecret(context.resources.getString(R.string.airship_secret_staging_key))
+            .setAppSecret(context.resources.getString(R.string.airship_secret_staging_key))
             .setChannelCaptureEnabled(true)
             .applyDefaultProperties(context)
 
@@ -30,7 +30,7 @@ class NotificationAutopilot : Autopilot() {
             .setNotificationChannel(NotificationProvider.DEFAULT_NOTIFICATION_CHANNEL)
 
         // Allowlists. Use * to allow anything
-       // builder.setUrlAllowList(arrayOf("*"))
+        // builder.setUrlAllowList(arrayOf("*"))
 
         // Other config
         return builder.build()

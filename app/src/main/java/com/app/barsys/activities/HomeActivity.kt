@@ -112,6 +112,7 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
+import com.urbanairship.actions.DeepLinkListener
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -167,12 +168,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setViewPager()
                 setTab(3)
                 getFirebaseResult()
+                setDeepLinks()
             }
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
                 setViewPager()
                 setTab(3)
                 getFirebaseResult()
+                setDeepLinks()
             } else {
                 isFromOpen = true
                 versionCount = 18
@@ -220,6 +223,29 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             println(e.message)
         }*/
 
+    }
+
+    private fun setDeepLinks() {
+        UAirship.shared().deepLinkListener = DeepLinkListener { deepLink: String ->
+            Log.e("setDeepLinks", ": " + deepLink)
+            if (deepLink.isNotEmpty()) {
+                val uri = Uri.parse(deepLink)
+                val id = getIdFromUri(uri)
+                val intent = Intent(this, RecipeActivity::class.java)
+                intent.putExtra("recipeId", id)
+                intent.putExtra("isCustom", false)
+                startActivityForResult(intent, MoreOptionRequestCode)
+            }
+            true
+        }
+    }
+
+    private fun getIdFromUri(uri: Uri): Int? {
+        // Extract the path segment after "recipe/"
+        val pathSegments = uri.pathSegments
+        val idSegment = pathSegments.lastOrNull { it.startsWith("id=") }
+        // Extract the ID value if available
+        return idSegment?.substringAfter("id=")?.toInt()
     }
 
     private fun init() {
@@ -1037,7 +1063,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun saveDeviceName360(machineName: String) {
         Config.setPrefString(Constants.deviceName360, machineName)
-        //Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
+        // Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
     }
 
     fun updateViewPagerForMyBar() {
@@ -1347,6 +1373,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (!isDestroyed) {
                 setViewPager()
                 setTab(3)
+                setDeepLinks()
             }
             if (progressLayout.visibility == View.VISIBLE) {
                 /* dismissCustomProgress(fileProgressDialog, this@HomeActivity)

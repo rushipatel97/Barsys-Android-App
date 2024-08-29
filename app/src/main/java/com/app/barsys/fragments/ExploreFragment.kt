@@ -188,7 +188,7 @@ class ExploreFragment : Fragment() {
                 (activity as HomeActivity).callDrawerMethod()
             }
         }
-        barsysImg.setOnClickListener {
+        /*barsysImg.setOnClickListener {
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastButtonPressTime > timeWindowMillis) {
                 buttonPressCount = 0
@@ -199,7 +199,7 @@ class ExploreFragment : Fragment() {
                 requestNotificationPermission()
                 buttonPressCount = 0
             }
-        }
+        }*/
         isPlayingVideo1 = true
     }
 
