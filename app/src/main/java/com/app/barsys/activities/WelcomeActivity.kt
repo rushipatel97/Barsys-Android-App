@@ -2,6 +2,7 @@ package com.app.barsys.activities
 
 
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -11,8 +12,6 @@ import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.GravityCompat
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -24,7 +23,6 @@ import com.app.barsys.models.MixologistModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
-import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
 import com.google.gson.JsonElement
@@ -42,6 +40,8 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     private lateinit var migrationOptionMainLayout: RelativeLayout
     private var apiCount = 0
     private var versionCount = 0
+    var contentType = ""
+    var contentId = ""
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.welcome_screen_layout)
@@ -79,6 +79,39 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         nextTv = findViewById(R.id.nextButtonTv)
         downloadingTv = findViewById(R.id.downloadingTv)
         migrationOptionMainLayout = findViewById(R.id.migrationOptionMainLayout)
+
+        val data: Uri? = intent?.data
+
+        if (data != null) {
+            val pathSegments = data.pathSegments
+
+            if (pathSegments.size >= 2) {
+                contentType = pathSegments[0]
+                contentId = pathSegments[1]
+            } else if (pathSegments.size == 1) {
+                contentType = pathSegments[0]
+            }
+        }
+        Log.e("deeplinkValue", "contentId: " + contentId)
+        Log.e("deeplinkValue", "contentType: " + contentType)
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        val data: Uri? = intent?.data
+
+        if (data != null) {
+            val pathSegments = data.pathSegments
+
+            if (pathSegments.size >= 2) {
+                contentType = pathSegments[0]
+                contentId = pathSegments[1]
+            } else if (pathSegments.size == 1) {
+                contentType = pathSegments[0]
+            }
+        }
+        Log.e("deeplinkValue", "contentId: " + contentId)
+        Log.e("deeplinkValue", "contentType: " + contentType)
     }
 
     private val runnable = object : Runnable {
@@ -113,7 +146,13 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             startActivity(intent)
         }
         migrateAccountTv.setOnClickListener {
-
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://smart.link/8yxm4ltsvnxbg")
+            intent.putExtra("terms", "Migrate my account")
+            startActivity(intent)
         }
         createNewAccountTv.setOnClickListener {
             val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
@@ -181,6 +220,8 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         }
         if (apiCount == versionCount) {
             val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+            intent.putExtra("contentType", contentType)
+            intent.putExtra("contentId", contentId)
             startActivity(intent)
             finish()
         }

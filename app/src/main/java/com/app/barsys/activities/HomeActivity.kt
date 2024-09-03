@@ -226,19 +226,66 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun setDeepLinks() {
-        UAirship.shared().deepLinkListener = DeepLinkListener { deepLink: String ->
-            Log.e("setDeepLinks", ": " + deepLink)
-            if (deepLink.isNotEmpty()) {
-                val uri = Uri.parse(deepLink)
-                val id = getIdFromUri(uri)
-                val intent = Intent(this, RecipeActivity::class.java)
-                intent.putExtra("recipeId", id)
-                intent.putExtra("isCustom", false)
-                startActivityForResult(intent, MoreOptionRequestCode)
+        var contentType = intent.getStringExtra("contentType")
+        var contentId = intent.getStringExtra("contentId")
+
+        Log.e("deeplinkValue", "contentIdHome: " + contentId)
+        Log.e("deeplinkValue", "contentTypeHome: " + contentType)
+        if (!contentType.isNullOrEmpty()) {
+            if (!contentId.isNullOrEmpty()) {
+                when (contentType) {
+                    "recipe" -> navigateToRecipe(contentId.toInt())
+                    "mixlist" -> navigateToMixlist(contentId.toInt())
+                    "blogs" -> navigateToBlogs(contentId.toInt())
+                    "preference" -> navigateToPreference()
+                    "bluetooth" -> navigateToBluetooth()
+                    else -> {
+                        // Handle unknown content type
+                    }
+                }
+            } else {
+                when (contentType) {
+                    "preference" -> navigateToPreference()
+                    "bluetooth" -> navigateToBluetooth()
+                    else -> {
+                        // Handle unknown content type
+                    }
+                }
             }
-            true
+
+
         }
     }
+
+    private fun navigateToMixlist(id: Int) {
+        val intent = Intent(this, MixListDetailsActivity::class.java)
+        intent.putExtra("playListId", id)
+        intent.putExtra("isFromMyMixList", false)
+        startActivityForResult(intent, MoreOptionRequestCode)
+    }
+
+    private fun navigateToBlogs(id: Int) {
+        val intent = Intent(this, BlogDetailsActivity::class.java)
+        intent.putExtra("blogPostId", id)
+        startActivityForResult(intent, Constants.MoreOptionRequestCode)
+    }
+
+    private fun navigateToPreference() {
+        val intent = Intent(this, PreferenceActivity::class.java)
+        startActivityForResult(intent, Constants.MoreOptionRequestCode)
+    }
+
+    private fun navigateToBluetooth() {
+        openDialog()
+    }
+
+    private fun navigateToRecipe(id: Int) {
+        val intent = Intent(this, RecipeActivity::class.java)
+        intent.putExtra("recipeId", id)
+        intent.putExtra("isCustom", false)
+        startActivityForResult(intent, MoreOptionRequestCode)
+    }
+
 
     private fun getIdFromUri(uri: Uri): Int? {
         // Extract the path segment after "recipe/"
@@ -1687,6 +1734,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             .instantiateItem(viewPager, 1) as CreateFragment
         fragment.setStationData()
     }
+
     fun upDateStationScreen() {
         try {
             val fragment2: StationFragment = viewPager
