@@ -1,6 +1,8 @@
 package com.app.barsys.fragments
 
 import android.Manifest
+import android.app.Dialog
+import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Rect
@@ -9,6 +11,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -36,7 +39,10 @@ import com.app.barsys.adapter.MedyoOptionAdapter
 import com.app.barsys.adapter.MixologistAdapter
 import com.app.barsys.adapter.ProductsAdapter
 import com.app.barsys.adapter.VideoCarouselAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.bluetooth.AvailableMachinesDialog
+import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
@@ -44,6 +50,10 @@ import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.otamodule.app.ConnectionReceiver
+import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
@@ -95,6 +105,7 @@ class ExploreFragment : Fragment() {
     private var isSoundOn = false
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
+    private lateinit var bluetoothImg: ImageView
     private var isLike = false
     private var lastPosition = 0
     private var isPlayingVideo1 = true
@@ -144,6 +155,7 @@ class ExploreFragment : Fragment() {
         layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
+        bluetoothImg = view.findViewById(R.id.bluetoothImg)
         optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionLayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionLayoutThree = layout3.findViewById(R.id.optionlayout)
@@ -188,6 +200,21 @@ class ExploreFragment : Fragment() {
                 (activity as HomeActivity).callDrawerMethod()
             }
         }
+        bluetoothImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    openDeviceConnectedDialog()
+                } else {
+                    val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+                    if (!bluetoothAdapter.isEnabled) {
+                        openBluetoothOnPermissionDialog()
+                    } else {
+                        (activity as HomeActivity).openDialog()
+                    }
+                }
+
+            }
+        }
         /*barsysImg.setOnClickListener {
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastButtonPressTime > timeWindowMillis) {
@@ -201,6 +228,87 @@ class ExploreFragment : Fragment() {
             }
         }*/
         isPlayingVideo1 = true
+    }
+
+    private fun openDeviceConnectedDialog() {
+        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_device_connected)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val deviceImg = dialog.findViewById<ImageView>(R.id.deviceImg)
+        val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
+        val deviceName = dialog.findViewById<TextView>(R.id.deviceName)
+        val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+        disconnectTv.setOnClickListener {
+            dialog.dismiss()
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                BluetoothService.mBindedService!!.disconnectble(requireActivity())
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (!(requireActivity() as HomeActivity).isDestroyed) {
+                        BarsysApplication.whichDeviceSelect = -1
+                        (requireActivity() as HomeActivity).updateViewPagerForMyBar()
+                    }
+                }
+            }
+        }
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            deviceImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_device_img))
+            deviceTitle.text = "Barsys360"
+        }
+
+        deviceName.text = Interchange.name
+
+        dialog.show()
+    }
+
+    private fun openBluetoothOnPermissionDialog() {
+        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_bluetooth_permission)
+
+        val enableTv = dialog.findViewById<TextView>(R.id.enableTv)
+
+        enableTv.setOnClickListener {
+            dialog.dismiss()
+            BaseActivity.activity = (requireActivity() as HomeActivity)
+            val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (ActivityCompat.checkSelfPermission(
+                        BaseActivity.activity!!, Manifest.permission.BLUETOOTH_CONNECT
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    ActivityCompat.requestPermissions(
+                        BaseActivity.activity!!, BLUETOOTH_PERMISSIONS_S1, 24
+                    )
+                    return@setOnClickListener
+                }
+            }
+            (requireActivity() as HomeActivity).startActivityForResult(enableBtIntent, 1)
+        }
+
+        dialog.show()
+    }
+
+    private val BLUETOOTH_PERMISSIONS_S1 = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
+    } else {
+        arrayOf()
+    }
+
+    fun setBluetoothIcon() {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
+        } else {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
+        }
     }
 
     private fun playAndPauseVideoByScroll() {

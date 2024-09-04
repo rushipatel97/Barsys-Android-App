@@ -20,8 +20,10 @@ import com.app.barsys.BuildConfig
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity.Companion.activity
 import com.app.barsys.bluetooth.BLservice
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MyProgressDialog
 
 class BluetoothService : Service() {
@@ -75,11 +77,17 @@ class BluetoothService : Service() {
             if (bleManager != null) {
                 bleManager!!.disconnect().enqueue()
             }
+            var title = "Searching for coaster"
+            var subTitle = "Once connected to coaster, craft your favorite recipes!!!"
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                title = "Searching for Barsys360"
+                subTitle = "Once connected to Barsys360, craft your favorite recipes!!!"
+            }
             val NOTIFICATION_CHANNEL_ID = "BarsysCoaster"
             val builder = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
                 .setOngoing(false)
-                .setContentTitle("Searching for coaster")
-                .setContentText("Once connected to coaster, craft your favorite recipes!!!")
+                .setContentTitle(title)
+                .setContentText(subTitle)
                 .setSmallIcon(R.drawable.logo_app)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val notificationManager =
@@ -193,9 +201,13 @@ class BluetoothService : Service() {
                     stopService,
                     PendingIntent.FLAG_IMMUTABLE
                 )
+                var title = "Coaster Connected"
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    title = "Barsys360 Connected"
+                }
                 val builder = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL_ID)
                     .setOngoing(false)
-                    .setContentTitle("Coaster Connected")
+                    .setContentTitle(title)
                     .setContentText("Open the application to craft your favorite recipes!!!")
                     .setSmallIcon(R.drawable.logo_app)
                     .addAction(R.drawable.bluetoothnew, "DISCONNECT COASTER", snoozePendingIntent)

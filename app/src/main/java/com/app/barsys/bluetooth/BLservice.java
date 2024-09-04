@@ -388,6 +388,10 @@ public class BLservice implements DataListener {
                         }
 
                         callForegroundMethod();
+
+                        if (activity instanceof HomeActivity) {
+                            ((HomeActivity) activity).updateBluetoothIcon();
+                        }
                     });
 
                     String machineNumber = gatt.getDevice().getAddress();
@@ -430,6 +434,10 @@ public class BLservice implements DataListener {
                             ((PouringActivity) activity).sendCommand("BluetoothDisconnect");
                         } else if (activity != null && !activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity) {
                             ((StationCleanAndFlushActivity) activity).sendCommand("BluetoothDisconnect");
+                        }
+
+                        if (activity instanceof HomeActivity) {
+                            ((HomeActivity) activity).updateBluetoothIcon();
                         }
                     });
 
@@ -568,7 +576,7 @@ public class BLservice implements DataListener {
                 if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (activity instanceof PouringActivity) {
                         Log.e("checkMsgForCoaster", "PouringActivity: cancel ");
-                      //  ((PouringActivity) activity).updateToStationQuantity(message);
+                        //  ((PouringActivity) activity).updateToStationQuantity(message);
                     }
                 }
             }

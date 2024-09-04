@@ -397,6 +397,22 @@ object Constants {
 
         builder.show()
     }
+    fun showSettingsAlertDialogForNearBy(context: Context, packageName: String) {
+        val builder = AlertDialog.Builder(context, R.style.CustomAlertDialogStyle)
+        builder.setTitle("Permission Required")
+        builder.setMessage("Please enable Nearby devices permission from Settings")
+
+        builder.setPositiveButton("Settings") { dialogInterface: DialogInterface, i: Int ->
+            dialogInterface.dismiss()
+            openAppSettings(context, packageName)
+        }
+
+        builder.setNegativeButton("Cancel") { dialogInterface: DialogInterface, i: Int ->
+            dialogInterface.dismiss()
+        }
+
+        builder.show()
+    }
 
     fun openAppSettings(context: Context, packageName: String) {
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)

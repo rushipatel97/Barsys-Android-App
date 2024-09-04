@@ -682,7 +682,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-    private fun openDialog() {
+    fun openDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -1745,6 +1745,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
     }
+    fun updateBluetoothIcon(){
+        try {
+            val fragment: ExploreFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 2) as ExploreFragment
+            fragment.setBluetoothIcon()
+        } catch (e: Exception) {
+            Log.e("getError", ": " + e.message)
+        }
+    }
+
 
 
     override fun onProgress(progress: Int, text: String) {

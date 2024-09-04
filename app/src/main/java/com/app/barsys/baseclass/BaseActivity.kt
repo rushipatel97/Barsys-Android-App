@@ -1865,11 +1865,12 @@ open class BaseActivity : AppCompatActivity() {
                     } else {
                         val showRationale = shouldShowRequestPermissionRationale(permission)
                         if (!showRationale) {
-                            Toast.makeText(
+                           /* Toast.makeText(
                                 activity,
                                 "Please enable Nearby devices permission from Settings",
                                 Toast.LENGTH_SHORT
-                            ).show()
+                            ).show()*/
+                            Constants.showSettingsAlertDialogForNearBy(this, packageName)
                             return
                         }
                         ActivityCompat.requestPermissions(
@@ -1901,11 +1902,12 @@ open class BaseActivity : AppCompatActivity() {
                     if (grantResult != PackageManager.PERMISSION_GRANTED) {
                         val showRationale = shouldShowRequestPermissionRationale(permission)
                         if (!showRationale) {
-                            Toast.makeText(
+                            /*Toast.makeText(
                                 activity,
                                 "Please enable Nearby devices permission from Settings",
                                 Toast.LENGTH_SHORT
-                            ).show()
+                            ).show()*/
+                            Constants.showSettingsAlertDialogForNearBy(this, packageName)
                             return
                         }
                     } else {
@@ -1915,11 +1917,12 @@ open class BaseActivity : AppCompatActivity() {
                     if (grantResult != PackageManager.PERMISSION_GRANTED) {
                         val showRationale = shouldShowRequestPermissionRationale(permission)
                         if (!showRationale) {
-                            Toast.makeText(
+                            /*Toast.makeText(
                                 activity,
                                 "Please enable Nearby devices permission from Settings",
                                 Toast.LENGTH_SHORT
-                            ).show()
+                            ).show()*/
+                            Constants.showSettingsAlertDialogForNearBy(this, packageName)
                             return
                         }
                     } else {
