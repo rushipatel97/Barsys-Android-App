@@ -670,8 +670,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                 ingredient =
                                     AppDatabase.getDatabase(this)?.ingredientsDao()
                                         ?.getIngredientById(ingredient.parent_ingredient_id)
-                            } else {
-                                break@outer
                             }
                         }
                     }
@@ -695,8 +693,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                         break@outer
                                     }
                                 }
-                            } else {
-                                break@outer
                             }
                         }
                     }
