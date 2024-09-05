@@ -53,7 +53,7 @@
     <string name="str_please_enter_a_valid_year">Please enter a valid year.</string>
 
     <!--below String in Last Question Screen-->
-    <string name="str_select_atleast_3_categories">Select atleast 3 Categories</string>
+    <string name="str_select_atleast_3_categories">Select at least 3 Categories</string>
 
     <!-- below String in LoginNew Screen-->
     <string name="str_please_enter_email_address">Please enter email Address</string>

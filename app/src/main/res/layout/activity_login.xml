@@ -252,7 +252,7 @@
                     android:layout_marginEnd="10dp"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="6sp"
-                    android:text="Didn’t have account ?"
+                    android:text="Don't have an account?"
                     android:textColor="@color/text_color_dark_grey"
                     android:textSize="12sp"
                     android:translationY="-2.8sp" />

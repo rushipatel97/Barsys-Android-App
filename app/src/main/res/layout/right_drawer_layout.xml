@@ -489,7 +489,7 @@
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="9dp"
-                        android:text="Preference"
+                        android:text="Preferences"
                         android:textColor="@color/white"
                         android:textSize="14dp" />
 

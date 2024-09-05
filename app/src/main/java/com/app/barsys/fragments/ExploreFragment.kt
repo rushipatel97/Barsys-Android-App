@@ -397,7 +397,7 @@ class ExploreFragment : Fragment() {
         productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_1,
-                "Cocktail",
+                "Cocktails",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
                 "3"
@@ -406,7 +406,7 @@ class ExploreFragment : Fragment() {
         productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_2,
-                "Popular Cocktail",
+                "Popular Cocktails",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
                 "3"
