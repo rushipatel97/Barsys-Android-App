@@ -38,7 +38,7 @@
                     android:layout_toEndOf="@+id/backImageView"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0.02"
-                    android:text="Device"
+                    android:text="Devices"
                     android:textColor="@color/white"
                     android:textSize="20dp" />
 

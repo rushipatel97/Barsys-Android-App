@@ -23,6 +23,15 @@
             android:layout_marginStart="30dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/barsys_icon_explore" />
+        <ImageView
+            android:id="@+id/bluetoothImg"
+            android:layout_width="24dp"
+            android:layout_height="21dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:layout_toStartOf="@+id/likeImg"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/bluetooth_disable" />
 
         <ImageView
             android:id="@+id/likeImg"

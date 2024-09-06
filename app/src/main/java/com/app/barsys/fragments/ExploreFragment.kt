@@ -202,17 +202,7 @@ class ExploreFragment : Fragment() {
         }
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
-                if (mBindedService != null && mBindedService!!.btConnect) {
-                    openDeviceConnectedDialog()
-                } else {
-                    val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
-                    if (!bluetoothAdapter.isEnabled) {
-                        openBluetoothOnPermissionDialog()
-                    } else {
-                        (activity as HomeActivity).openDialog()
-                    }
-                }
-
+                (activity as HomeActivity).clickOnBluetooth()
             }
         }
         /*barsysImg.setOnClickListener {
@@ -228,79 +218,6 @@ class ExploreFragment : Fragment() {
             }
         }*/
         isPlayingVideo1 = true
-    }
-
-    private fun openDeviceConnectedDialog() {
-        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(true)
-        dialog.setContentView(R.layout.dialog_device_connected)
-
-        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
-        val deviceImg = dialog.findViewById<ImageView>(R.id.deviceImg)
-        val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
-        val deviceName = dialog.findViewById<TextView>(R.id.deviceName)
-        val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
-
-        closeImageView.setOnClickListener {
-            dialog.dismiss()
-        }
-        disconnectTv.setOnClickListener {
-            dialog.dismiss()
-            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-                BluetoothService.mBindedService!!.disconnectble(requireActivity())
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    if (!(requireActivity() as HomeActivity).isDestroyed) {
-                        BarsysApplication.whichDeviceSelect = -1
-                        (requireActivity() as HomeActivity).updateViewPagerForMyBar()
-                    }
-                }
-            }
-        }
-
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-            deviceImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_device_img))
-            deviceTitle.text = "Barsys360"
-        }
-
-        deviceName.text = Interchange.name
-
-        dialog.show()
-    }
-
-    private fun openBluetoothOnPermissionDialog() {
-        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(true)
-        dialog.setContentView(R.layout.dialog_bluetooth_permission)
-
-        val enableTv = dialog.findViewById<TextView>(R.id.enableTv)
-
-        enableTv.setOnClickListener {
-            dialog.dismiss()
-            BaseActivity.activity = (requireActivity() as HomeActivity)
-            val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                if (ActivityCompat.checkSelfPermission(
-                        BaseActivity.activity!!, Manifest.permission.BLUETOOTH_CONNECT
-                    ) != PackageManager.PERMISSION_GRANTED
-                ) {
-                    ActivityCompat.requestPermissions(
-                        BaseActivity.activity!!, BLUETOOTH_PERMISSIONS_S1, 24
-                    )
-                    return@setOnClickListener
-                }
-            }
-            (requireActivity() as HomeActivity).startActivityForResult(enableBtIntent, 1)
-        }
-
-        dialog.show()
-    }
-
-    private val BLUETOOTH_PERMISSIONS_S1 = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
-    } else {
-        arrayOf()
     }
 
     fun setBluetoothIcon() {

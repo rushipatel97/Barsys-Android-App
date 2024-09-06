@@ -71,6 +71,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var bothSelectedItemList = ArrayList<LiquorAndMixerItemModel>()
     private lateinit var likeImg: ImageView
+    private lateinit var bluetoothImg: ImageView
     private lateinit var mainBGLayout: View
     private var recipeId = 0
     var isMlSelect = true
@@ -160,6 +161,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
 
     private fun init(view: View) {
         likeImg = view.findViewById(R.id.likeImg)
+        bluetoothImg = view.findViewById(R.id.bluetoothImg)
         liqourButtonTv = view.findViewById(R.id.liqourButtonTv)
         mixerButtonTv = view.findViewById(R.id.mixerButtonTv)
         addItemLayout = view.findViewById(R.id.addItemLayout)
@@ -218,6 +220,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 (activity as HomeActivity).callDrawerMethod()
             }
         }
+        bluetoothImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).clickOnBluetooth()
+            }
+        }
 
         bottomViewRelativeLayout.setOnTouchListener { view, motionEvent ->
 
@@ -256,6 +263,14 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 return@setOnTouchListener true
             }
             return@setOnTouchListener false
+        }
+    }
+
+    fun setBluetoothIcon() {
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
+        } else {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
 

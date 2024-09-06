@@ -24,6 +24,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
 
@@ -34,6 +35,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var backImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var barsysImg: ImageView
+    private lateinit var bluetoothImg: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
@@ -64,6 +66,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         backImg = view.findViewById(R.id.backImg)
         userImg = view.findViewById(R.id.userImg)
         barsysImg = view.findViewById(R.id.barsysImg)
+        bluetoothImg = view.findViewById(R.id.bluetoothImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
         myLiquorSelectRv = view.findViewById(R.id.myLiquorSelectRv)
@@ -92,6 +95,12 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             startActivity(intent)
         }
 
+        bluetoothImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).clickOnBluetooth()
+            }
+        }
+
         backImg.setOnClickListener {
             requireActivity().finish()
         }
@@ -109,6 +118,13 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             if (activity is HomeActivity) {
                 (activity as HomeActivity).callDrawerMethod()
             }
+        }
+    }
+    fun setBluetoothIcon() {
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
+        } else {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
 

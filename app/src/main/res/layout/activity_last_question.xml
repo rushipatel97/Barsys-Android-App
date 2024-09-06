@@ -62,7 +62,7 @@
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="3sp"
                         android:visibility="gone"
-                        android:text="Select atleast 3 categories to customize your homepage."
+                        android:text="Select at least 3 categories to customize your homepage."
                         android:textColor="@color/white"
                         android:textSize="14sp" />
                 </LinearLayout>

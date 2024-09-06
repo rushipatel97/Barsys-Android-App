@@ -20,6 +20,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.StationModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
@@ -32,6 +33,7 @@ import com.shunan.circularprogressbar.CircularProgressBar
 class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
+    private lateinit var bluetoothImg: ImageView
     private lateinit var layoutOneStation: LinearLayout
     private lateinit var layoutTwoStation: LinearLayout
     private lateinit var layoutThreeStation: LinearLayout
@@ -80,6 +82,7 @@ class StationFragment : Fragment() {
     private fun init(view: View) {
         likeImg = view.findViewById(R.id.likeImg)
         profileImg = view.findViewById(R.id.profileImg)
+        bluetoothImg = view.findViewById(R.id.bluetoothImg)
         layoutOneStation = view.findViewById(R.id.layoutOneStation)
         layoutTwoStation = view.findViewById(R.id.layoutTwoStation)
         layoutThreeStation = view.findViewById(R.id.layoutThreeStation)
@@ -112,6 +115,12 @@ class StationFragment : Fragment() {
                 Constants.MoreOptionRequestCode
             )
         }
+        bluetoothImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).clickOnBluetooth()
+            }
+        }
+
 
         profileImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -156,6 +165,14 @@ class StationFragment : Fragment() {
 
 
     }
+    fun setBluetoothIcon() {
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
+        } else {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
+        }
+    }
+
 
     var lastClickTime: Long = 0
     fun updateStationData() {

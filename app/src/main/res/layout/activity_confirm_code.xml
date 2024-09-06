@@ -190,10 +190,10 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginTop="40dp"
-                    android:layout_marginEnd="15dp"
+                    android:layout_marginEnd="10dp"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="6sp"
-                    android:text="Did not receive your confirmation code?"
+                    android:text="Didn't receive a confirmation code?"
                     android:textColor="@color/text_color_dark_grey2"
                     android:textSize="12sp"
                     android:translationY="-2.8sp" />

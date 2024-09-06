@@ -29,6 +29,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -55,6 +56,7 @@ class CraftFragment : Fragment() {
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
     public var isCraftScreenVisible = false
+    private lateinit var bluetoothImg: ImageView
     var recipeModels: List<RecipeModel> = ArrayList()
 
     interface LogicCallback {
@@ -80,13 +82,19 @@ class CraftFragment : Fragment() {
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         mainLayout = view.findViewById(R.id.mainLayout)
+        bluetoothImg = view.findViewById(R.id.bluetoothImg)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
-            requireActivity().startActivityForResult(intent,Constants.MoreOptionRequestCode)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
         userImg.setOnClickListener {
             if (activity is HomeActivity) {
                 (activity as HomeActivity).callDrawerMethod()
+            }
+        }
+        bluetoothImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).clickOnBluetooth()
             }
         }
     }
@@ -130,6 +138,14 @@ class CraftFragment : Fragment() {
             orangeIntegers.addAll(finalIntegers)
         } else if (text.equals("Sugar Syrup", ignoreCase = true)) {
             orangeIntegers.addAll(finalIntegers)
+        }
+    }
+
+    fun setBluetoothIcon() {
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
+        } else {
+            bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
 
@@ -253,53 +269,53 @@ class CraftFragment : Fragment() {
             childChain?.let { allIds.addAll(it.map { item -> item.id }) }
 
             for (i in mixerIds!!.indices) {
-              /*  var text: String?
-                text = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                    ?.getName(mixerIds[i].fkIngredientMixer)
-                if (text == null) {
-                    text = ""
-                }*/
+                /*  var text: String?
+                  text = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                      ?.getName(mixerIds[i].fkIngredientMixer)
+                  if (text == null) {
+                      text = ""
+                  }*/
                 mixerallIds.add(mixerIds[i].fkIngredientMixer)
-               /* if (text.lowercase().equals("Cranberry Juice".lowercase(), ignoreCase = true)) {
-                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                        ?.getIngredientIdByName("Cranberry Juice")!!
-                    mixerallIds.add(id)
-                    addMixers(text)
-                } else if (text.lowercase()
-                        .equals("Grapefruit Juice".lowercase(), ignoreCase = true)
-                ) {
-                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                        ?.getIngredientIdByName("Grapefruit Juice")!!
-                    mixerallIds.add(id)
-                    addMixers(text)
-                } else if (text.lowercase().equals("Lemonade".lowercase(), ignoreCase = true)) {
-                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                        ?.getIngredientIdByName("Lemonade")!!
-                    mixerallIds.add(id)
-                    addMixers(text)
-                } else if (text.lowercase().equals("Lime Juice".lowercase(), ignoreCase = true)) {
-                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                        ?.getIngredientIdByName("Lime Juice")!!
-                    mixerallIds.add(id)
-                    addMixers(text)
-                } else if (text.lowercase().equals("Orange Juice".lowercase(), ignoreCase = true)) {
-                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                        ?.getIngredientIdByName("Orange Juice")!!
-                    mixerallIds.add(id)
-                    addMixers(text)
-                } else if (text.lowercase().equals("Sugar Syrup".lowercase(), ignoreCase = true)) {
-                    val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
-                        ?.getIngredientIdByName("Sugar Syrup")!!
-                    mixerallIds.add(id)
-                    addMixers(text)
-                }*/
+                /* if (text.lowercase().equals("Cranberry Juice".lowercase(), ignoreCase = true)) {
+                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                         ?.getIngredientIdByName("Cranberry Juice")!!
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 } else if (text.lowercase()
+                         .equals("Grapefruit Juice".lowercase(), ignoreCase = true)
+                 ) {
+                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                         ?.getIngredientIdByName("Grapefruit Juice")!!
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 } else if (text.lowercase().equals("Lemonade".lowercase(), ignoreCase = true)) {
+                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                         ?.getIngredientIdByName("Lemonade")!!
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 } else if (text.lowercase().equals("Lime Juice".lowercase(), ignoreCase = true)) {
+                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                         ?.getIngredientIdByName("Lime Juice")!!
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 } else if (text.lowercase().equals("Orange Juice".lowercase(), ignoreCase = true)) {
+                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                         ?.getIngredientIdByName("Orange Juice")!!
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 } else if (text.lowercase().equals("Sugar Syrup".lowercase(), ignoreCase = true)) {
+                     val id: Int = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                         ?.getIngredientIdByName("Sugar Syrup")!!
+                     mixerallIds.add(id)
+                     addMixers(text)
+                 }*/
             }
 
-          /*  mixerallIds.addAll(cranberryIntegers)
-            mixerallIds.addAll(grapeFruitIntegers)
-            mixerallIds.addAll(lemonadeIntegers)
-            mixerallIds.addAll(limeIntegers)
-            mixerallIds.addAll(orangeIntegers)*/
+            /*  mixerallIds.addAll(cranberryIntegers)
+              mixerallIds.addAll(grapeFruitIntegers)
+              mixerallIds.addAll(lemonadeIntegers)
+              mixerallIds.addAll(limeIntegers)
+              mixerallIds.addAll(orangeIntegers)*/
 
             val parentChainMixer: List<MixersTable> =
                 Constants.getParentMixerChain(requireContext(), mixerallIds)
@@ -388,7 +404,7 @@ class CraftFragment : Fragment() {
 
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
-        }else{
+        } else {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }
 

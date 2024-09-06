@@ -28,7 +28,7 @@
                     android:layout_centerVertical="true"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0.02"
-                    android:text="Choose your Device"
+                    android:text="Choose your Devices"
                     android:textColor="@color/white"
                     android:textSize="20dp" />
 

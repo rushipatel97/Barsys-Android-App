@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.Manifest
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
@@ -23,6 +24,7 @@ import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -32,12 +34,14 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
+import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.GarnishTable
 import com.app.barsys.database.GarnishTable.getAllGarnish
@@ -682,7 +686,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-    fun openDialog() {
+    private fun openDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -740,6 +744,94 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 updateViewPagerForMyBar()
             }
         }
+    }
+
+    fun clickOnBluetooth() {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            openDeviceConnectedDialog()
+        } else {
+            val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+            if (!bluetoothAdapter.isEnabled) {
+                openBluetoothOnPermissionDialog()
+            } else {
+                openDialog()
+            }
+        }
+
+
+    }
+
+    private fun openBluetoothOnPermissionDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_bluetooth_permission)
+
+        val enableTv = dialog.findViewById<TextView>(R.id.enableTv)
+
+        enableTv.setOnClickListener {
+            dialog.dismiss()
+            BaseActivity.activity = this
+            val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (ActivityCompat.checkSelfPermission(
+                        BaseActivity.activity!!, Manifest.permission.BLUETOOTH_CONNECT
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    ActivityCompat.requestPermissions(
+                        BaseActivity.activity!!, BLUETOOTH_PERMISSIONS_S1, 24
+                    )
+                    return@setOnClickListener
+                }
+            }
+            startActivityForResult(enableBtIntent, 1)
+        }
+
+        dialog.show()
+    }
+
+    private val BLUETOOTH_PERMISSIONS_S1 = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
+    } else {
+        arrayOf()
+    }
+
+    private fun openDeviceConnectedDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_device_connected)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val deviceImg = dialog.findViewById<ImageView>(R.id.deviceImg)
+        val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
+        val deviceName = dialog.findViewById<TextView>(R.id.deviceName)
+        val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+        disconnectTv.setOnClickListener {
+            dialog.dismiss()
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                BluetoothService.mBindedService!!.disconnectble(this)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (!(this as HomeActivity).isDestroyed) {
+                        BarsysApplication.whichDeviceSelect = -1
+                        updateViewPagerForMyBar()
+                    }
+                }
+            }
+        }
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            deviceImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
+            deviceTitle.text = "Barsys360"
+        }
+
+        deviceName.text = Interchange.name
+
+        dialog.show()
     }
 
     override fun onRequestPermissionsResult(
@@ -1745,7 +1837,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
     }
-    fun updateBluetoothIcon(){
+
+    fun updateBluetoothIcon() {
         try {
             val fragment: ExploreFragment = viewPager
                 .adapter!!
@@ -1754,8 +1847,46 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
-    }
 
+        try {
+            val fragment: CraftFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 0) as CraftFragment
+            fragment.setBluetoothIcon()
+        } catch (e: Exception) {
+            Log.e("getError", ": " + e.message)
+        }
+
+        try {
+            val fragment: CreateFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 1) as CreateFragment
+            fragment.setBluetoothIcon()
+        } catch (e: Exception) {
+            Log.e("getError", ": " + e.message)
+        }
+        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+
+        if (currentFragment is StationFragment) {
+            try {
+                val fragment: StationFragment = viewPager
+                    .adapter!!
+                    .instantiateItem(viewPager, 3) as StationFragment
+                fragment.setBluetoothIcon()
+            } catch (e: Exception) {
+                Log.e("getError", ": " + e.message)
+            }
+        } else {
+            try {
+                val fragment: MyBarFragment = viewPager
+                    .adapter!!
+                    .instantiateItem(viewPager, 3) as MyBarFragment
+                fragment.setBluetoothIcon()
+            } catch (e: Exception) {
+                Log.e("getError", ": " + e.message)
+            }
+        }
+    }
 
 
     override fun onProgress(progress: Int, text: String) {
