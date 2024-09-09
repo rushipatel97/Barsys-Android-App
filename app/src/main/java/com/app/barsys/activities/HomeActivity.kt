@@ -126,6 +126,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var imageView2: ImageView
     private lateinit var imageView3: ImageView
     private lateinit var imageView4: ImageView
+    private lateinit var iconIv: ImageView
     private lateinit var imageView5: ImageView
     private lateinit var closeImg: ImageView
     private lateinit var rightArrowDevice: ImageView
@@ -137,6 +138,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var tabTextView4: TextView
     private lateinit var tabTextView5: TextView
     private lateinit var deviceInfoTv: TextView
+    private lateinit var titleTv: TextView
+    private lateinit var subTitleTv: TextView
+    private lateinit var progressTextTv: TextView
     private lateinit var stationFlushTv: TextView
     private lateinit var stationCleanTv: TextView
     private lateinit var systemResetTv: TextView
@@ -161,6 +165,24 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
     private lateinit var viewPagerFragmentAdapter: ViewPagerAdapter
+    private var currentIndex = 0
+    private val icons = listOf(
+        R.drawable.home_img,
+        R.drawable.create_img,
+        R.drawable.barsys_icon_explore,
+        R.drawable.my_bar_img,
+        R.drawable.search_icon
+    )
+    private val titleList = listOf("Craft", "Create", "Explore", "My Bar", "Search Recipes")
+    private val subTitleList = listOf(
+        "Get inspired! Based on what’s in your bar, discover thousands of cocktails you can create right now.",
+        "Unleash your creativity! Design your own unique cocktails or edit existing ones. Save them for later or craft them instantly.",
+        "Discover something new! Explore fresh cocktails, themed mixlists, and exclusive content from brands and mixologists.",
+        "Your personal bar! List all your ingredients here, from liquors to mixers, and let the app suggest what you can craft.",
+        "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
+    )
+    private lateinit var handler: Handler
+    private lateinit var runnable: Runnable
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -188,6 +210,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     progressLayout.visibility = View.VISIBLE
                     bottomView.visibility = View.GONE
                 }
+                startTimer()
 
                 getExploreVideos(this, GetExploreVideos)
                 getBlogs(this, GetBlogs)
@@ -312,6 +335,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         bottomView = findViewById(R.id.bottomView)
         progressLayout = findViewById(R.id.progressLayout)
         progressBar = findViewById(R.id.progressBar)
+        iconIv = findViewById(R.id.iconIv)
+        titleTv = findViewById(R.id.titleTv)
+        subTitleTv = findViewById(R.id.subTitleTv)
+        progressTextTv = findViewById(R.id.progressTextTv)
 
         homeView.setOnClickListener {
             setTab(1)
@@ -733,6 +760,34 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         dialog.show()
     }
+
+    private fun startTimer() {
+        handler = Handler(Looper.getMainLooper())
+        runnable = object : Runnable {
+            override fun run() {
+                // Set the icon and text
+
+                iconIv.setImageResource(icons[currentIndex])
+                titleTv.text = titleList[currentIndex]
+                subTitleTv.text = subTitleList[currentIndex]
+
+                // Move to the next index and loop back to the start if necessary
+                currentIndex = (currentIndex + 1) % icons.size
+
+                // Repeat this runnable every 5 seconds
+                handler.postDelayed(this, 5000)
+            }
+        }
+        handler.post(runnable) // Start the cycle
+    }
+
+    private fun stopTimer() {
+        if (handler != null && runnable != null) {
+            handler.removeCallbacks(runnable) // Stop the cycle
+        }
+
+    }
+
 
     override fun onResume() {
         super.onResume()
@@ -1507,6 +1562,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         Handler(Looper.getMainLooper()).post {
             progressBar.progress = progress
         }
+        setTextBasedOnProgress(progress)
+
         if (isFromOpen && apiCount == versionCount) {
             isFromOpen = false
             if (!isDestroyed) {
@@ -1521,6 +1578,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                  }, 100)*/
                 progressLayout.visibility = View.GONE
                 bottomView.visibility = View.VISIBLE
+                stopTimer()
 
                 val intent = Intent(this, BarsysGuideActivity::class.java)
                 startActivity(intent)
@@ -1529,6 +1587,20 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     myProgressDialog!!.dismiss()
                 }
             }
+        }
+    }
+
+    private fun setTextBasedOnProgress(progress: Int) {
+        progressTextTv.text = when (progress) {
+            in 0..9 -> "Gathering cocktail information…Please wait"
+            in 10..19 -> "Mixing up the magic…Please wait"
+            in 20..29 -> "Preparing your perfect pour…Please wait"
+            in 30..39 -> "Shaking things up…Please wait"
+            in 40..49 -> "Adding the final touches…Please wait"
+            in 50..59 -> "Sourcing the finest ingredients…Please wait"
+            in 60..69 -> "Almost ready to serve…Please wait"
+            in 70..84 -> "Finalizing your experience…Please wait"
+            else -> "Just a few more drops…Please wait"
         }
     }
 

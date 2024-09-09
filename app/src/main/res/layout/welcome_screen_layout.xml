@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/black"
@@ -63,6 +64,54 @@
                         android:text="One stop for Cocktails, created and curated just for You! "
                         android:textColor="@color/text_color_white"
                         android:textSize="20sp" />
+
+                    <RelativeLayout
+                        android:id="@+id/infoLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="150dp"
+                        android:layout_below="@+id/textView2"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginEnd="20dp"
+                        android:background="@drawable/load_box_bg"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:id="@+id/iconIv"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="15dp"
+                            android:src="@drawable/home_img"
+                            app:tint="@color/like_color" />
+
+                        <TextView
+                            android:id="@+id/titleTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/iconIv"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/sf_pro_display_regular"
+                            android:text="Craft"
+                            android:textColor="@color/like_color"
+                            android:textSize="14dp" />
+
+                        <TextView
+                            android:id="@+id/subTitleTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/titleTv"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginStart="15dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginEnd="15dp"
+                            android:fontFamily="@font/sf_pro_display_regular"
+                            android:gravity="center"
+                            android:text="Get inspired! Based on what’s in your bar, discover thousands of cocktails you can create right now."
+                            android:textColor="@color/white"
+                            android:textSize="14dp" />
+                    </RelativeLayout>
 
 
                 </RelativeLayout>

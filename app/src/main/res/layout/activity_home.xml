@@ -10,7 +10,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/barsys_coaster_main_bg">
+        android:background="@drawable/load_screen_bg">
 
         <RelativeLayout
             android:id="@+id/progressLayout"
@@ -20,20 +20,68 @@
 
             <ImageView
                 android:id="@+id/imageView"
-                android:layout_width="132dp"
-                android:layout_height="146dp"
+                android:layout_width="80dp"
+                android:layout_height="88dp"
+                android:layout_above="@+id/infoLayout"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="75dp"
+                android:layout_marginBottom="30dp"
                 android:src="@drawable/welcome_img" />
 
+            <RelativeLayout
+                android:id="@+id/infoLayout"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/load_box_bg">
+
+                <ImageView
+                    android:id="@+id/iconIv"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="15dp"
+                    android:src="@drawable/home_img"
+                    app:tint="@color/like_color" />
+
+                <TextView
+                    android:id="@+id/titleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/iconIv"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:text="Craft"
+                    android:textColor="@color/like_color"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/subTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/titleTv"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:gravity="center"
+                    android:text="Get inspired! Based on what’s in your bar, discover thousands of cocktails you can create right now."
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
+            </RelativeLayout>
+
             <TextView
+                android:id="@+id/progressTextTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_above="@+id/progressBar"
                 android:layout_marginStart="20dp"
                 android:layout_marginBottom="15dp"
                 android:fontFamily="@font/sf_pro_display_regular"
-                android:text="Loading Data"
+                android:text="Gathering cocktail information…Please wait"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
 
@@ -63,6 +111,7 @@
             android:layout_alignParentBottom="true"
             android:background="@drawable/bottom_option_bg"
             android:baselineAligned="false"
+            android:visibility="visible"
             android:weightSum="5">
 
             <include

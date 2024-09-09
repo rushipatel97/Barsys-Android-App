@@ -8,6 +8,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.View
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
@@ -36,12 +37,34 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     private lateinit var migrateAccountTv: TextView
     private lateinit var downloadingTv: TextView
     private lateinit var nextTv: TextView
+    private lateinit var titleTv: TextView
+    private lateinit var subTitleTv: TextView
+    private lateinit var iconIv: ImageView
     private lateinit var migrationOptionLayout: LinearLayout
     private lateinit var migrationOptionMainLayout: RelativeLayout
+    private lateinit var infoLayout: RelativeLayout
     private var apiCount = 0
     private var versionCount = 0
     var contentType = ""
     var contentId = ""
+    private var currentIndex = 0
+    private val icons = listOf(
+        R.drawable.home_img,
+        R.drawable.create_img,
+        R.drawable.barsys_icon_explore,
+        R.drawable.my_bar_img,
+        R.drawable.search_icon
+    )
+    private val titleList = listOf("Craft", "Create", "Explore", "My Bar", "Search Recipes")
+    private val subTitleList = listOf(
+        "Get inspired! Based on what’s in your bar, discover thousands of cocktails you can create right now.",
+        "Unleash your creativity! Design your own unique cocktails or edit existing ones. Save them for later or craft them instantly.",
+        "Discover something new! Explore fresh cocktails, themed mixlists, and exclusive content from brands and mixologists.",
+        "Your personal bar! List all your ingredients here, from liquors to mixers, and let the app suggest what you can craft.",
+        "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
+    )
+    private lateinit var handlerForInfo: Handler
+    private lateinit var runnableForInfo: Runnable
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.welcome_screen_layout)
@@ -59,6 +82,9 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         if (getPrefString(authToken) != "" && codeVerified) {
             if (checkAllDataUpdated()) {
                 versionCount = 3
+                downloadingTv.text = "Gathering cocktail information…Please wait"
+                infoLayout.visibility = View.VISIBLE
+                startTimer()
 
                 getExploreVideos(this, Constants.GetExploreVideos)
                 getBlogs(this, Constants.GetBlogs)
@@ -77,8 +103,12 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         migrateAccountTv = findViewById(R.id.migrateAccountTv)
         migrationOptionLayout = findViewById(R.id.migrationOptionLayout)
         nextTv = findViewById(R.id.nextButtonTv)
+        titleTv = findViewById(R.id.titleTv)
+        subTitleTv = findViewById(R.id.subTitleTv)
         downloadingTv = findViewById(R.id.downloadingTv)
         migrationOptionMainLayout = findViewById(R.id.migrationOptionMainLayout)
+        infoLayout = findViewById(R.id.infoLayout)
+        iconIv = findViewById(R.id.iconIv)
 
         val data: Uri? = intent?.data
 
@@ -94,6 +124,33 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         }
         Log.e("deeplinkValue", "contentId: " + contentId)
         Log.e("deeplinkValue", "contentType: " + contentType)
+    }
+
+    private fun startTimer() {
+        handlerForInfo = Handler(Looper.getMainLooper())
+        runnableForInfo = object : Runnable {
+            override fun run() {
+                // Set the icon and text
+
+                iconIv.setImageResource(icons[currentIndex])
+                titleTv.text = titleList[currentIndex]
+                subTitleTv.text = subTitleList[currentIndex]
+
+                // Move to the next index and loop back to the start if necessary
+                currentIndex = (currentIndex + 1) % icons.size
+
+                // Repeat this runnable every 5 seconds
+                handlerForInfo.postDelayed(this, 5000)
+            }
+        }
+        handlerForInfo.post(runnableForInfo) // Start the cycle
+    }
+
+    private fun stopTimer() {
+        if (handlerForInfo != null && runnableForInfo != null) {
+            handlerForInfo.removeCallbacks(runnableForInfo) // Stop the cycle
+        }
+
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -218,12 +275,30 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         Handler(Looper.getMainLooper()).post {
             progressBar.progress = progress
         }
+        setTextBasedOnProgress(progress)
+
         if (apiCount == versionCount) {
+            stopTimer()
+
             val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
             intent.putExtra("contentType", contentType)
             intent.putExtra("contentId", contentId)
             startActivity(intent)
             finish()
+        }
+    }
+
+    private fun setTextBasedOnProgress(progress: Int) {
+        downloadingTv.text = when (progress) {
+            in 0..9 -> "Gathering cocktail information…Please wait"
+            in 10..19 -> "Mixing up the magic…Please wait"
+            in 20..29 -> "Preparing your perfect pour…Please wait"
+            in 30..39 -> "Shaking things up…Please wait"
+            in 40..49 -> "Adding the final touches…Please wait"
+            in 50..59 -> "Sourcing the finest ingredients…Please wait"
+            in 60..69 -> "Almost ready to serve…Please wait"
+            in 70..84 -> "Finalizing your experience…Please wait"
+            else -> "Just a few more drops…Please wait"
         }
     }
 }
