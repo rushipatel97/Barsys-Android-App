@@ -27,6 +27,9 @@ import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
 import com.google.gson.JsonElement
+import java.util.concurrent.Executors
+import java.util.concurrent.ScheduledExecutorService
+import java.util.concurrent.TimeUnit
 
 class WelcomeActivity : BaseActivity(), ResponseInterface {
 
@@ -49,22 +52,22 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     var contentId = ""
     private var currentIndex = 0
     private val icons = listOf(
+        R.drawable.my_bar_img,
         R.drawable.home_img,
         R.drawable.create_img,
         R.drawable.barsys_icon_explore,
-        R.drawable.my_bar_img,
         R.drawable.search_icon
     )
-    private val titleList = listOf("Craft", "Create", "Explore", "My Bar", "Search Recipes")
+    private val titleList = listOf("My Bar", "Craft", "Create", "Explore", "Search Recipes")
     private val subTitleList = listOf(
+        "Your personal bar! List all your ingredients here, from liquors to mixers, and let the app suggest what you can craft.",
         "Get inspired! Based on what’s in your bar, discover thousands of cocktails you can create right now.",
         "Unleash your creativity! Design your own unique cocktails or edit existing ones. Save them for later or craft them instantly.",
         "Discover something new! Explore fresh cocktails, themed mixlists, and exclusive content from brands and mixologists.",
-        "Your personal bar! List all your ingredients here, from liquors to mixers, and let the app suggest what you can craft.",
         "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
     )
-    private lateinit var handlerForInfo: Handler
-    private lateinit var runnableForInfo: Runnable
+
+    private var scheduledExecutor: ScheduledExecutorService? = null
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.welcome_screen_layout)
@@ -127,28 +130,24 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun startTimer() {
-        handlerForInfo = Handler(Looper.getMainLooper())
-        runnableForInfo = object : Runnable {
-            override fun run() {
-                // Set the icon and text
-
+        scheduledExecutor = Executors.newSingleThreadScheduledExecutor()
+        scheduledExecutor?.scheduleAtFixedRate({
+            // Run this on the background thread and update UI on the main thread
+            runOnUiThread {
+                // Update the UI
                 iconIv.setImageResource(icons[currentIndex])
                 titleTv.text = titleList[currentIndex]
                 subTitleTv.text = subTitleList[currentIndex]
 
                 // Move to the next index and loop back to the start if necessary
                 currentIndex = (currentIndex + 1) % icons.size
-
-                // Repeat this runnable every 5 seconds
-                handlerForInfo.postDelayed(this, 5000)
             }
-        }
-        handlerForInfo.post(runnableForInfo) // Start the cycle
+        }, 0, 5, TimeUnit.SECONDS)
     }
 
     private fun stopTimer() {
-        if (handlerForInfo != null && runnableForInfo != null) {
-            handlerForInfo.removeCallbacks(runnableForInfo) // Stop the cycle
+        if (scheduledExecutor != null) {
+            scheduledExecutor?.shutdownNow()
         }
 
     }
@@ -290,15 +289,15 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
     private fun setTextBasedOnProgress(progress: Int) {
         downloadingTv.text = when (progress) {
-            in 0..9 -> "Gathering cocktail information…Please wait"
-            in 10..19 -> "Mixing up the magic…Please wait"
-            in 20..29 -> "Preparing your perfect pour…Please wait"
-            in 30..39 -> "Shaking things up…Please wait"
-            in 40..49 -> "Adding the final touches…Please wait"
-            in 50..59 -> "Sourcing the finest ingredients…Please wait"
-            in 60..69 -> "Almost ready to serve…Please wait"
-            in 70..84 -> "Finalizing your experience…Please wait"
-            else -> "Just a few more drops…Please wait"
+            in 0..9 -> "Gathering cocktail information…"
+            in 10..19 -> "Mixing up the magic…"
+            in 20..29 -> "Preparing your perfect pour…"
+            in 30..39 -> "Shaking things up…"
+            in 40..49 -> "Adding the final touches…"
+            in 50..59 -> "Sourcing the finest ingredients…"
+            in 60..69 -> "Almost ready to serve…"
+            in 70..84 -> "Finalizing your experience…"
+            else -> "Just a few more drops…"
         }
     }
 }
