@@ -132,4 +132,6 @@ dependencies {
     // Message Center
     implementation("com.urbanairship.android:urbanairship-message-center:$airshipVersion")
 
+    implementation ("com.github.Dimezis:BlurView:version-2.0.5")
+
 }

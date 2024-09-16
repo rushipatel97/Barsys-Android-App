@@ -19,6 +19,7 @@ import androidx.core.app.NotificationCompat
 import com.app.barsys.BuildConfig
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity.Companion.activity
@@ -72,6 +73,8 @@ class BluetoothService : Service() {
 
             if (activity is HomeActivity) {
                 (activity as HomeActivity).openDialog2(HashMap())
+            } else if (activity is RecipeActivity) {
+                (activity as RecipeActivity).openDialog2(HashMap())
             }
 
             if (bleManager != null) {

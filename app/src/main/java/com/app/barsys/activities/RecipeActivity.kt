@@ -1,25 +1,37 @@
 package com.app.barsys.activities
 
 import android.app.Activity
+import android.app.Dialog
+import android.bluetooth.BluetoothAdapter
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
+import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
+import android.view.ViewOutlineProvider
+import android.view.Window
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.bluetooth.AvailableMachineAdapter
+import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -47,6 +59,8 @@ import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
+import eightbitlab.com.blurview.BlurView
+import eightbitlab.com.blurview.RenderScriptBlur
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
@@ -70,6 +84,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
+    var searchableDeviceDialog: Dialog? = null
+    private var countDownTimer: CountDownTimer? = null
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -480,7 +496,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 }
 
             } else {
-                showToast(resources.getString(R.string.str_device_not_connected))
+                //showToast(resources.getString(R.string.str_device_not_connected))
+                openDeviceConnectPopup()
             }
         }
 
@@ -526,6 +543,231 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
         }
+    }
+
+    fun dismissSearchDialog() {
+        if (searchableDeviceDialog != null && searchableDeviceDialog!!.isShowing) {
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+                BarsysApplication.isSearchDialogCancel = true
+            }
+            searchableDeviceDialog!!.dismiss()
+        }
+    }
+
+    private fun openDeviceConnectPopup() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_device_connection_ask)
+
+        val connectTv = dialog.findViewById<TextView>(R.id.connectTv)
+        val blurView = dialog.findViewById<BlurView>(R.id.blurView)
+
+        connectTv.setOnClickListener {
+            dialog.dismiss()
+            openDialog()
+        }
+        val radius = 20f
+
+        val decorView = getWindow().getDecorView();
+        // ViewGroup you want to start blur from. Choose root as close to BlurView in hierarchy as possible.
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.setOutlineProvider(ViewOutlineProvider.BACKGROUND)
+        blurView.setClipToOutline(true)
+        blurView.setBlurRadius(20f)
+
+        dialog.show()
+    }
+
+    fun openDialog2(hashMap2: HashMap<String, BLEdevice>) {
+        if (searchableDeviceDialog == null || !searchableDeviceDialog!!.isShowing) {
+            //searchableDeviceDialog!!.dismiss()
+            searchableDeviceDialog = Dialog(this, R.style.CustomDialogStyle)
+            searchableDeviceDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            searchableDeviceDialog!!.setCancelable(false)
+            searchableDeviceDialog!!.setContentView(R.layout.dialog_device_listing)
+            searchableDeviceDialog!!.show()
+        }
+        val closeImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.closeImageView)
+        val backImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.backImageView)
+        val deviceDemoImg = searchableDeviceDialog!!.findViewById<ImageView>(R.id.deviceDemoImg)
+        val recyclerView = searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
+        val lookingDeviceTv = searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
+        val deviceTypeName = searchableDeviceDialog!!.findViewById<TextView>(R.id.deviceTypeName)
+        val blurView = searchableDeviceDialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView;
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            deviceTypeName.text = "Barsys 360"
+            deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_img))
+        }
+
+        if (hashMap2.isEmpty()) {
+            lookingDeviceTv.visibility = View.VISIBLE
+            recyclerView.visibility = View.GONE
+            backImageView.visibility = View.VISIBLE
+        } else {
+            lookingDeviceTv.visibility = View.GONE
+            recyclerView.visibility = View.VISIBLE
+            backImageView.visibility = View.VISIBLE
+
+            val list: java.util.ArrayList<BLEdevice> = java.util.ArrayList<BLEdevice>()
+            for (key in hashMap2.keys) {
+                list.add(hashMap2[key]!!)
+            }
+            val adapter = AvailableMachineAdapter(list, mBindedService, activity, null)
+            adapter.dialog = searchableDeviceDialog
+            recyclerView.layoutManager = LinearLayoutManager(this)
+            recyclerView.adapter = adapter
+
+            if (countDownTimer == null) {
+                startCountdown()
+            }
+
+        }
+
+        searchableDeviceDialog!!.setOnDismissListener {
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+                countDownTimer = null
+                BarsysApplication.isSearchDialogCancel = true
+            }
+        }
+        backImageView.setOnClickListener {
+            BarsysApplication.isSearchDialogCancel = true
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+                countDownTimer = null
+            }
+            searchableDeviceDialog!!.dismiss()
+            openDialog()
+        }
+
+        closeImageView.setOnClickListener {
+            BarsysApplication.isSearchDialogCancel = true
+            if (countDownTimer != null) {
+                countDownTimer!!.cancel()
+            }
+            searchableDeviceDialog!!.dismiss()
+        }
+
+
+    }
+
+    private fun startCountdown() {
+        if (countDownTimer != null) {
+            countDownTimer!!.cancel()
+        }
+        countDownTimer = object : CountDownTimer(60000, 5000) {
+
+            override fun onTick(millisUntilFinished: Long) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    countDownTimer!!.cancel()
+                } else {
+                    if (mBindedService != null) {
+                        if (!BarsysApplication.isSearchWorking) {
+                            Log.e("bluetoothCheck", "onTick: ")
+                            val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+                            mBindedService!!.scanLeDeviceNew(
+                                true,
+                                bluetoothAdapter,
+                                activity,
+                                100
+                            )
+                        }
+                    }
+                }
+            }
+
+            override fun onFinish() {
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    countDownTimer!!.cancel()
+                    countDownTimer = null
+                } else {
+                    startCountdown()
+                }
+            }
+        }.start()
+    }
+
+    private fun openDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_choose_device)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val barsysCoasterLayout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
+        val barsys360Layout = dialog.findViewById<LinearLayout>(R.id.barsys360Layout)
+        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView;
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        barsysCoasterLayout.setOnClickListener {
+            dialog.dismiss()
+
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            setOnResume()
+            bluetoothClick()
+            BarsysApplication.isSearchDialogCancel = false;
+            BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_COSTER
+            //openDialog2(HashMap())
+        }
+        barsys360Layout.setOnClickListener {
+            dialog.dismiss()
+
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
+
+            setOnResume()
+            bluetoothClick()
+            BarsysApplication.isSearchDialogCancel = false;
+
+            //openDialog2(HashMap())
+        }
+
+        dialog.show()
+    }
+
+    fun saveDeviceName360(machineName: String) {
+        Config.setPrefString(Constants.deviceName360, machineName)
+        // Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
     }
 
     private fun checkParentChildLogic() {
@@ -670,6 +912,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                                 ingredient =
                                     AppDatabase.getDatabase(this)?.ingredientsDao()
                                         ?.getIngredientById(ingredient.parent_ingredient_id)
+                            } else {
+                                break@outer
                             }
                         }
                     }
@@ -1022,5 +1266,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         super.onDestroy()
         // Unregister the BroadcastReceiver
         unregisterReceiver(customRecipeBroadcastReceiver)
+        if (countDownTimer != null) {
+            countDownTimer!!.cancel()
+        }
     }
 }

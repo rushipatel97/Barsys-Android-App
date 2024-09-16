@@ -9,10 +9,15 @@
         android:layout_height="match_parent"
         app:cardCornerRadius="25dp">
 
+        <eightbitlab.com.blurview.BlurView
+            android:id="@+id/blurView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/device_dialog_bg">
+            android:background="@color/device_box_bg">
 
             <RelativeLayout
                 android:id="@+id/titleLayout"
@@ -102,10 +107,10 @@
                 android:layout_marginTop="45dp"
                 android:fontFamily="@font/sf_pro_display_medium"
                 android:gravity="center"
-                android:visibility="gone"
                 android:text="Looking for nearby devices."
                 android:textColor="@color/white"
-                android:textSize="15dp" />
+                android:textSize="15dp"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"

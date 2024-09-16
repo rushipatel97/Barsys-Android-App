@@ -19,7 +19,7 @@ class NotificationAutopilot : Autopilot() {
             .setDevelopmentAppSecret(context.resources.getString(R.string.airship_secret_staging_key))
             .setAppSecret(context.resources.getString(R.string.airship_secret_staging_key))
             .setChannelCaptureEnabled(true)
-            .applyDefaultProperties(context)
+           // .applyDefaultProperties(context)
 
         // Set site. Either SITE_US or SITE_EU
         builder.setSite(AirshipConfigOptions.SITE_US)

@@ -17,6 +17,8 @@ import android.os.Looper
 import android.provider.Settings
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -116,6 +118,12 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
+import eightbitlab.com.blurview.BlurView
+import eightbitlab.com.blurview.RenderScriptBlur
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -430,6 +438,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val FAQTv = findViewById<TextView>(R.id.FAQTv)
         val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)
         val terms_service_tv = findViewById<TextView>(R.id.terms_service_tv)
+        val about_us_Tv = findViewById<TextView>(R.id.about_us_Tv)
+
 
         drawerLayout.addDrawerListener(this)
 
@@ -478,7 +488,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/privacy-policy.html")
+            intent.putExtra("url", "https://barsys.com/privacy-policy")
             intent.putExtra("terms", "Privacy Policy")
             startActivity(intent)
         }
@@ -488,8 +498,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/terms-of-service.html")
+            intent.putExtra("url", "https://barsys.com/terms-of-service")
             intent.putExtra("terms", "Terms of Service")
+            startActivity(intent)
+        }
+
+        about_us_Tv.setOnClickListener {
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://barsys.com/our-story")
+            intent.putExtra("terms", "About Us")
             startActivity(intent)
         }
 
@@ -498,7 +518,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/faqs.html")
+            intent.putExtra("url", "https://barsys.com/faqs")
             intent.putExtra("terms", "FAQs")
             startActivity(intent)
         }
@@ -514,7 +534,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 this,
                 TermsConditionsScreen::class.java
             )
-            intent.putExtra("url", "https://thebarsys.com/contact.html")
+            intent.putExtra("url", "https://barsys.com/contact-us")
             intent.putExtra("terms", "Contact Us")
             startActivity(intent)
             /* val emailIntent = Intent(
@@ -723,6 +743,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
         val barsysCoasterLayout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
         val barsys360Layout = dialog.findViewById<LinearLayout>(R.id.barsys360Layout)
+        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView;
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
 
         closeImageView.setOnClickListener {
             dialog.dismiss()
@@ -790,6 +822,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onResume()
         if (mBindedService != null && mBindedService!!.btConnect) {
             ConnectionReceiver.bindListener(this)
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+
+                if (currentFragment is MyBarFragment) {
+                    updateViewPagerForStation()
+                }
+            }
+            updateBluetoothIcon()
+            activity = this
+            mBindedService!!.activity = this
         } else {
             if (tabTextView4.text.toString().equals("Station", true)) {
                 whichDeviceSelect = -1
@@ -859,6 +901,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
         val deviceName = dialog.findViewById<TextView>(R.id.deviceName)
         val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
+        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView;
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
 
         closeImageView.setOnClickListener {
             dialog.dismiss()
@@ -974,6 +1028,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val lookingDeviceTv = searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
         val deviceTypeName = searchableDeviceDialog!!.findViewById<TextView>(R.id.deviceTypeName)
 
+        val blurView = searchableDeviceDialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView;
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             deviceTypeName.text = "Barsys 360"
             deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_img))

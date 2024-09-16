@@ -103,7 +103,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     this,
                     TermsConditionsScreen::class.java
                 )
-                intent.putExtra("url", "https://thebarsys.com/terms-of-service.html")
+                intent.putExtra("url", "https://barsys.com/terms-of-service")
                 intent.putExtra("terms", "Terms of Service")
                 startActivity(intent)
             }
@@ -113,7 +113,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     this,
                     TermsConditionsScreen::class.java
                 )
-                intent.putExtra("url", "https://thebarsys.com/privacy-policy.html")
+                intent.putExtra("url", "https://barsys.com/privacy-policy")
                 intent.putExtra("terms", "Privacy Policy")
                 startActivity(intent)
             }

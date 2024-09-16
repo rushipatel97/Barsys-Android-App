@@ -39,6 +39,7 @@ import com.app.barsys.R;
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.PouringDrinkCompletedActivity;
+import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
 import com.app.barsys.baseclass.BaseActivity;
@@ -142,6 +143,11 @@ public class BLservice implements DataListener {
                                                 ((HomeActivity) activity).openDialog2(hashMap);
                                             }
 
+                                        } else if (activity instanceof RecipeActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((RecipeActivity) activity).openDialog2(hashMap);
+                                            }
                                         }
                                     }
                                 }
@@ -184,6 +190,8 @@ public class BLservice implements DataListener {
                                 if (!isSearchDialogCancel) {
                                     if (activity instanceof HomeActivity) {
                                         ((HomeActivity) activity).dismissSearchDialog();
+                                    } else if (activity instanceof RecipeActivity) {
+                                        ((RecipeActivity) activity).dismissSearchDialog();
                                     }
                                     dismissProgressDialog();
                                     Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();
@@ -199,6 +207,8 @@ public class BLservice implements DataListener {
                         if (!isSearchDialogCancel) {
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).dismissSearchDialog();
+                            } else if (activity instanceof RecipeActivity) {
+                                ((RecipeActivity) activity).dismissSearchDialog();
                             }
                             dismissProgressDialog();
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();
@@ -378,6 +388,8 @@ public class BLservice implements DataListener {
                                     machineName.toUpperCase().contains("basys_360".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceName360(machineName.trim());
+                                } else if (activity instanceof RecipeActivity) {
+                                    ((RecipeActivity) activity).saveDeviceName360(machineName.trim());
                                 }
                             }
 

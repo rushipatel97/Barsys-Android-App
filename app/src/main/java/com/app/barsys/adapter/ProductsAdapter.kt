@@ -40,11 +40,11 @@ class ProductsAdapter(
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, TermsConditionsScreen::class.java)
-            var url = "https://thebarsys.com/product-details.html"
+            var url = "https://barsys.com/product/barsys-20"
             if (position == 0) {
-                url = "https://thebarsys.com/barsys-360-product-details.html"
+                url = "https://barsys.com/product/barsys-360"
             } else if (position == 1) {
-                url = "https://thebarsys.com/coaster-2-0-product-details.html"
+                url = "https://barsys.com/product/coaster-20"
             }
             intent.putExtra("url", url)
             intent.putExtra("terms", bars.title)
