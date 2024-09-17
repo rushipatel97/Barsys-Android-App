@@ -118,6 +118,8 @@ interface RecipeDao {
 
     @Query("SELECT * FROM receipe where id = :id")
     fun getFromId(id: Int): RecipeModel
+    @Query("SELECT * FROM receipe where name = :name")
+    fun getFromName(name: String): RecipeModel
 
     @Delete
     fun delete(recipeModel: RecipeModel)

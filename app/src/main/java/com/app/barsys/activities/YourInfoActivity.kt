@@ -1,13 +1,16 @@
 package com.app.barsys.activities
 
+import android.app.Dialog
 import android.content.ContentValues
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.provider.MediaStore
 import android.text.InputType
 import android.view.View
+import android.view.Window
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
@@ -16,9 +19,11 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.RequiresApi
 import androidx.cardview.widget.CardView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModelUpdate
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.REQUEST_CAMERA_PERMISSION
@@ -36,6 +41,7 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
     lateinit var selectImageCardView: CardView
     lateinit var userNameTv: TextView
     lateinit var saveTv: TextView
+    lateinit var deleteTv: TextView
     lateinit var firstNameET: EditText
     lateinit var nameET: EditText
     lateinit var phoneNumberET: EditText
@@ -114,6 +120,7 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         phoneNumberET = findViewById(R.id.phoneNumberET)
         emailET = findViewById(R.id.emailET)
         saveTv = findViewById(R.id.saveTv)
+        deleteTv = findViewById(R.id.deleteTv)
 
         selectImageCardView.setOnClickListener {
             val customDialog = ImagePickerCustomDialog(this, selectImageCardView)
@@ -145,6 +152,37 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
 
 
         }
+        deleteTv.setOnClickListener {
+            openDeleteUserDialog()
+        }
+    }
+
+    private fun openDeleteUserDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_log_out)
+
+        val logOutTv = dialog.findViewById<TextView>(R.id.logOutTv)
+        val noTv = dialog.findViewById<TextView>(R.id.noTv)
+        val titleTv = dialog.findViewById<TextView>(R.id.titleTv)
+        val subTitleTv = dialog.findViewById<TextView>(R.id.subTitleTv)
+        titleTv.visibility = View.VISIBLE
+        titleTv.text = "Hey " + Config.getPrefString(Constants.userName) + "!"
+        subTitleTv.text = resources.getString(R.string.str_delete_account)
+        logOutTv.text = "Delete"
+
+
+        logOutTv.setOnClickListener {
+            dialog.dismiss()
+            deleteUser(this, "deleteUser")
+        }
+
+        noTv.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     private val singleImagePicker =
@@ -233,6 +271,16 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
             Config.setPrefString(Constants.userEmail, emailET.text.toString())
             Config.setPrefString(Constants.userName, nameET.text.toString())
             showToast(resources.getString(R.string.str_update_successfully))
+        } else if (tag.equals("deleteUser", ignoreCase = true)) {
+            BarsysApplication.whichDeviceSelect = -1
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                BluetoothService.mBindedService!!.disconnectble(this)
+            }
+
+            Handler().postDelayed(Runnable {
+                logout()
+            }, 100)
+            showToast(resources.getString(R.string.str_delete_successfully))
         }
     }
 }

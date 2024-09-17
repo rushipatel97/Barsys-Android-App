@@ -143,6 +143,8 @@
     <string name="str_enter_name">Enter Name</string>
     <string name="str_enter_email_address">Enter Email Address</string>
     <string name="str_update_successfully">Update Successfully!</string>
+    <string name="str_delete_successfully">Delete Profile Successfully!</string>
+    <string name="str_delete_account">Are you sure you want to delete your account?</string>
 
     <!--BaseActivity screen-->
     <string name="str_user_migration_are_already_completed">User migration are already completed</string>

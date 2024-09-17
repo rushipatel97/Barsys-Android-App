@@ -126,7 +126,7 @@ class VideoCarouselAdapter(
             } else if (videoUrl.type.equals("2")) {
                 //Recipe
                 val recipeModel =
-                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromId(videoUrl.fkPostId)
+                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromName(videoUrl.name!!)
                 if (recipeModel != null) {
                     val intent = Intent(mContext, RecipeActivity::class.java)
                     if (recipeModel.isCustom == 1) {
@@ -144,7 +144,7 @@ class VideoCarouselAdapter(
             } else {
                 //Recipe
                 val recipeModel =
-                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromId(videoUrl.fkPostId)
+                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromName(videoUrl.name!!)
                 if (recipeModel != null) {
                     val intent = Intent(mContext, RecipeActivity::class.java)
                     if (recipeModel.isCustom == 1) {

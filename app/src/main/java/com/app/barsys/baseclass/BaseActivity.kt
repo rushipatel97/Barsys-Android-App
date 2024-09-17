@@ -585,6 +585,13 @@ open class BaseActivity : AppCompatActivity() {
         }*/
     }
 
+    fun deleteUser(context: Context, tag: String) {
+        val accessToken = getPrefString(authToken)
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.deleteServiceCall("user/deleteuser", accessToken)
+        callService(call, tag, context)
+    }
+
 
     open fun likeUnlike(context: Context?, likeUnlikeModel: LikeUnlikeModel, tag: String?) {
         if (likeUnlikeModel.isLike == 0) {
@@ -817,7 +824,8 @@ open class BaseActivity : AppCompatActivity() {
     open fun getRecipeApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         //val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val apiService: BarsysInterfaces = ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces =
+            ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
             "recipe", accessToken!!
         )
@@ -1222,6 +1230,7 @@ open class BaseActivity : AppCompatActivity() {
         val call = apiService.allGetServiceCall("tbl/station", accessToken!!)
         callService(call, tag, context)
     }
+
     fun getStationsWithDeviceName(context: Context, tag: String) {
         val accessToken = getPrefString(authToken)
         var deviceName = ""
@@ -1649,7 +1658,7 @@ open class BaseActivity : AppCompatActivity() {
         intent.putExtra("isFromLogin", true)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         startActivity(intent)
-        finish()
+        finishAffinity()
     }
 
     open fun startUplaod() {
@@ -1865,11 +1874,11 @@ open class BaseActivity : AppCompatActivity() {
                     } else {
                         val showRationale = shouldShowRequestPermissionRationale(permission)
                         if (!showRationale) {
-                           /* Toast.makeText(
-                                activity,
-                                "Please enable Nearby devices permission from Settings",
-                                Toast.LENGTH_SHORT
-                            ).show()*/
+                            /* Toast.makeText(
+                                 activity,
+                                 "Please enable Nearby devices permission from Settings",
+                                 Toast.LENGTH_SHORT
+                             ).show()*/
                             Constants.showSettingsAlertDialogForNearBy(this, packageName)
                             return
                         }

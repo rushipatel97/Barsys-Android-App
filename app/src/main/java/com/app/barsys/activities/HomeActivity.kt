@@ -1042,7 +1042,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         blurView.setBlurRadius(20f)
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             deviceTypeName.text = "Barsys 360"
-            deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_img))
+            deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
         }
 
         if (hashMap2.isEmpty()) {

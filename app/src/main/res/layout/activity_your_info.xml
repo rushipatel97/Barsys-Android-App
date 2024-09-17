@@ -322,16 +322,31 @@
         android:id="@+id/saveTv"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:layout_alignParentBottom="true"
+        android:layout_above="@+id/deleteTv"
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
-        android:layout_marginBottom="50dp"
+        android:layout_marginBottom="15dp"
         android:background="@drawable/capsule_red_shape_fill_round_corner"
         android:fontFamily="@font/sf_pro_display_regular"
         android:gravity="center"
         android:letterSpacing="0.17"
         android:text="Save"
         android:textColor="@color/black"
+        android:textSize="16dp" />
+    <TextView
+        android:id="@+id/deleteTv"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="50dp"
+        android:background="@drawable/capsule_shape_dark_red_fill_round_corner"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:letterSpacing="0.17"
+        android:text="Delete"
+        android:textColor="@color/white"
         android:textSize="16dp" />
 
 </RelativeLayout>
