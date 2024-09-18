@@ -914,6 +914,7 @@ object Constants {
     }
 
     fun openFlutterCode(path: String, activity: Activity) {
+        // path = "/" for all, "only_360" for 360 and "only_coaster" for coaster
         val intent = FlutterActivity
             .withNewEngine()
             .initialRoute(path)
