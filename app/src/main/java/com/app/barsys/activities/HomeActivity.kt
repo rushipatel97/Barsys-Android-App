@@ -1302,18 +1302,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun updateViewPagerForStation() {
         runOnUiThread {
-            val fragmentManager = supportFragmentManager
-            val oldFragment = viewPagerFragmentAdapter.getItem(3)
-            val fragmentTransaction = fragmentManager.beginTransaction()
-            fragmentTransaction.remove(oldFragment)
-            fragmentTransaction.commitNow()
+            try {
+                val fragmentManager = supportFragmentManager
+                val oldFragment = viewPagerFragmentAdapter.getItem(3)
+                val fragmentTransaction = fragmentManager.beginTransaction()
+                fragmentTransaction.remove(oldFragment)
+                fragmentTransaction.commitNow()
 
-            viewPagerFragmentAdapter.setFragment(3, StationFragment())
-            viewPagerFragmentAdapter.notifyDataSetChanged()
+                viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()
 
-            // Set the tab and update text
-            setTab(3)
-            tabTextView4.text = "Station"
+                // Set the tab and update text
+                setTab(3)
+                tabTextView4.text = "Station"
+            } catch (e: Exception) {
+                Log.e("catchError", ": " + e.message)
+            }
+
         }
 
     }
@@ -1339,7 +1344,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setTab(3)
                 tabTextView4.text = "My Bar"
             } catch (e: Exception) {
-
+                Log.e("catchError", ": " + e.message)
             }
 
         }
@@ -2002,24 +2007,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
 
-        if (currentFragment is StationFragment) {
-            try {
-                val fragment: StationFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 3) as StationFragment
-                fragment.setBluetoothIcon()
-            } catch (e: Exception) {
-                Log.e("getError", ": " + e.message)
-            }
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            (currentFragment as StationFragment).setBluetoothIcon()
         } else {
-            try {
-                val fragment: MyBarFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 3) as MyBarFragment
-                fragment.setBluetoothIcon()
-            } catch (e: Exception) {
-                Log.e("getError", ": " + e.message)
-            }
+            (currentFragment as MyBarFragment).setBluetoothIcon()
         }
     }
 

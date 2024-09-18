@@ -19,4 +19,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "BarsysNewDesign"
 include(":app")
- 
+include(":circularprogressbar")

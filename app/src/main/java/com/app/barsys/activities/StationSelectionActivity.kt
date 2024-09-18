@@ -9,7 +9,8 @@ import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
-import com.shunan.circularprogressbar.CircularProgressBar
+import com.example.circularprogressbar.CircularProgressBar
+
 
 class StationSelectionActivity : BaseActivity() {
     private lateinit var backImg: ImageView
