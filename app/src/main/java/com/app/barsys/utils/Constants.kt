@@ -26,6 +26,7 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
+import io.flutter.embedding.android.FlutterActivity
 import java.io.IOException
 import java.text.Normalizer
 import java.util.TimeZone
@@ -397,6 +398,7 @@ object Constants {
 
         builder.show()
     }
+
     fun showSettingsAlertDialogForNearBy(context: Context, packageName: String) {
         val builder = AlertDialog.Builder(context, R.style.CustomAlertDialogStyle)
         builder.setTitle("Permission Required")
@@ -909,6 +911,14 @@ object Constants {
                 }
             }
         }
+    }
+
+    fun openFlutterCode(path: String, activity: Activity) {
+        val intent = FlutterActivity
+            .withNewEngine()
+            .initialRoute(path)
+            .build(activity)
+        activity.startActivity(intent)
     }
 
 

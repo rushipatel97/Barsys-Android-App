@@ -120,6 +120,7 @@ import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import io.flutter.embedding.android.FlutterActivity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -525,7 +526,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         barsysGuidTv.setOnClickListener { v: View? ->
             drawerLayout.closeDrawer(GravityCompat.END)
-            val intent = Intent(this, BarsysGuideActivity::class.java)
+            /*val intent = Intent(this, BarsysGuideActivity::class.java)
+            startActivity(intent)*/
+            val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
             startActivity(intent)
         }
 
@@ -1648,7 +1651,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 bottomView.visibility = View.VISIBLE
                 stopTimer()
 
-                val intent = Intent(this, BarsysGuideActivity::class.java)
+                /*val intent = Intent(this, BarsysGuideActivity::class.java)
+                startActivity(intent)*/
+                val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
                 startActivity(intent)
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {

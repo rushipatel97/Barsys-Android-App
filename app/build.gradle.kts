@@ -135,4 +135,6 @@ dependencies {
 
     implementation ("com.github.Dimezis:BlurView:version-2.0.5")
 
+    debugImplementation("com.barsys.device_setup:flutter_debug:1.0")
+    releaseImplementation("com.barsys.device_setup:flutter_release:1.0")
 }
