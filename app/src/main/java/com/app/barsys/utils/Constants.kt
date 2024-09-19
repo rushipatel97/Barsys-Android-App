@@ -15,6 +15,7 @@ import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -27,6 +28,9 @@ import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
 import java.io.IOException
 import java.text.Normalizer
 import java.util.TimeZone
@@ -211,6 +215,8 @@ object Constants {
     const val GetDrinkDetail = "getDrinkDetail"
     const val GetPreferenceQuestion = "getPreferenceQuestion"
     const val AddPreferenceQuestion = "addPreferenceQuestion"
+    const val isCoasterOnBoardOpen = "isCoasterOnBoardOpen"
+    const val is360OnBoardOpen = "is360OnBoardOpen"
     const val MoreOptionRequestCode = 555
     const val IS_BARSYS_COSTER = 0
     const val IS_BARSYS_360 = 1
@@ -913,11 +919,9 @@ object Constants {
         }
     }
 
-    fun openFlutterCode(path: String, activity: Activity) {
-        // path = "/" for all, "only_360" for 360 and "only_coaster" for coaster
+    fun openFlutterCode(path: String, activity: HomeActivity) {
         val intent = FlutterActivity
-            .withNewEngine()
-            .initialRoute(path)
+            .withCachedEngine("my_engine_id")
             .build(activity)
         activity.startActivity(intent)
     }

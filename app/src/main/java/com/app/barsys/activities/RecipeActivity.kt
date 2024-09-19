@@ -562,11 +562,28 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         dialog.setContentView(R.layout.dialog_device_connection_ask)
 
         val connectTv = dialog.findViewById<TextView>(R.id.connectTv)
+        val buyProductTv = dialog.findViewById<TextView>(R.id.buyProductTv)
+        val okTv = dialog.findViewById<TextView>(R.id.okTv)
         val blurView = dialog.findViewById<BlurView>(R.id.blurView)
 
         connectTv.setOnClickListener {
             dialog.dismiss()
             openDialog()
+        }
+
+        okTv.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        buyProductTv.setOnClickListener {
+            dialog.dismiss()
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://barsys.com/collections")
+            intent.putExtra("terms", "Products")
+            startActivity(intent)
         }
         val radius = 20f
 

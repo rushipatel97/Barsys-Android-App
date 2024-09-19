@@ -110,6 +110,7 @@ import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.Constants.convertIfAlphabetical
+import com.app.barsys.utils.Constants.openFlutterCode
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
 import com.bumptech.glide.Glide
@@ -121,10 +122,10 @@ import com.urbanairship.UAirship
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 import io.flutter.embedding.android.FlutterActivity
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -193,7 +194,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
     )
     private var scheduledExecutor: ScheduledExecutorService? = null
-
+    private lateinit var channel: MethodChannel
+    private lateinit var flutterEngine: FlutterEngine
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
@@ -386,6 +388,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView3.text = "Explore"
         tabTextView4.text = "MyBar"
         tabTextView5.text = "Search"
+    }
+
+    private fun completion() {
+        if (whichDeviceSelect == Constants.IS_BARSYS_COSTER || whichDeviceSelect == Constants.IS_BARSYS_360) {
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            setOnResume()
+            bluetoothClick()
+            isSearchDialogCancel = false;
+        }
 
     }
 
@@ -765,6 +780,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
+            var isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+
+            if (!isCoasterOnBoardOpen1) {
+                flutterEngine = FlutterEngine(this)
+                flutterEngine.navigationChannel.setInitialRoute("only_coaster")
+                callBackFromFlutterCode()
+
+                whichDeviceSelect = Constants.IS_BARSYS_COSTER
+                Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
+                openFlutterCode("only_coaster", this)
+                return@setOnClickListener
+            }
 
             activity = this
 
@@ -779,6 +806,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
+            var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+
+            if (!is360OnBoardOpen1) {
+                flutterEngine = FlutterEngine(this)
+                flutterEngine.navigationChannel.setInitialRoute("only_360")
+                callBackFromFlutterCode()
+
+                whichDeviceSelect = Constants.IS_BARSYS_360
+                Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
+                openFlutterCode("only_360", this)
+                return@setOnClickListener
+            }
 
             activity = this
 
@@ -795,6 +834,28 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         dialog.show()
+    }
+
+    private fun callBackFromFlutterCode() {
+        flutterEngine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint.createDefault()
+        )
+        FlutterEngineCache.getInstance().put("my_engine_id", flutterEngine)
+
+        channel =
+            MethodChannel(
+                flutterEngine.dartExecutor.binaryMessenger,
+                "com.barsysapp/deviceSetup"
+            )
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "skipPressed", "finishPressed" -> {
+                    completion()
+                }
+
+                else -> result.notImplemented()
+            }
+        }
     }
 
     private fun startTimer() {
