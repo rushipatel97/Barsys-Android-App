@@ -163,7 +163,6 @@ class StationFragment : Fragment() {
             isFromUpdateOrInsert = false
         }
 
-
     }
     fun setBluetoothIcon() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {

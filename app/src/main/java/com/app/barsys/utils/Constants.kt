@@ -919,7 +919,7 @@ object Constants {
         }
     }
 
-    fun openFlutterCode(path: String, activity: HomeActivity) {
+    fun openFlutterCode(path: String, activity: Activity) {
         val intent = FlutterActivity
             .withCachedEngine("my_engine_id")
             .build(activity)

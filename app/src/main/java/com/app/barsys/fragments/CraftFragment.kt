@@ -408,7 +408,7 @@ class CraftFragment : Fragment() {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }
 
-
+        setBluetoothIcon()
     }
 
     private fun areIngredientIdsMatching(

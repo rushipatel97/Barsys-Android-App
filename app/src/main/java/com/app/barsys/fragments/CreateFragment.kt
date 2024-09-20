@@ -388,6 +388,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 liqourButtonTv.performClick()
             }
         }
+        setBluetoothIcon()
 
 
     }

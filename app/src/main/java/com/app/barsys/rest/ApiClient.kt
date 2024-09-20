@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit
 object ApiClient {
     // private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
     private const val BASE_URL = "https://api.barsys.ai/api/"
+    //private const val BASE_URL = "https://api-ng.barsys.com/api/"
 
     //private const val BASE_URL = "https://api.barsys.com/api/"
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"

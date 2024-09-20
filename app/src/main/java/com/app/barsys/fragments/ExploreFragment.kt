@@ -220,6 +220,7 @@ class ExploreFragment : Fragment() {
         isPlayingVideo1 = true
     }
 
+
     fun setBluetoothIcon() {
         if (mBindedService != null && mBindedService!!.btConnect) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
@@ -441,6 +442,7 @@ class ExploreFragment : Fragment() {
         } else {
             playAgainVideo()
         }
+        setBluetoothIcon()
 
     }
 
