@@ -26,6 +26,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.openUrlInBrowser
 import com.google.gson.JsonElement
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
@@ -202,13 +203,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             startActivity(intent)
         }
         migrateAccountTv.setOnClickListener {
-            val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
-            )
-            intent.putExtra("url", "https://smart.link/8yxm4ltsvnxbg")
-            intent.putExtra("terms", "Migrate my account")
-            startActivity(intent)
+            openUrlInBrowser("https://migration.thebarsys.com/Login.html",this)
         }
         createNewAccountTv.setOnClickListener {
             val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)

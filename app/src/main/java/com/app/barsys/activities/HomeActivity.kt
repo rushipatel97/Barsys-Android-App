@@ -2075,7 +2075,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             (currentFragment as StationFragment).setBluetoothIcon()
-        } else if (tabTextView4.text.toString().contains("My Bar", true)) {
+        } else if (tabTextView4.text.toString().contains("My Bar", true) ||
+            tabTextView4.text.toString().contains("MyBar", true)
+        ) {
             (currentFragment as MyBarFragment).setBluetoothIcon()
         }
     }

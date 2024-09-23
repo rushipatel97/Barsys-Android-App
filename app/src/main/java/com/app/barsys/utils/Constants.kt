@@ -14,8 +14,8 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.startActivity
 import com.app.barsys.R
-import com.app.barsys.activities.HomeActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -28,14 +28,12 @@ import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import io.flutter.embedding.android.FlutterActivity
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 import java.io.IOException
 import java.text.Normalizer
 import java.util.TimeZone
 import kotlin.math.ceil
 import kotlin.math.round
+
 
 object Constants {
     var isChangeTab = false
@@ -924,6 +922,11 @@ object Constants {
             .withCachedEngine("my_engine_id")
             .build(activity)
         activity.startActivity(intent)
+    }
+
+    fun openUrlInBrowser(url: String, activity: Activity) {
+        val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        activity.startActivity(browserIntent)
     }
 
 
