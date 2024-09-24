@@ -9,6 +9,7 @@ import com.bumptech.glide.Glide
 import com.app.barsys.otamodule.ble.LeManagerCallbacks
 import com.app.barsys.utils.Constants
 import com.google.firebase.FirebaseApp
+import com.kochava.tracker.Tracker
 import com.urbanairship.UAirship
 import no.nordicsemi.android.ble.BleManager
 
@@ -64,6 +65,8 @@ class BarsysApplication : Application() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         FirebaseApp.initializeApp(this)
         UAirship.takeOff(this)
+        Tracker.getInstance().startWithAppGuid(applicationContext, "kobarsys-android-d6x7")
+        Tracker.getInstance().setIntelligentConsentGranted(false)
         // FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
     }
 

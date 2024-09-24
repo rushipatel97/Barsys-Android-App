@@ -14,6 +14,7 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.ContextCompat.startActivity
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
@@ -26,11 +27,13 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
+import io.flutter.embedding.android.FlutterActivity
 import java.io.IOException
 import java.text.Normalizer
 import java.util.TimeZone
 import kotlin.math.ceil
 import kotlin.math.round
+
 
 object Constants {
     var isChangeTab = false
@@ -210,6 +213,8 @@ object Constants {
     const val GetDrinkDetail = "getDrinkDetail"
     const val GetPreferenceQuestion = "getPreferenceQuestion"
     const val AddPreferenceQuestion = "addPreferenceQuestion"
+    const val isCoasterOnBoardOpen = "isCoasterOnBoardOpen"
+    const val is360OnBoardOpen = "is360OnBoardOpen"
     const val MoreOptionRequestCode = 555
     const val IS_BARSYS_COSTER = 0
     const val IS_BARSYS_360 = 1
@@ -397,6 +402,7 @@ object Constants {
 
         builder.show()
     }
+
     fun showSettingsAlertDialogForNearBy(context: Context, packageName: String) {
         val builder = AlertDialog.Builder(context, R.style.CustomAlertDialogStyle)
         builder.setTitle("Permission Required")
@@ -909,6 +915,18 @@ object Constants {
                 }
             }
         }
+    }
+
+    fun openFlutterCode(path: String, activity: Activity) {
+        val intent = FlutterActivity
+            .withCachedEngine("my_engine_id")
+            .build(activity)
+        activity.startActivity(intent)
+    }
+
+    fun openUrlInBrowser(url: String, activity: Activity) {
+        val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+        activity.startActivity(browserIntent)
     }
 
 

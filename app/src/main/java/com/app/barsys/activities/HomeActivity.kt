@@ -110,6 +110,7 @@ import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.Constants.convertIfAlphabetical
+import com.app.barsys.utils.Constants.openFlutterCode
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
 import com.bumptech.glide.Glide
@@ -120,10 +121,11 @@ import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -192,7 +194,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
     )
     private var scheduledExecutor: ScheduledExecutorService? = null
-
+    private lateinit var channel: MethodChannel
+    private lateinit var flutterEngine: FlutterEngine
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
@@ -385,6 +388,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView3.text = "Explore"
         tabTextView4.text = "MyBar"
         tabTextView5.text = "Search"
+    }
+
+    private fun completion() {
+        if (whichDeviceSelect == Constants.IS_BARSYS_COSTER || whichDeviceSelect == Constants.IS_BARSYS_360) {
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            setOnResume()
+            bluetoothClick()
+            isSearchDialogCancel = false;
+        }
 
     }
 
@@ -525,7 +541,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         barsysGuidTv.setOnClickListener { v: View? ->
             drawerLayout.closeDrawer(GravityCompat.END)
-            val intent = Intent(this, BarsysGuideActivity::class.java)
+            /*val intent = Intent(this, BarsysGuideActivity::class.java)
+            startActivity(intent)*/
+            val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
             startActivity(intent)
         }
 
@@ -762,6 +780,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
+            var isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+
+            if (!isCoasterOnBoardOpen1) {
+                flutterEngine = FlutterEngine(this)
+                flutterEngine.navigationChannel.setInitialRoute("only_coaster")
+                callBackFromFlutterCode()
+
+                whichDeviceSelect = Constants.IS_BARSYS_COSTER
+                Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
+                openFlutterCode("only_coaster", this)
+                return@setOnClickListener
+            }
 
             activity = this
 
@@ -776,6 +806,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
+            var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+
+            if (!is360OnBoardOpen1) {
+                flutterEngine = FlutterEngine(this)
+                flutterEngine.navigationChannel.setInitialRoute("only_360")
+                callBackFromFlutterCode()
+
+                whichDeviceSelect = Constants.IS_BARSYS_360
+                Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
+                openFlutterCode("only_360", this)
+                return@setOnClickListener
+            }
 
             activity = this
 
@@ -792,6 +834,28 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         dialog.show()
+    }
+
+    private fun callBackFromFlutterCode() {
+        flutterEngine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint.createDefault()
+        )
+        FlutterEngineCache.getInstance().put("my_engine_id", flutterEngine)
+
+        channel =
+            MethodChannel(
+                flutterEngine.dartExecutor.binaryMessenger,
+                "com.barsysapp/deviceSetup"
+            )
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "skipPressed", "finishPressed" -> {
+                    completion()
+                }
+
+                else -> result.notImplemented()
+            }
+        }
     }
 
     private fun startTimer() {
@@ -1302,18 +1366,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun updateViewPagerForStation() {
         runOnUiThread {
-            val fragmentManager = supportFragmentManager
-            val oldFragment = viewPagerFragmentAdapter.getItem(3)
-            val fragmentTransaction = fragmentManager.beginTransaction()
-            fragmentTransaction.remove(oldFragment)
-            fragmentTransaction.commitNow()
+            try {
+                val fragmentManager = supportFragmentManager
+                val oldFragment = viewPagerFragmentAdapter.getItem(3)
+                val fragmentTransaction = fragmentManager.beginTransaction()
+                fragmentTransaction.remove(oldFragment)
+                fragmentTransaction.commitNow()
 
-            viewPagerFragmentAdapter.setFragment(3, StationFragment())
-            viewPagerFragmentAdapter.notifyDataSetChanged()
+                viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()
 
-            // Set the tab and update text
-            setTab(3)
-            tabTextView4.text = "Station"
+                // Set the tab and update text
+                setTab(3)
+                tabTextView4.text = "Station"
+            } catch (e: Exception) {
+                Log.e("catchError", ": " + e.message)
+            }
+
         }
 
     }
@@ -1339,7 +1408,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setTab(3)
                 tabTextView4.text = "My Bar"
             } catch (e: Exception) {
-
+                Log.e("catchError", ": " + e.message)
             }
 
         }
@@ -1643,7 +1712,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 bottomView.visibility = View.VISIBLE
                 stopTimer()
 
-                val intent = Intent(this, BarsysGuideActivity::class.java)
+                /*val intent = Intent(this, BarsysGuideActivity::class.java)
+                startActivity(intent)*/
+                val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
                 startActivity(intent)
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
@@ -2002,24 +2073,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
 
-        if (currentFragment is StationFragment) {
-            try {
-                val fragment: StationFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 3) as StationFragment
-                fragment.setBluetoothIcon()
-            } catch (e: Exception) {
-                Log.e("getError", ": " + e.message)
-            }
-        } else {
-            try {
-                val fragment: MyBarFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 3) as MyBarFragment
-                fragment.setBluetoothIcon()
-            } catch (e: Exception) {
-                Log.e("getError", ": " + e.message)
-            }
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            (currentFragment as StationFragment).setBluetoothIcon()
+        } else if (tabTextView4.text.toString().contains("My Bar", true) ||
+            tabTextView4.text.toString().contains("MyBar", true)
+        ) {
+            (currentFragment as MyBarFragment).setBluetoothIcon()
         }
     }
 

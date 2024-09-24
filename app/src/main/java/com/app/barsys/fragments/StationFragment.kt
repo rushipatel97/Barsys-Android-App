@@ -28,7 +28,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
 import com.app.barsys.utils.Constants.userId
-import com.shunan.circularprogressbar.CircularProgressBar
+import com.example.circularprogressbar.CircularProgressBar
 
 class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
@@ -162,7 +162,6 @@ class StationFragment : Fragment() {
         } else {
             isFromUpdateOrInsert = false
         }
-
 
     }
     fun setBluetoothIcon() {

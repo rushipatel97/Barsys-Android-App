@@ -114,7 +114,7 @@
                         android:layout_width="95dp"
                         android:layout_height="95dp">
 
-                        <com.shunan.circularprogressbar.CircularProgressBar
+                        <com.example.circularprogressbar.CircularProgressBar
                             android:id="@+id/qtyOneStationProgress"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -178,7 +178,7 @@
                         android:layout_width="95dp"
                         android:layout_height="95dp">
 
-                        <com.shunan.circularprogressbar.CircularProgressBar
+                        <com.example.circularprogressbar.CircularProgressBar
                             android:id="@+id/qtyTwoStationProgress"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -241,7 +241,7 @@
                         android:layout_width="95dp"
                         android:layout_height="95dp">
 
-                        <com.shunan.circularprogressbar.CircularProgressBar
+                        <com.example.circularprogressbar.CircularProgressBar
                             android:id="@+id/qtyThreeStationProgress"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -318,7 +318,7 @@
                         android:layout_width="95dp"
                         android:layout_height="95dp">
 
-                        <com.shunan.circularprogressbar.CircularProgressBar
+                        <com.example.circularprogressbar.CircularProgressBar
                             android:id="@+id/qtyFourStationProgress"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -381,7 +381,7 @@
                         android:layout_width="95dp"
                         android:layout_height="95dp">
 
-                        <com.shunan.circularprogressbar.CircularProgressBar
+                        <com.example.circularprogressbar.CircularProgressBar
                             android:id="@+id/qtyFiveStationProgress"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -444,7 +444,7 @@
                         android:layout_width="95dp"
                         android:layout_height="95dp">
 
-                        <com.shunan.circularprogressbar.CircularProgressBar
+                        <com.example.circularprogressbar.CircularProgressBar
                             android:id="@+id/qtySixStationProgress"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"

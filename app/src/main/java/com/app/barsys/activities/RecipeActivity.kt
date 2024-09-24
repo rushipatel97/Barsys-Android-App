@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.Manifest
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
@@ -7,6 +8,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
@@ -21,6 +23,7 @@ import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -32,6 +35,7 @@ import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
+import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -48,6 +52,7 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
@@ -61,10 +66,15 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.embedding.engine.FlutterEngineCache
+import io.flutter.embedding.engine.dart.DartExecutor
+import io.flutter.plugin.common.MethodChannel
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
     private lateinit var backImg: ImageView
+    private lateinit var bluetoothImg: ImageView
     private lateinit var addMixListImg: ImageView
     private lateinit var moreImg: ImageView
     private lateinit var likeImg: ImageView
@@ -86,6 +96,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
     var parentChildMap = HashMap<Int, Int>()
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
+    private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -228,6 +240,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         recipeTv = findViewById(R.id.recipeTv)
         craftTv = findViewById(R.id.craftTv)
         moreImg = findViewById(R.id.moreImg)
+        bluetoothImg = findViewById(R.id.bluetoothImg)
         addMixListImg = findViewById(R.id.addMixListImg)
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
@@ -543,6 +556,117 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
         }
+        bluetoothImg.setOnClickListener {
+
+            clickOnBluetooth()
+
+        }
+    }
+
+    private fun clickOnBluetooth() {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            openDeviceConnectedDialog()
+        } else {
+            val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
+            if (!bluetoothAdapter.isEnabled) {
+                openBluetoothOnPermissionDialog()
+            } else {
+                openDialog()
+            }
+        }
+
+
+    }
+
+    private fun openBluetoothOnPermissionDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_bluetooth_permission)
+
+        val enableTv = dialog.findViewById<TextView>(R.id.enableTv)
+
+        enableTv.setOnClickListener {
+            dialog.dismiss()
+            BaseActivity.activity = this
+            val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (ActivityCompat.checkSelfPermission(
+                        BaseActivity.activity!!, Manifest.permission.BLUETOOTH_CONNECT
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    ActivityCompat.requestPermissions(
+                        BaseActivity.activity!!, BLUETOOTH_PERMISSIONS_S1, 24
+                    )
+                    return@setOnClickListener
+                }
+            }
+            startActivityForResult(enableBtIntent, 1)
+        }
+
+        dialog.show()
+    }
+
+    private val BLUETOOTH_PERMISSIONS_S1 = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        arrayOf(Manifest.permission.BLUETOOTH_CONNECT)
+    } else {
+        arrayOf()
+    }
+
+    fun setBluetoothIcon() {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            bluetoothImg.setImageDrawable(resources.getDrawable(R.drawable.bluetooth_enable))
+        } else {
+            bluetoothImg.setImageDrawable(resources.getDrawable(R.drawable.bluetooth_disable))
+        }
+    }
+
+    private fun openDeviceConnectedDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_device_connected)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val deviceImg = dialog.findViewById<ImageView>(R.id.deviceImg)
+        val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
+        val deviceName = dialog.findViewById<TextView>(R.id.deviceName)
+        val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
+        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView;
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+        disconnectTv.setOnClickListener {
+            dialog.dismiss()
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                BluetoothService.mBindedService!!.disconnectble(this)
+                setBluetoothIcon()
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    BarsysApplication.whichDeviceSelect = -1
+                }
+            }
+        }
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            deviceImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
+            deviceTitle.text = "Barsys360"
+        }
+
+        deviceName.text = Interchange.name
+
+        dialog.show()
     }
 
     fun dismissSearchDialog() {
@@ -562,11 +686,28 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         dialog.setContentView(R.layout.dialog_device_connection_ask)
 
         val connectTv = dialog.findViewById<TextView>(R.id.connectTv)
+        val buyProductTv = dialog.findViewById<TextView>(R.id.buyProductTv)
+        val okTv = dialog.findViewById<TextView>(R.id.okTv)
         val blurView = dialog.findViewById<BlurView>(R.id.blurView)
 
         connectTv.setOnClickListener {
             dialog.dismiss()
             openDialog()
+        }
+
+        okTv.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        buyProductTv.setOnClickListener {
+            dialog.dismiss()
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://barsys.com/collections")
+            intent.putExtra("terms", "Products")
+            startActivity(intent)
         }
         val radius = 20f
 
@@ -733,6 +874,18 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
+            var isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+
+            if (!isCoasterOnBoardOpen1) {
+                flutterEngine = FlutterEngine(this)
+                flutterEngine.navigationChannel.setInitialRoute("only_coaster")
+                callBackFromFlutterCode()
+
+                BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_COSTER
+                Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
+                Constants.openFlutterCode("only_coaster", this)
+                return@setOnClickListener
+            }
 
             activity = this
 
@@ -747,6 +900,18 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
+            var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+
+            if (!is360OnBoardOpen1) {
+                flutterEngine = FlutterEngine(this)
+                flutterEngine.navigationChannel.setInitialRoute("only_360")
+                callBackFromFlutterCode()
+
+                BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
+                Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
+                Constants.openFlutterCode("only_360", this)
+                return@setOnClickListener
+            }
 
             activity = this
 
@@ -763,6 +928,47 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         }
 
         dialog.show()
+    }
+
+    private fun callBackFromFlutterCode() {
+        flutterEngine.dartExecutor.executeDartEntrypoint(
+            DartExecutor.DartEntrypoint.createDefault()
+        )
+        FlutterEngineCache.getInstance().put("my_engine_id", flutterEngine)
+
+        channel =
+            MethodChannel(
+                flutterEngine.dartExecutor.binaryMessenger,
+                "com.barsysapp/deviceSetup"
+            )
+        channel.setMethodCallHandler { call, result ->
+            when (call.method) {
+                "skipPressed", "finishPressed" -> {
+                    completion()
+                }
+
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    private fun completion() {
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER || BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            activity = this
+
+            ProgressReceiver.bindListener(this)
+            ConnectionReceiver.bindListener(this)
+
+            setOnResume()
+            bluetoothClick()
+            BarsysApplication.isSearchDialogCancel = false;
+        }
+
+    }
+
+    override fun onResume() {
+        super.onResume()
+        setBluetoothIcon()
     }
 
     fun saveDeviceName360(machineName: String) {

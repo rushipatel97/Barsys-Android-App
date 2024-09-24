@@ -16,7 +16,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="230dp"
+            android:layout_height="330dp"
             android:background="@color/device_box_bg">
 
             <ImageView
@@ -25,7 +25,7 @@
                 android:layout_height="24dp"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="20dp"
-                android:src="@drawable/bluetooth_connect_ask" />
+                android:src="@drawable/glass_iv" />
 
             <TextView
                 android:id="@+id/titleTv"
@@ -39,7 +39,7 @@
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center"
                 android:letterSpacing="0.03"
-                android:text="Device Connection?"
+                android:text="Howdy!"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
 
@@ -55,7 +55,7 @@
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
                 android:letterSpacing="0.03"
-                android:text="Please connect your device to start crafting your perfect drink!"
+                android:text="In order to Craft a recipe you need a connected Barsys device."
                 android:textColor="@color/white"
                 android:textSize="14dp" />
 
@@ -66,14 +66,45 @@
                 android:layout_below="@id/subTitleTv"
                 android:layout_centerHorizontal="true"
                 android:layout_gravity="center_horizontal"
-                android:layout_marginStart="30dp"
+                android:layout_marginStart="35dp"
                 android:layout_marginTop="25dp"
+                android:layout_marginEnd="35dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/capsule_red_shape_round_corner_24"
+                android:gravity="center"
+                android:text="I've got one - help me connect!"
+                android:textColor="@color/like_color"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/buyProductTv"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/connectTv"
+                android:layout_centerHorizontal="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="35dp"
+                android:layout_marginEnd="35dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/capsule_red_shape_round_corner_24"
+                android:gravity="center"
+                android:text="I want one!"
+                android:textColor="@color/like_color"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/okTv"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_below="@id/buyProductTv"
+                android:layout_centerHorizontal="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="30dp"
                 android:layout_marginEnd="30dp"
                 android:layout_marginBottom="20dp"
-                android:background="@drawable/capsule_red_shape_round_corner_16"
                 android:gravity="center"
-                android:text="Connect"
-                android:textColor="@color/like_color"
+                android:text="Ok"
+                android:textColor="@color/white"
                 android:textSize="14dp" />
         </RelativeLayout>
     </androidx.cardview.widget.CardView>
