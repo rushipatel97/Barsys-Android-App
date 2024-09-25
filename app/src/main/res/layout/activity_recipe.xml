@@ -209,6 +209,7 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
+        android:background="@drawable/header_opaque_mash"
         android:layout_height="65dp">
 
         <ImageView

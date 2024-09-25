@@ -13,7 +13,8 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="65dp">
+        android:layout_height="65dp"
+        android:background="@drawable/header_opaque_mash">
 
         <ImageView
             android:id="@+id/barsys_img"
@@ -23,6 +24,7 @@
             android:layout_marginStart="30dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/barsys_icon_explore" />
+
         <ImageView
             android:id="@+id/bluetoothImg"
             android:layout_width="24dp"
@@ -72,8 +74,8 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="80dp"
-                android:layout_marginTop="10dp">
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="80dp">
 
                 <LinearLayout
                     android:id="@+id/optionLayout"
@@ -245,8 +247,9 @@
                 android:overScrollMode="never"
                 android:paddingStart="10dp"
                 android:paddingTop="3dp"
-                android:paddingBottom="3dp"
-                android:paddingEnd="10dp" />
+                android:paddingEnd="10dp"
+                android:paddingBottom="3dp" />
+
             <TextView
                 android:id="@+id/placeHolderTextView"
                 android:layout_width="wrap_content"
@@ -254,12 +257,12 @@
                 android:layout_marginStart="25dp"
                 android:layout_marginTop="40dp"
                 android:layout_marginEnd="25dp"
-                android:visibility="gone"
                 android:gravity="center"
                 android:letterSpacing="-0.01"
                 android:text="Please add Liquor &amp; Mixer on Station to get recommendations"
                 android:textColor="@color/text_color_dark_grey3"
-                android:textSize="14dp" />
+                android:textSize="14dp"
+                android:visibility="gone" />
 
         </RelativeLayout>
 

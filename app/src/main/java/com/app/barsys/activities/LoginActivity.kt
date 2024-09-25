@@ -5,6 +5,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.text.Editable
+import android.text.Html
 import android.text.TextWatcher
 import android.util.Log
 import android.view.View
@@ -97,6 +98,8 @@ class LoginActivity : BaseActivity(), ResponseInterface {
 
             val termsOfUseTextView = findViewById<TextView>(R.id.termsOfUseTextView)
             val privacyPolicyTv = findViewById<TextView>(R.id.privacyPolicyTv)
+            termsOfUseTextView.text = Html.fromHtml("<u>Terms of Service</u>")
+            privacyPolicyTv.text = Html.fromHtml("<u>Privacy Policy</u>")
 
             termsOfUseTextView.setOnClickListener {
                 val intent = Intent(

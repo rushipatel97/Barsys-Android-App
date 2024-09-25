@@ -9,7 +9,8 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="65dp">
+        android:layout_height="65dp"
+        android:background="@drawable/header_opaque_mash">
 
         <ImageView
             android:id="@+id/barsys_img"

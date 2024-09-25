@@ -665,6 +665,10 @@ open class BaseActivity : AppCompatActivity() {
             isLike = recipeModel.likedByYou
             statEventIngredients = getIngredients(recipeModel)
             publishedBy = AppDatabase.getDatabase(this)!!.recipeDao()!!.getPublishedBy(fkRecipeId)
+        } else if (fkCustomRecipeId != 0 && whichEvent == 3) {
+            val recipeModel = Constants.setCustomRecipeData(this, fkCustomRecipeId)
+            isLike = recipeModel.likedByYou
+            statEventIngredients = getIngredients(recipeModel)
         }
         if (whichEvent == 1) {
             val statEventLike = StatEvent(

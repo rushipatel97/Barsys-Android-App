@@ -162,58 +162,83 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/enterValueLayout">
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:id="@+id/termsOfServiceCb"
-                    android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_marginStart="30dp"
-                    android:layout_marginTop="10dp"
-                    android:button="@drawable/custom_checkbox"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:gravity="center_vertical"
-                    android:paddingLeft="10dp"
-                    android:textColor="@color/white"
-                    android:textSize="12dp" />
+
+                <RelativeLayout
+                    android:id="@+id/termsOfServiceLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp">
+
+                    <androidx.appcompat.widget.AppCompatCheckBox
+                        android:id="@+id/termsOfServiceCb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="30dp"
+                        android:button="@drawable/custom_checkbox"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="10dp"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
+
+                    <TextView
+                        android:id="@+id/termsOfUseTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:layout_toEndOf="@id/termsOfServiceCb"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center_vertical"
+                        android:text="Terms of Service"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/privacyPolicyLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/termsOfServiceLayout"
+                    android:layout_marginTop="10dp">
+
+                    <androidx.appcompat.widget.AppCompatCheckBox
+                        android:id="@+id/privacyPolicyCb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="30dp"
+                        android:button="@drawable/custom_checkbox"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center_vertical"
+                        android:paddingLeft="10dp"
+                        android:textColor="@color/white"
+                        android:textSize="12dp" />
+
+                    <TextView
+                        android:id="@+id/privacyPolicyTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_toEndOf="@+id/privacyPolicyCb"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:gravity="center_vertical"
+                        android:text="Privacy Policy"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />
+                </RelativeLayout>
+
 
                 <TextView
-                    android:id="@+id/termsOfUseTextView"
+                    android:id="@+id/infoTextTv"
                     android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_marginStart="42.5dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:gravity="center_vertical"
-                    android:paddingStart="10dp"
-                    android:text="Terms of Service"
-                    android:textColor="@color/white"
-                    android:textSize="12dp" />
-
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:id="@+id/privacyPolicyCb"
-                    android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_below="@+id/termsOfServiceCb"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/privacyPolicyLayout"
                     android:layout_marginStart="30dp"
-                    android:layout_marginTop="10dp"
-                    android:button="@drawable/custom_checkbox"
+                    android:layout_marginTop="5dp"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:gravity="center_vertical"
-                    android:paddingLeft="10dp"
-                    android:textColor="@color/white"
-                    android:textSize="12dp" />
-
-                <TextView
-                    android:id="@+id/privacyPolicyTv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="20dp"
-                    android:layout_below="@+id/termsOfServiceCb"
-                    android:layout_marginStart="42.5dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/sf_pro_display_regular"
-                    android:gravity="center_vertical"
-                    android:paddingStart="10dp"
-                    android:text="Privacy Policy"
-                    android:textColor="@color/white"
+                    android:text="Please review and accept the Terms of Service and Privacy Policy before proceeding"
+                    android:textColor="@color/white_transparent"
                     android:textSize="12dp" />
             </RelativeLayout>
 
@@ -223,7 +248,7 @@
                 android:layout_height="50dp"
                 android:layout_below="@+id/relativeLayoutSignup"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="25dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/capsule_shape_round_corner"
                 android:clipToOutline="true"
