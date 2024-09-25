@@ -114,8 +114,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 mBindedService!!.isCancellDrink = true
                 mBindedService!!.sendMessage("202")
             }
-
-            //  finish()
         }
 
         context = this
