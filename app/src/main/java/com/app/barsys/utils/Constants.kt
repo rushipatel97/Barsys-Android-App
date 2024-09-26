@@ -546,6 +546,7 @@ object Constants {
             curatedMixer.mixerQuantValue = mixer.mixerQuantValue
             curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
             curatedMixer.name = mixer.name
+            curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer
             mixers.add(curatedMixer)
         }
         recipeModel.curatedMixersBaseModels = mixers
@@ -560,6 +561,7 @@ object Constants {
             curatedMixer.id = mixer.id
             curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
             curatedMixer.name = mixer.name
+            curatedMixer.fkIngredientBase = mixer.fkIngredientBase
             bases.add(curatedMixer)
         }
         recipeModel.curatedIngredientsBaseModels = bases

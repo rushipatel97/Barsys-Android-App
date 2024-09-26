@@ -147,6 +147,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
 
             recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
+            statsCustomMakeEventApiCall(liquorItemList, mixerItemList)
         }
 
         if (recipeModel == null) {
@@ -244,11 +245,17 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (mBindedService != null && mBindedService!!.isCancellDrink) {
                     mBindedService!!.isCancellDrink = false
                     showDrinkCancelled()
-                    Toast.makeText(this,
-                        resources.getString(R.string.str_drink_cancelled_successfully), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.str_drink_cancelled_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 } else {
-                    Toast.makeText(this,
-                        resources.getString(R.string.str_system_reset_successfully), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.str_system_reset_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
             }
         } else if (s.equals("Bluetooth", ignoreCase = true)) {
@@ -327,7 +334,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 pos += 1
                 try {
                     if (recipeModel?.isCustom === 1) {
-                        if (basesMixers.size > pos - 1 && pos - 1 > 0) {
+                        if (basesMixers.size > pos - 1 && pos - 1 >= 0) {
                             updateMake(
                                 0,
                                 recipeModel!!.id,
@@ -339,7 +346,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                             )
                         }
                     } else {
-                        if (basesMixers.size > pos - 1 && pos - 1 > 0) {
+                        if (basesMixers.size > pos - 1 && pos - 1 >= 0) {
                             updateMake(
                                 recipeModel!!.id,
                                 0,
@@ -422,12 +429,20 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         finish()
                     }
 
-                    Toast.makeText(this, resources.getString(R.string.str_drink_cancelled_successfully), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.str_drink_cancelled_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 } else {
                     /*Toast.makeText(this, "System Reset Successfully", Toast.LENGTH_SHORT).show()
                     finish()*/
                     showDrinkCancelled()
-                    Toast.makeText(this, resources.getString(R.string.str_drink_cancelled_successfully), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.str_drink_cancelled_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
                 }
                 isCancelled = true
             }
