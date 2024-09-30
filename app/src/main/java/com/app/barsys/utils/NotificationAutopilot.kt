@@ -40,7 +40,7 @@ class NotificationAutopilot : Autopilot() {
     }
 
     override fun onAirshipReady(airship: UAirship) {
-        airship.pushManager.userNotificationsEnabled = true
+        airship.pushManager.userNotificationsEnabled = false
     }
 
 }
