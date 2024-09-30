@@ -162,9 +162,11 @@
 
 
     <RelativeLayout
+        android:id="@+id/headerLayout"
         android:layout_width="match_parent"
         android:layout_height="65dp"
-        android:background="@drawable/header_opaque_mash">
+        android:background="@drawable/header_opaque_mash"
+        android:clickable="true">
 
         <ImageView
             android:id="@+id/barsysImg"

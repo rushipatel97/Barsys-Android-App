@@ -195,11 +195,9 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     val broadcastIntent = Intent("deleteRecipeBroadcastReceiver")
                     sendBroadcast(broadcastIntent)
                 }
-
-            } else {
                 try {
                     updateMake(
-                        recipeModel!!.id,
+                        0,
                         0,
                         false,
                         ArrayList(),
@@ -210,6 +208,38 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 } catch (e: Exception) {
                     e.printStackTrace()
                 }
+
+            } else {
+                if (recipeModel!!.isCustom == 1) {
+                    try {
+                        updateMake(
+                            0,
+                            recipeModel!!.id,
+                            false,
+                            ArrayList(),
+                            recipeModel!!.isFromCreate,
+                            1,
+                            statEventIngredients!!
+                        )
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                } else {
+                    try {
+                        updateMake(
+                            recipeModel!!.id,
+                            0,
+                            false,
+                            ArrayList(),
+                            recipeModel!!.isFromCreate,
+                            1,
+                            statEventIngredients!!
+                        )
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }
+
             }
 
             finish()

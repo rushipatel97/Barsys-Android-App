@@ -167,6 +167,7 @@ import com.app.barsys.utils.MyProgressDialog
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.firebase.dynamiclinks.DynamicLink
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
+import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MediaType.Companion.toMediaType
@@ -733,6 +734,44 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
+    open fun statsCustomMakeEventApiCall(
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+        mixerItemList: ArrayList<LiquorAndMixerItemModel>
+    ) {
+        val sessionId = getPrefInt(userSessionId)
+        val calendar = Calendar.getInstance()
+        val day = calendar[Calendar.DATE]
+        val month = calendar[Calendar.MONTH] + 1
+        val year = calendar[Calendar.YEAR]
+        val time = SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(Date())
+        var statEventIngredients: java.util.ArrayList<StatEventIngredients> = java.util.ArrayList()
+        statEventIngredients = getIngredientsForCustom(liquorItemList, mixerItemList)
+
+
+        val statEventLike = StatEvent(
+            0,
+            0,
+            0,
+            0,
+            0,
+            sessionId,
+            0,
+            0,
+            time,
+            0,
+            day,
+            month,
+            year,
+            0,
+            0,
+            Interchange.name,
+            1,
+            statEventIngredients
+        )
+        statUserEventMake(this, statEventLike, StatUserEventMake)
+
+    }
+
     open fun statUserEventLike(context: Context?, statEventLike: StatEvent?, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
@@ -1101,6 +1140,8 @@ open class BaseActivity : AppCompatActivity() {
             isFromCreate,
             statEventIngredients
         )
+        val jsonString = Gson().toJson(statEventLike)
+
         updateStatUserEventMake(
             this, BarsysApplication.makeId, statEventLike, UpdateStatUserEventMake
         )
@@ -2072,6 +2113,75 @@ open class BaseActivity : AppCompatActivity() {
         return statEventIngredients
     }
 
+    private fun getIngredientsForCustom(
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
+        mixerItemList: ArrayList<LiquorAndMixerItemModel>
+    ): java.util.ArrayList<StatEventIngredients> {
+        val statEventIngredients = java.util.ArrayList<StatEventIngredients>()
+        if (liquorItemList != null) {
+            for (i in 0 until liquorItemList.size) {
+                val brand: Int = AppDatabase.getDatabase(this)?.searchMappingDao()
+                    ?.getBaseBrandId(liquorItemList[i].id)!!
+
+                val statEventIngredient = StatEventIngredients(
+                    0,
+                    getPrefInt(userId),
+                    liquorItemList[i].id,
+                    liquorItemList[i].qty,
+                    "0",
+                    0,
+                    0.0,
+                    "0",
+                    0,
+                    0.0,
+                    "0",
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    brand,
+                    0,
+                    0
+                )
+                statEventIngredients.add(statEventIngredient)
+            }
+        }
+        if (mixerItemList != null) {
+            for (i in 0 until mixerItemList.size) {
+                val brand: Int = AppDatabase.getDatabase(this)?.searchMappingDao()?.getMixerBrandId(
+                    mixerItemList[i].id
+                )!!
+                val statEventIngredient = StatEventIngredients(
+                    0,
+                    getPrefInt(userId),
+                    0,
+                    0.0,
+                    "0",
+                    mixerItemList[i].id,
+                    mixerItemList[i].qty,
+                    "0",
+                    0,
+                    0.0,
+                    "0",
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    brand,
+                    0,
+                    0
+                )
+                statEventIngredients.add(statEventIngredient)
+            }
+        }
+
+        return statEventIngredients
+    }
+
     open fun showToast(message: String?) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
@@ -2451,6 +2561,7 @@ open class BaseActivity : AppCompatActivity() {
         }
 
         recipeModel.name = "Custom Recipe"
+        recipeModel.isFromCreate = 1
 
         return recipeModel
     }

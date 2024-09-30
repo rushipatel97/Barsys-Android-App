@@ -91,6 +91,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var seeAllLayout: RelativeLayout
+    private lateinit var headerLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
     private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
@@ -145,6 +146,7 @@ class ExploreFragment : Fragment() {
         dotsIndicatorLayout = view.findViewById(R.id.dots_indicator_layout)
         mainScrollView = view.findViewById(R.id.mainScrollView)
         soundImg = view.findViewById(R.id.sound_img)
+        headerLayout = view.findViewById(R.id.headerLayout)
         val barsysImg: ImageView = view.findViewById(R.id.barsysImg)
         layout1 = view.findViewById(R.id.layout1) // BlogPost
         layout2 = view.findViewById(R.id.layout2) // Crowd Favorites
@@ -218,6 +220,7 @@ class ExploreFragment : Fragment() {
             }
         }*/
         isPlayingVideo1 = true
+        headerLayout.bringToFront()
     }
 
 
@@ -308,7 +311,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setMedyoData() {
-        layoutTitleTextSeven.text = "Explore Recipes"
+        layoutTitleTextSeven.text = "Explore Cocktails"
         seeAllLayoutMedyo.visibility = View.GONE
 
         val productsList: ArrayList<BlogPostModel> = ArrayList()

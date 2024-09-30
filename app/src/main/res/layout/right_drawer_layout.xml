@@ -274,7 +274,7 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:letterSpacing="0.01"
                     android:lineSpacingExtra="9dp"
-                    android:text="Mixlist"
+                    android:text="Mixlists"
                     android:textColor="@color/white"
                     android:textSize="14dp" />
             </LinearLayout>
