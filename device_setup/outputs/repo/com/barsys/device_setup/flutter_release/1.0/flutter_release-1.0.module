@@ -27,28 +27,28 @@
           "group": "io.flutter",
           "module": "flutter_embedding_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "armeabi_v7a_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "arm64_v8a_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "x86_64_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         }
       ],
@@ -56,11 +56,11 @@
         {
           "name": "flutter_release-1.0.aar",
           "url": "flutter_release-1.0.aar",
-          "size": 5043222,
-          "sha512": "b15364b0282d74b84ab0157a1dce02dc50d759710dc98c3d44effd9e4ab92349e526c8915ede753f57b5f4f185b039f0855b0709f0f12ab1b7414e1663e09a4f",
-          "sha256": "f2fd4b5d1e4e40d49b7d4f66edf12bfe56a1f4bbdd0fe30ba2f9a1850bb365a3",
-          "sha1": "54a689a3da371dc4e962948cc6dcd7bf0ae13958",
-          "md5": "4a3888f15bab1763c23079f0ed82b212"
+          "size": 4890915,
+          "sha512": "34e89f6609819e79a952457aaa09a1ab759313a2cf87b0105ca4dc406def9ea97d1abb8e52d0d6f60e53b738f5ba0cf19d79fc25b243586dab7204c5e69bff9e",
+          "sha256": "b5d1f4d68d866fe0912422655c8a024bd6bfeaf2ffae511505282dd8734dfc05",
+          "sha1": "3703a02262cd2136ce48c0a59f61974c585c1cae",
+          "md5": "795a8dac7130297ea237e98cf3126ed1"
         }
       ]
     },
@@ -77,28 +77,28 @@
           "group": "io.flutter",
           "module": "flutter_embedding_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "armeabi_v7a_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "arm64_v8a_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "x86_64_release",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         }
       ],
@@ -106,11 +106,11 @@
         {
           "name": "flutter_release-1.0.aar",
           "url": "flutter_release-1.0.aar",
-          "size": 5043222,
-          "sha512": "b15364b0282d74b84ab0157a1dce02dc50d759710dc98c3d44effd9e4ab92349e526c8915ede753f57b5f4f185b039f0855b0709f0f12ab1b7414e1663e09a4f",
-          "sha256": "f2fd4b5d1e4e40d49b7d4f66edf12bfe56a1f4bbdd0fe30ba2f9a1850bb365a3",
-          "sha1": "54a689a3da371dc4e962948cc6dcd7bf0ae13958",
-          "md5": "4a3888f15bab1763c23079f0ed82b212"
+          "size": 4890915,
+          "sha512": "34e89f6609819e79a952457aaa09a1ab759313a2cf87b0105ca4dc406def9ea97d1abb8e52d0d6f60e53b738f5ba0cf19d79fc25b243586dab7204c5e69bff9e",
+          "sha256": "b5d1f4d68d866fe0912422655c8a024bd6bfeaf2ffae511505282dd8734dfc05",
+          "sha1": "3703a02262cd2136ce48c0a59f61974c585c1cae",
+          "md5": "795a8dac7130297ea237e98cf3126ed1"
         }
       ]
     }

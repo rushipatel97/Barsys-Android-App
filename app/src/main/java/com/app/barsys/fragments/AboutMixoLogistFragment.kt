@@ -12,6 +12,7 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.utils.Constants.openInstagramProfile
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -44,7 +45,7 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
         }
 
         instagramImageView.setOnClickListener {
-            if (mixologist == null || mixologist!!.instagram_profile_url == null){
+          /*  if (mixologist == null || mixologist!!.instagram_profile_url == null){
                 return@setOnClickListener
             }
 
@@ -53,7 +54,8 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
                 url = "http://$url"
             }
             val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            startActivity(browserIntent)
+            startActivity(browserIntent)*/
+            openInstagramProfile(mixologist?.username!!.replace("@",""),requireActivity())
         }
 
         twitterImageView.setOnClickListener {

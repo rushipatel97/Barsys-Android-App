@@ -272,12 +272,12 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBrandRecipe() {
-        layoutTitleTextFive.text = "Products"
+        layoutTitleTextFive.text = "Barsys Products"
         val productsList: ArrayList<BlogPostModel> = ArrayList()
         productsList.add(
             BlogPostModel(
-                R.drawable.product_img_1,
-                "Barsys 360",
+                R.drawable.product_img_2,
+                "Coaster 2.0",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
                 "3"
@@ -285,8 +285,8 @@ class ExploreFragment : Fragment() {
         )
         productsList.add(
             BlogPostModel(
-                R.drawable.product_img_2,
-                "Coaster 2.0",
+                R.drawable.product_img_1,
+                "Barsys 360",
                 "Lorem, Ipsum, Vueka, Lorem",
                 false,
                 "3"
@@ -390,7 +390,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setExploreRecipes() {
-        layoutTitleTextThree.text = "MixList"
+        layoutTitleTextThree.text = "MixLists"
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
                 .playlistDao()!!.allLimit5

@@ -44,6 +44,24 @@
                     android:text="The Dead Rabbit"
                     android:textColor="@color/white"
                     android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/subTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/titleTv"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:paddingStart="10dp"
+                    android:text="The Dead Rabbit"
+                    android:textColor="@color/white_transparent"
+                    android:textSize="8dp" />
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_alignParentRight="true"
+                    android:layout_marginRight="10dp"
+                    android:src="@drawable/instagram_icon" />
             </RelativeLayout>
         </RelativeLayout>
     </RelativeLayout>

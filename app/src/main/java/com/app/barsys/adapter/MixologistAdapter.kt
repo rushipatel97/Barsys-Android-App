@@ -27,6 +27,7 @@ class MixologistAdapter(
     inner class MixologistViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixologistIV: ImageView = itemView.findViewById(R.id.mixologistIV)
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
+        val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MixologistViewHolder {
@@ -45,6 +46,7 @@ class MixologistAdapter(
         val crowdFavorite = mixologistList[position]
         Glide.with(mContext).load(crowdFavorite.userDisplayImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixologistIV)
         holder.titleTv.text = crowdFavorite.username
+        holder.subTitleTv.text = crowdFavorite.email
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, MixologistActivity::class.java)

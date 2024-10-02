@@ -27,35 +27,35 @@
           "group": "io.flutter",
           "module": "flutter_embedding_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "armeabi_v7a_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "arm64_v8a_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "x86_64_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "x86_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         }
       ],
@@ -63,11 +63,11 @@
         {
           "name": "flutter_debug-1.0.aar",
           "url": "flutter_debug-1.0.aar",
-          "size": 17264814,
-          "sha512": "d10abc5e03f85194334c3351489e4dfc126333479c54fb21ae750d640c6041658654bb1c0188ab4ac206ad753c3a695a27f2ff759a1af48b44efaf0051b19abe",
-          "sha256": "94210218b58bed273569a3c880afafa3f210f218f4fdd1d1dbca3ee4e40e9f2b",
-          "sha1": "dd19dc2c2229e3f430a65f683521baec41bc709f",
-          "md5": "bd8f3ae487026a8e2d869d239f936238"
+          "size": 16995663,
+          "sha512": "00bb0289aa1f9d7559cf3f5678d8c15a63735ebb2047efcc4775c73fd3716427573bff5f2302a1cd55dfc42bb09ef2ebfabe9d74b3e1ddeafbc401d25fed65df",
+          "sha256": "bbf231832e89759c2e7ec03bea220069282819f82119d496bf6334cf6b8cfa5c",
+          "sha1": "963f1c298c8a23d608cdacc45fca27e3bd376c5a",
+          "md5": "202f48357a239f2abe429f0a23371dca"
         }
       ]
     },
@@ -84,35 +84,35 @@
           "group": "io.flutter",
           "module": "flutter_embedding_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "armeabi_v7a_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "arm64_v8a_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "x86_64_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         },
         {
           "group": "io.flutter",
           "module": "x86_debug",
           "version": {
-            "requires": "1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f"
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
           }
         }
       ],
@@ -120,11 +120,11 @@
         {
           "name": "flutter_debug-1.0.aar",
           "url": "flutter_debug-1.0.aar",
-          "size": 17264814,
-          "sha512": "d10abc5e03f85194334c3351489e4dfc126333479c54fb21ae750d640c6041658654bb1c0188ab4ac206ad753c3a695a27f2ff759a1af48b44efaf0051b19abe",
-          "sha256": "94210218b58bed273569a3c880afafa3f210f218f4fdd1d1dbca3ee4e40e9f2b",
-          "sha1": "dd19dc2c2229e3f430a65f683521baec41bc709f",
-          "md5": "bd8f3ae487026a8e2d869d239f936238"
+          "size": 16995663,
+          "sha512": "00bb0289aa1f9d7559cf3f5678d8c15a63735ebb2047efcc4775c73fd3716427573bff5f2302a1cd55dfc42bb09ef2ebfabe9d74b3e1ddeafbc401d25fed65df",
+          "sha256": "bbf231832e89759c2e7ec03bea220069282819f82119d496bf6334cf6b8cfa5c",
+          "sha1": "963f1c298c8a23d608cdacc45fca27e3bd376c5a",
+          "md5": "202f48357a239f2abe429f0a23371dca"
         }
       ]
     }

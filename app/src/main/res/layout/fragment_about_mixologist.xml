@@ -46,7 +46,6 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
                 android:layout_toEndOf="@+id/personNameTv"
-                android:background="@drawable/transparent_black_bg"
                 android:gravity="center"
                 android:orientation="horizontal">
 
@@ -60,13 +59,13 @@
 
                 <ImageView
                     android:id="@+id/instagramImageView"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
                     android:contentDescription="@string/app_name"
-                    android:visibility="gone"
-                    android:src="@drawable/ic_instagram_mixologist" />
+                    android:visibility="visible"
+                    android:src="@drawable/instagram_icon" />
 
                 <ImageView
                     android:id="@+id/twitterImageView"

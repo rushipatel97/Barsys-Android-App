@@ -15,31 +15,31 @@
     <dependency>
       <groupId>io.flutter</groupId>
       <artifactId>flutter_embedding_debug</artifactId>
-      <version>1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f</version>
+      <version>1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.flutter</groupId>
       <artifactId>armeabi_v7a_debug</artifactId>
-      <version>1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f</version>
+      <version>1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.flutter</groupId>
       <artifactId>arm64_v8a_debug</artifactId>
-      <version>1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f</version>
+      <version>1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.flutter</groupId>
       <artifactId>x86_64_debug</artifactId>
-      <version>1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f</version>
+      <version>1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>io.flutter</groupId>
       <artifactId>x86_debug</artifactId>
-      <version>1.0.0-b8800d88be4866db1b15f8b954ab2573bba9960f</version>
+      <version>1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4</version>
       <scope>compile</scope>
     </dependency>
   </dependencies>

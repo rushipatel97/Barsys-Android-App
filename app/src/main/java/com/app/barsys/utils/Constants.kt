@@ -930,6 +930,23 @@ object Constants {
         val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         activity.startActivity(browserIntent)
     }
+    fun openInstagramProfile(profileName: String,activity: Activity) {
+        val uri = Uri.parse("http://instagram.com/$profileName")
+        var intent = Intent(Intent.ACTION_VIEW, uri)
+
+        // Check if the Instagram app is installed
+        val packageManager = activity.packageManager
+        try {
+            // Try to open the Instagram app
+            val appIntent = Intent(Intent.ACTION_VIEW, Uri.parse("instagram://user?username=$profileName"))
+            packageManager.getPackageInfo("com.instagram.android", 0)
+            intent = appIntent
+        } catch (e: PackageManager.NameNotFoundException) {
+            // Instagram app is not installed, will open in browser
+        }
+
+        activity.startActivity(intent)
+    }
 
 
 }
