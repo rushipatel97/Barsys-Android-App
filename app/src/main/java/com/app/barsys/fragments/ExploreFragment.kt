@@ -390,7 +390,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setExploreRecipes() {
-        layoutTitleTextThree.text = "MixLists"
+        layoutTitleTextThree.text = "Mixlists"
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
                 .playlistDao()!!.allLimit5

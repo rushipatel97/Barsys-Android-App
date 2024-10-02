@@ -866,9 +866,9 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun getRecipeApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
-        //val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
-        val apiService: BarsysInterfaces =
-            ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+       /* val apiService: BarsysInterfaces =
+            ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)*/
         val call = apiService.allGetServiceCall(
             "recipe", accessToken!!
         )
