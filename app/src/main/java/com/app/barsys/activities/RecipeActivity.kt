@@ -41,6 +41,7 @@ import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
+import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -60,10 +61,12 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostShareApiCall
 import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
 import com.app.barsys.utils.Constants.userId
+import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
+import com.google.gson.JsonElement
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 import io.flutter.embedding.engine.FlutterEngine
@@ -71,7 +74,7 @@ import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
 
-class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
+class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, ResponseInterface {
 
     private lateinit var backImg: ImageView
     private lateinit var bluetoothImg: ImageView
@@ -1474,6 +1477,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener {
         unregisterReceiver(customRecipeBroadcastReceiver)
         if (countDownTimer != null) {
             countDownTimer!!.cancel()
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
+            val jsonObject = jsonElement?.asJsonObject
+            val message = Config.getJsonString(jsonObject, "msg")
+            Log.d("TAG", "check machine existence: $message")
+            FreeMixerDialog(this).showdialog()
         }
     }
 }

@@ -66,7 +66,7 @@ class BarsysApplication : Application() {
         FirebaseApp.initializeApp(this)
         UAirship.takeOff(this)
         Tracker.getInstance().startWithAppGuid(applicationContext, "kobarsys-android-d6x7")
-        Tracker.getInstance().setIntelligentConsentGranted(false)
+        //Tracker.getInstance().setIntelligentConsentGranted(false)
         // FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
     }
 
