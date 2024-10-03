@@ -167,4 +167,35 @@
     <string name="airship_secret_staging_key">NgypQrOKR0mtwEUyVprDeQ</string>
 
     <string name="str_the_notification_permission_needs_to_be_enabled_to_access_the_features_of_the_notification_please_enable_it">The Notification permission needs to be enabled to access the features of the Notification. Please Enable It.</string>
+
+    <!--Below string is for BarsysMixOrder360Activity-->
+    <string name="get_your_free_barsys_mixer">Get Your Free Barsys Mixer</string>
+    <string name="welcome_to_barsys">Welcome to Barsys 360! Your Barsys \nMixer will be shipped to you separately,\ncompletely free of charge.</string>
+    <string name="provide_shipping_information">Please provide your shipping address so \nwe can ensure your mixer arrives quickly \nand hassle-free.</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="shipping_info">Shipping Information</string>
+    <string name="enter_details_for_barsys_mixer">Enter your details to receive your Barsys Mixer.</string>
+    <string name="hint_machine_id">Machine ID</string>
+    <string name="hint_contact_person">Contact Person Name *</string>
+    <string name="hint_address_line_1">Address Line 1 *</string>
+    <string name="hint_address_line_2">Address Line 2</string>
+    <string name="hint_city">City *</string>
+    <string name="hint_state">State *</string>
+    <string name="hint_country">Country *</string>
+    <string name="hint_zip_code">ZIP Code *</string>
+    <string name="hint_email_address">Email Address *</string>
+    <string name="submit_your_address">Submit your Address</string>
+    <string name="hint_phone_number">Phone Number</string>
+    <string name="error_contact_name">Please enter contact name</string>
+    <string name="error_address">Please enter address</string>
+    <string name="error_city">Please enter city</string>
+    <string name="error_state">Please enter state</string>
+    <string name="error_country">Please enter country</string>
+    <string name="error_email">Please enter email address</string>
+    <string name="error_valid_email">Please enter valid email address</string>
+    <string name="error_zip_code">Please enter zipcode</string>
+    <string name="error_valid_zip_code">Please enter valid zipcode</string>
+    <string name="error_phone">Please enter phone number</string>
+    <string name="error_invalid_phone">Enter valid phone number</string>
 </resources>

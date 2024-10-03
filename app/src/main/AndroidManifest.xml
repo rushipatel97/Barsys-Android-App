@@ -343,6 +343,13 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".activities.BarsysMixOrder360Activity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
+
         <service
             android:name=".services.BluetoothService"
             android:enabled="true"

@@ -9,10 +9,12 @@ import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
+import com.app.barsys.models.ShippingInfoModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.models.ViewListModel
+import com.google.android.material.textfield.TextInputLayout.BoxBackgroundMode
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
 import retrofit2.Call
@@ -28,6 +30,17 @@ import retrofit2.http.Url
 
 interface BarsysInterfaces {
 
+    @POST
+    fun checkMachineExistence(
+        @Url url: String?,
+        @Header("accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun shippingInformation(
+        @Url url: String?,
+        @Header("accesstoken") header: String
+    ): Call<JsonElement>
 
     @POST
     fun serviceCall(@Url url: String?): Call<JsonElement>
@@ -54,6 +67,7 @@ interface BarsysInterfaces {
         @Body userModel: UserModelUpdate,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
+
     @POST
     fun serviceCall(
         @Url url: String,

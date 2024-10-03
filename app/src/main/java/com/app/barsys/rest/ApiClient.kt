@@ -1,6 +1,5 @@
 package com.app.barsys.rest
 
-
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -18,6 +17,7 @@ object ApiClient {
     //private static final String BASE_URL = "http://34.74.248.75/api/"; Old Not to Use
     private var retrofit: Retrofit? = null
     private var retrofitMedyo: Retrofit? = null
+
     val client: Retrofit?
         get() {
             if (retrofit == null) {
@@ -44,4 +44,5 @@ object ApiClient {
             }
             return retrofitMedyo
         }
+
 }

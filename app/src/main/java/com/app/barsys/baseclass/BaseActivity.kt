@@ -62,6 +62,7 @@ import com.app.barsys.models.RecipeCountModel.CREATOR.getRecipeList
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
+import com.app.barsys.models.ShippingInfoModel
 import com.app.barsys.models.StatEvent
 import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.models.StationModel
@@ -260,6 +261,40 @@ open class BaseActivity : AppCompatActivity() {
 
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var context: Context
+
+    open fun checkMachineExistence(context: Context?, machineCode: String?, tag: String?) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.checkMachineExistence("user/checkMachineExistence?machineId=$machineCode",
+                accessToken
+            )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun submitShippingInformation(
+        context: Context?,
+        shippingInfoModel: ShippingInfoModel?,
+        tag: String?
+    ) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.shippingInformation("user/barsys360MixerOrderStoreRecords?" +
+                    "machineId=${shippingInfoModel?.machineId}&" +
+                    "name=${shippingInfoModel?.name}&" +
+                    "address1=${shippingInfoModel?.address1}&" +
+                    "address2=${shippingInfoModel?.address2}&" +
+                    "city=${shippingInfoModel?.city}&" +
+                    "state=${shippingInfoModel?.state}&" +
+                    "country=${shippingInfoModel?.country}&" +
+                    "zip_code=${shippingInfoModel?.zip_code}&" +
+                    "phone=${shippingInfoModel?.phone}&" +
+                    "email=${shippingInfoModel?.email}", accessToken)
+        callService(call, tag!!, context!!)
+    }
 
     open fun loginApiCall(
         context: Context?, email_address: String, password: String, tag: String?
@@ -1020,6 +1055,7 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun getIngredientMixerApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
+        Log.d("TAG", "getIngredientMixerApicall: $accessToken")
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "ingredient/mixer", accessToken!!
@@ -1571,6 +1607,8 @@ open class BaseActivity : AppCompatActivity() {
                                 if (tag.equals("loginV1")) {
                                     val responseInterface = context as? ResponseInterface
                                     responseInterface?.error(jObjError.getString("msg"), tag)
+                                } else if (tag.equals(Constants.FreeMixOrderCall)) {
+                                    Log.d("TAG", "onResponse: ${jObjError.getString("msg")}")
                                 } else {
                                     //   if (tag != "loginApiCall") {
                                     when {

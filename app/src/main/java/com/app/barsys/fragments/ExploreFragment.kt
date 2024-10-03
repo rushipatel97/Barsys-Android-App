@@ -1,8 +1,6 @@
 package com.app.barsys.fragments
 
 import android.Manifest
-import android.app.Dialog
-import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Rect
@@ -11,7 +9,6 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -39,10 +36,7 @@ import com.app.barsys.adapter.MedyoOptionAdapter
 import com.app.barsys.adapter.MixologistAdapter
 import com.app.barsys.adapter.ProductsAdapter
 import com.app.barsys.adapter.VideoCarouselAdapter
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.bluetooth.AvailableMachinesDialog
-import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
@@ -50,13 +44,11 @@ import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.otamodule.app.ConnectionReceiver
-import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
@@ -137,7 +129,6 @@ class ExploreFragment : Fragment() {
         setMedyoData()
         //setBars()
         playAndPauseVideoByScroll()
-
     }
 
     private fun init(view: View) {

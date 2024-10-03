@@ -43,6 +43,7 @@ import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
 import com.app.barsys.baseclass.BaseActivity;
+import com.app.barsys.utils.Config;
 import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
@@ -360,7 +361,6 @@ public class BLservice implements DataListener {
     }
 
     private final BluetoothGattCallback mGattCallback = new BluetoothGattCallback() {
-
         @Override
         public void onConnectionStateChange(final BluetoothGatt gatt, final int status, final int newState) {
             if (activity == null) {
@@ -372,11 +372,9 @@ public class BLservice implements DataListener {
                     return;
                 }
             }
-
             switch (newState) {
                 case BluetoothProfile.STATE_CONNECTED:
                     btConnect = true;
-
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -405,6 +403,11 @@ public class BLservice implements DataListener {
 
                         if (activity instanceof HomeActivity) {
                             ((HomeActivity) activity).updateBluetoothIcon();
+                            ((HomeActivity) activity).checkMachineExistence(
+                                    activity,
+                                    Config.Companion.getPrefString(Constants.deviceName360),
+                                    Constants.FreeMixOrderCall
+                            );
                         } else if (activity instanceof RecipeActivity) {
                             ((RecipeActivity) activity).setBluetoothIcon();
                         }
@@ -464,6 +467,7 @@ public class BLservice implements DataListener {
                     activity.sendBroadcast(new Intent().setAction(ACTION_GATT_DISCONNECTED));
 
                     break;
+
                 default:
                     Log.e("gattCallback", "STATE_OTHER");
             }

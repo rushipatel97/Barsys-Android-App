@@ -88,6 +88,7 @@ import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getJsonString
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
@@ -109,8 +110,11 @@ import com.app.barsys.utils.Constants.SearchMappingApiCall
 import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
+import com.app.barsys.utils.Constants.authToken
 import com.app.barsys.utils.Constants.convertIfAlphabetical
+import com.app.barsys.utils.Constants.deviceName360
 import com.app.barsys.utils.Constants.openFlutterCode
+import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
 import com.bumptech.glide.Glide
@@ -132,7 +136,6 @@ import java.util.concurrent.TimeUnit
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
-
     private lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -196,11 +199,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private var scheduledExecutor: ScheduledExecutorService? = null
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         init()
-
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
@@ -249,6 +252,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
+        Log.d("TAG", "checkMachineExistence: ${getPrefString(authToken)}")
 
         /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
@@ -325,7 +329,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         startActivityForResult(intent, MoreOptionRequestCode)
     }
 
-
     private fun getIdFromUri(uri: Uri): Int? {
         // Extract the path segment after "recipe/"
         val pathSegments = uri.pathSegments
@@ -337,7 +340,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private fun init() {
         initDrawer()
         viewPager = findViewById(R.id.viewPager)
-
 
         val homeView: View = findViewById(R.id.homeView)
         val createView: View = findViewById(R.id.createView)
@@ -455,7 +457,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)
         val terms_service_tv = findViewById<TextView>(R.id.terms_service_tv)
         val about_us_Tv = findViewById<TextView>(R.id.about_us_Tv)
-
 
         drawerLayout.addDrawerListener(this)
 
@@ -807,7 +808,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
             var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
-
+            Log.d("TAG", "openDialog: ${Constants.is360OnBoardOpen}")
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("only_360")
@@ -1388,7 +1389,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun saveDeviceName360(machineName: String) {
-        Config.setPrefString(Constants.deviceName360, machineName)
+        Config.setPrefString(deviceName360, machineName)
         // Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
     }
 
@@ -1451,7 +1452,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals(GetExploreVideos, ignoreCase = true)) {
+        if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
+            val jsonObject = jsonElement?.asJsonObject
+            val message = getJsonString(jsonObject, "msg")
+            Log.d("TAG", "check machine existence: $message")
+            FreeMixerDialog(this).showdialog()
+        } else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
             val exploreVideoModels: ArrayList<ExploreVideoModel> =
                 ExploreVideoModel.getAllExploreVideos(jsonElement!!)
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()

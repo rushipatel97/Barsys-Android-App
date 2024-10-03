@@ -32,8 +32,20 @@ class Commons {
             val emailRegex =
                 "^[a-zA-Z0-9_+&*-]+(?:\\.[a-zA-Z0-9_+&*-]+)*@(?:[a-zA-Z0-9-]+\\.)+[a-zA-Z]{2,7}$"
             val pattern = Pattern.compile(emailRegex)
-            val matcher = pattern.matcher(input)
+            val matcher = pattern.matcher(input!!)
             return matcher.matches()
+        }
+
+        fun checkZipCode(input: String?): Boolean {
+            val emailRegex =
+                "^.{4,6}\$"
+            val pattern = Pattern.compile(emailRegex)
+            val matcher = pattern.matcher(input!!)
+            return matcher.matches()
+        }
+
+        fun checkPhoneDigits(input: String?): Boolean {
+            return input!!.length == 10
         }
 
         // Function to check if the input is a valid mobile number
