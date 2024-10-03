@@ -410,6 +410,11 @@ public class BLservice implements DataListener {
                             );
                         } else if (activity instanceof RecipeActivity) {
                             ((RecipeActivity) activity).setBluetoothIcon();
+                            ((RecipeActivity) activity).checkMachineExistence(
+                                    activity,
+                                    Config.Companion.getPrefString(Constants.deviceName360),
+                                    Constants.FreeMixOrderCall
+                            );
                         }
                     });
 
