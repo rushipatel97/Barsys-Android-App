@@ -13,17 +13,17 @@
     <string name="disconnecting">Disconnecting from</string>
     <string name="disconnected">Disconnected from</string>
     <string name="send_data">Sending Data</string>
-    <string name="transfer_complete">Transfer complete</string>
-    <string name="bt_settings">BT Settings</string>
-    <string name="not_paired">Device not on the list? Pair in the phones Bluetooth settings first</string>
-    <string name="turn_on_bt">Please turn on Bluetooth</string>
+    <string name="transfer_complete">Transfer completed</string>
+    <string name="bt_settings">Bluetooth Settings</string>
+    <string name="not_paired">Device is not in the list? pair with bluetooth of your phone.</string>
+    <string name="turn_on_bt">Please turn on bluetooth</string>
     <string name="not_enable">Not enabled</string>
     <string name="mac_addr">Mac Address</string>
     <string name="send">Send</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="not_connect">Device not connected</string>
-    <string name="no_internet_message">Please check your internet connection</string> <!--No Internet Error Message-->
+    <string name="no_internet_message">Please check internet connection</string> <!--No Internet Error Message-->
     <string name="process_cancelled">Process Cancelled</string>
     <string name="remove_glass_str">Remove the glass from the glass tray to continue.</string>
     <!-- TODO: Remove or change this placeholder text -->
@@ -36,11 +36,33 @@
     <string name="error_msg_number_registerd">Number already registered,Please use a different number.</string>
     <string name="age_warning">Oops! You need to be %s+ to enter the app.</string> <!--use into DOB Fail Screen-->
 
+    <!--below string in welcome screen-->
+    <string name="my_bar">My Bar</string>
+    <string name="craft">Craft</string>
+    <string name="create">Create</string>
+    <string name="explore">Explore</string>
+    <string name="search_recipes">Search Recipes</string>
+    <string name="your_personal_bar">Your personal bar! List all your ingredients here, from liquors to mixers, and let the app suggest what you can craft.</string>
+    <string name="getInspired">Get inspired! Based on what’s in your bar, discover thousands of cocktails you can create right now.</string>
+    <string name="unleash_creativity">Unleash your creativity! Design your own unique cocktails or edit existing ones. Save them for later or craft them instantly.</string>
+    <string name="discover_something_new">Discover something new! Explore fresh cocktails, themed mixlists, and exclusive content from brands and mixologists.</string>
+    <string name="find_what_you_need">Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function.</string>
+    <string name="gather_cocktail_info">Gathering cocktail information…Please wait</string>
+    <string name="gathering_cocktail_info">Gathering cocktail information…</string>
+    <string name="mixing_up_the_magic">Mixing up the magic…</string>
+    <string name="preparing_your_perfect_pour">Preparing your perfect pour…</string>
+    <string name="shaking_things_up">Shaking things up…</string>
+    <string name="adding_the_final_touches">Adding the final touches…</string>
+    <string name="sourcing_the_finest_ingredients">Sourcing the finest ingredients…</string>
+    <string name="almost_ready_to_serve">Almost ready to serve…</string>
+    <string name="finalizing_your_experience">Finalizing your experience…</string>
+    <string name="just_a_few_more_drops">Just a few more drops…</string>
+
     <!-- below String in Login Screen-->
     <string name="str_please_select_terms_of_service">Please select Terms of Service</string>
-    <string name="str_please_privacy_policy">Please Privacy Policy</string>
-    <string name="str_phone_number_already_verify">Phone number already verify</string>
-    <string name="str_please_enter_proper_mobile_number">Please enter proper Mobile Number</string>
+    <string name="str_please_privacy_policy">Please select Privacy Policy</string>
+    <string name="str_phone_number_already_verify">Phone number already verified</string>
+    <string name="str_please_enter_proper_mobile_number">Please enter valid Mobile Number</string>
     <string name="str_please_enter_mobile_number">Please enter Mobile Number</string>
 
     <!--below String in Enter Name Screen-->
@@ -98,10 +120,10 @@
     <string name="str_dob_is_registered">DOB is registered</string>
 
     <!--EnterName Screen-->
-    <string name="str_user_name_is_registered">User Name is registered</string>
+    <string name="str_user_name_is_registered">Username is registered</string>
 
     <!--ForgotPassword Screen-->
-    <string name="str_resent_successfully">Resent Successfully</string>
+    <string name="str_resent_successfully">Re-sent Successfully</string>
 
     <!--Home Screen-->
     <string name="str_please_connect_to_coaster">Please connect to coaster</string>
@@ -198,4 +220,22 @@
     <string name="error_valid_zip_code">Please enter valid zipcode</string>
     <string name="error_phone">Please enter phone number</string>
     <string name="error_invalid_phone">Enter valid phone number</string>
+
+    //login
+    <string name="login">Login</string>
+    <string name="phone_no_verification">"PhoneNumber Verification"</string>
+    <string name="signup">Sign Up</string>
+    <string name="termsofService">Terms of Service</string>
+    <string name="privacyPolicy">Privacy Policy</string>
+    <string name="request_verification_code">Request Verification Code</string>
+    <string name="select_country">Select Country</string>
+
+    //welcome
+    <string name="welcome">Welcome</string>
+    <string name="one_stop_for_cocktails">One stop for Cocktails, created and curated just for You!</string>
+    <string name="downloading_data">Downloading Data</string>
+    <string name="new_user">New User?</string>
+    <string name="create_new_account">Create a new account</string>
+    <string name="first_time_migrating_from_coaster">First time migrating from the Barsys Coaster App?</string>
+    <string name="migrate_my_account">Migrate my account</string>
 </resources>

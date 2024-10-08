@@ -51,6 +51,33 @@ object Constants {
     const val mlString = " ML"
     const val ozString = " OZ"
 
+    //intent tags
+    const val isFromLogin = "isFromLogin"
+    const val isFromUserMigrationLogin = "isFromUserMigrationLogin"
+    const val contentType = "contentType"
+    const val contentId = "contentId"
+    const val url = "url"
+    const val terms = "terms"
+    const val isPhoneVerify = "is_phone_verify"
+    const val dialCode = "dialCode"
+
+    //url tags
+    const val migrationUrl = "https://migration.thebarsys.com/Login.html"
+    const val termsServiceUrl = "https://barsys.com/terms-of-service"
+    const val privacyPolicyUrl = "https://barsys.com/privacy-policy"
+
+    //picker tags
+    const val countryPicker = "COUNTRY_PICKER"
+
+    //api tags
+    const val loginV1 = "loginV1"
+    const val verifyPhone = "verifyPhone"
+    const val verifyPhoneAcc = "verifyPhoneAcc"
+    const val updateUser = "updateUser"
+
+    //parcelable tags
+    const val userModel = "userModel"
+
     /*Preferences tags*/
     const val codeVerified = "codeVerified"
     const val authToken = "authenticationToken"
