@@ -55,7 +55,8 @@ class MyMixListFragment : Fragment() {
                 requireContext(),
                 (requireActivity() as AllMixListActivity)
             )
-            val layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
+//            val layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
+            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             myMixListRv.layoutManager = layoutManager
             myMixListRv.adapter = readyAdapter
             myMixListRv.onFlingListener = null

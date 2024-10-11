@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.CreateEditMixListActivity
+import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
@@ -35,8 +36,10 @@ class MyMixListAdapter(
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
+        val mixListSubTitleTv: TextView = itemView.findViewById(R.id.mixListSubTitleTv)
         val mixListMainLayout: RelativeLayout = itemView.findViewById(R.id.mixListMainLayout)
-        val moreOptionIv: ImageView = itemView.findViewById(R.id.moreOptionIv)
+//        val moreOptionIv: ImageView = itemView.findViewById(R.id.moreOptionIv)
+        val rightArrowIv: ImageView = itemView.findViewById(R.id.rightArrowIv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AllMixListViewHolder {
@@ -48,19 +51,19 @@ class MyMixListAdapter(
 
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
-
         Glide.with(mContext).load(allMixList.playListImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.playListName
-        holder.moreOptionIv.visibility = View.VISIBLE
+        holder.rightArrowIv.visibility = View.VISIBLE
 
         holder.mixListMainLayout.setOnClickListener {
-            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+//            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+            val intent = Intent(mContext, MixDetailsActivity::class.java)
             intent.putExtra("playListId", allMixList.playListId)
             intent.putExtra("isFromMyMixList", true)
             (mContext as AllMixListActivity).startActivityForResult(intent, 222)
         }
-        holder.moreOptionIv.setOnClickListener {
-            val customDialog = MoreOptionMixListCustomDialog(mContext, holder.moreOptionIv, true)
+        holder.rightArrowIv.setOnClickListener {
+            val customDialog = MoreOptionMixListCustomDialog(mContext, holder.rightArrowIv, true)
             customDialog.setEditClickListener {
                 val userPlayList =
                     AppDatabase.getDatabase(mContext)?.userPlaylistDao()?.getAllRecipe(

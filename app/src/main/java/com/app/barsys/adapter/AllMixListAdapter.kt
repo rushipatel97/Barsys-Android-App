@@ -10,12 +10,12 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
+import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.RequestOptions
 import com.makeramen.roundedimageview.RoundedImageView
 
 
@@ -33,16 +33,19 @@ class AllMixListAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AllMixListViewHolder {
+        val view = LayoutInflater.from(parent.context)
+            .inflate(R.layout.item_mixlist_layout, parent, false)
+        return AllMixListViewHolder(view)
 
-        if (mContext is AllMixListActivity) {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_mixlist_gridview_layout, parent, false)
-            return AllMixListViewHolder(view)
-        } else {
-            val view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_mixlist_layout, parent, false)
-            return AllMixListViewHolder(view)
-        }
+//        if (mContext is AllMixListActivity) {
+//            val view = LayoutInflater.from(parent.context)
+//                .inflate(R.layout.item_mixlist_gridview_layout, parent, false)
+//            return AllMixListViewHolder(view)
+//        } else {
+//            val view = LayoutInflater.from(parent.context)
+//                .inflate(R.layout.item_mixlist_layout, parent, false)
+//            return AllMixListViewHolder(view)
+//        }
     }
 
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
@@ -52,12 +55,14 @@ class AllMixListAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
-        if (!(mContext is AllMixListActivity)) {
-            holder.mixListSubTitleTv.text = allMixList.description
-        }
+        holder.mixListSubTitleTv.text = allMixList.description
+//        if (!(mContext is AllMixListActivity)) {
+//            holder.mixListSubTitleTv.text = allMixList.description
+//        }
 
         holder.mixListMainLayout.setOnClickListener {
-            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+//            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+            val intent = Intent(mContext, MixDetailsActivity::class.java)
             intent.putExtra("playListId", allMixList.playListId)
             intent.putExtra("isFromMyMixList", false)
             (mContext as BaseActivity).startActivityForResult(

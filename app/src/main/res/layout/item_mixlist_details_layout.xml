@@ -6,9 +6,10 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="250dp"
+        android:layout_height="180dp"
         android:layout_marginTop="18dp"
-        android:layout_marginEnd="15dp">
+        android:layout_marginEnd="15dp"
+        android:layout_marginStart="15dp">
         <com.makeramen.roundedimageview.RoundedImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -46,7 +47,7 @@
             android:layout_height="50dp"
             android:layout_alignParentBottom="true"
             android:layout_marginBottom="15dp"
-            android:layout_toStartOf="@id/arrowIv">
+            android:layout_toStartOf="@id/tvCraft">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -82,14 +83,20 @@
 
         </RelativeLayout>
 
-        <ImageView
-            android:id="@+id/arrowIv"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+        <TextView
+            android:id="@+id/tvCraft"
+            android:paddingStart="16dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="10dp"
+            android:background="@drawable/craft_btn"
+            android:textColor="@color/white"
+            android:text="@string/craft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_alignParentBottom="true"
             android:layout_marginEnd="15dp"
-            android:layout_marginBottom="10dp"
-            android:src="@drawable/right_arrow_2" />
+            android:layout_marginBottom="10dp" />
     </RelativeLayout>
 </RelativeLayout>

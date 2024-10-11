@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
@@ -402,7 +403,8 @@ class ExploreFragment : Fragment() {
 
         seeAllLayout.visibility = View.VISIBLE
         seeAllLayout.setOnClickListener {
-            val intent = Intent(context, ExploreRecipeActivity::class.java)
+//            val intent = Intent(context, ExploreRecipeActivity::class.java)
+            val intent = Intent(context, AllMixListActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }

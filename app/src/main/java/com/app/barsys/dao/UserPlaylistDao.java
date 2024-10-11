@@ -26,6 +26,9 @@ public interface UserPlaylistDao {
     @Query("SELECT name FROM user_playlists where playListId = :playListId")
     String getName(int playListId);
 
+    @Query("SELECT playListImage FROM user_playlists where playListId = :playListId")
+    String getPlayListImage(int playListId);
+
     @Insert
     void insert(UserPlayListsTable recipeModel);
 

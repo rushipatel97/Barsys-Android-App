@@ -1,6 +1,7 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -45,7 +46,8 @@ class BarsysMixlistFragment : Fragment() {
                barsysMixListRv.adapter = readyAdapter
                barsysMixListRv.onFlingListener = null*/
             val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
-            val layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
+//            val layoutManager = GridLayoutManager(context, 2, GridLayoutManager.VERTICAL, false)
+            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             barsysMixListRv.layoutManager = layoutManager
             barsysMixListRv.adapter = readyAdapter
             barsysMixListRv.onFlingListener = null

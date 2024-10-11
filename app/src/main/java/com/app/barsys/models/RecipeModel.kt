@@ -111,16 +111,13 @@ class RecipeModel {
     var recipesIngredients: String? = ""
 
     @Ignore
-    var curatedIngredientsBaseModels: ArrayList<CuratedIngredientsBaseModel> =
-        ArrayList()
+    var curatedIngredientsBaseModels: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
     @Ignore
-    var curatedIngredientsGarnishModels: ArrayList<CuratedIngredientsGarnishModel> =
-        ArrayList()
+    var curatedIngredientsGarnishModels: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
     @Ignore
-    var curatedMixersBaseModels: ArrayList<CuratedMixersBaseModel> =
-        ArrayList()
+    var curatedMixersBaseModels: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
     @Ignore
     var isFromCreate = 0

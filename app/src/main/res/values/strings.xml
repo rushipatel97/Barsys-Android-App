@@ -38,7 +38,6 @@
 
     <!--below string in welcome screen-->
     <string name="my_bar">My Bar</string>
-    <string name="craft">Craft</string>
     <string name="create">Create</string>
     <string name="explore">Explore</string>
     <string name="search_recipes">Search Recipes</string>
@@ -220,6 +219,17 @@
     <string name="error_valid_zip_code">Please enter valid zipcode</string>
     <string name="error_phone">Please enter phone number</string>
     <string name="error_invalid_phone">Enter valid phone number</string>
+
+    <!--below strings for MixDetailsActivity-->
+    <string name="cocktails">Cocktails</string>
+    <string name="ingredients">Ingredients</string>
+    <string name="palomaSeries">Paloma Series</string>
+
+    <!--below string is cocktails fragment-->
+    <string name="craft">Craft</string>
+    <string name="garnishes">Garnish</string>
+    <string name="additionalIngredients">Additional Ingredients</string>
+    <string name="unavailable">Unavailable</string>
 
     //login
     <string name="login">Login</string>

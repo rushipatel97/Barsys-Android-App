@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.Constants
@@ -43,7 +44,8 @@ class ExploreRecipeAdapter(
         holder.subTitleTv.text = "Explore from our " + crowdFavorite.name
         Glide.with(mContext).load(crowdFavorite.playListImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.recipeImg)
         holder.exploreRecipeLayout.setOnClickListener {
-            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+//            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+            val intent = Intent(mContext, MixDetailsActivity::class.java)
             intent.putExtra("playListId", crowdFavorite.playListId)
             intent.putExtra("isFromMyMixList", false)
             (mContext as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)

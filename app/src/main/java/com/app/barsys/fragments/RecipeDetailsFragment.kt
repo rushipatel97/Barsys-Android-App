@@ -2,6 +2,7 @@ package com.app.barsys.fragments
 
 import android.os.Bundle
 import android.text.Html
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -85,7 +86,6 @@ class RecipeDetailsFragment : Fragment {
         recipeDetailsTitleTv = view.findViewById(R.id.recipeDetailsTitleTv)
         craftInstructionTitleTv = view.findViewById(R.id.craftInstructionTitleTv)
 
-
         garnishInfoTv = view.findViewById(R.id.garnishInfoTv)
         glassInfoTv = view.findViewById(R.id.glassInfoTv)
         shakTechniqueText = view.findViewById(R.id.shakTechniqueText)
@@ -138,6 +138,8 @@ class RecipeDetailsFragment : Fragment {
             recipeModel.curatedIngredientsBaseModels.add(curatedBaseModel)
         }
 
+        Log.d("TAG", "curated ingredient model: ${recipeModel.curatedIngredientsBaseModels}")
+
         ingredientCountTv.text =
             "(" + recipeModel.curatedIngredientsBaseModels.size.toString() + ")"
 
@@ -173,7 +175,7 @@ class RecipeDetailsFragment : Fragment {
             AdditionalGarnishAdapter(recipeModel.curatedIngredientsGarnishModels, requireActivity())
         additionalIngredientsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
         additionalIngredientsRecyclerView.adapter = garnishAdditional
-
+1
        /* var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
         for (item in recipeModel.curatedIngredientsGarnishModels) {
             liquorAndMixerItemModel1!!.add(
