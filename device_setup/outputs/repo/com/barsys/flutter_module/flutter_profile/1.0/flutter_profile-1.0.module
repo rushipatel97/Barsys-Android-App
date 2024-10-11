@@ -1,0 +1,158 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.barsys.flutter_module",
+    "module": "flutter_profile",
+    "version": "1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "profileVariantProfileApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "armeabi_v7a_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "arm64_v8a_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "x86_64_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "flutter_profile-1.0.aar",
+          "url": "flutter_profile-1.0.aar",
+          "size": 21964221,
+          "sha512": "90ea9d178877304c7aba50cbe0c6a24e9463733ca19b859c38a6323a63917481a7c60d565fd975a18a6c01d9d03e613bda5a9f09cb7f34fb7f445a5d77b06806",
+          "sha256": "c655d9c79100b4460085632bf0e7435eafae72f2b42cbf4576a464d6e8451d6b",
+          "sha1": "bac383fc256960194eb1c24a45df68df094457a6",
+          "md5": "0f96d1aa27f2b68a4114bd29597f5524"
+        }
+      ]
+    },
+    {
+      "name": "profileVariantProfileRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "armeabi_v7a_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "arm64_v8a_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        },
+        {
+          "group": "io.flutter",
+          "module": "x86_64_profile",
+          "version": {
+            "requires": "1.0.0-36335019a8eab588c3c2ea783c618d90505be233"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "flutter_profile-1.0.aar",
+          "url": "flutter_profile-1.0.aar",
+          "size": 21964221,
+          "sha512": "90ea9d178877304c7aba50cbe0c6a24e9463733ca19b859c38a6323a63917481a7c60d565fd975a18a6c01d9d03e613bda5a9f09cb7f34fb7f445a5d77b06806",
+          "sha256": "c655d9c79100b4460085632bf0e7435eafae72f2b42cbf4576a464d6e8451d6b",
+          "sha1": "bac383fc256960194eb1c24a45df68df094457a6",
+          "md5": "0f96d1aa27f2b68a4114bd29597f5524"
+        }
+      ]
+    },
+    {
+      "name": "profileVariantProfileSourcePublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "flutter_profile-1.0-sources.jar",
+          "url": "flutter_profile-1.0-sources.jar",
+          "size": 1694,
+          "sha512": "f756b19c7dd2597613596305986a19e49e6d7ac5c5c58e8fa13dab87c0003436e5a7b73ad65e2d41dfa7f3264bd81782416bf41b321c8c67ffd270a583db2e4f",
+          "sha256": "a94b60e455d402af5591e0365e0ff4e5634356624eacb4b6230620dceb0b9b0d",
+          "sha1": "d73144be4456ba1ed13a7c9494893eba15890921",
+          "md5": "05fb67661ce8bed2aaa8477064394461"
+        }
+      ]
+    },
+    {
+      "name": "profileVariantProfileJavaDocPublication",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "flutter_profile-1.0-javadoc.jar",
+          "url": "flutter_profile-1.0-javadoc.jar",
+          "size": 269325,
+          "sha512": "01c96806ba90b791de364ae3a3575b869db1ce6c97737fbae01232df53f3f31d8a9696a8f396fb843e2246ed3680932e17f3acb66ebff1abf7dddcdba740189c",
+          "sha256": "a79a3125d61ff0801e9941edba602944a924df10c5d101441dddf6a8ca1e630e",
+          "sha1": "0e665b15f28ab446cd9f3063fbb04d68d5050724",
+          "md5": "6327e1b51a8e92ab2c428cf06c34485f"
+        }
+      ]
+    }
+  ]
+}

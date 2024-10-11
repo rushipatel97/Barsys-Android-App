@@ -62,7 +62,7 @@
                 android:layout_marginHorizontal="17dp"
                 android:backgroundTint="@color/white"
                 android:fontFamily="@font/sf_pro_display_regular"
-                android:hint="Enter Drink Name"
+                android:hint="Name your drink"
                 android:letterSpacing="0.01"
                 android:maxLines="1"
                 android:inputType="textCapWords"

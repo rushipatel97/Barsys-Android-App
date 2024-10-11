@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.RecipeModel
 
 @Dao
 interface MixologistsDao {
@@ -17,6 +18,9 @@ interface MixologistsDao {
 
     @get:Query("SELECT * FROM mixologists LIMIT 6")
     val allLimit5: List<MixologistModel>
+
+    @Query("SELECT * FROM mixologists where id = :id")
+    fun getFromId(id: Int): MixologistModel
 
     @Insert
     fun insert(ingredients: MixologistModel)

@@ -72,7 +72,7 @@ class CocktailMixologistAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", cocktailsMixologist.id)
-            intent.putExtra("isCustom", true)
+            intent.putExtra("isCustom", false)
             (mContext as BaseActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode

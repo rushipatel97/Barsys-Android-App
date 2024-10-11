@@ -1,0 +1,83 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.example.FlutterToast",
+    "module": "fluttertoast_release",
+    "version": "1.0",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "7.5"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "fluttertoast_release-1.0.aar",
+          "url": "fluttertoast_release-1.0.aar",
+          "size": 10521,
+          "sha512": "2b651d404f784e63846ee22373612be4107a2993241fda25afd5a8e01f17b749b021e622b39f8d0ccbeaf26a76945c471226a9d6bf69bade448d390451cf296d",
+          "sha256": "33df22b86d81815ae68bd26f1c076e9935a6e89ba2b430ad7ec523699f39f084",
+          "sha1": "4e58ec3370c146efe3389d5548e02afc85001f44",
+          "md5": "fc06bd3aff33a962bcf88618b62aaefd"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.flutter",
+          "module": "flutter_embedding_release",
+          "version": {
+            "requires": "1.0.0-edd8546116457bdf1c5bdfb13ecb9463d2bb5ed4"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib-jdk7",
+          "version": {
+            "requires": "1.7.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "fluttertoast_release-1.0.aar",
+          "url": "fluttertoast_release-1.0.aar",
+          "size": 10521,
+          "sha512": "2b651d404f784e63846ee22373612be4107a2993241fda25afd5a8e01f17b749b021e622b39f8d0ccbeaf26a76945c471226a9d6bf69bade448d390451cf296d",
+          "sha256": "33df22b86d81815ae68bd26f1c076e9935a6e89ba2b430ad7ec523699f39f084",
+          "sha1": "4e58ec3370c146efe3389d5548e02afc85001f44",
+          "md5": "fc06bd3aff33a962bcf88618b62aaefd"
+        }
+      ]
+    }
+  ]
+}

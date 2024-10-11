@@ -84,7 +84,7 @@ class SelectedBottomLiquorAndMixerAdapter(
         holder.plusSignLayout.setOnClickListener {
             var qtyList = holder.qtyTv.text.toString().split(" ")
             var selectedQty: Double = qtyList[0].toDouble()
-            if (isMlSelect && selectedQty < 270) {
+            if (isMlSelect && selectedQty < 950) {
                 selectedQty += 5.0
             } else if (!isMlSelect && selectedQty < 34) {
                 selectedQty += 0.5

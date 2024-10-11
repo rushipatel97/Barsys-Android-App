@@ -544,7 +544,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             drawerLayout.closeDrawer(GravityCompat.END)
             /*val intent = Intent(this, BarsysGuideActivity::class.java)
             startActivity(intent)*/
-            val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
+            /*  val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
+              startActivity(intent)*/
+            val intent = FlutterActivity
+                .withNewEngine()
+                .initialRoute("/")
+                .build(this)
             startActivity(intent)
         }
 
@@ -785,12 +790,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
-                flutterEngine.navigationChannel.setInitialRoute("only_coaster")
+                flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
                 callBackFromFlutterCode()
 
                 whichDeviceSelect = Constants.IS_BARSYS_COSTER
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
-                openFlutterCode("only_coaster", this)
+                openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
             }
 
@@ -811,12 +816,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.d("TAG", "openDialog: ${Constants.is360OnBoardOpen}")
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
-                flutterEngine.navigationChannel.setInitialRoute("only_360")
+                flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
                 callBackFromFlutterCode()
 
                 whichDeviceSelect = Constants.IS_BARSYS_360
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
-                openFlutterCode("only_360", this)
+                openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
             }
 
@@ -1720,8 +1725,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                 /*val intent = Intent(this, BarsysGuideActivity::class.java)
                 startActivity(intent)*/
-                val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
+                val intent = FlutterActivity
+                    .withNewEngine()
+                    .initialRoute("barsys_app_tutorial")
+                    .build(this)
                 startActivity(intent)
+                /*  val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
+                  startActivity(intent)*/
             } else {
                 if (!isDestroyed && !isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
                     myProgressDialog!!.dismiss()
@@ -1922,6 +1932,31 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                 intent.putExtra("recipeModel", recipeModel.id)
                                 intent.putExtra("isCustom", true)
                                 startActivityForResult(intent, MoreOptionRequestCode)
+                            }
+                        }
+                    } else if (deepLink.toString().contains("type=")) {
+                        val uri = Uri.parse(deepLink.toString())
+                        val id = uri.getQueryParameter("id")
+                        val type = uri.getQueryParameter("type")
+
+                        if (type.equals("recipe")) {
+                            if (id?.toInt() != 0) {
+                                val intent = Intent(this, RecipeActivity::class.java)
+                                intent.putExtra("recipeId", id?.toInt())
+                                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                            }
+                        } else if (type.equals("mixologist")) {
+                            if (id?.toInt() != 0) {
+                                val mixologistModels: MixologistModel =
+                                    AppDatabase.getDatabase(this)!!
+                                        .mixologistsDao()!!.getFromId(id!!.toInt())
+
+                                val intent = Intent(this, MixologistActivity::class.java)
+                                intent.putExtra("mixologist", mixologistModels)
+                                startActivityForResult(
+                                    intent,
+                                    Constants.MoreOptionRequestCode
+                                )
                             }
                         }
                     }

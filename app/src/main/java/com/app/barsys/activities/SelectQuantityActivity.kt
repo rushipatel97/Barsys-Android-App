@@ -197,7 +197,12 @@ class SelectQuantityActivity : BaseActivity() {
                  enterQtyEdt.setText(qty.toString())
              }*/
 
-            enterQtyEdt.setText(qty.toInt().toString())
+            if (isMlSelect) {
+                enterQtyEdt.setText(qty.toInt().toString())
+            } else {
+                enterQtyEdt.setText(qty.toString())
+            }
+
             enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
 
         }
@@ -246,8 +251,12 @@ class SelectQuantityActivity : BaseActivity() {
                      } else {
                          enterQtyEdt.setText(qty.toString())
                      }*/
+                    if (isMlSelect) {
+                        enterQtyEdt.setText(qty.toInt().toString())
+                    } else {
+                        enterQtyEdt.setText(qty.toString())
+                    }
 
-                    enterQtyEdt.setText(qty.toInt().toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
             }

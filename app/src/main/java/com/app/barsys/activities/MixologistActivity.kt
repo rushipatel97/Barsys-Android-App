@@ -80,7 +80,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             return
         }
         shareImg.setOnClickListener {
-            createDynamicLinkForMixList(
+           /* createDynamicLinkForMixList(
                 mixologist!!.id,
                 mixologist!!.username!!,
                 mixologist!!.aboutMe!!,
@@ -89,7 +89,16 @@ class MixologistActivity : BaseActivity(), ResponseInterface {
             )
             val fkUserId: Int = Config.getPrefInt(Constants.userId)
             val postShareModel = PostShareModel(fkUserId, mixologist!!.id, "1")
-            postShare(this, postShareModel, Constants.PostShareApiCall)
+            postShare(this, postShareModel, Constants.PostShareApiCall)*/
+
+            createDyanmicLinkForAll(
+                mixologist!!.id,
+                "mixologist",
+                mixologist!!.username!!,
+                mixologist!!.aboutMe!!,
+                mixologist!!.userCoverImage!!,
+                this
+            )
         }
 
         Glide.with(this).load(mixologist?.userCoverImage)

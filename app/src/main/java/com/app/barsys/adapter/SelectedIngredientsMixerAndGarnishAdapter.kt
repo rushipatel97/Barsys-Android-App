@@ -107,11 +107,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
-            if (selectedQty <= 270) {
+            if (selectedQty < 950) {
                 if (selectedType == 3) {
                     selectedQty += 1
                 } else {
-                    if (isMlSelect && selectedQty < 270) {
+                    if (isMlSelect && selectedQty < 950) {
                         selectedQty += 5.0
                     } else if (!isMlSelect && selectedQty < 34) {
                         selectedQty += 0.5

@@ -267,7 +267,8 @@ open class BaseActivity : AppCompatActivity() {
         val apiService: BarsysInterfaces =
             ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
-            apiService.checkMachineExistence("user/checkMachineExistence?machineId=$machineCode",
+            apiService.checkMachineExistence(
+                "user/checkMachineExistence?machineId=$machineCode",
                 accessToken
             )
         callService(call, tag!!, context!!)
@@ -282,17 +283,19 @@ open class BaseActivity : AppCompatActivity() {
         val apiService: BarsysInterfaces =
             ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
-            apiService.shippingInformation("user/barsys360MixerOrderStoreRecords?" +
-                    "machineId=${shippingInfoModel?.machineId}&" +
-                    "name=${shippingInfoModel?.name}&" +
-                    "address1=${shippingInfoModel?.address1}&" +
-                    "address2=${shippingInfoModel?.address2}&" +
-                    "city=${shippingInfoModel?.city}&" +
-                    "state=${shippingInfoModel?.state}&" +
-                    "country=${shippingInfoModel?.country}&" +
-                    "zip_code=${shippingInfoModel?.zip_code}&" +
-                    "phone=${shippingInfoModel?.phone}&" +
-                    "email=${shippingInfoModel?.email}", accessToken)
+            apiService.shippingInformation(
+                "user/barsys360MixerOrderStoreRecords?" +
+                        "machineId=${shippingInfoModel?.machineId}&" +
+                        "name=${shippingInfoModel?.name}&" +
+                        "address1=${shippingInfoModel?.address1}&" +
+                        "address2=${shippingInfoModel?.address2}&" +
+                        "city=${shippingInfoModel?.city}&" +
+                        "state=${shippingInfoModel?.state}&" +
+                        "country=${shippingInfoModel?.country}&" +
+                        "zip_code=${shippingInfoModel?.zip_code}&" +
+                        "phone=${shippingInfoModel?.phone}&" +
+                        "email=${shippingInfoModel?.email}", accessToken
+            )
         callService(call, tag!!, context!!)
     }
 
@@ -902,8 +905,8 @@ open class BaseActivity : AppCompatActivity() {
     open fun getRecipeApicall(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
-       /* val apiService: BarsysInterfaces =
-            ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)*/
+        /* val apiService: BarsysInterfaces =
+             ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)*/
         val call = apiService.allGetServiceCall(
             "recipe", accessToken!!
         )
@@ -1256,6 +1259,15 @@ open class BaseActivity : AppCompatActivity() {
         val intent = Intent(android.content.Intent.ACTION_SEND)
         val shareBody =
             "Come see what mixsList I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+        intent.type = "text/plain"
+        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        context.startActivity(Intent.createChooser(intent, "Share MixsList"))
+    }
+
+    fun sendLinkForMixologist(uri: Uri, context: Context) {
+        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val shareBody =
+            "Come see what mixologist I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
         intent.type = "text/plain"
         intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share MixsList"))
@@ -2554,6 +2566,53 @@ open class BaseActivity : AppCompatActivity() {
                             val shortLink: Uri? = task.result.shortLink
                             if (shortLink != null) {
                                 sendLink(shortLink, context)
+                            }
+                        }
+                    }
+                    if (!context.isDestroyed && finalMyProgressDialog != null && finalMyProgressDialog.isShowing) {
+                        finalMyProgressDialog.dismiss()
+                    }
+                }
+        }
+    }
+
+    open fun createDyanmicLinkForAll(
+        id: Int, type: String, recipeName: String,
+        description: String, imageUrl: String, context: Context?
+    ) {
+
+        if (context != null) {
+            var myProgressDialog: MyProgressDialog? = null
+            if (!(context as Activity).isDestroyed) {
+                myProgressDialog = MyProgressDialog.show(context, "", "")
+            }
+            val finalMyProgressDialog = myProgressDialog
+            FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://thebarsys.com?id=$id&type=$type"))
+                .setDomainUriPrefix("https://barsysc.page.link").setSocialMetaTagParameters(
+                    DynamicLink.SocialMetaTagParameters.Builder().setTitle(recipeName)
+                        .setDescription(
+                            Html.fromHtml(description).toString()
+                        ).setImageUrl(
+                            Uri.parse(imageUrl)
+                        ).build()
+                ).setAndroidParameters(
+                    DynamicLink.AndroidParameters.Builder().build()
+                ) // Open links with com.example.ios on iOS
+                .setIosParameters(
+                    DynamicLink.IosParameters.Builder("com.llc.barsysapp").build()
+                ).buildShortDynamicLink()
+                .addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        if (task.result != null) {
+                            val shortLink: Uri? = task.result.shortLink
+                            if (shortLink != null) {
+                                if (type.equals("recipe")) {
+                                    sendLink(shortLink, context)
+                                } else if (type.equals("mixologist")) {
+                                    sendLinkForMixologist(shortLink, context)
+                                }
+
                             }
                         }
                     }

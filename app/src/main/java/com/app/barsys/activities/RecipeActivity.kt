@@ -252,6 +252,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             finish()
         }
 
+        if (isCustom) {
+            shareImageView.visibility = View.INVISIBLE
+        }
+
         customizeImageView.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 checkParentChildLogic()
@@ -268,22 +272,32 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
         shareImageView.setOnClickListener {
-            if (isCustom) {
-                if (recipeModel.isCustom == 1) {
-                    createDyanmicLink(
-                        recipeModel.id, 2, 0, recipeModel.name,
-                        recipeModel.description, recipeModel.image, this
-                    )
-                } else {
-                    createDyanmicLink(
-                        recipeModel.id, 1, 0, recipeModel.name,
-                        recipeModel.description, recipeModel.image, this
-                    )
-                }
-            } else {
-                createDyanmicLink(
-                    recipeModel.id, 0, 0, recipeModel.name,
-                    recipeModel.description, recipeModel.image, this
+            /*  if (isCustom) {
+                  if (recipeModel.isCustom == 1) {
+                      createDyanmicLink(
+                          recipeModel.id, 2, 0, recipeModel.name,
+                          recipeModel.description, recipeModel.image, this
+                      )
+                  } else {
+                      createDyanmicLink(
+                          recipeModel.id, 1, 0, recipeModel.name,
+                          recipeModel.description, recipeModel.image, this
+                      )
+                  }
+              } else {
+                  createDyanmicLink(
+                      recipeModel.id, 0, 0, recipeModel.name,
+                      recipeModel.description, recipeModel.image, this
+                  )
+              }*/
+            if (!isCustom) {
+                createDyanmicLinkForAll(
+                    recipeModel.id,
+                    "recipe",
+                    recipeModel.name,
+                    recipeModel.description,
+                    recipeModel.image,
+                    this
                 )
             }
 
@@ -881,12 +895,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
-                flutterEngine.navigationChannel.setInitialRoute("only_coaster")
+                flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
                 callBackFromFlutterCode()
 
                 BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_COSTER
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
-                Constants.openFlutterCode("only_coaster", this)
+                Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
             }
 
@@ -907,12 +921,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
-                flutterEngine.navigationChannel.setInitialRoute("only_360")
+                flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
                 callBackFromFlutterCode()
 
                 BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
-                Constants.openFlutterCode("only_360", this)
+                Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
             }
 

@@ -137,8 +137,8 @@ dependencies {
     implementation ("com.github.Dimezis:BlurView:version-2.0.5")
 
     // Flutter Module
-    debugImplementation("com.barsys.device_setup:flutter_debug:1.0")
-    releaseImplementation("com.barsys.device_setup:flutter_release:1.0")
+    debugImplementation("com.barsys.flutter_module:flutter_debug:1.0")
+    releaseImplementation("com.barsys.flutter_module:flutter_release:1.0")
 
     // Kochava
     implementation("com.kochava.tracker:tracker:5.6.0")
