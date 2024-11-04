@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -69,5 +70,4 @@ class BarsysMixlistFragment : Fragment() {
         barsysMixListRv = view.findViewById(R.id.barsysMixListRv)
         noDataFoundTv = view.findViewById(R.id.noDataFoundTv)
     }
-
 }

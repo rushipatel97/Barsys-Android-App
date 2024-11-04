@@ -80,10 +80,4 @@ class MyMixListFragment : Fragment() {
         myMixListRv = view.findViewById(R.id.myMixListRv)
         noDataFoundTv = view.findViewById(R.id.noDataFoundTv)
     }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-    }
-
-
 }

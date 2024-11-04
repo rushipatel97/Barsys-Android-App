@@ -70,7 +70,6 @@ class MixListDetailsAdapter(
 
             } else {
                 allMixList.likedByYou = 1
-
                 if (allMixList.isCustom == 1) {
                     likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
                 } else {

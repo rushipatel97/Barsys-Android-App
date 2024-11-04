@@ -21,14 +21,14 @@ import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import java.util.Collections
 
 class IngredientsFragment(
     private val playListId: Int, private val recipeModels: ArrayList<RecipeModel>
 ) : Fragment(), View.OnClickListener {
     private val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
-    private val garnishList by lazy { ArrayList<CuratedIngredientsGarnishModel>() }
-    private val grnlst by lazy { ArrayList<CuratedIngredientsGarnishModel>() }
-    private val garnishesList by lazy { ArrayList<String>() }
+    private val additionalIngredientList by lazy { ArrayList<CuratedIngredientsGarnishModel>() }
+    private val garnishList by lazy { ArrayList<String>() }
     private lateinit var rvIngredients: RecyclerView
     private lateinit var rvAdditionalIngredients: RecyclerView
     private lateinit var headerPopUp: RelativeLayout
@@ -106,31 +106,50 @@ class IngredientsFragment(
             recipe.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
                     ?.getAllGarnish(recipe.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+
             for (gr in recipe.curatedIngredientsGarnishModels) {
                 if (gr.requiredExtra == 1) {
                     val name: String = AppDatabase.getDatabase(requireContext())!!.garnishDao()!!
                         .getNameById(gr.fkIngredientGarnish)
                     gr.name = name
-                    garnishList.add(gr)
+                    var isAlreadyInList = false
+                    for (ing in additionalIngredientList) {
+                        if (ing.name == gr.name) {
+                            ing.garnishQuantValue += gr.garnishQuantValue
+                            isAlreadyInList = true
+                            break
+                        }
+                    }
+                    if (!isAlreadyInList) {
+                        additionalIngredientList.add(gr)
+                    }
                 }
             }
 
-            garnishesList.add(Config.getNonRequiredGarnish(requireContext(), recipe.id, true)!![0])
-        }
-
-        for (ingredient in garnishList) {
-            var isAlreadyInList = false
-            for (ing in grnlst) {
-                if (ing.name == ingredient.name) {
-                    ing.garnishQuantValue += ingredient.garnishQuantValue
-                    isAlreadyInList = true
-                    break
+            for (gr in recipe.curatedIngredientsGarnishModels) {
+                if (gr.requiredExtra == 0) {
+                    val name: String = AppDatabase.getDatabase(requireContext())!!.garnishDao()!!
+                        .getNameById(gr.fkIngredientGarnish)
+                    gr.name = name
+                    var isAlreadyInList = false
+                    for (ing in garnishList) {
+                        if (ing == gr.name) {
+                            isAlreadyInList = true
+                            break
+                        }
+                    }
+                    if (!isAlreadyInList) {
+                        garnishList.add(gr.name!!)
+                    }
                 }
             }
-            if (!isAlreadyInList) {
-                grnlst.add(ingredient)
-            }
+
+//            garnishList.add(Config.getNonRequiredGarnish(requireContext(), recipe.id, true)!![0])
         }
+
+        ingredientList.sortBy { it.name }
+        additionalIngredientList.sortBy { it.name }
+        garnishList.sortBy { it }
 
         val ingredientAdapter = RecipeMixerIngredientAdapter(
             requireActivity(), ingredientList, qtyMeasurementText
@@ -140,28 +159,34 @@ class IngredientsFragment(
         rvIngredients.adapter = ingredientAdapter
 
         val additionalIngredientAdapter =
-            RecipeMixerAdditionalIngredientsAdapter(grnlst, requireActivity())
+            RecipeMixerAdditionalIngredientsAdapter(additionalIngredientList, requireActivity())
         rvAdditionalIngredients.layoutManager = LinearLayoutManager(requireActivity())
         rvAdditionalIngredients.adapter = additionalIngredientAdapter
 
         val str = StringBuilder("")
-        val garnishDistinct = garnishesList.distinct()
+        val garnishDistinct = ArrayList<String>()
+        for (garnish in garnishList) {
+            if (!garnishDistinct.contains(garnish)) {
+                garnishDistinct.add(garnish)
+            } else {
+                continue
+            }
+        }
         for (eachStr in garnishDistinct) {
-            str.append(eachStr).append(",")
+            str.append(eachStr).append(", ").trim()
         }
         var commaseparatedlist = str.toString()
         if (commaseparatedlist.isNotEmpty()) {
-            commaseparatedlist = commaseparatedlist.substring(0, commaseparatedlist.length - 1)
+            commaseparatedlist = commaseparatedlist.substring(0, commaseparatedlist.length - 1).trim()
         }
         garnishInfoTv.text = commaseparatedlist
-
 
         if (ingredientList.isEmpty()) {
             ingredientsTv.visibility = View.GONE
             rvIngredients.visibility = View.GONE
             line1.visibility = View.GONE
         }
-        if (garnishList.isEmpty()) {
+        if (additionalIngredientList.isEmpty()) {
             additionalIngredientsTv.visibility = View.GONE
             rvAdditionalIngredients.visibility = View.GONE
             line1.visibility = View.GONE
@@ -181,10 +206,10 @@ class IngredientsFragment(
             R.id.header_ingredient -> {
                 if (rvIngredients.visibility == View.VISIBLE) {
                     rvIngredients.visibility = View.GONE
-                    ivArrowOpenClose.rotation = 0f
+                    ivArrowOpenClose.scaleY = 1f
                 } else {
                     rvIngredients.visibility = View.VISIBLE
-                    ivArrowOpenClose.rotation = 180f
+                    ivArrowOpenClose.scaleY = -1f
                 }
             }
         }

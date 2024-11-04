@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.utils.Commons
 
@@ -32,15 +31,21 @@ class RecipeMixerAdditionalIngredientsAdapter(
     }
 
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
-        val allMixList = exploreRecipeDetailsList[position]
-        holder.item1Tv.text = allMixList.name
-//        if (allMixList.garnishQuantMetricName == null) {
-//            holder.qtyItem1.text =
-//                allMixList.garnishQuantValue.toString() + " " + if (Commons.pickerValue.size > allMixList.garnishQuantMetric) Commons.pickerValue[allMixList.garnishQuantMetric] else "Piece(s)"
-//        } else {
-//            holder.qtyItem1.text =
-//                allMixList.garnishQuantValue.toString() + " " + allMixList.garnishQuantMetricName.toString()
-//        }
+        val additionalIngredient = exploreRecipeDetailsList[position]
+        holder.item1Tv.text = additionalIngredient.name
+        if (additionalIngredient.garnishQuantMetricName == null) {
+            holder.qtyItem1.text =
+                String.format(
+                    "%.02f ${if (Commons.pickerValue.size > additionalIngredient.garnishQuantMetric) Commons.pickerValue[additionalIngredient.garnishQuantMetric] else "Piece(s)"}",
+                    additionalIngredient.garnishQuantValue
+                )
+        } else {
+            holder.qtyItem1.text =
+                String.format(
+                    "%.02f ${Commons.pickerValue[additionalIngredient.garnishQuantMetric]}",
+                    additionalIngredient.garnishQuantValue
+                )
+        }
     }
 
     override fun getItemCount(): Int {

@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
@@ -10,7 +11,6 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
-import com.app.barsys.BuildConfig
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -35,6 +35,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
     private lateinit var shareImageView: ImageView
     private var playListId = 0
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
+    private var isFromMyMixList: Boolean? = null
+    private var playListImg: String? = null
+    private var description: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,9 +54,16 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
         ivBanner = findViewById(R.id.ivBanner)
         backImg = findViewById(R.id.backImg)
         shareImageView = findViewById(R.id.shareImageView)
+        getIntentInfo()
         setClickListeners()
         setViewPagerButtons()
         setData()
+    }
+
+    private fun getIntentInfo() {
+        playListId = intent.getIntExtra("playListId", 0)
+        isFromMyMixList = intent.getBooleanExtra("isFromMyMixList", false)
+        Log.d("TAG", "getIntentInfo: $playListId, $isFromMyMixList")
     }
 
     private fun setClickListeners() {
@@ -62,17 +72,23 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
     }
 
     override fun onClick(v: View?) {
-        when(v!!.id) {
+        when (v!!.id) {
             R.id.backImg -> finish()
             R.id.shareImageView -> {
-//                val sendIntent = Intent()
-//                sendIntent.setAction(Intent.ACTION_SEND)
-//                sendIntent.putExtra(
-//                    Intent.EXTRA_TEXT,
-//                    "Hey check out my app at: https://play.google.com/store/apps/details?id=" + BuildConfig.APPLICATION_ID
-//                )
-//                sendIntent.setType("text/plain")
-//                startActivity(sendIntent)
+                if (!isFromMyMixList!!) {
+                    description = AppDatabase.getDatabase(this)?.playlistDao()?.getDescription(playListId)
+                } else {
+                    //description for user playlist dao is not available in database.
+                }
+                val name = tvTitle.text.toString()
+                createDyanmicLinkForAll(
+                    playListId,
+                    "mixlist",
+                    name,
+                    description = if (isFromMyMixList!! || description.isNullOrEmpty()) "" else description!!,
+                    playListImg!!,
+                    this
+                )
             }
         }
     }
@@ -93,16 +109,18 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun setData() {
-        playListId = intent.getIntExtra("playListId", 0)
-        val isFromMyMixList = intent.getBooleanExtra("isFromMyMixList", false)
-        if (isFromMyMixList) {
+//        if (isFromMyMixList!!) {
+//            shareImageView.visibility = View.INVISIBLE
+//        }
+        if (isFromMyMixList!!) {
             val recipeIds = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.getAllIds(
                 playListId, Config.getPrefInt(
                     Constants.userId
                 )
             )
             tvTitle.text = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getName(playListId)
-            val playListImg = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getPlayListImage(playListId)
+            playListImg =
+                AppDatabase.getDatabase(this)?.userPlaylistDao()?.getPlayListImage(playListId)!!
             Glide.with(this).load(playListImg)
                 .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(ivBanner)
             if (recipeIds != null) {
@@ -121,8 +139,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
         } else {
             val recipeIds = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId)
             tvTitle.text = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId)
-            val desc = AppDatabase.getDatabase(this)?.playlistDao()?.getDescription(playListId)
-            val playListImg = AppDatabase.getDatabase(this)?.playlistDao()?.getPlayListImage(playListId)
+            playListImg = AppDatabase.getDatabase(this)?.playlistDao()?.getPlayListImage(playListId)
             Glide.with(this).load(playListImg)
                 .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(ivBanner)
             if (recipeIds != null) {
@@ -256,6 +273,48 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
 
         fun addFragment(fragment: Fragment) {
             mFragmentList.add(fragment)
+        }
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (data?.hasExtra("id") == true && resultCode == Activity.RESULT_OK) {
+            recipeModels.clear()
+            init()
+            setResult(RESULT_OK)
+        } else if (requestCode == 222 && resultCode == Activity.RESULT_OK) {
+            setData()
+            setResult(RESULT_OK)
+        } else if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+                if (isTabSelected == 2) {
+                    val fromRecipeDetails: Boolean? =
+                        data?.getBooleanExtra("fromRecipeDetails", false)
+
+                    if (fromRecipeDetails == true) {
+                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean? =
+                            data?.getBooleanExtra("isCustom", false)
+                        intent.putExtra("recipeId", recipeId)
+                        intent.putExtra("fromRecipeDetails", true)
+                        intent.putExtra("isCustom", isCustom)
+
+                        val isFromParentChildCheck: Boolean? =
+                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                        if (isFromParentChildCheck == true) {
+                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            intent.putExtra("parentChildMapJson", parentChildMapJson)
+                            intent.putExtra("isFromParentChildCheck", true)
+                        }
+                    }
+                }
+                setResult(RESULT_OK, intent)
+                finish()
+            }
         }
     }
 

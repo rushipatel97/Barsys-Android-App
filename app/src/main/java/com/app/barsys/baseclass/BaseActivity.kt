@@ -1186,51 +1186,6 @@ open class BaseActivity : AppCompatActivity() {
         )
     }
 
-    fun createDynamicLinkForMixList(
-        mixsListId: Int,
-        mixsListName: String,
-        mixsListDescription: String,
-        imageUrl: String,
-        context: Context
-    ) {
-        if (context !is Activity) return
-
-        var myProgressDialog: MyProgressDialog? = null
-        if (!context.isDestroyed) {
-            myProgressDialog = MyProgressDialog.show(context, "", "")
-        }
-
-        val finalMyProgressDialog = myProgressDialog
-
-        FirebaseDynamicLinks.getInstance().createDynamicLink()
-            .setLink(Uri.parse("https://thebarsys.com/mixlist?mixlist=$mixsListId"))
-            .setDomainUriPrefix("https://barsysc.page.link")
-            .setSocialMetaTagParameters(
-                DynamicLink.SocialMetaTagParameters.Builder()
-                    .setTitle(mixsListName)
-                    .setDescription(Html.fromHtml(mixsListDescription).toString())
-                    .setImageUrl(Uri.parse(imageUrl))
-                    .build()
-            )
-            .setAndroidParameters(DynamicLink.AndroidParameters.Builder().build())
-            // Open links with com.example.ios on iOS
-            .setIosParameters(DynamicLink.IosParameters.Builder("com.Barsys.Test").build())
-            .buildShortDynamicLink()
-            .addOnCompleteListener(context) { task ->
-                if (task.isSuccessful) {
-                    val result = task.result
-                    val shortLink = result?.shortLink
-                    if (shortLink != null) {
-                        sendLinkFormixsList(shortLink, context)
-                    }
-                }
-
-                if (!context.isDestroyed && finalMyProgressDialog?.isShowing == true) {
-                    finalMyProgressDialog.dismiss()
-                }
-            }
-    }
-
     fun addSearchEvent(searchTerm: String) {
         val sessionId = getPrefInt(userSessionId)
 
@@ -1268,6 +1223,15 @@ open class BaseActivity : AppCompatActivity() {
         val intent = Intent(android.content.Intent.ACTION_SEND)
         val shareBody =
             "Come see what mixologist I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+        intent.type = "text/plain"
+        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        context.startActivity(Intent.createChooser(intent, "Share MixsList"))
+    }
+
+    fun sendLinkForMixlist(uri: Uri, context: Context) {
+        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val shareBody =
+            "Come see what mixlist I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
         intent.type = "text/plain"
         intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share MixsList"))
@@ -2611,8 +2575,9 @@ open class BaseActivity : AppCompatActivity() {
                                     sendLink(shortLink, context)
                                 } else if (type.equals("mixologist")) {
                                     sendLinkForMixologist(shortLink, context)
+                                } else if (type.equals("mixlist")) {
+                                    sendLinkForMixlist(shortLink, context)
                                 }
-
                             }
                         }
                     }

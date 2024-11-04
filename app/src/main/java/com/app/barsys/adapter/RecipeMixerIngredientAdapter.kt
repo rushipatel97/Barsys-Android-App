@@ -36,13 +36,12 @@ class RecipeMixerIngredientAdapter(private val context: Context,
     override fun onBindViewHolder(holder: RecipeMixerIngredientAdapter.IngredientHolder, position: Int) {
         val ingredient = recipeList[position]
         holder.ingredientItemTv.text = ingredient.name
-//        var qty = ""
-//        qty = if (qtyMeasurementText == "oz") {
-//            Constants.getOZToML(ingredient.baseQuantValue.toString())
-//        } else {
-//            Constants.getMLFromRoundUp(ingredient.baseQuantValue).toString()
-//        }
-//        holder.ingredientValueTv.text = qty + " $qtyMeasurementText"
-        holder.ingredientValueTv.text = String.format("%d ${qtyMeasurementText.toUpperCase(Locale.getDefault())}", ingredient.baseQuantValue.toInt())
+        var qty = ""
+        qty = if (qtyMeasurementText == "oz") {
+            Constants.mGetOZToML(ingredient.baseQuantValue.toString())
+        } else {
+            Constants.mGetMLFromRoundUp(ingredient.baseQuantValue)
+        }
+        holder.ingredientValueTv.text = String.format(qty + " " + qtyMeasurementText.toUpperCase(Locale.getDefault()))
     }
 }

@@ -16,7 +16,6 @@ import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.MixologistModel
-import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel

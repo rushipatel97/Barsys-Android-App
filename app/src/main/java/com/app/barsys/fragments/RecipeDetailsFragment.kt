@@ -138,8 +138,6 @@ class RecipeDetailsFragment : Fragment {
             recipeModel.curatedIngredientsBaseModels.add(curatedBaseModel)
         }
 
-        Log.d("TAG", "curated ingredient model: ${recipeModel.curatedIngredientsBaseModels}")
-
         ingredientCountTv.text =
             "(" + recipeModel.curatedIngredientsBaseModels.size.toString() + ")"
 

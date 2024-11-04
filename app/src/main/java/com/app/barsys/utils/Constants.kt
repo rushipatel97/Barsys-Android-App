@@ -14,7 +14,6 @@ import android.view.View
 import android.widget.TextView
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
-import androidx.core.content.ContextCompat.startActivity
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
@@ -29,7 +28,9 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonParser
 import io.flutter.embedding.android.FlutterActivity
 import java.io.IOException
+import java.text.DecimalFormat
 import java.text.Normalizer
+import java.util.Locale
 import java.util.TimeZone
 import kotlin.math.ceil
 import kotlin.math.round
@@ -973,9 +974,29 @@ object Constants {
         } catch (e: PackageManager.NameNotFoundException) {
             // Instagram app is not installed, will open in browser
         }
-
         activity.startActivity(intent)
     }
 
+    fun mGetOZToML(quantity: String?): String {
+        if (quantity == null) {
+            return "0"
+        }
+        val qty = quantity.replace(",", ".")
+        if (qty.trim().equals("", ignoreCase = true)) {
+            return "0"
+        }
+        val f = qty.toFloat() / 29.5735f
+        return String.format(Locale.getDefault(), "%.2f", f)
+    }
+
+    fun mGetMLFromRoundUp(ounces: Double): String {
+//        return String.format(Locale.getDefault(), "%.2f", round(ounces))
+        return String.format(Locale.getDefault(), "%.2f", ounces)
+    }
+
+    fun roundTwoDecimals(d: Double): Double {
+        val twoDecimals = DecimalFormat("0.00")
+        return java.lang.Double.valueOf(twoDecimals.format(d))
+    }
 
 }
