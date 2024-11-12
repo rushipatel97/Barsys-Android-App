@@ -1962,12 +1962,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             if (id?.toInt() != 0) {
                                 val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.all
                                 var isFromMixlist = false
-                                for (playList in userPlaylists!!) {
+                                /*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {
                                         isFromMixlist = true
                                         break
                                     }
-                                }
+                                }*/
                                 val intent = Intent(this, MixDetailsActivity::class.java)
                                 intent.putExtra("playListId", id!!.toInt())
                                 intent.putExtra("isFromMyMixList", isFromMixlist)

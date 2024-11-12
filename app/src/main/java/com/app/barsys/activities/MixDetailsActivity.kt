@@ -76,7 +76,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
             R.id.backImg -> finish()
             R.id.shareImageView -> {
                 if (!isFromMyMixList!!) {
-                    description = AppDatabase.getDatabase(this)?.playlistDao()?.getDescription(playListId)
+                    description =
+                        AppDatabase.getDatabase(this)?.playlistDao()?.getDescription(playListId)
                 } else {
                     //description for user playlist dao is not available in database.
                 }
@@ -109,10 +110,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
     }
 
     private fun setData() {
-//        if (isFromMyMixList!!) {
-//            shareImageView.visibility = View.INVISIBLE
-//        }
         if (isFromMyMixList!!) {
+            shareImageView.visibility = View.GONE
             val recipeIds = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.getAllIds(
                 playListId, Config.getPrefInt(
                     Constants.userId
