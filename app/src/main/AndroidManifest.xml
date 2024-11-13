@@ -45,6 +45,11 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name=".activities.BarsListActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"/>
+        <activity
             android:name=".activities.MedyoRecipeActivity"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -342,7 +347,6 @@
                     android:scheme="barsys" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".activities.BarsysMixOrder360Activity"
             android:exported="false"

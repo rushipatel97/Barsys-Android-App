@@ -9,7 +9,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CocktailBarsAdapter
+import com.app.barsys.adapter.CocktailMixologistAdapter
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 
 class CocktailBarsFragment : Fragment() {
     private lateinit var cocktailBarsRv: RecyclerView
@@ -25,44 +28,22 @@ class CocktailBarsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         cocktailBarsRv = view.findViewById(R.id.cocktailBarsRv)
-
-        setAdapter()
     }
 
-    private fun setAdapter() {
-        var blogPostModelList = ArrayList<BlogPostModel>()
-        blogPostModelList.add(
-            BlogPostModel(
-                R.drawable.ready_to_pour_img_1,
-                "Classic Margarita",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "6"
-            )
-        )
-        blogPostModelList.add(
-            BlogPostModel(
-                R.drawable.ready_to_pour_img_1,
-                "Classic Margarita",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "6"
-            )
-        )
-        blogPostModelList.add(
-            BlogPostModel(
-                R.drawable.ready_to_pour_img_1,
-                "Classic Margarita",
-                "Lorem, Ipsum, Vueka, Lorem",
-                false,
-                "6"
-            )
-        )
+    fun setAdapter(recipeModels: ArrayList<UserRecipeModel>) {
 
-        val readyAdapter = CocktailBarsAdapter(blogPostModelList, requireContext())
-        val layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
+        val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext())
+        val layoutManager =
+            LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailBarsRv.layoutManager = layoutManager
         cocktailBarsRv.adapter = readyAdapter
         cocktailBarsRv.onFlingListener = null
+
+        AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+            cocktailBarsRv,
+            requireContext(),
+            recipeModels as List<UserRecipeModel>,
+            cocktailBarsRv.layoutManager as LinearLayoutManager
+        )
     }
 }

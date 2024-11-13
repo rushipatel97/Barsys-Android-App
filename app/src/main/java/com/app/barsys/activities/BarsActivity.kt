@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
@@ -12,23 +13,35 @@ import androidx.fragment.app.FragmentPagerAdapter
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutBarsFragment
 import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.UserCuratedIngredientsBaseModel
+import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.models.UserCuratedMixersBaseModel
+import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
+import com.google.gson.JsonElement
+import com.makeramen.roundedimageview.RoundedImageView
 
-class BarsActivity : BaseActivity() {
+class BarsActivity : BaseActivity(), ResponseInterface {
     private lateinit var backImg: ImageView
-    private lateinit var profileImg: ImageView
+    private lateinit var moreIv: ImageView
+    private lateinit var shareImg: ImageView
     private lateinit var aboutTv: TextView
     private lateinit var cocktailsTv: TextView
     private lateinit var barsViewPager: ViewPager
-    private lateinit var imageViewPager: ImageView
-    private lateinit var moreIv: ImageView
+    private lateinit var imageViewPager: RoundedImageView
     private lateinit var titleTv: TextView
+    private var mixologist: MixologistModel? = null
+    private lateinit var cocktailFragment: CocktailBarsFragment
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bars)
@@ -37,14 +50,14 @@ class BarsActivity : BaseActivity() {
     }
 
     private fun init() {
-        profileImg = findViewById(R.id.profileImg)
+        shareImg = findViewById(R.id.shareImg)
         backImg = findViewById(R.id.backImg)
         aboutTv = findViewById(R.id.aboutTv)
+        moreIv = findViewById(R.id.moreIv)
         cocktailsTv = findViewById(R.id.cocktailsTv)
         barsViewPager = findViewById(R.id.barsViewPager)
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
-        moreIv = findViewById(R.id.moreIv)
 
         backImg.setOnClickListener { finish() }
 
@@ -61,8 +74,31 @@ class BarsActivity : BaseActivity() {
         }
         updateButtonBackgrounds(0, buttons)
 
+        mixologist = intent.getParcelableExtra("mixologist")
+
+        if (mixologist == null) {
+            finish()
+            return
+        }
+        shareImg.setOnClickListener {
+            createDyanmicLinkForAll(
+                mixologist!!.id,
+                "mixologist",
+                mixologist!!.username!!,
+                mixologist!!.aboutMe!!,
+                mixologist!!.userCoverImage!!,
+                this
+            )
+        }
+
+        Glide.with(this).load(mixologist?.userCoverImage)
+            .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageViewPager)
+        titleTv.text = mixologist?.username
 
         setViewPager(barsViewPager, buttons)
+        getMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
+
+
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
@@ -72,8 +108,10 @@ class BarsActivity : BaseActivity() {
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
 
-        fragmentAdapter.addFragment(AboutBarsFragment())
-        fragmentAdapter.addFragment(CocktailBarsFragment())
+        cocktailFragment = CocktailBarsFragment()
+
+        fragmentAdapter.addFragment(AboutBarsFragment(mixologist))
+        fragmentAdapter.addFragment(cocktailFragment)
         viewPager.adapter = fragmentAdapter
         viewPager.offscreenPageLimit = 2
         barsViewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
@@ -124,6 +162,111 @@ class BarsActivity : BaseActivity() {
                 if (isSelected) resources.getColor(R.color.black) else resources.getColor(R.color.white)
             button.setBackgroundResource(backgroundResource)
             button.setTextColor(textColor)
+        }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.GetMixologistsDrinks, ignoreCase = true)) {
+            val recipeModels: java.util.ArrayList<UserRecipeModel> =
+                UserRecipeModel().getAllUserRecipe(jsonElement!!)
+
+            //Deleting Recipes
+            val recipeIds: ArrayList<Int> = ArrayList()
+            val recipes = AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(mixologist!!.id)
+            if (recipes != null) {
+                for (rId in recipes) {
+                    recipeIds.add(rId.id)
+                }
+            }
+
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteByUser(mixologist!!.id)
+            for (rId in recipeIds) {
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAllForRecipe(rId)
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                    ?.deleteAllForRecipe(rId)
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
+                    ?.deleteAllForRecipe(rId)
+            }
+
+            // Inserting new Recipes
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
+            val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
+                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
+            for (i in recipeModels.indices) {
+                for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
+                    recipeModels[i].userCuratedIngredientsBaseModels[k].name =
+                        AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
+                            recipeModels[i].userCuratedIngredientsBaseModels[k].fkIngredientBase
+                        )
+                }
+                ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
+            }
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
+            val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
+                java.util.ArrayList<UserCuratedMixersBaseModel>()
+            for (i in recipeModels.indices) {
+                for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
+                    recipeModels[i].userCuratedMixersBaseModels[k].name =
+                        AppDatabase.getDatabase(this)?.mixersDao()?.getName(
+                            recipeModels[i].userCuratedMixersBaseModels[k].fkIngredientMixer
+                        )
+                }
+                mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
+            }
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
+            val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
+                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
+            for (i in recipeModels.indices) {
+                garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
+            }
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
+            val userId: Int = Config.getPrefInt(Constants.userId)
+            val recipeModelss: List<UserRecipeModel> = Config.getMixologistRecipe(
+                this,
+                recipeModels
+            )
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
+
+            if (cocktailFragment.isAdded) {
+                cocktailFragment.setAdapter(recipeModels)
+            }
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
+
+                if (isTabSelected == 2) {
+                    val fromRecipeDetails: Boolean? =
+                        data?.getBooleanExtra("fromRecipeDetails", false)
+
+                    if (fromRecipeDetails == true) {
+                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean? =
+                            data?.getBooleanExtra("isCustom", false)
+                        intent.putExtra("recipeId", recipeId)
+                        intent.putExtra("fromRecipeDetails", true)
+                        intent.putExtra("isCustom", isCustom)
+
+                        val isFromParentChildCheck: Boolean? =
+                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                        if (isFromParentChildCheck == true) {
+                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            intent.putExtra("parentChildMapJson", parentChildMapJson)
+                            intent.putExtra("isFromParentChildCheck", true)
+                        }
+                    }
+                }
+
+                setResult(RESULT_OK, intent)
+                finish()
+            }
         }
     }
 }

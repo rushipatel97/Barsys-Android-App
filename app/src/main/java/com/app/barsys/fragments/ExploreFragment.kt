@@ -25,11 +25,13 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.BarsAndMixologistsListActivity
+import com.app.barsys.activities.BarsListActivity
 import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ExploreRecipeAdapter
@@ -66,6 +68,7 @@ class ExploreFragment : Fragment() {
     private lateinit var optionLayoutFive: RelativeLayout
     private lateinit var optionLayoutSix: RelativeLayout
     private lateinit var optionLayoutSeven: RelativeLayout
+    private lateinit var optionLayoutEight: RelativeLayout
     private lateinit var recyclerViewOne: RecyclerView
     private lateinit var recyclerViewTwo: RecyclerView
     private lateinit var recyclerViewThree: RecyclerView
@@ -73,6 +76,7 @@ class ExploreFragment : Fragment() {
     private lateinit var recyclerViewFive: RecyclerView
     private lateinit var recyclerViewSix: RecyclerView
     private lateinit var recyclerViewSeven: RecyclerView
+    private lateinit var recyclerViewEight: RecyclerView
     private lateinit var layout1: View
     private lateinit var layout2: View
     private lateinit var layout3: View
@@ -80,12 +84,15 @@ class ExploreFragment : Fragment() {
     private lateinit var layout5: View
     private lateinit var layout6: View
     private lateinit var layout7: View
+    private lateinit var layout8: View
     private lateinit var layoutTitleTextOne: TextView
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
+    private lateinit var layoutTitleTextEight: TextView
     private lateinit var seeAllLayout: RelativeLayout
     private lateinit var headerLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
+    private lateinit var seeAllLayoutBars: RelativeLayout
     private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
     private lateinit var seeAllLayoutMedyo: RelativeLayout
@@ -126,6 +133,7 @@ class ExploreFragment : Fragment() {
         setCrowdFavorites()
         setExploreRecipes()
         setBarsysMixologist()
+        setBars()
         setBrandRecipe()
         setMedyoData()
         //setBars()
@@ -143,10 +151,11 @@ class ExploreFragment : Fragment() {
         layout1 = view.findViewById(R.id.layout1) // BlogPost
         layout2 = view.findViewById(R.id.layout2) // Crowd Favorites
         layout3 = view.findViewById(R.id.layout3) // MixLists
-        layout4 = view.findViewById(R.id.layout4) // Barsys Mixologist
+        layout4 = view.findViewById(R.id.layout4) // Mixologist
         layout5 = view.findViewById(R.id.layout5) // Products
         layout6 = view.findViewById(R.id.layout6) // Bars
         layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
+        layout8 = view.findViewById(R.id.layout8) // Bars
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
@@ -157,11 +166,14 @@ class ExploreFragment : Fragment() {
         optionLayoutFive = layout5.findViewById(R.id.optionlayout)
         optionLayoutSix = layout6.findViewById(R.id.optionlayout)
         optionLayoutSeven = layout7.findViewById(R.id.optionlayout)
+        optionLayoutEight = layout8.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
+        layoutTitleTextEight = layout8.findViewById(R.id.layoutTitleText)
         seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
         seeAllLayoutMixologist = layout4.findViewById(R.id.seeAllLayout)
+        seeAllLayoutBars = layout8.findViewById(R.id.seeAllLayout)
         seeAllLayoutMedyo = layout7.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
@@ -177,6 +189,7 @@ class ExploreFragment : Fragment() {
         recyclerViewFive = layout5.findViewById(R.id.recyclerViewOne)
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
         recyclerViewSeven = layout7.findViewById(R.id.recyclerViewOne)
+        recyclerViewEight = layout8.findViewById(R.id.recyclerViewOne)
 
         layout6.visibility = View.GONE
         seeAllLayoutProducts.visibility = View.GONE
@@ -377,6 +390,26 @@ class ExploreFragment : Fragment() {
 
         seeAllLayoutMixologist.setOnClickListener {
             val intent = Intent(context, BarsAndMixologistsListActivity::class.java)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+    }
+
+    private fun setBars() {
+        layoutTitleTextEight.text = "Bars"
+        val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
+            .mixologistsDao()!!.all
+
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+
+        val readyAdapter = BarsAdapter(mixologistModels, requireContext(), true)
+        val gridLayoutManager = GridLayoutManager(context, 2)
+        gridLayoutManager.orientation = RecyclerView.HORIZONTAL
+        recyclerViewEight.layoutManager = layoutManager
+        recyclerViewEight.adapter = readyAdapter
+        recyclerViewEight.onFlingListener = null
+
+        seeAllLayoutBars.setOnClickListener {
+            val intent = Intent(context, BarsListActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }

@@ -65,6 +65,7 @@
                     android:textSize="8dp" />
 
                 <ImageView
+                    android:id="@+id/instaIcon"
                     android:layout_width="20dp"
                     android:layout_height="20dp"
                     android:layout_alignParentRight="true"
