@@ -362,7 +362,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBarsysMixologist() {
-        layoutTitleTextFour.text = "Bars & Mixologists"
+        layoutTitleTextFour.text = "Mixologists"
         val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
             .mixologistsDao()!!.all
 

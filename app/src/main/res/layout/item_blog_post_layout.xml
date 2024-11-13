@@ -13,8 +13,8 @@
         android:background="@drawable/gray_capsule_shape_round_corner">
 
         <LinearLayout
-            android:layout_width="match_parent"
             android:id="@+id/blogMainLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
@@ -43,9 +43,9 @@
                     android:layout_height="11dp"
                     android:layout_alignParentEnd="true"
                     android:layout_marginTop="10dp"
-                    android:visibility="gone"
                     android:layout_marginEnd="15dp"
-                    android:src="@drawable/heart_blog_post" />
+                    android:src="@drawable/heart_blog_post"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/blogTitleTv"
@@ -71,6 +71,7 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:lineSpacingExtra="2sp"
                     android:text="5 MIN READ"
+                    android:textAllCaps="true"
                     android:textColor="@color/box_text_color"
                     android:textSize="8sp" />
             </RelativeLayout>

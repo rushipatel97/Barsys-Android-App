@@ -41,7 +41,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="fitXY"
-                android:src="@drawable/explore_recipe_filter_bg"
+                android:src="@drawable/explore_top_filter"
                 app:riv_corner_radius="16dp" />
 
             <ImageView
@@ -59,6 +59,7 @@
                 android:layout_alignParentBottom="true"
                 android:scaleType="fitXY"
                 android:src="@drawable/explore_recipe_bottom_filter"
+                android:visibility="gone"
                 app:riv_corner_radius_bottom_left="16dp"
                 app:riv_corner_radius_bottom_right="16dp" />
 
@@ -104,15 +105,19 @@
 
             </RelativeLayout>
 
-            <ImageView
+            <TextView
                 android:id="@+id/arrowIv"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="75dp"
+                android:layout_height="34dp"
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentBottom="true"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="10dp"
-                android:src="@drawable/right_arrow_2" />
+                android:background="@drawable/craft_btn"
+                android:gravity="center"
+                android:text="Try Now"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
 
         </RelativeLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
