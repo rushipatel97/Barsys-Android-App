@@ -156,6 +156,7 @@ object Constants {
     const val PlayListApiCall4 = "playListApiCall4"
     const val UserRecommendations = "userRecommendations"
     const val UserMixlogists = "userMixologists"
+    const val getBarsData = "getBarsData"
     const val ShoppingList = "shoppingList"
     const val AddShoppingList = "addShoppingList"
     const val DeleteShoppingList = "deleteShoppingList"

@@ -42,6 +42,7 @@ import com.app.barsys.adapter.VideoCarouselAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.ExploreVideoModel
@@ -396,8 +397,8 @@ class ExploreFragment : Fragment() {
 
     private fun setBars() {
         layoutTitleTextEight.text = "Bars"
-        val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
-            .mixologistsDao()!!.all
+        val mixologistModels: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
+            .barsDao()!!.all
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 

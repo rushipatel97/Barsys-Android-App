@@ -9,6 +9,7 @@ import com.app.barsys.R
 import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.utils.MoreOptionCustomDialog
 
@@ -24,8 +25,8 @@ class BarsListActivity : BaseActivity() {
     }
 
     private fun setData() {
-        val mixologistModels: List<MixologistModel> = AppDatabase.getDatabase(this)!!
-            .mixologistsDao()!!.all
+        val mixologistModels: List<BarsModel> = AppDatabase.getDatabase(this)!!
+            .barsDao()!!.all
 
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 

@@ -66,6 +66,7 @@ import com.app.barsys.fragments.MyBarFragment
 import com.app.barsys.fragments.SearchFragment
 import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -113,6 +114,7 @@ import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.Constants.authToken
 import com.app.barsys.utils.Constants.convertIfAlphabetical
 import com.app.barsys.utils.Constants.deviceName360
+import com.app.barsys.utils.Constants.getBarsData
 import com.app.barsys.utils.Constants.openFlutterCode
 import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.MyProgressDialog
@@ -219,7 +221,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setDeepLinks()
             } else {
                 isFromOpen = true
-                versionCount = 18
+                versionCount = 19
                 if (!isDestroyed) {
                     //fileProgressDialog = Config.customProgressBar(this)
                     progressLayout.visibility = View.VISIBLE
@@ -232,6 +234,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getRecipeApicall(this, RecipeApiCall)
                 getAllplaylist(this, PlayListApiCall)
                 getMixologists(this, UserMixlogists)
+                getBars(this, getBarsData)
                 brandApicall(this, IngredientsBrandCall)
                 getIngredientsApicall(this, IngredientsApiCall)
                 getIngredientMixerApicall(this, IngredientMixerApiCall)
@@ -1538,6 +1541,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
 
             incrementApiCall()
+        } else if (tag.equals(getBarsData, ignoreCase = true)) {
+            val barsList: ArrayList<BarsModel> =
+                BarsModel.getBarsList(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.barsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.barsDao()!!.insertAll(barsList)
+
+            incrementApiCall()
         } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
             val ingredients: ArrayList<IngredientsBrand> = getIngredientsBrand(jsonElement!!)
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
@@ -1958,9 +1968,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                     Constants.MoreOptionRequestCode
                                 )
                             }
+                        } else if (type.equals("bars")) {
+                            if (id?.toInt() != 0) {
+                                val barsModels: BarsModel =
+                                    AppDatabase.getDatabase(this)!!
+                                        .barsDao()!!.getFromId(id!!.toInt())
+
+                                val intent = Intent(this, BarsActivity::class.java)
+                                intent.putExtra("bars", barsModels)
+                                startActivityForResult(
+                                    intent,
+                                    Constants.MoreOptionRequestCode
+                                )
+                            }
                         } else if (type?.equals("mixlist")!!) {
                             if (id?.toInt() != 0) {
-                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.all
+                                val userPlaylists =
+                                    AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.all
                                 var isFromMixlist = false
                                 /*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {

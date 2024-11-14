@@ -68,7 +68,7 @@
                 android:layout_height="50dp"
                 android:layout_alignParentBottom="true"
                 android:layout_marginBottom="10dp"
-                android:layout_toStartOf="@id/arrowIv">
+                android:layout_toStartOf="@id/arrowTv">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -106,7 +106,7 @@
             </RelativeLayout>
 
             <TextView
-                android:id="@+id/arrowIv"
+                android:id="@+id/arrowTv"
                 android:layout_width="75dp"
                 android:layout_height="34dp"
                 android:layout_alignParentEnd="true"

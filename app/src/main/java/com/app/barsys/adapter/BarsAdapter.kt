@@ -16,15 +16,17 @@ import com.app.barsys.activities.BarsListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import java.util.zip.GZIPOutputStream
 
 
 class BarsAdapter(
-    private val barsList: List<MixologistModel>,
+    private val barsList: List<BarsModel>,
     private val mContext: Context,
     private val isFromHome: Boolean
 ) :
@@ -53,16 +55,16 @@ class BarsAdapter(
 
     override fun onBindViewHolder(holder: BarsViewHolder, position: Int) {
         val crowdFavorite = barsList[position]
-        Glide.with(mContext).load(crowdFavorite.userDisplayImage)
+        Glide.with(mContext).load(crowdFavorite.imageUrl)
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.mixologistIV)
-        holder.titleTv.text = crowdFavorite.username
-        holder.subTitleTv.text = crowdFavorite.email
+        holder.titleTv.text = crowdFavorite.name
+        holder.subTitleTv.visibility = View.GONE
         holder.instaIcon.visibility = View.GONE
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, BarsActivity::class.java)
-            intent.putExtra("mixologist", crowdFavorite)
+            intent.putExtra("bars", crowdFavorite)
             if (isFromHome) {
                 (mContext as HomeActivity).startActivityForResult(
                     intent,

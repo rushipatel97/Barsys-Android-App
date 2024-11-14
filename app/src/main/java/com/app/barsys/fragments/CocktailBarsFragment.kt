@@ -11,6 +11,7 @@ import com.app.barsys.R
 import com.app.barsys.adapter.CocktailBarsAdapter
 import com.app.barsys.adapter.CocktailMixologistAdapter
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 
@@ -30,19 +31,19 @@ class CocktailBarsFragment : Fragment() {
         cocktailBarsRv = view.findViewById(R.id.cocktailBarsRv)
     }
 
-    fun setAdapter(recipeModels: ArrayList<UserRecipeModel>) {
+    fun setAdapter(recipeModels: ArrayList<RecipeModel>) {
 
-        val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext())
+        val readyAdapter = CocktailBarsAdapter(recipeModels, requireContext())
         val layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailBarsRv.layoutManager = layoutManager
         cocktailBarsRv.adapter = readyAdapter
         cocktailBarsRv.onFlingListener = null
 
-        AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
             cocktailBarsRv,
             requireContext(),
-            recipeModels as List<UserRecipeModel>,
+            recipeModels,
             cocktailBarsRv.layoutManager as LinearLayoutManager
         )
     }

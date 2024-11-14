@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.app.barsys.dao.BarsDao
 import com.app.barsys.dao.BlogsDao
 import com.app.barsys.dao.CuratedIngredientsBaseDao
 import com.app.barsys.dao.CuratedIngredientsGarnishDao
@@ -36,6 +37,7 @@ import com.app.barsys.dao.UserInventoryMixerDao
 import com.app.barsys.dao.UserPlaylistDao
 import com.app.barsys.dao.UserPlaylistRecipeDao
 import com.app.barsys.dao.UserRecipeDao
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -65,8 +67,8 @@ import kotlin.concurrent.Volatile
         UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
         UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
         UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class,
-        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class],
-    version = 1
+        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class],
+    version = 2
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun exploreVideosDao(): ExploreVideosDao?
@@ -90,6 +92,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun postCountDao(): PostCountDao?
 
     abstract fun glassDao(): GlassDao?
+    abstract fun barsDao(): BarsDao?
     abstract fun mixersDao(): MixersDao?
 
     abstract fun interCuratedMixerDao(): InterCuratedMixerDao?

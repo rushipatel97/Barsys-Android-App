@@ -19,7 +19,10 @@ import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BarsDetailsModel
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
@@ -40,8 +43,9 @@ class BarsActivity : BaseActivity(), ResponseInterface {
     private lateinit var barsViewPager: ViewPager
     private lateinit var imageViewPager: RoundedImageView
     private lateinit var titleTv: TextView
-    private var mixologist: MixologistModel? = null
+    private var mixologist: BarsModel? = null
     private lateinit var cocktailFragment: CocktailBarsFragment
+    private lateinit var aboutBarsFragment: AboutBarsFragment
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bars)
@@ -74,7 +78,7 @@ class BarsActivity : BaseActivity(), ResponseInterface {
         }
         updateButtonBackgrounds(0, buttons)
 
-        mixologist = intent.getParcelableExtra("mixologist")
+        mixologist = intent.getParcelableExtra("bars")
 
         if (mixologist == null) {
             finish()
@@ -83,20 +87,20 @@ class BarsActivity : BaseActivity(), ResponseInterface {
         shareImg.setOnClickListener {
             createDyanmicLinkForAll(
                 mixologist!!.id,
-                "mixologist",
-                mixologist!!.username!!,
-                mixologist!!.aboutMe!!,
-                mixologist!!.userCoverImage!!,
+                "bars",
+                mixologist!!.name!!,
+                mixologist!!.description!!,
+                mixologist!!.imageUrl!!,
                 this
             )
         }
 
-        Glide.with(this).load(mixologist?.userCoverImage)
+        Glide.with(this).load(mixologist?.imageUrl)
             .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageViewPager)
-        titleTv.text = mixologist?.username
+        titleTv.text = mixologist?.name
 
         setViewPager(barsViewPager, buttons)
-        getMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
+        getBarBySlug(this, mixologist?.slug!!, "getBarBySlug")
 
 
         moreIv.setOnClickListener {
@@ -109,8 +113,9 @@ class BarsActivity : BaseActivity(), ResponseInterface {
         val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
 
         cocktailFragment = CocktailBarsFragment()
+        aboutBarsFragment = AboutBarsFragment(mixologist)
 
-        fragmentAdapter.addFragment(AboutBarsFragment(mixologist))
+        fragmentAdapter.addFragment(aboutBarsFragment)
         fragmentAdapter.addFragment(cocktailFragment)
         viewPager.adapter = fragmentAdapter
         viewPager.offscreenPageLimit = 2
@@ -166,69 +171,21 @@ class BarsActivity : BaseActivity(), ResponseInterface {
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals(Constants.GetMixologistsDrinks, ignoreCase = true)) {
-            val recipeModels: java.util.ArrayList<UserRecipeModel> =
-                UserRecipeModel().getAllUserRecipe(jsonElement!!)
-
-            //Deleting Recipes
-            val recipeIds: ArrayList<Int> = ArrayList()
-            val recipes = AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(mixologist!!.id)
-            if (recipes != null) {
-                for (rId in recipes) {
-                    recipeIds.add(rId.id)
+        if (tag.equals("getBarBySlug", ignoreCase = true)) {
+            val barsDetailsModel = BarsDetailsModel.getBarsBySlug(jsonElement!!)
+            if (cocktailFragment.isAdded && !barsDetailsModel!!.recipeModel.isNullOrEmpty()) {
+                val tempRecipeList = ArrayList<RecipeModel>()
+                for (recipe in barsDetailsModel!!.recipeModel) {
+                    val recipeTemp =
+                        AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipe.id)
+                    if(recipeTemp!=null){
+                        tempRecipeList.add(recipeTemp)
+                    }
                 }
+                cocktailFragment.setAdapter(tempRecipeList)
             }
-
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteByUser(mixologist!!.id)
-            for (rId in recipeIds) {
-                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAllForRecipe(rId)
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
-                    ?.deleteAllForRecipe(rId)
-                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
-                    ?.deleteAllForRecipe(rId)
-            }
-
-            // Inserting new Recipes
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
-            val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
-                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
-                    recipeModels[i].userCuratedIngredientsBaseModels[k].name =
-                        AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
-                            recipeModels[i].userCuratedIngredientsBaseModels[k].fkIngredientBase
-                        )
-                }
-                ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
-            val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
-                java.util.ArrayList<UserCuratedMixersBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
-                    recipeModels[i].userCuratedMixersBaseModels[k].name =
-                        AppDatabase.getDatabase(this)?.mixersDao()?.getName(
-                            recipeModels[i].userCuratedMixersBaseModels[k].fkIngredientMixer
-                        )
-                }
-                mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
-            val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
-                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
-            for (i in recipeModels.indices) {
-                garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
-            val userId: Int = Config.getPrefInt(Constants.userId)
-            val recipeModelss: List<UserRecipeModel> = Config.getMixologistRecipe(
-                this,
-                recipeModels
-            )
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
-
-            if (cocktailFragment.isAdded) {
-                cocktailFragment.setAdapter(recipeModels)
+            if (aboutBarsFragment.isAdded && !barsDetailsModel!!.location.isNullOrEmpty()) {
+                aboutBarsFragment.updateName(barsDetailsModel?.location!!)
             }
         }
     }
