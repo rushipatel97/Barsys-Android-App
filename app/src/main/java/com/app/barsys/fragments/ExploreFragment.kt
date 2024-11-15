@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -130,15 +131,14 @@ class ExploreFragment : Fragment() {
         init(view)
 
         setVideoViewPager()
+        setBars()
         setupIndicator()
         setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()
         setBarsysMixologist()
-        setBars()
         setBrandRecipe()
         setMedyoData()
-        //setBars()
         playAndPauseVideoByScroll()
     }
 

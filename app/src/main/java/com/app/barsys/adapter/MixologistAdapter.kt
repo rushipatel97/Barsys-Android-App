@@ -41,7 +41,7 @@ class MixologistAdapter(
         if (isFromHome) {
             view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_mixologist_layout, parent, false)
-        }else{
+        } else {
             view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_mixologist_list_layout, parent, false)
         }
@@ -50,7 +50,9 @@ class MixologistAdapter(
 
     override fun onBindViewHolder(holder: MixologistViewHolder, position: Int) {
         val crowdFavorite = mixologistList[position]
-        Glide.with(mContext).load(crowdFavorite.userDisplayImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixologistIV)
+        Glide.with(mContext).load(crowdFavorite.userDisplayImage)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.mixologistIV)
         holder.titleTv.text = crowdFavorite.username
         holder.subTitleTv.text = crowdFavorite.email
 
@@ -58,9 +60,15 @@ class MixologistAdapter(
             val intent = Intent(mContext, MixologistActivity::class.java)
             intent.putExtra("mixologist", crowdFavorite)
             if (isFromHome) {
-                (mContext as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                (mContext as HomeActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
             } else {
-                (mContext as BarsAndMixologistsListActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                (mContext as BarsAndMixologistsListActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
             }
 
         }
