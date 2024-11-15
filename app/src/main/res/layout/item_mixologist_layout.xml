@@ -30,10 +30,10 @@
                 android:id="@+id/blurView"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
-                android:background="@drawable/rounded_rectangle_radius"
-                android:backgroundTint="#70000000"
                 android:layout_alignBaseline="@+id/mixologistIV"
-                android:layout_alignBottom="@+id/mixologistIV"/>
+                android:layout_alignBottom="@+id/mixologistIV"
+                android:background="@drawable/rounded_rectangle_radius"
+                app:blurOverlayColor="#90000000" />
 
             <RelativeLayout
                 android:layout_width="match_parent"

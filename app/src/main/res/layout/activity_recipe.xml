@@ -82,7 +82,7 @@
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:layout_centerVertical="true"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginStart="17dp"
                             android:layout_toRightOf="@id/likeImg"
                             android:adjustViewBounds="true"
                             android:src="@drawable/add_mix_list_img" />
@@ -95,6 +95,7 @@
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:text="Sweet . Boozy . Refereshing"
+                        android:layout_marginTop="8dp"
                         android:textColor="@color/white"
                         android:textSize="12dp" />
                 </LinearLayout>
@@ -201,7 +202,6 @@
             android:background="@drawable/capsule_shape_red_fill_round_corner"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
-            android:letterSpacing="0.17"
             android:text="Craft"
             android:textColor="@color/black"
             android:textSize="16dp" />

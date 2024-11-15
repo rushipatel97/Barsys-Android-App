@@ -1,10 +1,12 @@
 package com.app.barsys.activities
 
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
+import android.animation.PropertyValuesHolder
 import android.app.Activity
 import android.content.Intent
-import android.net.Uri
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -15,22 +17,18 @@ import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.AboutBarsFragment
-import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailBarsFragment
-import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsDetailsModel
 import com.app.barsys.models.BarsModel
-import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.models.UserCuratedIngredientsBaseModel
-import com.app.barsys.models.UserCuratedIngredientsGarnishModel
-import com.app.barsys.models.UserCuratedMixersBaseModel
-import com.app.barsys.models.UserRecipeModel
-import com.app.barsys.utils.Config
+import com.app.barsys.utils.CenterCropPlayerView
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
+import com.google.android.exoplayer2.MediaItem
+import com.google.android.exoplayer2.Player
+import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -43,7 +41,9 @@ class BarsActivity : BaseActivity(), ResponseInterface {
     private lateinit var barsViewPager: ViewPager
     private lateinit var imageViewPager: RoundedImageView
     private lateinit var titleTv: TextView
+    private lateinit var playerView: CenterCropPlayerView
     private var mixologist: BarsModel? = null
+    private var player: SimpleExoPlayer? = null
     private lateinit var cocktailFragment: CocktailBarsFragment
     private lateinit var aboutBarsFragment: AboutBarsFragment
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -62,6 +62,7 @@ class BarsActivity : BaseActivity(), ResponseInterface {
         barsViewPager = findViewById(R.id.barsViewPager)
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
+        playerView = findViewById(R.id.playerView)
 
         backImg.setOnClickListener { finish() }
 
@@ -178,7 +179,7 @@ class BarsActivity : BaseActivity(), ResponseInterface {
                 for (recipe in barsDetailsModel!!.recipeModel) {
                     val recipeTemp =
                         AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipe.id)
-                    if(recipeTemp!=null){
+                    if (recipeTemp != null) {
                         tempRecipeList.add(recipeTemp)
                     }
                 }
@@ -187,7 +188,81 @@ class BarsActivity : BaseActivity(), ResponseInterface {
             if (aboutBarsFragment.isAdded && !barsDetailsModel!!.location.isNullOrEmpty()) {
                 aboutBarsFragment.updateName(barsDetailsModel?.location!!)
             }
+            setVideoView(barsDetailsModel)
         }
+    }
+
+    private fun setVideoView(barsDetailsModel: BarsDetailsModel?) {
+        player = SimpleExoPlayer.Builder(this).build()
+        val zoomIn = ObjectAnimator.ofPropertyValuesHolder(
+            imageViewPager,
+            PropertyValuesHolder.ofFloat("scaleX", 1.1f),
+            PropertyValuesHolder.ofFloat("scaleY", 1.1f)
+        ).apply {
+            duration = 1200 // Set the duration of the animation in milliseconds
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+        }
+
+        // Zoom out animation
+        val zoomOut = ObjectAnimator.ofPropertyValuesHolder(
+            imageViewPager,
+            PropertyValuesHolder.ofFloat("scaleX", 0.9f),
+            PropertyValuesHolder.ofFloat("scaleY", 0.9f)
+        ).apply {
+            duration = 1000 // Set the duration of the animation in milliseconds
+            repeatCount = ObjectAnimator.INFINITE
+            repeatMode = ObjectAnimator.REVERSE
+        }
+
+        playerView.player = player
+        playerView.useController = false
+
+        val mediaItem = MediaItem.fromUri(barsDetailsModel!!.videoUrl!!)
+        player!!.setMediaItem(mediaItem)
+
+        player!!.prepare()
+        player!!.play()
+
+        Glide.with(this).load(barsDetailsModel.thumbImage).centerCrop()
+            .into(imageViewPager)
+        val zoomInOutAnimatorSet = AnimatorSet()
+        zoomInOutAnimatorSet.playSequentially(
+            zoomIn,
+            zoomOut
+        )
+        imageViewPager.visibility = View.VISIBLE
+        zoomInOutAnimatorSet.start()
+
+        player!!.seekTo(0)
+        player!!.addListener(object : Player.Listener {
+            override fun onPlaybackStateChanged(state: Int) {
+                when (state) {
+                    Player.STATE_READY -> {
+                        imageViewPager.visibility = View.GONE
+                        zoomInOutAnimatorSet.cancel()
+                    }
+
+                    Player.STATE_BUFFERING -> {
+
+                    }
+
+                    Player.STATE_ENDED -> {
+                        player!!.seekTo(0)
+                    }
+                }
+            }
+        })
+        player!!.volume = 0f
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (player != null) {
+            player!!.stop()
+        }
+
     }
 
     @Deprecated("Deprecated in Java")

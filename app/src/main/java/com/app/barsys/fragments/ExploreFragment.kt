@@ -30,6 +30,7 @@ import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MedyoOptionListActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
@@ -318,7 +319,6 @@ class ExploreFragment : Fragment() {
 
     private fun setMedyoData() {
         layoutTitleTextSeven.text = "Explore Cocktails"
-        seeAllLayoutMedyo.visibility = View.GONE
 
         val productsList: ArrayList<BlogPostModel> = ArrayList()
         productsList.add(
@@ -373,6 +373,11 @@ class ExploreFragment : Fragment() {
         recyclerViewSeven.layoutManager = layoutManager
         recyclerViewSeven.adapter = readyAdapter
         recyclerViewSeven.onFlingListener = null
+
+        seeAllLayoutMedyo.setOnClickListener {
+            val intent = Intent(context, MedyoOptionListActivity::class.java)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
     }
 
     private fun setBarsysMixologist() {

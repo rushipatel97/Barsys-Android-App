@@ -78,7 +78,7 @@ class BarsAdapter(
             }
 
         }
-        val radius = 20f
+        val radius = 5f
 
         val decorView = (mContext as BaseActivity).window.decorView;
         val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
@@ -88,7 +88,7 @@ class BarsAdapter(
 
         holder.blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         holder.blurView.clipToOutline = true
-        holder.blurView.setBlurRadius(20f)
+        holder.blurView.setBlurRadius(5f)
     }
 
     override fun getItemCount(): Int {

@@ -33,6 +33,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
+                    <com.app.barsys.utils.CenterCropPlayerView
+                        android:id="@+id/playerView"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_centerVertical="true" />
+
                     <com.makeramen.roundedimageview.RoundedImageView
                         android:id="@+id/imageViewPager"
                         android:layout_width="match_parent"
@@ -41,6 +47,8 @@
                         android:src="@drawable/mixologist_top_bg"
                         app:riv_corner_radius_bottom_left="20dp"
                         app:riv_corner_radius_bottom_right="20dp" />
+
+
                 </RelativeLayout>
 
                 <LinearLayout
@@ -81,8 +89,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="15dp"
                     android:gravity="center"
-                    android:visibility="gone"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <ImageView
                         android:layout_width="20dp"
@@ -169,8 +177,8 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:background="@drawable/header_opaque_mash"
-        android:layout_height="65dp">
+        android:layout_height="65dp"
+        android:background="@drawable/header_opaque_mash">
 
         <ImageView
             android:id="@+id/backImg"
