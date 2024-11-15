@@ -233,8 +233,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getBlogs(this, GetBlogs)
                 getRecipeApicall(this, RecipeApiCall)
                 getAllplaylist(this, PlayListApiCall)
-                getMixologists(this, UserMixlogists)
                 getBars(this, getBarsData)
+                getMixologists(this, UserMixlogists)
                 brandApicall(this, IngredientsBrandCall)
                 getIngredientsApicall(this, IngredientsApiCall)
                 getIngredientMixerApicall(this, IngredientMixerApiCall)
@@ -1535,10 +1535,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
         } else if (tag.equals(UserMixlogists, ignoreCase = true)) {
-            val mixologistModels: ArrayList<MixologistModel> =
-                MixologistModel.getMixologists(jsonElement!!)
+            val mixologistModels: ArrayList<MixologistModel> = MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
+            val mixologistModels2: List<MixologistModel> = AppDatabase.getDatabase(this)!!
+                .mixologistsDao()!!.all
 
             incrementApiCall()
         } else if (tag.equals(getBarsData, ignoreCase = true)) {

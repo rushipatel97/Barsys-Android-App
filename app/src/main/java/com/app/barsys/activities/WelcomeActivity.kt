@@ -258,6 +258,9 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
 
+            val mixologistModels2: List<MixologistModel> = AppDatabase.getDatabase(this)!!
+                .mixologistsDao()!!.all
+
             incrementApiCall()
         }
     }
