@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/transparent_black_bg"
     android:orientation="vertical"
     android:overScrollMode="never"
     tools:context=".fragments.AboutRecipeFragment">
@@ -16,15 +15,78 @@
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp">
 
+        <RelativeLayout
+            android:id="@+id/nameLayout"
+            android:layout_width="match_parent"
+            android:layout_height="32dp">
+
+            <ImageView
+                android:id="@+id/personImg"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_centerVertical="true"
+                android:src="@drawable/location_ic" />
+
+            <TextView
+                android:id="@+id/personNameTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@+id/personImg"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:letterSpacing="0"
+                android:lineSpacingExtra="0dp"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+
+            <LinearLayout
+                android:id="@+id/socialMediaLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@+id/personNameTv"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/facebookImageView"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_fb_mixologist"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/instagramImageView"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/instagram_icon"
+                    android:visibility="gone" />
+
+                <ImageView
+                    android:id="@+id/twitterImageView"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/ic_x_mixologist"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </RelativeLayout>
+
         <TextView
             android:id="@+id/descriptionTv"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_below="@+id/nameLayout"
             android:layout_marginTop="10dp"
             android:fontFamily="@font/sf_pro_display_regular"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="-3sp"
-            android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna."
             android:textColor="@color/white"
             android:textSize="14dp" />
     </RelativeLayout>

@@ -99,7 +99,7 @@ class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
                         Commons.showMessage(this, "Please enter proper Mobile Number")
                     }
                 } else {
-                    Commons.showMessage(this, "Please enter Mobile Number")
+                    Commons.showMessage(this, resources.getString(R.string.str_please_enter_mobile_number))
                 }
             }
         }

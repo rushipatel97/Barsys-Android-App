@@ -992,6 +992,14 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
+    open fun getBars(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall(
+            "getAllBarsWeb?page=1", "BarsysWebAPP"
+        )
+        callService(call, tag!!, context)
+    }
+
     fun getMultipartFromUri(context: Context, uri: Uri): MultipartBody.Part? {
         val filePath: String? = getPathFromUri(context, uri)
 
@@ -1225,7 +1233,15 @@ open class BaseActivity : AppCompatActivity() {
             "Come see what mixologist I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
         intent.type = "text/plain"
         intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
-        context.startActivity(Intent.createChooser(intent, "Share MixsList"))
+        context.startActivity(Intent.createChooser(intent, "Share Mixologist"))
+    }
+    fun sendLinkForBars(uri: Uri, context: Context) {
+        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val shareBody =
+            "Come see what Bars I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+        intent.type = "text/plain"
+        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        context.startActivity(Intent.createChooser(intent, "Share Bars"))
     }
 
     fun sendLinkForMixlist(uri: Uri, context: Context) {
@@ -1367,6 +1383,14 @@ open class BaseActivity : AppCompatActivity() {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "users/mixologist/recipe/$id", accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getBarBySlug(context: Context?, slug: String, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getBarBySlug?slug=" + slug, "BarsysWebAPP"
         )
         callService(call, tag!!, context!!)
     }
@@ -2577,6 +2601,8 @@ open class BaseActivity : AppCompatActivity() {
                                     sendLinkForMixologist(shortLink, context)
                                 } else if (type.equals("mixlist")) {
                                     sendLinkForMixlist(shortLink, context)
+                                } else if (type.equals("bars")) {
+                                    sendLinkForBars(shortLink, context)
                                 }
                             }
                         }

@@ -19,20 +19,19 @@
             android:src="@drawable/explore_recipe_1"
             app:riv_corner_radius="12dp" />
 
-        <com.makeramen.roundedimageview.RoundedImageView
+        <eightbitlab.com.blurview.BlurView
+            android:id="@+id/blurView"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_alignParentBottom="true"
-            android:scaleType="centerCrop"
-            android:src="@drawable/explore_top_filter"
-            app:riv_corner_radius="12dp"/>
+            android:background="@drawable/rounded_rectangle_radius_12"
+            app:blurOverlayColor="#80000000" />
 
         <RelativeLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
             android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_centerInParent="true">
+            android:layout_marginEnd="10dp">
 
             <TextView
                 android:id="@+id/titleTv"

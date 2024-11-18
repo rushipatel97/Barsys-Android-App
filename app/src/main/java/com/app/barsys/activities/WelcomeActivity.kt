@@ -86,7 +86,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         if (getPrefString(authToken) != "" && codeVerified) {
             if (checkAllDataUpdated()) {
                 versionCount = 3
-                downloadingTv.text = "Gathering cocktail information…Please wait"
+                downloadingTv.text = "Gathering cocktail information… Please wait"
                 infoLayout.visibility = View.VISIBLE
                 startTimer()
 

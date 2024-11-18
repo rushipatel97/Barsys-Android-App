@@ -26,19 +26,27 @@
                 android:src="@drawable/explore_recipe_1"
                 app:riv_corner_radius="10dp" />
 
-            <RelativeLayout
+            <eightbitlab.com.blurview.BlurView
+                android:id="@+id/blurView"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:layout_alignBaseline="@+id/mixologistIV"
                 android:layout_alignBottom="@+id/mixologistIV"
                 android:background="@drawable/rounded_rectangle_radius"
-                android:backgroundTint="#70000000"
+                app:blurOverlayColor="#90000000" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_alignBaseline="@+id/mixologistIV"
+                android:layout_alignBottom="@+id/mixologistIV"
                 android:gravity="center_vertical">
 
                 <TextView
                     android:id="@+id/titleTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:paddingStart="10dp"
                     android:text="The Dead Rabbit"
@@ -57,9 +65,11 @@
                     android:textSize="8dp" />
 
                 <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:id="@+id/instaIcon"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
                     android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
                     android:layout_marginRight="10dp"
                     android:src="@drawable/instagram_icon" />
             </RelativeLayout>

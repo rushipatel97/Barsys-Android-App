@@ -42,9 +42,16 @@ class BlogPostAdapter(
 
     override fun onBindViewHolder(holder: BlogPostViewHolder, position: Int) {
         val blogPost = blogPostList[position]
-        Glide.with(mContext).load(blogPost.image_url).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.blogPostIV)
+        Glide.with(mContext).load(blogPost.image_url)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.blogPostIV)
         holder.blogTitleTv.text = blogPost.title
-        holder.readTimeTv.text = blogPost.readtime
+        if (blogPost.readtime.isNullOrEmpty()) {
+            holder.readTimeTv.text = "0 MIN READ"
+        } else {
+            holder.readTimeTv.text = blogPost.readtime+" READ"
+        }
+
         if (blogPost.likedByYou == 0) {
             holder.likeBlogPost.setImageResource(R.drawable.heart_blog_post)
         } else {

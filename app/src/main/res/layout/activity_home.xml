@@ -81,7 +81,7 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginBottom="15dp"
                 android:fontFamily="@font/sf_pro_display_regular"
-                android:text="Gathering cocktail information…Please wait"
+                android:text="Gathering cocktail information… Please wait"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
 

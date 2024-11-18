@@ -54,7 +54,7 @@
                 android:layout_marginTop="10dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:letterSpacing="0.01"
-                android:lineSpacingExtra="-3sp"
+                android:lineSpacingExtra="1sp"
                 android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas dictum lobortis ligula nec vulputate. Vestibulum placerat velit eget orci interdum. Nunc quis ligula iaculis, blandit nibh ac, tincidunt magna."
                 android:textColor="@color/white"
                 android:textSize="14dp" />
