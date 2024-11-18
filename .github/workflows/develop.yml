@@ -1,0 +1,48 @@
+---
+name: Build and upload APK on slack
+
+on:
+  push: 
+    branches: [developing_branch]
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: gradle
+      
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build
+
+      - name: Build apk release project (APK)
+        run: ./gradlew assemble
+
+      - name: List APK File
+        run: |
+          ls -lh app/build/outputs/bundle/release/
+          du -shc app/build/outputs/bundle/release/
+
+      - uses: MeilCli/slack-upload-file@v4
+        with:
+          slack_token: ${{ secrets.SLACK_TOKEN }}
+          channel_id: 'C080FSJK50A'
+          file_path: './app/build/outputs/apk/debug/app-debug.apk'
+          initial_comment: Adroid APK for testing ${{ github.event.head_commit.message }}'
