@@ -37,8 +37,8 @@ jobs:
 
       - name: List APK File
         run: |
-          ls -lh app/build/outputs/bundle/release/
-          du -shc app/build/outputs/bundle/release/
+          ls -lh app/build/outputs/apk/debug/
+          du -shc app/build/outputs/apk/debug/
 
       - uses: MeilCli/slack-upload-file@v4
         with:
