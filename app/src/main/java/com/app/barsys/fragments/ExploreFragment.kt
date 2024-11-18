@@ -348,7 +348,7 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
-        productsList.add(
+       /* productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_4,
                 "Blogs",
@@ -365,7 +365,7 @@ class ExploreFragment : Fragment() {
                 false,
                 "3"
             )
-        )
+        )*/
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
