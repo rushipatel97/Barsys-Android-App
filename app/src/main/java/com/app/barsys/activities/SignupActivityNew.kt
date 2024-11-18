@@ -66,12 +66,15 @@ class SignupActivityNew : BaseActivity() {
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(phoneString).matches()) {
-                Commons.showMessage(this, "Please enter valid email address")
+                Commons.showMessage(this, resources.getString(R.string.error_valid_email))
                 return@setOnClickListener
             }
 
             if (!termsOfServiceCb.isChecked) {
-                Commons.showMessage(this, "Please select Terms of Service")
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_select_terms_of_service)
+                )
                 return@setOnClickListener
             }
 

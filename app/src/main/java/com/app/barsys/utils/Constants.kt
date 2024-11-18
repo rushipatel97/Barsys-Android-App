@@ -255,8 +255,8 @@ object Constants {
     /*Alert Messages*/
     const val enterUserName = "Please enter username"
     const val enterEmailAddress = "Please enter email address"
-    const val enterValidEmailAddress = "Please enter valid email address"
-    const val enterPassword = "Please enter password"
+    const val enterValidEmailAddress = "Please enter a valid email address"
+    const val enterPassword = "Please enter your password"
     const val enterConfirmPassword = "Please enter confirm password"
     const val passwordsDonotMatch = "Passwords do not match"
     const val noInternet = "Please check your internet connection"

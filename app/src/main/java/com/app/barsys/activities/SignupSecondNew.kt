@@ -38,7 +38,7 @@ class SignupSecondNew : BaseActivity(), ResponseInterface {
             val confirmPasswordEditTextStr = confirmPasswordEditText.text.toString()
 
             if (passwordEditTextStr.isEmpty()) {
-                Commons.showMessage(this, "Please enter password")
+                Commons.showMessage(this, resources.getString(R.string.str_please_enter_password))
                 return@setOnClickListener
             }
 

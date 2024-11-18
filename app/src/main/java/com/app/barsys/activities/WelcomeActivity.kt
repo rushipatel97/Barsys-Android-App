@@ -86,7 +86,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         if (getPrefString(authToken) != "" && codeVerified) {
             if (checkAllDataUpdated()) {
                 versionCount = 3
-                downloadingTv.text = "Gathering cocktail information…Please wait"
+                downloadingTv.text = "Gathering cocktail information… Please wait"
                 infoLayout.visibility = View.VISIBLE
                 startTimer()
 
@@ -257,9 +257,6 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
                 MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
-
-            val mixologistModels2: List<MixologistModel> = AppDatabase.getDatabase(this)!!
-                .mixologistsDao()!!.all
 
             incrementApiCall()
         }

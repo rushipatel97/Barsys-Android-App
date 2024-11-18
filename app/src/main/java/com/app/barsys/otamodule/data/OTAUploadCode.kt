@@ -29,7 +29,15 @@ class OTAUploadCode {
             // Toast.makeText(context, "Uploading file", Toast.LENGTH_SHORT).show()
 
             val len = File(context.cacheDir, UPDATE_FILE).length()
-            ForegroundService().sendData(byteArrayOfInts(0xFE, ((len shr 24) and 0xFF).toInt(), ((len shr 16) and 0xFF).toInt(), ((len shr 8) and 0xFF).toInt(), ((len) and 0xFF).toInt()))
+            ForegroundService().sendData(
+                byteArrayOfInts(
+                    0xFE,
+                    ((len shr 24) and 0xFF).toInt(),
+                    ((len shr 16) and 0xFF).toInt(),
+                    ((len shr 8) and 0xFF).toInt(),
+                    ((len) and 0xFF).toInt()
+                )
+            )
 
             ForegroundService().sendData(
                 byteArrayOfInts(
@@ -44,7 +52,11 @@ class OTAUploadCode {
             start = System.currentTimeMillis()
             //
         } else {
-            Toast.makeText(context, "Device not connected", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                context,
+                context.resources.getString(R.string.str_device_not_connected),
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -139,7 +151,7 @@ class OTAUploadCode {
         }
 
         val dst = File(directory, UPDATE_FILE)
-        if (dst.exists()){
+        if (dst.exists()) {
             dst.delete()
 
         }
@@ -161,7 +173,7 @@ class OTAUploadCode {
             fos.flush()
             fos.close()
         }
-        if (uri != null){
+        if (uri != null) {
             val info = File(directory, "info.txt")
             info.writeText("firmware.bin")
 

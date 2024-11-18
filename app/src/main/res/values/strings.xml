@@ -15,14 +15,14 @@
     <string name="send_data">Sending Data</string>
     <string name="transfer_complete">Transfer completed</string>
     <string name="bt_settings">Bluetooth Settings</string>
-    <string name="not_paired">Device is not in the list? pair with bluetooth of your phone.</string>
-    <string name="turn_on_bt">Please turn on bluetooth</string>
+    <string name="not_paired">Device is not in the list? Pair with Bluetooth on your phone.</string>
+    <string name="turn_on_bt">Please turn on Bluetooth</string>
     <string name="not_enable">Not enabled</string>
     <string name="mac_addr">Mac Address</string>
     <string name="send">Send</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
-    <string name="not_connect">Device not connected</string>
+    <string name="not_connect">Device is not connected</string>
     <string name="no_internet_message">Please check internet connection</string> <!--No Internet Error Message-->
     <string name="process_cancelled">Process Cancelled</string>
     <string name="remove_glass_str">Remove the glass from the glass tray to continue.</string>
@@ -33,7 +33,7 @@
     <string name="airship_app_production_key">TMTsv2oLRiKeEUlpJomDTQ</string>
     <string name="airship_secret_key">SDOhajw3T9uL9UwvK2Ufew</string>
     <string name="airship_secret_production_key">61iDjtcvRkCWjIzLyd7FbQ</string>
-    <string name="error_msg_number_registerd">Number already registered,Please use a different number.</string>
+    <string name="error_msg_number_registerd">Number already registered. Please use a different number.</string>
     <string name="age_warning">Oops! You need to be %s+ to enter the app.</string> <!--use into DOB Fail Screen-->
 
     <!--below string in welcome screen-->
@@ -46,7 +46,7 @@
     <string name="unleash_creativity">Unleash your creativity! Design your own unique cocktails or edit existing ones. Save them for later or craft them instantly.</string>
     <string name="discover_something_new">Discover something new! Explore fresh cocktails, themed mixlists, and exclusive content from brands and mixologists.</string>
     <string name="find_what_you_need">Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function.</string>
-    <string name="gather_cocktail_info">Gathering cocktail information…Please wait</string>
+    <string name="gather_cocktail_info">Gathering cocktail information… Please wait</string>
     <string name="gathering_cocktail_info">Gathering cocktail information…</string>
     <string name="mixing_up_the_magic">Mixing up the magic…</string>
     <string name="preparing_your_perfect_pour">Preparing your perfect pour…</string>
@@ -58,14 +58,14 @@
     <string name="just_a_few_more_drops">Just a few more drops…</string>
 
     <!-- below String in Login Screen-->
-    <string name="str_please_select_terms_of_service">Please select Terms of Service</string>
+    <string name="str_please_select_terms_of_service">Please select the Terms of Service</string>
     <string name="str_please_privacy_policy">Please select Privacy Policy</string>
     <string name="str_phone_number_already_verify">Phone number already verified</string>
-    <string name="str_please_enter_proper_mobile_number">Please enter valid Mobile Number</string>
-    <string name="str_please_enter_mobile_number">Please enter Mobile Number</string>
+    <string name="str_please_enter_proper_mobile_number">Please enter a valid mobile number</string>
+    <string name="str_please_enter_mobile_number">Please enter mobile number</string>
 
     <!--below String in Enter Name Screen-->
-    <string name="str_please_enter_name">Please Enter Name</string>
+    <string name="str_please_enter_name">Please enter name</string>
 
     <!--below String in DOB Screen-->
     <string name="str_invalid_date">Invalid date</string>
@@ -78,8 +78,8 @@
 
     <!-- below String in LoginNew Screen-->
     <string name="str_please_enter_email_address">Please enter email Address</string>
-    <string name="str_please_enter_valid_email_address">Please enter valid email address</string>
-    <string name="str_please_enter_password">Please enter password</string>
+    <string name="str_please_enter_valid_email_address">Please enter a valid email address</string>
+    <string name="str_please_enter_password">Please enter your password</string>
 
     <!-- below String in SaveDrink Screen-->
     <string name="str_liquor_already_in_list">Liquor already in list</string>
@@ -89,12 +89,12 @@
 
     <!-- below String in Create Screen,Recipe screen-->
     <string name="str_ingredients_quantity_not_much_available_into_station">Ingredients Quantity not much available into station</string>
-    <string name="str_enter_quantity_5ml_or_above">Enter Quantity 5ml or above</string>
+    <string name="str_enter_quantity_5ml_or_above">Enter quantity 5 ml or above</string>
     <string name="str_enter_quantity_0_2_oz_or_above">Enter Quantity 0.2 oz or above</string>
     <string name="str_please_select_item">Please Select Item</string>
 
     <!--common error message which use to device not found-->
-    <string name="str_device_not_connected">Device not connected</string>
+    <string name="str_device_not_connected">Device is not connected</string>
 
     <!-- below String in Station Screen Recipe Screen-->
     <string name="str_item_already_in_list">Item already in list</string>
@@ -111,7 +111,7 @@
     <string name="str_mobile_number_is_registered">Mobile Number is registered</string>
 
     <!--CreateEditMixlist Screen-->
-    <string name="str_please_enter_playlist_name">Please enter playlist name</string>
+    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>
     <string name="str_please_add_at_least_one_recipe">Please add at least one recipe</string>
     <string name="str_recipe_already_added">Recipe Already added</string>
 
@@ -122,15 +122,15 @@
     <string name="str_user_name_is_registered">Username is registered</string>
 
     <!--ForgotPassword Screen-->
-    <string name="str_resent_successfully">Re-sent Successfully</string>
+    <string name="str_resent_successfully">Re-sent successfully</string>
 
     <!--Home Screen-->
     <string name="str_please_connect_to_coaster">Please connect to coaster</string>
     <string name="str_mixer_ingredient_removed">Mixer Ingredient Removed</string>
     <string name="str_liquor_ingredient_removed">Liquor Ingredient Removed</string>
-    <string name="str_station_add_successfully">Station Add Successfully!</string>
-    <string name="str_station_update_successfully">Station Update Successfully!</string>
-    <string name="str_station_delete_successfully">Station Delete Successfully!</string>
+    <string name="str_station_add_successfully">Station added successfully!</string>
+    <string name="str_station_update_successfully">Station updated successfully!</string>
+    <string name="str_station_delete_successfully">Station deleted successfully!</string>
 
     <!--Preference Screen-->
     <string name="str_preferences_are_registered">Preferences are registered</string>
@@ -139,18 +139,18 @@
     <string name="str_device_disconnected">Device Disconnected</string>
 
     <!--PouringDrinkComplete Screen-->
-    <string name="str_no_device_is_connected">No Device is connected</string>
+    <string name="str_no_device_is_connected">No device is connected</string>
     <string name="str_please_lift_glass_to_complete_the_previous_make_process">Please lift glass to complete the previous make process.</string>
 
     <!--SaveDrink Screen-->
     <string name="str_please_enter_drink_name">Please enter drink name</string>
     <string name="str_please_select_liquor_or_mixer">Please select liquor or mixer</string>
-    <string name="str_enter_liquor_quantity_5ml_or_above">Enter liquor quantity 5ml or above</string>
+    <string name="str_enter_liquor_quantity_5ml_or_above">Enter liquor quantity 5 ml or above</string>
     <string name="str_enter_liquor_quantity_0_2_oz_or_above">Enter liquor quantity 0.2 oz or above</string>
-    <string name="str_enter_mixer_quantity_5ml_or_above">Enter mixer quantity 5ml or above</string>
+    <string name="str_enter_mixer_quantity_5ml_or_above">Enter mixer quantity 5 ml or above</string>
     <string name="str_enter_mixer_quantity_0_2_oz_or_above">Enter mixer quantity 0.2 oz or above</string>
     <string name="str_enter_additional_ingredient_quantity">Enter Additional Ingredient quantity</string>
-    <string name="str_recipe_updated_successfully">Recipe Updated Successfully</string>
+    <string name="str_recipe_updated_successfully">Recipe updated successfully</string>
 
     <!--SelectQuantity Screen-->
     <string name="str_please_enter_quantity">Please enter quantity</string>
@@ -214,9 +214,9 @@
     <string name="error_state">Please enter state</string>
     <string name="error_country">Please enter country</string>
     <string name="error_email">Please enter email address</string>
-    <string name="error_valid_email">Please enter valid email address</string>
-    <string name="error_zip_code">Please enter zipcode</string>
-    <string name="error_valid_zip_code">Please enter valid zipcode</string>
+    <string name="error_valid_email">Please enter a valid email address</string>
+    <string name="error_zip_code">Please enter ZIP code</string>
+    <string name="error_valid_zip_code">Please enter a valid ZIP code</string>
     <string name="error_phone">Please enter phone number</string>
     <string name="error_invalid_phone">Enter valid phone number</string>
 

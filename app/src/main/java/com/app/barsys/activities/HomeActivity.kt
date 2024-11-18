@@ -1538,8 +1538,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val mixologistModels: ArrayList<MixologistModel> = MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
-            val mixologistModels2: List<MixologistModel> = AppDatabase.getDatabase(this)!!
-                .mixologistsDao()!!.all
 
             incrementApiCall()
         } else if (tag.equals(getBarsData, ignoreCase = true)) {
