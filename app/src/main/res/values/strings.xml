@@ -248,4 +248,15 @@
     <string name="create_new_account">Create a new account</string>
     <string name="first_time_migrating_from_coaster">First time migrating from the Barsys Coaster App?</string>
     <string name="migrate_my_account">Migrate my account</string>
+
+    //cart
+    <string name="buyWithInstacart">Buy with Instacart</string>
+    <string name="why_we_need_your_zipcode">Why We Need Your Zip Code</string>
+    <string name="zip_code_info">Please enter your zip code so we can\n check if you\'re in a state with restrictions\n on alcohol purchases and delivery.</string>
+    <string name="zipcode_important">ZIP Code*</string>
+    <string name="continueWithInstacart">Continue with Instacart</string>
+    <string name="regulatory_restrictions_on_states">Due to local restrictions on alcohol sales,\n you will need to remove alcoholic\n  ingredients from the Instacart shopping\n cart and check out, then search for\n alcoholic ingredients in the Instacart\n search bar to find local venues that can\n sell alcohol. We appreciate your\n understanding and hope this helps you\n smoothly.</string>
+    <string name="total_servings">Total Servings</string>
+    <string name="initialSliderValue">10</string>
+    <string name="goBack">go-back</string>
 </resources>

@@ -9,7 +9,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -42,6 +41,7 @@ import com.app.barsys.database.MixersTable
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BarsysInstacartModelForRecipe
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -55,12 +55,16 @@ import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.BarsysInstacartCall
 import com.app.barsys.utils.Constants.PostShareApiCall
+import com.app.barsys.utils.Constants.ZipCodeCall
 import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
 import com.app.barsys.utils.Constants.userId
+import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
@@ -101,6 +105,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private var countDownTimer: CountDownTimer? = null
     private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel
+    private var zipCodeText: String? = null
+    private lateinit var zipDialog: Dialog
+    private lateinit var btnBuyWithInstacart: TextView
+    private var servings: Float = 10F
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -231,6 +239,55 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         recipeModel.curatedIngredientsGarnishModels = garnishes
     }
 
+    private fun showZipDialog(from: Int) {
+        zipDialog = Dialog(this, R.style.MyCustomTheme)
+        val zipDialogView = layoutInflater.inflate(R.layout.dialog_zipcode, null, false)
+        zipDialog.setContentView(zipDialogView.rootView)
+        val etZip = zipDialogView.findViewById<EditTextBackEvent>(R.id.etZipCode)
+        val btnContinueWithInstacart =
+            zipDialogView.findViewById<TextView>(R.id.btnContinueWithInstacart)
+        val tvZipHeading = zipDialogView.findViewById<TextView>(R.id.tvZipHeading)
+        val tvZipInfo = zipDialogView.findViewById<TextView>(R.id.tvZipInfo)
+        val llZipCode = zipDialogView.findViewById<LinearLayout>(R.id.llZipCode)
+        tvZipHeading.text = this.getString(R.string.why_we_need_your_zipcode)
+        when (from) {
+            0 -> {
+                llZipCode.visibility = View.VISIBLE
+                tvZipInfo.text = this.getString(R.string.zip_code_info)
+                btnContinueWithInstacart.setOnClickListener {
+                    zipCodeText = etZip.text.toString().trim()
+                    if (zipCodeText!!.isEmpty()) {
+                        Commons.showMessage(this, getString(R.string.error_zip_code))
+                    } else if (!Commons.checkZipCode(zipCodeText)) {
+                        Commons.showMessage(this, getString(R.string.error_valid_zip_code))
+                    } else {
+                        zipCodeCheckCall(this, zipCodeText!!, ZipCodeCall)
+                    }
+                }
+            }
+
+            1 -> {
+                llZipCode.visibility = View.GONE
+                tvZipInfo.text = this.getString(R.string.regulatory_restrictions_on_states)
+                btnContinueWithInstacart.setOnClickListener {
+                    barsysInstacartRequest(
+                        this,
+                        null,
+                        BarsysInstacartModelForRecipe(
+                            servings.toInt(),
+                            this.getString(R.string.goBack),
+                            recipeId
+                        ),
+                        BarsysInstacartCall
+                    )
+                }
+            }
+        }
+
+
+        zipDialog.show()
+    }
+
     private fun init() {
         val imageViewPager = findViewById<ImageView>(R.id.imageViewPager)
         val titleTv = findViewById<TextView>(R.id.titleTv)
@@ -247,6 +304,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         addMixListImg = findViewById(R.id.addMixListImg)
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
+        btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
+
+        btnBuyWithInstacart.setOnClickListener {
+            showZipDialog(0)
+        }
 
         backImg.setOnClickListener {
             finish()
@@ -605,15 +667,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         enableTv.setOnClickListener {
             dialog.dismiss()
-            BaseActivity.activity = this
+            activity = this
             val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (ActivityCompat.checkSelfPermission(
-                        BaseActivity.activity!!, Manifest.permission.BLUETOOTH_CONNECT
+                        activity!!, Manifest.permission.BLUETOOTH_CONNECT
                     ) != PackageManager.PERMISSION_GRANTED
                 ) {
                     ActivityCompat.requestPermissions(
-                        BaseActivity.activity!!, BLUETOOTH_PERMISSIONS_S1, 24
+                        activity!!, BLUETOOTH_PERMISSIONS_S1, 24
                     )
                     return@setOnClickListener
                 }
@@ -649,11 +711,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
         val deviceName = dialog.findViewById<TextView>(R.id.deviceName)
         val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
-        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val blurView = dialog.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
-        val decorView = window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val decorView = window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
@@ -667,8 +729,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
         disconnectTv.setOnClickListener {
             dialog.dismiss()
-            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-                BluetoothService.mBindedService!!.disconnectble(this)
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.disconnectble(this)
                 setBluetoothIcon()
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     BarsysApplication.whichDeviceSelect = -1
@@ -728,15 +790,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
         val radius = 20f
 
-        val decorView = getWindow().getDecorView();
+        val decorView = window.decorView
         // ViewGroup you want to start blur from. Choose root as close to BlurView in hierarchy as possible.
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
 
-        blurView.setOutlineProvider(ViewOutlineProvider.BACKGROUND)
-        blurView.setClipToOutline(true)
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
         blurView.setBlurRadius(20f)
 
         dialog.show()
@@ -760,8 +822,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         val blurView = searchableDeviceDialog!!.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
-        val decorView = window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val decorView = window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
@@ -872,11 +934,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
         val barsysCoasterLayout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
         val barsys360Layout = dialog.findViewById<LinearLayout>(R.id.barsys360Layout)
-        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val blurView = dialog.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
-        val decorView = window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val decorView = window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
@@ -911,7 +973,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             setOnResume()
             bluetoothClick()
-            BarsysApplication.isSearchDialogCancel = false;
+            BarsysApplication.isSearchDialogCancel = false
             BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_COSTER
             //openDialog2(HashMap())
         }
@@ -939,7 +1001,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             setOnResume()
             bluetoothClick()
-            BarsysApplication.isSearchDialogCancel = false;
+            BarsysApplication.isSearchDialogCancel = false
 
             //openDialog2(HashMap())
         }
@@ -978,7 +1040,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             setOnResume()
             bluetoothClick()
-            BarsysApplication.isSearchDialogCancel = false;
+            BarsysApplication.isSearchDialogCancel = false
         }
 
     }
@@ -1238,7 +1300,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }
 
             callback.onLogicCompleted()
-        }, 10);
+        }, 10)
 
     }
 
@@ -1445,7 +1507,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
     }
 
-    private class ViewPagerAdapter constructor(manager: FragmentManager) :
+    private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
         override fun getItem(position: Int): Fragment {
@@ -1500,6 +1562,39 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             val message = Config.getJsonString(jsonObject, "msg")
             Log.d("TAG", "check machine existence: $message")
             FreeMixerDialog(this).showdialog()
+        } else if (tag.equals(ZipCodeCall, ignoreCase = true)) {
+            val jsonObject = jsonElement?.asJsonObject
+            if (jsonObject!!.has("state")) {
+                zipDialog.dismiss()
+//            val country: String = Config.getJsonString(jsonObject, "country")
+            val state: String = Config.getJsonString(jsonObject, "state")
+//                val city: String = Config.getJsonString(jsonObject, "city")
+                if (Commons.stateValue.contains(state)) {
+                    showZipDialog(1)
+                } else {
+                    barsysInstacartRequest(
+                        this,
+                        null,
+                        BarsysInstacartModelForRecipe(
+                            servings.toInt(),
+                            this.getString(R.string.goBack),
+                            recipeId
+                        ),
+                        BarsysInstacartCall
+                    )
+                }
+            } else if (jsonObject.has("error")) {
+//                val error: String = Config.getJsonString(jsonObject, "error")
+                showToast(this.getString(R.string.error_valid_zip_code))
+            }
+        } else if (tag.equals(BarsysInstacartCall, ignoreCase = true)) {
+            zipDialog.dismiss()
+            val jsonObject = jsonElement?.asJsonObject
+            val msg = Config.getJsonObject(jsonObject, "msg")
+            val products_link_url: String = Config.getJsonString(msg, "products_link_url")
+            val intent = Intent(this, TermsConditionsScreen::class.java)
+            intent.putExtra("url", products_link_url)
+            this.startActivity(intent)
         }
     }
 }

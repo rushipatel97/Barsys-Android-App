@@ -1982,8 +1982,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             }
                         } else if (type?.equals("mixlist")!!) {
                             if (id?.toInt() != 0) {
-                                val userPlaylists =
-                                    AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.all
+                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getAll(id!!.toInt())
                                 var isFromMixlist = false
                                 /*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {

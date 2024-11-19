@@ -36,7 +36,6 @@ import com.app.barsys.bluetooth.AvailableMachinesDialog
 import com.app.barsys.bluetooth.BLservice
 import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.database.AppDatabase.Companion.getDatabase
 import com.app.barsys.database.UserFavoritesModel
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
@@ -45,6 +44,8 @@ import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.AddPreferenceQuestionsModel
+import com.app.barsys.models.BarsysInstacartModelForMixlist
+import com.app.barsys.models.BarsysInstacartModelForRecipe
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -153,7 +154,6 @@ import com.app.barsys.utils.Constants.clientId
 import com.app.barsys.utils.Constants.codeVerified
 import com.app.barsys.utils.Constants.emailAddress
 import com.app.barsys.utils.Constants.introScreens
-import com.app.barsys.utils.Constants.noInternet
 import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.userDisplayImage
 import com.app.barsys.utils.Constants.userDob
@@ -296,6 +296,35 @@ open class BaseActivity : AppCompatActivity() {
                         "phone=${shippingInfoModel?.phone}&" +
                         "email=${shippingInfoModel?.email}", accessToken
             )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun zipCodeCheckCall(context: Context?, zipCode: String, tag: String?) {
+        val apiService: BarsysInterfaces =
+            ApiClient.clientZipCode?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> = apiService.zipCodeCheck(zipCode)
+        callService(call, tag!!, context!!)
+    }
+
+    open fun barsysInstacartRequest(
+        context: Context?,
+        barsysInstacartModelForMixlist: BarsysInstacartModelForMixlist?,
+        barsysInstacartModelForRecipe: BarsysInstacartModelForRecipe?,
+        tag: String?
+    ) {
+        val apiService: BarsysInterfaces =
+            ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> = if (barsysInstacartModelForMixlist == null) {
+            apiService.barsysInstacartRequestForRecipe(
+                "barsysInstacartRequest",
+                barsysInstacartModelForRecipe
+            )
+        } else {
+            apiService.barsysInstacartRequestForMixList(
+                "barsysInstacartRequest",
+                barsysInstacartModelForMixlist
+            )
+        }
         callService(call, tag!!, context!!)
     }
 

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/recipe_main_bg">
@@ -68,6 +67,7 @@
                             android:textSize="24dp" />
 
                         <ImageView
+                            android:visibility="gone"
                             android:id="@+id/likeImg"
                             android:layout_width="24dp"
                             android:layout_height="24dp"
@@ -192,25 +192,61 @@
             android:layout_toEndOf="@id/moreImg"
             android:src="@drawable/settings" />
 
-        <TextView
-            android:id="@+id/craftTv"
-            android:layout_width="208dp"
-            android:layout_height="40dp"
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="10dp"
             android:layout_marginEnd="20dp"
+<<<<<<< HEAD
+            android:layout_toEndOf="@+id/customizeImageView"
+            android:gravity="center">
+
+            <TextView
+                android:id="@+id/craftTv"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="0.8"
+                android:background="@drawable/capsule_shape_red_fill_round_corner"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:gravity="center"
+                android:letterSpacing="0.17"
+                android:padding="8dp"
+                android:text="Craft"
+                android:textColor="@color/black"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/btnBuyWithInstacart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/capsule_shape_red_hollow_round_corner"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
+                android:letterSpacing="0.03"
+                android:paddingTop="10dp"
+                android:paddingBottom="12dp"
+                android:text="@string/buyWithInstacart"
+                android:textColor="@color/like_color"
+                android:textSize="11sp" />
+        </LinearLayout>
+=======
             android:background="@drawable/capsule_shape_red_fill_round_corner"
             android:fontFamily="@font/sf_pro_display_regular"
             android:gravity="center"
             android:text="Craft"
             android:textColor="@color/black"
             android:textSize="16dp" />
+>>>>>>> developing_branch
     </RelativeLayout>
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:background="@drawable/header_opaque_mash"
-        android:layout_height="65dp">
+        android:layout_height="65dp"
+        android:background="@drawable/header_opaque_mash">
 
         <ImageView
             android:id="@+id/backImg"

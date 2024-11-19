@@ -9,15 +9,17 @@ object ApiClient {
     // private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
     // private const val BASE_URL = "https://api.barsys.ai/api/"
     private const val BASE_URL = "https://api-ng.barsys.com/api/"
-   // private const val BASE_URL = "https://ci.api.barsys.com/api/"
+    private const val CI_BASE_URL = "https://ci.api.barsys.com/api/"
 
     //private const val BASE_URL = "https://api.barsys.com/api/"
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
+    private const val BASE_URL_ZIP_CODE = "https://ziptasticapi.com/"
 
     //private static final String BASE_URL = "http://100.25.0.153/public/api/"; Old Not to use
     //private static final String BASE_URL = "http://34.74.248.75/api/"; Old Not to Use
     private var retrofit: Retrofit? = null
     private var retrofitMedyo: Retrofit? = null
+    private var retrofitZipCode: Retrofit? = null
 
     val client: Retrofit?
         get() {
@@ -25,7 +27,7 @@ object ApiClient {
                 val httpClient: OkHttpClient = OkHttpClient.Builder()
                     .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
                 retrofit = Retrofit.Builder()
-                    .baseUrl(BASE_URL)
+                    .baseUrl(CI_BASE_URL)
                     .client(httpClient)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build()
@@ -46,4 +48,15 @@ object ApiClient {
             return retrofitMedyo
         }
 
+    val clientZipCode: Retrofit?
+        get() {
+            if (retrofitZipCode == null) {
+                val httpClient: OkHttpClient =
+                    OkHttpClient.Builder().readTimeout(60, TimeUnit.SECONDS)
+                        .connectTimeout(60, TimeUnit.SECONDS).build()
+                retrofitZipCode = Retrofit.Builder().baseUrl(BASE_URL_ZIP_CODE).client(httpClient)
+                    .addConverterFactory(GsonConverterFactory.create()).build()
+            }
+            return retrofitZipCode
+        }
 }

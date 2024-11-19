@@ -122,6 +122,8 @@ object Constants {
     const val androidVersion = "Android App Version"
 
     /*Api Call Tags*/
+    const val ZipCodeCall = "zipCodeCall"
+    const val BarsysInstacartCall = "barsysInstacartCall"
     const val FreeMixOrderCall = "free360MixApiCall"
     const val ShippingInfoCall = "shippingInfoCall"
     const val LoginApiCall = "loginApiCall"

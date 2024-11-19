@@ -8,7 +8,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:overScrollMode="never">
 
         <LinearLayout
@@ -56,12 +56,12 @@
                         android:textSize="24sp" />
 
                     <ImageView
-                        android:visibility="gone"
                         android:id="@+id/likeImg"
                         android:layout_width="24dp"
                         android:layout_height="21dp"
                         android:layout_marginStart="10dp"
                         android:src="@drawable/heart_header_icon"
+                        android:visibility="gone"
                         tools:ignore="ContentDescription" />
                 </LinearLayout>
 
@@ -121,7 +121,7 @@
                 <androidx.viewpager.widget.ViewPager
                     android:id="@+id/recipeViewPager"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"/>
             </RelativeLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
@@ -141,6 +141,7 @@
             android:src="@drawable/left_arrow" />
 
         <ImageView
+            android:visibility="gone"
             android:id="@+id/shareImageView"
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -151,4 +152,89 @@
             android:src="@drawable/share"
             app:tint="@color/white" />
     </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/bottomOptionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:background="@drawable/bottom_option_bg"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp">
+
+        <LinearLayout
+            android:id="@+id/llServings"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerInParent="true"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="30dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/total_servings"
+                    android:textColor="@color/total_servings_slider_text_info"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvServingsIndicator"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:text="@string/initialSliderValue"
+                    android:textColor="@color/like_color"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/servingsSlider"
+                android:layout_width="120dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:stepSize="10"
+                android:theme="@style/MySliderTheme"
+                android:value="10"
+                android:valueFrom="0"
+                android:valueTo="30"
+                app:haloColor="@color/transparant"
+                app:labelBehavior="gone"
+                app:thumbColor="@color/white"
+                app:thumbRadius="12dp"
+                app:tickColor="@color/transparant"
+                app:trackColorActive="@color/like_color"
+                app:trackColorInactive="@color/loginbuttoncolor"
+                app:trackHeight="10dp"
+                app:trackInsideCornerSize="100dp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/btnBuyWithInstacart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerInParent="true"
+            android:layout_marginEnd="20dp"
+            android:layout_toEndOf="@+id/llServings"
+            android:background="@drawable/capsule_shape_red_fill_round_corner_mixlist"
+            android:fontFamily="@font/sf_pro_display_medium"
+            android:gravity="center"
+            android:letterSpacing="0.03"
+            android:paddingStart="34dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="34dp"
+            android:paddingBottom="12dp"
+            android:text="@string/buyWithInstacart"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+    </RelativeLayout>
+
 </RelativeLayout>

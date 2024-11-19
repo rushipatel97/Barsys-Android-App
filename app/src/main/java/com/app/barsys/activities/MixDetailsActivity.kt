@@ -1,11 +1,13 @@
 package com.app.barsys.activities
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -16,16 +18,23 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.CocktailsFragment
 import com.app.barsys.fragments.IngredientsFragment
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BarsysInstacartModelForMixlist
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.BarsysInstacartCall
+import com.app.barsys.utils.Constants.ZipCodeCall
+import com.app.barsys.utils.EditTextBackEvent
 import com.bumptech.glide.Glide
+import com.google.android.material.slider.Slider
+import com.google.gson.JsonElement
 
-
-class MixDetailsActivity : BaseActivity(), View.OnClickListener {
+class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterface {
     private lateinit var tvCocktails: TextView
     private lateinit var tvIngredients: TextView
     private lateinit var tvTitle: TextView
@@ -33,11 +42,17 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
     private lateinit var ivBanner: ImageView
     private lateinit var backImg: ImageView
     private lateinit var shareImageView: ImageView
+    private lateinit var btnBuyWithInstacart: TextView
+    private lateinit var servingsSlider: Slider
+    private lateinit var tvServingsIndicator: TextView
     private var playListId = 0
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
     private var isFromMyMixList: Boolean? = null
     private var playListImg: String? = null
     private var description: String? = null
+    private var zipCodeText: String? = null
+    private lateinit var zipDialog: Dialog
+    private var servings: Float = 10F
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +69,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
         ivBanner = findViewById(R.id.ivBanner)
         backImg = findViewById(R.id.backImg)
         shareImageView = findViewById(R.id.shareImageView)
+        btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
+        servingsSlider = findViewById(R.id.servingsSlider)
+        tvServingsIndicator = findViewById(R.id.tvServingsIndicator)
         getIntentInfo()
         setClickListeners()
         setViewPagerButtons()
@@ -63,12 +81,24 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
     private fun getIntentInfo() {
         playListId = intent.getIntExtra("playListId", 0)
         isFromMyMixList = intent.getBooleanExtra("isFromMyMixList", false)
-        Log.d("TAG", "getIntentInfo: $playListId, $isFromMyMixList")
+        Log.d(
+            "TAG",
+            "getIntentInfo: $playListId, $isFromMyMixList, token: ${Config.getPrefString(Constants.authToken)}"
+        )
     }
 
     private fun setClickListeners() {
         backImg.setOnClickListener(this)
         shareImageView.setOnClickListener(this)
+        btnBuyWithInstacart.setOnClickListener(this)
+        servingsSlider.addOnChangeListener { slider, value, fromUser ->
+            if (value < 10f) {
+                servingsSlider.value = 10f
+            } else {
+                servings = value
+            }
+            tvServingsIndicator.text = String.format("%d", servings.toInt())
+        }
     }
 
     override fun onClick(v: View?) {
@@ -90,6 +120,10 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
                     playListImg!!,
                     this
                 )
+            }
+
+            R.id.btnBuyWithInstacart -> {
+                showZipDialog(0)
             }
         }
     }
@@ -291,21 +325,21 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
                 val intent = Intent()
                 intent.putExtra("tab", isTabSelected)
                 if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
+                    val fromRecipeDetails: Boolean =
+                        data.getBooleanExtra("fromRecipeDetails", false)
 
                     if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
+                        val recipeId: Int = data.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean =
+                            data.getBooleanExtra("isCustom", false)
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
 
-                        val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                        val isFromParentChildCheck: Boolean =
+                            data.getBooleanExtra("isFromParentChildCheck", false)
                         if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                             intent.putExtra("parentChildMapJson", parentChildMapJson)
                             intent.putExtra("isFromParentChildCheck", true)
                         }
@@ -315,6 +349,92 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener {
                 finish()
             }
         }
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(ZipCodeCall, ignoreCase = true)) {
+            val jsonObject = jsonElement?.asJsonObject
+            if (jsonObject!!.has("state")) {
+                zipDialog.dismiss()
+//            val country: String = Config.getJsonString(jsonObject, "country")
+            val state: String = Config.getJsonString(jsonObject, "state")
+//                val city: String = Config.getJsonString(jsonObject, "city")
+                if (Commons.stateValue.contains(state)) {
+                    showZipDialog(1)
+                } else {
+                    barsysInstacartRequest(
+                        this,
+                        BarsysInstacartModelForMixlist(
+                            servings.toInt(),
+                            this.getString(R.string.goBack),
+                            playListId
+                        ),
+                        null,
+                        BarsysInstacartCall
+                    )
+                }
+            } else if (jsonObject.has("error")) {
+//                val error: String = Config.getJsonString(jsonObject, "error")
+                showToast(this.getString(R.string.error_valid_zip_code))
+            }
+        } else if (tag.equals(BarsysInstacartCall, ignoreCase = true)) {
+            zipDialog.dismiss()
+            val jsonObject = jsonElement?.asJsonObject
+            val msg = Config.getJsonObject(jsonObject, "msg")
+            val products_link_url: String = Config.getJsonString(msg, "products_link_url")
+            val intent = Intent(this, TermsConditionsScreen::class.java)
+            intent.putExtra("url", products_link_url)
+            this.startActivity(intent)
+        }
+    }
+
+    private fun showZipDialog(from: Int) {
+        zipDialog = Dialog(this, R.style.MyCustomTheme)
+        val zipDialogView = layoutInflater.inflate(R.layout.dialog_zipcode, null, false)
+        zipDialog.setContentView(zipDialogView.rootView)
+        val etZip = zipDialogView.findViewById<EditTextBackEvent>(R.id.etZipCode)
+        val btnContinueWithInstacart =
+            zipDialogView.findViewById<TextView>(R.id.btnContinueWithInstacart)
+        val tvZipHeading = zipDialogView.findViewById<TextView>(R.id.tvZipHeading)
+        val tvZipInfo = zipDialogView.findViewById<TextView>(R.id.tvZipInfo)
+        val llZipCode = zipDialogView.findViewById<LinearLayout>(R.id.llZipCode)
+        tvZipHeading.text = this.getString(R.string.why_we_need_your_zipcode)
+        when (from) {
+            0 -> {
+                llZipCode.visibility = View.VISIBLE
+                tvZipInfo.text = this.getString(R.string.zip_code_info)
+                btnContinueWithInstacart.setOnClickListener {
+                    zipCodeText = etZip.text.toString().trim()
+                    if (zipCodeText!!.isEmpty()) {
+                        Commons.showMessage(this, getString(R.string.error_zip_code))
+                    } else if (!Commons.checkZipCode(zipCodeText)) {
+                        Commons.showMessage(this, getString(R.string.error_valid_zip_code))
+                    } else {
+                        zipCodeCheckCall(this, zipCodeText!!, ZipCodeCall)
+                    }
+                }
+            }
+
+            1 -> {
+                llZipCode.visibility = View.GONE
+                tvZipInfo.text = this.getString(R.string.regulatory_restrictions_on_states)
+                btnContinueWithInstacart.setOnClickListener {
+                    barsysInstacartRequest(
+                        this,
+                        BarsysInstacartModelForMixlist(
+                            servings.toInt(),
+                            this.getString(R.string.goBack),
+                            playListId
+                        ),
+                        null,
+                        BarsysInstacartCall
+                    )
+                }
+            }
+        }
+
+
+        zipDialog.show()
     }
 
 }

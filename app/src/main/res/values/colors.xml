@@ -37,4 +37,5 @@
     <color name="device_box_bg">#99292828</color>
     <color name="free_mixer_info">#757575</color>
     <color name="craft_button">#393A38</color>
+    <color name="total_servings_slider_text_info">#959595</color>
 </resources>

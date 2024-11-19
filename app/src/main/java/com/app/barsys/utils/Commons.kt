@@ -57,5 +57,52 @@ class Commons {
         var pickerValue = arrayOf(
             "Piece(s)", "Pinch(s)", "Teaspoons(s)", "Strip(s)", "Drop(s)", "Dash(s)", "Splash(es)", "Barspoon(s)"
         )
+
+//        var cityValue = arrayOf(
+//            "ALABAMA",
+//            "ARKANSAS",
+//            "CONNECTICUT",
+//            "DELAWARE",
+//            "KANSAS",
+//            "KENTUCKY",
+//            "MARYLAND",
+//            "MINNESOTA",
+//            "MISSISSIPPI",
+//            "NEW JERSEY",
+//            "NEW YORK",
+//            "NORTH CAROLINA",
+//            "OKLAHOMA",
+//            "PENNSYLVANIA",
+//            "RHODE ISLAND",
+//            "SOUTH CAROLINA",
+//            "TENNESSE",
+//            "UTAH",
+//            "VIRGINIA",
+//            "WEST VIRGINIA"
+//        )
+
+
+        var stateValue = arrayOf(
+            "AL",
+            "AR",
+            "CT",
+            "DE",
+            "KS",
+            "KY",
+            "MD",
+            "MN",
+            "MS",
+            "NJ",
+            "NY",
+            "NC",
+            "OK",
+            "PA",
+            "RI",
+            "SC",
+            "TN",
+            "UT",
+            "VA",
+            "WV"
+        )
     }
 }

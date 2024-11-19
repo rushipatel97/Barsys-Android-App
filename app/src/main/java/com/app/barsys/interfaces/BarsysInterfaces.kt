@@ -3,6 +3,8 @@ package com.app.barsys.interfaces
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.AddPreferenceQuestionsModel
+import com.app.barsys.models.BarsysInstacartModelForMixlist
+import com.app.barsys.models.BarsysInstacartModelForRecipe
 import com.app.barsys.models.IngredientViewListModel
 import com.app.barsys.models.PostCountListModel
 import com.app.barsys.models.PostCountModel
@@ -29,6 +31,23 @@ import retrofit2.http.Part
 import retrofit2.http.Url
 
 interface BarsysInterfaces {
+
+    @POST
+    fun barsysInstacartRequestForMixList(
+        @Url url: String?,
+        @Body barsysInstacartModelForMixlist: BarsysInstacartModelForMixlist?
+    ): Call<JsonElement>
+
+    @POST
+    fun barsysInstacartRequestForRecipe(
+        @Url url: String?,
+        @Body barsysInstacartModelForRecipe: BarsysInstacartModelForRecipe?
+    ): Call<JsonElement>
+
+    @GET
+    fun zipCodeCheck(
+        @Url url: String?
+    ): Call<JsonElement>
 
     @POST
     fun checkMachineExistence(
