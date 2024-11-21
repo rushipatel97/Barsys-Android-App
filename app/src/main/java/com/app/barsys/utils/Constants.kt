@@ -361,10 +361,7 @@ object Constants {
 
     fun isStoragePermissionGranted(context: Context): Boolean {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.READ_MEDIA_IMAGES
-            ) == PackageManager.PERMISSION_GRANTED
+            return true
         } else {
             return ContextCompat.checkSelfPermission(
                 context,
@@ -392,13 +389,7 @@ object Constants {
 
     fun requestStoragePermission(context: Context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ActivityCompat.requestPermissions(
-                context as Activity,
-                arrayOf(
-                    Manifest.permission.READ_MEDIA_IMAGES
-                ),
-                STORAGE_PERMISSION_CODE
-            )
+
         } else {
             ActivityCompat.requestPermissions(
                 context as Activity,
@@ -883,6 +874,7 @@ object Constants {
         result: MutableList<MixersTable>
     ) {
         val ingredient = AppDatabase.getDatabase(context)?.mixersDao()?.getIngredientsById(id)
+
         if (ingredient != null && !result.contains(ingredient)) {
             result.add(ingredient)
             val parentIngredient = AppDatabase.getDatabase(context)?.mixersDao()

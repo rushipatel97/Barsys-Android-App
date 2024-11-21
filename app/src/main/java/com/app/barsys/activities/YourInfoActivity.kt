@@ -105,6 +105,14 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
                 phoneNumberET.text.toString(),
                 profileImageString
             )
+        val dateOfBirth = Config.getPrefLong(Constants.userDob)
+        if (dateOfBirth != 0L) {
+            userModelUpdate.is_user_migration_dob_updated = "1"
+            userModelUpdate.dateOfBirth = dateOfBirth!!
+        }
+
+        userModelUpdate.is_user_migration_user_name_updated = "1"
+
         updateuser(this, userModelUpdate, "updateUser")
     }
 

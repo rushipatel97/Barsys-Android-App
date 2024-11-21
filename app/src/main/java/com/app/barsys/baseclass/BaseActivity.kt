@@ -264,6 +264,7 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun checkMachineExistence(context: Context?, machineCode: String?, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
+
         val apiService: BarsysInterfaces =
             ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
