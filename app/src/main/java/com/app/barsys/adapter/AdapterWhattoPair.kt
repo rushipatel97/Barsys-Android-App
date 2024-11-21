@@ -18,12 +18,12 @@ class AdapterWhattoPair(private val context: Context, private val whatToPairMode
     class MyViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val textView: TextView = view.findViewById(R.id.textView)
         val dateTextView: TextView = view.findViewById(R.id.dateTextView)
-        val imageView: ImageView = view.findViewById(R.id.imageView)
+       // val imageView: ImageView = view.findViewById(R.id.imageView)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MyViewHolder {
         val itemView: View = LayoutInflater.from(parent.context)
-            .inflate(R.layout.adapter_blogs_pair, parent, false)
+            .inflate(R.layout.adapter_blogs_pair_new, parent, false)
         return MyViewHolder(itemView)
     }
 
@@ -32,7 +32,7 @@ class AdapterWhattoPair(private val context: Context, private val whatToPairMode
 
         holder.textView.text = whatToPairModel.title
         holder.dateTextView.text = Html.fromHtml(whatToPairModel.description)
-        Glide.with(context).load(whatToPairModel.image).into(holder.imageView)
+       // Glide.with(context).load(whatToPairModel.image).into(holder.imageView)
     }
 
     override fun getItemCount(): Int {

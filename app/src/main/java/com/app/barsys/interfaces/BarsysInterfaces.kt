@@ -32,6 +32,12 @@ import retrofit2.http.Url
 
 interface BarsysInterfaces {
 
+    @GET
+    fun getBuParentIngredient(
+        @Url url: String?,
+        @Header("accessToken") header: String
+    ): Call<JsonElement>
+
     @POST
     fun barsysInstacartRequestForMixList(
         @Url url: String?,

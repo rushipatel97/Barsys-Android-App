@@ -55,7 +55,7 @@ class MedyoOptionListActivity : BaseActivity() {
                 "3"
             )
         )
-       /* productsList.add(
+        productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_4,
                 "Blogs",
@@ -72,7 +72,7 @@ class MedyoOptionListActivity : BaseActivity() {
                 false,
                 "3"
             )
-        )*/
+        )
 
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 

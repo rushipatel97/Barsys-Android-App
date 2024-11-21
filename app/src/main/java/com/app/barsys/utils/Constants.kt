@@ -124,6 +124,7 @@ object Constants {
     /*Api Call Tags*/
     const val ZipCodeCall = "zipCodeCall"
     const val BarsysInstacartCall = "barsysInstacartCall"
+    const val GetBuParentIngredients = "getBuParentIngredients"
     const val FreeMixOrderCall = "free360MixApiCall"
     const val ShippingInfoCall = "shippingInfoCall"
     const val LoginApiCall = "loginApiCall"
@@ -627,9 +628,9 @@ object Constants {
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         return items.any { item ->
             if (isMlSelect) {
-                item.qty >= 5
+                item.qty < 5
             } else {
-                item.qty >= 0.2
+                item.qty < 0.2
             }
         }
     }
@@ -850,15 +851,21 @@ object Constants {
         val ingredient = AppDatabase.getDatabase(context)?.ingredientsDao()?.getIngredientById(id)
         if (ingredient != null && !result.contains(ingredient)) {
             result.add(ingredient)
-            if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
-                    "flavored",
-                    true
-                ) && !ingredient.name.contains(
-                    "infused", true
-                )
-            ) {
-                getParentChainRecursive(context, ingredient.parent_ingredient_id, result)
+            val parentIngredient = AppDatabase.getDatabase(context)?.ingredientsDao()
+                ?.getIngredientById(ingredient.parent_ingredient_id)
+
+            if (parentIngredient != null && !result.contains(parentIngredient)) {
+                result.add(parentIngredient)
             }
+            /* if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+                     "flavored",
+                     true
+                 ) && !ingredient.name.contains(
+                     "infused", true
+                 )
+             ) {
+                 getParentChainRecursive(context, ingredient.parent_ingredient_id, result)
+             }*/
         }
     }
 
@@ -878,15 +885,21 @@ object Constants {
         val ingredient = AppDatabase.getDatabase(context)?.mixersDao()?.getIngredientsById(id)
         if (ingredient != null && !result.contains(ingredient)) {
             result.add(ingredient)
-            if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
-                    "flavored",
-                    true
-                ) && !ingredient.name.contains(
-                    "infused", true
-                )
-            ) {
-                getParentChainRecursiveMixer(context, ingredient.parent_ingredient_id, result)
+            val parentIngredient = AppDatabase.getDatabase(context)?.mixersDao()
+                ?.getIngredientsById(ingredient.parent_ingredient_id)
+
+            if (parentIngredient != null && !result.contains(parentIngredient)) {
+                result.add(parentIngredient)
             }
+            /* if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+                     "flavored",
+                     true
+                 ) && !ingredient.name.contains(
+                     "infused", true
+                 )
+             ) {
+                 getParentChainRecursiveMixer(context, ingredient.parent_ingredient_id, result)
+             }*/
         }
     }
 
@@ -909,13 +922,13 @@ object Constants {
             for (child in children) {
                 if (!result.contains(child)) {
                     result.add(child)
-                    if (!child.name.contains("flavored", true) && !child.name.contains(
-                            "infused",
-                            true
-                        )
-                    ) {
-                        getChildChainRecursive(context, child.id, result)
-                    }
+                    /* if (!child.name.contains("flavored", true) && !child.name.contains(
+                             "infused",
+                             true
+                         )
+                     ) {
+                         getChildChainRecursive(context, child.id, result)
+                     }*/
                 }
             }
         }
@@ -940,13 +953,13 @@ object Constants {
             for (child in children) {
                 if (!result.contains(child)) {
                     result.add(child)
-                    if (!child.name.contains("flavored", true) && !child.name.contains(
-                            "infused",
-                            true
-                        )
-                    ) {
-                        getChildChainMixerRecursive(context, child.id, result)
-                    }
+                    /* if (!child.name.contains("flavored", true) && !child.name.contains(
+                             "infused",
+                             true
+                         )
+                     ) {
+                         getChildChainMixerRecursive(context, child.id, result)
+                     }*/
                 }
             }
         }
@@ -963,7 +976,8 @@ object Constants {
         val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
         activity.startActivity(browserIntent)
     }
-    fun openInstagramProfile(profileName: String,activity: Activity) {
+
+    fun openInstagramProfile(profileName: String, activity: Activity) {
         val uri = Uri.parse("http://instagram.com/$profileName")
         var intent = Intent(Intent.ACTION_VIEW, uri)
 
@@ -971,7 +985,8 @@ object Constants {
         val packageManager = activity.packageManager
         try {
             // Try to open the Instagram app
-            val appIntent = Intent(Intent.ACTION_VIEW, Uri.parse("instagram://user?username=$profileName"))
+            val appIntent =
+                Intent(Intent.ACTION_VIEW, Uri.parse("instagram://user?username=$profileName"))
             packageManager.getPackageInfo("com.instagram.android", 0)
             intent = appIntent
         } catch (e: PackageManager.NameNotFoundException) {

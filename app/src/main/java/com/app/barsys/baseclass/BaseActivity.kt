@@ -328,6 +328,12 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun getBuParentIngredients(context: Context?, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.clientBuParentIngredients?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> = apiService.getBuParentIngredient("parent_ingredients/", HomeActivity.authToken)
+        callService(call, tag!!, context!!)
+    }
+
     open fun loginApiCall(
         context: Context?, email_address: String, password: String, tag: String?
     ) {
@@ -530,6 +536,7 @@ open class BaseActivity : AppCompatActivity() {
     open fun addUserInventoryBase(
         context: Context?, userInventoryBaseModel: UserInventoryBaseModel, tag: String?
     ) {
+        Log.d("TAG", "addUserInventoryBase: ${Gson().toJson(userInventoryBaseModel)}")
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
@@ -576,6 +583,7 @@ open class BaseActivity : AppCompatActivity() {
         context: Context?, userInventoryMixerModel: UserInventoryMixerModel, tag: String?
     ) {
         val accessToken = getPrefString(authToken)
+        Log.d("TAG", "addUserInventoryBase: ${Gson().toJson(userInventoryMixerModel)}")
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allPostServiceCall(
             "user/v1/inventory/mixer", userInventoryMixerModel, accessToken!!

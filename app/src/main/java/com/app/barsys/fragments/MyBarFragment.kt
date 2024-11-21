@@ -169,12 +169,15 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         )?.userInventoryMixerDao()?.allUser!!
         for (i in userInventoryBaseModels.indices) {
             userInventoryBaseModels[i].name =
-                AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
-                    ?.getName(userInventoryBaseModels[i].fkIngredientBase)
+                AppDatabase.getDatabase(requireActivity())?.buParentIngredientDao()?.getName(userInventoryBaseModels[i].fkIngredientBase)
         }
         for (i in userInventoryMixerModels.indices) {
+//            userInventoryMixerModels[i].name =
+//                AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getName(
+//                    userInventoryMixerModels[i].fkIngredientMixer
+//                )
             userInventoryMixerModels[i].name =
-                AppDatabase.getDatabase(requireActivity())?.mixersDao()?.getName(
+                AppDatabase.getDatabase(requireActivity())?.buParentIngredientDao()?.getName(
                     userInventoryMixerModels[i].fkIngredientMixer
                 )
         }

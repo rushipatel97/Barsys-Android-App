@@ -80,4 +80,9 @@ public interface MixersDao {
 
     @Update
     void update(MixersTable mixersTable);
+
+    @Query("SELECT * FROM mixers where REPLACE(LOWER(name), '''', '') LIKE :name")
+    List<MixersTable> getAllLimit(String name);
+    @Query("SELECT parent_ingredient_id FROM mixers WHERE id = :id")
+    int getParentIngredientId(int id);
 }

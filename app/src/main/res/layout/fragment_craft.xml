@@ -50,7 +50,6 @@
             android:layout_marginEnd="20dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/user_create"
-            android:tint="@color/white"
             app:tint="@color/white" />
     </RelativeLayout>
 
@@ -79,7 +78,7 @@
                 android:lineSpacingExtra="0sp"
                 android:text="Ready to Pour"
                 android:textColor="@color/box_text_color"
-                android:textSize="20dp" />
+                android:textSize="20sp" />
         </RelativeLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -105,23 +104,55 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <ImageView
-            android:layout_width="177dp"
-            android:layout_height="155dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/craft_placeholder_img" />
-
         <TextView
             android:id="@+id/placeHolderTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="25dp"
-            android:layout_marginTop="40dp"
-            android:layout_marginEnd="25dp"
+            android:layout_marginStart="40dp"
+            android:layout_marginEnd="40dp"
+            android:layout_marginBottom="24dp"
             android:gravity="center"
+            android:fontFamily="@font/sf_pro_display_semibold"
             android:letterSpacing="-0.01"
-            android:text="Please add Liquor &amp; Mixer on My Bar to get recommendations"
+            android:text="@string/mybar_ingredients_not_added"
             android:textColor="@color/text_color_dark_grey3"
-            android:textSize="14dp" />
+            android:textSize="16sp" />
+
+        <ImageView
+            android:id="@+id/btnGoToMyBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/btn_add_round" />
+
     </LinearLayout>
+
+<!--    <LinearLayout-->
+<!--        android:id="@+id/placeHolderLayout"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_centerInParent="true"-->
+<!--        android:gravity="center"-->
+<!--        android:orientation="vertical"-->
+<!--        android:visibility="gone">-->
+
+<!--        <ImageView-->
+<!--            android:layout_width="177dp"-->
+<!--            android:layout_height="155dp"-->
+<!--            android:contentDescription="@string/app_name"-->
+<!--            android:src="@drawable/craft_placeholder_img" />-->
+
+<!--        <TextView-->
+<!--            android:id="@+id/placeHolderTextView"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginStart="25dp"-->
+<!--            android:layout_marginTop="40dp"-->
+<!--            android:layout_marginEnd="25dp"-->
+<!--            android:gravity="center"-->
+<!--            android:letterSpacing="-0.01"-->
+<!--            android:text="Please add Liquor &amp; Mixer on My Bar to get recommendations"-->
+<!--            android:textColor="@color/text_color_dark_grey3"-->
+<!--            android:textSize="14dp" />-->
+<!--    </LinearLayout>-->
 </RelativeLayout>

@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.core.text.isDigitsOnly
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -20,11 +21,16 @@ class SelectedIngredientsMixerAndGarnishAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
     private val mContext: Context,
     private val selectedType: Int,
-    private val updateQuantity: UpdateQuantity
+    private val updateQuantity: UpdateQuantity,
+    private val ingredientsDialog: IngredientsDialog? = null
 ) :
     RecyclerView.Adapter<SelectedIngredientsMixerAndGarnishAdapter.SelectedIngredientsMixerAndGarnishViewHolder>() {
     interface UpdateQuantity {
         fun setQuantity(position: Int, qty: Double, selectedType: Int, isRemoved: Boolean)
+    }
+
+    interface IngredientsDialog {
+        fun openIngredientsDialog(position: Int, selectedType: Int, item: LiquorAndMixerItemModel)
     }
 
     inner class SelectedIngredientsMixerAndGarnishViewHolder(itemView: View) :
@@ -32,9 +38,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         val title: TextView = itemView.findViewById(R.id.titleTv)
         val qtyTv: TextView = itemView.findViewById(R.id.qtyTv)
         val qtyTextTv: TextView = itemView.findViewById(R.id.qtyTextTv)
+        val dropDownTitleTv: TextView = itemView.findViewById(R.id.dropDownTitleTv)
         val cancelImg: ImageView = itemView.findViewById(R.id.cancelImg)
         val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
         val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
+        val dropDownLayout: RelativeLayout = itemView.findViewById(R.id.dropDownLayout)
         val optionLayout: LinearLayout = itemView.findViewById(R.id.optionLayout)
     }
 
@@ -53,9 +61,23 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         position: Int
     ) {
         val item = itemList.get(position)
-        holder.title.text = item.title
+        //holder.title.text = item.title
         var qty = item.qty.toString()
         holder.qtyTv.text = qty
+
+        if (whichDeviceSelect == Constants.IS_BARSYS_360 && (selectedType == 0 || selectedType == 1)) {
+            holder.dropDownLayout.visibility = View.VISIBLE
+            holder.dropDownTitleTv.text = item.title
+            holder.title.text = item.parentTitle
+            holder.dropDownLayout.setOnClickListener {
+                if (ingredientsDialog != null) {
+                    ingredientsDialog.openIngredientsDialog(position, selectedType, item)
+                }
+            }
+        } else {
+            holder.dropDownLayout.visibility = View.GONE
+            holder.title.text = item.title
+        }
 
         if (selectedType == 2) {
             holder.optionLayout.visibility = View.GONE

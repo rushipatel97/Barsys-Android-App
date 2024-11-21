@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -164,6 +166,7 @@ class StationFragment : Fragment() {
         }
 
     }
+
     fun setBluetoothIcon() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
@@ -224,10 +227,15 @@ class StationFragment : Fragment() {
             var itemName = ""
             var liquorAndMixerItemModel: LiquorAndMixerItemModel
             if (stationModel1.type.equals("1")) {
-                itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
-                    .getName(stationModel1.ingredient)
-                val ingredientId = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
-                    .getIngredientIdByName(itemName)
+//                itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+//                    .getName(stationModel1.ingredient)
+//                val ingredientId = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+//                    .getIngredientIdByName(itemName)
+                itemName = AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                    ?.getName(stationModel1.ingredient) ?: ""
+                val ingredientId =
+                    AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                        ?.getIngredientIdByName(itemName) ?: 0
                 liquorAndMixerItemModel =
                     LiquorAndMixerItemModel(
                         itemName,
@@ -235,10 +243,15 @@ class StationFragment : Fragment() {
                         ingredientId
                     )
             } else {
-                itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                    .getName(stationModel1.ingredient)
-                val ingredientId = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                    .getIngredientIdByName(itemName)
+//                itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+//                    .getName(stationModel1.ingredient)
+//                val ingredientId = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+//                    .getIngredientIdByName(itemName)
+                itemName = AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                    ?.getName(stationModel1.ingredient) ?: ""
+                val ingredientId =
+                    AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                        ?.getIngredientIdByName(itemName) ?: 0
                 liquorAndMixerItemModel =
                     LiquorAndMixerItemModel(
                         itemName,
@@ -275,11 +288,9 @@ class StationFragment : Fragment() {
                 intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                 startActivityForResult(intent, 111)
 
-                Handler().postDelayed(Runnable {
+                Handler(Looper.getMainLooper()).postDelayed(Runnable {
                     isFromUpdateOrInsert = true
                 }, 100)
-
-
             } else {
                 val removeStation = data?.getBooleanExtra("removeStation", false)
                 if (removeStation == false) {
@@ -302,9 +313,10 @@ class StationFragment : Fragment() {
                     //stationModel.fkUserId = getPrefInt(userId)
                     stationModel.ingredient = item.id
                     stationModel.quentity = item.qty.toInt()
-                    var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                        .getName(item.id)
-                    if (itemName.isNullOrEmpty() || !itemName.equals(item.title, true)) {
+                    var getCategoryId =
+                        AppDatabase.getDatabase(requireContext())!!.buParentIngredientDao()!!
+                            .getCategoryId(item.id)
+                    if (getCategoryId == 2) {
                         stationModel.type = "1"
                     } else {
                         stationModel.type = "0"
@@ -425,11 +437,15 @@ class StationFragment : Fragment() {
 
         var itemName = ""
         if (itemModel.type.equals("1")) {
-            itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
-                .getName(itemModel.ingredient)
+//            itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+//                .getName(itemModel.ingredient)
+            itemName = AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                ?.getName(itemModel.ingredient) ?: ""
         } else {
-            itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                .getName(itemModel.ingredient)
+//            itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+//                .getName(itemModel.ingredient)
+            itemName = AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                ?.getName(itemModel.ingredient) ?: ""
         }
         nameTextView.text = itemName
 

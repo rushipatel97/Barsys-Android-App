@@ -259,4 +259,9 @@
     <string name="total_servings">Total Servings</string>
     <string name="initialSliderValue">10</string>
     <string name="goBack">go-back</string>
+
+    //craft fragment
+    <string name="mybar_ingredients_not_added">There\'s nothing here because you haven\'t\n added any ingredients in \'My Bar\'</string>
+    <string name="station_ingredients_not_added">There\'s nothing here because you haven\'t\n added any ingredients in \'Station\'</string>
+    <string name="redirectingToMyBar">Redirecting to My Bar</string>
 </resources>

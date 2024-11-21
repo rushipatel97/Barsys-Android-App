@@ -139,6 +139,24 @@ public class IngredientsTable implements Parcelable {
     public IngredientsTable() {
     }
 
+    public IngredientsTable(int id, String name, String baseSponsor, String baseSponsorImage, int addedByAdminId, int lastModifiedByAdminId, String created,
+                            String updated, String upc_number, int brand, int parent_ingredient_id, String quantity, int whichIngredient, int isCustom) {
+        this.id = id;
+        this.name = name;
+        this.baseSponsor = baseSponsor;
+        this.baseSponsorImage = baseSponsorImage;
+        this.addedByAdminId = addedByAdminId;
+        this.lastModifiedByAdminId = lastModifiedByAdminId;
+        this.created = created;
+        this.updated = updated;
+        this.upc_number = upc_number;
+        this.brand = brand;
+        this.parent_ingredient_id = parent_ingredient_id;
+        this.quantity = quantity;
+        this.whichIngredient = whichIngredient;
+        this.isCustom = isCustom;
+    }
+
     protected IngredientsTable(Parcel in) {
         this.id = in.readInt();
         this.name = in.readString();

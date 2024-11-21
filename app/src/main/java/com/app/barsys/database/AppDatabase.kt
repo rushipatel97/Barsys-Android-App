@@ -6,6 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.app.barsys.dao.BarsDao
 import com.app.barsys.dao.BlogsDao
+import com.app.barsys.dao.BuParentIngredientDao
 import com.app.barsys.dao.CuratedIngredientsBaseDao
 import com.app.barsys.dao.CuratedIngredientsGarnishDao
 import com.app.barsys.dao.CuratedIngredientsMixerDao
@@ -58,7 +59,7 @@ import com.app.barsys.models.UserRecipeModel
 import kotlin.concurrent.Volatile
 
 @Database(
-    entities = [ExploreVideoModel::class, BlogsModel::class, RecipeModel::class,
+    entities = [BuParentIngredientsModel::class, ExploreVideoModel::class, BlogsModel::class, RecipeModel::class,
         CuratedIngredientsBaseModel::class, CuratedIngredientsGarnishModel::class,
         CuratedMixersBaseModel::class, PlayListsTable::class, PlayListCategoryModel::class,
         MixologistModel::class, IngredientsBrand::class, GarnishTable::class, SearchMappingModel::class,
@@ -68,11 +69,12 @@ import kotlin.concurrent.Volatile
         UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
         UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class,
         IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class],
-    version = 2
+    version = 3
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun exploreVideosDao(): ExploreVideosDao?
     abstract fun blogsDao(): BlogsDao?
+    abstract fun barsDao(): BarsDao?
     abstract fun recipeDao(): RecipeDao?
     abstract fun curatedIngredientsBaseDao(): CuratedIngredientsBaseDao?
     abstract fun curatedIngredientsGarnishDao(): CuratedIngredientsGarnishDao?
@@ -92,7 +94,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun postCountDao(): PostCountDao?
 
     abstract fun glassDao(): GlassDao?
-    abstract fun barsDao(): BarsDao?
     abstract fun mixersDao(): MixersDao?
 
     abstract fun interCuratedMixerDao(): InterCuratedMixerDao?
@@ -115,6 +116,8 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun userPlaylistDao(): UserPlaylistDao
 
     abstract fun favRecipeDao(): FavRecipeDao
+
+    abstract fun buParentIngredientDao(): BuParentIngredientDao
 
     companion object {
         @Volatile

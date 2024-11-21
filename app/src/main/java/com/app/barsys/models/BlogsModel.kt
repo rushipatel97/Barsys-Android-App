@@ -49,6 +49,24 @@ class BlogsModel : Parcelable {
     @ColumnInfo(name = "heading")
     var heading: String? = null
 
+    @ColumnInfo(name = "heading1")
+    var heading1: String? = null
+
+    @ColumnInfo(name = "description1")
+    var description1: String? = null
+
+    @ColumnInfo(name = "description2")
+    var description2: String? = null
+
+    @ColumnInfo(name = "description3")
+    var description3: String? = null
+
+    @ColumnInfo(name = "heading2")
+    var heading2: String? = null
+
+    @ColumnInfo(name = "heading3")
+    var heading3: String? = null
+
     @ColumnInfo(name = "conclusion")
     var conclusion: String? = null
 
@@ -121,6 +139,12 @@ class BlogsModel : Parcelable {
         whattopair2_description = Config.getJsonString(jsonObject, "whattopair2_description")
         history_description = Config.getJsonString(jsonObject, "history_description")
         heading = Config.getJsonString(jsonObject, "heading")
+        heading1 = Config.getJsonString(jsonObject, "heading1")
+        heading2 = Config.getJsonString(jsonObject, "heading2")
+        heading3 = Config.getJsonString(jsonObject, "heading3")
+        description1 = Config.getJsonString(jsonObject, "description1")
+        description2 = Config.getJsonString(jsonObject, "description2")
+        description3 = Config.getJsonString(jsonObject, "description3")
         conclusion = Config.getJsonString(jsonObject, "conclusion")
         image_url = Config.getJsonString(jsonObject, "image_url")
         video_url = Config.getJsonString(jsonObject, "video_url")
@@ -177,6 +201,12 @@ class BlogsModel : Parcelable {
         dest.writeString(whattopair2_description)
         dest.writeString(history_description)
         dest.writeString(heading)
+        dest.writeString(heading1)
+        dest.writeString(heading2)
+        dest.writeString(heading3)
+        dest.writeString(description1)
+        dest.writeString(description2)
+        dest.writeString(description3)
         dest.writeString(conclusion)
         dest.writeString(image_url)
         dest.writeString(video_url)
@@ -211,6 +241,12 @@ class BlogsModel : Parcelable {
         whattopair2_description = source.readString()
         history_description = source.readString()
         heading = source.readString()
+        heading1 = source.readString()
+        heading2 = source.readString()
+        heading3 = source.readString()
+        description1 = source.readString()
+        description2 = source.readString()
+        description3 = source.readString()
         conclusion = source.readString()
         image_url = source.readString()
         video_url = source.readString()
@@ -245,6 +281,12 @@ class BlogsModel : Parcelable {
         whattopair2_description = `in`.readString()
         history_description = `in`.readString()
         heading = `in`.readString()
+        heading1 = `in`.readString()
+        heading2 = `in`.readString()
+        heading3 = `in`.readString()
+        description1 = `in`.readString()
+        description2 = `in`.readString()
+        description3 = `in`.readString()
         conclusion = `in`.readString()
         image_url = `in`.readString()
         video_url = `in`.readString()

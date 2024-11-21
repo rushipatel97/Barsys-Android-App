@@ -7,10 +7,10 @@ import android.os.AsyncTask
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -27,7 +27,6 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.getFinalLiquors
 import com.app.barsys.utils.Constants.getFinalMixers
@@ -91,8 +90,8 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
         }
 
         override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel>? {
-            var ingredientsModels: List<IngredientsTable> = ArrayList()
-            var mixersModels: List<MixersTable> = ArrayList()
+            var ingredientsModels: ArrayList<IngredientsTable> = ArrayList()
+            var mixersModels: ArrayList<MixersTable> = ArrayList()
             var iceModels: List<IceModel> = ArrayList()
             var glassModels: List<GlassModel> = ArrayList()
             var filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
@@ -101,78 +100,206 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 if (isIceSelect == -1) {
                     if (isLiquorSelect) {
                         if (search1.equals("", ignoreCase = true)) {
-                            ingredientsModels =
-                                AppDatabase.getDatabase(context)!!.ingredientsDao()!!
-                                    .getAllBranded()
-
-                            val topListLiquors: List<IngredientsTable> =
-                                getFinalLiquors(context)
-
-                            val generic = AppDatabase.getDatabase(context)!!
-                                .ingredientsDao()!!.allGeneric
-
-                            ingredientsModels.addAll(0, generic)
-
-                            ingredientsModels.addAll(0, topListLiquors)
+                            ingredientsModels.clear()
+                            if (!isFromMyBar) {
+                                val ingredientsList =
+                                    AppDatabase.getDatabase(context)!!.ingredientsDao()!!.allBranded
+                                ingredientsModels.addAll(ingredientsList)
+                                val topListLiquors: List<IngredientsTable> =
+                                    getFinalLiquors(context)
+                                val generic = AppDatabase.getDatabase(context)!!
+                                    .ingredientsDao()!!.allGeneric
+                                ingredientsModels.addAll(0, generic)
+                                ingredientsModels.addAll(0, topListLiquors)
+                            } else {
+                                val buParentIngredientsBase =
+                                    AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                                        ?.getAllByCategoryId(1)
+                                for (parentIngredient in buParentIngredientsBase!!) {
+                                    ingredientsModels.add(
+                                        IngredientsTable(
+                                            0,
+                                            parentIngredient.name,
+                                            null,
+                                            null,
+                                            0,
+                                            0,
+                                            null,
+                                            null,
+                                            null,
+                                            0,
+                                            parentIngredient.id,
+                                            null,
+                                            0,
+                                            0
+                                        )
+                                    )
+                                }
+                            }
                         } else {
-                            ingredientsModels =
-                                AppDatabase.getDatabase(context)!!.ingredientsDao()
+                            ingredientsModels.clear()
+                            if (!isFromMyBar) {
+                                val b = AppDatabase.getDatabase(context)!!.ingredientsDao()
                                     ?.getAllLimit(search1)!!
+                                ingredientsModels.addAll(b)
+                            } else {
+                                val searchData =
+                                    AppDatabase.getDatabase(context)!!.buParentIngredientDao()
+                                        .getAllLimit(search1, 1)!!
+                                for (search in searchData) {
+                                    ingredientsModels.add(
+                                        IngredientsTable(
+                                            0,
+                                            search.name,
+                                            null,
+                                            null,
+                                            0,
+                                            0,
+                                            null,
+                                            null,
+                                            null,
+                                            0,
+                                            search.id,
+                                            null,
+                                            0,
+                                            0
+                                        )
+                                    )
+                                }
+                            }
                         }
 
-                        for (lq in ingredientsModels!!) {
+                        if (!isFromMyBar) {
+                            for (lq in ingredientsModels) {
+//                                val brandName =
+//                                    AppDatabase.getDatabase(context)?.ingredientsBrandDao()
+//                                        ?.getBrandName(lq.brand)
+                                val finalItem = LiquorAndMixerItemModel(
+                                    lq.name,
+                                    "Liquor",
+                                    false,
+                                    "",
+                                    0.0,
+                                    lq.id,
+                                    lq.brand,
+                                    lq.isCustom
+                                )
+                                filterItemList.add(
+                                    finalItem
+                                )
+                            }
+                        } else {
+                            for (lq in ingredientsModels) {
+                                val finalItem = LiquorAndMixerItemModel(
+                                    lq.name,
+                                    "Liquor",
+                                    false,
+                                    "",
+                                    0.0,
+                                    lq.parent_ingredient_id,
+                                    0,
+                                    0
+                                )
 
-                            val brandName =
-                                AppDatabase.getDatabase(context)?.ingredientsBrandDao()
-                                    ?.getBrandName(lq.brand)
-
-                            val finalItem = LiquorAndMixerItemModel(
-                                lq.name,
-                                brandName,
-                                false,
-                                "",
-                                0.0,
-                                lq.id,
-                                lq.brand,
-                                lq.isCustom
-                            )
-
-                            filterItemList.add(
-                                finalItem
-                            )
+                                filterItemList.add(
+                                    finalItem
+                                )
+                            }
                         }
                     } else {
                         if (search1.equals("", ignoreCase = true)) {
-
-                            mixersModels =
-                                AppDatabase.getDatabase(context)!!.mixersDao()!!.getAllExcept()
-
+                            mixersModels.clear()
+                            if (!isFromMyBar) {
+                                val m = AppDatabase.getDatabase(context)!!.mixersDao()!!.allExcept
+                                mixersModels.addAll(m)
+                            } else {
+                                val buParentIngredientsMixer =
+                                    AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                                        ?.getAllByCategoryId(2)
+                                for (parentIngredient in buParentIngredientsMixer!!) {
+                                    mixersModels.add(
+                                        MixersTable(
+                                            0,
+                                            parentIngredient.name,
+                                            null,
+                                            null,
+                                            0,
+                                            parentIngredient.id,
+                                            0,
+                                            null,
+                                            null,
+                                            null,
+                                            0
+                                        )
+                                    )
+                                }
+                            }
                         } else {
-
-                            mixersModels =
-                                AppDatabase.getDatabase(context)!!.mixersDao()!!
+                            mixersModels.clear()
+                            if (!isFromMyBar) {
+                                val m = AppDatabase.getDatabase(context)!!.mixersDao()!!
                                     .getIngredientsByNames(search1)
+                                mixersModels.addAll(m)
+                            } else {
+                                val searchData =
+                                    AppDatabase.getDatabase(context)!!.buParentIngredientDao()
+                                        .getAllLimit(search1, 2)!!
+                                for (search in searchData) {
+                                    mixersModels.add(
+                                        MixersTable(
+                                            0,
+                                            search.name,
+                                            null,
+                                            null,
+                                            0,
+                                            search.id,
+                                            0,
+                                            null,
+                                            null,
+                                            null,
+                                            0
+                                        )
+                                    )
+                                }
+                            }
                         }
-                        if (search.equals("", ignoreCase = true)) {
-                            val topMixersLiquors: List<MixersTable> = getFinalMixers(context)
+                        if (!isFromMyBar) {
+                            if (search.equals("", ignoreCase = true)) {
+                                val topMixersLiquors: List<MixersTable> = getFinalMixers(context)
+                                mixersModels.addAll(0, topMixersLiquors)
+                            }
+                            for (lq in mixersModels!!) {
 
-                            mixersModels.addAll(0, topMixersLiquors)
-                        }
-                        for (lq in mixersModels!!) {
-
-                            val finalItem = LiquorAndMixerItemModel(
-                                lq.name,
-                                "",
-                                false,
-                                "",
-                                0.0,
-                                lq.id,
-                                0,
-                                lq.isCustom
-                            )
-                            filterItemList.add(
-                                finalItem
-                            )
+                                val finalItem = LiquorAndMixerItemModel(
+                                    lq.name,
+                                    "Mixer",
+                                    false,
+                                    "",
+                                    0.0,
+                                    lq.id,
+                                    0,
+                                    lq.isCustom
+                                )
+                                filterItemList.add(
+                                    finalItem
+                                )
+                            }
+                        } else {
+                            for (lq in mixersModels) {
+                                val finalItem = LiquorAndMixerItemModel(
+                                    lq.name,
+                                    "Mixer",
+                                    false,
+                                    "",
+                                    0.0,
+                                    lq.parent_ingredient_id,
+                                    0,
+                                    0
+                                )
+                                filterItemList.add(
+                                    finalItem
+                                )
+                            }
                         }
                     }
                 } else {
@@ -307,32 +434,32 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 itemRecyclerview.onFlingListener = null
             }
 
-           /* if (isGarnishSelect == -1) {
-                if (isIceSelect == -1) {
-                    if (isLiquorSelect) {
-                        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                            itemRecyclerview, context, filterItemList,
-                            null, null,
-                            itemRecyclerview.layoutManager as LinearLayoutManager
-                        )
-                    } else {
-                        AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                            itemRecyclerview, context, null,
-                            filterItemList, null,
-                            itemRecyclerview.layoutManager as LinearLayoutManager
-                        )
-                    }
-                }
+            /* if (isGarnishSelect == -1) {
+                 if (isIceSelect == -1) {
+                     if (isLiquorSelect) {
+                         AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                             itemRecyclerview, context, filterItemList,
+                             null, null,
+                             itemRecyclerview.layoutManager as LinearLayoutManager
+                         )
+                     } else {
+                         AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                             itemRecyclerview, context, null,
+                             filterItemList, null,
+                             itemRecyclerview.layoutManager as LinearLayoutManager
+                         )
+                     }
+                 }
 
-            } else {
-                if (Companion.isGarnishSelect == 1 || Companion.isGarnishSelect == 0) {
-                    AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                        itemRecyclerview, context, null,
-                        null, filterItemList,
-                        itemRecyclerview.layoutManager as LinearLayoutManager
-                    )
-                }
-            }*/
+             } else {
+                 if (Companion.isGarnishSelect == 1 || Companion.isGarnishSelect == 0) {
+                     AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                         itemRecyclerview, context, null,
+                         null, filterItemList,
+                         itemRecyclerview.layoutManager as LinearLayoutManager
+                     )
+                 }
+             }*/
 
 
         }

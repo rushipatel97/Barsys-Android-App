@@ -45,30 +45,42 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout"
         android:overScrollMode="never"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/imageView"
+            <RelativeLayout
+                android:id="@+id/imageVideoView"
                 android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:contentDescription="@string/app_name"
-                android:scaleType="centerCrop"
-                android:src="@drawable/explore_recipe_1" />
+                android:layout_height="220dp">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="220dp"
-                android:background="#40000000" />
+                <com.app.barsys.utils.CenterCropPlayerView
+                    android:id="@+id/playerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:visibility="gone" />
 
+                <ImageView
+                    android:id="@+id/imageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/thumbnail" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:background="#40000000" />
+            </RelativeLayout>
+            
             <TextView
                 android:id="@+id/titleTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/imageView"
+                android:layout_below="@+id/imageVideoView"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="15dp"
                 android:ellipsize="end"
@@ -132,18 +144,39 @@
                 android:id="@+id/recipesRecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="10dp"
                 android:layout_below="@+id/recipeTextView"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
                 android:nestedScrollingEnabled="false" />
+
+            <include
+                android:id="@+id/headingOneView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/recipesRecyclerView" />
+
+            <include
+                android:id="@+id/headingTwoView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/headingOneView" />
+
+            <include
+                android:id="@+id/headingThreeView"
+                layout="@layout/commons_blog_details"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/headingTwoView" />
 
             <include
                 android:id="@+id/topTipsView"
                 layout="@layout/commons_blog_details"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/recipesRecyclerView" />
+                android:layout_below="@+id/headingThreeView" />
 
             <include
                 android:id="@+id/creativeWaysView"
@@ -163,8 +196,6 @@
                 android:id="@+id/whatToPairRecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
                 android:layout_below="@+id/foodtoPairView"
                 android:nestedScrollingEnabled="false"
                 android:visibility="gone" />
@@ -180,8 +211,6 @@
                 android:id="@+id/whatToPairRecyclerView2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
                 android:layout_below="@+id/foodtoPairView2"
                 android:nestedScrollingEnabled="false"
                 android:visibility="gone" />

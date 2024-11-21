@@ -130,7 +130,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         craftTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                 if (bothSelectedItemList.isNotEmpty()) {
-                    if (checkQuantities(bothSelectedItemList)) {
+                    if (!checkQuantities(bothSelectedItemList)) {
                         dialog?.dismiss()
                         val intent = Intent(requireActivity(), PouringActivity::class.java)
                         intent.putExtra("liquorItemList", liquorItemList)
@@ -170,7 +170,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
 
         saveTv.setOnClickListener {
             if (bothSelectedItemList.isNotEmpty()) {
-                if (checkQuantities(bothSelectedItemList)) {
+                if (!checkQuantities(bothSelectedItemList)) {
                     dialog?.dismiss()
                     val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                     intent.putExtra("liquorItemList", liquorItemList)

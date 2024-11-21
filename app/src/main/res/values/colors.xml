@@ -38,4 +38,5 @@
     <color name="free_mixer_info">#757575</color>
     <color name="craft_button">#393A38</color>
     <color name="total_servings_slider_text_info">#959595</color>
+    <color name="bg_toast">#4B4B4B</color>
 </resources>

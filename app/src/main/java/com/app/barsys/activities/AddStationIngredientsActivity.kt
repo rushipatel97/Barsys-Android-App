@@ -158,80 +158,198 @@ class AddStationIngredientsActivity : BaseActivity() {
         }
 
         override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel>? {
-            var ingredientsModels: List<IngredientsTable> = ArrayList()
-            var mixersModels: List<MixersTable> = ArrayList()
-            var filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
+            val ingredientsModels: ArrayList<IngredientsTable> = ArrayList()
+            val mixersModels: ArrayList<MixersTable> = ArrayList()
+            val filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
 
             //set Liquor Data
             if (search1.equals("", ignoreCase = true)) {
-                ingredientsModels =
-                    AppDatabase.getDatabase(context)!!.ingredientsDao()!!
-                        .getAllBranded()
-
-                val topListLiquors: List<IngredientsTable> =
-                    Constants.getFinalLiquors(context)
-
-                val generic = AppDatabase.getDatabase(context)!!
-                    .ingredientsDao()!!.allGeneric
-
-                ingredientsModels.addAll(0, generic)
-
-                ingredientsModels.addAll(0, topListLiquors)
+//                ingredientsModels =
+//                    AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+//                        .getAllBranded()
+//
+//                val topListLiquors: List<IngredientsTable> =
+//                    Constants.getFinalLiquors(context)
+//
+//                val generic = AppDatabase.getDatabase(context)!!
+//                    .ingredientsDao()!!.allGeneric
+//
+//                ingredientsModels.addAll(0, generic)
+//
+//                ingredientsModels.addAll(0, topListLiquors)
+                ingredientsModels.clear()
+                val buParentIngredientsBase =
+                    AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getAllByCategoryId(1)
+                for (parentIngredient in buParentIngredientsBase!!) {
+                    ingredientsModels.add(
+                        IngredientsTable(
+                            0,
+                            parentIngredient.name,
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            null,
+                            null,
+                            0,
+                            parentIngredient.id,
+                            null,
+                            0,
+                            0
+                        )
+                    )
+                }
             } else {
-                ingredientsModels =
-                    AppDatabase.getDatabase(context)!!.ingredientsDao()
-                        ?.getAllLimit(search1)!!
+//                ingredientsModels =
+//                    AppDatabase.getDatabase(context)!!.ingredientsDao()
+//                        ?.getAllLimit(search1)!!
+                val searchData =
+                    AppDatabase.getDatabase(context)!!.buParentIngredientDao()
+                        .getAllLimit(search1, 1)!!
+                for (search in searchData) {
+                    ingredientsModels.add(
+                        IngredientsTable(
+                            0,
+                            search.name,
+                            null,
+                            null,
+                            0,
+                            0,
+                            null,
+                            null,
+                            null,
+                            0,
+                            search.id,
+                            null,
+                            0,
+                            0
+                        )
+                    )
+                }
             }
 
-            for (lq in ingredientsModels!!) {
+//            for (lq in ingredientsModels) {
+//
+//                val brandName =
+//                    AppDatabase.getDatabase(context)?.ingredientsBrandDao()
+//                        ?.getBrandName(lq.brand)
+//
+//                val finalItem = LiquorAndMixerItemModel(
+//                    lq.name,
+//                    brandName,
+//                    false,
+//                    "",
+//                    0.0,
+//                    lq.id,
+//                    lq.brand,
+//                    lq.isCustom
+//                )
+//
+//                filterItemList.add(
+//                    finalItem
+//                )
+//            }
 
-                val brandName =
-                    AppDatabase.getDatabase(context)?.ingredientsBrandDao()
-                        ?.getBrandName(lq.brand)
-
+            for (lq in ingredientsModels) {
                 val finalItem = LiquorAndMixerItemModel(
                     lq.name,
-                    brandName,
+                    "Liquor",
                     false,
                     "",
                     0.0,
-                    lq.id,
-                    lq.brand,
-                    lq.isCustom
+                    lq.parent_ingredient_id,
+                    0,
+                    0
                 )
 
                 filterItemList.add(
                     finalItem
                 )
             }
+
+
             // Set Mixer Data
             if (search1.equals("", ignoreCase = true)) {
-
-                mixersModels =
-                    AppDatabase.getDatabase(context)!!.mixersDao()!!.getAllExcept()
-
+//                mixersModels =
+//                    AppDatabase.getDatabase(context)!!.mixersDao()!!.getAllExcept()
+                val buParentIngredientsMixer =
+                    AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getAllByCategoryId(2)
+                for (parentIngredient in buParentIngredientsMixer!!) {
+                    mixersModels.add(
+                        MixersTable(
+                            0,
+                            parentIngredient.name,
+                            null,
+                            null,
+                            0,
+                            parentIngredient.id,
+                            0,
+                            null,
+                            null,
+                            null,
+                            0
+                        )
+                    )
+                }
             } else {
-
-                mixersModels =
-                    AppDatabase.getDatabase(context)!!.mixersDao()!!
-                        .getIngredientsByNames(search1)
+//                mixersModels =
+//                    AppDatabase.getDatabase(context)!!.mixersDao()!!
+//                        .getIngredientsByNames(search1)
+                val searchData =
+                    AppDatabase.getDatabase(context)!!.buParentIngredientDao()
+                        .getAllLimit(search1, 2)!!
+                for (search in searchData) {
+                    mixersModels.add(
+                        MixersTable(
+                            0,
+                            search.name,
+                            null,
+                            null,
+                            0,
+                            search.id,
+                            0,
+                            null,
+                            null,
+                            null,
+                            0
+                        )
+                    )
+                }
             }
-            if (search.equals("", ignoreCase = true)) {
-                val topMixersLiquors: List<MixersTable> = Constants.getFinalMixers(context)
-
-                mixersModels.addAll(0, topMixersLiquors)
-            }
-            for (lq in mixersModels!!) {
-
+//            if (search.equals("", ignoreCase = true)) {
+//                val topMixersLiquors: List<MixersTable> = Constants.getFinalMixers(context)
+//
+//                mixersModels.addAll(0, topMixersLiquors)
+//            }
+//            for (lq in mixersModels!!) {
+//
+//                val finalItem = LiquorAndMixerItemModel(
+//                    lq.name,
+//                    "",
+//                    false,
+//                    "",
+//                    0.0,
+//                    lq.id,
+//                    0,
+//                    lq.isCustom
+//                )
+//                filterItemList.add(
+//                    finalItem
+//                )
+//            }
+            for (lq in mixersModels) {
                 val finalItem = LiquorAndMixerItemModel(
                     lq.name,
-                    "",
+                    "Mixer",
                     false,
                     "",
                     0.0,
-                    lq.id,
+                    lq.parent_ingredient_id,
                     0,
-                    lq.isCustom
+                    0
                 )
                 filterItemList.add(
                     finalItem

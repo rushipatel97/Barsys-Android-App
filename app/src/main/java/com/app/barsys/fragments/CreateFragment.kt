@@ -498,8 +498,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             for (itemModel in stationModelList) {
                 var itemName = ""
                 if (itemModel.type.equals("1")) {
-                    itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
-                        .getName(itemModel.ingredient)
+//                    itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
+//                        .getName(itemModel.ingredient)
+                    itemName = AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                        ?.getName(itemModel.ingredient) ?: ""
                     val liquorAndMixerItemModel =
                         LiquorAndMixerItemModel(
                             itemName,
@@ -508,8 +510,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         )
                     mixerStationItemList.add(liquorAndMixerItemModel)
                 } else {
-                    itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                        .getName(itemModel.ingredient)
+//                    itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
+//                        .getName(itemModel.ingredient)
+                    itemName = AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                        ?.getName(itemModel.ingredient) ?: ""
                     val liquorAndMixerItemModel =
                         LiquorAndMixerItemModel(
                             itemName,
@@ -575,11 +579,13 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                             )
                                         }
                                     if (ingredient1 != null) {
-                                        liquorStationItemList.find {
-                                            it.id == stationId && station.type.equals(
-                                                "0"
-                                            )
-                                        }!!.qty = ingredient1.baseQuantValue
+                                        liquorStationItemList.find { it.id == stationId && station.type == "0" }
+                                            ?.let { item ->
+                                                item.qty = String.format(
+                                                    "%.2f",
+                                                    item.qty + ingredient1.baseQuantValue
+                                                ).toDouble()
+                                            }
                                     }
                                 }
                             }
@@ -612,11 +618,13 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                             )
                                         }
                                     if (ingredient1 != null) {
-                                        mixerStationItemList.find {
-                                            it.id == stationId && station.type.equals(
-                                                "1"
-                                            )
-                                        }!!.qty = ingredient1.mixerQuantValue
+                                        mixerStationItemList.find { it.id == stationId && station.type == "1" }
+                                            ?.let { item ->
+                                                item.qty = String.format(
+                                                    "%.2f",
+                                                    item.qty + ingredient1.mixerQuantValue
+                                                ).toDouble()
+                                            }
                                     }
                                 }
                             }
@@ -656,7 +664,16 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             craftTv.setOnClickListener {
                 if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                     if (bothSelectedStationItemList.isNotEmpty()) {
-                        if (Constants.checkQuantities(bothSelectedStationItemList)) {
+                        val filteredLiquorStationItemList =
+                            liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                        val filteredMixerStationItemList =
+                            mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+
+                        if ((filteredLiquorStationItemList.isNotEmpty() ||
+                                    filteredMixerStationItemList.isNotEmpty()) &&
+                            !Constants.checkQuantities(filteredLiquorStationItemList)
+                            && !Constants.checkQuantities(filteredMixerStationItemList)
+                        ) {
                             var isLiquorQtyAvailable = false
                             var isMixerQtyAvailable = false
                             if (liquorStationItemList.isNotEmpty()) {
@@ -770,12 +787,16 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
             saveTv.setOnClickListener {
                 if (bothSelectedStationItemList.isNotEmpty()) {
-                    if (Constants.checkQuantities(bothSelectedStationItemList)) {
-                        val filteredLiquorStationItemList =
-                            liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
-                        val filteredMixerStationItemList =
-                            mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                    val filteredLiquorStationItemList =
+                        liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+                    val filteredMixerStationItemList =
+                        mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
 
+                    if ((filteredLiquorStationItemList.isNotEmpty() ||
+                                filteredMixerStationItemList.isNotEmpty()) &&
+                        !Constants.checkQuantities(filteredLiquorStationItemList)
+                        && !Constants.checkQuantities(filteredMixerStationItemList)
+                    ) {
                         val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                         intent.putExtra("liquorItemList", filteredLiquorStationItemList)
                         intent.putExtra("mixerItemList", filteredMixerStationItemList)

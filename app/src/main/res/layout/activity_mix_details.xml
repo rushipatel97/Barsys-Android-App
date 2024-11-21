@@ -141,7 +141,6 @@
             android:src="@drawable/left_arrow" />
 
         <ImageView
-            android:visibility="gone"
             android:id="@+id/shareImageView"
             android:layout_width="24dp"
             android:layout_height="24dp"
@@ -150,6 +149,7 @@
             android:layout_marginEnd="20dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/share"
+            android:visibility="gone"
             app:tint="@color/white" />
     </RelativeLayout>
 
@@ -194,6 +194,20 @@
                     android:textColor="@color/like_color"
                     android:textSize="13sp" />
             </LinearLayout>
+
+<!--            <SeekBar-->
+<!--                android:id="@+id/servingsSlider"-->
+<!--                android:layout_width="130dp"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_marginStart="15dp"-->
+<!--                android:layout_marginTop="5dp"-->
+<!--                android:maxHeight="5dp"-->
+<!--                android:minHeight="5dp"-->
+<!--                android:progress="15"-->
+<!--                android:progressTintMode="add"-->
+<!--                android:progressDrawable="@drawable/seekbar_servings_progress_drawable"-->
+<!--                android:thumbOffset="10dp"-->
+<!--                android:thumbTint="@color/white" />-->
 
             <com.google.android.material.slider.Slider
                 android:id="@+id/servingsSlider"

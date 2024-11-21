@@ -43,7 +43,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
     private lateinit var backImg: ImageView
     private lateinit var shareImageView: ImageView
     private lateinit var btnBuyWithInstacart: TextView
-    private lateinit var servingsSlider: Slider
+        private lateinit var servingsSlider: Slider
+//    private lateinit var servingsSlider: SeekBar
     private lateinit var tvServingsIndicator: TextView
     private var playListId = 0
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
@@ -99,6 +100,56 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
             }
             tvServingsIndicator.text = String.format("%d", servings.toInt())
         }
+//        val step = 10f
+//        val max = 30f
+//        val min = 10f
+//        servingsSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+//            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+//                if (progress < 15) {
+//                    servingsSlider.progress = 15
+//                    servings = min
+//                } else {
+//                    servings = when (servingsSlider.progress) {
+//                        15 -> {
+//                            min
+//                        }
+//
+//                        55 -> {
+//                            min + step
+//                        }
+//
+//                        100 -> {
+//                            max
+//                        }
+//
+//                        else -> {
+//                            when (servingsSlider.progress) {
+//                                in 15..54 -> {
+//                                    min
+//                                }
+//
+//                                in 55..99 -> {
+//                                    min + step
+//                                }
+//
+//                                else -> {
+//                                    max
+//                                }
+//                            }
+//                        }
+//                    }
+//                    tvServingsIndicator.text = String.format("%d", servings.toInt())
+//                }
+//            }
+//
+//            override fun onStartTrackingTouch(seekBar: SeekBar?) {
+//
+//            }
+//
+//            override fun onStopTrackingTouch(seekBar: SeekBar?) {
+//
+//            }
+//        })
     }
 
     override fun onClick(v: View?) {
@@ -357,7 +408,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
             if (jsonObject!!.has("state")) {
                 zipDialog.dismiss()
 //            val country: String = Config.getJsonString(jsonObject, "country")
-            val state: String = Config.getJsonString(jsonObject, "state")
+                val state: String = Config.getJsonString(jsonObject, "state")
 //                val city: String = Config.getJsonString(jsonObject, "city")
                 if (Commons.stateValue.contains(state)) {
                     showZipDialog(1)

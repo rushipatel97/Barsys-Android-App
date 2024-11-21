@@ -45,6 +45,7 @@ import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.BuParentIngredientsModel
 import com.app.barsys.database.GarnishTable
 import com.app.barsys.database.GarnishTable.getAllGarnish
 import com.app.barsys.database.GlassModel
@@ -202,6 +203,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
 
+    companion object {
+        const val authToken = "e3bd69e0da2d0eda9c9b03aaeaf3155a"
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
@@ -248,6 +253,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getUserPlaylistMapping(this, GetUserPlaylistMapping)
                 getUserFavourite(this, GetUserFavoritesApiCall)
                 getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
+                getBuParentIngredients(this, Constants.GetBuParentIngredients)
                 setTab(3)
                 getFirebaseResult()
             }
@@ -551,7 +557,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
               startActivity(intent)*/
             val intent = FlutterActivity
                 .withNewEngine()
-                .initialRoute("/")
+                .initialRoute("device_onboarding_all")
                 .build(this)
             startActivity(intent)
         }
@@ -1460,7 +1466,20 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
+        if (tag.equals(Constants.GetBuParentIngredients, ignoreCase = true)) {
+//            val jsonObject = jsonElement?.asJsonObject
+            val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
+                BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)!!
+            AppDatabase.getDatabase(this)!!.buParentIngredientDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.buParentIngredientDao().insertAll(buParentsIngredientList)
+            val allBuIngredientsList = AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
+
+            for (item in allBuIngredientsList!!) {
+                Log.d("TAG", "success: ${item.name}")
+            }
+
+            incrementApiCall()
+        } else if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
             val jsonObject = jsonElement?.asJsonObject
             val message = getJsonString(jsonObject, "msg")
             Log.d("TAG", "check machine existence: $message")

@@ -80,6 +80,23 @@ public class MixersTable implements Parcelable {
     public MixersTable() {
     }
 
+    public MixersTable(int id, String name,
+                       String fkBaseSponsor, String baseSponsorImage,
+                       int addedByAdminId, int parent_ingredient_id,
+                       int lastModifiedByAdminId, String created, String updated, String quantity, int isCustom) {
+        this.id = id;
+        this.name = name;
+        this.fkBaseSponsor = fkBaseSponsor;
+        this.baseSponsorImage = baseSponsorImage;
+        this.addedByAdminId = addedByAdminId;
+        this.parent_ingredient_id = parent_ingredient_id;
+        this.lastModifiedByAdminId = lastModifiedByAdminId;
+        this.created = created;
+        this.updated = updated;
+        this.quantity = quantity;
+        this.isCustom = isCustom;
+    }
+
     @Override
     public int describeContents() {
         return 0;

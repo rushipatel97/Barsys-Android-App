@@ -3,6 +3,7 @@ package com.app.barsys.adapter
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -49,6 +50,7 @@ class AddStationIngredientsAdapter(
         } else {
             holder.headerLayout.visibility = View.GONE
         }
+        Log.d("TAG", "onBindViewHolder: ${item.subTitle}")
         holder.title.text = item.title
         holder.subTitle.text = item.subTitle
 
