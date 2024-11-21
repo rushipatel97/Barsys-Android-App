@@ -81,6 +81,7 @@ object Constants {
 
     /*Preferences tags*/
     const val codeVerified = "codeVerified"
+    const val hostModePassCode = "hostModePassCode"
     const val authToken = "authenticationToken"
     const val userId = "userId"
     const val uniqueId = "uniqueId"
@@ -254,7 +255,6 @@ object Constants {
     const val IS_BARSYS_360 = 1
     const val IS_BARSYS_2_0 = 2
     var currentInstance: Long = 0
-    var hostModeEnable: Boolean = false
 
     /*Alert Messages*/
     const val enterUserName = "Please enter username"

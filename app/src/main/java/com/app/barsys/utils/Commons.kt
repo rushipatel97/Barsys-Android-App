@@ -44,6 +44,16 @@ class Commons {
             return matcher.matches()
         }
 
+        fun isHostModeEnable(): Boolean {
+            val hostModePassCode = Config.getPrefString(Constants.hostModePassCode)
+            if (hostModePassCode!!.isEmpty()) {
+                return false
+            } else {
+                return true
+            }
+        }
+
+
         fun checkPhoneDigits(input: String?): Boolean {
             return input!!.length == 10
         }
@@ -55,7 +65,14 @@ class Commons {
         }
 
         var pickerValue = arrayOf(
-            "Piece(s)", "Pinch(s)", "Teaspoons(s)", "Strip(s)", "Drop(s)", "Dash(s)", "Splash(es)", "Barspoon(s)"
+            "Piece(s)",
+            "Pinch(s)",
+            "Teaspoons(s)",
+            "Strip(s)",
+            "Drop(s)",
+            "Dash(s)",
+            "Splash(es)",
+            "Barspoon(s)"
         )
 
 //        var cityValue = arrayOf(

@@ -120,7 +120,12 @@ class CraftFragment : Fragment() {
             }
         }
         lockLayout.setOnClickListener {
-            openPassCodeDialog()
+            if (Commons.isHostModeEnable()) {
+                openExitHostModeConfirmationDialog()
+            } else {
+                openPassCodeDialog()
+            }
+
         }
         btnGoToMyBar?.setOnClickListener {
             showCustomAlert()
@@ -132,6 +137,26 @@ class CraftFragment : Fragment() {
                 }, 1000L
             )
         }
+    }
+
+    private fun openExitHostModeConfirmationDialog() {
+        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_host_exit_confirmation)
+
+        val enterPinTv = dialog.findViewById<TextView>(R.id.enterPinTv)
+        val cancelTv = dialog.findViewById<TextView>(R.id.cancelTv)
+
+        enterPinTv.setOnClickListener {
+            dialog.dismiss()
+            openPassCodeDialog()
+        }
+        cancelTv.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     private fun showCustomAlert() {
@@ -465,6 +490,13 @@ class CraftFragment : Fragment() {
         var passcodeString = ""
         var isFirstTimeTapNextButton = false
 
+        if (Commons.isHostModeEnable()) {
+            titleTextView.text = "Exit Locked Screen mode?"
+            subTitleTv.text = "Are you sure you would want to exit Locked screen mode?"
+            nextTv.text = "Confirm"
+            errorTv.text = "Incorrect Passcode. Try Again"
+        }
+
         nextTv.setOnClickListener {
             val editText1Str = editText1.text.toString().trim()
             val editText2Str = editText2.text.toString().trim()
@@ -490,19 +522,13 @@ class CraftFragment : Fragment() {
             errorTv.visibility = View.INVISIBLE
 
             if (finalStr.length >= 4) {
-                if (!isFirstTimeTapNextButton) {
-                    isFirstTimeTapNextButton = true
-                    passcodeString = finalStr
-                    titleTextView.text = "Confirm Passcode"
-                    subTitleTv.text = "Re-enter your passcode to confirm and complete the setup."
-                    nextTv.text = "Set Passcode"
-                    editText1.setText("")
-                    editText2.setText("")
-                    editText3.setText("")
-                    editText4.setText("")
-                } else {
-                    if (finalStr.equals(passcodeString)) {
-                        Commons.showMessage(requireContext(), "passCodeSaved!")
+                if (Commons.isHostModeEnable()) {
+                    val hostModePassCode = Config.getPrefString(Constants.hostModePassCode)
+
+                    if (hostModePassCode.equals(finalStr)) {
+                        Config.setPrefString(Constants.hostModePassCode, "")
+                        Commons.showMessage(requireContext(), "HostMode are Disabled!")
+                        dialog.dismiss()
                     } else {
                         errorTv.visibility = View.VISIBLE
                         editText1.backgroundTintList =
@@ -521,6 +547,44 @@ class CraftFragment : Fragment() {
                             ColorStateList.valueOf(resources.getColor(R.color.dark_red))
                         editText4.setTextColor(resources.getColor(R.color.dark_red))
                     }
+
+                } else {
+                    if (!isFirstTimeTapNextButton) {
+                        isFirstTimeTapNextButton = true
+                        passcodeString = finalStr
+                        titleTextView.text = "Confirm Passcode"
+                        subTitleTv.text =
+                            "Re-enter your passcode to confirm and complete the setup."
+                        nextTv.text = "Set Passcode"
+                        editText1.setText("")
+                        editText2.setText("")
+                        editText3.setText("")
+                        editText4.setText("")
+                        editText1.requestFocus()
+                    } else {
+                        if (finalStr.equals(passcodeString)) {
+                            Config.setPrefString(Constants.hostModePassCode, finalStr)
+                            openPassCodeSavedDialog()
+                            dialog.dismiss()
+                        } else {
+                            errorTv.visibility = View.VISIBLE
+                            editText1.backgroundTintList =
+                                ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                            editText1.setTextColor(resources.getColor(R.color.dark_red))
+
+                            editText2.backgroundTintList =
+                                ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                            editText2.setTextColor(resources.getColor(R.color.dark_red))
+
+                            editText3.backgroundTintList =
+                                ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                            editText3.setTextColor(resources.getColor(R.color.dark_red))
+
+                            editText4.backgroundTintList =
+                                ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                            editText4.setTextColor(resources.getColor(R.color.dark_red))
+                        }
+                    }
                 }
 
 
@@ -532,6 +596,21 @@ class CraftFragment : Fragment() {
             }
         }
         backBtn.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+    private fun openPassCodeSavedDialog() {
+        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_saved_passcode)
+
+        val startCraftingTv = dialog.findViewById<TextView>(R.id.startCraftingTv)
+
+        startCraftingTv.setOnClickListener {
             dialog.dismiss()
         }
 
