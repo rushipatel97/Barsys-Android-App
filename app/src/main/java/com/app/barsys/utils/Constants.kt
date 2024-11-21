@@ -254,6 +254,7 @@ object Constants {
     const val IS_BARSYS_360 = 1
     const val IS_BARSYS_2_0 = 2
     var currentInstance: Long = 0
+    var hostModeEnable: Boolean = false
 
     /*Alert Messages*/
     const val enterUserName = "Please enter username"

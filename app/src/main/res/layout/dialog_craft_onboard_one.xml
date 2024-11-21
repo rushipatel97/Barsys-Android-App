@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="24dp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/black">
+
+            <RelativeLayout
+                android:id="@+id/headerImgLayout"
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginHorizontal="25dp"
+                android:layout_marginTop="25dp"
+                android:background="@drawable/capsule_shape_gray_fill_round_corner_16_2"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/lockIv"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/lock_ic" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/titleTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/headerImgLayout"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
+                android:text="What is Locked Craft Screen?"
+                android:textColor="@color/white"
+                android:textSize="20dp" />
+
+            <TextView
+                android:id="@+id/subTitleTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/titleTv"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="35dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="35dp"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
+                android:text="Locked Craft Screen secures your crafting process by locking the interface.\n\nYou’ll only be able to make recipes — no edits or changes. This ensures everything stays just the way you want it.\n\nReady to activate it?"
+                android:textColor="@color/free_mixer_info"
+                android:textSize="15dp" />
+
+            <TextView
+                android:id="@+id/letsGoTv"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@id/subTitleTv"
+                android:layout_centerHorizontal="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginHorizontal="25dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/capsule_shape_red_fill_round_corner_16"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
+                android:text="Yes, Let\’s Go"
+                android:textColor="@color/black"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/cancelTv"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_below="@id/letsGoTv"
+                android:layout_centerHorizontal="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginHorizontal="25dp"
+                android:layout_marginBottom="20dp"
+                android:background="@drawable/capsule_red_shape_round_corner_16"
+                android:fontFamily="@font/sf_pro_display_medium"
+                android:gravity="center"
+                android:text="Cancel"
+                android:textColor="@color/like_color"
+                android:textSize="14dp" />
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+</RelativeLayout>

@@ -27,17 +27,17 @@ class ReadyToPourAdapter(
 ) :
     RecyclerView.Adapter<ReadyToPourAdapter.ReadyToPourViewHolder>() {
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.readyToPourIv)
-        val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
-        val readyToPourTitleTv: TextView = itemView.findViewById(R.id.readyToPourTitleTv)
-        val infoTv: TextView = itemView.findViewById(R.id.infoTv)
-        val countTv: TextView = itemView.findViewById(R.id.countTv)
+        val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.exploreRecipeDetailsIv)
+        val likeIv: ImageView = itemView.findViewById(R.id.heartTv)
+        val readyToPourTitleTv: TextView = itemView.findViewById(R.id.titleTv)
+        val infoTv: TextView = itemView.findViewById(R.id.subTitleTv)
+       // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ReadyToPourViewHolder {
 
         val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_ready_to_pour_layout, parent, false)
+            .inflate(R.layout.item_explore_recipe_details_layout, parent, false)
         return ReadyToPourViewHolder(view)
     }
 
@@ -54,7 +54,7 @@ class ReadyToPourAdapter(
              (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)
 
        // val count = holder.infoTv.text.split(",").size
-        holder.countTv.text = "(" + count + ")"
+        //holder.countTv.text = "(" + count + ")"
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {

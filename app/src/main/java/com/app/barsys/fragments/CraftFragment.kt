@@ -1,15 +1,22 @@
 package com.app.barsys.fragments
 
+import android.app.Dialog
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.Log
 import android.view.Gravity
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
+import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -23,6 +30,7 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -30,12 +38,19 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.otamodule.app.ConnectionReceiver
+import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.MyProgressDialog
 import com.urbanairship.UAirship.getApplicationContext
+import eightbitlab.com.blurview.BlurView
+import eightbitlab.com.blurview.RenderScriptBlur
+import io.flutter.embedding.engine.FlutterEngine
 
 
 class CraftFragment : Fragment() {
@@ -44,6 +59,7 @@ class CraftFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var mainLayout: RelativeLayout
+    private lateinit var lockLayout: RelativeLayout
     private lateinit var readyToPourRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
@@ -88,6 +104,7 @@ class CraftFragment : Fragment() {
         mainLayout = view.findViewById(R.id.mainLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         btnGoToMyBar = view.findViewById(R.id.btnGoToMyBar)
+        lockLayout = view.findViewById(R.id.lockLayout)
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
@@ -101,6 +118,9 @@ class CraftFragment : Fragment() {
             if (activity is HomeActivity) {
                 (activity as HomeActivity).clickOnBluetooth()
             }
+        }
+        lockLayout.setOnClickListener {
+            openPassCodeDialog()
         }
         btnGoToMyBar?.setOnClickListener {
             showCustomAlert()
@@ -354,6 +374,14 @@ class CraftFragment : Fragment() {
                 }
             })
             isCraftScreenVisible = false
+            val isCraftScreenOpenFirstTime =
+                Config.getPrefBooleanDefTrue("isCraftScreenOpenFirstTime")
+            if (isCraftScreenOpenFirstTime) {
+                Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
+                openOnBoardingDialogsForCraft()
+            }
+
+            //openOnBoardingDialogsForCraft()
         }
 
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -363,6 +391,207 @@ class CraftFragment : Fragment() {
         }
 
         setBluetoothIcon()
+    }
+
+    private fun openOnBoardingDialogsForCraft() {
+        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_craft_onboard_one)
+
+        val letsGoTv = dialog.findViewById<TextView>(R.id.letsGoTv)
+        val cancelTv = dialog.findViewById<TextView>(R.id.cancelTv)
+        val titleTv = dialog.findViewById<TextView>(R.id.titleTv)
+        val subTitleTv = dialog.findViewById<TextView>(R.id.subTitleTv)
+        var isFirstTimeTapOnLetsGoButton = false
+
+        cancelTv.setOnClickListener {
+            dialog.dismiss()
+        }
+        letsGoTv.setOnClickListener {
+            if (!isFirstTimeTapOnLetsGoButton) {
+                isFirstTimeTapOnLetsGoButton = true
+                cancelTv.visibility = View.GONE
+                titleTv.text = "Set Up Your PIN Code"
+                letsGoTv.text = "Create My PIN"
+                subTitleTv.text =
+                    "To use Locked Craft Screen, you’ll need to create a 4-digit PIN code.\n" +
+                            "\n" +
+                            "Your PIN will keep your crafting mode secure.\n" +
+                            "\n" +
+                            "You’ll need it to exit Locked Craft Screen if you decide to unlock it.\n" +
+                            "\n" +
+                            "Let’s get started!"
+            } else {
+                dialog.dismiss()
+                openPassCodeDialog()
+            }
+
+
+        }
+
+        dialog.show()
+    }
+
+    private fun openPassCodeDialog() {
+        val dialog = Dialog(requireContext(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_enter_passcode)
+        val nextTv = dialog.findViewById<TextView>(R.id.nextTv)
+        val titleTextView = dialog.findViewById<TextView>(R.id.titleTextView)
+        val subTitleTv = dialog.findViewById<TextView>(R.id.subTitleTv)
+        val errorTv = dialog.findViewById<TextView>(R.id.errorTv)
+        val backBtn = dialog!!.findViewById<ImageView>(R.id.backBtn)
+        val editText1 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText1)
+        val editText2 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText2)
+        val editText3 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText3)
+        val editText4 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText4)
+
+        editText1.isCursorVisible = false
+        editText2.isCursorVisible = false
+        editText3.isCursorVisible = false
+        editText4.isCursorVisible = false
+
+        textWatcher(editText1, editText2, editText1, requireContext())
+        textWatcher(editText2, editText3, editText1, requireContext())
+        textWatcher(editText3, editText4, editText2, requireContext())
+        textWatcher(editText4, editText4, editText3, requireContext())
+
+        editTextBackKeyListener(editText2, editText1)
+        editTextBackKeyListener(editText3, editText2)
+        editTextBackKeyListener(editText4, editText3)
+
+        var passcodeString = ""
+        var isFirstTimeTapNextButton = false
+
+        nextTv.setOnClickListener {
+            val editText1Str = editText1.text.toString().trim()
+            val editText2Str = editText2.text.toString().trim()
+            val editText3Str = editText3.text.toString().trim()
+            val editText4Str = editText4.text.toString().trim()
+            val finalStr = editText1Str + editText2Str + editText3Str + editText4Str
+
+            editText1.backgroundTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            editText1.setTextColor(resources.getColor(R.color.white))
+
+            editText2.backgroundTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            editText2.setTextColor(resources.getColor(R.color.white))
+
+            editText3.backgroundTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            editText3.setTextColor(resources.getColor(R.color.white))
+
+            editText4.backgroundTintList =
+                ColorStateList.valueOf(resources.getColor(R.color.white))
+            editText4.setTextColor(resources.getColor(R.color.white))
+            errorTv.visibility = View.INVISIBLE
+
+            if (finalStr.length >= 4) {
+                if (!isFirstTimeTapNextButton) {
+                    isFirstTimeTapNextButton = true
+                    passcodeString = finalStr
+                    titleTextView.text = "Confirm Passcode"
+                    subTitleTv.text = "Re-enter your passcode to confirm and complete the setup."
+                    nextTv.text = "Set Passcode"
+                    editText1.setText("")
+                    editText2.setText("")
+                    editText3.setText("")
+                    editText4.setText("")
+                } else {
+                    if (finalStr.equals(passcodeString)) {
+                        Commons.showMessage(requireContext(), "passCodeSaved!")
+                    } else {
+                        errorTv.visibility = View.VISIBLE
+                        editText1.backgroundTintList =
+                            ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                        editText1.setTextColor(resources.getColor(R.color.dark_red))
+
+                        editText2.backgroundTintList =
+                            ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                        editText2.setTextColor(resources.getColor(R.color.dark_red))
+
+                        editText3.backgroundTintList =
+                            ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                        editText3.setTextColor(resources.getColor(R.color.dark_red))
+
+                        editText4.backgroundTintList =
+                            ColorStateList.valueOf(resources.getColor(R.color.dark_red))
+                        editText4.setTextColor(resources.getColor(R.color.dark_red))
+                    }
+                }
+
+
+            } else {
+                Commons.showMessage(
+                    requireContext(),
+                    requireContext().resources.getString(R.string.enter_valid_passcode)
+                )
+            }
+        }
+        backBtn.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+    private fun textWatcher(
+        editText: EditTextBackEvent,
+        nextEditText: EditTextBackEvent,
+        previousEditText: EditTextBackEvent,
+        context: Context
+    ) {
+        editText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(
+                s: CharSequence,
+                start: Int,
+                count: Int,
+                after: Int
+            ) {
+            }
+
+            override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                if (s.isEmpty()) {
+                    // If text is empty, move focus to the previous EditText
+                    previousEditText.requestFocus()
+                    previousEditText.setSelection(previousEditText.text!!.length)
+                } else if (s.length > 1) {
+                    if (nextEditText.text.toString() != s.toString()) {
+                        // Save the new value
+                        val newValue = s.subSequence(0, 1)
+                        val oldValue = s.get(1)
+                        // Remove the new value from the current EditText
+                        editText.setText(newValue)
+                        // Set the new value in the next EditText
+                        nextEditText.setText(oldValue.toString())
+                        nextEditText.setSelection(nextEditText.text!!.length)
+                        nextEditText.requestFocus()
+                        // Move cursor to the end of the text
+                    }
+                }
+            }
+
+            override fun afterTextChanged(s: Editable) {
+            }
+        })
+    }
+
+    private fun editTextBackKeyListener(
+        editText: EditTextBackEvent,
+        previousEditText: EditTextBackEvent
+    ) {
+        editText.setOnKeyListener { _, keyCode, event ->
+            if (event.action == KeyEvent.ACTION_DOWN && (keyCode == KeyEvent.KEYCODE_DEL || keyCode == KeyEvent.KEYCODE_CLEAR)) {
+                if (editText.text!!.isEmpty()) {
+                    previousEditText.requestFocus()
+                    return@setOnKeyListener true
+                }
+            }
+            false
+        }
     }
 
     private fun areIngredientIdsMatching(
