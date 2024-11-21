@@ -74,8 +74,7 @@
                             android:layout_marginStart="15dp"
                             android:layout_toRightOf="@id/titleTv"
                             android:adjustViewBounds="true"
-                            android:src="@drawable/heart_header_icon"
-                            android:visibility="gone" />
+                            android:src="@drawable/heart_header_icon"/>
 
                         <ImageView
                             android:id="@+id/addMixListImg"
