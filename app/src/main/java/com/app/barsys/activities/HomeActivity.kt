@@ -89,6 +89,7 @@ import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonString
 import com.app.barsys.utils.Config.Companion.getPrefString
@@ -214,14 +215,24 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
-                setTab(3)
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                } else {
+                    setTab(3)
+                }
+
                 getFirebaseResult()
                 setDeepLinks()
             }
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
                 setViewPager()
-                setTab(3)
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                } else {
+                    setTab(3)
+                }
+
                 getFirebaseResult()
                 setDeepLinks()
             } else {
@@ -1239,6 +1250,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun setTab(whichTab: Int) {
+        if (whichTab != 1 && Commons.isHostModeEnable()) {
+            Config.openExitHostModeConfirmationDialog(this)
+            return
+        }
+
         imageView1.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.home_img, null
@@ -1388,11 +1404,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
-                viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                } else {
+                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                    setTab(3)
+                }
 
-                // Set the tab and update text
-                setTab(3)
                 tabTextView4.text = "Station"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
@@ -1416,11 +1437,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
-                viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                } else {
+                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                    setTab(3)
+                }
 
-
-                setTab(3)
                 tabTextView4.text = "My Bar"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
@@ -1471,7 +1497,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
                 BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)!!
             AppDatabase.getDatabase(this)!!.buParentIngredientDao().deleteAll()
-            AppDatabase.getDatabase(this)!!.buParentIngredientDao().insertAll(buParentsIngredientList)
+            AppDatabase.getDatabase(this)!!.buParentIngredientDao()
+                .insertAll(buParentsIngredientList)
             val allBuIngredientsList = AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
 
             for (item in allBuIngredientsList!!) {
@@ -1554,7 +1581,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
         } else if (tag.equals(UserMixlogists, ignoreCase = true)) {
-            val mixologistModels: ArrayList<MixologistModel> = MixologistModel.getMixologists(jsonElement!!)
+            val mixologistModels: ArrayList<MixologistModel> =
+                MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
 
@@ -2001,7 +2029,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             }
                         } else if (type?.equals("mixlist")!!) {
                             if (id?.toInt() != 0) {
-                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getAll(id!!.toInt())
+                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()
+                                    ?.getAll(id!!.toInt())
                                 var isFromMixlist = false
                                 /*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {
@@ -2086,6 +2115,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         Log.e("requestCode", ": " + requestCode)
     }
+
+    fun checkCraftScreenLockButton() {
+        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+        if (currentFragment is CraftFragment) {
+            currentFragment.checkLockIcon()
+        }
+    }
+
 
     private fun checkFromRecipeDetails(data: Intent) {
 

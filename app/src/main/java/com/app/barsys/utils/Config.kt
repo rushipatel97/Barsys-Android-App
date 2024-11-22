@@ -1,18 +1,25 @@
 package com.app.barsys.utils
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.net.Uri
+import android.text.Editable
+import android.text.TextWatcher
 import android.util.TypedValue
+import android.view.KeyEvent
 import android.view.View
+import android.view.Window
 import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -560,6 +567,184 @@ class Config {
                 likeIv.setImageResource(R.drawable.heart_recipes)
             } else {
                 likeIv.setImageResource(R.drawable.heart_recipes_like)
+            }
+        }
+
+        fun openExitHostModeConfirmationDialog(context: Context) {
+            val dialog = Dialog(context, R.style.CustomDialogStyle)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.setCancelable(false)
+            dialog.setContentView(R.layout.dialog_host_exit_confirmation)
+
+            val enterPinTv = dialog.findViewById<TextView>(R.id.enterPinTv)
+            val cancelTv = dialog.findViewById<TextView>(R.id.cancelTv)
+
+            enterPinTv.setOnClickListener {
+                dialog.dismiss()
+                Config.openPassCodeExitDialog(context)
+            }
+            cancelTv.setOnClickListener {
+                dialog.dismiss()
+            }
+
+            dialog.show()
+        }
+
+        fun openPassCodeExitDialog(context: Context) {
+            val dialog = Dialog(context, R.style.CustomDialogStyle)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.setCancelable(false)
+            dialog.setContentView(R.layout.dialog_enter_passcode)
+            val nextTv = dialog.findViewById<TextView>(R.id.nextTv)
+            val titleTextView = dialog.findViewById<TextView>(R.id.titleTextView)
+            val subTitleTv = dialog.findViewById<TextView>(R.id.subTitleTv)
+            val errorTv = dialog.findViewById<TextView>(R.id.errorTv)
+            val backBtn = dialog!!.findViewById<ImageView>(R.id.backBtn)
+            val editText1 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText1)
+            val editText2 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText2)
+            val editText3 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText3)
+            val editText4 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText4)
+
+            editText1.isCursorVisible = false
+            editText2.isCursorVisible = false
+            editText3.isCursorVisible = false
+            editText4.isCursorVisible = false
+
+            textWatcher(editText1, editText2, editText1, context)
+            textWatcher(editText2, editText3, editText1, context)
+            textWatcher(editText3, editText4, editText2, context)
+            textWatcher(editText4, editText4, editText3, context)
+
+            editTextBackKeyListener(editText2, editText1)
+            editTextBackKeyListener(editText3, editText2)
+            editTextBackKeyListener(editText4, editText3)
+
+            titleTextView.text = "Exit Locked Screen mode?"
+            subTitleTv.text = "Are you sure you would want to exit Locked screen mode?"
+            nextTv.text = "Confirm"
+            errorTv.text = "Incorrect Passcode. Try Again"
+
+
+            nextTv.setOnClickListener {
+                val editText1Str = editText1.text.toString().trim()
+                val editText2Str = editText2.text.toString().trim()
+                val editText3Str = editText3.text.toString().trim()
+                val editText4Str = editText4.text.toString().trim()
+                val finalStr = editText1Str + editText2Str + editText3Str + editText4Str
+
+                editText1.backgroundTintList =
+                    ColorStateList.valueOf(context.resources.getColor(R.color.white))
+                editText1.setTextColor(context.resources.getColor(R.color.white))
+
+                editText2.backgroundTintList =
+                    ColorStateList.valueOf(context.resources.getColor(R.color.white))
+                editText2.setTextColor(context.resources.getColor(R.color.white))
+
+                editText3.backgroundTintList =
+                    ColorStateList.valueOf(context.resources.getColor(R.color.white))
+                editText3.setTextColor(context.resources.getColor(R.color.white))
+
+                editText4.backgroundTintList =
+                    ColorStateList.valueOf(context.resources.getColor(R.color.white))
+                editText4.setTextColor(context.resources.getColor(R.color.white))
+                errorTv.visibility = View.INVISIBLE
+
+                if (finalStr.length >= 4) {
+                    val hostModePassCode = Config.getPrefString(Constants.hostModePassCode)
+
+                    if (hostModePassCode.equals(finalStr)) {
+                        Config.setPrefString(Constants.hostModePassCode, "")
+                        Commons.showMessage(context, "HostMode are Disabled!")
+                        if (context is HomeActivity) {
+                            (context as HomeActivity).checkCraftScreenLockButton()
+                        }
+                        dialog.dismiss()
+                    } else {
+                        errorTv.visibility = View.VISIBLE
+                        editText1.backgroundTintList =
+                            ColorStateList.valueOf(context.resources.getColor(R.color.dark_red))
+                        editText1.setTextColor(context.resources.getColor(R.color.dark_red))
+
+                        editText2.backgroundTintList =
+                            ColorStateList.valueOf(context.resources.getColor(R.color.dark_red))
+                        editText2.setTextColor(context.resources.getColor(R.color.dark_red))
+
+                        editText3.backgroundTintList =
+                            ColorStateList.valueOf(context.resources.getColor(R.color.dark_red))
+                        editText3.setTextColor(context.resources.getColor(R.color.dark_red))
+
+                        editText4.backgroundTintList =
+                            ColorStateList.valueOf(context.resources.getColor(R.color.dark_red))
+                        editText4.setTextColor(context.resources.getColor(R.color.dark_red))
+                    }
+
+                } else {
+                    Commons.showMessage(
+                        context,
+                        context.resources.getString(R.string.enter_valid_passcode)
+                    )
+                }
+            }
+            backBtn.setOnClickListener {
+                dialog.dismiss()
+            }
+
+            dialog.show()
+        }
+
+        private fun textWatcher(
+            editText: EditTextBackEvent,
+            nextEditText: EditTextBackEvent,
+            previousEditText: EditTextBackEvent,
+            context: Context
+        ) {
+            editText.addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(
+                    s: CharSequence,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
+                }
+
+                override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {
+                    if (s.isEmpty()) {
+                        // If text is empty, move focus to the previous EditText
+                        previousEditText.requestFocus()
+                        previousEditText.setSelection(previousEditText.text!!.length)
+                    } else if (s.length > 1) {
+                        if (nextEditText.text.toString() != s.toString()) {
+                            // Save the new value
+                            val newValue = s.subSequence(0, 1)
+                            val oldValue = s.get(1)
+                            // Remove the new value from the current EditText
+                            editText.setText(newValue)
+                            // Set the new value in the next EditText
+                            nextEditText.setText(oldValue.toString())
+                            nextEditText.setSelection(nextEditText.text!!.length)
+                            nextEditText.requestFocus()
+                            // Move cursor to the end of the text
+                        }
+                    }
+                }
+
+                override fun afterTextChanged(s: Editable) {
+                }
+            })
+        }
+
+        private fun editTextBackKeyListener(
+            editText: EditTextBackEvent,
+            previousEditText: EditTextBackEvent
+        ) {
+            editText.setOnKeyListener { _, keyCode, event ->
+                if (event.action == KeyEvent.ACTION_DOWN && (keyCode == KeyEvent.KEYCODE_DEL || keyCode == KeyEvent.KEYCODE_CLEAR)) {
+                    if (editText.text!!.isEmpty()) {
+                        previousEditText.requestFocus()
+                        return@setOnKeyListener true
+                    }
+                }
+                false
             }
         }
     }

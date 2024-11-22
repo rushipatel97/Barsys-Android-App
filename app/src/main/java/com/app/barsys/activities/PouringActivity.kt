@@ -40,6 +40,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.common.reflect.TypeToken
@@ -50,6 +51,7 @@ import com.google.gson.JsonObject
 class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, ConnectionListener {
 
     private lateinit var closeImg: ImageView
+    private lateinit var lockIv: ImageView
     private lateinit var nowCraftTv: TextView
     private lateinit var ingredientNameTextView: TextView
     private lateinit var qtyTv: TextView
@@ -101,6 +103,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
     private fun init() {
         closeImg = findViewById(R.id.close_img)
+        lockIv = findViewById(R.id.lockIv)
         nowCraftTv = findViewById(R.id.now_craft_tv)
         ingredientNameTextView = findViewById(R.id.item_name_tv)
         progressLayout = findViewById(R.id.progressLayout)
@@ -114,6 +117,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 mBindedService!!.isCancellDrink = true
                 mBindedService!!.sendMessage("202")
             }
+        }
+        if (Commons.isHostModeEnable()) {
+            lockIv.visibility = View.VISIBLE
+        } else {
+            lockIv.visibility = View.GONE
         }
 
         context = this

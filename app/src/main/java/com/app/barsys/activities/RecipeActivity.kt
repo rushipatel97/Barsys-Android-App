@@ -320,6 +320,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
         customizeImageView.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 checkParentChildLogic()
             } else {
@@ -618,10 +623,19 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             drinkByTextView.visibility = View.GONE
         }
         moreImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             val customDialog = MoreOptionCustomDialog(this, moreImg)
             customDialog.show()
         }
         addMixListImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
             val count = AppDatabase.getDatabase(this)!!.userPlaylistDao().count
             if (count > 0) {
                 val intent = Intent(this, AllMixListActivity::class.java)

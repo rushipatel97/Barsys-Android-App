@@ -18,6 +18,7 @@ import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.common.reflect.TypeToken
@@ -173,6 +174,11 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         }
 
         customizeTv.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             if (BarsysApplication.drinkStarted) {
                 showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
