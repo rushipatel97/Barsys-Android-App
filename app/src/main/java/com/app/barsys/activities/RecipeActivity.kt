@@ -308,6 +308,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
 
         btnBuyWithInstacart.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
             showZipDialog(0)
         }
 
@@ -427,15 +431,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                             for (liquor in filteredIngredients) {
                                 allIds.add(liquor.fkIngredientBase)
                             }
-                           /* for (liquor in filteredIngredients) {
-                                isItemAvailable = Constants.isStationInIngredientsList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    liquor
-                                )
-                                if (!isItemAvailable) {
-                                    break
-                                }
-                            }*/
+                            /* for (liquor in filteredIngredients) {
+                                 isItemAvailable = Constants.isStationInIngredientsList(
+                                     stationModelList as ArrayList<StationModel>,
+                                     liquor
+                                 )
+                                 if (!isItemAvailable) {
+                                     break
+                                 }
+                             }*/
                         }
                         mixerallIds.clear()
 
@@ -1568,7 +1572,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             if (jsonObject!!.has("state")) {
                 zipDialog.dismiss()
 //            val country: String = Config.getJsonString(jsonObject, "country")
-            val state: String = Config.getJsonString(jsonObject, "state")
+                val state: String = Config.getJsonString(jsonObject, "state")
 //                val city: String = Config.getJsonString(jsonObject, "city")
                 if (Commons.stateValue.contains(state)) {
                     showZipDialog(1)

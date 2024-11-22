@@ -59,6 +59,7 @@ class CraftFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var lockIv: ImageView
+    private lateinit var barsysImg: ImageView
     private lateinit var mainLayout: RelativeLayout
     private lateinit var lockLayout: RelativeLayout
     private lateinit var readyToPourRv: RecyclerView
@@ -100,6 +101,7 @@ class CraftFragment : Fragment() {
         likeImg = view.findViewById(R.id.likeImg)
         userImg = view.findViewById(R.id.userImg)
         lockIv = view.findViewById(R.id.lockIv)
+        barsysImg = view.findViewById(R.id.barsys_img)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
@@ -136,6 +138,12 @@ class CraftFragment : Fragment() {
                 Config.openExitHostModeConfirmationDialog(requireContext())
             } else {
                 openPassCodeDialog()
+            }
+
+        }
+        barsysImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(requireContext())
             }
 
         }
