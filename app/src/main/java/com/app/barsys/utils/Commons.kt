@@ -55,7 +55,14 @@ class Commons {
         }
 
         var pickerValue = arrayOf(
-            "Piece(s)", "Pinch(s)", "Teaspoons(s)", "Strip(s)", "Drop(s)", "Dash(s)", "Splash(es)", "Barspoon(s)"
+            "Piece(s)",
+            "Pinch(s)",
+            "Teaspoons(s)",
+            "Strip(s)",
+            "Drop(s)",
+            "Dash(s)",
+            "Splash(es)",
+            "Barspoon(s)"
         )
 
 //        var cityValue = arrayOf(
@@ -102,7 +109,21 @@ class Commons {
             "TN",
             "UT",
             "VA",
-            "WV"
+            "WV",
+            "AK",
+            "FL",
+            "HI",
+            "ID",
+            "IN",
+            "LA",
+            "MA",
+            "NV",
+            "NH",
+            "ND",
+            "OR",
+            "TX",
+            "VT",
+            "WA"
         )
     }
 }

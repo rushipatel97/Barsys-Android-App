@@ -8,11 +8,12 @@ import java.util.concurrent.TimeUnit
 object ApiClient {
     // private const val BASE_URL = "http://dev.weisetechdev.com/barsys/public/api/"
     // private const val BASE_URL = "https://api.barsys.ai/api/"
-    private const val NG_BASE_URL = "https://api-ng.barsys.com/api/"
-    private const val CI_BASE_URL = "https://ci.api.barsys.com/api/"
+//    private const val BASE_URL = "https://api-ng.barsys.com/api/"
+    private const val BASE_URL = "https://ci.api.barsys.com/api/"
+    // private const val BASE_URL = "https://api-ng.barsys.com/api/"
 
    // private const val BASE_URL = "https://api.barsys.com/api/"
-    private const val BASE_URL = "https://Ci.api.barsys.com/api/"
+//    private const val BASE_URL = "https://Ci.api.barsys.com/api/"
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
     private const val BASE_URL_ZIP_CODE = "https://ziptasticapi.com/"
 
@@ -29,7 +30,7 @@ object ApiClient {
                 val httpClient: OkHttpClient = OkHttpClient.Builder()
                     .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
                 retrofit = Retrofit.Builder()
-                    .baseUrl(CI_BASE_URL)
+                    .baseUrl(BASE_URL)
                     .client(httpClient)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build()

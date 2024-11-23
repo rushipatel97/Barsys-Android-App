@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
 
     <RelativeLayout
+        android:id="@+id/rlIngredientLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="15dp"
@@ -35,5 +37,33 @@
             android:textColor="@color/white"
             android:textSize="14dp" />
     </RelativeLayout>
+
+    <LinearLayout
+        android:layout_marginStart="10dp"
+        android:id="@+id/llBrandIngredient"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/rlIngredientLayout"
+        android:layout_marginTop="5dp"
+        android:gravity="center|start"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ivIngredientBrandImg"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="10dp"
+            tools:ignore="ContentDescription" />
+
+        <TextView
+            android:id="@+id/tvIngredientBrandName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:text="@string/hello_blank_fragment"
+            android:textColor="@color/recipe_ingredient_brand"
+            android:textSize="12sp" />
+    </LinearLayout>
 
 </RelativeLayout>

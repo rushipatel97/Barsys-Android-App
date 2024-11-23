@@ -210,6 +210,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+        Log.d("TAG", "onCreate: accessToken: ${getPrefString(authToken)}")
         init()
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {

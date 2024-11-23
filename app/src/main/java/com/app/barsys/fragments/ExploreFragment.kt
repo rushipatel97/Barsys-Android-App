@@ -546,7 +546,8 @@ class ExploreFragment : Fragment() {
             val layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
             )
-            layoutParams.setMargins(15, 0, 10, 0)
+//            layoutParams.setMargins(15, 0, 10, 0)
+            layoutParams.setMargins(10, 0, 5, 0)
             indicator.layoutParams = layoutParams
             indicator.setImageResource(R.drawable.inactive_indicator) // Inactive indicator image
             dotsIndicatorLayout.addView(indicator)

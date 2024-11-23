@@ -6,6 +6,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
 import androidx.room.PrimaryKey
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonDouble
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonString
@@ -63,6 +64,12 @@ class CuratedMixersBaseModel : Parcelable {
     @ColumnInfo(name = "updated")
     var updated: String? = null
 
+    @ColumnInfo(name = "brand")
+    var brand: String? = null
+
+    @ColumnInfo(name = "brandIcon")
+    var brandIcon: String? = null
+
     @Ignore
     var isInMyBar = false
     fun decodeJson(jsonObject: JsonObject?) {
@@ -83,6 +90,8 @@ class CuratedMixersBaseModel : Parcelable {
         name = getJsonString(jsonObject, "name")
         created = getJsonString(jsonObject, "created")
         updated = getJsonString(jsonObject, "updated")
+        brand = Config.getJsonString(jsonObject, "brand")
+        brandIcon = Config.getJsonString(jsonObject, "brandIcon")
     }
 
     override fun describeContents(): Int {
@@ -106,6 +115,8 @@ class CuratedMixersBaseModel : Parcelable {
         dest.writeString(name)
         dest.writeString(created)
         dest.writeString(updated)
+        dest.writeString(brand)
+        dest.writeString(brandIcon)
     }
 
     constructor()
@@ -126,6 +137,8 @@ class CuratedMixersBaseModel : Parcelable {
         name = `in`.readString()
         created = `in`.readString()
         updated = `in`.readString()
+        brand = `in`.readString()
+        brandIcon = `in`.readString()
     }
 
     companion object CREATOR : Parcelable.Creator<CuratedMixersBaseModel> {
