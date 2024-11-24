@@ -457,9 +457,9 @@ class CraftFragment : Fragment() {
          }*/
 
         recipeModels.forEach { item ->
-           // val recipeTempModel = Config.getRecipe(requireContext(), item!!)
-           // item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
-           // item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+            val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+            item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+            item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
             // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
             item.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
@@ -476,7 +476,7 @@ class CraftFragment : Fragment() {
             AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
                 readyToPourRv,
                 requireContext(),
-                Config.getRecipes(requireContext(), recipeModels),
+                recipeModels,
                 readyToPourRv.layoutManager as LinearLayoutManager
             )
         } else {
