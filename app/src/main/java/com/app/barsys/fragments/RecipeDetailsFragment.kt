@@ -173,7 +173,7 @@ class RecipeDetailsFragment : Fragment {
             AdditionalGarnishAdapter(recipeModel.curatedIngredientsGarnishModels, requireActivity())
         additionalIngredientsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
         additionalIngredientsRecyclerView.adapter = garnishAdditional
-1
+
        /* var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
         for (item in recipeModel.curatedIngredientsGarnishModels) {
             liquorAndMixerItemModel1!!.add(
@@ -209,7 +209,9 @@ class RecipeDetailsFragment : Fragment {
         var numericCounter = 1
         val numericString = stringValue.replace(Regex("\\•"), "${numericCounter++}.")
         var addedNumberPrefix = addNumericPrefixIfMissing(numericString, 0)
-        craftInstructionTv.text = addNewLinesIfMissing(addedNumberPrefix)
+        val updatedText = addedNumberPrefix.replace(Regex("1\\.\\d+\\."), "1.")
+
+        craftInstructionTv.text = addNewLinesIfMissing(updatedText)
         setVisibility()
     }
 

@@ -457,13 +457,13 @@ class CraftFragment : Fragment() {
          }*/
 
         recipeModels.forEach { item ->
-            val recipeTempModel = Config.getRecipe(requireContext(), item!!)
-            item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
-            item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+           // val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+           // item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+           // item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
             // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
             item.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
-                    ?.getAllRequired(recipeTempModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                    ?.getAllRequired(item.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
         }
 
         if (recipeModels.isNotEmpty()) {

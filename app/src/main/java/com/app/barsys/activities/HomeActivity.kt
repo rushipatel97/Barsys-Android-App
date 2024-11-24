@@ -442,6 +442,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val userNameLayout = findViewById<RelativeLayout>(R.id.userNameLayout)
         val storeLayout = findViewById<LinearLayout>(R.id.store_layout)
         val logoutTv = findViewById<TextView>(R.id.logoutTv)
+        val versionTv = findViewById<TextView>(R.id.version_tv)
         userNameTv = findViewById<TextView>(R.id.userNameTv)
         profileImg = findViewById<RoundedImageView>(R.id.profileImg)
 
@@ -473,6 +474,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         closeImg.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
         }
+        val versionName = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            "Unknown Version"
+        }
+
+        versionTv.setText("Version " + versionName)
 
         deviceInfoTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
@@ -1472,7 +1480,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
                 BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)!!
             AppDatabase.getDatabase(this)!!.buParentIngredientDao().deleteAll()
-            AppDatabase.getDatabase(this)!!.buParentIngredientDao().insertAll(buParentsIngredientList)
+            AppDatabase.getDatabase(this)!!.buParentIngredientDao()
+                .insertAll(buParentsIngredientList)
             val allBuIngredientsList = AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
 
             for (item in allBuIngredientsList!!) {
@@ -1555,7 +1564,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
         } else if (tag.equals(UserMixlogists, ignoreCase = true)) {
-            val mixologistModels: ArrayList<MixologistModel> = MixologistModel.getMixologists(jsonElement!!)
+            val mixologistModels: ArrayList<MixologistModel> =
+                MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
 
@@ -2002,7 +2012,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             }
                         } else if (type?.equals("mixlist")!!) {
                             if (id?.toInt() != 0) {
-                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getAll(id!!.toInt())
+                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()
+                                    ?.getAll(id!!.toInt())
                                 var isFromMixlist = false
                                 /*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {

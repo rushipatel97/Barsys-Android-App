@@ -47,7 +47,7 @@ class RecipeIngredientAdapter(
             } else {
                 Glide.with(mContext).load(blogPost.brandIcon).into(holder.ivBrandIcon)
             }
-            holder.tvBrandName.text = String.format("(%s)", blogPost.brand)
+            holder.tvBrandName.text = blogPost.brand.toString()
         }
         var qty = ""
         if (qtyMeasurementText.equals("oz")) {

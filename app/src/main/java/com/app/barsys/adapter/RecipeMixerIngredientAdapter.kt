@@ -51,7 +51,7 @@ class RecipeMixerIngredientAdapter(private val context: Context,
             } else {
                 Glide.with(context).load(ingredient.brandIcon).into(holder.ivBrandIcon)
             }
-            holder.tvBrandName.text = String.format("(%s)", ingredient.brand)
+            holder.tvBrandName.text = ingredient.brand.toString()
         }
         var qty = ""
         qty = if (qtyMeasurementText == "oz") {
