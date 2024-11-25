@@ -11,7 +11,6 @@ object ApiClient {
     private const val BASE_URL = "https://ci.api.barsys.com/api/"
     // private const val BASE_URL = "https://api-ng.barsys.com/api/"
 
-    // private const val BASE_URL = "https://api.barsys.com/api/"
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
     private const val BASE_URL_ZIP_CODE = "https://ziptasticapi.com/"
 

@@ -39,11 +39,11 @@
     </RelativeLayout>
 
     <LinearLayout
-        android:layout_marginStart="10dp"
         android:id="@+id/llBrandIngredient"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/rlIngredientLayout"
+        android:layout_marginStart="10dp"
         android:layout_marginTop="5dp"
         android:gravity="center|start"
         android:orientation="horizontal"
@@ -54,6 +54,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_marginEnd="10dp"
+            android:scaleType="fitXY"
             tools:ignore="ContentDescription" />
 
         <TextView
