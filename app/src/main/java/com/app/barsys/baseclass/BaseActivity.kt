@@ -330,8 +330,9 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     open fun getBuParentIngredients(context: Context?, tag: String?) {
-        val apiService: BarsysInterfaces = ApiClient.clientBuParentIngredients?.create(BarsysInterfaces::class.java)!!
-        val call: Call<JsonElement> = apiService.getBuParentIngredient("parent_ingredients/", HomeActivity.authToken)
+        val token = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> = apiService.getBuParentIngredient("parent_ingredients", token.toString())
         callService(call, tag!!, context!!)
     }
 

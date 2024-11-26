@@ -203,10 +203,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
 
-    companion object {
-        const val authToken = "e3bd69e0da2d0eda9c9b03aaeaf3155a"
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
