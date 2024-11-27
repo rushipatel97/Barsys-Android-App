@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -17,6 +18,7 @@ import com.app.barsys.utils.Config
 
 class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fragment() {
     private lateinit var cocktailMixologistRv: RecyclerView
+    private lateinit var noDataFoundTv: TextView
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -29,9 +31,16 @@ class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fr
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         cocktailMixologistRv = view.findViewById(R.id.cocktailMixologistRv)
+        noDataFoundTv = view.findViewById(R.id.noDataFoundTv)
     }
 
     fun setAdapter(recipeModels: ArrayList<UserRecipeModel>) {
+
+        if (recipeModels.isNullOrEmpty()) {
+            noDataFoundTv.visibility = View.VISIBLE
+        } else {
+            noDataFoundTv.visibility = View.GONE
+        }
 
         val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext())
         val layoutManager =
