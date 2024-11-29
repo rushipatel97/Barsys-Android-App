@@ -332,7 +332,8 @@ open class BaseActivity : AppCompatActivity() {
     open fun getBuParentIngredients(context: Context?, tag: String?) {
         val token = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
-        val call: Call<JsonElement> = apiService.getBuParentIngredient("parent_ingredients", token.toString())
+        val call: Call<JsonElement> =
+            apiService.getBuParentIngredient("parent_ingredients", token.toString())
         callService(call, tag!!, context!!)
     }
 
@@ -1039,6 +1040,13 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
+    open fun getVersion(context: Context, tag: String?) {
+        val accessToken = getPrefString(authToken)
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall("version", accessToken!!)
+        callService(call, tag!!, context)
+    }
+
     fun getMultipartFromUri(context: Context, uri: Uri): MultipartBody.Part? {
         val filePath: String? = getPathFromUri(context, uri)
 
@@ -1274,6 +1282,7 @@ open class BaseActivity : AppCompatActivity() {
         intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share Mixologist"))
     }
+
     fun sendLinkForBars(uri: Uri, context: Context) {
         val intent = Intent(android.content.Intent.ACTION_SEND)
         val shareBody =
