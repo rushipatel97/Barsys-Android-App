@@ -20,10 +20,12 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.BuParentIngredientsModel
 import com.app.barsys.database.GarnishTable
 import com.app.barsys.database.GlassModel
+import com.app.barsys.database.IceModel
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -39,14 +41,20 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.barsVersion
+import com.app.barsys.utils.Constants.blogsVersion
 import com.app.barsys.utils.Constants.curatedRecipeVersion
 import com.app.barsys.utils.Constants.garnishVersion
 import com.app.barsys.utils.Constants.glassVersion
+import com.app.barsys.utils.Constants.iceVersion
 import com.app.barsys.utils.Constants.ingredientBaseVersion
 import com.app.barsys.utils.Constants.ingredientBrandVersion
 import com.app.barsys.utils.Constants.ingredientMixerVersion
 import com.app.barsys.utils.Constants.mixlistVersion
+import com.app.barsys.utils.Constants.mixologistVersion
 import com.app.barsys.utils.Constants.openUrlInBrowser
+import com.app.barsys.utils.Constants.parentIngredientVersion
+import com.app.barsys.utils.Constants.videosVersion
 import com.google.gson.JsonElement
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
@@ -80,6 +88,26 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     private var updateCuratedRecipe = false
     private var updateMixer = false
     private var updatePlayList = false
+    private var updateBlogs = false
+    private var updateBars = false
+    private var updateMixologist = false
+    private var updateIce = false
+    private var updateParentIngredient = false
+    private var updateVideos = false
+
+    private var ingredientBaseVersionName = ""
+    private var ingredientMixerVersionName = ""
+    private var brandVersionName = ""
+    private var garnishVersionName = ""
+    private var glassVersionName = ""
+    private var curatedRecipeVersionName = ""
+    private var mixlistVersionName = ""
+    private var blogsVersionName = ""
+    private var barsVersionName = ""
+    private var mixologistVersionName = ""
+    private var iceVersionName = ""
+    private var parentIngredientVersionName = ""
+    private var videosVersionName = ""
 
     private val icons = listOf(
         R.drawable.my_bar_img,
@@ -118,16 +146,6 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
                 infoLayout.visibility = View.VISIBLE
                 startTimer()
                 getVersion(this, Constants.GetVersion)
-                /* versionCount = 4
-                 downloadingTv.text = "Gathering cocktail information… Please wait"
-                 infoLayout.visibility = View.VISIBLE
-                 startTimer()
-
-                 getExploreVideos(this, Constants.GetExploreVideos)
-                 getBlogs(this, Constants.GetBlogs)
-                 getMixologists(this, Constants.UserMixlogists)
-                 getBuParentIngredients(this, Constants.GetBuParentIngredients)*/
-
             } else {
                 handler.postDelayed(runnable, delayMillis)
             }
@@ -280,11 +298,20 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
                 ExploreVideoModel.getAllExploreVideos(jsonElement!!)
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.insertAll(exploreVideoModels)
+
+            if (videosVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.videosVersion, videosVersionName)
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.GetBlogs, ignoreCase = true)) {
             val blogsModels: ArrayList<BlogsModel> = BlogsModel.getBlogs(jsonElement!!)
             AppDatabase.getDatabase(this)!!.blogsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.blogsDao()!!.insertAll(blogsModels)
+
+            if (blogsVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.blogsVersion, blogsVersionName)
+            }
 
             incrementApiCall()
         } else if (tag.equals(Constants.UserMixlogists, ignoreCase = true)) {
@@ -292,6 +319,13 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
                 MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
+
+            if (mixologistVersionName.isNotEmpty()) {
+                Config.setPrefString(
+                    Constants.mixologistVersion,
+                    mixologistVersionName
+                )
+            }
 
             incrementApiCall()
         } else if (tag.equals(Constants.GetBuParentIngredients, ignoreCase = true)) {
@@ -301,11 +335,17 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.buParentIngredientDao()
                 .insertAll(buParentsIngredientList)
 
+            if (parentIngredientVersionName.isNotEmpty()) {
+                Config.setPrefString(
+                    Constants.parentIngredientVersion,
+                    parentIngredientVersionName
+                )
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.GetVersion, ignoreCase = true)) {
             val versionList = VersionModel().getVersionList(jsonElement!!)
             checkForVersions(versionList!!)
-
         } else if (tag.equals(Constants.RecipeApiCall, ignoreCase = true)) {
             val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
             if (!recipeModels.isNullOrEmpty()) {
@@ -342,17 +382,34 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             )
             AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
 
+            if (curatedRecipeVersionName.isNotEmpty()) {
+                Config.setPrefString(
+                    Constants.curatedRecipeVersion,
+                    curatedRecipeVersionName
+                )
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.GlassApiCall, ignoreCase = true)) {
             val ingredients: java.util.ArrayList<GlassModel> = GlassModel.getAllGlass(jsonElement)
             AppDatabase.getDatabase(this)?.glassDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.glassDao()?.insertAll(ingredients)
+
+            if (glassVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.glassVersion, glassVersionName)
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.GarnishApiCall, ignoreCase = true)) {
             val ingredients: java.util.ArrayList<GarnishTable> =
                 GarnishTable.getAllGarnish(jsonElement)
             AppDatabase.getDatabase(this)!!.garnishDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.garnishDao()!!.insertAll(ingredients)
+
+            if (garnishVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.garnishVersion, garnishVersionName)
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.IngredientsBrandCall, ignoreCase = true)) {
             val ingredients: ArrayList<IngredientsBrand> =
@@ -360,17 +417,40 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
 
+            if (brandVersionName.isNotEmpty()) {
+                Config.setPrefString(
+                    Constants.ingredientBrandVersion,
+                    brandVersionName
+                )
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.IngredientsApiCall, ignoreCase = true)) {
             val ingredients: java.util.ArrayList<IngredientsTable> =
                 IngredientsTable.getIngredients(jsonElement)
             AppDatabase.getDatabase(this)?.ingredientsDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.ingredientsDao()?.insertAll(ingredients)
+
+            if (ingredientBaseVersionName.isNotEmpty()) {
+                Config.setPrefString(
+                    Constants.ingredientBaseVersion,
+                    ingredientBaseVersionName
+                )
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.IngredientMixerApiCall, ignoreCase = true)) {
             val mixers: java.util.ArrayList<MixersTable> = MixersTable.getMixers(jsonElement)
             AppDatabase.getDatabase(this)?.mixersDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.mixersDao()?.insertAll(mixers)
+
+            if (ingredientMixerVersionName.isNotEmpty()) {
+                Config.setPrefString(
+                    Constants.ingredientMixerVersion,
+                    ingredientMixerVersionName
+                )
+            }
+
             incrementApiCall()
         } else if (tag.equals(Constants.PlayListApiCall, ignoreCase = true)) {
             val playLists: ArrayList<PlayListsTable> = PlayListsTable.getPlayLists(jsonElement!!)
@@ -391,6 +471,31 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
                 AppDatabase.getDatabase(this)!!.playListRecipeDao()!!.insertAll(ingredients)
             }
 
+            if (mixlistVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.mixlistVersion, mixlistVersionName)
+            }
+
+            incrementApiCall()
+        } else if (tag.equals(Constants.getBarsData, ignoreCase = true)) {
+            val barsList: ArrayList<BarsModel> =
+                BarsModel.getBarsList(jsonElement!!)
+            AppDatabase.getDatabase(this)!!.barsDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.barsDao()!!.insertAll(barsList)
+
+            if (barsVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.barsVersion, barsVersionName)
+            }
+
+            incrementApiCall()
+        } else if (tag.equals(Constants.IceApiCall, ignoreCase = true)) {
+            val iceModels: java.util.ArrayList<IceModel> = IceModel.getAllIce(jsonElement)
+            AppDatabase.getDatabase(this)?.iceDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.iceDao()?.insertAll(iceModels)
+
+            if (iceVersionName.isNotEmpty()) {
+                Config.setPrefString(Constants.iceVersion, iceVersionName)
+            }
+
             incrementApiCall()
         }
     }
@@ -403,6 +508,12 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         var curatedRecipeV = getPrefString(curatedRecipeVersion)
         var ingredientMixerV = getPrefString(ingredientMixerVersion)
         var playListV = getPrefString(mixlistVersion)
+        var barsV = getPrefString(barsVersion)
+        var mixologistV = getPrefString(mixologistVersion)
+        var blogsV = getPrefString(blogsVersion)
+        var iceV = getPrefString(iceVersion)
+        var parentIngredientV = getPrefString(parentIngredientVersion)
+        var videosV = getPrefString(videosVersion)
 
         apiCount = 0
         updateIngredientsBase = false
@@ -412,15 +523,18 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         updateCuratedRecipe = false
         updateMixer = false
         updatePlayList = false
+        updateBlogs = false
+        updateBars = false
+        updateMixologist = false
+        updateIce = false
+        updateParentIngredient = false
+        updateVideos = false
 
         for (versionModel in versionModels) {
             when {
                 versionModel.settingKey.equals(Constants.ingredientBase, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(ingredientBaseV, ignoreCase = true)) {
-                        Config.setPrefString(
-                            Constants.ingredientBaseVersion,
-                            versionModel.settingVersion
-                        )
+                        ingredientBaseVersionName = versionModel.settingVersion!!
                         updateIngredientsBase = true
                         apiCount++
                     }
@@ -428,10 +542,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 versionModel.settingKey.equals(Constants.ingredientBrand, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(ingredientBrandV, ignoreCase = true)) {
-                        Config.setPrefString(
-                            Constants.ingredientBrandVersion,
-                            versionModel.settingVersion
-                        )
+                        brandVersionName = versionModel.settingVersion!!
                         updateIngredientsBrands = true
                         apiCount++
                     }
@@ -439,7 +550,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 versionModel.settingKey.equals(Constants.garnish, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(garnishV, ignoreCase = true)) {
-                        Config.setPrefString(Constants.garnishVersion, versionModel.settingVersion)
+                        garnishVersionName = versionModel.settingVersion!!
                         updateGarnish = true
                         apiCount++
                     }
@@ -447,7 +558,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 versionModel.settingKey.equals(Constants.glass, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(glassV, ignoreCase = true)) {
-                        Config.setPrefString(Constants.glassVersion, versionModel.settingVersion)
+                        glassVersionName = versionModel.settingVersion!!
                         updateGlass = true
                         apiCount++
                     }
@@ -455,10 +566,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 versionModel.settingKey.equals(Constants.curatedRecipe, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(curatedRecipeV, ignoreCase = true)) {
-                        Config.setPrefString(
-                            Constants.curatedRecipeVersion,
-                            versionModel.settingVersion
-                        )
+                        curatedRecipeVersionName = versionModel.settingVersion!!
                         updateCuratedRecipe = true
                         apiCount++
                     }
@@ -466,10 +574,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 versionModel.settingKey.equals(Constants.ingredientsMixer, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(ingredientMixerV, ignoreCase = true)) {
-                        Config.setPrefString(
-                            Constants.ingredientMixerVersion,
-                            versionModel.settingVersion
-                        )
+                        ingredientMixerVersionName = versionModel.settingVersion!!
                         updateMixer = true
                         apiCount++
                     }
@@ -477,8 +582,56 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 versionModel.settingKey.equals(Constants.playlist, ignoreCase = true) -> {
                     if (!versionModel.settingVersion.equals(playListV, ignoreCase = true)) {
-                        Config.setPrefString(Constants.mixlistVersion, versionModel.settingVersion)
+                        mixlistVersionName = versionModel.settingVersion!!
                         updatePlayList = true
+                        apiCount++
+                    }
+                }
+
+                versionModel.settingKey.equals(Constants.bars, ignoreCase = true) -> {
+                    if (!versionModel.settingVersion.equals(barsV, ignoreCase = true)) {
+                        barsVersionName = versionModel.settingVersion!!
+                        updateBars = true
+                        apiCount++
+                    }
+                }
+
+                versionModel.settingKey.equals(Constants.ice, ignoreCase = true) -> {
+                    if (!versionModel.settingVersion.equals(iceV, ignoreCase = true)) {
+                        iceVersionName = versionModel.settingVersion!!
+                        updateIce = true
+                        apiCount++
+                    }
+                }
+
+                versionModel.settingKey.equals(Constants.mixologist, ignoreCase = true) -> {
+                    if (!versionModel.settingVersion.equals(mixologistV, ignoreCase = true)) {
+                        mixologistVersionName = versionModel.settingVersion!!
+                        updateMixologist = true
+                        apiCount++
+                    }
+                }
+
+                versionModel.settingKey.equals(Constants.blogs, ignoreCase = true) -> {
+                    if (!versionModel.settingVersion.equals(blogsV, ignoreCase = true)) {
+                        blogsVersionName = versionModel.settingVersion!!
+                        updateBlogs = true
+                        apiCount++
+                    }
+                }
+
+                versionModel.settingKey.equals(Constants.parentIngredient, ignoreCase = true) -> {
+                    if (!versionModel.settingVersion.equals(parentIngredientV, ignoreCase = true)) {
+                        parentIngredientVersionName = versionModel.settingVersion!!
+                        updateParentIngredient = true
+                        apiCount++
+                    }
+                }
+
+                versionModel.settingKey.equals(Constants.videos, ignoreCase = true) -> {
+                    if (!versionModel.settingVersion.equals(videosV, ignoreCase = true)) {
+                        videosVersionName = versionModel.settingVersion!!
+                        updateVideos = true
                         apiCount++
                     }
                 }
@@ -489,16 +642,48 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         Log.e("checkVersionCode", "apiCount: " + apiCount)
 
         versionCount = apiCount
-        versionCount += 4
         apiCount = 0
 
         Log.e("checkVersionCode", "versionCount: " + versionCount)
 
-        getExploreVideos(this, Constants.GetExploreVideos)
-        getBlogs(this, Constants.GetBlogs)
-        getMixologists(this, Constants.UserMixlogists)
-        getBuParentIngredients(this, Constants.GetBuParentIngredients)
 
+        if (apiCount == versionCount) {
+            Handler(Looper.getMainLooper()).post {
+                progressBar.progress = 100
+            }
+            setTextBasedOnProgress(100)
+            stopTimer()
+
+            val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+            intent.putExtra("contentType", contentType)
+            intent.putExtra("contentId", contentId)
+            startActivity(intent)
+            finish()
+            return
+        }
+
+
+        if (updateVideos) {
+            getExploreVideos(this, Constants.GetExploreVideos)
+        }
+
+        if (updateBlogs) {
+            getBlogs(this, Constants.GetBlogs)
+        }
+
+        if (updateMixologist) {
+            getMixologists(this, Constants.UserMixlogists)
+        }
+
+        if (updateParentIngredient) {
+            getBuParentIngredients(this, Constants.GetBuParentIngredients)
+        }
+        if (updateBars) {
+            getBars(this, Constants.getBarsData)
+        }
+        if (updateIce) {
+            iceApicall(this, Constants.IceApiCall)
+        }
 
         if (updateCuratedRecipe) {
             getRecipeApicall(this, Constants.RecipeApiCall)

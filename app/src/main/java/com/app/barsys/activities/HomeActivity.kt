@@ -115,6 +115,10 @@ import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.bars
+import com.app.barsys.utils.Constants.barsVersion
+import com.app.barsys.utils.Constants.blogs
+import com.app.barsys.utils.Constants.blogsVersion
 import com.app.barsys.utils.Constants.convertIfAlphabetical
 import com.app.barsys.utils.Constants.curatedRecipe
 import com.app.barsys.utils.Constants.curatedRecipeVersion
@@ -124,6 +128,8 @@ import com.app.barsys.utils.Constants.garnishVersion
 import com.app.barsys.utils.Constants.getBarsData
 import com.app.barsys.utils.Constants.glass
 import com.app.barsys.utils.Constants.glassVersion
+import com.app.barsys.utils.Constants.ice
+import com.app.barsys.utils.Constants.iceVersion
 import com.app.barsys.utils.Constants.ingredientBase
 import com.app.barsys.utils.Constants.ingredientBaseVersion
 import com.app.barsys.utils.Constants.ingredientBrand
@@ -131,8 +137,14 @@ import com.app.barsys.utils.Constants.ingredientBrandVersion
 import com.app.barsys.utils.Constants.ingredientMixerVersion
 import com.app.barsys.utils.Constants.ingredientsMixer
 import com.app.barsys.utils.Constants.mixlistVersion
+import com.app.barsys.utils.Constants.mixologist
+import com.app.barsys.utils.Constants.mixologistVersion
 import com.app.barsys.utils.Constants.openFlutterCode
+import com.app.barsys.utils.Constants.parentIngredient
+import com.app.barsys.utils.Constants.parentIngredientVersion
 import com.app.barsys.utils.Constants.playlist
+import com.app.barsys.utils.Constants.videos
+import com.app.barsys.utils.Constants.videosVersion
 import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
@@ -239,7 +251,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setDeepLinks()
             } else {
                 isFromOpen = true
-                versionCount = 20
+                versionCount = 21
                 if (!isDestroyed) {
                     //fileProgressDialog = Config.customProgressBar(this)
                     progressLayout.visibility = View.VISIBLE
@@ -1789,6 +1801,30 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                 versionModel.settingKey.equals(playlist, ignoreCase = true) -> {
                     setPrefString(mixlistVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(bars, ignoreCase = true) -> {
+                    setPrefString(barsVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(mixologist, ignoreCase = true) -> {
+                    setPrefString(mixologistVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(blogs, ignoreCase = true) -> {
+                    setPrefString(blogsVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(ice, ignoreCase = true) -> {
+                    setPrefString(iceVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(parentIngredient, ignoreCase = true) -> {
+                    setPrefString(parentIngredientVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(videos, ignoreCase = true) -> {
+                    setPrefString(videosVersion, versionModel.settingVersion)
                 }
             }
         }
