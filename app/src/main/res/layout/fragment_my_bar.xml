@@ -120,7 +120,7 @@
                         android:layout_toRightOf="@id/addicon"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:letterSpacing="0.01"
-                        android:text="My Liquor"
+                        android:text="Add Liquor"
                         android:textColor="@color/white"
                         android:textSize="16dp" />
 
@@ -194,7 +194,7 @@
                         android:layout_toRightOf="@id/addicon2"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:letterSpacing="0.01"
-                        android:text="My Mixer"
+                        android:text="Add Mixer"
                         android:textColor="@color/white"
                         android:textSize="16dp" />
 
