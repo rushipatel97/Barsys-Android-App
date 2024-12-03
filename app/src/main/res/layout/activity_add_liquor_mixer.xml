@@ -83,4 +83,19 @@
         android:layout_marginBottom="30dp"
         android:contentDescription="@string/app_name"
         android:src="@drawable/more_white_bg" />
+
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:text="No Data Found."
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:visibility="gone" />
 </RelativeLayout>

@@ -86,6 +86,8 @@ class IngredientsFragment(
                 curatedBaseModel.name = mixer.name
                 curatedBaseModel.baseQuantValue = mixer.mixerQuantValue
                 curatedBaseModel.id = mixer.id
+                curatedBaseModel.brand = mixer.brand
+                curatedBaseModel.brandIcon = mixer.brandIcon
                 recipe.curatedIngredientsBaseModels.add(curatedBaseModel)
             }
 

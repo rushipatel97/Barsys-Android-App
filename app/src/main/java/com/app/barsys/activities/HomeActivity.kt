@@ -204,13 +204,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
 
-    companion object {
-        const val authToken = "e3bd69e0da2d0eda9c9b03aaeaf3155a"
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
+        Log.d("TAG", "onCreate: accessToken: ${getPrefString(authToken)}")
         init()
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
@@ -452,6 +449,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val userNameLayout = findViewById<RelativeLayout>(R.id.userNameLayout)
         val storeLayout = findViewById<LinearLayout>(R.id.store_layout)
         val logoutTv = findViewById<TextView>(R.id.logoutTv)
+        val versionTv = findViewById<TextView>(R.id.version_tv)
         userNameTv = findViewById<TextView>(R.id.userNameTv)
         profileImg = findViewById<RoundedImageView>(R.id.profileImg)
 
@@ -483,6 +481,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         closeImg.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
         }
+        val versionName = try {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        } catch (e: Exception) {
+            "Unknown Version"
+        }
+
+        versionTv.setText("Version " + versionName)
 
         deviceInfoTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {

@@ -56,12 +56,21 @@
     </RelativeLayout>
 
 
+<!--    <androidx.recyclerview.widget.RecyclerView-->
+<!--        android:id="@+id/recyclerViewOne"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_below="@id/optionlayout"-->
+<!--        android:layout_marginStart="12dp"-->
+<!--        android:layout_marginTop="8dp"-->
+<!--        android:nestedScrollingEnabled="false"-->
+<!--        android:overScrollMode="never" />-->
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewOne"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/optionlayout"
-        android:layout_marginStart="12dp"
         android:layout_marginTop="8dp"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never" />

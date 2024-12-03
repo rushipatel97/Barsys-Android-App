@@ -3,6 +3,7 @@ package com.app.barsys.adapter
 import android.content.Context
 import android.content.Intent
 import android.text.Html
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -72,7 +73,7 @@ class CocktailMixologistAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", cocktailsMixologist.id)
-            intent.putExtra("isCustom", false)
+            intent.putExtra("isCustom", true)
             (mContext as BaseActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode

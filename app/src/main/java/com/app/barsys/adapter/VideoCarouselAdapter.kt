@@ -144,7 +144,10 @@ class VideoCarouselAdapter(
                     } else {
                         intent.putExtra("recipeId", recipeModel.id)
                     }
-                    mContext.startActivity(intent)
+                    (mContext as BaseActivity).startActivityForResult(
+                        intent,
+                        Constants.MoreOptionRequestCode
+                    )
                 }
             } else {
                 //Recipe
@@ -162,7 +165,10 @@ class VideoCarouselAdapter(
                     } else {
                         intent.putExtra("recipeId", recipeModel.id)
                     }
-                    mContext.startActivity(intent)
+                    (mContext as BaseActivity).startActivityForResult(
+                        intent,
+                        Constants.MoreOptionRequestCode
+                    )
                 }
             }
         }

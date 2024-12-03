@@ -744,7 +744,7 @@ class CraftFragment : Fragment() {
             // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
             item.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
-                    ?.getAllRequired(recipeTempModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                    ?.getAllRequired(item.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
         }
 
         if (recipeModels.isNotEmpty()) {
@@ -757,7 +757,7 @@ class CraftFragment : Fragment() {
             AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
                 readyToPourRv,
                 requireContext(),
-                Config.getRecipes(requireContext(), recipeModels),
+                recipeModels,
                 readyToPourRv.layoutManager as LinearLayoutManager
             )
         } else {

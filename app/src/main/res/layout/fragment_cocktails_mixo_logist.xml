@@ -13,4 +13,19 @@
         android:layout_marginEnd="20dp"
         android:nestedScrollingEnabled="true"
         android:overScrollMode="never" />
+
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:text="We’re currently unable to display the content you are looking for at the moment. Please try again shortly."
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:visibility="gone" />
 </RelativeLayout>

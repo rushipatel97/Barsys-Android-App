@@ -64,7 +64,7 @@ class ExploreFragment : Fragment() {
     private lateinit var videoViewPager: ViewPager2
     private lateinit var titleTextView: TextView
     private lateinit var dotsIndicatorLayout: LinearLayout
-    private lateinit var optionlayoutOne: RelativeLayout
+//    private lateinit var optionlayoutOne: RelativeLayout
     private lateinit var optionLayoutTwo: RelativeLayout
     private lateinit var optionLayoutThree: RelativeLayout
     private lateinit var optionLayoutFour: RelativeLayout
@@ -80,7 +80,7 @@ class ExploreFragment : Fragment() {
     private lateinit var recyclerViewSix: RecyclerView
     private lateinit var recyclerViewSeven: RecyclerView
     private lateinit var recyclerViewEight: RecyclerView
-    private lateinit var layout1: View
+//    private lateinit var layout1: View
     private lateinit var layout2: View
     private lateinit var layout3: View
     private lateinit var layout4: View
@@ -133,7 +133,7 @@ class ExploreFragment : Fragment() {
         setVideoViewPager()
         setBars()
         setupIndicator()
-        setBlogPostLayout()
+//        setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()
         setBarsysMixologist()
@@ -150,7 +150,7 @@ class ExploreFragment : Fragment() {
         soundImg = view.findViewById(R.id.sound_img)
         headerLayout = view.findViewById(R.id.headerLayout)
         val barsysImg: ImageView = view.findViewById(R.id.barsysImg)
-        layout1 = view.findViewById(R.id.layout1) // BlogPost
+//        layout1 = view.findViewById(R.id.layout1) // BlogPost
         layout2 = view.findViewById(R.id.layout2) // Crowd Favorites
         layout3 = view.findViewById(R.id.layout3) // MixLists
         layout4 = view.findViewById(R.id.layout4) // Mixologist
@@ -161,7 +161,7 @@ class ExploreFragment : Fragment() {
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
-        optionlayoutOne = layout1.findViewById(R.id.optionlayout)
+//        optionlayoutOne = layout1.findViewById(R.id.optionlayout)
         optionLayoutTwo = layout2.findViewById(R.id.optionlayout)
         optionLayoutThree = layout3.findViewById(R.id.optionlayout)
         optionLayoutFour = layout4.findViewById(R.id.optionlayout)
@@ -169,7 +169,7 @@ class ExploreFragment : Fragment() {
         optionLayoutSix = layout6.findViewById(R.id.optionlayout)
         optionLayoutSeven = layout7.findViewById(R.id.optionlayout)
         optionLayoutEight = layout8.findViewById(R.id.optionlayout)
-        layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
+//        layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
         layoutTitleTextEight = layout8.findViewById(R.id.layoutTitleText)
@@ -181,8 +181,8 @@ class ExploreFragment : Fragment() {
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         layoutTitleTextSeven = layout7.findViewById(R.id.layoutTitleText)
-        recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
-        seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
+//        recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
+//        seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
         seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
@@ -348,7 +348,7 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
-        productsList.add(
+        /*productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_4,
                 "Blogs",
@@ -365,7 +365,7 @@ class ExploreFragment : Fragment() {
                 false,
                 "3"
             )
-        )
+        )*/
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -401,7 +401,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBars() {
-        layoutTitleTextEight.text = "Bars"
+        layoutTitleTextEight.text = context?.getString(R.string.barsAndBrands)
         val mixologistModels: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
             .barsDao()!!.all
 
@@ -546,7 +546,8 @@ class ExploreFragment : Fragment() {
             val layoutParams = LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
             )
-            layoutParams.setMargins(15, 0, 10, 0)
+//            layoutParams.setMargins(15, 0, 10, 0)
+            layoutParams.setMargins(10, 0, 5, 0)
             indicator.layoutParams = layoutParams
             indicator.setImageResource(R.drawable.inactive_indicator) // Inactive indicator image
             dotsIndicatorLayout.addView(indicator)

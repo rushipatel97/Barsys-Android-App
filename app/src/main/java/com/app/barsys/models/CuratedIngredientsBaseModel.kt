@@ -46,8 +46,15 @@ class CuratedIngredientsBaseModel : Parcelable {
     @ColumnInfo(name = "updated")
     var updated: String? = null
 
+    @ColumnInfo(name = "brand")
+    var brand: String? = null
+
+    @ColumnInfo(name = "brandIcon")
+    var brandIcon: String? = null
+
     @Ignore
     var inMyBar = false
+
     fun decodeJson(jsonObject: JsonObject?) {
         id = Config.getJsonInt(jsonObject, "id")
         fkRecipeDisp = Config.getJsonInt(jsonObject, "fkRecipeDisp")
@@ -61,6 +68,8 @@ class CuratedIngredientsBaseModel : Parcelable {
         name = Config.getJsonString(jsonObject, "name")
         created = Config.getJsonString(jsonObject, "created")
         updated = Config.getJsonString(jsonObject, "updated")
+        brand = Config.getJsonString(jsonObject, "brand")
+        brandIcon = Config.getJsonString(jsonObject, "brandIcon")
     }
 
     override fun describeContents(): Int {
@@ -79,6 +88,8 @@ class CuratedIngredientsBaseModel : Parcelable {
         dest.writeString(name)
         dest.writeString(created)
         dest.writeString(updated)
+        dest.writeString(brand)
+        dest.writeString(brandIcon)
     }
 
     constructor()
@@ -94,6 +105,8 @@ class CuratedIngredientsBaseModel : Parcelable {
         name = `in`.readString()
         created = `in`.readString()
         updated = `in`.readString()
+        brand = `in`.readString()
+        brandIcon = `in`.readString()
     }
 
     companion object CREATOR : Parcelable.Creator<CuratedIngredientsBaseModel> {

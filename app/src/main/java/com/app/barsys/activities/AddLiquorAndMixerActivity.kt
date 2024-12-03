@@ -11,6 +11,8 @@ import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.RelativeLayout
+import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -40,8 +42,10 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
     private lateinit var searchIcon: ImageView
+    private lateinit var noDataFoundTv: TextView
     private lateinit var searchEditText: EditText
     private lateinit var itemRecyclerview: RecyclerView
+    private lateinit var searchLayout: RelativeLayout
     private lateinit var mainBGLayout: View
     private var asyncTask: getAllIngredients? = null
 
@@ -68,7 +72,9 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
         private val itemRecyclerview: RecyclerView,
         private val isLiquorSelect: Boolean,
         private val isGarnishSelect: Int,
-        private val isIceSelect: Int
+        private val isIceSelect: Int,
+        private val noDataFound: TextView,
+        private val searchLayout: RelativeLayout
     ) :
         AsyncTask<Void, Void, ArrayList<LiquorAndMixerItemModel>>() {
 
@@ -410,6 +416,14 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 }*/
             }
             if (isFromMyBar) {
+                if (filterItemList.isNullOrEmpty()) {
+                    noDataFound.visibility = View.VISIBLE
+                    searchLayout.visibility = View.GONE
+                    noDataFound.setText("We’re currently unable to display the content you are looking for at the moment. Please try again shortly.")
+                } else {
+                    noDataFound.visibility = View.GONE
+                    searchLayout.visibility = View.VISIBLE
+                }
                 val readyAdapter =
                     AddLiquorMixerInventoryAdapter(filterItemList, context, isLiquorSelect)
                 val layoutManager =
@@ -479,7 +493,9 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             itemRecyclerview,
             isLiquorSelect,
             isGarnishSelect,
-            isIceSelect
+            isIceSelect,
+            noDataFoundTv,
+            searchLayout
         )
         asyncTask?.execute()
     }
@@ -490,6 +506,8 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
         itemRecyclerview = findViewById(R.id.item_recyclerview)
         searchIcon = findViewById(R.id.searchIcon)
         moreIv = findViewById(R.id.moreIv)
+        searchLayout = findViewById(R.id.searchLayout)
+        noDataFoundTv = findViewById(R.id.noDataFoundTv)
         mainBGLayout = findViewById(R.id.mainBGLayout)
         isLiquorSelect = intent.getBooleanExtra("isLiquorSelect", true)
         isFromMyBar = intent.getBooleanExtra("isFromMyBar", false)

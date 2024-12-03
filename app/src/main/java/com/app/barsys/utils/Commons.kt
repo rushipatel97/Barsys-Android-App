@@ -75,51 +75,38 @@ class Commons {
             "Barspoon(s)"
         )
 
-//        var cityValue = arrayOf(
-//            "ALABAMA",
-//            "ARKANSAS",
-//            "CONNECTICUT",
-//            "DELAWARE",
-//            "KANSAS",
-//            "KENTUCKY",
-//            "MARYLAND",
-//            "MINNESOTA",
-//            "MISSISSIPPI",
-//            "NEW JERSEY",
-//            "NEW YORK",
-//            "NORTH CAROLINA",
-//            "OKLAHOMA",
-//            "PENNSYLVANIA",
-//            "RHODE ISLAND",
-//            "SOUTH CAROLINA",
-//            "TENNESSE",
-//            "UTAH",
-//            "VIRGINIA",
-//            "WEST VIRGINIA"
-//        )
-
 
         var stateValue = arrayOf(
-            "AL",
-            "AR",
-            "CT",
-            "DE",
-            "KS",
-            "KY",
-            "MD",
-            "MN",
-            "MS",
-            "NJ",
-            "NY",
-            "NC",
-            "OK",
-            "PA",
-            "RI",
-            "SC",
-            "TN",
-            "UT",
-            "VA",
-            "WV"
+            "AL", //alabama
+            "AK", //alaska
+            "AR", //arkansas
+            "CO", //colorado
+            "CT", //connecticut
+            "DE", //delaware
+            "FL", //florida
+            "GA", //georgia
+            "ID", //idaho
+            "KS", //kansas
+            "KY", //kentucky
+            "MD", //maryland
+            "MN", //minnesota
+            "MS", //mississippi
+            "MT", //montana
+            "NH", //new hampshire
+            "NJ", //new jersey
+            "NY", //new york
+            "NC", //north carolina
+            "OH", //ohio
+            "OK", //oklahoma
+            "OR", //oregon
+            "PA", //pennsylvania
+            "RI", //rhode island
+            "SC", //south carolina
+            "TN", //tennessee
+            "TX", //texas
+            "UT", //utah
+            "VT", //vermont
+            "VA", //virginia
         )
     }
 }

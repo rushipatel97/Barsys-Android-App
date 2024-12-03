@@ -264,5 +264,8 @@
     <string name="mybar_ingredients_not_added">There\'s nothing here because you haven\'t\n added any ingredients in \'My Bar\'</string>
     <string name="station_ingredients_not_added">There\'s nothing here because you haven\'t\n added any ingredients in \'Station\'</string>
     <string name="redirectingToMyBar">Redirecting to My Bar</string>
+
+    //explore fragment
+    <string name="barsAndBrands">"Bars and Brands"</string>
     <string name="enter_valid_passcode">Enter valid passcode</string>
 </resources>
