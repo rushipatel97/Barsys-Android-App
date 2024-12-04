@@ -61,7 +61,7 @@ class MyDrinkDetailsAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.exploreRecipeDetailsIv)
         holder.titleTv.text = allMixList.name
-        holder.subTitleTv.text = allMixList.description
+        holder.subTitleTv.text = allMixList.recipesIngredients
 
         Config.setLikeDislike(allMixList.likedByYou, holder.heartTv)
 

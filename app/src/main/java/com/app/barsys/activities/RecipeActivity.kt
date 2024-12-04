@@ -799,6 +799,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         buyProductTv.setOnClickListener {
             dialog.dismiss()
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             val intent = Intent(
                 this,
                 TermsConditionsScreen::class.java

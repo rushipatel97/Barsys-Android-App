@@ -21,6 +21,7 @@ import androidx.appcompat.app.AlertDialog
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.GarnishTable
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -458,6 +459,11 @@ class Config {
                 val arrayList2: List<UserCuratedMixersBaseModel> = AppDatabase.getDatabase(
                     context
                 )!!.userCuratedMixerBaseDao().getAll(recipeModels[i].id)
+
+                val userCuratedIngredientsGarnishModels =
+                    AppDatabase.getDatabase(context)?.userCuratedIngredientsGarnishDao()
+                        ?.getAllById(recipeModels[i].id)
+
                 for (j in arrayList.indices) {
                     recipeModels[i].userCuratedIngredientsBaseModels.add(arrayList[j])
                     stringBuilder.append(recipeModels[i].userCuratedIngredientsBaseModels.get(j).name)
@@ -468,10 +474,31 @@ class Config {
                     stringBuilder.append(recipeModels[i].userCuratedMixersBaseModels.get(j).name)
                         .append(", ")
                 }
+
+                if (!userCuratedIngredientsGarnishModels.isNullOrEmpty()) {
+                    for (mixer in userCuratedIngredientsGarnishModels) {
+                        if (mixer.requiredExtra == 1) {
+                            stringBuilder.append(
+                                AppDatabase.getDatabase(context)?.garnishDao()
+                                    ?.getNameById(mixer.fkIngredientGarnish)
+                            )
+                                .append(", ")
+                        }
+
+                    }
+                }
+
+
                 var s = stringBuilder.toString().trim { it <= ' ' }
                 if (s.endsWith(",")) {
                     s = s.substring(0, s.length - 1)
                 }
+                s = s.split(",").joinToString(", ") { word ->
+                    word.trim().lowercase().replaceFirstChar {
+                        if (it.isLowerCase()) it.titlecase() else it.toString()
+                    }
+                }
+
                 recipeModels[i].recipesIngredients = s
             }
             return recipeModels

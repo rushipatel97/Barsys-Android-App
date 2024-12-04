@@ -51,8 +51,8 @@
                 android:layout_height="51dp"
                 android:layout_alignParentBottom="true"
                 android:scaleType="fitXY"
-                android:visibility="gone"
                 android:src="@drawable/explore_recipe_bottom_filter"
+                android:visibility="gone"
                 app:riv_corner_radius_bottom_left="16dp"
                 app:riv_corner_radius_bottom_right="16dp" />
 
@@ -87,9 +87,11 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:ellipsize="end"
                         android:fontFamily="@font/sf_pro_display_regular"
-                        android:letterSpacing="0.03"
+                        android:letterSpacing="0.01"
                         android:lineSpacingExtra="0dp"
+                        android:maxLines="2"
                         android:text="Explore what our community is making"
                         android:textColor="@color/white"
                         android:textSize="10dp" />
