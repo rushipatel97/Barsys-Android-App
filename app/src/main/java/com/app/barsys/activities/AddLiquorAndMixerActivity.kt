@@ -418,11 +418,9 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             if (isFromMyBar) {
                 if (filterItemList.isNullOrEmpty()) {
                     noDataFound.visibility = View.VISIBLE
-                    searchLayout.visibility = View.GONE
                     noDataFound.setText("We’re currently unable to display the content you are looking for at the moment. Please try again shortly.")
                 } else {
                     noDataFound.visibility = View.GONE
-                    searchLayout.visibility = View.VISIBLE
                 }
                 val readyAdapter =
                     AddLiquorMixerInventoryAdapter(filterItemList, context, isLiquorSelect)
