@@ -44,6 +44,16 @@ class Commons {
             return matcher.matches()
         }
 
+        fun isHostModeEnable(): Boolean {
+            val hostModePassCode = Config.getPrefString(Constants.hostModePassCode)
+            if (hostModePassCode!!.isEmpty()) {
+                return false
+            } else {
+                return true
+            }
+        }
+
+
         fun checkPhoneDigits(input: String?): Boolean {
             return input!!.length == 10
         }

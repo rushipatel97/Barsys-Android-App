@@ -83,15 +83,18 @@ import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.models.VersionModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonString
 import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.GarnishApiCall
@@ -113,10 +116,36 @@ import com.app.barsys.utils.Constants.UserInventoryBaseGetApiCallL
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.bars
+import com.app.barsys.utils.Constants.barsVersion
+import com.app.barsys.utils.Constants.blogs
+import com.app.barsys.utils.Constants.blogsVersion
 import com.app.barsys.utils.Constants.convertIfAlphabetical
+import com.app.barsys.utils.Constants.curatedRecipe
+import com.app.barsys.utils.Constants.curatedRecipeVersion
 import com.app.barsys.utils.Constants.deviceName360
+import com.app.barsys.utils.Constants.garnish
+import com.app.barsys.utils.Constants.garnishVersion
 import com.app.barsys.utils.Constants.getBarsData
+import com.app.barsys.utils.Constants.glass
+import com.app.barsys.utils.Constants.glassVersion
+import com.app.barsys.utils.Constants.ice
+import com.app.barsys.utils.Constants.iceVersion
+import com.app.barsys.utils.Constants.ingredientBase
+import com.app.barsys.utils.Constants.ingredientBaseVersion
+import com.app.barsys.utils.Constants.ingredientBrand
+import com.app.barsys.utils.Constants.ingredientBrandVersion
+import com.app.barsys.utils.Constants.ingredientMixerVersion
+import com.app.barsys.utils.Constants.ingredientsMixer
+import com.app.barsys.utils.Constants.mixlistVersion
+import com.app.barsys.utils.Constants.mixologist
+import com.app.barsys.utils.Constants.mixologistVersion
 import com.app.barsys.utils.Constants.openFlutterCode
+import com.app.barsys.utils.Constants.parentIngredient
+import com.app.barsys.utils.Constants.parentIngredientVersion
+import com.app.barsys.utils.Constants.playlist
+import com.app.barsys.utils.Constants.videos
+import com.app.barsys.utils.Constants.videosVersion
 import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
@@ -211,19 +240,29 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
-                setTab(3)
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                } else {
+                    setTab(3)
+                }
+
                 getFirebaseResult()
                 setDeepLinks()
             }
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
                 setViewPager()
-                setTab(3)
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                } else {
+                    setTab(3)
+                }
+
                 getFirebaseResult()
                 setDeepLinks()
             } else {
                 isFromOpen = true
-                versionCount = 19
+                versionCount = 21
                 if (!isDestroyed) {
                     //fileProgressDialog = Config.customProgressBar(this)
                     progressLayout.visibility = View.VISIBLE
@@ -251,6 +290,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getUserFavourite(this, GetUserFavoritesApiCall)
                 getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
                 getBuParentIngredients(this, Constants.GetBuParentIngredients)
+                getVersion(this, Constants.FirstVersionApiCall)
                 setTab(3)
                 getFirebaseResult()
             }
@@ -1244,6 +1284,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun setTab(whichTab: Int) {
+        if (whichTab != 1 && Commons.isHostModeEnable()) {
+            Config.openExitHostModeConfirmationDialog(this)
+            return
+        }
+
         imageView1.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.home_img, null
@@ -1393,11 +1438,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
-                viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                } else {
+                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                    setTab(3)
+                }
 
-                // Set the tab and update text
-                setTab(3)
                 tabTextView4.text = "Station"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
@@ -1421,11 +1471,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
-                viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()
+                if (Commons.isHostModeEnable()) {
+                    setTab(1)
+                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                } else {
+                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                    viewPagerFragmentAdapter.notifyDataSetChanged()
+                    setTab(3)
+                }
 
-
-                setTab(3)
                 tabTextView4.text = "My Bar"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
@@ -1730,8 +1785,77 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_station_delete_successfully))
             upDateCreateScreenForStation()
+        } else if (tag.equals(Constants.FirstVersionApiCall, ignoreCase = true)) {
+            val versionList = VersionModel().getVersionList(jsonElement!!)
+
+            if (!versionList.isNullOrEmpty()) {
+                firstVersionInsert(versionList)
+            }
+
+            incrementApiCall()
+
         }
     }
+
+
+    private fun firstVersionInsert(versionModels: ArrayList<VersionModel>) {
+        for (versionModel in versionModels) {
+            when {
+                versionModel.settingKey.equals(ingredientBase, ignoreCase = true) -> {
+                    setPrefString(ingredientBaseVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(ingredientBrand, ignoreCase = true) -> {
+                    setPrefString(ingredientBrandVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(garnish, ignoreCase = true) -> {
+                    setPrefString(garnishVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(glass, ignoreCase = true) -> {
+                    setPrefString(glassVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(curatedRecipe, ignoreCase = true) -> {
+                    setPrefString(curatedRecipeVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(ingredientsMixer, ignoreCase = true) -> {
+                    setPrefString(ingredientMixerVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(playlist, ignoreCase = true) -> {
+                    setPrefString(mixlistVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(bars, ignoreCase = true) -> {
+                    setPrefString(barsVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(mixologist, ignoreCase = true) -> {
+                    setPrefString(mixologistVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(blogs, ignoreCase = true) -> {
+                    setPrefString(blogsVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(ice, ignoreCase = true) -> {
+                    setPrefString(iceVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(parentIngredient, ignoreCase = true) -> {
+                    setPrefString(parentIngredientVersion, versionModel.settingVersion)
+                }
+
+                versionModel.settingKey.equals(videos, ignoreCase = true) -> {
+                    setPrefString(videosVersion, versionModel.settingVersion)
+                }
+            }
+        }
+    }
+
 
     private fun incrementApiCall() {
         apiCount += 1
@@ -2094,6 +2218,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         Log.e("requestCode", ": " + requestCode)
     }
+
+    fun checkCraftScreenLockButton() {
+        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+        if (currentFragment is CraftFragment) {
+            currentFragment.checkLockIcon()
+        }
+    }
+
 
     private fun checkFromRecipeDetails(data: Intent) {
 

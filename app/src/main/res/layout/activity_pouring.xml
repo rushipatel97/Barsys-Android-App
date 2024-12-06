@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/pouring_screen_bg"
-    android:layout_marginTop="-15dp">
+    android:layout_marginTop="-15dp"
+    android:background="@drawable/pouring_screen_bg">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -23,6 +23,15 @@
                 android:layout_width="match_parent"
                 android:layout_height="55dp"
                 android:layout_marginTop="50dp">
+
+                <ImageView
+                    android:id="@+id/lockIv"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/lock_ic"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:id="@+id/close_img"
@@ -136,7 +145,7 @@
                 android:layout_marginBottom="80dp"
                 android:orientation="horizontal"
                 android:visibility="gone"
-                android:weightSum="4"/>
+                android:weightSum="4" />
         </RelativeLayout>
     </ScrollView>
 

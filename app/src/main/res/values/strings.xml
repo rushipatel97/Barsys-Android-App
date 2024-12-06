@@ -267,4 +267,5 @@
 
     //explore fragment
     <string name="barsAndBrands">"Bars and Brands"</string>
+    <string name="enter_valid_passcode">Enter valid passcode</string>
 </resources>

@@ -78,7 +78,23 @@
                 android:lineSpacingExtra="0sp"
                 android:text="Ready to Pour"
                 android:textColor="@color/box_text_color"
-                android:textSize="20sp" />
+                android:textSize="20sp"
+                android:visibility="gone" />
+
+            <RelativeLayout
+                android:id="@+id/lockLayout"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_centerHorizontal="true"
+                android:background="@drawable/capsule_shape_black_fill_round_corner_12"
+                android:gravity="center">
+
+                <ImageView
+                    android:id="@+id/lockIv"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@drawable/unlock_ic" />
+            </RelativeLayout>
         </RelativeLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -111,8 +127,8 @@
             android:layout_marginStart="40dp"
             android:layout_marginEnd="40dp"
             android:layout_marginBottom="24dp"
-            android:gravity="center"
             android:fontFamily="@font/sf_pro_display_semibold"
+            android:gravity="center"
             android:letterSpacing="-0.01"
             android:text="@string/mybar_ingredients_not_added"
             android:textColor="@color/text_color_dark_grey3"
@@ -127,32 +143,32 @@
 
     </LinearLayout>
 
-<!--    <LinearLayout-->
-<!--        android:id="@+id/placeHolderLayout"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_centerInParent="true"-->
-<!--        android:gravity="center"-->
-<!--        android:orientation="vertical"-->
-<!--        android:visibility="gone">-->
+    <!--    <LinearLayout-->
+    <!--        android:id="@+id/placeHolderLayout"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_centerInParent="true"-->
+    <!--        android:gravity="center"-->
+    <!--        android:orientation="vertical"-->
+    <!--        android:visibility="gone">-->
 
-<!--        <ImageView-->
-<!--            android:layout_width="177dp"-->
-<!--            android:layout_height="155dp"-->
-<!--            android:contentDescription="@string/app_name"-->
-<!--            android:src="@drawable/craft_placeholder_img" />-->
+    <!--        <ImageView-->
+    <!--            android:layout_width="177dp"-->
+    <!--            android:layout_height="155dp"-->
+    <!--            android:contentDescription="@string/app_name"-->
+    <!--            android:src="@drawable/craft_placeholder_img" />-->
 
-<!--        <TextView-->
-<!--            android:id="@+id/placeHolderTextView"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginStart="25dp"-->
-<!--            android:layout_marginTop="40dp"-->
-<!--            android:layout_marginEnd="25dp"-->
-<!--            android:gravity="center"-->
-<!--            android:letterSpacing="-0.01"-->
-<!--            android:text="Please add Liquor &amp; Mixer on My Bar to get recommendations"-->
-<!--            android:textColor="@color/text_color_dark_grey3"-->
-<!--            android:textSize="14dp" />-->
-<!--    </LinearLayout>-->
+    <!--        <TextView-->
+    <!--            android:id="@+id/placeHolderTextView"-->
+    <!--            android:layout_width="wrap_content"-->
+    <!--            android:layout_height="wrap_content"-->
+    <!--            android:layout_marginStart="25dp"-->
+    <!--            android:layout_marginTop="40dp"-->
+    <!--            android:layout_marginEnd="25dp"-->
+    <!--            android:gravity="center"-->
+    <!--            android:letterSpacing="-0.01"-->
+    <!--            android:text="Please add Liquor &amp; Mixer on My Bar to get recommendations"-->
+    <!--            android:textColor="@color/text_color_dark_grey3"-->
+    <!--            android:textSize="14dp" />-->
+    <!--    </LinearLayout>-->
 </RelativeLayout>

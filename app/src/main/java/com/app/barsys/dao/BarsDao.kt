@@ -27,7 +27,7 @@ interface BarsDao {
     @Insert
     fun insertAll(ingredients: ArrayList<BarsModel>)
 
-    @Query("DELETE FROM mixologists")
+    @Query("DELETE FROM bars")
     fun deleteAll()
 
     @Delete

@@ -234,7 +234,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
 
         } else {
             myLiquorSelectRv.visibility = View.GONE
-            myLiquorTextTv.text = "My Liquor"
+            myLiquorTextTv.text = "Add Liquor"
             liquorCountTv.text = "(0)"
         }
 
@@ -260,7 +260,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 myMixerSelectRv.layoutManager as LinearLayoutManager
             )*/
         } else {
-            myMixerTextTv.text = "My Mixer"
+            myMixerTextTv.text = "Add Mixer"
             mixerCountTv.text = "(0)"
             myMixerSelectRv.visibility = View.GONE
         }

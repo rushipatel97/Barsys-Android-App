@@ -308,6 +308,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
 
         btnBuyWithInstacart.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
             showZipDialog(0)
         }
 
@@ -320,6 +324,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
         customizeImageView.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 checkParentChildLogic()
             } else {
@@ -422,15 +431,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                             for (liquor in filteredIngredients) {
                                 allIds.add(liquor.fkIngredientBase)
                             }
-                           /* for (liquor in filteredIngredients) {
-                                isItemAvailable = Constants.isStationInIngredientsList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    liquor
-                                )
-                                if (!isItemAvailable) {
-                                    break
-                                }
-                            }*/
+                            /* for (liquor in filteredIngredients) {
+                                 isItemAvailable = Constants.isStationInIngredientsList(
+                                     stationModelList as ArrayList<StationModel>,
+                                     liquor
+                                 )
+                                 if (!isItemAvailable) {
+                                     break
+                                 }
+                             }*/
                         }
                         mixerallIds.clear()
 
@@ -618,10 +627,19 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             drinkByTextView.visibility = View.GONE
         }
         moreImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             val customDialog = MoreOptionCustomDialog(this, moreImg)
             customDialog.show()
         }
         addMixListImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
             val count = AppDatabase.getDatabase(this)!!.userPlaylistDao().count
             if (count > 0) {
                 val intent = Intent(this, AllMixListActivity::class.java)
@@ -781,6 +799,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         buyProductTv.setOnClickListener {
             dialog.dismiss()
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(this)
+                return@setOnClickListener
+            }
+
             val intent = Intent(
                 this,
                 TermsConditionsScreen::class.java
@@ -1554,7 +1577,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             if (jsonObject!!.has("state")) {
                 zipDialog.dismiss()
 //            val country: String = Config.getJsonString(jsonObject, "country")
-            val state: String = Config.getJsonString(jsonObject, "state")
+                val state: String = Config.getJsonString(jsonObject, "state")
 //                val city: String = Config.getJsonString(jsonObject, "city")
                 if (Commons.stateValue.contains(state)) {
                     showZipDialog(1)
