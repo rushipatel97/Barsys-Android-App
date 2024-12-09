@@ -801,7 +801,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             userCuratedMixersBaseModels,
             author
         )
-        if (isCustom) {
+        val isFromEdit = intent.getBooleanExtra("isFromEdit", false)
+        if (isFromEdit) {
             val recipeId = intent.getIntExtra("recipeId", 0)
             postRecipeModel.id = recipeId
             updateUserCustomRecipeApicall(
@@ -1232,7 +1233,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 .insertAll(userRecipeModel.userCuratedIngredientsGarnishModels)
 
             showToast(resources.getString(R.string.str_recipe_updated_successfully))
-            isCustomRecipeAdded=true
+            isCustomRecipeAdded = true
             val isFromEdit = intent.getBooleanExtra("isFromEdit", false)
             if (isFromEdit) {
                 setResult(RESULT_OK)
@@ -1292,7 +1293,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
 
             }
-            isCustomRecipeAdded=true
+            isCustomRecipeAdded = true
             val intent = Intent()
             intent.putExtra("isFromSavedRecipe", true)
             intent.putExtra("tab", 2)

@@ -70,6 +70,12 @@ class MyDrinkDetailsAdapter(
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0
                 likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+
+                val returnIntent = Intent()
+                returnIntent.putExtra("isLike", false)
+                returnIntent.putExtra("id", allMixList.id)
+
+                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
             } else {
                 allMixList.likedByYou = 1
                 likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
