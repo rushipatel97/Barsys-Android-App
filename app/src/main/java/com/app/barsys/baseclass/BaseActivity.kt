@@ -1664,7 +1664,6 @@ open class BaseActivity : AppCompatActivity() {
                                         jObjError.has("msg") -> showMessage(
                                             context, jObjError.getString("msg")
                                         )
-
                                         jObjError.has("message") -> showMessage(
                                             context, jObjError.getString("message")
                                         )

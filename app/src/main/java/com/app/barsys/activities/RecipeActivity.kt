@@ -59,11 +59,13 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.BarsysInstacartCall
 import com.app.barsys.utils.Constants.PostShareApiCall
 import com.app.barsys.utils.Constants.ZipCodeCall
 import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
+import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.FreeMixerDialog
@@ -124,6 +126,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         ConnectionReceiver.bindListener(this)
         recipeId = intent.getIntExtra("recipeId", 0)
         isCustom = intent.getBooleanExtra("isCustom", false)
+
+        Log.d("TAG", "onCreate: $recipeId")
+
         if (isCustom) {
             setCustomRecipeData()
             init()
@@ -277,7 +282,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                         BarsysInstacartModelForRecipe(
                             servings.toInt(),
                             this.getString(R.string.goBack),
-                            recipeId
+                            recipeId,
+                            isCustom
                         ),
                         BarsysInstacartCall
                     )
@@ -306,6 +312,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
+
+        val userPN = getPrefString(phoneNumber)
+        val userCC = userPN!!.substring(0, userPN.length-10)
+        if (userCC != "+1") {
+            btnBuyWithInstacart.visibility = View.GONE
+        }
 
         btnBuyWithInstacart.setOnClickListener {
             if (Commons.isHostModeEnable()) {
@@ -1588,7 +1600,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                         BarsysInstacartModelForRecipe(
                             servings.toInt(),
                             this.getString(R.string.goBack),
-                            recipeId
+                            recipeId,
+                            isCustom
                         ),
                         BarsysInstacartCall
                     )

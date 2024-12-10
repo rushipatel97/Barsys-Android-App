@@ -1,10 +1,7 @@
 package com.app.barsys.activities
 
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.text.Editable
@@ -31,8 +28,6 @@ import com.app.barsys.utils.MySMSBroadcastReceiver
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.gson.Gson
 import com.google.gson.JsonElement
-import com.google.android.gms.common.api.CommonStatusCodes
-import com.google.android.gms.common.api.Status
 import java.util.regex.Pattern
 
 class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
@@ -382,7 +377,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
 
         if (dateOfBirth == 0L) {
             val phoneNumber = intent.getStringExtra("phoneNumber")
-            val intent = Intent(this, DOBActivity::class.java)
+            val intent = Intent(this, HomeActivity::class.java)
             intent.putExtra("isFromLogin", false)
             intent.putExtra("phoneNumber", phoneNumber)
             startActivity(intent)
