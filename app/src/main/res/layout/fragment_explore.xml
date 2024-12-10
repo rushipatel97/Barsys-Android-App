@@ -135,14 +135,6 @@
                     android:layout_marginTop="25dp" />
 
                 <include
-                    android:id="@+id/layout9"
-                    layout="@layout/activity_sub_view_one"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/layout2"
-                    android:layout_marginTop="25dp" />
-
-                <include
                     android:id="@+id/layout3"
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
@@ -155,7 +147,7 @@
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/layout9"
+                    android:layout_below="@+id/layout3"
                     android:layout_marginTop="25dp" />
 
                 <include
