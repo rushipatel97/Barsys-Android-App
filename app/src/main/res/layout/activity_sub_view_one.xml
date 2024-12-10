@@ -34,7 +34,7 @@
                 android:id="@+id/seeAllText"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:layout_marginEnd="12dp"
+                android:layout_marginEnd="8dp"
                 android:layout_toStartOf="@id/rightArrowImageView"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"

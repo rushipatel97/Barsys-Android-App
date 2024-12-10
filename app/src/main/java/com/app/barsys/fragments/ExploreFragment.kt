@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,14 +25,12 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.BarsAndMixologistsListActivity
-import com.app.barsys.activities.BarsListActivity
+import com.app.barsys.activities.BarsBrandsMixologistActivity
 import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
-import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoOptionListActivity
 import com.app.barsys.activities.MyFavoritesActivity
-import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BarsBrandsMixologistsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
@@ -56,13 +53,11 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 
 class ExploreFragment : Fragment() {
-
     private lateinit var videoViewPager: ViewPager2
     private lateinit var titleTextView: TextView
     private lateinit var dotsIndicatorLayout: LinearLayout
@@ -131,14 +126,13 @@ class ExploreFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
-
         setVideoViewPager()
-        setBars()
+        setBarsBrandsMixologists()
         setupIndicator()
-//        setBlogPostLayout()
+        setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()
-        setBarsysMixologist()
+//        setBarsysMixologist()
         setBrandRecipe()
         setMedyoData()
         playAndPauseVideoByScroll()
@@ -157,7 +151,7 @@ class ExploreFragment : Fragment() {
         layout3 = view.findViewById(R.id.layout3) // MixLists
         layout4 = view.findViewById(R.id.layout4) // Mixologist
         layout5 = view.findViewById(R.id.layout5) // Products
-        layout6 = view.findViewById(R.id.layout6) // Bars
+        layout6 = view.findViewById(R.id.layout6) // Bars Brands and Mixologists
         layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
         layout8 = view.findViewById(R.id.layout8) // Bars
         likeImg = view.findViewById(R.id.like_img)
@@ -231,7 +225,6 @@ class ExploreFragment : Fragment() {
         isPlayingVideo1 = true
         headerLayout.bringToFront()
     }
-
 
     fun setBluetoothIcon() {
         if (mBindedService != null && mBindedService!!.btConnect) {
@@ -350,7 +343,7 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
-        /*productsList.add(
+        productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_4,
                 "Blogs",
@@ -367,7 +360,7 @@ class ExploreFragment : Fragment() {
                 false,
                 "3"
             )
-        )*/
+        )
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -402,8 +395,8 @@ class ExploreFragment : Fragment() {
         }
     }
 
-    private fun setBars() {
-        layoutTitleTextEight.text = context?.getString(R.string.barsAndBrands)
+    private fun setBarsBrandsMixologists() {
+        layoutTitleTextEight.text = context?.getString(R.string.barsBrandsAndMixologists)
         val barsList: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
             .barsDao()!!.all
         val mixologistList: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
@@ -421,9 +414,10 @@ class ExploreFragment : Fragment() {
                 "",
                 "",
                 "",
-                "", -1,
-                -1,
                 "",
+                -1,
+                -1,
+                item.slug!!,
                 item.description!!,
                 item.imageUrl!!,
                 item.location!!,
@@ -455,7 +449,6 @@ class ExploreFragment : Fragment() {
         }
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-
         val readyAdapter = BarsBrandsMixologistsAdapter(barsBrandsMixologistList, requireContext(), true)
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
@@ -464,13 +457,13 @@ class ExploreFragment : Fragment() {
         recyclerViewEight.onFlingListener = null
 
         seeAllLayoutBars.setOnClickListener {
-            val intent = Intent(context, BarsListActivity::class.java)
+            val intent = Intent(context, BarsBrandsMixologistActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 
     private fun setExploreRecipes() {
-        layoutTitleTextThree.text = "Mixlists"
+        layoutTitleTextThree.text = context?.getString(R.string.mixlists)
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
                 .playlistDao()!!.allLimit5

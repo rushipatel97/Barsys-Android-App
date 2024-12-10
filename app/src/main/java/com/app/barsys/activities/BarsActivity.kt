@@ -6,6 +6,7 @@ import android.animation.PropertyValuesHolder
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -80,6 +81,8 @@ class BarsActivity : BaseActivity(), ResponseInterface {
         updateButtonBackgrounds(0, buttons)
 
         mixologist = intent.getParcelableExtra("bars")
+
+        Log.d("TAG", "init: ${mixologist?.slug}")
 
         if (mixologist == null) {
             finish()
