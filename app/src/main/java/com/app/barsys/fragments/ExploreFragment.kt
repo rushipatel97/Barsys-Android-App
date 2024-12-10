@@ -69,6 +69,7 @@ class ExploreFragment : Fragment() {
     private lateinit var optionLayoutSix: RelativeLayout
     private lateinit var optionLayoutSeven: RelativeLayout
     private lateinit var optionLayoutEight: RelativeLayout
+    private lateinit var optionLayoutNine: RelativeLayout
     private lateinit var recyclerViewOne: RecyclerView
     private lateinit var recyclerViewTwo: RecyclerView
     private lateinit var recyclerViewThree: RecyclerView
@@ -77,6 +78,7 @@ class ExploreFragment : Fragment() {
     private lateinit var recyclerViewSix: RecyclerView
     private lateinit var recyclerViewSeven: RecyclerView
     private lateinit var recyclerViewEight: RecyclerView
+    private lateinit var recyclerViewNine: RecyclerView
     private lateinit var layout1: View
     private lateinit var layout2: View
     private lateinit var layout3: View
@@ -90,6 +92,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var layoutTitleTextEight: TextView
+    private lateinit var layoutTitleTextNine: TextView
     private lateinit var seeAllLayout: RelativeLayout
     private lateinit var headerLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
@@ -97,6 +100,7 @@ class ExploreFragment : Fragment() {
     private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
     private lateinit var seeAllLayoutMedyo: RelativeLayout
+    private lateinit var seeAllLayoutCocktailsStarterKit: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
     private lateinit var layoutTitleTextSix: TextView
@@ -167,18 +171,22 @@ class ExploreFragment : Fragment() {
         optionLayoutSix = layout6.findViewById(R.id.optionlayout)
         optionLayoutSeven = layout7.findViewById(R.id.optionlayout)
         optionLayoutEight = layout8.findViewById(R.id.optionlayout)
+        optionLayoutNine = layout8.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
         layoutTitleTextEight = layout8.findViewById(R.id.layoutTitleText)
+        layoutTitleTextNine = layout8.findViewById(R.id.layoutTitleText)
         seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
         seeAllLayoutMixologist = layout4.findViewById(R.id.seeAllLayout)
         seeAllLayoutBars = layout8.findViewById(R.id.seeAllLayout)
         seeAllLayoutMedyo = layout7.findViewById(R.id.seeAllLayout)
+        seeAllLayoutCocktailsStarterKit = layout9.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         layoutTitleTextSeven = layout7.findViewById(R.id.layoutTitleText)
+        layoutTitleTextNine = layout9.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
         seeAllLayoutCrowd = layout2.findViewById(R.id.seeAllLayout)
@@ -190,6 +198,7 @@ class ExploreFragment : Fragment() {
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
         recyclerViewSeven = layout7.findViewById(R.id.recyclerViewOne)
         recyclerViewEight = layout8.findViewById(R.id.recyclerViewOne)
+        recyclerViewNine = layout9.findViewById(R.id.recyclerViewOne)
 
         layout6.visibility = View.GONE
         seeAllLayoutProducts.visibility = View.GONE
@@ -460,6 +469,34 @@ class ExploreFragment : Fragment() {
 
         seeAllLayoutBars.setOnClickListener {
             val intent = Intent(context, BarsBrandsMixologistActivity::class.java)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+    }
+
+    private fun setExploreRecipes() {
+        layoutTitleTextThree.text = context?.getString(R.string.mixlists)
+        val playListCategoryModels: List<PlayListsTable> =
+            AppDatabase.getDatabase(requireActivity())!!
+                .playlistDao()!!.allLimit5
+
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+
+        val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
+        val gridLayoutManager = GridLayoutManager(context, 2)
+        gridLayoutManager.orientation = RecyclerView.HORIZONTAL
+        recyclerViewThree.layoutManager = layoutManager
+        recyclerViewThree.adapter = readyAdapter
+        recyclerViewThree.onFlingListener = null
+
+        AnalyticsEvent().setPostCountFromRecyclerGridView(
+            recyclerViewThree, requireContext(), null, playListCategoryModels,
+            recyclerViewThree.layoutManager as LinearLayoutManager
+        )
+
+        seeAllLayout.visibility = View.VISIBLE
+        seeAllLayout.setOnClickListener {
+//            val intent = Intent(context, ExploreRecipeActivity::class.java)
+            val intent = Intent(context, AllMixListActivity::class.java)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
