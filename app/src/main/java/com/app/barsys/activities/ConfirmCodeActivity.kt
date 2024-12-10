@@ -377,7 +377,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
 
         if (dateOfBirth == 0L) {
             val phoneNumber = intent.getStringExtra("phoneNumber")
-            val intent = Intent(this, HomeActivity::class.java)
+            val intent = Intent(this, DOBActivity::class.java)
             intent.putExtra("isFromLogin", false)
             intent.putExtra("phoneNumber", phoneNumber)
             startActivity(intent)
