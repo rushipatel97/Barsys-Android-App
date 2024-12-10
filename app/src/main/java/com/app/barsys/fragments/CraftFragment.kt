@@ -485,6 +485,7 @@ class CraftFragment : Fragment() {
 
         setBluetoothIcon()
         checkLockIcon()
+        //updateLikeOfRecipe()
     }
 
     private fun openOnBoardingDialogsForCraft() {
@@ -835,5 +836,27 @@ class CraftFragment : Fragment() {
             readyToPourCustomRv.adapter!!.notifyDataSetChanged()
         }
 
+    }
+
+    fun updateLikeOfRecipe() {
+        if (!recipeModels.isNullOrEmpty()) {
+            for (recipe in recipeModels) {
+                recipe.likedByYou =
+                    AppDatabase.getDatabase(requireContext())!!.recipeDao()!!.getLikeById(recipe.id)
+            }
+            readyToPourRv.adapter!!.notifyDataSetChanged()
+        }
+        if (!userRecipesModel.isNullOrEmpty()) {
+            for (recipe in userRecipesModel) {
+                recipe.likedByYou =
+                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!.getLikeById(recipe.id)
+            }
+            readyToPourCustomRv.adapter!!.notifyDataSetChanged()
+        }
+
+    }
+
+    fun updateAdapter() {
+        onResume()
     }
 }
