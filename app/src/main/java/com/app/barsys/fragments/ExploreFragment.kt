@@ -85,6 +85,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layout6: View
     private lateinit var layout7: View
     private lateinit var layout8: View
+    private lateinit var layout9: View
     private lateinit var layoutTitleTextOne: TextView
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
@@ -154,6 +155,7 @@ class ExploreFragment : Fragment() {
         layout6 = view.findViewById(R.id.layout6) // Bars Brands and Mixologists
         layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
         layout8 = view.findViewById(R.id.layout8) // Bars
+        layout9 = view.findViewById(R.id.layout9) // Cocktails Starter Kit
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
@@ -179,7 +181,7 @@ class ExploreFragment : Fragment() {
         layoutTitleTextSeven = layout7.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
-        seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
+        seeAllLayoutCrowd = layout2.findViewById(R.id.seeAllLayout)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
