@@ -31,6 +31,9 @@ class PlayListsTable {
     @ColumnInfo(name = "isLikedByYou")
     var likedByYou = 0
 
+    @ColumnInfo(name = "isLikedByYou")
+    var isStarterKit = 0
+
     @Ignore
     var recipes = ArrayList<Int>()
     fun decodeJson(jsonObject: JsonObject?) {
@@ -39,6 +42,7 @@ class PlayListsTable {
         playListImage = getJsonString(jsonObject, "playListImage")
         description = getJsonString(jsonObject, "description")
         likedByYou = getJsonInt(jsonObject, "isLikedByYou")
+        isStarterKit = getJsonInt(jsonObject, "isStarterKit")
         recipes = ArrayList()
         val recipesArr: JsonArray = getJsonArray(jsonObject, "recipes")!!
         if (recipesArr != null) {

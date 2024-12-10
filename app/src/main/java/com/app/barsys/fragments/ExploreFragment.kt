@@ -137,6 +137,7 @@ class ExploreFragment : Fragment() {
         setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()
+        setCocktailsStarterKit()
 //        setBarsysMixologist()
         setBrandRecipe()
         setMedyoData()
@@ -473,14 +474,12 @@ class ExploreFragment : Fragment() {
         }
     }
 
-    private fun setExploreRecipes() {
-        layoutTitleTextThree.text = context?.getString(R.string.mixlists)
+    private fun setCocktailsStarterKit() {
+        layoutTitleTextThree.text = context?.getString(R.string.cocktailsStarterKit)
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
                 .playlistDao()!!.allLimit5
-
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-
         val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
