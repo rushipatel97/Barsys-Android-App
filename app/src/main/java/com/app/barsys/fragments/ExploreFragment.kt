@@ -34,6 +34,7 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoOptionListActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BarsAdapter
+import com.app.barsys.adapter.BarsBrandsMixologistsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ExploreRecipeAdapter
@@ -44,6 +45,7 @@ import com.app.barsys.adapter.VideoCarouselAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.models.BarsBrandsMixologistsModel
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
@@ -402,12 +404,59 @@ class ExploreFragment : Fragment() {
 
     private fun setBars() {
         layoutTitleTextEight.text = context?.getString(R.string.barsAndBrands)
-        val mixologistModels: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
+        val barsList: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
             .barsDao()!!.all
+        val mixologistList: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
+            .mixologistsDao()!!.all
+
+        val barsBrandsMixologistList: ArrayList<BarsBrandsMixologistsModel> = ArrayList()
+
+        for (item in barsList) {
+            val barsBrandsMixologistsModel = BarsBrandsMixologistsModel(
+                item.id,
+                item.name!!,
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "", -1,
+                -1,
+                "",
+                item.description!!,
+                item.imageUrl!!,
+                item.location!!,
+                item.recipeCount
+            )
+            barsBrandsMixologistList.add(barsBrandsMixologistsModel)
+        }
+
+        for (item in mixologistList) {
+            val barsBrandsMixologistsModel = BarsBrandsMixologistsModel(
+                item.id,
+                item.username!!,
+                item.email!!,
+                item.aboutMe!!,
+                item.userCoverImage!!,
+                item.userDisplayImage!!,
+                item.facebook_profile_url!!,
+                item.twitter_profile_url!!,
+                item.instagram_profile_url!!,
+                item.hasHardware,
+                item.usertype,
+                "",
+                "",
+                "",
+                "",
+                -1
+            )
+            barsBrandsMixologistList.add(barsBrandsMixologistsModel)
+        }
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
-        val readyAdapter = BarsAdapter(mixologistModels, requireContext(), true)
+        val readyAdapter = BarsBrandsMixologistsAdapter(barsBrandsMixologistList, requireContext(), true)
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
         recyclerViewEight.layoutManager = layoutManager
