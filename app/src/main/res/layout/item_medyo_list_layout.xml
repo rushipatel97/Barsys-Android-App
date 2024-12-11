@@ -41,7 +41,7 @@
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:text="Weekly Cocktails"
                 android:textColor="@color/white"
-                android:textSize="14dp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/subTitleTv"

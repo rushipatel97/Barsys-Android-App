@@ -32,13 +32,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="10dp">
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp">
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="16dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -48,7 +48,7 @@
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:text="Weekly Cocktails"
                     android:textColor="@color/white"
-                    android:textSize="14dp" />
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/subTitleTv"
