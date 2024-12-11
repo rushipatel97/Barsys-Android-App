@@ -267,7 +267,9 @@
 
     //explore fragment
     <string name="barsBrandsAndMixologists">Bars, Brands and Mixologists</string>
+    <string name="barsBrands">Bars and Brands</string>
     <string name="mixlists">Mixlists</string>
+    <string name="barsysMixlist">Barsys Mixlists</string>
     <string name="cocktailsStarterKit">Cocktails Starter Kit</string>
     <string name="enter_valid_passcode">Enter valid passcode</string>
 </resources>

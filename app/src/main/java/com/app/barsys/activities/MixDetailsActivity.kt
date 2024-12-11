@@ -483,9 +483,6 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
                 }
             }
         }
-
-
         zipDialog.show()
     }
-
 }

@@ -69,6 +69,7 @@ object Constants {
 
     //picker tags
     const val countryPicker = "COUNTRY_PICKER"
+    const val isFromStarterKit = "StarterKit"
 
     //api tags
     const val loginV1 = "loginV1"
