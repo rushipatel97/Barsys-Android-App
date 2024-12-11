@@ -118,6 +118,9 @@ interface RecipeDao {
 
     @Query("SELECT * FROM receipe where id = :id")
     fun getFromId(id: Int): RecipeModel
+
+    @Query("SELECT isLikedByYou FROM receipe where id = :id")
+    fun getLikeById(id: Int): Int
     @Query("SELECT * FROM receipe where name = :name")
     fun getFromName(name: String): RecipeModel
 

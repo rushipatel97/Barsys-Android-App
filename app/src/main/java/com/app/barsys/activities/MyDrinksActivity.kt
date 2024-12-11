@@ -169,6 +169,10 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
             if (id != null && id != 0) {
                 val isLike: Int? = data?.getIntExtra("isLike", 0)
                 filterRecipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
+                val returnIntent = Intent()
+                returnIntent.putExtra("id", id)
+                returnIntent.putExtra("isLike", isLike)
+                setResult(RESULT_OK,returnIntent)
                 myDrinksRv.adapter?.notifyDataSetChanged()
                 return
             }
@@ -179,6 +183,8 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
 
     override fun onDeleteCount(position: Int) {
         if (filterRecipeModels.isNotEmpty()) {
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.delete(filterRecipeModels.get(position).id)
+            Constants.isCustomRecipeAdded = true
             filterRecipeModels.removeAt(position)
             if (filterRecipeModels.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE

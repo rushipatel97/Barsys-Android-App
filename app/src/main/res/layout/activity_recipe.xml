@@ -227,14 +227,14 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/capsule_shape_red_hollow_round_corner"
-                android:fontFamily="@font/sf_pro_display_medium"
+                android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
-                android:letterSpacing="0.03"
+                android:letterSpacing="0.04"
                 android:paddingTop="10dp"
                 android:paddingBottom="12dp"
                 android:text="@string/buyWithInstacart"
                 android:textColor="@color/like_color"
-                android:textSize="11sp" />
+                android:textSize="14sp" />
         </LinearLayout>
     </RelativeLayout>
 

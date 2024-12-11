@@ -67,13 +67,19 @@ class MyDrinkDetailsAdapter(
 
         holder.heartTv.setOnClickListener {
             val likeUnlikeModel: LikeUnlikeModel
+            val returnIntent = Intent()
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0
                 likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+                returnIntent.putExtra("isLike", 0)
             } else {
                 allMixList.likedByYou = 1
                 likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+                returnIntent.putExtra("isLike", 1)
             }
+
+            returnIntent.putExtra("id", allMixList.id)
+            (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
 
             (mContext as BaseActivity).likeUnlike(
                 mContext,
@@ -130,6 +136,10 @@ class MyDrinkDetailsAdapter(
                         )
                         deleteCount.onDeleteCount(position)
                         drinkDetailsList.remove(allMixList)
+                        val returnIntent = Intent()
+                        returnIntent.putExtra("id", -1)
+
+                        (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
                         notifyDataSetChanged()
                     }
                     .setNegativeButton("Cancel") { dialog, id -> dialog.cancel() }

@@ -39,6 +39,7 @@ import kotlin.math.round
 object Constants {
     var isChangeTab = false
     var positionTab = 0
+    var isCustomRecipeAdded = false
 
     //public final static String clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com";
     //const val clientId = "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com"
