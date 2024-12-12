@@ -55,6 +55,9 @@ class CuratedIngredientsBaseModel : Parcelable {
     @Ignore
     var inMyBar = false
 
+    @Ignore
+    var recipeName = ArrayList<String>()
+
     fun decodeJson(jsonObject: JsonObject?) {
         id = Config.getJsonInt(jsonObject, "id")
         fkRecipeDisp = Config.getJsonInt(jsonObject, "fkRecipeDisp")

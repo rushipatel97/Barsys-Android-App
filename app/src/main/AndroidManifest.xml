@@ -75,6 +75,11 @@
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
         <activity
+            android:name=".activities.BarsBrandsMixologistActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
             android:name=".activities.ForgotPasswordActivity"
             android:exported="false"
             android:screenOrientation="portrait"

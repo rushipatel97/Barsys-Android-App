@@ -18,7 +18,7 @@ import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.AnalyticsEvent
 
 
-class BarsysMixlistFragment : Fragment() {
+class BarsysMixlistFragment(val isFromStarterKit: Boolean) : Fragment() {
     lateinit var barsysMixListRv: RecyclerView
     lateinit var noDataFoundTv: TextView
     override fun onCreateView(
@@ -36,9 +36,18 @@ class BarsysMixlistFragment : Fragment() {
     }
 
     private fun setData() {
-        val playListCategoryModels: List<PlayListsTable> =
-            AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all!!
+        if (isFromStarterKit) {
+            val playListCategoryModels: List<PlayListsTable> =
+                AppDatabase.getDatabase(requireActivity())?.playlistDao()?.allStarterKit!!
+            showData(playListCategoryModels)
+        } else {
+            val playListCategoryModels: List<PlayListsTable> =
+                AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all!!
+            showData(playListCategoryModels)
+        }
+    }
 
+    private fun showData(playListCategoryModels: List<PlayListsTable>) {
         if (playListCategoryModels.size > 0) {
             noDataFoundTv.visibility = View.GONE
             /*   val readyAdapter = AllMixListAdapter(playListCategoryModels, requireContext())
@@ -62,8 +71,6 @@ class BarsysMixlistFragment : Fragment() {
         } else {
             noDataFoundTv.visibility = View.VISIBLE
         }
-
-
     }
 
     private fun init(view: View) {

@@ -1644,7 +1644,6 @@ open class BaseActivity : AppCompatActivity() {
                             }
                         }
 
-
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)
                     } else {
@@ -2416,6 +2415,7 @@ open class BaseActivity : AppCompatActivity() {
                     }
 
                     if (isFromLogin && !isFromUserMigrationLogin) {
+                        Log.d("TAG", "parseLoginSignup: Inside Is From Login")
                         setPrefBoolean(codeVerified, false)
                         verifyphonenumber(this, phoneString, "verifyPhoneAcc", authenticationToken)
                         return

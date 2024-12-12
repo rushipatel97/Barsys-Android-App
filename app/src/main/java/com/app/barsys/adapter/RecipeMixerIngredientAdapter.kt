@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -60,5 +61,6 @@ class RecipeMixerIngredientAdapter(private val context: Context,
             Constants.mGetMLFromRoundUp(ingredient.baseQuantValue)
         }
         holder.ingredientValueTv.text = String.format(qty + " " + qtyMeasurementText.toUpperCase(Locale.getDefault()))
+        Log.d("TAG", "Recipe Name: ${ingredient.recipeName}")
     }
 }

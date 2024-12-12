@@ -5,9 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.core.content.ContentProviderCompat.requireContext
-import androidx.core.view.get
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -31,9 +30,11 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
     private lateinit var titleTv: TextView
     private lateinit var barsysMixListTv: TextView
     private lateinit var myMixListTv: TextView
+    private lateinit var swipeLayout: LinearLayout
     private lateinit var mixlistViewPager: ViewPager
     private var playListId: Int = 0
     private lateinit var fragmentAdapter: ViewPagerAdapter
+    private var isFromStarterKit: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +50,13 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
         mixlistViewPager = findViewById(R.id.mixlistViewPager)
         barsysMixListTv = findViewById(R.id.barsysMixListTv)
         myMixListTv = findViewById(R.id.myMixListTv)
+        swipeLayout = findViewById(R.id.swipeLayout)
+
+        isFromStarterKit = intent.getBooleanExtra(Constants.isFromStarterKit, false)
+        if (isFromStarterKit) {
+            swipeLayout.visibility = View.GONE
+        }
+
         val buttons = listOf(barsysMixListTv, myMixListTv)
         setViewPager(mixlistViewPager, buttons)
 
@@ -79,7 +87,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
-        fragmentAdapter.addFragment(BarsysMixlistFragment())
+        fragmentAdapter.addFragment(BarsysMixlistFragment(isFromStarterKit))
         fragmentAdapter.addFragment(MyMixListFragment())
         viewPager.adapter = fragmentAdapter
         viewPager.offscreenPageLimit = 2
@@ -110,7 +118,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
             button.setBackgroundResource(backgroundResource)
             button.setTextColor(textColor)
             if (isSelected) {
-                titleTv.text = button.text
+                titleTv.text = if (!isFromStarterKit) button.text else this.getString(R.string.cocktailsStarterKit)
             }
             if (selectedIndex == 1) {
                 createIv.visibility = View.VISIBLE

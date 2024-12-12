@@ -1534,16 +1534,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.buParentIngredientDao()
                 .insertAll(buParentsIngredientList)
             val allBuIngredientsList = AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
-
-            for (item in allBuIngredientsList!!) {
-                Log.d("TAG", "success: ${item.name}")
-            }
-
             incrementApiCall()
         } else if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
             val jsonObject = jsonElement?.asJsonObject
             val message = getJsonString(jsonObject, "msg")
-            Log.d("TAG", "check machine existence: $message")
             FreeMixerDialog(this).showdialog()
         } else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
             val exploreVideoModels: ArrayList<ExploreVideoModel> =

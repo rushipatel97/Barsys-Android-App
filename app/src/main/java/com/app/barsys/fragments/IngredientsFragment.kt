@@ -78,6 +78,10 @@ class IngredientsFragment(
                 AppDatabase.getDatabase(requireContext())?.curatedIngredientsBaseDao()
                     ?.getAll(recipe.id) as ArrayList<CuratedIngredientsBaseModel>
 
+            for (base in recipe.curatedIngredientsBaseModels) {
+                base.recipeName.add(recipe.name)
+            }
+
             recipe.curatedMixersBaseModels = AppDatabase.getDatabase(requireContext())?.curatedIngredientsMixerDao()
                 ?.getAll(recipe.id) as ArrayList<CuratedMixersBaseModel>
 
@@ -88,6 +92,7 @@ class IngredientsFragment(
                 curatedBaseModel.id = mixer.id
                 curatedBaseModel.brand = mixer.brand
                 curatedBaseModel.brandIcon = mixer.brandIcon
+                curatedBaseModel.recipeName.add(recipe.name)
                 recipe.curatedIngredientsBaseModels.add(curatedBaseModel)
             }
 
@@ -96,6 +101,7 @@ class IngredientsFragment(
                 for (ing in ingredientList) {
                     if (ing.name == ingredient.name) {
                         ing.baseQuantValue += ingredient.baseQuantValue
+                        ing.recipeName.addAll(ingredient.recipeName)
                         isAlreadyInList = true
                         break
                     }

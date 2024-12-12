@@ -71,7 +71,9 @@
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
                 android:layout_toLeftOf="@+id/tryNowTv"
+                android:ellipsize="end"
                 android:fontFamily="@font/sf_pro_display_regular"
+                android:lines="1"
                 android:text="20K"
                 android:textColor="@color/white"
                 android:textSize="16dp" />
