@@ -40,7 +40,7 @@ class BarsAdapter(
         var view: View? = null
         if (isFromHome) {
             view = LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_bars_adapter_layout, parent, false)
+                .inflate(R.layout.item_mixologist_layout, parent, false)
         } else {
             view = LayoutInflater.from(parent.context)
                 .inflate(R.layout.item_mixologist_list_layout, parent, false)
@@ -71,7 +71,6 @@ class BarsAdapter(
                     Constants.MoreOptionRequestCode
                 )
             }
-
         }
         val radius = 5f
 
