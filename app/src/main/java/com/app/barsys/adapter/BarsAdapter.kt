@@ -20,7 +20,6 @@ import com.bumptech.glide.Glide
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 
-
 class BarsAdapter(
     private val barsList: List<BarsModel>,
     private val mContext: Context,
@@ -73,13 +72,9 @@ class BarsAdapter(
             }
         }
         val radius = 5f
-
-        val decorView = (mContext as BaseActivity).window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
-
-        holder.blurView.setupWith(rootView, RenderScriptBlur(mContext))
-            .setBlurRadius(radius)
-
+        val decorView = (mContext as BaseActivity).window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
+        holder.blurView.setupWith(rootView, RenderScriptBlur(mContext)).setBlurRadius(radius)
         holder.blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         holder.blurView.clipToOutline = true
         holder.blurView.setBlurRadius(5f)
