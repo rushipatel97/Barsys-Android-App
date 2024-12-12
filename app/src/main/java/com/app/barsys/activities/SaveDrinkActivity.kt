@@ -13,6 +13,7 @@ import android.text.Html
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.view.Window
 import android.widget.ArrayAdapter
 import android.widget.EditText
@@ -28,6 +29,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AddIngredientsDialogAdapter
+import com.app.barsys.adapter.MyDrinkDetailsAdapter
 import com.app.barsys.adapter.SelectedIngredientsMixerAndGarnishAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -46,6 +48,7 @@ import com.app.barsys.models.UserGarnish
 import com.app.barsys.models.UserIngredients
 import com.app.barsys.models.UserMixerModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
@@ -56,6 +59,7 @@ import com.app.barsys.utils.Constants.UserRecipePostApiCall
 import com.app.barsys.utils.Constants.UserRecipePutApiCall
 import com.app.barsys.utils.Constants.checkAdditionalIngredientQuantities
 import com.app.barsys.utils.Constants.checkQuantities
+import com.app.barsys.utils.Constants.isCustomRecipeAdded
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
@@ -797,7 +801,8 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             userCuratedMixersBaseModels,
             author
         )
-        if (isCustom) {
+        val isFromEdit = intent.getBooleanExtra("isFromEdit", false)
+        if (isFromEdit) {
             val recipeId = intent.getIntExtra("recipeId", 0)
             postRecipeModel.id = recipeId
             updateUserCustomRecipeApicall(
@@ -1195,11 +1200,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 uploadRecipeData()
             }
         } else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
-            val intent = Intent()
-            intent.putExtra("isFromSavedRecipe", true)
-            intent.putExtra("tab", 2)
-            setResult(RESULT_OK, intent)
-            finish()
+            getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
         } else if (tag.equals(UserRecipePutApiCall, ignoreCase = true)) {
             val recipeId = intent.getIntExtra("recipeId", 0)
             var userRecipeModel = UserRecipeModel().getUserRecipe(jsonElement!!)
@@ -1232,6 +1233,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 .insertAll(userRecipeModel.userCuratedIngredientsGarnishModels)
 
             showToast(resources.getString(R.string.str_recipe_updated_successfully))
+            isCustomRecipeAdded = true
             val isFromEdit = intent.getBooleanExtra("isFromEdit", false)
             if (isFromEdit) {
                 setResult(RESULT_OK)
@@ -1243,6 +1245,60 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 setResult(RESULT_OK, intent)
                 finish()
             }
+
+        } else if (tag.equals(Constants.UserRecipeGetApiCall2, ignoreCase = true)) {
+            var recipeModels: java.util.ArrayList<UserRecipeModel> =
+                UserRecipeModel().getAllUserRecipe(jsonElement!!)
+            if (recipeModels.isNotEmpty()) {
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAll()
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
+                val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
+                    java.util.ArrayList<UserCuratedIngredientsBaseModel>()
+                for (i in recipeModels.indices) {
+                    for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
+                        recipeModels[i].userCuratedIngredientsBaseModels.get(k).name =
+                            AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
+                                recipeModels[i].userCuratedIngredientsBaseModels.get(k).fkIngredientBase
+                            )
+                    }
+                    ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
+                }
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
+                val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
+                    java.util.ArrayList<UserCuratedMixersBaseModel>()
+                for (i in recipeModels.indices) {
+                    for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
+                        recipeModels[i].userCuratedMixersBaseModels.get(k).name =
+                            AppDatabase.getDatabase(this)?.mixersDao()?.getName(
+                                recipeModels[i].userCuratedMixersBaseModels.get(k).fkIngredientMixer
+                            )
+                    }
+                    mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
+                }
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
+                val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
+                    java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
+                for (i in recipeModels.indices) {
+                    garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
+                }
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
+                val userId: Int = getPrefInt(Constants.userId)
+                val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
+                    this,
+                    AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
+                )
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
+
+            }
+            isCustomRecipeAdded = true
+            val intent = Intent()
+            intent.putExtra("isFromSavedRecipe", true)
+            intent.putExtra("tab", 2)
+            setResult(RESULT_OK, intent)
+            finish()
 
         }
     }

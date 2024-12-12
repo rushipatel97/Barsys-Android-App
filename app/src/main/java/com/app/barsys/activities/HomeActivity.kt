@@ -2194,6 +2194,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     if (currentFragment is CraftFragment) {
                         if (recipeId != null && isLikeByYou != null) {
                             currentFragment.updateList(recipeId!!, isLikeByYou!!)
+                        } else if (recipeId == -1) {
+                            currentFragment.updateAdapter()
                         }
                     }
 

@@ -15,7 +15,6 @@ import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewOutlineProvider
 import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -29,28 +28,27 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.ReadyToPourAdapter
+import com.app.barsys.adapter.ReadyToPourCustomRecipesAdapter
 import com.app.barsys.application.BarsysApplication
-import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.otamodule.app.ConnectionReceiver
-import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.isCustomRecipeAdded
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.MyProgressDialog
 import com.urbanairship.UAirship.getApplicationContext
-import eightbitlab.com.blurview.BlurView
-import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
 
 
 class CraftFragment : Fragment() {
@@ -63,6 +61,7 @@ class CraftFragment : Fragment() {
     private lateinit var mainLayout: RelativeLayout
     private lateinit var lockLayout: RelativeLayout
     private lateinit var readyToPourRv: RecyclerView
+    private lateinit var readyToPourCustomRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
@@ -72,13 +71,15 @@ class CraftFragment : Fragment() {
     private var limeIntegers = java.util.ArrayList<Int>()
     private var orangeIntegers = java.util.ArrayList<Int>()
     private var finalIntergersForResume: List<Int> = java.util.ArrayList()
+    private var finalCustomIntergersForResume: List<Int> = java.util.ArrayList()
     private var whichStyle = 0
     private var tempBaseIds: ArrayList<UserInventoryBaseModel>? = arrayListOf()
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
     public var isCraftScreenVisible = false
     private lateinit var bluetoothImg: ImageView
-    var recipeModels: List<RecipeModel> = ArrayList()
+    var recipeModels: ArrayList<RecipeModel> = ArrayList()
+    var userRecipesModel: ArrayList<UserRecipeModel> = ArrayList()
     private var btnGoToMyBar: ImageView? = null
 
     interface LogicCallback {
@@ -103,6 +104,7 @@ class CraftFragment : Fragment() {
         lockIv = view.findViewById(R.id.lockIv)
         barsysImg = view.findViewById(R.id.barsys_img)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
+        readyToPourCustomRv = view.findViewById(R.id.readyToPourCustomRv)
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         mainLayout = view.findViewById(R.id.mainLayout)
@@ -275,11 +277,31 @@ class CraftFragment : Fragment() {
                 if (baseIds.isEmpty() && mixerIds.isEmpty()) {
                     placeHolderLayout.visibility = View.VISIBLE
                     readyToPourRv.visibility = View.GONE
+                    readyToPourCustomRv.visibility = View.GONE
+                    Constants.isCustomRecipeAdded = false
+
+                    if (readyToPourRv.adapter != null) {
+                        callback.onLogicCompleted()
+                        return@postDelayed
+                    }
+                    if (readyToPourCustomRv.adapter != null) {
+                        callback.onLogicCompleted()
+                        return@postDelayed
+                    }
                 }
-                if (readyToPourRv.adapter != null) {
-                    callback.onLogicCompleted()
-                    return@postDelayed
+                if (Constants.isCustomRecipeAdded) {
+                    Constants.isCustomRecipeAdded = false
+                } else {
+                    if (readyToPourRv.adapter != null) {
+                        callback.onLogicCompleted()
+                        return@postDelayed
+                    }
+                    if (readyToPourCustomRv.adapter != null) {
+                        callback.onLogicCompleted()
+                        return@postDelayed
+                    }
                 }
+
             } else {
                 Log.e("checkMatchData", "not match: ")
                 tempBaseIds!!.clear()
@@ -289,6 +311,7 @@ class CraftFragment : Fragment() {
                 tempMixerIds!!.addAll(mixerIds)
 
             }
+            Constants.isCustomRecipeAdded = false
 
             val allIds: MutableList<Int> = java.util.ArrayList()
             val mixerallIds: MutableList<Int> =
@@ -330,9 +353,6 @@ class CraftFragment : Fragment() {
             val hashSet2 = HashSet(mixerallIds)
             mixerallIds.clear()
             mixerallIds.addAll(hashSet2)
-            /* val recipeIds1: MutableList<Int> =
-                 AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
-                     ?.getRecipesids(allIds)?.toMutableList()!!*/
             val chunkSize = 100 // Define your chunk size here
             val recipeIds1: MutableList<Int> = mutableListOf()
 
@@ -378,14 +398,64 @@ class CraftFragment : Fragment() {
                 }
             }
             this.finalIntergersForResume = integers
+            this.finalCustomIntergersForResume = ArrayList()
+            checkCustomRecipes(allIds, mixerallIds)
             callback.onLogicCompleted()
             getRecipes()
         }, 10)
     }
 
+    private fun checkCustomRecipes(allIds: MutableList<Int>, mixerallIds: MutableList<Int>) {
+        val chunkSize = 100
+        val recipeIds1: MutableList<Int> = mutableListOf()
+
+        val chunks = allIds.chunked(chunkSize)
+
+        for (chunk in chunks) {
+            val recipeIdsChunk =
+                AppDatabase.getDatabase(requireActivity())?.userCuratedIngredientsBaseDao()
+                    ?.getRecipesids(chunk)?.toMutableList() ?: mutableListOf()
+            recipeIds1.addAll(recipeIdsChunk)
+        }
+
+        val recipeIds2: List<Int> =
+            AppDatabase.getDatabase(requireActivity())?.userCuratedMixerBaseDao()
+                ?.getRecipesids(mixerallIds)!!
+        recipeIds1.addAll(recipeIds2)
+        val hashSet3 = HashSet(recipeIds1)
+        recipeIds1.clear()
+        recipeIds1.addAll(hashSet3)
+        val integers: MutableList<Int> = java.util.ArrayList()
+        for (i in recipeIds1.indices) {
+            val curatedIngredientsBaseModels: List<Int> =
+                AppDatabase.getDatabase(requireActivity())?.userCuratedIngredientsBaseDao()
+                    ?.getAllIds(recipeIds1[i])!!
+            val curatedIngredientsBaseModels1: List<Int> =
+                AppDatabase.getDatabase(requireActivity())?.userCuratedMixerBaseDao()
+                    ?.getAllIds(recipeIds1[i])!!
+            var doesContain = true
+            for (j in curatedIngredientsBaseModels.indices) {
+                if (!allIds.contains(curatedIngredientsBaseModels[j])) {
+                    doesContain = false
+                    break
+                }
+            }
+            for (j in curatedIngredientsBaseModels1.indices) {
+                if (!mixerallIds.contains(curatedIngredientsBaseModels1[j])) {
+                    doesContain = false
+                    break
+                }
+            }
+            if (doesContain) {
+                integers.add(recipeIds1[i])
+            }
+        }
+        this.finalCustomIntergersForResume = integers
+    }
+
     override fun onResume() {
         super.onResume()
-        if (isCraftScreenVisible) {
+        if (isCraftScreenVisible || isCustomRecipeAdded) {
             myProgressDialog = MyProgressDialog.show(requireContext(), "", "")
 
             setLogic(object : LogicCallback {
@@ -415,6 +485,7 @@ class CraftFragment : Fragment() {
 
         setBluetoothIcon()
         checkLockIcon()
+        //updateLikeOfRecipe()
     }
 
     private fun openOnBoardingDialogsForCraft() {
@@ -676,66 +747,11 @@ class CraftFragment : Fragment() {
 
     private fun getRecipes() {
         recipeModels =
-            AppDatabase.getDatabase(requireActivity())?.recipeDao()
-                ?.getAllById(finalIntergersForResume)!!
+            (AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                ?.getAllById(finalIntergersForResume) as ArrayList<RecipeModel>?)!!
 
-        /* if (recipeModels.isEmpty()) {
-             var baseIds: ArrayList<UserInventoryBaseModel>? = null
-             var mixerIds: ArrayList<UserInventoryMixerModel>? = null
 
-             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                 val stationModelList =
-                     AppDatabase.getDatabase(requireContext())!!.stationDao().all
-                 if (mixerIds.isNullOrEmpty()) {
-                     mixerIds = ArrayList()
-                 }
-                 if (baseIds.isNullOrEmpty()) {
-                     baseIds = ArrayList()
-                 }
-                 for (itemModel in stationModelList) {
-                     var itemName = AppDatabase.getDatabase(requireContext())!!.ingredientsDao()!!
-                         .getName(itemModel.ingredient)
-
-                     if (itemName.isNullOrEmpty()) {
-                         val userInventoryMixerModel = UserInventoryMixerModel(itemModel.ingredient)
-                         mixerIds.add(userInventoryMixerModel)
-
-                     } else {
-                         val userInventoryBaseModel = UserInventoryBaseModel(itemModel.ingredient)
-
-                         baseIds.add(userInventoryBaseModel)
-                     }
-                 }
-
-             } else {
-                 baseIds =
-                     (AppDatabase.getDatabase(requireActivity())
-                         ?.userInventoryBaseDao()?.allCurated as ArrayList<UserInventoryBaseModel>?)!!
-                 mixerIds = (AppDatabase.getDatabase(requireActivity())
-                     ?.userInventoryMixerDao()?.allCurated as ArrayList<UserInventoryMixerModel>?)!!
-             }
-             val allIds = java.util.ArrayList<Int>()
-             for (i in baseIds.indices) {
-                 allIds.add(baseIds[i].fkIngredientBase)
-             }
-             val mixerallIds = java.util.ArrayList<Int>()
-             for (i in mixerIds.indices) {
-                 mixerallIds.add(mixerIds[i].fkIngredientMixer)
-             }
-             val recipeIds1: MutableList<Int> =
-                 AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
-                     ?.getRecipesids(allIds)!!
-                     .toMutableList()
-             val recipeIds2: List<Int> =
-                 AppDatabase.getDatabase(requireActivity())?.curatedIngredientsMixerDao()
-                     ?.getRecipesids(mixerallIds)!!
-             recipeIds1.addAll(recipeIds2)
-             val hashSet3 = HashSet(recipeIds1)
-             recipeIds1.clear()
-             recipeIds1.addAll(hashSet3)
-             recipeModels =
-                 AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getAllById(recipeIds1)!!
-         }*/
+        userRecipesModel.clear()
 
         recipeModels.forEach { item ->
             val recipeTempModel = Config.getRecipe(requireContext(), item!!)
@@ -745,6 +761,37 @@ class CraftFragment : Fragment() {
             item.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
                     ?.getAllRequired(item.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+        }
+
+        Log.e("checkData", ": " + finalCustomIntergersForResume.size)
+
+        if (!finalCustomIntergersForResume.isNullOrEmpty()) {
+            userRecipesModel = (AppDatabase.getDatabase(requireActivity())?.userRecipeDao()
+                ?.getAllById(finalCustomIntergersForResume) as ArrayList<UserRecipeModel>?)!!
+
+            val userRecipeTempModel = Config.getUserRecipes(requireContext(), userRecipesModel!!)
+
+            if (!userRecipeTempModel.isNullOrEmpty()) {
+                placeHolderLayout.visibility = View.GONE
+                readyToPourCustomRv.visibility = View.VISIBLE
+
+                val stationReadyAdapter =
+                    ReadyToPourCustomRecipesAdapter(userRecipeTempModel, requireActivity())
+                readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
+                readyToPourCustomRv.setAdapter(stationReadyAdapter)
+
+                AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+                    readyToPourCustomRv,
+                    requireContext(),
+                    userRecipeTempModel,
+                    readyToPourCustomRv.layoutManager as LinearLayoutManager
+                )
+
+            } else {
+                readyToPourCustomRv.visibility = View.GONE
+            }
+        } else {
+            readyToPourCustomRv.visibility = View.GONE
         }
 
         if (recipeModels.isNotEmpty()) {
@@ -761,7 +808,10 @@ class CraftFragment : Fragment() {
                 readyToPourRv.layoutManager as LinearLayoutManager
             )
         } else {
-            placeHolderLayout.visibility = View.VISIBLE
+            if (recipeModels.isEmpty() && userRecipesModel.isEmpty()) {
+                placeHolderLayout.visibility = View.VISIBLE
+            }
+
             readyToPourRv.visibility = View.GONE
 
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -781,6 +831,32 @@ class CraftFragment : Fragment() {
             recipeModels.filter { it!!.id == recipeId }.map { it!!.likedByYou = isLikeByYou }
             readyToPourRv.adapter!!.notifyDataSetChanged()
         }
+        if (!userRecipesModel.isNullOrEmpty()) {
+            userRecipesModel.filter { it!!.id == recipeId }.map { it!!.likedByYou = isLikeByYou }
+            readyToPourCustomRv.adapter!!.notifyDataSetChanged()
+        }
 
+    }
+
+    fun updateLikeOfRecipe() {
+        if (!recipeModels.isNullOrEmpty()) {
+            for (recipe in recipeModels) {
+                recipe.likedByYou =
+                    AppDatabase.getDatabase(requireContext())!!.recipeDao()!!.getLikeById(recipe.id)
+            }
+            readyToPourRv.adapter!!.notifyDataSetChanged()
+        }
+        if (!userRecipesModel.isNullOrEmpty()) {
+            for (recipe in userRecipesModel) {
+                recipe.likedByYou =
+                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!.getLikeById(recipe.id)
+            }
+            readyToPourCustomRv.adapter!!.notifyDataSetChanged()
+        }
+
+    }
+
+    fun updateAdapter() {
+        onResume()
     }
 }

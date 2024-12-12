@@ -8,6 +8,7 @@ import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -42,6 +43,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
     private lateinit var ivBanner: ImageView
     private lateinit var backImg: ImageView
     private lateinit var shareImageView: ImageView
+    private lateinit var bottomOptionLayout: RelativeLayout
     private lateinit var btnBuyWithInstacart: TextView
         private lateinit var servingsSlider: Slider
 //    private lateinit var servingsSlider: SeekBar
@@ -70,6 +72,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
         ivBanner = findViewById(R.id.ivBanner)
         backImg = findViewById(R.id.backImg)
         shareImageView = findViewById(R.id.shareImageView)
+        bottomOptionLayout = findViewById(R.id.bottomOptionLayout)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
         servingsSlider = findViewById(R.id.servingsSlider)
         tvServingsIndicator = findViewById(R.id.tvServingsIndicator)
@@ -195,6 +198,11 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
     }
 
     private fun setData() {
+        val userPN = Config.getPrefString(Constants.phoneNumber)
+        val userCC = userPN!!.substring(0, userPN.length-10)
+        if (userCC != "+1") {
+            bottomOptionLayout.visibility = View.GONE
+        }
         if (isFromMyMixList!!) {
             shareImageView.visibility = View.GONE
             val recipeIds = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.getAllIds(
@@ -418,7 +426,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
                         BarsysInstacartModelForMixlist(
                             servings.toInt(),
                             this.getString(R.string.goBack),
-                            playListId
+                            playListId,
+                            isFromMyMixList!!
                         ),
                         null,
                         BarsysInstacartCall
@@ -475,7 +484,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
                         BarsysInstacartModelForMixlist(
                             servings.toInt(),
                             this.getString(R.string.goBack),
-                            playListId
+                            playListId,
+                            isFromMyMixList!!
                         ),
                         null,
                         BarsysInstacartCall

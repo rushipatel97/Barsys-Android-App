@@ -40,6 +40,8 @@ public interface UserRecipeDao {
 
     @Query("DELETE FROM user_receipe where id = :id")
     void delete(int id);
+    @Query("SELECT likedByYou FROM user_receipe where id = :id")
+    Integer getLikeById(int id);
 
     @Update
     void update(UserRecipeModel userRecipeModel);
