@@ -1438,11 +1438,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForStation() {
         runOnUiThread {
             try {
-                val fragmentManager = supportFragmentManager
+               /* val fragmentManager = supportFragmentManager
                 val oldFragment = viewPagerFragmentAdapter.getItem(3)
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
-                fragmentTransaction.commitNow()
+                fragmentTransaction.commitNow()*/
 
                 // comment for lock screen
                 /*if (Commons.isHostModeEnable()) {
@@ -1455,8 +1455,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
 
-                viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()
+               /* viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()*/
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                if (currentFragment is CraftParentFragment) {
+                    currentFragment.updateFragments()
+                }
                 setTab(3)
 
                 tabTextView4.text = "Station"
@@ -1476,11 +1481,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForMyBar() {
         runOnUiThread {
             try {
-                val fragmentManager = supportFragmentManager
+                /*val fragmentManager = supportFragmentManager
                 val oldFragment = viewPagerFragmentAdapter.getItem(3)
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
-                fragmentTransaction.commitNow()
+                fragmentTransaction.commitNow()*/
 
                 // comment for lock screen
                 /*if (Commons.isHostModeEnable()) {
@@ -1493,8 +1498,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
 
-                viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()
+               /* viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()*/
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                if (currentFragment is CraftParentFragment) {
+                    currentFragment.updateFragments()
+                }
                 setTab(3)
 
                 tabTextView4.text = "My Bar"
@@ -2325,7 +2335,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            (currentFragment as StationFragment).setBluetoothIcon()
+//            (currentFragment as StationFragment).setBluetoothIcon()
         } else if (tabTextView4.text.toString().contains("My Bar", true) ||
             tabTextView4.text.toString().contains("MyBar", true)
         ) {

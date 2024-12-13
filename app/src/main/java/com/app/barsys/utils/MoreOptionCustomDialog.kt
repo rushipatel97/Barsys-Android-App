@@ -72,7 +72,7 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
         myBarLayout?.setOnClickListener {
             // myBarClickListener?.invoke()
             val intent = Intent()
-            intent.putExtra("tab", 4)
+            intent.putExtra("tab", 1)
             mContext.setResult(RESULT_OK, intent)
             mContext.finish()
             dismiss()

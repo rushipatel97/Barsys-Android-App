@@ -815,7 +815,7 @@ class CraftFragment : Fragment() {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
 //                placeHolderTextView.text =
 //                    "Please add Liquor & Mixer on Station to get recommendations"
-                placeHolderTextView.text = getString(R.string.mybar_ingredients_not_added)
+                placeHolderTextView.text = getString(R.string.station_ingredients_not_added)
             } else {
 //                placeHolderTextView.text =
 //                    "Please add Liquor & Mixer on My Bar to get recommendations"
