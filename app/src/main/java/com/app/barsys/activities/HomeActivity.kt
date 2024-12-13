@@ -60,7 +60,8 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
-import com.app.barsys.fragments.CraftFragment
+import com.app.barsys.fragments.CraftParentFragment
+import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.MyBarFragment
@@ -240,11 +241,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
-                if (Commons.isHostModeEnable()) {
+
+                // comment for lock screen
+                /*if (Commons.isHostModeEnable()) {
                     setTab(1)
                 } else {
                     setTab(3)
-                }
+                }*/
+                setTab(3)
 
                 getFirebaseResult()
                 setDeepLinks()
@@ -252,11 +256,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
                 setViewPager()
-                if (Commons.isHostModeEnable()) {
-                    setTab(1)
-                } else {
-                    setTab(3)
-                }
+                // comment for lock screen
+                /* if (Commons.isHostModeEnable()) {
+                     setTab(1)
+                 } else {
+                     setTab(3)
+                 }*/
+                setTab(3)
 
                 getFirebaseResult()
                 setDeepLinks()
@@ -1270,7 +1276,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             supportFragmentManager
         )
 
-        viewPagerFragmentAdapter.addFragment(CraftFragment())
+        viewPagerFragmentAdapter.addFragment(CraftParentFragment())
         viewPagerFragmentAdapter.addFragment(CreateFragment())
         viewPagerFragmentAdapter.addFragment(ExploreFragment())
         viewPagerFragmentAdapter.addFragment(MyBarFragment())
@@ -1356,8 +1362,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             1 -> {
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                if (currentFragment is CraftFragment) {
-                    currentFragment.isCraftScreenVisible = true
+                if (currentFragment is CraftParentFragment) {
+                    isCraftScreenVisible = true
                 }
 
                 viewPager.setCurrentItem(0, false)
@@ -1438,7 +1444,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
-                if (Commons.isHostModeEnable()) {
+                // comment for lock screen
+                /*if (Commons.isHostModeEnable()) {
                     setTab(1)
                     viewPagerFragmentAdapter.setFragment(3, StationFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
@@ -1446,7 +1453,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     viewPagerFragmentAdapter.setFragment(3, StationFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
                     setTab(3)
-                }
+                }*/
+
+                viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()
+                setTab(3)
 
                 tabTextView4.text = "Station"
             } catch (e: Exception) {
@@ -1471,7 +1482,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
-                if (Commons.isHostModeEnable()) {
+                // comment for lock screen
+                /*if (Commons.isHostModeEnable()) {
                     setTab(1)
                     viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
@@ -1479,7 +1491,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
                     setTab(3)
-                }
+                }*/
+
+                viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()
+                setTab(3)
 
                 tabTextView4.text = "My Bar"
             } catch (e: Exception) {
@@ -2185,12 +2201,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                     val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                    if (currentFragment is CraftFragment) {
-                        if (recipeId != null && isLikeByYou != null) {
-                            currentFragment.updateList(recipeId!!, isLikeByYou!!)
-                        } else if (recipeId == -1) {
-                            currentFragment.updateAdapter()
-                        }
+                    if (currentFragment is CraftParentFragment) {
+                        currentFragment.updateCraftScreen(recipeId!!, isLikeByYou!!)
                     }
 
                     /*val fragment3: CraftFragment = viewPager
@@ -2216,11 +2228,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun checkCraftScreenLockButton() {
-        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+        // comment for lock screen
+        /*val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
         if (currentFragment is CraftFragment) {
             currentFragment.checkLockIcon()
-        }
+        }*/
     }
 
 
@@ -2292,9 +2306,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         try {
-            val fragment: CraftFragment = viewPager
+            val fragment: CraftParentFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 0) as CraftFragment
+                .instantiateItem(viewPager, 0) as CraftParentFragment
             fragment.setBluetoothIcon()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)

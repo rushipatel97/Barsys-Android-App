@@ -261,9 +261,10 @@
     <string name="goBack">go-back</string>
 
     //craft fragment
-    <string name="mybar_ingredients_not_added">There\'s nothing here because you haven\'t\n added any ingredients in \'My Bar\'</string>
-    <string name="station_ingredients_not_added">There\'s nothing here because you haven\'t\n added any ingredients in \'Station\'</string>
+    <string name="mybar_ingredients_not_added">No recipes yet! Add ingredients to \'My Bar\' to get started.</string>
+    <string name="station_ingredients_not_added">No recipes yet! Add ingredients to \'Station\' to get started.</string>
     <string name="redirectingToMyBar">Redirecting to My Bar</string>
+    <string name="stockBarText">Need help stocking your bar? Click here to explore Barsys Starter Kits.</string>
 
     //explore fragment
     <string name="barsBrandsAndMixologists">Bars, Brands and Mixologists</string>

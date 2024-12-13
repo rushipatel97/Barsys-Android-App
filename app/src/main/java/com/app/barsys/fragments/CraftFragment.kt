@@ -25,6 +25,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.ReadyToPourAdapter
@@ -35,6 +36,7 @@ import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -64,6 +66,7 @@ class CraftFragment : Fragment() {
     private lateinit var readyToPourCustomRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
+    private lateinit var starterKitTv: TextView
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -76,11 +79,10 @@ class CraftFragment : Fragment() {
     private var tempBaseIds: ArrayList<UserInventoryBaseModel>? = arrayListOf()
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
-    public var isCraftScreenVisible = false
+
     private lateinit var bluetoothImg: ImageView
     var recipeModels: ArrayList<RecipeModel> = ArrayList()
     var userRecipesModel: ArrayList<UserRecipeModel> = ArrayList()
-    private var btnGoToMyBar: ImageView? = null
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -103,13 +105,13 @@ class CraftFragment : Fragment() {
         userImg = view.findViewById(R.id.userImg)
         lockIv = view.findViewById(R.id.lockIv)
         barsysImg = view.findViewById(R.id.barsys_img)
+        starterKitTv = view.findViewById(R.id.starterKitTv)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         readyToPourCustomRv = view.findViewById(R.id.readyToPourCustomRv)
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         mainLayout = view.findViewById(R.id.mainLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
-        btnGoToMyBar = view.findViewById(R.id.btnGoToMyBar)
         lockLayout = view.findViewById(R.id.lockLayout)
         likeImg.setOnClickListener {
             if (Commons.isHostModeEnable()) {
@@ -149,15 +151,10 @@ class CraftFragment : Fragment() {
             }
 
         }
-        btnGoToMyBar?.setOnClickListener {
-            showCustomAlert()
-            Handler(Looper.getMainLooper()).postDelayed(
-                {
-                    if (activity is HomeActivity) {
-                        (activity as HomeActivity).setTab(4)
-                    }
-                }, 1000L
-            )
+        starterKitTv.setOnClickListener {
+            val intent = Intent(context, AllMixListActivity::class.java)
+            intent.putExtra(Constants.isFromStarterKit, true)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 
@@ -469,19 +466,19 @@ class CraftFragment : Fragment() {
                 }
             })
             isCraftScreenVisible = false
-            val isCraftScreenOpenFirstTime =
-                Config.getPrefBooleanDefTrue("isCraftScreenOpenFirstTime")
-            if (isCraftScreenOpenFirstTime) {
-                Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
-                openOnBoardingDialogsForCraft()
-            }
+            /*  val isCraftScreenOpenFirstTime =
+                  Config.getPrefBooleanDefTrue("isCraftScreenOpenFirstTime")
+              if (isCraftScreenOpenFirstTime) {
+                  Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
+                  openOnBoardingDialogsForCraft()
+              }*/
         }
 
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
         } else {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
-        }
+        }*/
 
         setBluetoothIcon()
         checkLockIcon()
@@ -639,11 +636,12 @@ class CraftFragment : Fragment() {
     }
 
     fun checkLockIcon() {
-        if (Commons.isHostModeEnable()) {
+        // comment fo lock
+        /*if (Commons.isHostModeEnable()) {
             lockIv.setImageDrawable(requireContext().resources.getDrawable(R.drawable.lock_ic))
         } else {
             lockIv.setImageDrawable(requireContext().resources.getDrawable(R.drawable.unlock_ic))
-        }
+        }*/
     }
 
     private fun openPassCodeSavedDialog() {
@@ -849,7 +847,8 @@ class CraftFragment : Fragment() {
         if (!userRecipesModel.isNullOrEmpty()) {
             for (recipe in userRecipesModel) {
                 recipe.likedByYou =
-                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!.getLikeById(recipe.id)
+                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!
+                        .getLikeById(recipe.id)
             }
             readyToPourCustomRv.adapter!!.notifyDataSetChanged()
         }

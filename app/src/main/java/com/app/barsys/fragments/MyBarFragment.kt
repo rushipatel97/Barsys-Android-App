@@ -110,7 +110,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             userImg.visibility = View.GONE
         } else {
             backImg.visibility = View.GONE
-            barsysImg.visibility = View.VISIBLE
+            barsysImg.visibility = View.GONE
             userImg.visibility = View.VISIBLE
         }
 

@@ -31,6 +31,7 @@ class ReadyToPourAdapter(
         val likeIv: ImageView = itemView.findViewById(R.id.heartTv)
         val readyToPourTitleTv: TextView = itemView.findViewById(R.id.titleTv)
         val infoTv: TextView = itemView.findViewById(R.id.subTitleTv)
+        val arrowTv: TextView = itemView.findViewById(R.id.arrowTv)
        // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
@@ -48,6 +49,7 @@ class ReadyToPourAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.readyToPourIv)
         holder.readyToPourTitleTv.text = readyToPour.name
+        holder.arrowTv.text = "Craft"
         holder.infoTv.text = Html.fromHtml(readyToPour.description)
 
          val count =
