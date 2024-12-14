@@ -40,4 +40,6 @@
     <color name="total_servings_slider_text_info">#959595</color>
     <color name="bg_toast">#4B4B4B</color>
     <color name="recipe_ingredient_brand">#F5F5F5</color>
+    <color name="bg_info">#707070</color>
+    <color name="bg_connected_Info">#0062FF</color>
 </resources>

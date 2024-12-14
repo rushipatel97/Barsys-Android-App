@@ -378,6 +378,9 @@ public class BLservice implements DataListener {
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                            if (activity instanceof HomeActivity) {
+                                ((HomeActivity) activity).updateViewPagerForControlCenter();
+                            }
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -394,6 +397,7 @@ public class BLservice implements DataListener {
 
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForStation();
+                                ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
@@ -433,6 +437,10 @@ public class BLservice implements DataListener {
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (!activity.isDestroyed()) {
                                 whichDeviceSelect = -1;
+                                if (activity instanceof HomeActivity) {
+                                    ((HomeActivity) activity).updateViewPagerForMyBar();
+                                    ((HomeActivity) activity).upDateControlCenterScreen();
+                                }
                                 Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();
                             }
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -440,6 +448,7 @@ public class BLservice implements DataListener {
                                 whichDeviceSelect = -1;
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).updateViewPagerForMyBar();
+                                    ((HomeActivity) activity).upDateControlCenterScreen();
                                 }
                                 Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
                             }

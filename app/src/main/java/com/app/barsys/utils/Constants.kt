@@ -548,6 +548,17 @@ object Constants {
         }
     }
 
+    fun addNewLinesIfMissingForTooltip(input: String): String {
+        // Check if the string contains newline characters
+        return if (!input.contains("\n")) {
+            // Use a regex to dynamically find and add newlines before numbered steps
+            input.replace(Regex("(\\d+\\.)"), "\n$1 ").trim()
+        } else {
+            // Return the original string if it already contains newlines
+            input
+        }
+    }
+
     fun readJsonFromAssets(context: Context, fileName: String): JsonElement? {
         val json: String?
         try {

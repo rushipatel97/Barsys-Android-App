@@ -60,6 +60,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftFragment
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
@@ -413,7 +414,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             setTab(4)
         }
         moreView.setOnClickListener {
-            setTab(5)
+            if (whichDeviceSelect == -1) {
+                clickOnBluetooth()
+            } else {
+                setTab(5)
+            }
         }
 
         imageView1 = homeView.findViewById(R.id.imageView)
@@ -434,8 +439,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView1.text = "Craft"
         tabTextView2.text = "Create"
         tabTextView3.text = "Explore"
-        tabTextView4.text = "MyBar"
-        tabTextView5.text = "Search"
+//        tabTextView4.text = "MyBar"
+        tabTextView4.text = "Search"
+        tabTextView5.text = "Control Center"
     }
 
     private fun completion() {
@@ -835,6 +841,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         blurView.setBlurRadius(20f)
 
         closeImageView.setOnClickListener {
+            whichDeviceSelect = -1
             dialog.dismiss()
         }
 
@@ -1273,8 +1280,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         viewPagerFragmentAdapter.addFragment(CraftFragment())
         viewPagerFragmentAdapter.addFragment(CreateFragment())
         viewPagerFragmentAdapter.addFragment(ExploreFragment())
-        viewPagerFragmentAdapter.addFragment(MyBarFragment())
         viewPagerFragmentAdapter.addFragment(SearchFragment())
+        viewPagerFragmentAdapter.addFragment(ControlCenterFragment())
         viewPager.adapter = viewPagerFragmentAdapter
         viewPager.offscreenPageLimit = 5
 
@@ -1288,7 +1295,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Config.openExitHostModeConfirmationDialog(this)
             return
         }
-
         imageView1.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.home_img, null
@@ -1304,43 +1310,43 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 resources, R.drawable.barsys_icon_explore, null
             )
         )
+        imageView4.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.search_img2, null
+            )
+        )
         if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            imageView4.setImageDrawable(
+            imageView5.setImageDrawable(
                 ResourcesCompat.getDrawable(
-                    resources, R.drawable.my_bar_img, null
+                    resources, R.drawable.bluetooth_disable, null
                 )
             )
 
             if (whichTab == 4) {
-                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(4)
 
-                if (currentFragment is StationFragment) {
-                    updateViewPagerForMyBar()
+                if (currentFragment is ControlCenterFragment) {
+                    updateViewPagerForControlCenter()
                 }
             }
 
         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             if (mBindedService != null && mBindedService!!.btConnect) {
-                imageView4.setImageDrawable(
+                imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.station_img, null
                     )
                 )
             } else {
                 whichDeviceSelect = -1
-                imageView4.setImageDrawable(
+                imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
-                        resources, R.drawable.my_bar_img, null
+                        resources, R.drawable.bluetooth_disable, null
                     )
                 )
             }
 
         }
-        imageView5.setImageDrawable(
-            ResourcesCompat.getDrawable(
-                resources, R.drawable.search_img2, null
-            )
-        )
         tabTextView1.setTextColor(resources.getColor(R.color.white))
         tabTextView2.setTextColor(resources.getColor(R.color.white))
         tabTextView3.setTextColor(resources.getColor(R.color.white))
@@ -1395,21 +1401,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             4 -> {
                 viewPager.setCurrentItem(3, false)
-
-                if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    imageView4.setImageDrawable(
-                        ResourcesCompat.getDrawable(
-                            resources, R.drawable.my_bar_img, null
-                        )
+                imageView4.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.search_img2, null
                     )
-                } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    imageView4.setImageDrawable(
-                        ResourcesCompat.getDrawable(
-                            resources, R.drawable.station_img, null
-                        )
-                    )
-                }
-
+                )
                 imageView4.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView4.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -1417,11 +1413,20 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             5 -> {
                 viewPager.setCurrentItem(4, false)
-                imageView5.setImageDrawable(
-                    ResourcesCompat.getDrawable(
-                        resources, R.drawable.search_img2, null
+
+                if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                    imageView5.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources, R.drawable.bluetooth_disable, null
+                        )
                     )
-                )
+                } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    imageView5.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources, R.drawable.station_img, null
+                        )
+                    )
+                }
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -1482,6 +1487,28 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
 
                 tabTextView4.text = "My Bar"
+            } catch (e: Exception) {
+                Log.e("catchError", ": " + e.message)
+            }
+
+        }
+
+    }
+
+    fun updateViewPagerForControlCenter() {
+        runOnUiThread {
+            try {
+                val fragmentManager = supportFragmentManager
+                val oldFragment = viewPagerFragmentAdapter.getItem(4)
+                val fragmentTransaction = fragmentManager.beginTransaction()
+                fragmentTransaction.remove(oldFragment)
+                fragmentTransaction.commitNow()
+
+                viewPagerFragmentAdapter.setFragment(4, ControlCenterFragment())
+                viewPagerFragmentAdapter.notifyDataSetChanged()
+                setTab(5)
+
+                tabTextView5.text = "Control Center"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
@@ -2176,7 +2203,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                 val fragment: SearchFragment = viewPager
                     .adapter!!
-                    .instantiateItem(viewPager, 4) as SearchFragment
+                    .instantiateItem(viewPager, 3) as SearchFragment
                 fragment.updateSearchList()
 
                 val fragment2: ExploreFragment = viewPager
@@ -2287,6 +2314,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+    fun upDateControlCenterScreen() {
+        try {
+            val fragment2: ControlCenterFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 4) as ControlCenterFragment
+        } catch (e: Exception) {
+            Log.e("getError", ": " + e.message)
+        }
+    }
+
     fun updateBluetoothIcon() {
         try {
             val fragment: ExploreFragment = viewPager
@@ -2314,14 +2351,33 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
-        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
 
-        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+        try {
+            val fragment: ControlCenterFragment = viewPager
+                .adapter!!
+                .instantiateItem(viewPager, 4) as ControlCenterFragment
+            fragment.bluetoothIconService()
+        } catch (e: Exception) {
+            Log.e("getError", ": " + e.message)
+        }
+
+//        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(4)
+
+        /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             (currentFragment as StationFragment).setBluetoothIcon()
         } else if (tabTextView4.text.toString().contains("My Bar", true) ||
             tabTextView4.text.toString().contains("MyBar", true)
         ) {
             (currentFragment as MyBarFragment).setBluetoothIcon()
+        }*/
+
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        } else if (tabTextView5.text.toString().contains("Control Center", true) ||
+            tabTextView5.text.toString().contains("Control Center", true)
+        ) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
         }
     }
 
