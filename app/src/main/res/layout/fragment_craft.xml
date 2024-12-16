@@ -106,10 +106,47 @@
             </RelativeLayout>
         </RelativeLayout>
 
+        <RelativeLayout
+            android:id="@+id/searchLayout"
+            android:layout_width="match_parent"
+            android:layout_height="43dp"
+            android:layout_below="@id/optionlayout"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/capsule_shape_round_corner">
+
+            <EditText
+                android:id="@+id/searchEditText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="5dp"
+                android:layout_toStartOf="@+id/searchIcon"
+                android:background="@android:color/transparent"
+                android:fontFamily="@font/sf_pro_display_regular"
+                android:hint="Search"
+                android:maxLines="1"
+                android:paddingStart="30dp"
+                android:singleLine="true"
+                android:textColor="@color/white_transparent"
+                android:textColorHint="@color/white_transparent"
+                android:textSize="16sp" />
+
+            <ImageView
+                android:id="@+id/searchIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="30dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/search_icon" />
+        </RelativeLayout>
+
         <ScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/optionlayout"
+            android:layout_below="@id/searchLayout"
             android:fillViewport="true"
             android:nestedScrollingEnabled="false"
             android:overScrollMode="never">

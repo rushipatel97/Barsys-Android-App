@@ -2297,10 +2297,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun upDateStationScreen() {
         try {
-            val fragment2: StationFragment = viewPager
+            val fragment2: CraftParentFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 3) as StationFragment
-            fragment2.updateStationData()
+                .instantiateItem(viewPager, 0) as CraftParentFragment
+            fragment2.updateStationScreenData()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }

@@ -151,6 +151,7 @@ class CraftParentFragment : Fragment() {
             override fun onPageSelected(position: Int) {
                 updateButtonBackgrounds(position, buttons)
                 isCraftScreenVisible = true
+                Config.hideKeyboard(requireActivity())
             }
 
             override fun onPageScrollStateChanged(state: Int) {
@@ -170,6 +171,18 @@ class CraftParentFragment : Fragment() {
         } else {
             updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
             myBarOrStationTv.text = resources.getString(R.string.my_bar)
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        Config.hideKeyboard(requireActivity())
+    }
+
+    fun updateStationScreenData() {
+        val currentFragment = fragmentAdapter.getItem(0)
+        if (currentFragment is StationFragment) {
+            currentFragment.updateStationData()
         }
     }
 

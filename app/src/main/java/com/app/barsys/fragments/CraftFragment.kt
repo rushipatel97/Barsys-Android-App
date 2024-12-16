@@ -17,6 +17,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -59,6 +60,7 @@ class CraftFragment : Fragment() {
     private var isLike = false
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
+    private lateinit var searchIcon: ImageView
     private lateinit var lockIv: ImageView
     private lateinit var readyToPourInfoIv: ImageView
     private lateinit var barsysImg: ImageView
@@ -69,6 +71,7 @@ class CraftFragment : Fragment() {
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
     private lateinit var starterKitTv: TextView
+    private lateinit var searchEditText: EditText
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -105,8 +108,10 @@ class CraftFragment : Fragment() {
     private fun init(view: View) {
         likeImg = view.findViewById(R.id.likeImg)
         userImg = view.findViewById(R.id.userImg)
+        searchIcon = view.findViewById(R.id.searchIcon)
         lockIv = view.findViewById(R.id.lockIv)
         barsysImg = view.findViewById(R.id.barsys_img)
+        searchEditText = view.findViewById(R.id.searchEditText)
         starterKitTv = view.findViewById(R.id.starterKitTv)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         readyToPourCustomRv = view.findViewById(R.id.readyToPourCustomRv)
@@ -160,8 +165,127 @@ class CraftFragment : Fragment() {
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
         readyToPourInfoIv.setOnClickListener {
-            Config.showCustomDialogForScreenInfo(readyToPourInfoIv,requireContext(),0)
+            Config.showCustomDialogForScreenInfo(readyToPourInfoIv, requireContext(), 0)
         }
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                }
+                setData(p0.toString())
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+        })
+        searchIcon.setOnClickListener {
+            if (searchEditText.text.isNotEmpty()) {
+                searchEditText.setText("")
+            }
+        }
+    }
+
+    private fun setData(search: String) {
+        if (search.trim().isNotEmpty()) {
+            if (recipeModels.isNotEmpty() || userRecipesModel.isNotEmpty()) {
+                if (recipeModels.isNotEmpty()) {
+                    val filteredRecipeModels = recipeModels.filter { recipe ->
+                        recipe.name.lowercase().contains(search.lowercase().trim())
+                    }
+                    if (filteredRecipeModels.isNotEmpty()) {
+                        placeHolderLayout.visibility = View.GONE
+                        readyToPourRv.visibility = View.VISIBLE
+                        val stationReadyAdapter =
+                            ReadyToPourAdapter(filteredRecipeModels, requireActivity())
+                        readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
+                        readyToPourRv.setAdapter(stationReadyAdapter)
+
+                        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                            readyToPourRv,
+                            requireContext(),
+                            filteredRecipeModels,
+                            readyToPourRv.layoutManager as LinearLayoutManager
+                        )
+                    } else {
+                        readyToPourRv.visibility = View.GONE
+                    }
+                }
+                if (userRecipesModel.isNotEmpty()) {
+                    val filteredUserRecipesModels = userRecipesModel.filter { userRecipe ->
+                        userRecipe.name.lowercase().contains(search.lowercase().trim())
+                    }
+                    if (!filteredUserRecipesModels.isNullOrEmpty()) {
+                        placeHolderLayout.visibility = View.GONE
+                        readyToPourCustomRv.visibility = View.VISIBLE
+
+                        val stationReadyAdapter =
+                            ReadyToPourCustomRecipesAdapter(
+                                filteredUserRecipesModels,
+                                requireActivity()
+                            )
+                        readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
+                        readyToPourCustomRv.setAdapter(stationReadyAdapter)
+
+                        AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+                            readyToPourCustomRv,
+                            requireContext(),
+                            filteredUserRecipesModels,
+                            readyToPourCustomRv.layoutManager as LinearLayoutManager
+                        )
+
+                    } else {
+                        readyToPourCustomRv.visibility = View.GONE
+                    }
+                }
+            }
+        } else {
+            if (recipeModels.isNotEmpty()) {
+                placeHolderLayout.visibility = View.GONE
+                readyToPourRv.visibility = View.VISIBLE
+                val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
+                readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
+                readyToPourRv.setAdapter(stationReadyAdapter)
+
+                AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                    readyToPourRv,
+                    requireContext(),
+                    recipeModels,
+                    readyToPourRv.layoutManager as LinearLayoutManager
+                )
+            }
+
+            if (userRecipesModel.isNotEmpty()) {
+                val userRecipeTempModel =
+                    Config.getUserRecipes(requireContext(), userRecipesModel!!)
+
+                if (!userRecipeTempModel.isNullOrEmpty()) {
+                    placeHolderLayout.visibility = View.GONE
+                    readyToPourCustomRv.visibility = View.VISIBLE
+
+                    val stationReadyAdapter =
+                        ReadyToPourCustomRecipesAdapter(userRecipeTempModel, requireActivity())
+                    readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
+                    readyToPourCustomRv.setAdapter(stationReadyAdapter)
+
+                    AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+                        readyToPourCustomRv,
+                        requireContext(),
+                        userRecipeTempModel,
+                        readyToPourCustomRv.layoutManager as LinearLayoutManager
+                    )
+
+                }
+            }
+
+        }
+
     }
 
     private fun showCustomAlert() {
