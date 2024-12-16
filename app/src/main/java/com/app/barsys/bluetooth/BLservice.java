@@ -375,7 +375,6 @@ public class BLservice implements DataListener {
             switch (newState) {
                 case BluetoothProfile.STATE_CONNECTED:
                     btConnect = true;
-                    Log.d("TAG", "onConnectionStateChange: State Connected Taresh");
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -430,22 +429,22 @@ public class BLservice implements DataListener {
                     break;
                 case BluetoothProfile.STATE_DISCONNECTED:
                     btConnect = false;
-
                     activity.runOnUiThread(() -> {
+                        Log.d("TAG", "State Disconnected : "+whichDeviceSelect);
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (!activity.isDestroyed()) {
-                                whichDeviceSelect = -1;
                                 if (activity instanceof HomeActivity) {
-                                    ((HomeActivity) activity).upDateControlCenterScreen();
+                                    whichDeviceSelect = -1;
+                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
                                 }
                                 Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();
                             }
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (!activity.isDestroyed()) {
-                                whichDeviceSelect = -1;
                                 if (activity instanceof HomeActivity) {
+                                    whichDeviceSelect = -1;
+                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
                                     ((HomeActivity) activity).updateViewPagerForMyBar();
-                                    ((HomeActivity) activity).upDateControlCenterScreen();
                                 }
                                 Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
                             }
