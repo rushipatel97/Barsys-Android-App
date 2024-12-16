@@ -165,14 +165,11 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         ) {
             // waiting for glass
             runOnUiThread { showPlaceGlassScreen() }
-
-        } else if (message.equals("218," + whichStationSelected + ",405", ignoreCase = true)) {
+        } else if (message.equals("218,$whichStationSelected,405", ignoreCase = true)) {
             runOnUiThread { showDispensingScreen() }
-
         } else if (message.equals("202,401", ignoreCase = true)) {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                 runOnUiThread { showProcessCancelScreen() }
-
             } else {
                 runOnUiThread { showProcessCancelWithButtonScreen() }
 
@@ -202,7 +199,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 }
             }
 
-        } else if (message.equals("227," + whichStationSelected + ",401", ignoreCase = true)) {
+        } else if (message.equals("227,$whichStationSelected,401", ignoreCase = true)) {
             finish()
         }
     }
@@ -230,7 +227,6 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         yesNoLayout.visibility = View.GONE
         buttonOneTv.visibility = View.INVISIBLE
         buttonTwoTv.visibility = View.VISIBLE
-
         itemNameTv.text = "Place Glass"
         if (isFromStationCleanUp) {
             instructionTv.text =
@@ -239,7 +235,6 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             instructionTv.text =
                 "Place an empty glass on the glass tray to resume the flushing process."
         }
-
         buttonTwoTv.text = "Cancel"
     }
 

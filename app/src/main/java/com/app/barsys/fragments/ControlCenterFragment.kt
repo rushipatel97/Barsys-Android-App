@@ -175,7 +175,6 @@ class ControlCenterFragment : Fragment() {
                     .setCancelable(false)
                     .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
                         dialog.cancel()
-
                         BluetoothService.mBindedService!!.sendMessage("202")
                     }
                     .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }

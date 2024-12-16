@@ -115,11 +115,10 @@ class StationSelectionActivity : BaseActivity() {
                     intent.putExtra("whichStationSelected", whichStationSelected)
                     intent.putExtra("isFromStationCleanUp", isFromStationCleanUp)
                     startActivity(intent)
-                    finish()
+//                    finish()
                 } else {
                     showToast(resources.getString(R.string.str_device_not_connected))
                 }
-
             } else {
                 showToast(resources.getString(R.string.str_no_station_selected_please_select_a_station_first))
             }
