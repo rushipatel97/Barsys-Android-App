@@ -19,7 +19,6 @@ import java.util.Locale
 class RecipeMixerIngredientAdapter(private val context: Context,
                                    private val recipeList: ArrayList<CuratedIngredientsBaseModel>,
                                    private val qtyMeasurementText: String):
-
     RecyclerView.Adapter<RecipeMixerIngredientAdapter.IngredientHolder>() {
 
     inner class IngredientHolder(holder: View):RecyclerView.ViewHolder(holder) {
