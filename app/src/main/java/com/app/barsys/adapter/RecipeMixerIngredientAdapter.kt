@@ -61,6 +61,6 @@ class RecipeMixerIngredientAdapter(private val context: Context,
             Constants.mGetMLFromRoundUp(ingredient.baseQuantValue)
         }
         holder.ingredientValueTv.text = String.format(qty + " " + qtyMeasurementText.toUpperCase(Locale.getDefault()))
-        Log.d("TAG", "Recipe Name: ${ingredient.recipeName}")
+//        Log.d("TAG", "Recipe Name: ${ingredient.recipeName}")
     }
 }
