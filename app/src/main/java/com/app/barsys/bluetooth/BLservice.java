@@ -436,7 +436,6 @@ public class BLservice implements DataListener {
                             if (!activity.isDestroyed()) {
                                 whichDeviceSelect = -1;
                                 if (activity instanceof HomeActivity) {
-                                    ((HomeActivity) activity).updateViewPagerForMyBar();
                                     ((HomeActivity) activity).upDateControlCenterScreen();
                                 }
                                 Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();

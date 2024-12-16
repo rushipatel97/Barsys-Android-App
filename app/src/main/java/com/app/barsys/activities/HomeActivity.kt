@@ -1423,7 +1423,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         runOnUiThread {
             try {
                 val fragmentManager = supportFragmentManager
-                val oldFragment = viewPagerFragmentAdapter.getItem(3)
+                val oldFragment = viewPagerFragmentAdapter.getItem(0)
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
@@ -1452,7 +1452,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         runOnUiThread {
             try {
                 val fragmentManager = supportFragmentManager
-                val oldFragment = viewPagerFragmentAdapter.getItem(1)
+                val oldFragment = viewPagerFragmentAdapter.getItem(0)
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
