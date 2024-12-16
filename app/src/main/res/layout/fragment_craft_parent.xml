@@ -102,7 +102,7 @@
                 android:background="@drawable/capsule_shape_fill_round_corner"
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center"
-                android:text="My Bar"
+                android:text="@string/my_bar"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 

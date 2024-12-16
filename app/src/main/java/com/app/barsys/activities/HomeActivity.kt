@@ -952,13 +952,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onResume()
         if (mBindedService != null && mBindedService!!.btConnect) {
             ConnectionReceiver.bindListener(this)
-            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
-
-                if (currentFragment is MyBarFragment) {
-                    updateViewPagerForStation()
-                }
-            }
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
@@ -1212,14 +1205,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 countDownTimer!!.cancel()
                 countDownTimer = null
             }
+            if (!(mBindedService != null && mBindedService!!.btConnect)) {
+                whichDeviceSelect = -1
+            }
+
             searchableDeviceDialog!!.dismiss()
             openDialog()
+
         }
 
         closeImageView.setOnClickListener {
             isSearchDialogCancel = true
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
+            }
+            if (!(mBindedService != null && mBindedService!!.btConnect)) {
+                whichDeviceSelect = -1
             }
             searchableDeviceDialog!!.dismiss()
         }
@@ -1438,11 +1439,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForStation() {
         runOnUiThread {
             try {
-               /* val fragmentManager = supportFragmentManager
-                val oldFragment = viewPagerFragmentAdapter.getItem(3)
-                val fragmentTransaction = fragmentManager.beginTransaction()
-                fragmentTransaction.remove(oldFragment)
-                fragmentTransaction.commitNow()*/
+                /* val fragmentManager = supportFragmentManager
+                 val oldFragment = viewPagerFragmentAdapter.getItem(3)
+                 val fragmentTransaction = fragmentManager.beginTransaction()
+                 fragmentTransaction.remove(oldFragment)
+                 fragmentTransaction.commitNow()*/
 
                 // comment for lock screen
                 /*if (Commons.isHostModeEnable()) {
@@ -1455,8 +1456,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
 
-               /* viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()*/
+                /* viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                 viewPagerFragmentAdapter.notifyDataSetChanged()*/
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                 if (currentFragment is CraftParentFragment) {
@@ -1498,8 +1499,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
 
-               /* viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                viewPagerFragmentAdapter.notifyDataSetChanged()*/
+                /* viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                 viewPagerFragmentAdapter.notifyDataSetChanged()*/
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                 if (currentFragment is CraftParentFragment) {

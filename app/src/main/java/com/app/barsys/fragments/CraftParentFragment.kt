@@ -19,9 +19,12 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionCustomDialog
+import com.app.barsys.utils.MoreOptionForCraftDialog
 
 class CraftParentFragment : Fragment() {
     private lateinit var myBarOrStationTv: TextView
@@ -86,6 +89,11 @@ class CraftParentFragment : Fragment() {
                 (activity as HomeActivity).clickOnBluetooth()
             }
         }
+        moreIv.setOnClickListener {
+            val customDialog = MoreOptionForCraftDialog(requireActivity(), moreIv)
+            customDialog.show()
+        }
+
         val buttons = listOf(myBarOrStationTv, readyToPourTv)
         setViewPager(craftViewPager, buttons)
 
@@ -99,6 +107,31 @@ class CraftParentFragment : Fragment() {
         updateButtonBackgrounds(0, buttons)
 
         craftViewPager.setCurrentItem(0, false)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (myBarOrStationTv.text.toString().equals(resources.getString(R.string.my_bar))) {
+                    updateFragments()
+                }
+            } else {
+                if (myBarOrStationTv.text.toString()
+                        .equals(resources.getString(R.string.station))
+                ) {
+                    updateFragments()
+                }
+
+            }
+        } else {
+            if (myBarOrStationTv.text.toString()
+                    .equals(resources.getString(R.string.station))
+            ) {
+                whichDeviceSelect = -1
+                updateFragments()
+            }
+        }
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
@@ -128,15 +161,15 @@ class CraftParentFragment : Fragment() {
     fun updateFragments() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                myBarOrStationTv.text = "Station"
+                myBarOrStationTv.text = resources.getString(R.string.station)
                 updateViewPagerFragment(craftViewPager, StationFragment(), 0)
             } else {
                 updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
-                myBarOrStationTv.text = "My Bar"
+                myBarOrStationTv.text = resources.getString(R.string.my_bar)
             }
         } else {
             updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
-            myBarOrStationTv.text = "My Bar"
+            myBarOrStationTv.text = resources.getString(R.string.my_bar)
         }
     }
 

@@ -16,6 +16,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -59,6 +60,7 @@ class CraftFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var lockIv: ImageView
+    private lateinit var readyToPourInfoIv: ImageView
     private lateinit var barsysImg: ImageView
     private lateinit var mainLayout: RelativeLayout
     private lateinit var lockLayout: RelativeLayout
@@ -113,6 +115,7 @@ class CraftFragment : Fragment() {
         mainLayout = view.findViewById(R.id.mainLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         lockLayout = view.findViewById(R.id.lockLayout)
+        readyToPourInfoIv = view.findViewById(R.id.readyToPourInfoIv)
         likeImg.setOnClickListener {
             if (Commons.isHostModeEnable()) {
                 Config.openExitHostModeConfirmationDialog(requireContext())
@@ -155,6 +158,9 @@ class CraftFragment : Fragment() {
             val intent = Intent(context, AllMixListActivity::class.java)
             intent.putExtra(Constants.isFromStarterKit, true)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+        readyToPourInfoIv.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(readyToPourInfoIv,requireContext(),0)
         }
     }
 

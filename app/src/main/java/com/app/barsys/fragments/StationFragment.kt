@@ -36,6 +36,7 @@ class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
     private lateinit var bluetoothImg: ImageView
+    private lateinit var stationInfoIv: ImageView
     private lateinit var layoutOneStation: LinearLayout
     private lateinit var layoutTwoStation: LinearLayout
     private lateinit var layoutThreeStation: LinearLayout
@@ -109,6 +110,7 @@ class StationFragment : Fragment() {
         nameFourStation = view.findViewById(R.id.nameFourStation)
         nameFiveStation = view.findViewById(R.id.nameFiveStation)
         nameSixStation = view.findViewById(R.id.nameSixStation)
+        stationInfoIv = view.findViewById(R.id.stationInfoIv)
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -122,7 +124,9 @@ class StationFragment : Fragment() {
                 (activity as HomeActivity).clickOnBluetooth()
             }
         }
-
+        stationInfoIv.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
+        }
 
         profileImg.setOnClickListener {
             if (activity is HomeActivity) {

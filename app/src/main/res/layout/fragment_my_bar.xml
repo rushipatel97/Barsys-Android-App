@@ -87,13 +87,13 @@
             android:gravity="center|start"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
-            android:text="My Bar"
+            android:text="@string/my_bar"
             android:textColor="@color/box_text_color"
             android:textSize="20sp"
             android:visibility="visible" />
 
         <ImageView
-            android:id="@+id/readyToPourInfoIv"
+            android:id="@+id/myBarInfoIv"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_centerVertical="true"
