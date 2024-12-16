@@ -2,15 +2,19 @@ package com.app.barsys.fragments
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
@@ -18,6 +22,7 @@ import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.SelectQuantityActivity
+import com.app.barsys.activities.StationActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -60,9 +65,21 @@ class StationFragment : Fragment() {
     private lateinit var nameFourStation: TextView
     private lateinit var nameFiveStation: TextView
     private lateinit var nameSixStation: TextView
+    private lateinit var llHeadline: LinearLayout
+    private lateinit var ivBack: ImageView
+    private lateinit var ivInfo: ImageView
     private var isSelectedPosition = -1
     private var stationIngredientsList = ArrayList<StationModel>()
     private var isFromUpdateOrInsert = false
+
+    private val instructionsMyBar =
+        "1. Add ingredients to Stations.\n" +
+                "2. View cocktail recipes under Ready to Pour.\n" +
+                "3. Select a cocktail and enjoy!\n"
+
+
+
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -109,6 +126,24 @@ class StationFragment : Fragment() {
         nameFourStation = view.findViewById(R.id.nameFourStation)
         nameFiveStation = view.findViewById(R.id.nameFiveStation)
         nameSixStation = view.findViewById(R.id.nameSixStation)
+        llHeadline = view.findViewById(R.id.llHeadline)
+        ivBack = view.findViewById(R.id.ivBack)
+        ivInfo = view.findViewById(R.id.ivInfo)
+
+        val arg = arguments
+        if (arg != null && arg.containsKey(Constants.isFromStationActivity)) {
+            val isFromStationActivity = arg.getBoolean(Constants.isFromStationActivity, false)
+            if (isFromStationActivity) {
+                llHeadline.visibility = View.VISIBLE
+            }
+            ivBack.setOnClickListener {
+                (activity as StationActivity).finishStationActivity()
+            }
+            ivInfo.setOnClickListener {
+                tooltipPopUpWindow()
+            }
+            setBluetoothIcon()
+        }
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -120,6 +155,9 @@ class StationFragment : Fragment() {
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
                 (activity as HomeActivity).clickOnBluetooth()
+            } else if (activity is StationActivity) {
+                (activity as StationActivity).callFunctionAtHomeActivity()
+                (activity as StationActivity).finish()
             }
         }
 
@@ -146,6 +184,42 @@ class StationFragment : Fragment() {
         }
         layoutSixStation.setOnClickListener {
             setIntent(6)
+        }
+    }
+
+    private fun tooltipPopUpWindow() {
+        PopupWindow(ivInfo.context).apply {
+            val inflater = LayoutInflater.from(ivInfo.context)
+            contentView =
+                inflater.inflate(R.layout.dialog_tooltip_for_station, null).apply {
+                    measure(
+                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+                    )
+                }
+            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
+            instructionsTv.text = instructionsMyBar.trim()
+            /*Handler(Looper.getMainLooper()).postDelayed(
+                kotlinx.coroutines.Runnable { dismiss() },
+                5000
+            )*/
+            isOutsideTouchable = true
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }.also { popupWindow ->
+            // Absolute location of the anchor view
+            val location = IntArray(2).apply {
+                ivInfo.getLocationOnScreen(this)
+            }
+//            val size = Size(
+//                popupWindow.contentView.measuredWidth,
+//                popupWindow.contentView.measuredHeight
+//            )
+            popupWindow.showAtLocation(
+                ivInfo,
+                Gravity.BOTTOM and Gravity.START,
+                location[0] - 1000,
+                location[1] + 55
+            )
         }
     }
 

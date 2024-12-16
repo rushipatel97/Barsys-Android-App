@@ -23,16 +23,6 @@
             android:contentDescription="@string/app_name"
             android:src="@drawable/barsys_icon_explore" />
 
-        <ImageView
-            android:id="@+id/backImg"
-            android:layout_width="32dp"
-            android:layout_height="32dp"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="10dp"
-            android:contentDescription="@string/app_name"
-            android:src="@drawable/left_arrow"
-            android:visibility="gone" />
-
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -114,7 +104,7 @@
         <ImageView
             android:id="@+id/ivConnectedInfo"
             android:layout_width="24dp"
-            android:layout_height="match_parent"
+            android:layout_height="24dp"
             android:layout_marginStart="8dp"
             android:src="@drawable/icon_connected" />
     </LinearLayout>
@@ -380,7 +370,7 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/llMenuBar"
+                android:id="@+id/llMyBar"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_rowWeight="1"

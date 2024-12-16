@@ -487,8 +487,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val versionTv = findViewById<TextView>(R.id.version_tv)
         userNameTv = findViewById<TextView>(R.id.userNameTv)
         profileImg = findViewById<RoundedImageView>(R.id.profileImg)
-
-
         closeImg = findViewById(R.id.close_img)
         deviceIcon = findViewById(R.id.deviceIcon)
         bluetoothIv = findViewById(R.id.bluetoothIv)
@@ -635,7 +633,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
 
         systemResetTv.setOnClickListener {
-
             if (mBindedService != null && mBindedService!!.btConnect) {
                 val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
                 builder.setMessage("Are you sure you want to reset system?")
@@ -896,10 +893,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             setOnResume()
             bluetoothClick()
             isSearchDialogCancel = false;
-
             //openDialog2(HashMap())
         }
-
         dialog.show()
     }
 
@@ -982,8 +977,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 openDialog()
             }
         }
-
-
     }
 
     private fun openBluetoothOnPermissionDialog() {
@@ -1222,6 +1215,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
             }
+            whichDeviceSelect = -1
             searchableDeviceDialog!!.dismiss()
         }
 
@@ -1321,15 +1315,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     resources, R.drawable.bluetooth_disable, null
                 )
             )
-
-            if (whichTab == 4) {
-                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(4)
-
-                if (currentFragment is ControlCenterFragment) {
-                    updateViewPagerForControlCenter()
-                }
-            }
-
         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 imageView5.setImageDrawable(
@@ -1442,24 +1427,20 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
-
                 if (Commons.isHostModeEnable()) {
                     setTab(1)
-                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                    viewPagerFragmentAdapter.setFragment(1, StationFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
                 } else {
-                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
+                    viewPagerFragmentAdapter.setFragment(1, StationFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
-                    setTab(3)
+                    setTab(1)
                 }
-
-                tabTextView4.text = "Station"
+                tabTextView1.text = "Station"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
-
         }
-
     }
 
     fun saveDeviceName360(machineName: String) {
@@ -1471,22 +1452,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         runOnUiThread {
             try {
                 val fragmentManager = supportFragmentManager
-                val oldFragment = viewPagerFragmentAdapter.getItem(3)
+                val oldFragment = viewPagerFragmentAdapter.getItem(1)
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
 
                 if (Commons.isHostModeEnable()) {
                     setTab(1)
-                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                    viewPagerFragmentAdapter.setFragment(1, MyBarFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
                 } else {
-                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
+                    viewPagerFragmentAdapter.setFragment(1, MyBarFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
-                    setTab(3)
+                    setTab(1)
                 }
 
-                tabTextView4.text = "My Bar"
+                tabTextView1.text = "My Bar"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }

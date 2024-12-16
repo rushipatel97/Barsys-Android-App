@@ -29,6 +29,40 @@
                 android:layout_height="65dp"
                 android:background="@drawable/header_opaque_mash">
 
+                <LinearLayout
+                    android:id="@+id/llHeadline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="28dp"
+                    android:gravity="center_vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/ivBack"
+                        android:layout_width="8dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="24dp"
+                        android:src="@drawable/icon_back_button"
+                        tools:ignore="ContentDescription" />
+
+                    <TextView
+                        android:id="@+id/tvStationInfo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/sf_pro_display_bold"
+                        android:text="@string/station_menu"
+                        android:textColor="@color/white"
+                        android:textSize="20sp" />
+
+                    <ImageView
+                        android:id="@+id/ivInfo"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="8dp"
+                        android:src="@drawable/icon_info" />
+                </LinearLayout>
+
                 <ImageView
                     android:id="@+id/bluetoothImg"
                     android:layout_width="24dp"
@@ -154,7 +188,6 @@
                         android:text=""
                         android:textColor="@color/white"
                         android:textSize="12dp" />
-
                 </LinearLayout>
 
                 <LinearLayout

@@ -2,11 +2,16 @@ package com.app.barsys.fragments
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -25,8 +30,8 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Constants
+
 
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     SelectedMixerInventoryAdapter.DeleteItem {
@@ -45,6 +50,16 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var liquorCountTv: TextView
     private lateinit var myMixerTextTv: TextView
     private lateinit var mixerCountTv: TextView
+    private lateinit var llHeadline: LinearLayout
+    private lateinit var ivBack: ImageView
+    private lateinit var ivInfo: ImageView
+    private lateinit var tvMenuInfo: TextView
+
+    private val instructionsMyBar =
+        "1. Add liquor and mixer to My Bar.\n" +
+                "2. View cocktail recipes under Ready to Pour.\n" +
+                "3. Select a cocktail and enjoy!"
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -75,6 +90,27 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         liquorCountTv = view.findViewById(R.id.liquorCountTv)
         myMixerTextTv = view.findViewById(R.id.myMixerTextTv)
         mixerCountTv = view.findViewById(R.id.mixerCountTv)
+        llHeadline = view.findViewById(R.id.llHeadline)
+        ivBack = view.findViewById(R.id.ivBack)
+        ivInfo = view.findViewById(R.id.ivInfo)
+        tvMenuInfo = view.findViewById(R.id.tvMenuInfo)
+
+        val arg = arguments
+        if (arg != null && arg.containsKey(Constants.isFromControlCenter)) {
+            val isFromControlCenter = arg.getBoolean(Constants.isFromControlCenter)
+            if (isFromControlCenter) {
+                barsysImg.visibility = View.GONE
+                llHeadline.visibility = View.VISIBLE
+                tvMenuInfo.text = getString(R.string.my_bar)
+            }
+            ivBack.setOnClickListener {
+                (activity as MyBarActivity).finishMyBarActivity()
+            }
+
+            ivInfo.setOnClickListener {
+                tooltipPopUpWindow()
+            }
+        }
 
         addLiquorLayout.setOnClickListener {
             val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
@@ -98,6 +134,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
                 (activity as HomeActivity).clickOnBluetooth()
+            } else if (activity is MyBarActivity) {
+                (activity as MyBarActivity).callFunctionAtHomeActivity()
+                (activity as MyBarActivity).finish()
             }
         }
 
@@ -105,12 +144,12 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             requireActivity().finish()
         }
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-            backImg.visibility = View.VISIBLE
+            backImg.visibility = View.GONE
             barsysImg.visibility = View.GONE
             userImg.visibility = View.GONE
         } else {
             backImg.visibility = View.GONE
-            barsysImg.visibility = View.VISIBLE
+            barsysImg.visibility = View.GONE
             userImg.visibility = View.VISIBLE
         }
 
@@ -120,6 +159,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             }
         }
     }
+
     fun setBluetoothIcon() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
@@ -131,6 +171,42 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     override fun onResume() {
         super.onResume()
         setBluetoothIcon()
+    }
+
+    private fun tooltipPopUpWindow() {
+        PopupWindow(ivInfo.context).apply {
+            val inflater = LayoutInflater.from(ivInfo.context)
+            contentView =
+                inflater.inflate(R.layout.dialog_tooltip_info, null).apply {
+                    measure(
+                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+                    )
+                }
+            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
+            instructionsTv.text = instructionsMyBar.trim()
+            /*Handler(Looper.getMainLooper()).postDelayed(
+                kotlinx.coroutines.Runnable { dismiss() },
+                5000
+            )*/
+            isOutsideTouchable = true
+            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        }.also { popupWindow ->
+            // Absolute location of the anchor view
+            val location = IntArray(2).apply {
+                ivInfo.getLocationOnScreen(this)
+            }
+//            val size = Size(
+//                popupWindow.contentView.measuredWidth,
+//                popupWindow.contentView.measuredHeight
+//            )
+            popupWindow.showAtLocation(
+                ivInfo,
+                Gravity.BOTTOM and Gravity.START,
+                location[0] - 1000,
+                location[1] + 55
+            )
+        }
     }
 
     @Deprecated("Deprecated in Java")
@@ -169,7 +245,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         )?.userInventoryMixerDao()?.allUser!!
         for (i in userInventoryBaseModels.indices) {
             userInventoryBaseModels[i].name =
-                AppDatabase.getDatabase(requireActivity())?.buParentIngredientDao()?.getName(userInventoryBaseModels[i].fkIngredientBase)
+                AppDatabase.getDatabase(requireActivity())?.buParentIngredientDao()
+                    ?.getName(userInventoryBaseModels[i].fkIngredientBase)
         }
         for (i in userInventoryMixerModels.indices) {
 //            userInventoryMixerModels[i].name =
@@ -226,11 +303,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 )
             }
 
-          /*  AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                myLiquorSelectRv, requireContext(), liquorAndMixerItemModel,
-                null, null,
-                myLiquorSelectRv.layoutManager as LinearLayoutManager
-            )*/
+            /*  AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                  myLiquorSelectRv, requireContext(), liquorAndMixerItemModel,
+                  null, null,
+                  myLiquorSelectRv.layoutManager as LinearLayoutManager
+              )*/
 
         } else {
             myLiquorSelectRv.visibility = View.GONE

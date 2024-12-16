@@ -375,6 +375,7 @@ public class BLservice implements DataListener {
             switch (newState) {
                 case BluetoothProfile.STATE_CONNECTED:
                     btConnect = true;
+                    Log.d("TAG", "onConnectionStateChange: State Connected Taresh");
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -384,7 +385,6 @@ public class BLservice implements DataListener {
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-
                             String machineName = gatt.getDevice().getName();
                             if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) ||
                                     machineName.toUpperCase().contains("basys_360".toUpperCase())) {
@@ -394,7 +394,6 @@ public class BLservice implements DataListener {
                                     ((RecipeActivity) activity).saveDeviceName360(machineName.trim());
                                 }
                             }
-
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForStation();
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
@@ -433,7 +432,6 @@ public class BLservice implements DataListener {
                     btConnect = false;
 
                     activity.runOnUiThread(() -> {
-
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (!activity.isDestroyed()) {
                                 whichDeviceSelect = -1;

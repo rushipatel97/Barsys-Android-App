@@ -7,15 +7,39 @@ import android.os.Bundle
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.fragments.MyBarFragment
+import com.app.barsys.utils.Constants
 
 class MyBarActivity : BaseActivity() {
+
+    private var isFromControlCenter = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_bar)
+
+        val intent = intent
+        if (intent != null) {
+            isFromControlCenter = intent.getBooleanExtra(Constants.isFromControlCenter, false)
+        }
+
+        val myBarFragment = MyBarFragment()
         val fragmentTransaction = supportFragmentManager.beginTransaction()
-        fragmentTransaction.replace(R.id.fragment_container, MyBarFragment())
+        if (isFromControlCenter) {
+            val bundle = Bundle()
+            bundle.putBoolean(Constants.isFromControlCenter, isFromControlCenter)
+            myBarFragment.arguments = bundle
+        }
+        fragmentTransaction.replace(R.id.fragment_container, myBarFragment)
         //fragmentTransaction.addToBackStack(null)  // Optional: Add to back stack to allow user to navigate back
         fragmentTransaction.commit()
+    }
+
+    fun finishMyBarActivity() {
+        finish()
+    }
+
+    fun callFunctionAtHomeActivity() {
+        (activity as HomeActivity).clickOnBluetooth()
     }
 
     fun updateTabScreen(tabPosition: Int) {

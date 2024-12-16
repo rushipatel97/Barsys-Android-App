@@ -126,6 +126,7 @@
 
     <!--Home Screen-->
     <string name="str_please_connect_to_coaster">Please connect to coaster</string>
+    <string name="str_please_connect_to_360">Please connect to 360</string>
     <string name="str_mixer_ingredient_removed">Mixer Ingredient Removed</string>
     <string name="str_liquor_ingredient_removed">Liquor Ingredient Removed</string>
     <string name="str_station_add_successfully">Station added successfully!</string>

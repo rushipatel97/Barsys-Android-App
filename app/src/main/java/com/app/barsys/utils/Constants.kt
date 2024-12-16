@@ -71,6 +71,11 @@ object Constants {
     //picker tags
     const val countryPicker = "COUNTRY_PICKER"
 
+    //keys
+    const val isFromStationActivity = "isFromStationActivity"
+    const val station = "Station"
+    const val isFromControlCenter = "isFromControlCenter"
+
     //api tags
     const val loginV1 = "loginV1"
     const val verifyPhone = "verifyPhone"
@@ -542,17 +547,6 @@ object Constants {
         return if (!input.contains("\n")) {
             // Use a regex to dynamically find and add newlines before numbered steps
             input.replace(Regex("(\\d+\\.)"), "\n\n$1").trim()
-        } else {
-            // Return the original string if it already contains newlines
-            input
-        }
-    }
-
-    fun addNewLinesIfMissingForTooltip(input: String): String {
-        // Check if the string contains newline characters
-        return if (!input.contains("\n")) {
-            // Use a regex to dynamically find and add newlines before numbered steps
-            input.replace(Regex("(\\d+\\.)"), "\n$1 ").trim()
         } else {
             // Return the original string if it already contains newlines
             input
