@@ -126,6 +126,7 @@
 
     <!--Home Screen-->
     <string name="str_please_connect_to_coaster">Please connect to coaster</string>
+    <string name="str_please_connect_to_360">Please connect to 360</string>
     <string name="str_mixer_ingredient_removed">Mixer Ingredient Removed</string>
     <string name="str_liquor_ingredient_removed">Liquor Ingredient Removed</string>
     <string name="str_station_add_successfully">Station added successfully!</string>
@@ -180,10 +181,10 @@
     <string name="str_no_device_found">No device found</string>
 
     <!--BLservice-->
-    <string name="str_connected_to_coaster">Connected to Coaster</string>
-    <string name="str_connected_to_barsys360">Connected to Barsys360</string>
-    <string name="str_disconnected_from_coaster">Disconnected from Coaster</string>
-    <string name="str_disconnected_from_barsys360">Disconnected from Barsys360</string>
+    <string name="str_connected_to_coaster">Coaster 2.0 has been connected</string>
+    <string name="str_connected_to_barsys360">Barsys 360 has been connected</string>
+    <string name="str_disconnected_from_coaster">Coaster 2.0 has been disconnected.</string>
+    <string name="str_disconnected_from_barsys360">Barsys 360 has been disconnected.</string>
     <string name="airship_app_staging_key">n84EONdRRXCEJIGiJm8DUw</string>
     <string name="airship_secret_staging_key">NgypQrOKR0mtwEUyVprDeQ</string>
 
@@ -278,4 +279,13 @@
     <string name="barsysMixlist">Barsys Mixlists</string>
     <string name="cocktailsStarterKit">Cocktail Starter Kits</string>
     <string name="enter_valid_passcode">Enter valid passcode</string>
+    <string name="controlCenter">Control Center</string>
+    <string name="quickGuide">Quick Guide:</string>
+    <string name="station_clean">Station Clean</string>
+    <string name="station_flush">Station Flush</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="system_reset">System Reset</string>
+    <string name="tutorial">Tutorial</string>
+    <string name="station_menu">Station Menu</string>
+    <string name="systemResetSuccessful">System Reset Successful!</string>
 </resources>

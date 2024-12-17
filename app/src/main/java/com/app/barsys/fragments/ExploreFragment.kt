@@ -497,29 +497,34 @@ class ExploreFragment : Fragment() {
     }*/
 
     private fun setCocktailsStarterKit() {
-        layoutTitleTextNine.text = context?.getString(R.string.cocktailsStarterKit)
         val playListCategoryModels: List<PlayListsTable> =
             AppDatabase.getDatabase(requireActivity())!!
                 .playlistDao()!!.allStarterKitLimit
-        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-        val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
-        val gridLayoutManager = GridLayoutManager(context, 2)
-        gridLayoutManager.orientation = RecyclerView.HORIZONTAL
-        recyclerViewNine.layoutManager = layoutManager
-        recyclerViewNine.adapter = readyAdapter
-        recyclerViewNine.onFlingListener = null
+        if (playListCategoryModels.isNotEmpty()) {
+            layout9.visibility = View.VISIBLE
+            layoutTitleTextNine.text = context?.getString(R.string.cocktailsStarterKit)
+            val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+            val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
+            val gridLayoutManager = GridLayoutManager(context, 2)
+            gridLayoutManager.orientation = RecyclerView.HORIZONTAL
+            recyclerViewNine.layoutManager = layoutManager
+            recyclerViewNine.adapter = readyAdapter
+            recyclerViewNine.onFlingListener = null
 
-        AnalyticsEvent().setPostCountFromRecyclerGridView(
-            recyclerViewNine, requireContext(), null, playListCategoryModels,
-            recyclerViewNine.layoutManager as LinearLayoutManager
-        )
+            AnalyticsEvent().setPostCountFromRecyclerGridView(
+                recyclerViewNine, requireContext(), null, playListCategoryModels,
+                recyclerViewNine.layoutManager as LinearLayoutManager
+            )
 
-        seeAllLayout.visibility = View.VISIBLE
-        seeAllLayoutCocktailsStarterKit.setOnClickListener {
+            seeAllLayout.visibility = View.VISIBLE
+            seeAllLayoutCocktailsStarterKit.setOnClickListener {
 //            val intent = Intent(context, ExploreRecipeActivity::class.java)
-            val intent = Intent(context, AllMixListActivity::class.java)
-            intent.putExtra(Constants.isFromStarterKit, true)
-            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                val intent = Intent(context, AllMixListActivity::class.java)
+                intent.putExtra(Constants.isFromStarterKit, true)
+                requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            }
+        } else {
+            layout9.visibility = View.GONE
         }
     }
 
@@ -581,7 +586,6 @@ class ExploreFragment : Fragment() {
             playAgainVideo()
         }
         setBluetoothIcon()
-
     }
 
     private fun setCrowdFavorites() {

@@ -72,6 +72,11 @@ object Constants {
     const val countryPicker = "COUNTRY_PICKER"
     const val isFromStarterKit = "StarterKit"
 
+    //keys
+    const val isFromStationActivity = "isFromStationActivity"
+    const val station = "Station"
+    const val isFromControlCenter = "isFromControlCenter"
+
     //api tags
     const val loginV1 = "loginV1"
     const val verifyPhone = "verifyPhone"

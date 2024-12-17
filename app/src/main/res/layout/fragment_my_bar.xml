@@ -4,18 +4,19 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/black"
     tools:context=".fragments.CreateFragment">
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:visibility="gone"
         android:background="@drawable/barsys_coaster_main_bg" />
 
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="65dp"
+        android:background="@drawable/header_opaque_mash">
 
         <ImageView
             android:id="@+id/barsysImg"
@@ -23,9 +24,43 @@
             android:layout_height="29dp"
             android:layout_centerVertical="true"
             android:layout_marginStart="30dp"
-            android:visibility="gone"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/barsys_icon_explore" />
+            android:src="@drawable/barsys_icon_explore"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/llHeadline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="28dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:visibility="gone"
+                android:id="@+id/ivBack"
+                android:layout_width="8dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="24dp"
+                android:src="@drawable/icon_back_button"
+                tools:ignore="ContentDescription" />
+
+            <TextView
+                android:id="@+id/tvMenuInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/sf_pro_display_bold"
+                android:text="@string/my_bar"
+                android:textColor="@color/white"
+                android:textSize="20sp" />
+
+            <ImageView
+                android:id="@+id/ivInfo"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/icon_info" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/backImg"
@@ -41,17 +76,15 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:visibility="gone"
             android:layout_centerVertical="true"
-            android:orientation="horizontal">
+            android:layout_marginEnd="20dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
 
             <ImageView
                 android:id="@+id/bluetoothImg"
                 android:layout_width="24dp"
                 android:layout_height="21dp"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="15dp"
-                android:layout_toStartOf="@+id/likeImg"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/bluetooth_disable" />
 
@@ -59,7 +92,7 @@
                 android:id="@+id/likeImg"
                 android:layout_width="24dp"
                 android:layout_height="21dp"
-                android:layout_marginEnd="15dp"
+                android:layout_marginStart="15dp"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/heart_create" />
 
@@ -68,37 +101,13 @@
                 android:id="@+id/userImg"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="15dp"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/user_create"
-                android:tint="@color/white"
                 app:tint="@color/white" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/layoutTitleText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="15dp"
-            android:layout_marginEnd="10dp"
-            android:fontFamily="@font/sf_pro_display_semibold"
-            android:gravity="center|start"
-            android:letterSpacing="0.01"
-            android:lineSpacingExtra="0sp"
-            android:text="@string/my_bar"
-            android:textColor="@color/box_text_color"
-            android:textSize="20sp"
-            android:visibility="visible" />
 
-        <ImageView
-            android:id="@+id/myBarInfoIv"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:layout_centerVertical="true"
-            android:layout_toEndOf="@+id/layoutTitleText"
-            android:src="@drawable/info_img" />
     </RelativeLayout>
 
     <ScrollView

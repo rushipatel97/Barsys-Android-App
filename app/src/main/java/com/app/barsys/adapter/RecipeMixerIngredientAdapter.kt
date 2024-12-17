@@ -19,7 +19,6 @@ import java.util.Locale
 class RecipeMixerIngredientAdapter(private val context: Context,
                                    private val recipeList: ArrayList<CuratedIngredientsBaseModel>,
                                    private val qtyMeasurementText: String):
-
     RecyclerView.Adapter<RecipeMixerIngredientAdapter.IngredientHolder>() {
 
     inner class IngredientHolder(holder: View):RecyclerView.ViewHolder(holder) {
@@ -61,6 +60,6 @@ class RecipeMixerIngredientAdapter(private val context: Context,
             Constants.mGetMLFromRoundUp(ingredient.baseQuantValue)
         }
         holder.ingredientValueTv.text = String.format(qty + " " + qtyMeasurementText.toUpperCase(Locale.getDefault()))
-        Log.d("TAG", "Recipe Name: ${ingredient.recipeName}")
+//        Log.d("TAG", "Recipe Name: ${ingredient.recipeName}")
     }
 }

@@ -3,6 +3,8 @@ package com.app.barsys.activities
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -115,15 +117,26 @@ class StationSelectionActivity : BaseActivity() {
                     intent.putExtra("whichStationSelected", whichStationSelected)
                     intent.putExtra("isFromStationCleanUp", isFromStationCleanUp)
                     startActivity(intent)
-                    finish()
+//                    finish()
+                    Handler(Looper.getMainLooper()).postDelayed({resetPreferences()}, 1000L)
                 } else {
                     showToast(resources.getString(R.string.str_device_not_connected))
                 }
-
             } else {
                 showToast(resources.getString(R.string.str_no_station_selected_please_select_a_station_first))
             }
         }
+    }
+
+    private fun resetPreferences() {
+        whichStationSelected = 0
+        isFromStationCleanUp = true
+        oneStationProgress.progress = 0
+        twoStationProgress.progress = 0
+        threeStationProgress.progress = 0
+        fourStationProgress.progress = 0
+        fiveStationProgress.progress = 0
+        sixStationProgress.progress = 0
     }
 
     private fun setStationSelection(position: Int) {
