@@ -1442,7 +1442,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 //setTab(3)
 
-                tabTextView4.text = "My Bar"
+//                tabTextView4.text = "Search"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
@@ -2326,9 +2326,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-
     override fun onProgress(progress: Int, text: String) {
     }
-
-
 }
