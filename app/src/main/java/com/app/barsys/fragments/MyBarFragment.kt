@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -98,10 +99,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         val arg = arguments
         if (arg != null && arg.containsKey(Constants.isFromControlCenter)) {
             val isFromControlCenter = arg.getBoolean(Constants.isFromControlCenter)
+            Log.d("TAG", "isFromControlCenter: $isFromControlCenter")
             if (isFromControlCenter) {
                 barsysImg.visibility = View.GONE
                 llHeadline.visibility = View.VISIBLE
-                tvMenuInfo.text = getString(R.string.my_bar)
+                userImg.visibility = View.GONE
             }
             ivBack.setOnClickListener {
                 (activity as MyBarActivity).finishMyBarActivity()
@@ -150,7 +152,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         } else {
             backImg.visibility = View.GONE
             barsysImg.visibility = View.GONE
-            userImg.visibility = View.VISIBLE
+//            userImg.visibility = View.VISIBLE
+            userImg.visibility = View.GONE
         }
 
         userImg.setOnClickListener {

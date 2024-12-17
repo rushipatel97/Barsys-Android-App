@@ -135,6 +135,7 @@ class StationFragment : Fragment() {
             val isFromStationActivity = arg.getBoolean(Constants.isFromStationActivity, false)
             if (isFromStationActivity) {
                 llHeadline.visibility = View.VISIBLE
+                profileImg.visibility = View.GONE
             }
             ivBack.setOnClickListener {
                 (activity as StationActivity).finishStationActivity()
