@@ -33,7 +33,7 @@
             android:layout_marginStart="10dp"
             android:layout_toRightOf="@id/backImg"
             android:fontFamily="@font/sf_pro_display_semibold"
-            android:text="@string/barsAndBrands"
+            android:text="@string/barsBrands"
             android:textColor="@color/white"
             android:textSize="20dp" />
 

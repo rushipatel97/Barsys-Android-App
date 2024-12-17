@@ -267,7 +267,11 @@
     <string name="redirectingToMyBar">Redirecting to My Bar</string>
 
     //explore fragment
-    <string name="barsAndBrands">"Bars and Brands"</string>
+    <string name="barsBrandsAndMixologists">Bars, Brands and Mixologists</string>
+    <string name="barsBrands">Bars and Brands</string>
+    <string name="mixlists">Mixlists</string>
+    <string name="barsysMixlist">Barsys Mixlists</string>
+    <string name="cocktailsStarterKit">Cocktail Starter Kits</string>
     <string name="enter_valid_passcode">Enter valid passcode</string>
     <string name="controlCenter">Connected</string>
     <string name="quickGuide">Quick Guide:</string>

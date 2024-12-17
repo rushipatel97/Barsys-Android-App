@@ -9,6 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
+        android:layout_marginBottom="20dp"
         android:overScrollMode="never">
 
         <RelativeLayout
@@ -18,7 +19,7 @@
             <RelativeLayout
                 android:id="@+id/topLayout"
                 android:layout_width="match_parent"
-                android:layout_height="430dp">
+                android:layout_height="516dp">
 
                 <RelativeLayout
                     android:id="@+id/optionLayout"
@@ -104,10 +105,19 @@
                 android:paddingBottom="70dp">
 
                 <include
+                    android:id="@+id/layout9"
+                    layout="@layout/activity_sub_view_one"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="25dp" />
+
+                <include
                     android:id="@+id/layout8"
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" />
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/layout9"
+                    android:layout_marginBottom="25dp" />
 
                 <include
                     android:id="@+id/layout4"
@@ -115,15 +125,15 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/layout8"
-                    android:layout_marginTop="25dp" />
+                    android:layout_marginBottom="25dp"/>
 
                 <include
-                    android:id="@+id/layout6"
+                    android:id="@+id/layout3"
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/layout4"
-                    android:layout_marginTop="25dp" />
+                    android:layout_marginBottom="25dp" />
 
                 <include
                     android:id="@+id/layout2"
@@ -131,15 +141,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/layout3"
-                    android:layout_marginTop="25dp" />
-
-                <include
-                    android:id="@+id/layout3"
-                    layout="@layout/activity_sub_view_one"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/layout6"
-                    android:layout_marginTop="25dp" />
+                    android:layout_marginBottom="25dp" />
 
                 <include
                     android:id="@+id/layout7"
@@ -147,24 +149,30 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/layout2"
-                    android:layout_marginTop="25dp" />
+                    android:layout_marginBottom="25dp" />
 
                 <include
                     android:id="@+id/layout1"
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/layout5"
-                    android:layout_marginTop="25dp"
-                    android:visibility="gone" />
+                    android:layout_below="@+id/layout7"
+                    android:layout_marginBottom="25dp" />
 
                 <include
                     android:id="@+id/layout5"
                     layout="@layout/activity_sub_view_one"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/layout7"
-                    android:layout_marginTop="25dp" />
+                    android:layout_below="@+id/layout1"
+                    android:layout_marginBottom="25dp" />
+
+                <include
+                    android:visibility="gone"
+                    android:id="@+id/layout6"
+                    layout="@layout/activity_sub_view_one"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
             </RelativeLayout>
         </RelativeLayout>
     </ScrollView>

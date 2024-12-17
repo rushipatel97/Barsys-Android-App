@@ -298,7 +298,6 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                     Toast.LENGTH_LONG
                 ).show()
             }
-
         } else if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java)
@@ -315,6 +314,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
                 startActivity(intent)*/
             }
         } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
+            Log.d("TAG", "Inside Success VerifyPhoneAcc: $jsonElement")
             if (jsonElement is JsonObject) {
                 val intent = Intent(this, ConfirmCodeActivity::class.java)
                 intent.putExtra("isFromLogin", isFromLogin)

@@ -14,8 +14,8 @@
 
         <com.makeramen.roundedimageview.RoundedImageView
             android:id="@+id/bars_iv"
-            android:layout_width="136dp"
-            android:layout_height="136dp"
+            android:layout_width="152dp"
+            android:layout_height="152dp"
             android:src="@drawable/bars_img_1"
             app:riv_corner_radius="16dp" />
 

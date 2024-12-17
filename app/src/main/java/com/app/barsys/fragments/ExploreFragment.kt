@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Build
 import android.os.Bundle
-import android.os.Handler
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -26,14 +25,15 @@ import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.BarsAndMixologistsListActivity
+import com.app.barsys.activities.BarsBrandsMixologistActivity
 import com.app.barsys.activities.BarsListActivity
 import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
-import com.app.barsys.activities.ExploreRecipeActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoOptionListActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BarsAdapter
+import com.app.barsys.adapter.BarsBrandsMixologistsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ExploreRecipeAdapter
@@ -44,6 +44,7 @@ import com.app.barsys.adapter.VideoCarouselAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.models.BarsBrandsMixologistsModel
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
@@ -54,13 +55,11 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 
 class ExploreFragment : Fragment() {
-
     private lateinit var videoViewPager: ViewPager2
     private lateinit var titleTextView: TextView
     private lateinit var dotsIndicatorLayout: LinearLayout
@@ -72,6 +71,7 @@ class ExploreFragment : Fragment() {
     private lateinit var optionLayoutSix: RelativeLayout
     private lateinit var optionLayoutSeven: RelativeLayout
     private lateinit var optionLayoutEight: RelativeLayout
+    private lateinit var optionLayoutNine: RelativeLayout
     private lateinit var recyclerViewOne: RecyclerView
     private lateinit var recyclerViewTwo: RecyclerView
     private lateinit var recyclerViewThree: RecyclerView
@@ -80,6 +80,7 @@ class ExploreFragment : Fragment() {
     private lateinit var recyclerViewSix: RecyclerView
     private lateinit var recyclerViewSeven: RecyclerView
     private lateinit var recyclerViewEight: RecyclerView
+    private lateinit var recyclerViewNine: RecyclerView
     private lateinit var layout1: View
     private lateinit var layout2: View
     private lateinit var layout3: View
@@ -88,10 +89,12 @@ class ExploreFragment : Fragment() {
     private lateinit var layout6: View
     private lateinit var layout7: View
     private lateinit var layout8: View
+    private lateinit var layout9: View
     private lateinit var layoutTitleTextOne: TextView
     private lateinit var layoutTitleTextTwo: TextView
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var layoutTitleTextEight: TextView
+    private lateinit var layoutTitleTextNine: TextView
     private lateinit var seeAllLayout: RelativeLayout
     private lateinit var headerLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
@@ -99,6 +102,7 @@ class ExploreFragment : Fragment() {
     private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
     private lateinit var seeAllLayoutMedyo: RelativeLayout
+    private lateinit var seeAllLayoutCocktailsStarterKit: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
     private lateinit var layoutTitleTextSix: TextView
@@ -129,11 +133,12 @@ class ExploreFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
-
         setVideoViewPager()
         setBars()
+        setCocktailsStarterKit()
+//        setBarsBrandsMixologists()
         setupIndicator()
-//        setBlogPostLayout()
+        setBlogPostLayout()
         setCrowdFavorites()
         setExploreRecipes()
         setBarsysMixologist()
@@ -155,9 +160,10 @@ class ExploreFragment : Fragment() {
         layout3 = view.findViewById(R.id.layout3) // MixLists
         layout4 = view.findViewById(R.id.layout4) // Mixologist
         layout5 = view.findViewById(R.id.layout5) // Products
-        layout6 = view.findViewById(R.id.layout6) // Bars
+        layout6 = view.findViewById(R.id.layout6) // Bars Brands and Mixologists
         layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
         layout8 = view.findViewById(R.id.layout8) // Bars
+        layout9 = view.findViewById(R.id.layout9) // Cocktails Starter Kit
         likeImg = view.findViewById(R.id.like_img)
         profileImg = view.findViewById(R.id.profileImg)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
@@ -169,21 +175,25 @@ class ExploreFragment : Fragment() {
         optionLayoutSix = layout6.findViewById(R.id.optionlayout)
         optionLayoutSeven = layout7.findViewById(R.id.optionlayout)
         optionLayoutEight = layout8.findViewById(R.id.optionlayout)
+        optionLayoutNine = layout8.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
         layoutTitleTextEight = layout8.findViewById(R.id.layoutTitleText)
+        layoutTitleTextNine = layout8.findViewById(R.id.layoutTitleText)
         seeAllLayout = layout3.findViewById(R.id.seeAllLayout)
         seeAllLayoutMixologist = layout4.findViewById(R.id.seeAllLayout)
         seeAllLayoutBars = layout8.findViewById(R.id.seeAllLayout)
         seeAllLayoutMedyo = layout7.findViewById(R.id.seeAllLayout)
+        seeAllLayoutCocktailsStarterKit = layout9.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         layoutTitleTextSeven = layout7.findViewById(R.id.layoutTitleText)
+        layoutTitleTextNine = layout9.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
-        seeAllLayoutCrowd = layout2.findViewById<RelativeLayout>(R.id.seeAllLayout)
+        seeAllLayoutCrowd = layout2.findViewById(R.id.seeAllLayout)
         recyclerViewTwo = layout2.findViewById(R.id.recyclerViewOne)
         recyclerViewThree = layout3.findViewById(R.id.recyclerViewOne)
         recyclerViewFour = layout4.findViewById(R.id.recyclerViewOne)
@@ -192,6 +202,7 @@ class ExploreFragment : Fragment() {
         recyclerViewSix = layout6.findViewById(R.id.recyclerViewOne)
         recyclerViewSeven = layout7.findViewById(R.id.recyclerViewOne)
         recyclerViewEight = layout8.findViewById(R.id.recyclerViewOne)
+        recyclerViewNine = layout9.findViewById(R.id.recyclerViewOne)
 
         layout6.visibility = View.GONE
         seeAllLayoutProducts.visibility = View.GONE
@@ -279,7 +290,7 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBrandRecipe() {
-        layoutTitleTextFive.text = "Barsys Products"
+        layoutTitleTextFive.text = "Products"
         val productsList: ArrayList<BlogPostModel> = ArrayList()
         productsList.add(
             BlogPostModel(
@@ -310,7 +321,6 @@ class ExploreFragment : Fragment() {
         )
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-
         val readyAdapter = ProductsAdapter(productsList, requireContext())
         recyclerViewFive.layoutManager = layoutManager
         recyclerViewFive.adapter = readyAdapter
@@ -348,7 +358,7 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
-        /*productsList.add(
+        productsList.add(
             BlogPostModel(
                 R.drawable.medyo_img_4,
                 "Blogs",
@@ -365,7 +375,7 @@ class ExploreFragment : Fragment() {
                 false,
                 "3"
             )
-        )*/
+        )
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
@@ -401,12 +411,11 @@ class ExploreFragment : Fragment() {
     }
 
     private fun setBars() {
-        layoutTitleTextEight.text = context?.getString(R.string.barsAndBrands)
+        layoutTitleTextEight.text = context?.getString(R.string.barsBrands)
         val mixologistModels: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
             .barsDao()!!.all
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
-
         val readyAdapter = BarsAdapter(mixologistModels, requireContext(), true)
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL
@@ -416,6 +425,100 @@ class ExploreFragment : Fragment() {
 
         seeAllLayoutBars.setOnClickListener {
             val intent = Intent(context, BarsListActivity::class.java)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+    }
+
+    /*private fun setBarsBrandsMixologists() {
+        layoutTitleTextEight.text = context?.getString(R.string.barsBrandsAndMixologists)
+        val barsList: List<BarsModel> = AppDatabase.getDatabase(requireActivity())!!
+            .barsDao()!!.all
+        val mixologistList: List<MixologistModel> = AppDatabase.getDatabase(requireActivity())!!
+            .mixologistsDao()!!.all
+
+        val barsBrandsMixologistList: ArrayList<BarsBrandsMixologistsModel> = ArrayList()
+
+        for (item in barsList) {
+            val barsBrandsMixologistsModel = BarsBrandsMixologistsModel(
+                item.id,
+                item.name!!,
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                "",
+                -1,
+                -1,
+                item.slug!!,
+                item.description!!,
+                item.imageUrl!!,
+                item.location!!,
+                item.recipeCount
+            )
+            barsBrandsMixologistList.add(barsBrandsMixologistsModel)
+        }
+
+        for (item in mixologistList) {
+            val barsBrandsMixologistsModel = BarsBrandsMixologistsModel(
+                item.id,
+                item.username!!,
+                item.email!!,
+                item.aboutMe!!,
+                item.userCoverImage!!,
+                item.userDisplayImage!!,
+                item.facebook_profile_url!!,
+                item.twitter_profile_url!!,
+                item.instagram_profile_url!!,
+                item.hasHardware,
+                item.usertype,
+                "",
+                "",
+                "",
+                "",
+                -1
+            )
+            barsBrandsMixologistList.add(barsBrandsMixologistsModel)
+        }
+
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        val readyAdapter = BarsBrandsMixologistsAdapter(barsBrandsMixologistList, requireContext(), true)
+        val gridLayoutManager = GridLayoutManager(context, 2)
+        gridLayoutManager.orientation = RecyclerView.HORIZONTAL
+        recyclerViewEight.layoutManager = layoutManager
+        recyclerViewEight.adapter = readyAdapter
+        recyclerViewEight.onFlingListener = null
+
+        seeAllLayoutBars.setOnClickListener {
+            val intent = Intent(context, BarsBrandsMixologistActivity::class.java)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+    }*/
+
+    private fun setCocktailsStarterKit() {
+        layoutTitleTextNine.text = context?.getString(R.string.cocktailsStarterKit)
+        val playListCategoryModels: List<PlayListsTable> =
+            AppDatabase.getDatabase(requireActivity())!!
+                .playlistDao()!!.allStarterKitLimit
+        val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
+        val gridLayoutManager = GridLayoutManager(context, 2)
+        gridLayoutManager.orientation = RecyclerView.HORIZONTAL
+        recyclerViewNine.layoutManager = layoutManager
+        recyclerViewNine.adapter = readyAdapter
+        recyclerViewNine.onFlingListener = null
+
+        AnalyticsEvent().setPostCountFromRecyclerGridView(
+            recyclerViewNine, requireContext(), null, playListCategoryModels,
+            recyclerViewNine.layoutManager as LinearLayoutManager
+        )
+
+        seeAllLayout.visibility = View.VISIBLE
+        seeAllLayoutCocktailsStarterKit.setOnClickListener {
+//            val intent = Intent(context, ExploreRecipeActivity::class.java)
+            val intent = Intent(context, AllMixListActivity::class.java)
+            intent.putExtra(Constants.isFromStarterKit, true)
             requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }

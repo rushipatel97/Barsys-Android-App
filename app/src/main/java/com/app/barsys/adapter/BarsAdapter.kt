@@ -11,19 +11,14 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
-import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.BarsListActivity
 import com.app.barsys.activities.HomeActivity
-import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BarsModel
-import com.app.barsys.models.MixologistModel
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import java.util.zip.GZIPOutputStream
-
 
 class BarsAdapter(
     private val barsList: List<BarsModel>,
@@ -41,7 +36,6 @@ class BarsAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): BarsViewHolder {
-
         var view: View? = null
         if (isFromHome) {
             view = LayoutInflater.from(parent.context)
@@ -76,16 +70,11 @@ class BarsAdapter(
                     Constants.MoreOptionRequestCode
                 )
             }
-
         }
         val radius = 5f
-
-        val decorView = (mContext as BaseActivity).window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
-
-        holder.blurView.setupWith(rootView, RenderScriptBlur(mContext))
-            .setBlurRadius(radius)
-
+        val decorView = (mContext as BaseActivity).window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
+        holder.blurView.setupWith(rootView, RenderScriptBlur(mContext)).setBlurRadius(radius)
         holder.blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         holder.blurView.clipToOutline = true
         holder.blurView.setBlurRadius(5f)
