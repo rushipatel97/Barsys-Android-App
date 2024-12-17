@@ -323,9 +323,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun setDeepLinks() {
-        var contentType = intent.getStringExtra("contentType")
-        var contentId = intent.getStringExtra("contentId")
-
+        val contentType = intent.getStringExtra("contentType")
+        val contentId = intent.getStringExtra("contentId")
         Log.e("deeplinkValue", "contentIdHome: " + contentId)
         Log.e("deeplinkValue", "contentTypeHome: " + contentType)
         if (!contentType.isNullOrEmpty()) {
@@ -349,8 +348,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 }
             }
-
-
         }
     }
 
@@ -1317,21 +1314,34 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             )
         )
 
-        if (whichDeviceSelect == Constants.IS_BARSYS_360 || whichDeviceSelect == Constants.IS_BARSYS_COSTER || whichDeviceSelect == -1) {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.station_img, null
                     )
                 )
-            } else {
+            }
+        }
+
+        if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            if (mBindedService != null && mBindedService!!.btConnect) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
-                        resources, R.drawable.bluetooth_disable, null
+                        resources, R.drawable.icon_coaster, null
                     )
                 )
             }
         }
+
+        if (whichDeviceSelect == -1) {
+            imageView5.setImageDrawable(
+                ResourcesCompat.getDrawable(
+                    resources, R.drawable.bluetooth_disable, null
+                )
+            )
+        }
+
         tabTextView1.setTextColor(resources.getColor(R.color.white))
         tabTextView2.setTextColor(resources.getColor(R.color.white))
         tabTextView3.setTextColor(resources.getColor(R.color.white))
@@ -1415,7 +1425,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 //setTab(3)
 
-                tabTextView4.text = "Station"
+//                tabTextView4.text = "Station"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
@@ -2326,6 +2336,5 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-    override fun onProgress(progress: Int, text: String) {
-    }
+    override fun onProgress(progress: Int, text: String) {}
 }

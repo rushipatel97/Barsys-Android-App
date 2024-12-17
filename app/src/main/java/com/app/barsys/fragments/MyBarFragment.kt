@@ -31,8 +31,6 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.utils.AnalyticsEvent
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
 
@@ -44,7 +42,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var userImg: ImageView
     private lateinit var barsysImg: ImageView
     private lateinit var bluetoothImg: ImageView
-    private lateinit var myBarInfoIv: ImageView
+
+    //    private lateinit var myBarInfoIv: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
@@ -85,7 +84,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         backImg = view.findViewById(R.id.backImg)
         userImg = view.findViewById(R.id.userImg)
         barsysImg = view.findViewById(R.id.barsysImg)
-        myBarInfoIv = view.findViewById(R.id.myBarInfoIv)
+//        myBarInfoIv = view.findViewById(R.id.myBarInfoIv)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
@@ -103,10 +102,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         val arg = arguments
         if (arg != null && arg.containsKey(Constants.isFromControlCenter)) {
             val isFromControlCenter = arg.getBoolean(Constants.isFromControlCenter)
-            Log.d("TAG", "isFromControlCenter: $isFromControlCenter")
             if (isFromControlCenter) {
                 barsysImg.visibility = View.GONE
-                llHeadline.visibility = View.VISIBLE
+                ivBack.visibility = View.VISIBLE
                 userImg.visibility = View.GONE
             }
             ivBack.setOnClickListener {
@@ -136,9 +134,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
         }
-        myBarInfoIv.setOnClickListener {
-            Config.showCustomDialogForScreenInfo(myBarInfoIv,requireContext(),1)
-        }
+//        myBarInfoIv.setOnClickListener {
+//            Config.showCustomDialogForScreenInfo(myBarInfoIv,requireContext(),1)
+//        }
 
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -214,7 +212,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 ivInfo,
                 Gravity.BOTTOM and Gravity.START,
                 location[0] - 1000,
-                location[1] + 55
+                location[1] + 60
             )
         }
     }

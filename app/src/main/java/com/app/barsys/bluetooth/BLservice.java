@@ -379,6 +379,7 @@ public class BLservice implements DataListener {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (activity instanceof HomeActivity) {
+                                ((HomeActivity) activity).updateViewPagerForMyBar();
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();

@@ -41,7 +41,7 @@ class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
     private lateinit var bluetoothImg: ImageView
-    private lateinit var stationInfoIv: ImageView
+//    private lateinit var stationInfoIv: ImageView
     private lateinit var layoutOneStation: LinearLayout
     private lateinit var layoutTwoStation: LinearLayout
     private lateinit var layoutThreeStation: LinearLayout
@@ -133,7 +133,7 @@ class StationFragment : Fragment() {
         if (arg != null && arg.containsKey(Constants.isFromStationActivity)) {
             val isFromStationActivity = arg.getBoolean(Constants.isFromStationActivity, false)
             if (isFromStationActivity) {
-                profileImg.visibility = View.GONE
+                ivBack.visibility = View.VISIBLE
             }
             ivBack.setOnClickListener {
                 (activity as StationActivity).finishStationActivity()
@@ -143,7 +143,7 @@ class StationFragment : Fragment() {
             }
             setBluetoothIcon()
         }
-        stationInfoIv = view.findViewById(R.id.stationInfoIv)
+//        stationInfoIv = view.findViewById(R.id.stationInfoIv)
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -160,9 +160,9 @@ class StationFragment : Fragment() {
                 (activity as StationActivity).finish()
             }
         }
-        stationInfoIv.setOnClickListener {
-            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
-        }
+//        stationInfoIv.setOnClickListener {
+//            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
+//        }
 
         profileImg.setOnClickListener {
             if (activity is HomeActivity) {
