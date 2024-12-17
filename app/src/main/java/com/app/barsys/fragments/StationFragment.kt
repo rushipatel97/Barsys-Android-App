@@ -66,7 +66,6 @@ class StationFragment : Fragment() {
     private lateinit var nameFourStation: TextView
     private lateinit var nameFiveStation: TextView
     private lateinit var nameSixStation: TextView
-    private lateinit var llHeadline: LinearLayout
     private lateinit var ivBack: ImageView
     private lateinit var ivInfo: ImageView
     private var isSelectedPosition = -1
@@ -127,7 +126,6 @@ class StationFragment : Fragment() {
         nameFourStation = view.findViewById(R.id.nameFourStation)
         nameFiveStation = view.findViewById(R.id.nameFiveStation)
         nameSixStation = view.findViewById(R.id.nameSixStation)
-        llHeadline = view.findViewById(R.id.llHeadline)
         ivBack = view.findViewById(R.id.ivBack)
         ivInfo = view.findViewById(R.id.ivInfo)
 
@@ -135,7 +133,6 @@ class StationFragment : Fragment() {
         if (arg != null && arg.containsKey(Constants.isFromStationActivity)) {
             val isFromStationActivity = arg.getBoolean(Constants.isFromStationActivity, false)
             if (isFromStationActivity) {
-                llHeadline.visibility = View.VISIBLE
                 profileImg.visibility = View.GONE
             }
             ivBack.setOnClickListener {
