@@ -273,7 +273,7 @@
     <string name="barsysMixlist">Barsys Mixlists</string>
     <string name="cocktailsStarterKit">Cocktail Starter Kits</string>
     <string name="enter_valid_passcode">Enter valid passcode</string>
-    <string name="controlCenter">Connected</string>
+    <string name="controlCenter">Control Center</string>
     <string name="quickGuide">Quick Guide:</string>
     <string name="station_clean">Station Clean</string>
     <string name="station_flush">Station Flush</string>
@@ -281,4 +281,5 @@
     <string name="system_reset">System Reset</string>
     <string name="tutorial">Tutorial</string>
     <string name="station_menu">Station Menu</string>
+    <string name="systemResetSuccessful">System Reset Successful!</string>
 </resources>

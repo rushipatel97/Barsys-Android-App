@@ -1317,13 +1317,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 resources, R.drawable.search_img2, null
             )
         )
-        if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            imageView5.setImageDrawable(
-                ResourcesCompat.getDrawable(
-                    resources, R.drawable.bluetooth_disable, null
-                )
-            )
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+
+        if (whichDeviceSelect == Constants.IS_BARSYS_360 || whichDeviceSelect == Constants.IS_BARSYS_COSTER || whichDeviceSelect == -1) {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -1331,14 +1326,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     )
                 )
             } else {
-                whichDeviceSelect = -1
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.bluetooth_disable, null
                     )
                 )
             }
-
         }
         tabTextView1.setTextColor(resources.getColor(R.color.white))
         tabTextView2.setTextColor(resources.getColor(R.color.white))
@@ -1406,20 +1399,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             5 -> {
                 viewPager.setCurrentItem(4, false)
-
-                if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    imageView5.setImageDrawable(
-                        ResourcesCompat.getDrawable(
-                            resources, R.drawable.bluetooth_disable, null
-                        )
-                    )
-                } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    imageView5.setImageDrawable(
-                        ResourcesCompat.getDrawable(
-                            resources, R.drawable.station_img, null
-                        )
-                    )
-                }
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))

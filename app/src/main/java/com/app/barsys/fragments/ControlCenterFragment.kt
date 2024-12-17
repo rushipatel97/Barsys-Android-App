@@ -5,6 +5,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.text.Html
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -28,7 +29,6 @@ import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
@@ -55,6 +55,7 @@ class ControlCenterFragment : Fragment() {
     private lateinit var llMyBar: LinearLayout//Coaster
     private lateinit var svBarsys360ControlCenter: ScrollView
     private lateinit var svBarsysCoasterControlCenter: ScrollView
+    private lateinit var tvWhichCenter: TextView
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
 
@@ -105,6 +106,7 @@ class ControlCenterFragment : Fragment() {
         llDisconnectCoaster = view.findViewById(R.id.llDisconnectCoaster)
         llTutorialCoaster = view.findViewById(R.id.llTutorialCoaster)
         llSystemResetCoaster = view.findViewById(R.id.llSystemResetCoaster)
+        tvWhichCenter = view.findViewById(R.id.tvWhichCenter)
         llMyBar = view.findViewById(R.id.llMyBar)
         svBarsys360ControlCenter = view.findViewById(R.id.svBarsys360ControlCenter)
         svBarsysCoasterControlCenter = view.findViewById(R.id.svBarsysCoasterControlCenter)
@@ -175,6 +177,11 @@ class ControlCenterFragment : Fragment() {
                     .setCancelable(false)
                     .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
                         dialog.cancel()
+                        Toast.makeText(
+                            requireActivity(),
+                            Html.fromHtml("<font color='#4CD964' ><b>${R.string.systemResetSuccessful}</b></font>"),
+                            Toast.LENGTH_SHORT
+                        ).show()
                         BluetoothService.mBindedService!!.sendMessage("202")
                     }
                     .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
@@ -283,9 +290,11 @@ class ControlCenterFragment : Fragment() {
         }
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            tvWhichCenter.text = getString(R.string.controlCenter)
             svBarsysCoasterControlCenter.visibility = View.GONE
             svBarsys360ControlCenter.visibility = View.VISIBLE
         } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            tvWhichCenter.text = getString(R.string.controlCenter)
             svBarsysCoasterControlCenter.visibility = View.VISIBLE
             svBarsys360ControlCenter.visibility = View.GONE
         }

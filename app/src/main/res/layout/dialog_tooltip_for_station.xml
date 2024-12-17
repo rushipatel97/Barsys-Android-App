@@ -43,10 +43,12 @@
             android:id="@+id/tvInstructions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:lineSpacingMultiplier="0"
+            android:lineSpacingExtra="24sp"
             android:fontFamily="@font/sf_pro_display_regular"
             android:letterSpacing="0.01"
             android:text="Garnish with Grapefruit wheel &amp; Mint"
             android:textColor="@color/white"
-            android:textSize="14dp" />
+            android:textSize="14sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
