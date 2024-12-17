@@ -379,7 +379,6 @@ public class BLservice implements DataListener {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (activity instanceof HomeActivity) {
-                                ((HomeActivity) activity).updateViewPagerForMyBar();
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
@@ -401,9 +400,7 @@ public class BLservice implements DataListener {
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
                         }
-
                         callForegroundMethod();
-
                         if (activity instanceof HomeActivity) {
                             ((HomeActivity) activity).updateBluetoothIcon();
                             ((HomeActivity) activity).checkMachineExistence(
@@ -420,7 +417,6 @@ public class BLservice implements DataListener {
                             );
                         }
                     });
-
                     String machineNumber = gatt.getDevice().getAddress();
                     String machineName = gatt.getDevice().getName();
                     Interchange.setConnectedDevice(gatt.getDevice());
