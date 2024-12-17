@@ -31,6 +31,8 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
 
@@ -42,6 +44,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var userImg: ImageView
     private lateinit var barsysImg: ImageView
     private lateinit var bluetoothImg: ImageView
+    private lateinit var myBarInfoIv: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
@@ -82,6 +85,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         backImg = view.findViewById(R.id.backImg)
         userImg = view.findViewById(R.id.userImg)
         barsysImg = view.findViewById(R.id.barsysImg)
+        myBarInfoIv = view.findViewById(R.id.myBarInfoIv)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
@@ -131,6 +135,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
+        }
+        myBarInfoIv.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(myBarInfoIv,requireContext(),1)
         }
 
         bluetoothImg.setOnClickListener {

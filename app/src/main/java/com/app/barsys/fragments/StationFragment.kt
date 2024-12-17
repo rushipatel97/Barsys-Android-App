@@ -41,6 +41,7 @@ class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
     private lateinit var bluetoothImg: ImageView
+    private lateinit var stationInfoIv: ImageView
     private lateinit var layoutOneStation: LinearLayout
     private lateinit var layoutTwoStation: LinearLayout
     private lateinit var layoutThreeStation: LinearLayout
@@ -145,6 +146,7 @@ class StationFragment : Fragment() {
             }
             setBluetoothIcon()
         }
+        stationInfoIv = view.findViewById(R.id.stationInfoIv)
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -161,7 +163,9 @@ class StationFragment : Fragment() {
                 (activity as StationActivity).finish()
             }
         }
-
+        stationInfoIv.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
+        }
 
         profileImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -362,6 +366,10 @@ class StationFragment : Fragment() {
                     Intent(requireActivity(), AddStationIngredientsActivity::class.java)
                 intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                 startActivityForResult(intent, 111)
+
+                stationIngredientsList.clear()
+                stationIngredientsList = AppDatabase.getDatabase(requireContext())
+                    ?.stationDao()!!.all as ArrayList<StationModel>
 
                 Handler(Looper.getMainLooper()).postDelayed(Runnable {
                     isFromUpdateOrInsert = true

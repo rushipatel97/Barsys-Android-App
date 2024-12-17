@@ -16,6 +16,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.view.WindowManager
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -25,6 +27,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.ReadyToPourAdapter
@@ -35,6 +38,7 @@ import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -56,7 +60,9 @@ class CraftFragment : Fragment() {
     private var isLike = false
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
+    private lateinit var searchIcon: ImageView
     private lateinit var lockIv: ImageView
+    private lateinit var readyToPourInfoIv: ImageView
     private lateinit var barsysImg: ImageView
     private lateinit var mainLayout: RelativeLayout
     private lateinit var lockLayout: RelativeLayout
@@ -64,6 +70,8 @@ class CraftFragment : Fragment() {
     private lateinit var readyToPourCustomRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
+    private lateinit var starterKitTv: TextView
+    private lateinit var searchEditText: EditText
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -76,11 +84,10 @@ class CraftFragment : Fragment() {
     private var tempBaseIds: ArrayList<UserInventoryBaseModel>? = arrayListOf()
     private var tempMixerIds: ArrayList<UserInventoryMixerModel>? = arrayListOf()
     private var myProgressDialog: MyProgressDialog? = null
-    public var isCraftScreenVisible = false
+
     private lateinit var bluetoothImg: ImageView
     var recipeModels: ArrayList<RecipeModel> = ArrayList()
     var userRecipesModel: ArrayList<UserRecipeModel> = ArrayList()
-    private var btnGoToMyBar: ImageView? = null
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -101,16 +108,19 @@ class CraftFragment : Fragment() {
     private fun init(view: View) {
         likeImg = view.findViewById(R.id.likeImg)
         userImg = view.findViewById(R.id.userImg)
+        searchIcon = view.findViewById(R.id.searchIcon)
         lockIv = view.findViewById(R.id.lockIv)
         barsysImg = view.findViewById(R.id.barsys_img)
+        searchEditText = view.findViewById(R.id.searchEditText)
+        starterKitTv = view.findViewById(R.id.starterKitTv)
         readyToPourRv = view.findViewById(R.id.readyToPourRv)
         readyToPourCustomRv = view.findViewById(R.id.readyToPourCustomRv)
         placeHolderLayout = view.findViewById(R.id.placeHolderLayout)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         mainLayout = view.findViewById(R.id.mainLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
-        btnGoToMyBar = view.findViewById(R.id.btnGoToMyBar)
         lockLayout = view.findViewById(R.id.lockLayout)
+        readyToPourInfoIv = view.findViewById(R.id.readyToPourInfoIv)
         likeImg.setOnClickListener {
             if (Commons.isHostModeEnable()) {
                 Config.openExitHostModeConfirmationDialog(requireContext())
@@ -149,16 +159,133 @@ class CraftFragment : Fragment() {
             }
 
         }
-        btnGoToMyBar?.setOnClickListener {
-            showCustomAlert()
-            Handler(Looper.getMainLooper()).postDelayed(
-                {
-                    if (activity is HomeActivity) {
-                        (activity as HomeActivity).setTab(4)
-                    }
-                }, 1000L
-            )
+        starterKitTv.setOnClickListener {
+            val intent = Intent(context, AllMixListActivity::class.java)
+            intent.putExtra(Constants.isFromStarterKit, true)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
+        readyToPourInfoIv.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(readyToPourInfoIv, requireContext(), 0)
+        }
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                }
+                setData(p0.toString())
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+        })
+        searchIcon.setOnClickListener {
+            if (searchEditText.text.isNotEmpty()) {
+                searchEditText.setText("")
+            }
+        }
+    }
+
+    private fun setData(search: String) {
+        if (search.trim().isNotEmpty()) {
+            if (recipeModels.isNotEmpty() || userRecipesModel.isNotEmpty()) {
+                if (recipeModels.isNotEmpty()) {
+                    val filteredRecipeModels = recipeModels.filter { recipe ->
+                        recipe.name.lowercase().contains(search.lowercase().trim())
+                    }
+                    if (filteredRecipeModels.isNotEmpty()) {
+                        placeHolderLayout.visibility = View.GONE
+                        readyToPourRv.visibility = View.VISIBLE
+                        val stationReadyAdapter =
+                            ReadyToPourAdapter(filteredRecipeModels, requireActivity())
+                        readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
+                        readyToPourRv.setAdapter(stationReadyAdapter)
+
+                        AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                            readyToPourRv,
+                            requireContext(),
+                            filteredRecipeModels,
+                            readyToPourRv.layoutManager as LinearLayoutManager
+                        )
+                    } else {
+                        readyToPourRv.visibility = View.GONE
+                    }
+                }
+                if (userRecipesModel.isNotEmpty()) {
+                    val filteredUserRecipesModels = userRecipesModel.filter { userRecipe ->
+                        userRecipe.name.lowercase().contains(search.lowercase().trim())
+                    }
+                    if (!filteredUserRecipesModels.isNullOrEmpty()) {
+                        placeHolderLayout.visibility = View.GONE
+                        readyToPourCustomRv.visibility = View.VISIBLE
+
+                        val stationReadyAdapter =
+                            ReadyToPourCustomRecipesAdapter(
+                                filteredUserRecipesModels,
+                                requireActivity()
+                            )
+                        readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
+                        readyToPourCustomRv.setAdapter(stationReadyAdapter)
+
+                        AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+                            readyToPourCustomRv,
+                            requireContext(),
+                            filteredUserRecipesModels,
+                            readyToPourCustomRv.layoutManager as LinearLayoutManager
+                        )
+
+                    } else {
+                        readyToPourCustomRv.visibility = View.GONE
+                    }
+                }
+            }
+        } else {
+            if (recipeModels.isNotEmpty()) {
+                placeHolderLayout.visibility = View.GONE
+                readyToPourRv.visibility = View.VISIBLE
+                val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
+                readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
+                readyToPourRv.setAdapter(stationReadyAdapter)
+
+                AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
+                    readyToPourRv,
+                    requireContext(),
+                    recipeModels,
+                    readyToPourRv.layoutManager as LinearLayoutManager
+                )
+            }
+
+            if (userRecipesModel.isNotEmpty()) {
+                val userRecipeTempModel =
+                    Config.getUserRecipes(requireContext(), userRecipesModel!!)
+
+                if (!userRecipeTempModel.isNullOrEmpty()) {
+                    placeHolderLayout.visibility = View.GONE
+                    readyToPourCustomRv.visibility = View.VISIBLE
+
+                    val stationReadyAdapter =
+                        ReadyToPourCustomRecipesAdapter(userRecipeTempModel, requireActivity())
+                    readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
+                    readyToPourCustomRv.setAdapter(stationReadyAdapter)
+
+                    AnalyticsEvent().setCustomRecipeCountFromVerticalRecyclerView(
+                        readyToPourCustomRv,
+                        requireContext(),
+                        userRecipeTempModel,
+                        readyToPourCustomRv.layoutManager as LinearLayoutManager
+                    )
+
+                }
+            }
+
+        }
+
     }
 
     private fun showCustomAlert() {
@@ -469,19 +596,19 @@ class CraftFragment : Fragment() {
                 }
             })
             isCraftScreenVisible = false
-            val isCraftScreenOpenFirstTime =
-                Config.getPrefBooleanDefTrue("isCraftScreenOpenFirstTime")
-            if (isCraftScreenOpenFirstTime) {
-                Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
-                openOnBoardingDialogsForCraft()
-            }
+            /*  val isCraftScreenOpenFirstTime =
+                  Config.getPrefBooleanDefTrue("isCraftScreenOpenFirstTime")
+              if (isCraftScreenOpenFirstTime) {
+                  Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
+                  openOnBoardingDialogsForCraft()
+              }*/
         }
 
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
         } else {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
-        }
+        }*/
 
         setBluetoothIcon()
         checkLockIcon()
@@ -639,11 +766,12 @@ class CraftFragment : Fragment() {
     }
 
     fun checkLockIcon() {
-        if (Commons.isHostModeEnable()) {
+        // comment fo lock
+        /*if (Commons.isHostModeEnable()) {
             lockIv.setImageDrawable(requireContext().resources.getDrawable(R.drawable.lock_ic))
         } else {
             lockIv.setImageDrawable(requireContext().resources.getDrawable(R.drawable.unlock_ic))
-        }
+        }*/
     }
 
     private fun openPassCodeSavedDialog() {
@@ -817,7 +945,7 @@ class CraftFragment : Fragment() {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
 //                placeHolderTextView.text =
 //                    "Please add Liquor & Mixer on Station to get recommendations"
-                placeHolderTextView.text = getString(R.string.mybar_ingredients_not_added)
+                placeHolderTextView.text = getString(R.string.station_ingredients_not_added)
             } else {
 //                placeHolderTextView.text =
 //                    "Please add Liquor & Mixer on My Bar to get recommendations"
@@ -849,7 +977,8 @@ class CraftFragment : Fragment() {
         if (!userRecipesModel.isNullOrEmpty()) {
             for (recipe in userRecipesModel) {
                 recipe.likedByYou =
-                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!.getLikeById(recipe.id)
+                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!
+                        .getLikeById(recipe.id)
             }
             readyToPourCustomRv.adapter!!.notifyDataSetChanged()
         }

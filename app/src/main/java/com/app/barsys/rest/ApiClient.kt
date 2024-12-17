@@ -24,6 +24,7 @@ object ApiClient {
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
     private const val BASE_URL_ZIP_CODE = "https://ziptasticapi.com/"
 
+
 //    private var retrofitBuParentIngredients: Retrofit? = null
     private var retrofit: Retrofit? = null
     private var retrofitMedyo: Retrofit? = null
@@ -69,17 +70,17 @@ object ApiClient {
             return retrofitZipCode
         }
 
-//    val clientBuParentIngredients: Retrofit?
-//        get() {
-//            if (retrofitBuParentIngredients == null) {
-//                val httpClient: OkHttpClient = OkHttpClient.Builder()
-//                    .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
-//                retrofitBuParentIngredients = Retrofit.Builder()
-//                    .baseUrl(Base_Url_parent_child_logic)
-//                    .client(httpClient)
-//                    .addConverterFactory(GsonConverterFactory.create())
-//                    .build()
-//            }
-//            return retrofitBuParentIngredients
-//        }
+   /* val clientBuParentIngredients: Retrofit?
+        get() {
+            if (retrofitBuParentIngredients == null) {
+                val httpClient: OkHttpClient = OkHttpClient.Builder()
+                    .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
+                retrofitBuParentIngredients = Retrofit.Builder()
+                    .baseUrl(Base_Url_parent_child_logic)
+                    .client(httpClient)
+                    .addConverterFactory(GsonConverterFactory.create())
+                    .build()
+            }
+            return retrofitBuParentIngredients
+        }*/
 }

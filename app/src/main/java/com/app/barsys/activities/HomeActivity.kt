@@ -63,6 +63,8 @@ import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftFragment
+import com.app.barsys.fragments.CraftParentFragment
+import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.SearchFragment
@@ -241,11 +243,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
-                if (Commons.isHostModeEnable()) {
+
+                // comment for lock screen
+                /*if (Commons.isHostModeEnable()) {
                     setTab(1)
                 } else {
                     setTab(3)
-                }
+                }*/
+                setTab(3)
 
                 getFirebaseResult()
                 setDeepLinks()
@@ -253,11 +258,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
                 setViewPager()
-                if (Commons.isHostModeEnable()) {
-                    setTab(1)
-                } else {
-                    setTab(3)
-                }
+                // comment for lock screen
+                /* if (Commons.isHostModeEnable()) {
+                     setTab(1)
+                 } else {
+                     setTab(3)
+                 }*/
+                setTab(3)
 
                 getFirebaseResult()
                 setDeepLinks()
@@ -948,22 +955,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onResume()
         if (mBindedService != null && mBindedService!!.btConnect) {
             ConnectionReceiver.bindListener(this)
-            /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
-
-                if (currentFragment is MyBarFragment) {
-                    updateViewPagerForStation()
-                }
-            }*/
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
         } else {
-            /*if (tabTextView4.text.toString().equals("Station", true)) {
+            if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
-            }*/
-            updateViewPagerForMyBar()
+            }
         }
     }
 
@@ -1050,13 +1049,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     if (!(this as HomeActivity).isDestroyed) {
                         BarsysApplication.whichDeviceSelect = -1
                         updateViewPagerForMyBar()
-                        updateViewPagerForControlCenter()
-                        //Constants.INSTANCE.openFlutterCode("only_360",activity);
-                        Toast.makeText(
-                            activity,
-                            activity!!.resources.getString(R.string.str_disconnected_from_barsys360),
-                            Toast.LENGTH_SHORT
-                        ).show()
                     }
                 }*/
             }
@@ -1214,8 +1206,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 countDownTimer!!.cancel()
                 countDownTimer = null
             }
+            if (!(mBindedService != null && mBindedService!!.btConnect)) {
+                whichDeviceSelect = -1
+            }
+
             searchableDeviceDialog!!.dismiss()
             openDialog()
+
         }
 
         closeImageView.setOnClickListener {
@@ -1223,7 +1220,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
             }
-            whichDeviceSelect = -1
+            if (!(mBindedService != null && mBindedService!!.btConnect)) {
+                whichDeviceSelect = -1
+            }
             searchableDeviceDialog!!.dismiss()
         }
 
@@ -1279,7 +1278,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             supportFragmentManager
         )
 
-        viewPagerFragmentAdapter.addFragment(CraftFragment())
+        viewPagerFragmentAdapter.addFragment(CraftParentFragment())
         viewPagerFragmentAdapter.addFragment(CreateFragment())
         viewPagerFragmentAdapter.addFragment(ExploreFragment())
         viewPagerFragmentAdapter.addFragment(SearchFragment())
@@ -1348,8 +1347,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             1 -> {
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                if (currentFragment is CraftFragment) {
-                    currentFragment.isCraftScreenVisible = true
+                if (currentFragment is CraftParentFragment) {
+                    isCraftScreenVisible = true
                 }
 
                 viewPager.setCurrentItem(0, false)
@@ -1409,21 +1408,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForStation() {
         runOnUiThread {
             try {
-//                val fragmentManager = supportFragmentManager
-//                val oldFragment = viewPagerFragmentAdapter.getItem(0)
-//                val fragmentTransaction = fragmentManager.beginTransaction()
-//                fragmentTransaction.remove(oldFragment)
-//                fragmentTransaction.commitNow()
-//                if (Commons.isHostModeEnable()) {
-//                    setTab(1)
-//                    viewPagerFragmentAdapter.setFragment(1, StationFragment())
-//                    viewPagerFragmentAdapter.notifyDataSetChanged()
-//                } else {
-//                    viewPagerFragmentAdapter.setFragment(1, StationFragment())
-//                    viewPagerFragmentAdapter.notifyDataSetChanged()
-//                    setTab(1)
-//                }
-//                tabTextView1.text = "Station"
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                if (currentFragment is CraftParentFragment) {
+                    currentFragment.updateFragments()
+                }
+                //setTab(3)
+
+                tabTextView4.text = "Station"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
@@ -1438,23 +1430,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForMyBar() {
         runOnUiThread {
             try {
-//                val fragmentManager = supportFragmentManager
-//                val oldFragment = viewPagerFragmentAdapter.getItem(0)
-//                val fragmentTransaction = fragmentManager.beginTransaction()
-//                fragmentTransaction.remove(oldFragment)
-//                fragmentTransaction.commitNow()
-//
-//                if (Commons.isHostModeEnable()) {
-//                    setTab(1)
-//                    viewPagerFragmentAdapter.setFragment(1, MyBarFragment())
-//                    viewPagerFragmentAdapter.notifyDataSetChanged()
-//                } else {
-//                    viewPagerFragmentAdapter.setFragment(1, MyBarFragment())
-//                    viewPagerFragmentAdapter.notifyDataSetChanged()
-//                    setTab(1)
-//                }
-//
-//                tabTextView1.text = "My Bar"
+                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                if (currentFragment is CraftParentFragment) {
+                    currentFragment.updateFragments()
+                }
+                val currentFragment2 = viewPagerFragmentAdapter.getCurrentFragment(1)
+
+                if (currentFragment2 is CreateFragment) {
+                    currentFragment2.resetCreateScreen()
+                }
+                //setTab(3)
+
+                tabTextView4.text = "My Bar"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
@@ -1471,7 +1459,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
                 fragmentTransaction.commitNow()
-
                 if (whichDeviceSelect != -1) {
                     viewPagerFragmentAdapter.setFragment(4, ControlCenterFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
@@ -1481,16 +1468,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     viewPagerFragmentAdapter.notifyDataSetChanged()
                     setTab(3)
                 }
-
                 tabTextView5.text = "Control Center"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
-
         }
-
     }
-
 
     private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
@@ -2186,12 +2169,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                     val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                    if (currentFragment is CraftFragment) {
-                        if (recipeId != null && isLikeByYou != null) {
-                            currentFragment.updateList(recipeId!!, isLikeByYou!!)
-                        } else if (recipeId == -1) {
-                            currentFragment.updateAdapter()
-                        }
+                    if (currentFragment is CraftParentFragment) {
+                        currentFragment.updateCraftScreen(recipeId!!, isLikeByYou!!)
                     }
 
                     /*val fragment3: CraftFragment = viewPager
@@ -2217,11 +2196,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun checkCraftScreenLockButton() {
-        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+        // comment for lock screen
+        /*val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
         if (currentFragment is CraftFragment) {
             currentFragment.checkLockIcon()
-        }
+        }*/
     }
 
 
@@ -2252,16 +2233,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     data?.getBooleanExtra("isCustom", false)
                 fragment.addRecipeData(recipeId!!, isCustom!!)
             }
-
-
         } else if (isFromSavedRecipe == true) {
             val fragment: CreateFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 1) as CreateFragment
             fragment.clearAllData()
         }
-
-
     }
 
     fun upDateCreateScreenForStation() {
@@ -2273,10 +2250,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun upDateStationScreen() {
         try {
-            val fragment2: StationFragment = viewPager
+            val fragment2: CraftParentFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 3) as StationFragment
-            fragment2.updateStationData()
+                .instantiateItem(viewPager, 0) as CraftParentFragment
+            fragment2.updateStationScreenData()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
@@ -2303,9 +2280,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         try {
-            val fragment: CraftFragment = viewPager
+            val fragment: CraftParentFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 0) as CraftFragment
+                .instantiateItem(viewPager, 0) as CraftParentFragment
             fragment.setBluetoothIcon()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)

@@ -11,11 +11,14 @@ import android.net.Uri
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.Window
+import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.app.barsys.R
@@ -773,6 +776,56 @@ class Config {
                 }
                 false
             }
+        }
+
+        fun showCustomDialogForScreenInfo(anchor: View, context: Context, fromWhichScreen: Int) {
+            // fromWhichScreen= 0 => Ready to Pour, 1=> myBar 2=> Station
+            val dialog = Dialog(context)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.setContentView(R.layout.dialog_screen_infor_layout)
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+            val pointOneTv = dialog.findViewById<TextView>(R.id.pointOneTv)
+            val pointTwoTv = dialog.findViewById<TextView>(R.id.pointTwoTv)
+            val pointThreeTv = dialog.findViewById<TextView>(R.id.pointThreeTv)
+            val triangleIv = dialog.findViewById<ImageView>(R.id.triangleIv)
+
+            if (fromWhichScreen == 1) {
+                pointOneTv.text = "Add liquor and mixer to \'My Bar.\'"
+                pointTwoTv.text = "View cocktail recipes under \'Ready to Pour.\'"
+                pointThreeTv.text = "Select a cocktail and enjoy! "
+            } else if (fromWhichScreen == 2) {
+                pointOneTv.text = "Add ingredients to \'Stations.\'"
+                pointTwoTv.text = "View cocktail recipes under \'Ready to Pour.\'"
+                pointThreeTv.text = "Select a cocktail and enjoy! "
+            }
+
+            val location = IntArray(2)
+            anchor.getLocationOnScreen(location)
+            val anchorX = location[0]
+            val anchorY = location[1]
+
+            val statusBarHeight =
+                context.resources.getIdentifier("status_bar_height", "dimen", "android").let {
+                    if (it > 0) context.resources.getDimensionPixelSize(it) else 0
+                }
+
+            val layoutParams = triangleIv.layoutParams as RelativeLayout.LayoutParams
+            layoutParams.leftMargin = anchorX // Align triangle horizontally with the anchor
+            triangleIv.layoutParams = layoutParams
+
+            val windowParams = dialog.window?.attributes
+            windowParams?.width = WindowManager.LayoutParams.WRAP_CONTENT
+            windowParams?.height = WindowManager.LayoutParams.WRAP_CONTENT
+            windowParams?.gravity = Gravity.TOP or Gravity.START // Position relative to the screen
+            windowParams?.x = 15 // Center align with anchor
+            windowParams?.y = anchorY - statusBarHeight + anchor.height // Place below the anchor
+            dialog.window?.attributes = windowParams
+
+
+
+            dialog.show()
+
         }
     }
 }

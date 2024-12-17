@@ -32,6 +32,7 @@ class ReadyToPourCustomRecipesAdapter(
         val likeIv: ImageView = itemView.findViewById(R.id.heartTv)
         val readyToPourTitleTv: TextView = itemView.findViewById(R.id.titleTv)
         val infoTv: TextView = itemView.findViewById(R.id.subTitleTv)
+        val arrowTv: TextView = itemView.findViewById(R.id.arrowTv)
        // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
@@ -50,6 +51,7 @@ class ReadyToPourCustomRecipesAdapter(
             .into(holder.readyToPourIv)
         holder.readyToPourTitleTv.text = readyToPour.name
         holder.infoTv.text = readyToPour.recipesIngredients
+        holder.arrowTv.text = "Craft"
 
 
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)

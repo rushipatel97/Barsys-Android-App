@@ -4,13 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/barsys_360_main_bg"
     tools:context=".fragments.StationFragment">
 
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/explore_recipe_bottom_filter" />
+        android:background="@drawable/explore_recipe_bottom_filter"
+        android:visibility="gone" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -26,84 +26,77 @@
             <RelativeLayout
                 android:id="@+id/topLayout"
                 android:layout_width="match_parent"
-                android:layout_height="65dp"
-                android:background="@drawable/header_opaque_mash">
+                android:layout_height="wrap_content"
+                android:visibility="visible">
 
-                <LinearLayout
-                    android:id="@+id/llHeadline"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:id="@+id/bluetoothImg"
+                    android:layout_width="24dp"
+                    android:layout_height="21dp"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="28dp"
-                    android:gravity="center_vertical"
-                    android:visibility="gone">
+                    android:layout_marginEnd="15dp"
+                    android:layout_toStartOf="@+id/likeImg"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/bluetooth_disable"
+                    android:visibility="gone" />
 
-                    <ImageView
-                        android:id="@+id/ivBack"
-                        android:layout_width="8dp"
-                        android:layout_height="16dp"
-                        android:layout_marginEnd="24dp"
-                        android:src="@drawable/icon_back_button"
-                        tools:ignore="ContentDescription" />
+                <ImageView
+                    android:id="@+id/likeImg"
+                    android:layout_width="24dp"
+                    android:layout_height="21dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toStartOf="@+id/profileImg"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/heart_create"
+                    android:visibility="gone" />
 
-                    <TextView
-                        android:id="@+id/tvStationInfo"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/sf_pro_display_bold"
-                        android:text="@string/station_menu"
-                        android:textColor="@color/white"
-                        android:textSize="20sp" />
-
-                    <ImageView
-                        android:id="@+id/ivInfo"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="8dp"
-                        android:src="@drawable/icon_info" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                <ImageView
+                    android:id="@+id/profileImg"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="20dp"
-                    android:orientation="horizontal">
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/user_create"
+                    android:tint="@color/white"
+                    android:visibility="gone"
+                    app:tint="@color/white" />
 
-                    <ImageView
-                        android:id="@+id/bluetoothImg"
-                        android:layout_width="24dp"
-                        android:layout_height="21dp"
-                        android:contentDescription="@string/app_name"
-                        android:src="@drawable/bluetooth_disable" />
+                <TextView
+                    android:id="@+id/layoutTitleText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="10dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:gravity="center|start"
+                    android:letterSpacing="0.01"
+                    android:lineSpacingExtra="0sp"
+                    android:text="@string/station"
+                    android:textColor="@color/box_text_color"
+                    android:textSize="20sp"
+                    android:visibility="visible" />
 
-                    <ImageView
-                        android:id="@+id/likeImg"
-                        android:layout_width="24dp"
-                        android:layout_height="21dp"
-                        android:layout_marginStart="15dp"
-                        android:contentDescription="@string/app_name"
-                        android:src="@drawable/heart_create" />
-
-                    <ImageView
-                        android:id="@+id/profileImg"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_marginStart="15dp"
-                        android:contentDescription="@string/app_name"
-                        android:src="@drawable/user_create"
-                        app:tint="@color/white" />
-                </LinearLayout>
+                <ImageView
+                    android:id="@+id/stationInfoIv"
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_centerVertical="true"
+                    android:layout_toEndOf="@+id/layoutTitleText"
+                    android:src="@drawable/info_img" />
             </RelativeLayout>
 
             <ImageView
                 android:id="@+id/barsys360Iv"
-                android:layout_width="212dp"
-                android:layout_height="208dp"
+                android:layout_width="182dp"
+                android:layout_height="188dp"
                 android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="5dp"
                 android:src="@drawable/barsys_360_device_img" />
 
             <TextView
@@ -124,7 +117,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/titleTv"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="50dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:orientation="horizontal">
 
