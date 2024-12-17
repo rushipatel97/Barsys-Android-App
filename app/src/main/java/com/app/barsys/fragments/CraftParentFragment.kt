@@ -2,6 +2,7 @@ package com.app.barsys.fragments
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -12,6 +13,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
+import androidx.fragment.app.FragmentTransaction
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
@@ -36,6 +38,7 @@ class CraftParentFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var bluetoothImg: ImageView
+    private lateinit var fragmentTransaction: FragmentTransaction
 
     companion object {
         public var isCraftScreenVisible = false
@@ -111,33 +114,42 @@ class CraftParentFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        if (mBindedService != null && mBindedService!!.btConnect) {
-            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                if (myBarOrStationTv.text.toString().equals(resources.getString(R.string.my_bar))) {
-                    updateFragments()
+        Handler().postDelayed(Runnable {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (myBarOrStationTv.text.toString()
+                            .equals(resources.getString(R.string.my_bar))
+                    ) {
+                        updateFragments()
+                    }
+                } else {
+                    if (myBarOrStationTv.text.toString()
+                            .equals(resources.getString(R.string.station))
+                    ) {
+                        updateFragments()
+                    }
+
                 }
             } else {
                 if (myBarOrStationTv.text.toString()
                         .equals(resources.getString(R.string.station))
                 ) {
-                    updateFragments()
-                }
+                    whichDeviceSelect = -1
+                    Handler().postDelayed(Runnable {
+                        updateFragments()
+                    }, 500)
 
+                }
             }
-        } else {
-            if (myBarOrStationTv.text.toString()
-                    .equals(resources.getString(R.string.station))
-            ) {
-                whichDeviceSelect = -1
-                updateFragments()
-            }
-        }
+        }, 100)
+        setBluetoothIcon()
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         fragmentAdapter = fragmentManager?.let { ViewPagerAdapter(it) }!!
         fragmentAdapter.addFragment(MyBarFragment())
         fragmentAdapter.addFragment(CraftFragment())
+        viewPager.offscreenPageLimit = 2
         viewPager.adapter = fragmentAdapter
 
         craftViewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
@@ -172,6 +184,7 @@ class CraftParentFragment : Fragment() {
             updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
             myBarOrStationTv.text = resources.getString(R.string.my_bar)
         }
+        isCraftScreenVisible = true
     }
 
     override fun onDestroy() {
@@ -216,7 +229,6 @@ class CraftParentFragment : Fragment() {
 
         fun updateFragment(position: Int, fragment: Fragment) {
             mFragmentList[position] = fragment
-            notifyDataSetChanged()
         }
 
         override fun getItemPosition(`object`: Any): Int {
@@ -226,15 +238,28 @@ class CraftParentFragment : Fragment() {
     }
 
     fun updateViewPagerFragment(viewPager: ViewPager, newFragment: Fragment, position: Int) {
-        if (::fragmentAdapter.isInitialized) {
-            val oldFragment = fragmentAdapter.getItem(0)
-            val fragmentTransaction = requireFragmentManager().beginTransaction()
-            fragmentTransaction.remove(oldFragment)
-            fragmentTransaction.commitNow()
+        try {
+            if (::fragmentAdapter.isInitialized) {
+                val oldFragment = fragmentAdapter.getItem(0)
+                if (!::fragmentTransaction.isInitialized) {
+                    fragmentTransaction = requireFragmentManager().beginTransaction()
+                }
 
-            fragmentAdapter.updateFragment(position, newFragment)
-            fragmentAdapter.notifyDataSetChanged()
+                requireActivity().runOnUiThread {
+                    if (!requireFragmentManager().isStateSaved) {
+
+                        fragmentTransaction.remove(oldFragment)
+
+                        fragmentTransaction.commitNow()
+
+                        fragmentAdapter.updateFragment(position, newFragment)
+                        fragmentAdapter.notifyDataSetChanged()
+                    }
+                }
+            }
+        } catch (e: Exception) {
         }
+
     }
 
     fun setBluetoothIcon() {

@@ -100,6 +100,20 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         setLocalBroadCast()
     }
 
+    fun resetCreateScreen() {
+        stationCreateLayout.visibility = View.GONE
+        myBarCreateLayout.visibility = View.VISIBLE
+        mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
+
+        if (liquorItemList.isEmpty() && mixerItemList.isEmpty()) {
+            bottomViewRelativeLayout.visibility = View.GONE
+        } else {
+            bottomViewRelativeLayout.visibility = View.VISIBLE
+        }
+        resetData()
+    }
+
+
     private fun setLiquorData() {
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (liquorItemList.size > 0) {
@@ -386,6 +400,9 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             if (isSelectedMl != isMlSelect) {
                 isSelectedMl = isMlSelect
                 liqourButtonTv.performClick()
+            }
+            if (stationCreateLayout.visibility == View.VISIBLE) {
+                resetCreateScreen()
             }
         }
         setBluetoothIcon()

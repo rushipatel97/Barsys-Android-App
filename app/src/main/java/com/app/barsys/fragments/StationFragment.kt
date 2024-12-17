@@ -292,6 +292,10 @@ class StationFragment : Fragment() {
                 intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                 startActivityForResult(intent, 111)
 
+                stationIngredientsList.clear()
+                stationIngredientsList = AppDatabase.getDatabase(requireContext())
+                    ?.stationDao()!!.all as ArrayList<StationModel>
+
                 Handler(Looper.getMainLooper()).postDelayed(Runnable {
                     isFromUpdateOrInsert = true
                 }, 100)

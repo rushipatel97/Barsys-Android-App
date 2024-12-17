@@ -956,7 +956,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             activity = this
             mBindedService!!.activity = this
         } else {
-            if (tabTextView4.text.toString().equals("Station", true)) {
+            if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
             }
@@ -1311,38 +1311,38 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 resources, R.drawable.barsys_icon_explore, null
             )
         )
-        if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            imageView4.setImageDrawable(
-                ResourcesCompat.getDrawable(
-                    resources, R.drawable.my_bar_img, null
-                )
-            )
+        /* if (whichDeviceSelect == -1 || whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+             imageView4.setImageDrawable(
+                 ResourcesCompat.getDrawable(
+                     resources, R.drawable.my_bar_img, null
+                 )
+             )
 
-            if (whichTab == 4) {
-                val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+             if (whichTab == 4) {
+                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
 
-                if (currentFragment is StationFragment) {
-                    updateViewPagerForMyBar()
-                }
-            }
+                 if (currentFragment is StationFragment) {
+                     updateViewPagerForMyBar()
+                 }
+             }
 
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            if (mBindedService != null && mBindedService!!.btConnect) {
-                imageView4.setImageDrawable(
-                    ResourcesCompat.getDrawable(
-                        resources, R.drawable.station_img, null
-                    )
-                )
-            } else {
-                whichDeviceSelect = -1
-                imageView4.setImageDrawable(
-                    ResourcesCompat.getDrawable(
-                        resources, R.drawable.my_bar_img, null
-                    )
-                )
-            }
+         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+             if (mBindedService != null && mBindedService!!.btConnect) {
+                 imageView4.setImageDrawable(
+                     ResourcesCompat.getDrawable(
+                         resources, R.drawable.station_img, null
+                     )
+                 )
+             } else {
+                 whichDeviceSelect = -1
+                 imageView4.setImageDrawable(
+                     ResourcesCompat.getDrawable(
+                         resources, R.drawable.my_bar_img, null
+                     )
+                 )
+             }
 
-        }
+         }*/
         imageView5.setImageDrawable(
             ResourcesCompat.getDrawable(
                 resources, R.drawable.search_img2, null
@@ -1439,31 +1439,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForStation() {
         runOnUiThread {
             try {
-                /* val fragmentManager = supportFragmentManager
-                 val oldFragment = viewPagerFragmentAdapter.getItem(3)
-                 val fragmentTransaction = fragmentManager.beginTransaction()
-                 fragmentTransaction.remove(oldFragment)
-                 fragmentTransaction.commitNow()*/
-
-                // comment for lock screen
-                /*if (Commons.isHostModeEnable()) {
-                    setTab(1)
-                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                    viewPagerFragmentAdapter.notifyDataSetChanged()
-                } else {
-                    viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                    viewPagerFragmentAdapter.notifyDataSetChanged()
-                    setTab(3)
-                }*/
-
-                /* viewPagerFragmentAdapter.setFragment(3, StationFragment())
-                 viewPagerFragmentAdapter.notifyDataSetChanged()*/
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                 if (currentFragment is CraftParentFragment) {
                     currentFragment.updateFragments()
                 }
-                setTab(3)
+                //setTab(3)
 
                 tabTextView4.text = "Station"
             } catch (e: Exception) {
@@ -1482,31 +1463,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForMyBar() {
         runOnUiThread {
             try {
-                /*val fragmentManager = supportFragmentManager
-                val oldFragment = viewPagerFragmentAdapter.getItem(3)
-                val fragmentTransaction = fragmentManager.beginTransaction()
-                fragmentTransaction.remove(oldFragment)
-                fragmentTransaction.commitNow()*/
-
-                // comment for lock screen
-                /*if (Commons.isHostModeEnable()) {
-                    setTab(1)
-                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                    viewPagerFragmentAdapter.notifyDataSetChanged()
-                } else {
-                    viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                    viewPagerFragmentAdapter.notifyDataSetChanged()
-                    setTab(3)
-                }*/
-
-                /* viewPagerFragmentAdapter.setFragment(3, MyBarFragment())
-                 viewPagerFragmentAdapter.notifyDataSetChanged()*/
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                 if (currentFragment is CraftParentFragment) {
                     currentFragment.updateFragments()
                 }
-                setTab(3)
+                val currentFragment2 = viewPagerFragmentAdapter.getCurrentFragment(1)
+
+                if (currentFragment2 is CreateFragment) {
+                    currentFragment2.resetCreateScreen()
+                }
+                //setTab(3)
 
                 tabTextView4.text = "My Bar"
             } catch (e: Exception) {
@@ -2333,15 +2300,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
-        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
+        /* val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
 
-        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-//            (currentFragment as StationFragment).setBluetoothIcon()
+       if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            (currentFragment as StationFragment).setBluetoothIcon()
         } else if (tabTextView4.text.toString().contains("My Bar", true) ||
             tabTextView4.text.toString().contains("MyBar", true)
         ) {
             (currentFragment as MyBarFragment).setBluetoothIcon()
-        }
+        }*/
     }
 
 
