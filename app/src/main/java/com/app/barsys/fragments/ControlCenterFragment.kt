@@ -179,7 +179,7 @@ class ControlCenterFragment : Fragment() {
                         dialog.cancel()
                         Toast.makeText(
                             requireActivity(),
-                            Html.fromHtml("<font color='#4CD964' ><b>${R.string.systemResetSuccessful}</b></font>"),
+                            Html.fromHtml("<font color='#4CD964' ><b>${getString(R.string.systemResetSuccessful)}</b></font>"),
                             Toast.LENGTH_SHORT
                         ).show()
                         BluetoothService.mBindedService!!.sendMessage("202")

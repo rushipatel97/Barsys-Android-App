@@ -28,6 +28,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.ParcelUuid;
 import android.preference.PreferenceManager;
+import android.text.Html;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -38,30 +39,25 @@ import androidx.core.app.ActivityCompat;
 import com.app.barsys.R;
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.PouringActivity;
-import com.app.barsys.activities.PouringDrinkCompletedActivity;
 import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
-import com.app.barsys.baseclass.BaseActivity;
-import com.app.barsys.utils.Config;
-import com.app.barsys.utils.Constants;
-import com.app.barsys.utils.MyProgressDialog;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
 import com.app.barsys.otamodule.app.DataListener;
 import com.app.barsys.otamodule.app.DataReceiver;
 import com.app.barsys.otamodule.ble.LEManager;
 import com.app.barsys.otamodule.ble.LeManagerCallbacks;
+import com.app.barsys.utils.Config;
+import com.app.barsys.utils.Constants;
+import com.app.barsys.utils.MyProgressDialog;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 import no.nordicsemi.android.ble.data.Data;
 
 public class BLservice implements DataListener {
-
     public int id = 0;
     public boolean btConnect = false;
     public boolean isCancellDrink = false;
@@ -381,7 +377,12 @@ public class BLservice implements DataListener {
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
-                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(
+                                    activity,
+                                    Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"),
+                                    Toast.LENGTH_SHORT
+                            ).show();
+//                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             String machineName = gatt.getDevice().getName();
@@ -398,7 +399,12 @@ public class BLservice implements DataListener {
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
-                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
+                            Toast.makeText(
+                                    activity,
+                                    Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_barsys360) + "</b></font>"),
+                                    Toast.LENGTH_SHORT
+                            ).show();
+//                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
                         }
                         callForegroundMethod();
                         if (activity instanceof HomeActivity) {
@@ -427,14 +433,19 @@ public class BLservice implements DataListener {
                 case BluetoothProfile.STATE_DISCONNECTED:
                     btConnect = false;
                     activity.runOnUiThread(() -> {
-                        Log.d("TAG", "State Disconnected : "+whichDeviceSelect);
+                        Log.d("TAG", "State Disconnected : " + whichDeviceSelect);
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (!activity.isDestroyed()) {
                                 if (activity instanceof HomeActivity) {
                                     whichDeviceSelect = -1;
                                     ((HomeActivity) activity).updateViewPagerForControlCenter();
                                 }
-                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(
+                                        activity,
+                                        Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
+                                        Toast.LENGTH_SHORT
+                                ).show();
+//                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();
                             }
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (!activity.isDestroyed()) {
@@ -443,7 +454,12 @@ public class BLservice implements DataListener {
                                     ((HomeActivity) activity).updateViewPagerForControlCenter();
                                     ((HomeActivity) activity).updateViewPagerForMyBar();
                                 }
-                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(
+                                        activity,
+                                        Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
+                                        Toast.LENGTH_SHORT
+                                ).show();
+//                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
                             }
                         }
 

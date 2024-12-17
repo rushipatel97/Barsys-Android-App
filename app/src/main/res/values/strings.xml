@@ -181,10 +181,10 @@
     <string name="str_no_device_found">No device found</string>
 
     <!--BLservice-->
-    <string name="str_connected_to_coaster">Connected to Coaster</string>
-    <string name="str_connected_to_barsys360">Connected to Barsys360</string>
-    <string name="str_disconnected_from_coaster">Disconnected from Coaster</string>
-    <string name="str_disconnected_from_barsys360">Disconnected from Barsys360</string>
+    <string name="str_connected_to_coaster">Coaster 2.0 has been connected</string>
+    <string name="str_connected_to_barsys360">Barsys 360 has been connected</string>
+    <string name="str_disconnected_from_coaster">Coaster 2.0 has been disconnected.</string>
+    <string name="str_disconnected_from_barsys360">Barsys 360 has been disconnected.</string>
     <string name="airship_app_staging_key">n84EONdRRXCEJIGiJm8DUw</string>
     <string name="airship_secret_staging_key">NgypQrOKR0mtwEUyVprDeQ</string>
 
