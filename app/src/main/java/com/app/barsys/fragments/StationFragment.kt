@@ -45,6 +45,7 @@ class StationFragment : Fragment() {
     private lateinit var layoutOneStation: LinearLayout
     private lateinit var layoutTwoStation: LinearLayout
     private lateinit var layoutThreeStation: LinearLayout
+    private lateinit var headerIconLayout: LinearLayout
     private lateinit var layoutFourStation: LinearLayout
     private lateinit var layoutFiveStation: LinearLayout
     private lateinit var layoutSixStation: LinearLayout
@@ -101,6 +102,7 @@ class StationFragment : Fragment() {
         layoutFourStation = view.findViewById(R.id.layoutFourStation)
         layoutFiveStation = view.findViewById(R.id.layoutFiveStation)
         layoutSixStation = view.findViewById(R.id.layoutSixStation)
+        headerIconLayout = view.findViewById(R.id.headerIconLayout)
         qtyOneStationProgress = view.findViewById(R.id.qtyOneStationProgress)
         qtyTwoStationProgress = view.findViewById(R.id.qtyTwoStationProgress)
         qtyThreeStationProgress = view.findViewById(R.id.qtyThreeStationProgress)
@@ -158,7 +160,10 @@ class StationFragment : Fragment() {
         if (activity is HomeActivity) {
             stationMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
             topLayout.setBackgroundColor(resources.getColor(R.color.transparant))
-            stationBgView.visibility=View.GONE
+            stationBgView.visibility = View.GONE
+            headerIconLayout.visibility = View.GONE
+        } else {
+            headerIconLayout.visibility = View.VISIBLE
         }
 
         profileImg.setOnClickListener {

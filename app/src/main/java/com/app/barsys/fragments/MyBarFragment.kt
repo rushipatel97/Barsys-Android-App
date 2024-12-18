@@ -51,6 +51,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var myMixerTextTv: TextView
     private lateinit var mixerCountTv: TextView
     private lateinit var llHeadline: LinearLayout
+    private lateinit var headerIconLayout: LinearLayout
     private lateinit var ivBack: ImageView
     private lateinit var tvMenuInfo: TextView
     private lateinit var backgroundView: View
@@ -92,6 +93,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         llHeadline = view.findViewById(R.id.llHeadline)
         ivBack = view.findViewById(R.id.ivBack)
         tvMenuInfo = view.findViewById(R.id.tvMenuInfo)
+        headerIconLayout = view.findViewById(R.id.headerIconLayout)
 
         val arg = arguments
         if (arg != null && arg.containsKey(Constants.isFromControlCenter)) {
@@ -138,8 +140,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         }
         if (activity is HomeActivity) {
             myBarMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
-            backgroundView.visibility=View.GONE
+            backgroundView.visibility = View.GONE
+            headerIconLayout.visibility = View.GONE
             topLayout.setBackgroundColor(resources.getColor(R.color.transparant))
+        } else {
+            headerIconLayout.visibility = View.VISIBLE
         }
 
         backImg.setOnClickListener {
