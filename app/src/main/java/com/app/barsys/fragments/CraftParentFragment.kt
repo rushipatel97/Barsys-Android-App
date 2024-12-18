@@ -172,6 +172,8 @@ class CraftParentFragment : Fragment() {
     }
 
     fun updateFragments() {
+        isCraftScreenVisible = true
+
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 myBarOrStationTv.text = resources.getString(R.string.station)
@@ -184,7 +186,6 @@ class CraftParentFragment : Fragment() {
             updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
             myBarOrStationTv.text = resources.getString(R.string.my_bar)
         }
-        isCraftScreenVisible = true
     }
 
     override fun onDestroy() {
