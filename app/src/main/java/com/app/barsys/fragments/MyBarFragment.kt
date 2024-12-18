@@ -34,7 +34,6 @@ import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
-
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     SelectedMixerInventoryAdapter.DeleteItem {
     private lateinit var likeImg: ImageView
@@ -46,6 +45,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     //    private lateinit var myBarInfoIv: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
+    private lateinit var myBarMainLayout: RelativeLayout
+    private lateinit var topLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
     private lateinit var myLiquorSelectRv: RecyclerView
     private lateinit var myMixerSelectRv: RecyclerView
@@ -57,6 +58,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var ivBack: ImageView
     private lateinit var ivInfo: ImageView
     private lateinit var tvMenuInfo: TextView
+    private lateinit var backgroundView: View
+
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -79,6 +82,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         userImg = view.findViewById(R.id.userImg)
         barsysImg = view.findViewById(R.id.barsysImg)
 //        myBarInfoIv = view.findViewById(R.id.myBarInfoIv)
+        backgroundView = view.findViewById(R.id.backgroundView)
+        myBarMainLayout = view.findViewById(R.id.myBarMainLayout)
+        topLayout = view.findViewById(R.id.topLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
@@ -136,6 +142,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 (activity as MyBarActivity).finish()
             }
         }
+        if (activity is HomeActivity) {
+            myBarMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
+            backgroundView.visibility=View.GONE
+            topLayout.setBackgroundColor(resources.getColor(R.color.transparant))
+        }
 
         backImg.setOnClickListener {
             requireActivity().finish()
@@ -187,6 +198,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                     (activity as MyBarActivity).updateTabScreen(tabPosition!!)
                 }
             }
+
         }
     }
 

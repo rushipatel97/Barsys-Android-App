@@ -15,6 +15,7 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.PopupWindow
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
@@ -68,6 +69,9 @@ class StationFragment : Fragment() {
     private lateinit var nameSixStation: TextView
     private lateinit var ivBack: ImageView
     private lateinit var ivInfo: ImageView
+    private lateinit var stationMainLayout: RelativeLayout
+    private lateinit var topLayout: RelativeLayout
+    private lateinit var stationBgView: View
     private var isSelectedPosition = -1
     private var stationIngredientsList = ArrayList<StationModel>()
     private var isFromUpdateOrInsert = false
@@ -118,8 +122,12 @@ class StationFragment : Fragment() {
         nameFourStation = view.findViewById(R.id.nameFourStation)
         nameFiveStation = view.findViewById(R.id.nameFiveStation)
         nameSixStation = view.findViewById(R.id.nameSixStation)
+//        stationInfoIv = view.findViewById(R.id.ivInfo)
         ivBack = view.findViewById(R.id.ivBack)
         ivInfo = view.findViewById(R.id.ivInfo)
+        stationBgView = view.findViewById(R.id.stationBgView)
+        stationMainLayout = view.findViewById(R.id.stationMainLayout)
+        topLayout = view.findViewById(R.id.topLayout)
 
         val arg = arguments
         if (arg != null && arg.containsKey(Constants.isFromStationActivity)) {
@@ -151,6 +159,11 @@ class StationFragment : Fragment() {
 
         ivInfo.setOnClickListener {
             Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 2)
+        }
+        if (activity is HomeActivity) {
+            stationMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
+            topLayout.setBackgroundColor(resources.getColor(R.color.transparant))
+            stationBgView.visibility=View.GONE
         }
 
         profileImg.setOnClickListener {
