@@ -197,6 +197,7 @@ class CraftParentFragment : Fragment() {
         val currentFragment = fragmentAdapter.getItem(0)
         if (currentFragment is StationFragment) {
             currentFragment.updateStationData()
+            craftViewPager.setCurrentItem(0, false)
         }
     }
 
@@ -277,6 +278,21 @@ class CraftParentFragment : Fragment() {
             if (recipeId != null && isLikeByYou != null) {
                 currentFragment.updateList(recipeId!!, isLikeByYou!!)
             } else if (recipeId == -1) {
+                currentFragment.updateAdapter()
+            }
+        }
+    }
+
+    fun updateMyBarScreen() {
+        val currentFragment = fragmentAdapter.getItem(0)
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            if (whichDeviceSelect != Constants.IS_BARSYS_360) {
+                if (currentFragment is MyBarFragment) {
+                    currentFragment.updateAdapter()
+                }
+            }
+        } else {
+            if (currentFragment is MyBarFragment) {
                 currentFragment.updateAdapter()
             }
         }
