@@ -31,12 +31,12 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
 
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     SelectedMixerInventoryAdapter.DeleteItem {
-
     private lateinit var likeImg: ImageView
     private lateinit var backImg: ImageView
     private lateinit var userImg: ImageView
@@ -57,12 +57,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var ivBack: ImageView
     private lateinit var ivInfo: ImageView
     private lateinit var tvMenuInfo: TextView
-
-    private val instructionsMyBar =
-        "1. Add liquor and mixer to My Bar.\n" +
-                "2. View cocktail recipes under Ready to Pour.\n" +
-                "3. Select a cocktail and enjoy!"
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -110,10 +104,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             ivBack.setOnClickListener {
                 (activity as MyBarActivity).finishMyBarActivity()
             }
-
-            ivInfo.setOnClickListener {
-                tooltipPopUpWindow()
-            }
         }
 
         addLiquorLayout.setOnClickListener {
@@ -134,9 +124,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
         }
-//        myBarInfoIv.setOnClickListener {
-//            Config.showCustomDialogForScreenInfo(myBarInfoIv,requireContext(),1)
-//        }
+        ivInfo.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 1)
+        }
 
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -181,42 +171,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         setBluetoothIcon()
     }
 
-    private fun tooltipPopUpWindow() {
-        PopupWindow(ivInfo.context).apply {
-            val inflater = LayoutInflater.from(ivInfo.context)
-            contentView =
-                inflater.inflate(R.layout.dialog_tooltip_info, null).apply {
-                    measure(
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-                    )
-                }
-            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
-            instructionsTv.text = instructionsMyBar.trim()
-            /*Handler(Looper.getMainLooper()).postDelayed(
-                kotlinx.coroutines.Runnable { dismiss() },
-                5000
-            )*/
-            isOutsideTouchable = true
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        }.also { popupWindow ->
-            // Absolute location of the anchor view
-            val location = IntArray(2).apply {
-                ivInfo.getLocationOnScreen(this)
-            }
-//            val size = Size(
-//                popupWindow.contentView.measuredWidth,
-//                popupWindow.contentView.measuredHeight
-//            )
-            popupWindow.showAtLocation(
-                ivInfo,
-                Gravity.BOTTOM and Gravity.START,
-                location[0] - 1000,
-                location[1] + 60
-            )
-        }
-    }
-
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -233,7 +187,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                     (activity as MyBarActivity).updateTabScreen(tabPosition!!)
                 }
             }
-
         }
     }
 

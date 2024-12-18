@@ -138,9 +138,6 @@ class StationFragment : Fragment() {
             ivBack.setOnClickListener {
                 (activity as StationActivity).finishStationActivity()
             }
-            ivInfo.setOnClickListener {
-                tooltipPopUpWindow()
-            }
             setBluetoothIcon()
         }
 //        stationInfoIv = view.findViewById(R.id.stationInfoIv)
@@ -163,6 +160,10 @@ class StationFragment : Fragment() {
 //        stationInfoIv.setOnClickListener {
 //            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
 //        }
+
+        ivInfo.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 2)
+        }
 
         profileImg.setOnClickListener {
             if (activity is HomeActivity) {

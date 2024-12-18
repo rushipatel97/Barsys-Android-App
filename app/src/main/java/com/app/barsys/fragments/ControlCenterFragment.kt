@@ -25,6 +25,7 @@ import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.activities.StationSelectionActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
@@ -113,6 +114,19 @@ class ControlCenterFragment : Fragment() {
 
         clickListeners()
         bluetoothIconService()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            tvWhichCenter.text = getString(R.string.controlCenter)
+            svBarsysCoasterControlCenter.visibility = View.GONE
+            svBarsys360ControlCenter.visibility = View.VISIBLE
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            tvWhichCenter.text = getString(R.string.controlCenter)
+            svBarsysCoasterControlCenter.visibility = View.VISIBLE
+            svBarsys360ControlCenter.visibility = View.GONE
+        }
     }
 
     private fun clickListeners() {
@@ -287,16 +301,6 @@ class ControlCenterFragment : Fragment() {
 //            tvConnectedInfo.setTextColor(ResourcesCompat.getColor(resources, R.color.white, null))
 //            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.white))
             llConnectedLayout.visibility = View.GONE
-        }
-
-        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            tvWhichCenter.text = getString(R.string.controlCenter)
-            svBarsysCoasterControlCenter.visibility = View.GONE
-            svBarsys360ControlCenter.visibility = View.VISIBLE
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            tvWhichCenter.text = getString(R.string.controlCenter)
-            svBarsysCoasterControlCenter.visibility = View.VISIBLE
-            svBarsys360ControlCenter.visibility = View.GONE
         }
     }
 
