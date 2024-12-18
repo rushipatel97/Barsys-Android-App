@@ -25,6 +25,7 @@ import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.activities.StationSelectionActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
@@ -58,21 +59,6 @@ class ControlCenterFragment : Fragment() {
     private lateinit var tvWhichCenter: TextView
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
-
-    private val instructions360 =
-        "1. Connect Barsys 360: Pair your device to access all features.\n" +
-                "2. Clean & Flush: Use these options to keep your Barsys 360 clean and ready to use.\n" +
-                "3. System Reset: Restart to refresh settings.\n" +
-                "4. Tutorials: View guides for using your Barsys 360.\n" +
-                "5. Station Menu: Add ingredients for drink crafting.\n" +
-                "6. Disconnect: Use this option to unpair your Barsys 360 when finished."
-
-    private val instructionsCoaster =
-        "1. Connect Coaster 2.0: Pair your coaster to unlock all features.\n" +
-                "2. Disconnect: Unpair the coaster when you're done using it.\n" +
-                "3. System Reset: Restart the coaster to refresh its settings.\n" +
-                "4. Tutorials: Access step-by-step guides for using the Coaster 2.0.\n" +
-                "5. My Bar: Input and manage your ingredients for drink preparation."
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -115,6 +101,19 @@ class ControlCenterFragment : Fragment() {
         bluetoothIconService()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            tvWhichCenter.text = getString(R.string.controlCenter)
+            svBarsysCoasterControlCenter.visibility = View.GONE
+            svBarsys360ControlCenter.visibility = View.VISIBLE
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            tvWhichCenter.text = getString(R.string.controlCenter)
+            svBarsysCoasterControlCenter.visibility = View.VISIBLE
+            svBarsys360ControlCenter.visibility = View.GONE
+        }
+    }
+
     private fun clickListeners() {
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -131,7 +130,7 @@ class ControlCenterFragment : Fragment() {
             }
         }
         ivInfo.setOnClickListener {
-            tooltipPopUpWindow()
+            Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 3)
         }
         llDisconnect.setOnClickListener {
             (activity as HomeActivity).clickOnBluetooth()
@@ -231,46 +230,6 @@ class ControlCenterFragment : Fragment() {
         Constants.openFlutterCode("device_onboarding_only_coaster", requireActivity())
     }
 
-    private fun tooltipPopUpWindow() {
-        PopupWindow(ivInfo.context).apply {
-            val inflater = LayoutInflater.from(ivInfo.context)
-            contentView =
-                inflater.inflate(R.layout.dialog_tooltip_info, null).apply {
-                    measure(
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-                    )
-                }
-            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
-            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                instructionsTv.text = instructions360.trim()
-            } else {
-                instructionsTv.text = instructionsCoaster.trim()
-            }
-            /*Handler(Looper.getMainLooper()).postDelayed(
-                kotlinx.coroutines.Runnable { dismiss() },
-                5000
-            )*/
-            isOutsideTouchable = true
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        }.also { popupWindow ->
-            // Absolute location of the anchor view
-            val location = IntArray(2).apply {
-                ivInfo.getLocationOnScreen(this)
-            }
-//            val size = Size(
-//                popupWindow.contentView.measuredWidth,
-//                popupWindow.contentView.measuredHeight
-//            )
-            popupWindow.showAtLocation(
-                ivInfo,
-                Gravity.BOTTOM and Gravity.START,
-                location[0] - 1000,
-                location[1] + 55
-            )
-        }
-    }
-
     fun bluetoothIconService() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
@@ -287,16 +246,6 @@ class ControlCenterFragment : Fragment() {
 //            tvConnectedInfo.setTextColor(ResourcesCompat.getColor(resources, R.color.white, null))
 //            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.white))
             llConnectedLayout.visibility = View.GONE
-        }
-
-        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            tvWhichCenter.text = getString(R.string.controlCenter)
-            svBarsysCoasterControlCenter.visibility = View.GONE
-            svBarsys360ControlCenter.visibility = View.VISIBLE
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            tvWhichCenter.text = getString(R.string.controlCenter)
-            svBarsysCoasterControlCenter.visibility = View.VISIBLE
-            svBarsys360ControlCenter.visibility = View.GONE
         }
     }
 

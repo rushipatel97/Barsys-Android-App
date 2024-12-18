@@ -103,8 +103,8 @@
 
             <ImageView
                 android:id="@+id/barsys360Iv"
-                android:layout_width="182dp"
-                android:layout_height="188dp"
+                android:layout_width="212dp"
+                android:layout_height="208dp"
                 android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="20dp"
@@ -128,7 +128,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/titleTv"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="50dp"
                 android:layout_marginEnd="20dp"
                 android:orientation="horizontal">
 

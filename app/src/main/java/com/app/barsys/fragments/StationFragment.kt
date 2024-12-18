@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.PopupWindow
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -41,7 +42,7 @@ class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var profileImg: ImageView
     private lateinit var bluetoothImg: ImageView
-    private lateinit var stationInfoIv: ImageView
+//    private lateinit var stationInfoIv: ImageView
     private lateinit var layoutOneStation: LinearLayout
     private lateinit var layoutTwoStation: LinearLayout
     private lateinit var layoutThreeStation: LinearLayout
@@ -68,12 +69,14 @@ class StationFragment : Fragment() {
     private lateinit var nameFiveStation: TextView
     private lateinit var nameSixStation: TextView
     private lateinit var ivBack: ImageView
+    private lateinit var ivInfo: ImageView
     private lateinit var stationMainLayout: RelativeLayout
     private lateinit var topLayout: RelativeLayout
     private lateinit var stationBgView: View
     private var isSelectedPosition = -1
     private var stationIngredientsList = ArrayList<StationModel>()
     private var isFromUpdateOrInsert = false
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -121,8 +124,9 @@ class StationFragment : Fragment() {
         nameFourStation = view.findViewById(R.id.nameFourStation)
         nameFiveStation = view.findViewById(R.id.nameFiveStation)
         nameSixStation = view.findViewById(R.id.nameSixStation)
-        stationInfoIv = view.findViewById(R.id.ivInfo)
+//        stationInfoIv = view.findViewById(R.id.ivInfo)
         ivBack = view.findViewById(R.id.ivBack)
+        ivInfo = view.findViewById(R.id.ivInfo)
         stationBgView = view.findViewById(R.id.stationBgView)
         stationMainLayout = view.findViewById(R.id.stationMainLayout)
         topLayout = view.findViewById(R.id.topLayout)
@@ -154,8 +158,9 @@ class StationFragment : Fragment() {
                 (activity as StationActivity).finish()
             }
         }
-        stationInfoIv.setOnClickListener {
-            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
+
+        ivInfo.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 2)
         }
         if (activity is HomeActivity) {
             stationMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
@@ -206,7 +211,6 @@ class StationFragment : Fragment() {
         } else {
             isFromUpdateOrInsert = false
         }
-
     }
 
     fun setBluetoothIcon() {
@@ -216,7 +220,6 @@ class StationFragment : Fragment() {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
-
 
     var lastClickTime: Long = 0
     fun updateStationData() {
