@@ -2,17 +2,12 @@ package com.app.barsys.fragments
 
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
-import android.util.Log
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupWindow
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
@@ -31,8 +26,9 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-
 
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     SelectedMixerInventoryAdapter.DeleteItem {
@@ -42,10 +38,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var userImg: ImageView
     private lateinit var barsysImg: ImageView
     private lateinit var bluetoothImg: ImageView
-
-    //    private lateinit var myBarInfoIv: ImageView
+    private lateinit var myBarInfoIv: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
+    private lateinit var myBarMainLayout: RelativeLayout
+    private lateinit var topLayout: RelativeLayout
     private lateinit var myMixerLayout: RelativeLayout
     private lateinit var myLiquorSelectRv: RecyclerView
     private lateinit var myMixerSelectRv: RecyclerView
@@ -55,13 +52,8 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var mixerCountTv: TextView
     private lateinit var llHeadline: LinearLayout
     private lateinit var ivBack: ImageView
-    private lateinit var ivInfo: ImageView
     private lateinit var tvMenuInfo: TextView
-
-    private val instructionsMyBar =
-        "1. Add liquor and mixer to My Bar.\n" +
-                "2. View cocktail recipes under Ready to Pour.\n" +
-                "3. Select a cocktail and enjoy!"
+    private lateinit var backgroundView: View
 
 
     override fun onCreateView(
@@ -84,7 +76,10 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         backImg = view.findViewById(R.id.backImg)
         userImg = view.findViewById(R.id.userImg)
         barsysImg = view.findViewById(R.id.barsysImg)
-//        myBarInfoIv = view.findViewById(R.id.myBarInfoIv)
+        myBarInfoIv = view.findViewById(R.id.ivInfo)
+        backgroundView = view.findViewById(R.id.backgroundView)
+        myBarMainLayout = view.findViewById(R.id.myBarMainLayout)
+        topLayout = view.findViewById(R.id.topLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         addLiquorLayout = view.findViewById(R.id.addLiquorLayout)
         myMixerLayout = view.findViewById(R.id.myMixerLayout)
@@ -96,7 +91,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         mixerCountTv = view.findViewById(R.id.mixerCountTv)
         llHeadline = view.findViewById(R.id.llHeadline)
         ivBack = view.findViewById(R.id.ivBack)
-        ivInfo = view.findViewById(R.id.ivInfo)
         tvMenuInfo = view.findViewById(R.id.tvMenuInfo)
 
         val arg = arguments
@@ -109,10 +103,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             }
             ivBack.setOnClickListener {
                 (activity as MyBarActivity).finishMyBarActivity()
-            }
-
-            ivInfo.setOnClickListener {
-                tooltipPopUpWindow()
             }
         }
 
@@ -134,9 +124,9 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             startActivity(intent)
         }
-//        myBarInfoIv.setOnClickListener {
-//            Config.showCustomDialogForScreenInfo(myBarInfoIv,requireContext(),1)
-//        }
+        myBarInfoIv.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(myBarInfoIv, requireContext(), 1)
+        }
 
         bluetoothImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -145,6 +135,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
                 (activity as MyBarActivity).callFunctionAtHomeActivity()
                 (activity as MyBarActivity).finish()
             }
+        }
+        if (activity is HomeActivity) {
+            myBarMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
+            backgroundView.visibility=View.GONE
+            topLayout.setBackgroundColor(resources.getColor(R.color.transparant))
         }
 
         backImg.setOnClickListener {
@@ -179,42 +174,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     override fun onResume() {
         super.onResume()
         setBluetoothIcon()
-    }
-
-    private fun tooltipPopUpWindow() {
-        PopupWindow(ivInfo.context).apply {
-            val inflater = LayoutInflater.from(ivInfo.context)
-            contentView =
-                inflater.inflate(R.layout.dialog_tooltip_info, null).apply {
-                    measure(
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-                    )
-                }
-            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
-            instructionsTv.text = instructionsMyBar.trim()
-            /*Handler(Looper.getMainLooper()).postDelayed(
-                kotlinx.coroutines.Runnable { dismiss() },
-                5000
-            )*/
-            isOutsideTouchable = true
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        }.also { popupWindow ->
-            // Absolute location of the anchor view
-            val location = IntArray(2).apply {
-                ivInfo.getLocationOnScreen(this)
-            }
-//            val size = Size(
-//                popupWindow.contentView.measuredWidth,
-//                popupWindow.contentView.measuredHeight
-//            )
-            popupWindow.showAtLocation(
-                ivInfo,
-                Gravity.BOTTOM and Gravity.START,
-                location[0] - 1000,
-                location[1] + 60
-            )
-        }
     }
 
     @Deprecated("Deprecated in Java")

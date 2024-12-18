@@ -2,12 +2,14 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/stationMainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/barsys_360_main_bg"
     tools:context=".fragments.StationFragment">
 
     <View
+        android:id="@+id/stationBgView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/explore_recipe_bottom_filter" />
@@ -38,12 +40,12 @@
                     android:gravity="center_vertical">
 
                     <ImageView
-                        android:visibility="gone"
                         android:id="@+id/ivBack"
                         android:layout_width="8dp"
                         android:layout_height="16dp"
                         android:layout_marginEnd="24dp"
                         android:src="@drawable/icon_back_button"
+                        android:visibility="gone"
                         tools:ignore="ContentDescription" />
 
                     <TextView
@@ -64,13 +66,13 @@
                 </LinearLayout>
 
                 <LinearLayout
-                    android:visibility="gone"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="20dp"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:visibility="gone">
 
                     <ImageView
                         android:id="@+id/bluetoothImg"
@@ -100,8 +102,8 @@
 
             <ImageView
                 android:id="@+id/barsys360Iv"
-                android:layout_width="212dp"
-                android:layout_height="208dp"
+                android:layout_width="182dp"
+                android:layout_height="188dp"
                 android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="20dp"
@@ -125,7 +127,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/titleTv"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="50dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginEnd="20dp"
                 android:orientation="horizontal">
 

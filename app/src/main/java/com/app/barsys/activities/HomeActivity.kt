@@ -1464,7 +1464,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForControlCenter() {
         runOnUiThread {
             try {
-                val fragmentManager = supportFragmentManager
+                /*val fragmentManager = supportFragmentManager
                 val oldFragment = viewPagerFragmentAdapter.getItem(4)
                 val fragmentTransaction = fragmentManager.beginTransaction()
                 fragmentTransaction.remove(oldFragment)
@@ -1477,7 +1477,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     viewPagerFragmentAdapter.setFragment(2, ExploreFragment())
                     viewPagerFragmentAdapter.notifyDataSetChanged()
                     setTab(3)
-                }
+                }*/
                 tabTextView5.text = "Control Center"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
