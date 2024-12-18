@@ -60,21 +60,6 @@ class ControlCenterFragment : Fragment() {
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
 
-    private val instructions360 =
-        "1. Connect Barsys 360: Pair your device to access all features.\n" +
-                "2. Clean & Flush: Use these options to keep your Barsys 360 clean and ready to use.\n" +
-                "3. System Reset: Restart to refresh settings.\n" +
-                "4. Tutorials: View guides for using your Barsys 360.\n" +
-                "5. Station Menu: Add ingredients for drink crafting.\n" +
-                "6. Disconnect: Use this option to unpair your Barsys 360 when finished."
-
-    private val instructionsCoaster =
-        "1. Connect Coaster 2.0: Pair your coaster to unlock all features.\n" +
-                "2. Disconnect: Unpair the coaster when you're done using it.\n" +
-                "3. System Reset: Restart the coaster to refresh its settings.\n" +
-                "4. Tutorials: Access step-by-step guides for using the Coaster 2.0.\n" +
-                "5. My Bar: Input and manage your ingredients for drink preparation."
-
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -145,7 +130,7 @@ class ControlCenterFragment : Fragment() {
             }
         }
         ivInfo.setOnClickListener {
-            tooltipPopUpWindow()
+            Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 3)
         }
         llDisconnect.setOnClickListener {
             (activity as HomeActivity).clickOnBluetooth()
@@ -243,46 +228,6 @@ class ControlCenterFragment : Fragment() {
         whichDeviceSelect = Constants.IS_BARSYS_COSTER
         Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
         Constants.openFlutterCode("device_onboarding_only_coaster", requireActivity())
-    }
-
-    private fun tooltipPopUpWindow() {
-        PopupWindow(ivInfo.context).apply {
-            val inflater = LayoutInflater.from(ivInfo.context)
-            contentView =
-                inflater.inflate(R.layout.dialog_tooltip_info, null).apply {
-                    measure(
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-                    )
-                }
-            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
-            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                instructionsTv.text = instructions360.trim()
-            } else {
-                instructionsTv.text = instructionsCoaster.trim()
-            }
-            /*Handler(Looper.getMainLooper()).postDelayed(
-                kotlinx.coroutines.Runnable { dismiss() },
-                5000
-            )*/
-            isOutsideTouchable = true
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        }.also { popupWindow ->
-            // Absolute location of the anchor view
-            val location = IntArray(2).apply {
-                ivInfo.getLocationOnScreen(this)
-            }
-//            val size = Size(
-//                popupWindow.contentView.measuredWidth,
-//                popupWindow.contentView.measuredHeight
-//            )
-            popupWindow.showAtLocation(
-                ivInfo,
-                Gravity.BOTTOM and Gravity.START,
-                location[0] - 1000,
-                location[1] + 55
-            )
-        }
     }
 
     fun bluetoothIconService() {

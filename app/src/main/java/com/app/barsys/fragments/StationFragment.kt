@@ -72,14 +72,6 @@ class StationFragment : Fragment() {
     private var stationIngredientsList = ArrayList<StationModel>()
     private var isFromUpdateOrInsert = false
 
-    private val instructionsMyBar =
-        "1. Add ingredients to Stations.\n" +
-                "2. View cocktail recipes under Ready to Pour.\n" +
-                "3. Select a cocktail and enjoy!\n"
-
-
-
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -140,7 +132,6 @@ class StationFragment : Fragment() {
             }
             setBluetoothIcon()
         }
-//        stationInfoIv = view.findViewById(R.id.stationInfoIv)
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -157,9 +148,6 @@ class StationFragment : Fragment() {
                 (activity as StationActivity).finish()
             }
         }
-//        stationInfoIv.setOnClickListener {
-//            Config.showCustomDialogForScreenInfo(stationInfoIv, requireContext(), 2)
-//        }
 
         ivInfo.setOnClickListener {
             Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 2)
@@ -190,42 +178,6 @@ class StationFragment : Fragment() {
         }
     }
 
-    private fun tooltipPopUpWindow() {
-        PopupWindow(ivInfo.context).apply {
-            val inflater = LayoutInflater.from(ivInfo.context)
-            contentView =
-                inflater.inflate(R.layout.dialog_tooltip_for_station, null).apply {
-                    measure(
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
-                        View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-                    )
-                }
-            val instructionsTv = contentView.findViewById<TextView>(R.id.tvInstructions)
-            instructionsTv.text = instructionsMyBar.trim()
-            /*Handler(Looper.getMainLooper()).postDelayed(
-                kotlinx.coroutines.Runnable { dismiss() },
-                5000
-            )*/
-            isOutsideTouchable = true
-            setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        }.also { popupWindow ->
-            // Absolute location of the anchor view
-            val location = IntArray(2).apply {
-                ivInfo.getLocationOnScreen(this)
-            }
-//            val size = Size(
-//                popupWindow.contentView.measuredWidth,
-//                popupWindow.contentView.measuredHeight
-//            )
-            popupWindow.showAtLocation(
-                ivInfo,
-                Gravity.BOTTOM and Gravity.START,
-                location[0] - 1000,
-                location[1] + 55
-            )
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         if (!isFromUpdateOrInsert) {
@@ -241,7 +193,6 @@ class StationFragment : Fragment() {
         } else {
             isFromUpdateOrInsert = false
         }
-
     }
 
     fun setBluetoothIcon() {
@@ -251,7 +202,6 @@ class StationFragment : Fragment() {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
-
 
     var lastClickTime: Long = 0
     fun updateStationData() {

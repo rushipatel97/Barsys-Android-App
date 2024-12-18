@@ -18,11 +18,13 @@ import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.GarnishTable
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -788,16 +790,43 @@ class Config {
             val pointOneTv = dialog.findViewById<TextView>(R.id.pointOneTv)
             val pointTwoTv = dialog.findViewById<TextView>(R.id.pointTwoTv)
             val pointThreeTv = dialog.findViewById<TextView>(R.id.pointThreeTv)
+            val pointFourTv = dialog.findViewById<TextView>(R.id.pointFourTv)
+            val pointFiveTv = dialog.findViewById<TextView>(R.id.pointFiveTv)
+            val pointSixTv = dialog.findViewById<TextView>(R.id.pointSixTv)
+            val pointFourLayout = dialog.findViewById<LinearLayout>(R.id.pointFourLayout)
+            val pointFiveLayout = dialog.findViewById<LinearLayout>(R.id.pointFiveLayout)
+            val pointSixLayout = dialog.findViewById<LinearLayout>(R.id.pointSixLayout)
             val triangleIv = dialog.findViewById<ImageView>(R.id.triangleIv)
 
             if (fromWhichScreen == 1) {
                 pointOneTv.text = "Add liquor and mixer to \'My Bar.\'"
                 pointTwoTv.text = "View cocktail recipes under \'Ready to Pour.\'"
-                pointThreeTv.text = "Select a cocktail and enjoy! "
+                pointThreeTv.text = "Select a cocktail and enjoy!"
             } else if (fromWhichScreen == 2) {
                 pointOneTv.text = "Add ingredients to \'Stations.\'"
                 pointTwoTv.text = "View cocktail recipes under \'Ready to Pour.\'"
-                pointThreeTv.text = "Select a cocktail and enjoy! "
+                pointThreeTv.text = "Select a cocktail and enjoy!"
+            } else if (fromWhichScreen == 3) {
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    pointOneTv.text = "Connect Barsys 360: Pair your device to access all features."
+                    pointTwoTv.text = "Clean & Flush: Use these options to keep your Barsys 360 clean and ready to use."
+                    pointThreeTv.text = "System Reset: Restart to refresh settings."
+                    pointFourTv.text = "Tutorials: View guides for using your Barsys 360."
+                    pointFiveTv.text = "Station Menu: Add ingredients for drink crafting."
+                    pointSixTv.text = "Disconnect: Use this option to unpair your Barsys 360 when finished."
+                    pointFourLayout.visibility = View.VISIBLE
+                    pointFiveLayout.visibility = View.VISIBLE
+                    pointSixLayout.visibility = View.VISIBLE
+                } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                    pointOneTv.text = "Connect Coaster 2.0: Pair your coaster to unlock all features."
+                    pointTwoTv.text = "Disconnect: Unpair the coaster when you're done using it."
+                    pointThreeTv.text = "System Reset: Restart the coaster to refresh its settings."
+                    pointFourTv.text = "Tutorials: Access step-by-step guides for using the Coaster 2.0."
+                    pointFiveTv.text = "My Bar: Input and manage your ingredients for drink preparation."
+                    pointFourLayout.visibility = View.VISIBLE
+                    pointFiveLayout.visibility = View.VISIBLE
+                    pointSixLayout.visibility = View.GONE
+                }
             }
 
             val location = IntArray(2)
