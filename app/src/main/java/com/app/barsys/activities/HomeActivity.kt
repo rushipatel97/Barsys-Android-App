@@ -955,12 +955,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
-        } else {
+        } /*else {
             if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
             }
-        }
+        }*/
     }
 
     fun clickOnBluetooth() {
@@ -2200,6 +2200,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     checkFromRecipeDetails(data)
                 }
 
+            } else {
+                val isNeedToRefreshMyBar: Boolean? =
+                    data?.getBooleanExtra("isNeedToRefreshMyBar", false)
+                if (isNeedToRefreshMyBar == true) {
+                    val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                    if (currentFragment is CraftParentFragment) {
+                        currentFragment.updateMyBarScreen()
+                    }
+                }
             }
         }
         Log.e("requestCode", ": " + requestCode)

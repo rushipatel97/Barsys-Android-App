@@ -206,7 +206,7 @@ class ControlCenterFragment : Fragment() {
         llMyBar.setOnClickListener {
             val intent = Intent(requireActivity(), MyBarActivity::class.java)
             intent.putExtra(Constants.isFromControlCenter, true)
-            startActivityForResult(intent, 111)
+            (activity as HomeActivity).startActivityForResult(intent, 111)
         }
     }
 

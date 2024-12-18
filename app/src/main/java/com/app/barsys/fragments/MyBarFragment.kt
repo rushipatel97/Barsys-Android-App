@@ -15,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.PopupWindow
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -192,10 +193,20 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             setAdapters()
+            if (activity is MyBarActivity) {
+                val intent = Intent()
+                intent.putExtra("isNeedToRefreshMyBar", true)
+                (activity as MyBarActivity).setResult(AppCompatActivity.RESULT_OK, intent)
+            }
         } else if (requestCode == 1111 && resultCode == Activity.RESULT_OK) {
             val tabPosition = data?.getIntExtra("tab", 0)
             if (tabPosition == 0) {
                 setAdapters()
+                if (activity is MyBarActivity) {
+                    val intent = Intent()
+                    intent.putExtra("isNeedToRefreshMyBar", true)
+                    (activity as MyBarActivity).setResult(AppCompatActivity.RESULT_OK, intent)
+                }
             } else {
                 if (activity is HomeActivity) {
                     (activity as HomeActivity).setTab(tabPosition!!)
@@ -323,6 +334,16 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
 
     override fun getDeleteItemPosition(position: Int, playListId: Int) {
         setAdapters()
+        if (activity is MyBarActivity) {
+            val intent = Intent()
+            intent.putExtra("isNeedToRefreshMyBar", true)
+            (activity as MyBarActivity).setResult(AppCompatActivity.RESULT_OK, intent)
+        }
     }
+
+    fun updateAdapter() {
+        setAdapters()
+    }
+
 
 }
