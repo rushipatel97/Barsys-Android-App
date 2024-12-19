@@ -106,7 +106,7 @@
 
             </RelativeLayout>
 
-            <TextView
+            <!--<TextView
                 android:id="@+id/arrowTv"
                 android:layout_width="75dp"
                 android:layout_height="34dp"
@@ -117,6 +117,20 @@
                 android:background="@drawable/craft_btn"
                 android:gravity="center"
                 android:text="Try Now"
+                android:textColor="@color/white"
+                android:textSize="12dp" />-->
+
+            <TextView
+                android:id="@+id/arrowTv"
+                android:layout_width="75dp"
+                android:layout_height="34dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentBottom="true"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/craft_btn"
+                android:gravity="center"
+                android:text="@string/craft"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
 

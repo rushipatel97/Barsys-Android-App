@@ -64,9 +64,11 @@
             android:orientation="horizontal">
 
             <TextView
+                android:layout_marginEnd="8dp"
                 android:id="@+id/ingredientsTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
                 android:layout_toLeftOf="@+id/tryNowTv"
                 android:fontFamily="@font/sf_pro_display_regular"
@@ -83,10 +85,9 @@
                 android:background="@drawable/capsule_shape_gray_fill_round_corner"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
-                android:text="Try Now"
+                android:text="@string/craft"
                 android:textColor="@color/white"
-                android:textSize="12dp"
-                android:visibility="gone" />
+                android:textSize="12dp" />
         </RelativeLayout>
     </RelativeLayout>
 

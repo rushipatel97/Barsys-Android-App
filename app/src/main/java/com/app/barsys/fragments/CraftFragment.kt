@@ -588,8 +588,14 @@ class CraftFragment : Fragment() {
         this.finalCustomIntergersForResume = integers
     }
 
+    override fun onPause() {
+        super.onPause()
+        searchEditText.setText("")
+    }
+
     override fun onResume() {
         super.onResume()
+
         if (isCraftScreenVisible || isCustomRecipeAdded) {
             myProgressDialog = MyProgressDialog.show(requireContext(), "", "")
 

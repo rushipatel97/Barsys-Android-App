@@ -240,8 +240,8 @@ class ControlCenterFragment : Fragment() {
                     null
                 )
             )
-            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.bg_connected_Info))
         } else {
+            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.white))
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
 //            tvConnectedInfo.setTextColor(ResourcesCompat.getColor(resources, R.color.white, null))
 //            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.white))
