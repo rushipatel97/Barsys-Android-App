@@ -98,7 +98,6 @@ class ControlCenterFragment : Fragment() {
         svBarsysCoasterControlCenter = view.findViewById(R.id.svBarsysCoasterControlCenter)
 
         clickListeners()
-        bluetoothIconService()
     }
 
     override fun onResume() {
@@ -112,6 +111,7 @@ class ControlCenterFragment : Fragment() {
             svBarsysCoasterControlCenter.visibility = View.VISIBLE
             svBarsys360ControlCenter.visibility = View.GONE
         }
+        bluetoothIconService()
     }
 
     private fun clickListeners() {

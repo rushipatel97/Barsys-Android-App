@@ -15,7 +15,6 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
-import android.provider.MediaStore
 import android.provider.Settings
 import android.text.Html
 import android.util.Log
@@ -422,6 +421,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (whichDeviceSelect == -1) {
                 clickOnBluetooth()
             } else {
+                viewPager.setCurrentItem(4, false)
                 setTab(5)
             }
         }
@@ -948,11 +948,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     }
 
-    companion object {
-        var isFromRecipeActivity = -1
-    }
-
-
     override fun onResume() {
         super.onResume()
         if (mBindedService != null && mBindedService!!.btConnect) {
@@ -960,15 +955,34 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
-        } else {
-            /*if (whichDeviceSelect != -1) {
+        } /*else {
+            if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
-            }*/
-        }
-        if (isFromRecipeActivity != -1) {
-            updateViewPagerForControlCenter()
-            isFromRecipeActivity = -1
+            }
+        }*/
+        if (whichDeviceSelect == -1) {
+            imageView5.setImageDrawable(
+                ResourcesCompat.getDrawable(
+                    resources, R.drawable.bluetooth_disable, null
+                )
+            )
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                imageView5.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.station_img, null
+                    )
+                )
+            }
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                imageView5.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.icon_coaster, null
+                    )
+                )
+            }
         }
     }
 
@@ -1422,7 +1436,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             5 -> {
-                viewPager.setCurrentItem(4, false)
+//                viewPager.setCurrentItem(4, false)
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -1493,13 +1507,46 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 //                    viewPagerFragmentAdapter.notifyDataSetChanged()
 //                    setTab(3)
 //                }
-                setTab(3)
+
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                }
+
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (mBindedService != null && mBindedService!!.btConnect) {
+                        imageView5.setImageDrawable(
+                            ResourcesCompat.getDrawable(
+                                resources, R.drawable.station_img, null
+                            )
+                        )
+                    }
+                }
+
+                if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                    if (mBindedService != null && mBindedService!!.btConnect) {
+                        imageView5.setImageDrawable(
+                            ResourcesCompat.getDrawable(
+                                resources, R.drawable.icon_coaster, null
+                            )
+                        )
+                    }
+                }
+
+                if (whichDeviceSelect == -1) {
+                    imageView5.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources, R.drawable.bluetooth_disable, null
+                        )
+                    )
+                }
+
                 tabTextView5.text = "Control Center"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }
         }
     }
+
 
     private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
@@ -1994,6 +2041,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             whichDeviceSelect = -1
             if (!isDestroyed) {
                 updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
+            }
+        }
+        if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            whichDeviceSelect = -1
+            if (!isDestroyed) {
+                updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
             }
         }
         if (state == false && drawerLayout.isDrawerOpen(GravityCompat.END)) {
@@ -2297,9 +2360,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun upDateControlCenterScreen() {
         try {
-            val fragment2: ControlCenterFragment = viewPager
-                .adapter!!
-                .instantiateItem(viewPager, 4) as ControlCenterFragment
+            setTab(3)
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }

@@ -178,7 +178,6 @@ public class BLservice implements DataListener {
                                 if (!isSearchDialogCancel) {
                                     ((HomeActivity) activity).openDialog2(hashMap);
                                 }
-
                             }*/
                         } else {
                             activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
@@ -296,8 +295,6 @@ public class BLservice implements DataListener {
                     }
                 }
             }, 100);
-
-
         } else {
             bluetoothadapter.cancelDiscovery();
         }
@@ -445,7 +442,6 @@ public class BLservice implements DataListener {
                                         Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
                                         Toast.LENGTH_SHORT
                                 ).show();
-//                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_coaster), Toast.LENGTH_SHORT).show();
                             }
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (!activity.isDestroyed()) {
@@ -458,21 +454,8 @@ public class BLservice implements DataListener {
                                         Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
                                         Toast.LENGTH_SHORT
                                 ).show();
-
-//                                if (activity instanceof HomeActivity) {
-//                                    whichDeviceSelect = -1;
-//                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
-//                                    ((HomeActivity) activity).updateViewPagerForMyBar();
-//                                }
-//                                Toast.makeText(
-//                                        activity,
-//                                        Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
-//                                        Toast.LENGTH_SHORT
-//                                ).show();
-//                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
                             }
                         }
-
 
                         try {
                             if (bleManager != null) {

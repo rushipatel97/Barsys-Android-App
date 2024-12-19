@@ -177,6 +177,7 @@
         android:gravity="center_vertical">
 
         <ImageView
+            android:visibility="gone"
             android:id="@+id/moreImg"
             android:layout_width="20dp"
             android:layout_height="20dp"
