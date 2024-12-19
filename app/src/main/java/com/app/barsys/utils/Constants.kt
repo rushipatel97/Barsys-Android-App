@@ -377,7 +377,11 @@ object Constants {
         for (liquor in topLiquors) {
             val ingredientsTable =
                 AppDatabase.getDatabase(context)!!.ingredientsDao()!!.getIngredientsByName(liquor)
-            ingredientsTables.add(ingredientsTable)
+
+            if (ingredientsTable != null) {
+                ingredientsTables.add(ingredientsTable)
+            }
+
         }
 
         return ingredientsTables
