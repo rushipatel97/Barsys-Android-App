@@ -79,6 +79,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var isFromBarsys360: Boolean = false
     private var isFromParentChildCheck: Boolean = false
     private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
@@ -93,13 +94,20 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 setOnResume()
                 mBindedService!!.startCommand()
             }, 2000)
-
         } else {
             setOnResume()
         }
         init()
-
     }
+
+    override fun onBackPressed() {
+        super.onBackPressed()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            mBindedService!!.isCancellDrink = true
+            mBindedService!!.sendMessage("202")
+        }
+    }
+
 
     private fun init() {
         closeImg = findViewById(R.id.close_img)
@@ -423,8 +431,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     startActivity(intent)
                     finish()
                 }
-
-
             }
             Log.e("checkGlass", "glass can be removed: " + message)
         } else if (message.equals("202,401", ignoreCase = true)) {
@@ -601,7 +607,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             AppDatabase.getDatabase(this)!!.stationDao().all
         val result = mutableListOf<String>()
         result.add("200")
-
 
         for (station in stationModelList) {
             val ingredient =

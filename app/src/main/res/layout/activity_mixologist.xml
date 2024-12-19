@@ -195,6 +195,7 @@
     </RelativeLayout>
 
     <ImageView
+        android:visibility="gone"
         android:id="@+id/moreIv"
         android:layout_width="50dp"
         android:layout_height="50dp"

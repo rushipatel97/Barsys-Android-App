@@ -68,5 +68,5 @@
         android:layout_marginBottom="20dp"
         android:contentDescription="@string/app_name"
         android:src="@drawable/more_white_bg"
-        android:visibility="visible" />
+        android:visibility="gone" />
 </RelativeLayout>

@@ -961,7 +961,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 updateViewPagerForMyBar()
             }
         }*/
-
         if (whichDeviceSelect == -1) {
             imageView5.setImageDrawable(
                 ResourcesCompat.getDrawable(
@@ -1548,6 +1547,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+
     private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
@@ -2041,6 +2041,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             whichDeviceSelect = -1
             if (!isDestroyed) {
                 updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
+            }
+        }
+        if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            whichDeviceSelect = -1
+            if (!isDestroyed) {
+                updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
             }
         }
         if (state == false && drawerLayout.isDrawerOpen(GravityCompat.END)) {
@@ -2344,9 +2360,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun upDateControlCenterScreen() {
         try {
-            val fragment2: ControlCenterFragment = viewPager
-                .adapter!!
-                .instantiateItem(viewPager, 4) as ControlCenterFragment
+            setTab(3)
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }

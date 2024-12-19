@@ -1,7 +1,6 @@
 package com.app.barsys.activities
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
@@ -54,7 +53,6 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -314,7 +312,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
 
         val userPN = getPrefString(phoneNumber)
-        val userCC = userPN!!.substring(0, userPN.length-10)
+        val userCC = userPN!!.substring(0, userPN.length - 10)
         if (userCC != "+1") {
             btnBuyWithInstacart.visibility = View.GONE
         }
@@ -329,7 +327,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         backImg.setOnClickListener {
             finish()
-            HomeActivity.isFromRecipeActivity = 1
         }
 
         if (isCustom) {
@@ -762,7 +759,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.disconnectble(this)
                 setBluetoothIcon()
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360 ||
+                    BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                     BarsysApplication.whichDeviceSelect = -1
                 }
             }
@@ -1549,6 +1547,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     }
 
     override fun onProgress(progress: Int, text: String) {
+
     }
 
     @Deprecated("Deprecated in Java")
