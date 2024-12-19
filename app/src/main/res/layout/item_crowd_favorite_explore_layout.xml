@@ -34,7 +34,7 @@
 
         <TextView
             android:id="@+id/crowdFavTitleTv"
-            android:layout_width="wrap_content"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_above="@+id/bottomOptionLayout"
             android:layout_marginStart="15dp"
@@ -43,7 +43,7 @@
             android:letterSpacing="0.03"
             android:text="Classic Margarita"
             android:textColor="@color/white"
-            android:textSize="12dp" />
+            android:textSize="12sp" />
 
         <ImageView
             android:id="@+id/likeIv"

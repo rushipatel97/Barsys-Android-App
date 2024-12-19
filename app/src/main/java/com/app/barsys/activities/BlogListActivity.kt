@@ -39,7 +39,6 @@ class BlogListActivity : BaseActivity(), ResponseInterface {
 
         if (isFromMedyoData) {
             // moreIv.visibility=View.GONE
-
             val position = intent.getIntExtra("position", 0)
             val title = intent.getStringExtra("title")
             titleTv.text = title
@@ -53,7 +52,6 @@ class BlogListActivity : BaseActivity(), ResponseInterface {
         } else {
             setData()
         }
-
     }
 
     private fun setData() {
@@ -118,7 +116,7 @@ class BlogListActivity : BaseActivity(), ResponseInterface {
                 }
             }
 
-            if (!blogsModels.isNullOrEmpty()) {
+            if (blogsModels.isNotEmpty()) {
                 val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 
                 val readyAdapter = BlogPostAdapter(blogsModels, this)

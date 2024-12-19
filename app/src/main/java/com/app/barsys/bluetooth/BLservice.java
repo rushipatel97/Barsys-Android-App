@@ -449,16 +449,17 @@ public class BLservice implements DataListener {
                             }
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             if (!activity.isDestroyed()) {
-                                if (activity instanceof HomeActivity) {
-                                    whichDeviceSelect = -1;
-                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
-                                    ((HomeActivity) activity).updateViewPagerForMyBar();
-                                }
-                                Toast.makeText(
-                                        activity,
-                                        Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
-                                        Toast.LENGTH_SHORT
-                                ).show();
+                                whichDeviceSelect = -1;
+//                                if (activity instanceof HomeActivity) {
+//                                    whichDeviceSelect = -1;
+//                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
+//                                    ((HomeActivity) activity).updateViewPagerForMyBar();
+//                                }
+//                                Toast.makeText(
+//                                        activity,
+//                                        Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
+//                                        Toast.LENGTH_SHORT
+//                                ).show();
 //                                Toast.makeText(activity, activity.getResources().getString(R.string.str_disconnected_from_barsys360), Toast.LENGTH_SHORT).show();
                             }
                         }

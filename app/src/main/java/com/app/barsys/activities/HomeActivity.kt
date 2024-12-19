@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
+import android.content.ContentResolver
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -14,7 +15,9 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
+import android.provider.MediaStore
 import android.provider.Settings
+import android.text.Html
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -62,13 +65,11 @@ import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.fragments.ControlCenterFragment
-import com.app.barsys.fragments.CraftFragment
 import com.app.barsys.fragments.CraftParentFragment
 import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.SearchFragment
-import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
@@ -91,7 +92,6 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -168,6 +168,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
+
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -947,6 +948,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     }
 
+    companion object {
+        var isFromRecipeActivity = -1
+    }
+
 
     override fun onResume() {
         super.onResume()
@@ -955,12 +960,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
-        } /*else {
-            if (whichDeviceSelect != -1) {
+        } else {
+            /*if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
-            }
-        }*/
+            }*/
+        }
+        if (isFromRecipeActivity != -1) {
+            updateViewPagerForControlCenter()
+            isFromRecipeActivity = -1
+        }
     }
 
     fun clickOnBluetooth() {
@@ -1042,16 +1051,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             dialog.dismiss()
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.disconnectble(this)
-                /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (!(this as HomeActivity).isDestroyed) {
                         BarsysApplication.whichDeviceSelect = -1
-                        updateViewPagerForMyBar()
+                        (activity as HomeActivity).updateViewPagerForControlCenter()
+                        (activity as HomeActivity).updateViewPagerForMyBar()
+                        Toast.makeText(
+                            activity,
+                            Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
+                            Toast.LENGTH_SHORT
+                        ).show()
                     }
-                }*/
+                }
             }
         }
 
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             deviceImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
             deviceTitle.text = "Barsys360"
         }
@@ -1469,15 +1484,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 //                val fragmentTransaction = fragmentManager.beginTransaction()
 //                fragmentTransaction.remove(oldFragment)
 //                fragmentTransaction.commitNow()
-                if (whichDeviceSelect != -1) {
-//                    viewPagerFragmentAdapter.setFragment(4, ControlCenterFragment())
+//                if (whichDeviceSelect != -1) {
+//                    viewPagerFragmentAdapter.setFragment(2, ControlCenterFragment())
 //                    viewPagerFragmentAdapter.notifyDataSetChanged()
-                    setTab(5)
-                } else {
+//                    setTab(3)
+//                } else {
 //                    viewPagerFragmentAdapter.setFragment(2, ExploreFragment())
 //                    viewPagerFragmentAdapter.notifyDataSetChanged()
-                    setTab(3)
-                }
+//                    setTab(3)
+//                }
+                setTab(3)
                 tabTextView5.text = "Control Center"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
