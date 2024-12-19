@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
-import android.content.ContentResolver
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -696,7 +695,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     stationCleanTv.visibility = View.VISIBLE
                     deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_connected))
                 }
-
             } else {
                 deviceInfoTv.visibility = View.GONE
                 //deviceIcon.visibility = View.GONE
@@ -712,7 +710,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 // deviceTv.setTextColor(resources.getColor(R.color.white))
 
                 if (mBindedService != null && mBindedService!!.btConnect) {
-
+                    mBindedService!!.disconnectble(this)
                 } else {
                     drawerLayout.closeDrawer(GravityCompat.END)
                     openDialog()
@@ -945,7 +943,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (scheduledExecutor != null) {
             scheduledExecutor?.shutdownNow()
         }
-
     }
 
     override fun onResume() {
@@ -1072,7 +1069,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         (activity as HomeActivity).updateViewPagerForMyBar()
                         Toast.makeText(
                             activity,
-                            Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_barsys360) + "</b></font>"),
+                            Html.fromHtml(
+                                "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                                    R.string.str_disconnected_from_barsys360
+                                ) + "</b></font>"
+                            ),
                             Toast.LENGTH_SHORT
                         ).show()
                     }
@@ -1425,6 +1426,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             4 -> {
                 viewPager.setCurrentItem(3, false)
+                val fragment = viewPagerFragmentAdapter.getCurrentFragment(2) as ExploreFragment
+                fragment.setBluetoothIcon()
                 imageView4.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.search_img2, null
@@ -1493,21 +1496,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun updateViewPagerForControlCenter() {
         runOnUiThread {
             try {
-//                val fragmentManager = supportFragmentManager
-//                val oldFragment = viewPagerFragmentAdapter.getItem(4)
-//                val fragmentTransaction = fragmentManager.beginTransaction()
-//                fragmentTransaction.remove(oldFragment)
-//                fragmentTransaction.commitNow()
-//                if (whichDeviceSelect != -1) {
-//                    viewPagerFragmentAdapter.setFragment(2, ControlCenterFragment())
-//                    viewPagerFragmentAdapter.notifyDataSetChanged()
-//                    setTab(3)
-//                } else {
-//                    viewPagerFragmentAdapter.setFragment(2, ExploreFragment())
-//                    viewPagerFragmentAdapter.notifyDataSetChanged()
-//                    setTab(3)
-//                }
-
                 if (viewPager.currentItem == 4) {
                     setTab(3)
                 }
@@ -2046,6 +2034,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 } else {
                     updateViewPagerForControlCenter()
                 }
+                updateBluetoothIcon()
             }
         }
         if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -2057,8 +2046,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 } else {
                     updateViewPagerForControlCenter()
                 }
+                updateBluetoothIcon()
             }
         }
+
+        if (state == false && whichDeviceSelect == -1) {
+            if (!isDestroyed) {
+                updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
+                updateBluetoothIcon()
+            }
+        }
+
+
         if (state == false && drawerLayout.isDrawerOpen(GravityCompat.END)) {
             deviceInfoTv.visibility = View.GONE
             deviceIcon.visibility = View.GONE
@@ -2222,6 +2226,26 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }.addOnFailureListener(this) { e ->
                 // Handle failure
             }
+    }
+
+    override fun onBackPressed() {
+        if (viewPager.currentItem != 2) {
+            setTab(3)
+        } else {
+            val dialog = Dialog(this, R.style.CustomDialogStyle)
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dialog.setCancelable(true)
+            dialog.setContentView(R.layout.dialog_exit)
+            val tvYes = dialog.findViewById<TextView>(R.id.tvYes)
+            val tvNo = dialog.findViewById<TextView>(R.id.tvNo)
+            tvYes.setOnClickListener {
+                super.onBackPressed()
+            }
+            tvNo.setOnClickListener {
+                dialog.dismiss()
+            }
+            dialog.show()
+        }
     }
 
 
@@ -2413,11 +2437,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             (currentFragment as MyBarFragment).setBluetoothIcon()
         }*/
 
-        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+        /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             (currentFragment as ControlCenterFragment).bluetoothIconService()
         } else if (tabTextView5.text.toString().contains("Control Center", true) ||
             tabTextView5.text.toString().contains("Control Center", true)
         ) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        }*/
+
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        } else if (whichDeviceSelect == -1) {
             (currentFragment as ControlCenterFragment).bluetoothIconService()
         }
     }

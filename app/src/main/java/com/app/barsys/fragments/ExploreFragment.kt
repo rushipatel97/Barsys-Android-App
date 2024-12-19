@@ -41,6 +41,7 @@ import com.app.barsys.adapter.MedyoOptionAdapter
 import com.app.barsys.adapter.MixologistAdapter
 import com.app.barsys.adapter.ProductsAdapter
 import com.app.barsys.adapter.VideoCarouselAdapter
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
@@ -243,7 +244,7 @@ class ExploreFragment : Fragment() {
 
 
     fun setBluetoothIcon() {
-        if (mBindedService != null && mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect != -1) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
