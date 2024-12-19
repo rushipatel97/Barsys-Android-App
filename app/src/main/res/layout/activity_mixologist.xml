@@ -150,13 +150,13 @@
                     </LinearLayout>
                 </RelativeLayout>
 
-
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="500dp"
                     android:layout_below="@+id/navigationLayout">
 
                     <androidx.viewpager.widget.ViewPager
+                        android:paddingBottom="20dp"
                         android:id="@+id/mixologistViewPager"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content" />

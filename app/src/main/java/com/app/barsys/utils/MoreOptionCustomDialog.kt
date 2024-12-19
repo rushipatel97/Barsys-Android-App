@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
+import android.view.View
 import android.view.Window
 import android.view.WindowManager
 import android.widget.ImageView
@@ -14,6 +15,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.application.BarsysApplication
 
 class MoreOptionCustomDialog(private val mContext: Activity, private val anchorView: ImageView) :
     Dialog(mContext) {
@@ -22,6 +24,7 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
     private var createLayout: LinearLayout? = null
     private var exploreLayout: LinearLayout? = null
     private var myBarLayout: LinearLayout? = null
+    private var stationsLayout: LinearLayout? = null
     private var searchLayout: LinearLayout? = null
     private var closeIv: ImageView? = null
 
@@ -40,8 +43,17 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
         createLayout = findViewById(R.id.createLayout)
         exploreLayout = findViewById(R.id.exploreLayout)
         myBarLayout = findViewById(R.id.myBarLayout)
+        stationsLayout = findViewById(R.id.stationsLayout)
         searchLayout = findViewById(R.id.searchLayout)
         closeIv = findViewById(R.id.closeIv)
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            stationsLayout!!.visibility = View.VISIBLE
+            myBarLayout!!.visibility = View.GONE
+        } else {
+            stationsLayout!!.visibility = View.GONE
+            myBarLayout!!.visibility = View.VISIBLE
+        }
 
         craftLayout?.setOnClickListener {
             //craftClickListener?.invoke()
@@ -77,10 +89,17 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
             mContext.finish()
             dismiss()
         }
+        stationsLayout?.setOnClickListener {
+            val intent = Intent()
+            intent.putExtra("tab", 5)
+            mContext.setResult(RESULT_OK, intent)
+            mContext.finish()
+            dismiss()
+        }
         searchLayout?.setOnClickListener {
             // searchClickListener?.invoke()
             val intent = Intent()
-            intent.putExtra("tab", 5)
+            intent.putExtra("tab", 4)
             mContext.setResult(RESULT_OK, intent)
             mContext.finish()
             dismiss()

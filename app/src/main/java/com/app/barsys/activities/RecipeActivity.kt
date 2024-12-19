@@ -329,7 +329,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         backImg.setOnClickListener {
             finish()
-            HomeActivity.isFromRecipeActivity = 1
         }
 
         if (isCustom) {

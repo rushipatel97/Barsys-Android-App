@@ -169,7 +169,6 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
-
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
     private lateinit var viewPager: NonSwipeableViewPager
@@ -422,6 +421,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (whichDeviceSelect == -1) {
                 clickOnBluetooth()
             } else {
+                viewPager.setCurrentItem(4, false)
                 setTab(5)
             }
         }
@@ -948,11 +948,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     }
 
-    companion object {
-        var isFromRecipeActivity = -1
-    }
-
-
     override fun onResume() {
         super.onResume()
         if (mBindedService != null && mBindedService!!.btConnect) {
@@ -966,9 +961,29 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 updateViewPagerForMyBar()
             }*/
         }
-        if (isFromRecipeActivity != -1) {
-            updateViewPagerForControlCenter()
-            isFromRecipeActivity = -1
+
+        if (whichDeviceSelect == -1) {
+            imageView5.setImageDrawable(
+                ResourcesCompat.getDrawable(
+                    resources, R.drawable.bluetooth_disable, null
+                )
+            )
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                imageView5.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.station_img, null
+                    )
+                )
+            }
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                imageView5.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        resources, R.drawable.icon_coaster, null
+                    )
+                )
+            }
         }
     }
 
@@ -1422,7 +1437,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             5 -> {
-                viewPager.setCurrentItem(4, false)
+//                viewPager.setCurrentItem(4, false)
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -1493,7 +1508,39 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 //                    viewPagerFragmentAdapter.notifyDataSetChanged()
 //                    setTab(3)
 //                }
-                setTab(3)
+
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                }
+
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (mBindedService != null && mBindedService!!.btConnect) {
+                        imageView5.setImageDrawable(
+                            ResourcesCompat.getDrawable(
+                                resources, R.drawable.station_img, null
+                            )
+                        )
+                    }
+                }
+
+                if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                    if (mBindedService != null && mBindedService!!.btConnect) {
+                        imageView5.setImageDrawable(
+                            ResourcesCompat.getDrawable(
+                                resources, R.drawable.icon_coaster, null
+                            )
+                        )
+                    }
+                }
+
+                if (whichDeviceSelect == -1) {
+                    imageView5.setImageDrawable(
+                        ResourcesCompat.getDrawable(
+                            resources, R.drawable.bluetooth_disable, null
+                        )
+                    )
+                }
+
                 tabTextView5.text = "Control Center"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
