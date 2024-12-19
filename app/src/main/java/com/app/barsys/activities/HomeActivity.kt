@@ -15,7 +15,6 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
-import android.provider.MediaStore
 import android.provider.Settings
 import android.text.Html
 import android.util.Log
@@ -168,6 +167,7 @@ import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
+
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener {
@@ -955,12 +955,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
-        } else {
-            /*if (whichDeviceSelect != -1) {
+        } /*else {
+            if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
-            }*/
-        }
+            }
+        }*/
 
         if (whichDeviceSelect == -1) {
             imageView5.setImageDrawable(
