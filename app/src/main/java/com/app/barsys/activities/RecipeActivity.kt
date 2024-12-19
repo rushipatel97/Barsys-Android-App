@@ -1081,6 +1081,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     override fun onResume() {
         super.onResume()
         setBluetoothIcon()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            ConnectionReceiver.bindListener(this)
+            activity = this
+        }
     }
 
     fun saveDeviceName360(machineName: String) {
@@ -1543,7 +1547,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     }
 
     override fun onConnectionChanged(state: Boolean) {
-
+        setBluetoothIcon()
     }
 
     override fun onProgress(progress: Int, text: String) {

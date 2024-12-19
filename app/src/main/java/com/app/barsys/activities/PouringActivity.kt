@@ -464,7 +464,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         } else if (message.equals("221,401", ignoreCase = true)) {
             //glass removed
             Log.e("checkGlass", "glass removed: " + message)
-            setResult(RESULT_OK)
             finish()
         }
     }
@@ -681,7 +680,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (mBindedService != null && mBindedService!!.btConnect) {
                 } else {
                     showToast(resources.getString(R.string.str_device_disconnected))
-                    setResult(RESULT_OK)
                     countDownTimer!!.cancel()
                     finish()
                 }
@@ -695,7 +693,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 } else {
                     showToast(resources.getString(R.string.str_device_disconnected))
                     countDownTimer!!.cancel()
-                    setResult(RESULT_OK)
                     finish()
                 }
             }

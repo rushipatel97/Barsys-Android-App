@@ -70,6 +70,7 @@ class CraftFragment : Fragment() {
     private lateinit var readyToPourCustomRv: RecyclerView
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
+    private lateinit var placeHolderTextView3: TextView
     private lateinit var starterKitTv: TextView
     private lateinit var searchEditText: EditText
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
@@ -120,6 +121,7 @@ class CraftFragment : Fragment() {
         mainLayout = view.findViewById(R.id.mainLayout)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
         lockLayout = view.findViewById(R.id.lockLayout)
+        placeHolderTextView3 = view.findViewById(R.id.placeHolderTextView3)
         readyToPourInfoIv = view.findViewById(R.id.readyToPourInfoIv)
         likeImg.setOnClickListener {
             if (Commons.isHostModeEnable()) {
@@ -244,6 +246,12 @@ class CraftFragment : Fragment() {
                         readyToPourCustomRv.visibility = View.GONE
                     }
                 }
+
+                if (readyToPourRv.visibility == View.GONE && readyToPourCustomRv.visibility == View.GONE) {
+                    placeHolderTextView3.visibility = View.VISIBLE
+                } else {
+                    placeHolderTextView3.visibility = View.GONE
+                }
             }
         } else {
             if (recipeModels.isNotEmpty()) {
@@ -283,7 +291,7 @@ class CraftFragment : Fragment() {
 
                 }
             }
-
+            placeHolderTextView3.visibility = View.GONE
         }
 
     }

@@ -473,6 +473,8 @@ public class BLservice implements DataListener {
 
                         if (activity instanceof HomeActivity) {
                             ((HomeActivity) activity).updateBluetoothIcon();
+                        } else if (activity instanceof RecipeActivity) {
+                            ((RecipeActivity) activity).setBluetoothIcon();
                         }
                     });
 

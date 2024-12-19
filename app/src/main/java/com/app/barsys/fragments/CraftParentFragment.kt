@@ -139,7 +139,16 @@ class CraftParentFragment : Fragment() {
                         updateFragments()
                     }, 500)
 
+                } else {
+                    val currentFragment = fragmentAdapter.getItem(0)
+                    if (currentFragment is StationFragment) {
+                        whichDeviceSelect = -1
+                        Handler().postDelayed(Runnable {
+                            updateFragments()
+                        }, 500)
+                    }
                 }
+
             }
         }, 100)
         setBluetoothIcon()
