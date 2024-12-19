@@ -412,6 +412,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 ignoreCase = true
             )
         ) {
+            var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
             if (!tag.equals(DeletePlaylistRecipe, ignoreCase = true)) {
                 val userPlayListRecipes = UserPlayListRecipes.getRecipe(jsonElement)
                 if (userPlayListRecipes != null) {
@@ -423,16 +424,26 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             cnt++
             if (isFromEdit) {
                 if (cnt == integers.size + addDeletedIds.size /*+ addCustomDeletedIds.size*/) {
-                    Toast.makeText(this,
-                        resources.getString(R.string.str_playlist_updated_successfully), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.str_playlist_updated_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
                     setResult(RESULT_OK)
                     finish()
                 }
             } else {
                 if (cnt == integers.size) {
-                    Toast.makeText(this,
-                        resources.getString(R.string.str_playlist_added_successfully), Toast.LENGTH_SHORT).show()
-                    setResult(RESULT_OK)
+                    Toast.makeText(
+                        this,
+                        resources.getString(R.string.str_playlist_added_successfully),
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    if (!isFromRecipe) {
+                        setResult(RESULT_OK)
+                    }
+
                     finish()
                 }
             }
@@ -471,7 +482,11 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
               }*/
 
             if (/*addCustomDeletedIds.isEmpty() &&*/ addDeletedIds.isEmpty() && integers.isEmpty()) {
-                Toast.makeText(this, resources.getString(R.string.str_playlist_updated_successfully), Toast.LENGTH_SHORT).show()
+                Toast.makeText(
+                    this,
+                    resources.getString(R.string.str_playlist_updated_successfully),
+                    Toast.LENGTH_SHORT
+                ).show()
                 setResult(RESULT_OK)
                 finish()
             }
