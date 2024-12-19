@@ -2403,7 +2403,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
 
-//        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(3)
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(4)
 
         /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
