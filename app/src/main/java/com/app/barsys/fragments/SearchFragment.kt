@@ -138,6 +138,7 @@ class SearchFragment : Fragment() {
                 val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
                 val totalItemCount = layoutManager.itemCount
 
+                noDataFoundTv.visibility = View.GONE
 
                 // Check if the last visible item is the last item in the list
                 if (lastVisibleItemPosition == totalItemCount - 1) {
