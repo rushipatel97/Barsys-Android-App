@@ -43,7 +43,6 @@ class ControlCenterFragment : Fragment() {
     private lateinit var ivInfo: ImageView
     private lateinit var tvConnectedInfo: TextView
     private lateinit var ivConnectedInfo: ImageView
-    private lateinit var llConnectedLayout: LinearLayout
     private lateinit var llStationClean: LinearLayout//360
     private lateinit var llStationFlush: LinearLayout//360
     private lateinit var llDisconnect: LinearLayout//360
@@ -56,6 +55,7 @@ class ControlCenterFragment : Fragment() {
     private lateinit var llMyBar: LinearLayout//Coaster
     private lateinit var svBarsys360ControlCenter: ScrollView
     private lateinit var svBarsysCoasterControlCenter: ScrollView
+    private lateinit var viewBackGround: View
     private lateinit var tvWhichCenter: TextView
     private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine
@@ -82,7 +82,6 @@ class ControlCenterFragment : Fragment() {
         ivInfo = view.findViewById(R.id.ivInfo)
         tvConnectedInfo = view.findViewById(R.id.tvConnectedInfo)
         ivConnectedInfo = view.findViewById(R.id.ivConnectedInfo)
-        llConnectedLayout = view.findViewById(R.id.llConnectedLayout)
         llStationClean = view.findViewById(R.id.llStationClean)
         llStationFlush = view.findViewById(R.id.llStationFlush)
         llDisconnect = view.findViewById(R.id.llDisconnect)
@@ -96,6 +95,7 @@ class ControlCenterFragment : Fragment() {
         llMyBar = view.findViewById(R.id.llMyBar)
         svBarsys360ControlCenter = view.findViewById(R.id.svBarsys360ControlCenter)
         svBarsysCoasterControlCenter = view.findViewById(R.id.svBarsysCoasterControlCenter)
+        viewBackGround = view.findViewById(R.id.viewBackGround)
 
         clickListeners()
     }
@@ -103,10 +103,12 @@ class ControlCenterFragment : Fragment() {
     override fun onResume() {
         super.onResume()
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            viewBackGround.background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_360_main_bg, null)
             tvWhichCenter.text = getString(R.string.controlCenter)
             svBarsysCoasterControlCenter.visibility = View.GONE
             svBarsys360ControlCenter.visibility = View.VISIBLE
         } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            viewBackGround.background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_coaster_main_bg, null)
             tvWhichCenter.text = getString(R.string.controlCenter)
             svBarsysCoasterControlCenter.visibility = View.VISIBLE
             svBarsys360ControlCenter.visibility = View.GONE
@@ -147,6 +149,9 @@ class ControlCenterFragment : Fragment() {
             val intent = Intent(requireActivity(), StationSelectionActivity::class.java)
             intent.putExtra("isFromStationCleanUp", false)
             startActivity(intent)
+        }
+        barsysImg.setOnClickListener {
+            (activity as HomeActivity).setTab(3)
         }
         llSystemReset.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
@@ -233,19 +238,10 @@ class ControlCenterFragment : Fragment() {
     fun bluetoothIconService() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
-            tvConnectedInfo.setTextColor(
-                ResourcesCompat.getColor(
-                    resources,
-                    R.color.bg_connected_Info,
-                    null
-                )
-            )
         } else {
-            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.white))
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
 //            tvConnectedInfo.setTextColor(ResourcesCompat.getColor(resources, R.color.white, null))
 //            ivConnectedInfo.setColorFilter(requireActivity().resources.getColor(R.color.white))
-            llConnectedLayout.visibility = View.GONE
         }
     }
 

@@ -82,7 +82,8 @@
         android:layout_marginStart="20dp"
         android:layout_marginBottom="30dp"
         android:contentDescription="@string/app_name"
-        android:src="@drawable/more_white_bg" />
+        android:src="@drawable/more_white_bg"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/noDataFoundTv"
@@ -94,7 +95,7 @@
         android:fontFamily="@font/sf_pro_display_regular"
         android:gravity="center"
         android:letterSpacing="0.02"
-        android:text="No Data Found."
+        android:text="No matches found"
         android:textColor="@color/white"
         android:textSize="16sp"
         android:visibility="gone" />

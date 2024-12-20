@@ -406,18 +406,22 @@ public class BLservice implements DataListener {
                         callForegroundMethod();
                         if (activity instanceof HomeActivity) {
                             ((HomeActivity) activity).updateBluetoothIcon();
-                            ((HomeActivity) activity).checkMachineExistence(
-                                    activity,
-                                    Config.Companion.getPrefString(Constants.deviceName360),
-                                    Constants.FreeMixOrderCall
-                            );
+                            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                                ((HomeActivity) activity).checkMachineExistence(
+                                        activity,
+                                        Config.Companion.getPrefString(Constants.deviceName360),
+                                        Constants.FreeMixOrderCall
+                                );
+                            }
                         } else if (activity instanceof RecipeActivity) {
                             ((RecipeActivity) activity).setBluetoothIcon();
-                            ((RecipeActivity) activity).checkMachineExistence(
-                                    activity,
-                                    Config.Companion.getPrefString(Constants.deviceName360),
-                                    Constants.FreeMixOrderCall
-                            );
+                            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                                ((RecipeActivity) activity).checkMachineExistence(
+                                        activity,
+                                        Config.Companion.getPrefString(Constants.deviceName360),
+                                        Constants.FreeMixOrderCall
+                                );
+                            }
                         }
                     });
                     String machineNumber = gatt.getDevice().getAddress();

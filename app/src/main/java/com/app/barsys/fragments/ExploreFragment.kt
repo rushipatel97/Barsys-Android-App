@@ -238,6 +238,9 @@ class ExploreFragment : Fragment() {
                 buttonPressCount = 0
             }
         }*/
+        barsysImg.setOnClickListener {
+            (activity as HomeActivity).setTab(3)
+        }
         isPlayingVideo1 = true
         headerLayout.bringToFront()
     }

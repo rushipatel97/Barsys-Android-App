@@ -39,6 +39,7 @@ class SearchFragment : Fragment() {
     private lateinit var mainBGLayout: View
     private lateinit var searchEditText: EditText
     private lateinit var searchIcon: ImageView
+    private lateinit var noDataFoundTv: TextView
     private var which = 1
     private lateinit var readyAdapter: RecipeAdapter
     private var recipes: ArrayList<RecipeModel> = ArrayList()
@@ -79,6 +80,7 @@ class SearchFragment : Fragment() {
         mainBGLayout = view.findViewById(R.id.mainBGLayout)
         searchEditText = view.findViewById(R.id.searchEditText)
         searchIcon = view.findViewById(R.id.searchIcon)
+        noDataFoundTv = view.findViewById(R.id.noDataFoundTv)
         searchIcon.setOnClickListener {
             if (searchEditText.text.isNotEmpty()) {
                 searchEditText.setText("")
@@ -172,6 +174,7 @@ class SearchFragment : Fragment() {
 
         when (which) {
             1 -> {
+                searchEditText.setText("")
                 view1.visibility = View.VISIBLE
                 textView1.setTextColor(resources.getColor(R.color.like_color))
                 recipes.clear()
@@ -196,6 +199,7 @@ class SearchFragment : Fragment() {
             }
 
             2 -> {
+                searchEditText.setText("")
                 view2.visibility = View.VISIBLE
                 textView2.setTextColor(resources.getColor(R.color.like_color))
 
@@ -275,7 +279,11 @@ class SearchFragment : Fragment() {
             }
 
             filterRecipes.addAll(recipes)
-
+            if (filterRecipes.isEmpty()) {
+                noDataFoundTv.visibility = View.VISIBLE
+            } else {
+                noDataFoundTv.visibility = View.GONE
+            }
             if (this::readyAdapter.isInitialized) {
                 readyAdapter.notifyDataSetChanged()
             }
@@ -286,7 +294,11 @@ class SearchFragment : Fragment() {
                     filterPlayListCategoryModels.add(lm)
                 }
             }
-
+            if (filterRecipes.isEmpty()) {
+                noDataFoundTv.visibility = View.VISIBLE
+            } else {
+                noDataFoundTv.visibility = View.GONE
+            }
             if (this::mixlistAdapter.isInitialized) {
                 mixlistAdapter.notifyDataSetChanged()
             }
@@ -320,7 +332,11 @@ class SearchFragment : Fragment() {
                         ?.getAllSearchWithIngredient("%$searchTerm%", 0) as ArrayList<RecipeModel>
                 }
                 filterRecipes.addAll(recipes)
-
+                if (filterItemList.isEmpty()) {
+                    noDataFoundTv.visibility = View.VISIBLE
+                } else {
+                    noDataFoundTv.visibility = View.GONE
+                }
                 readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
                 recyclerView.layoutManager = LinearLayoutManager(requireActivity())
                 recyclerView.adapter = readyAdapter

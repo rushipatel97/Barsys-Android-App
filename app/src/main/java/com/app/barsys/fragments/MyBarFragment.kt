@@ -42,8 +42,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var userImg: ImageView
     private lateinit var barsysImg: ImageView
     private lateinit var bluetoothImg: ImageView
-
-    //    private lateinit var myBarInfoIv: ImageView
+//    private lateinit var myBarInfoIv: ImageView
     private var isLike = false
     private lateinit var addLiquorLayout: RelativeLayout
     private lateinit var myBarMainLayout: RelativeLayout
@@ -61,7 +60,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     private lateinit var ivInfo: ImageView
     private lateinit var tvMenuInfo: TextView
     private lateinit var backgroundView: View
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

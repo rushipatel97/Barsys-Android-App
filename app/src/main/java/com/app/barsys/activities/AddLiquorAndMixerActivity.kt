@@ -418,7 +418,7 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             if (isFromMyBar) {
                 if (filterItemList.isNullOrEmpty()) {
                     noDataFound.visibility = View.VISIBLE
-                    noDataFound.setText("We’re currently unable to display the content you are looking for at the moment. Please try again shortly.")
+                    noDataFound.text = "We’re currently unable to display the content you are looking for at the moment. Please try again shortly."
                 } else {
                     noDataFound.visibility = View.GONE
                 }
@@ -431,6 +431,11 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 itemRecyclerview.adapter = readyAdapter
                 itemRecyclerview.onFlingListener = null
             } else {
+                if (filterItemList.isNullOrEmpty()) {
+                    noDataFound.visibility = View.VISIBLE
+                } else {
+                    noDataFound.visibility = View.GONE
+                }
                 val readyAdapter =
                     AddLiquorMixerAdapter(
                         filterItemList,

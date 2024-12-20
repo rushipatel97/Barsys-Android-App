@@ -159,7 +159,6 @@ class CraftFragment : Fragment() {
             if (Commons.isHostModeEnable()) {
                 Config.openExitHostModeConfirmationDialog(requireContext())
             }
-
         }
         starterKitTv.setOnClickListener {
             val intent = Intent(context, AllMixListActivity::class.java)

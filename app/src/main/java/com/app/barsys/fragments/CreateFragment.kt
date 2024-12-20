@@ -56,6 +56,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     private lateinit var saveTv: TextView
     private lateinit var placeHolderTextView: TextView
     private lateinit var userImg: ImageView
+    private lateinit var barsys_img: ImageView
     private lateinit var addItemLayout: RelativeLayout
     private lateinit var singleItemSelectRv: RecyclerView
     private lateinit var stationCreateRv: RecyclerView
@@ -185,6 +186,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         singleItemSelectRv = view.findViewById(R.id.singleItemSelectRv)
         bottomViewRelativeLayout = view.findViewById(R.id.bottomViewRelativeLayout)
         userImg = view.findViewById(R.id.userImg)
+        barsys_img = view.findViewById(R.id.barsys_img)
         stationCreateLayout = view.findViewById(R.id.stationCreateLayout)
         myBarCreateLayout = view.findViewById(R.id.myBarCreateLayout)
         stationCreateRv = view.findViewById(R.id.stationCreateRv)
@@ -238,6 +240,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             if (activity is HomeActivity) {
                 (activity as HomeActivity).clickOnBluetooth()
             }
+        }
+
+        barsys_img.setOnClickListener {
+            (activity as HomeActivity).setTab(3)
         }
 
         bottomViewRelativeLayout.setOnTouchListener { view, motionEvent ->
