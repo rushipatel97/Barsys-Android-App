@@ -50,7 +50,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/sf_pro_display_semibold"
-                        android:maxWidth="190dp"
+                        android:maxWidth="250dp"
                         android:text="@string/palomaSeries"
                         android:textColor="@color/white"
                         android:textSize="24sp" />

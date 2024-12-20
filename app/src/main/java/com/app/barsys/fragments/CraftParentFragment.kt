@@ -38,6 +38,7 @@ class CraftParentFragment : Fragment() {
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var bluetoothImg: ImageView
+    private lateinit var barsys_img: ImageView
     private lateinit var fragmentTransaction: FragmentTransaction
 
     companion object {
@@ -66,6 +67,7 @@ class CraftParentFragment : Fragment() {
         likeImg = view.findViewById(R.id.likeImg)
         userImg = view.findViewById(R.id.userImg)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)
+        barsys_img = view.findViewById(R.id.barsys_img)
         swipeLayout = view.findViewById(R.id.swipeLayout)
 
         likeImg.setOnClickListener {
@@ -95,6 +97,10 @@ class CraftParentFragment : Fragment() {
         moreIv.setOnClickListener {
             val customDialog = MoreOptionForCraftDialog(requireActivity(), moreIv)
             customDialog.show()
+        }
+
+        barsys_img.setOnClickListener {
+            (activity as HomeActivity).setTab(3)
         }
 
         val buttons = listOf(myBarOrStationTv, readyToPourTv)

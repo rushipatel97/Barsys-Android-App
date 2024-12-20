@@ -169,6 +169,7 @@ class StationFragment : Fragment() {
             headerIconLayout.visibility = View.GONE
         } else {
             headerIconLayout.visibility = View.VISIBLE
+            profileImg.visibility = View.GONE
         }
 
         profileImg.setOnClickListener {

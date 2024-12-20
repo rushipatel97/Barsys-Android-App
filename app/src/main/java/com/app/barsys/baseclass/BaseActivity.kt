@@ -1,14 +1,17 @@
 package com.app.barsys.baseclass
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.bluetooth.BluetoothAdapter
 import android.content.BroadcastReceiver
+import android.content.ContentResolver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.database.Cursor
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -17,6 +20,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
+import android.provider.DocumentsContract
+import android.provider.MediaStore
 import android.provider.Settings
 import android.text.Html
 import android.util.Log
@@ -265,6 +270,7 @@ open class BaseActivity : AppCompatActivity() {
     open fun checkMachineExistence(context: Context?, machineCode: String?, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
 
+        Log.d("TAG", "checkMachineExistence: $machineCode")
         val apiService: BarsysInterfaces =
             ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call: Call<JsonElement> =
@@ -1048,7 +1054,8 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     fun getMultipartFromUri(context: Context, uri: Uri): MultipartBody.Part? {
-        val filePath: String? = getPathFromUri(context, uri)
+//        val filePath: String? = getPathFromUri(context, uri)
+        val filePath: String? = getRealPathFromUri(context, uri)
 
         // If filePath is null, it means file not found or unsupported URI
         filePath?.let {
@@ -1092,6 +1099,53 @@ open class BaseActivity : AppCompatActivity() {
         } catch (e: Exception) {
             e.printStackTrace()
         }
+        return filePath
+    }
+
+    fun getRealPathFromUri(context: Context, uri: Uri): String? {
+        var filePath: String? = null
+
+        // Check if the URI is a DocumentProvider URI (e.g., via Storage Access Framework)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(context, uri)) {
+            // Handle for Document URIs
+            val docId = DocumentsContract.getDocumentId(uri)
+            if (uri.authority == "com.android.providers.media.documents") {
+                val split = docId.split(":")
+                val type = split[0]
+                val path = split[1]
+
+                val selection = "${MediaStore.Images.Media._ID} = ?"
+                val selectionArgs = arrayOf(path)
+
+                val cursor: Cursor? = context.contentResolver.query(
+                    MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                    arrayOf(MediaStore.Images.Media.DATA),
+                    selection,
+                    selectionArgs,
+                    null
+                )
+                cursor?.use {
+                    if (it.moveToFirst()) {
+                        filePath = it.getString(it.getColumnIndex(MediaStore.Images.Media.DATA))
+                    }
+                }
+            }
+        } else if (uri.scheme == ContentResolver.SCHEME_FILE) {
+            // If URI is a file scheme (direct file path)
+            filePath = uri.path
+        } else if (uri.scheme == ContentResolver.SCHEME_CONTENT) {
+            // Handle content URIs
+            val cursor: Cursor? = context.contentResolver.query(uri, null, null, null, null)
+            cursor?.use {
+                if (it.moveToFirst()) {
+                    val columnIndex = it.getColumnIndex("_data")
+                    if (columnIndex != -1) {
+                        filePath = it.getString(columnIndex)
+                    }
+                }
+            }
+        }
+
         return filePath
     }
 

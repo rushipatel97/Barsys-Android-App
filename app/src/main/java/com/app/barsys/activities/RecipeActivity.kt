@@ -721,8 +721,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
     fun setBluetoothIcon() {
         if (mBindedService != null && mBindedService!!.btConnect) {
+            Log.d("TAG", "setBluetoothIcon: connected")
             bluetoothImg.setImageDrawable(resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
+            Log.d("TAG", "setBluetoothIcon: connected")
             bluetoothImg.setImageDrawable(resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
@@ -1547,6 +1549,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     }
 
     override fun onConnectionChanged(state: Boolean) {
+        if (!state) {
+            mBindedService = null
+        }
         setBluetoothIcon()
     }
 

@@ -282,6 +282,7 @@
     <string name="cocktailsStarterKit">Cocktail Starter Kits</string>
     <string name="enter_valid_passcode">Enter valid passcode</string>
     <string name="controlCenter">Control Center</string>
+    <string name="connect">Connected</string>
     <string name="quickGuide">Quick Guide:</string>
     <string name="station_clean">Station Clean</string>
     <string name="station_flush">Station Flush</string>
