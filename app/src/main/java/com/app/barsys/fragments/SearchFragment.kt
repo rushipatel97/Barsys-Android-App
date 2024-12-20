@@ -294,7 +294,7 @@ class SearchFragment : Fragment() {
                     filterPlayListCategoryModels.add(lm)
                 }
             }
-            if (filterRecipes.isEmpty()) {
+            if (filterPlayListCategoryModels.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE
             } else {
                 noDataFoundTv.visibility = View.GONE
@@ -332,11 +332,6 @@ class SearchFragment : Fragment() {
                         ?.getAllSearchWithIngredient("%$searchTerm%", 0) as ArrayList<RecipeModel>
                 }
                 filterRecipes.addAll(recipes)
-                if (filterItemList.isEmpty()) {
-                    noDataFoundTv.visibility = View.VISIBLE
-                } else {
-                    noDataFoundTv.visibility = View.GONE
-                }
                 readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
                 recyclerView.layoutManager = LinearLayoutManager(requireActivity())
                 recyclerView.adapter = readyAdapter

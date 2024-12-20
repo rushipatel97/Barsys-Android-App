@@ -952,12 +952,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
-        } /*else {
-            if (whichDeviceSelect != -1) {
+        } else {
+            whichDeviceSelect = -1
+            /*if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
-            }
-        }*/
+            }*/
+        }
         if (whichDeviceSelect == -1) {
             imageView5.setImageDrawable(
                 ResourcesCompat.getDrawable(
@@ -2025,9 +2026,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onConnectionChanged(state: Boolean) {
-        if (!state) {
-            mBindedService = null
-        }
         if (state == false && whichDeviceSelect == Constants.IS_BARSYS_360) {
             whichDeviceSelect = -1
             if (!isDestroyed) {
@@ -2042,18 +2040,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
             whichDeviceSelect = -1
-            if (!isDestroyed) {
-                updateViewPagerForMyBar()
-                if (viewPager.currentItem == 4) {
-                    setTab(3)
-                } else {
-                    updateViewPagerForControlCenter()
-                }
-                updateBluetoothIcon()
-            }
-        }
-
-        if (state == false && whichDeviceSelect == -1) {
             if (!isDestroyed) {
                 updateViewPagerForMyBar()
                 if (viewPager.currentItem == 4) {
@@ -2093,6 +2079,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 ColorStateList.valueOf(resources.getColor(R.color.white))
             rightArrowDevice.rotation = 0f
             deviceTv.setTextColor(resources.getColor(R.color.white))
+        }
+
+        if (!state) {
+            mBindedService?.btConnect = false
+
         }
         Log.e("checkDeviceConnection", "state: " + state)
         Log.e("checkDeviceConnection", "whichDeviceSelect: " + whichDeviceSelect)

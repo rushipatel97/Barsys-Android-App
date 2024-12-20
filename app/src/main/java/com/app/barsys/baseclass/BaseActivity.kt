@@ -1102,7 +1102,6 @@ open class BaseActivity : AppCompatActivity() {
         return filePath
     }
 
-    @SuppressLint("Range")
     fun getRealPathFromUri(context: Context, uri: Uri): String? {
         var filePath: String? = null
 
