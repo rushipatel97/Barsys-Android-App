@@ -819,10 +819,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         }
     }
 
-    private fun setIngredientsData() {
+    private fun setIngredientsData(isFromDialogSelection: Boolean = false) {
         var totalQty: Double = 0.0
-        if (!isMlSelect) {
-            totalQty = liquorItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
+        if (!isMlSelect && !isFromDialogSelection) {
+            totalQty =
+                liquorItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
             liquorItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }
         } else {
             totalQty = liquorItemList.sumOf { it.qty }
@@ -864,9 +865,9 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
     }
 
-    private fun setMixerData() {
+    private fun setMixerData(isFromDialogSelection: Boolean = false) {
         var totalQty = 0.0
-        if (!isMlSelect) {
+        if (!isMlSelect && !isFromDialogSelection) {
             totalQty = mixerItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
             mixerItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }
         } else {
@@ -1531,7 +1532,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 }
                 liquorItemList[position].id = data.id
                 liquorItemList[position].title = data.title
-                setIngredientsData()
+                setIngredientsData(true)
             }
 
         } else if (selectType == mixer) {
@@ -1546,7 +1547,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
                 mixerItemList[position].id = data.id
                 mixerItemList[position].title = data.title
-                setMixerData()
+                setMixerData(true)
             }
 
         }

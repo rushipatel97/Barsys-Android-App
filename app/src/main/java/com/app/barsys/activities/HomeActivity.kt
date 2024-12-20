@@ -1319,7 +1319,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun setTab(whichTab: Int) {
-        Log.d("TAG", "setTab: $whichTab")
         if (whichTab != 1 && Commons.isHostModeEnable()) {
             Config.openExitHostModeConfirmationDialog(this)
             return
@@ -1427,6 +1426,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             4 -> {
                 viewPager.setCurrentItem(3, false)
+                val fragment = viewPagerFragmentAdapter.getCurrentFragment(2) as ExploreFragment
+                fragment.setBluetoothIcon()
                 imageView4.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.search_img2, null
@@ -2041,6 +2042,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
             whichDeviceSelect = -1
+            if (!isDestroyed) {
+                updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
+                updateBluetoothIcon()
+            }
+        }
+
+        if (state == false && whichDeviceSelect == -1) {
             if (!isDestroyed) {
                 updateViewPagerForMyBar()
                 if (viewPager.currentItem == 4) {

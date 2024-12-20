@@ -262,8 +262,9 @@
     <string name="goBack">go-back</string>
 
     //craft fragment
-    <string name="mybar_ingredients_not_added">No recipes yet! Add ingredients to \'My Bar\' to get started.</string>
-    <string name="station_ingredients_not_added">No recipes yet! Add ingredients to \'Station\' to get started.</string>
+    <string name="mybar_ingredients_not_added">Please click on the \'My Bar\' tab below to let us know what ingredients you have in your bar so we can show you cocktails you can make.</string>
+    <string name="station_ingredients_not_added">Please click on the \'Station\' tab below to let us know what ingredients you have in you Barsys 360 Stations so we can show you what cocktails you can make.</string>
+    <string name="commonInfoOne">To connect to your Coaster or Barsys 360, press the bluetooth icon in the top menu or the Control Center icon</string>
     <string name="redirectingToMyBar">Redirecting to My Bar</string>
     <string name="station">Station</string>
     <string name="favorites">Favorites</string>
@@ -271,7 +272,7 @@
     <string name="my_drinks">My Drinks</string>
     <string name="no_match_found">No matches found</string>
     <string name="faqs">FAQ\’s</string>
-    <string name="stockBarText">Need help stocking your bar? Click here to explore Barsys Starter Kits.</string>
+    <string name="stockBarText">If you have a Barsys 360, check out our collection of 360 Starter Kits (aka \“mixlists\”) for recommended combinations of ingredients that you can load into the 6 stations.</string>
 
     //explore fragment
     <string name="barsBrandsAndMixologists">Bars, Brands and Mixologists</string>
