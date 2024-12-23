@@ -15,10 +15,12 @@ import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.shawnlin.numberpicker.NumberPicker
+import java.util.Locale
 import kotlin.math.round
 
 class SelectQuantityActivity : BaseActivity() {
@@ -263,54 +265,106 @@ class SelectQuantityActivity : BaseActivity() {
         }
 
         addTv.setOnClickListener {
-
-            if (enterQtyEdt.text.toString().trim() == "") {
-                showToast(resources.getString(R.string.str_please_enter_quantity))
-                return@setOnClickListener
-            }
-
-            if (enterQtyEdt.text.toString().trim().contains("0")) {
-                if ((enterQtyEdt.text.toString().trim()).toDouble() == 0.0) {
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (enterQtyEdt.text.toString().trim() == "") {
                     showToast(resources.getString(R.string.str_please_enter_quantity))
                     return@setOnClickListener
                 }
-            }
 
-            if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
-                    .trim()).toDouble() > 950
-            ) {
-                showToast(resources.getString(R.string.str_please_enter_quantity_950_or_below))
-                return@setOnClickListener
-            } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
-                    .trim()).toDouble() > 34
-            ) {
-                showToast(resources.getString(R.string.str_please_enter_quantity_34_or_below))
-                return@setOnClickListener
-            }
+                if (enterQtyEdt.text.toString().trim().contains("0")) {
+                    if ((enterQtyEdt.text.toString().trim()).toDouble() == 0.0) {
+                        showToast(resources.getString(R.string.str_please_enter_quantity))
+                        return@setOnClickListener
+                    }
+                }
 
-            var quantity = 0.0
+                if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
+                        .trim()).toDouble() > 750
+                ) {
+                    enterQtyEdt.setText("750")
+                    showToast(resources.getString(R.string.str_please_enter_quantity_750_or_below))
+                    return@setOnClickListener
+                } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
+                        .trim()).toDouble() > 25.36
+                ) {
+                    enterQtyEdt.setText("25.36")
+                    showToast(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
+                    return@setOnClickListener
+                }
 
-            if (!isMlSelect) {
-                quantity = Constants.getMLFromRoundUp(
-                    Constants.getMLFromOz(
-                        (enterQtyEdt.text.toString().trim()).toDouble()
+                var quantity = 0.0
+
+                if (!isMlSelect) {
+                    quantity = Constants.getMLFromRoundUp(
+                        Constants.getMLFromOz(
+                            (enterQtyEdt.text.toString().trim()).toDouble()
+                        )
                     )
-                )
+                } else {
+                    quantity = (enterQtyEdt.text.toString().trim()).toDouble()
+                }
+
+                item.qty = quantity
+                item.garnishQuantMetric = (numberPicker.value - 1).toString()
+
+                val intent = Intent()
+                intent.putExtra("item", item)
+                if (isFromStation) {
+                    intent.putExtra("isSelectedPosition", isSelectedPosition)
+                    Log.e("checkItemPosition", ": " + isSelectedPosition)
+                }
+                setResult(RESULT_OK, intent)
+                finish()
             } else {
-                quantity = (enterQtyEdt.text.toString().trim()).toDouble()
-            }
+                if (enterQtyEdt.text.toString().trim() == "") {
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
+                    return@setOnClickListener
+                }
 
-            item.qty = quantity
-            item.garnishQuantMetric = (numberPicker.value - 1).toString()
+                if (enterQtyEdt.text.toString().trim().contains("0")) {
+                    if ((enterQtyEdt.text.toString().trim()).toDouble() == 0.0) {
+                        showToast(resources.getString(R.string.str_please_enter_quantity))
+                        return@setOnClickListener
+                    }
+                }
 
-            val intent = Intent()
-            intent.putExtra("item", item)
-            if (isFromStation) {
-                intent.putExtra("isSelectedPosition", isSelectedPosition)
-                Log.e("checkItemPosition", ": " + isSelectedPosition)
+                if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
+                        .trim()).toDouble() > 950
+                ) {
+                    showToast(resources.getString(R.string.str_please_enter_quantity_950_or_below))
+                    return@setOnClickListener
+                } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
+                        .trim()).toDouble() > 34
+                ) {
+                    showToast(resources.getString(R.string.str_please_enter_quantity_34_or_below))
+                    return@setOnClickListener
+                }
+
+                var quantity = 0.0
+
+                if (!isMlSelect) {
+                    quantity = Constants.getMLFromRoundUp(
+                        Constants.getMLFromOz(
+                            (enterQtyEdt.text.toString().trim()).toDouble()
+                        )
+                    )
+                } else {
+                    quantity = (enterQtyEdt.text.toString().trim()).toDouble()
+                }
+
+                item.qty = quantity
+                item.garnishQuantMetric = (numberPicker.value - 1).toString()
+
+                val intent = Intent()
+                intent.putExtra("item", item)
+                if (isFromStation) {
+                    intent.putExtra("isSelectedPosition", isSelectedPosition)
+                    Log.e("checkItemPosition", ": " + isSelectedPosition)
+                }
+                setResult(RESULT_OK, intent)
+                finish()
             }
-            setResult(RESULT_OK, intent)
-            finish()
         }
 
         mlTv.setOnClickListener {
