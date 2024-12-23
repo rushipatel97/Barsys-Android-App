@@ -282,10 +282,8 @@ class SelectQuantityActivity : BaseActivity() {
                                 } else {
                                     qty = 0.0
                                 }
-
                             }
                         }
-
                     }
                     /* if (qty >= 100) {
                          enterQtyEdt.setText(qty.toInt().toString())
