@@ -99,7 +99,6 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                     enterQtyEdt.setText(quantity.toInt().toString())
                 }
-
             }
             mainQtyBg.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
             mainFilterQtyBg.visibility = View.VISIBLE
@@ -168,45 +167,85 @@ class SelectQuantityActivity : BaseActivity() {
 
         }
         addQtyIv.setOnClickListener {
-            var qty = 0.0
-            if (isGarnishSelect != -1) {
-                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                    qty = enterQtyEdt.text.toString().toDouble()
-                }
-                qty++
-            } else {
-                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                    qty = enterQtyEdt.text.toString().toDouble()
-                }
-                if (isFromStation) {
-                    if (isMlSelect && qty < 950) {
-                        qty += 50.0
-                    } else if (!isMlSelect && qty < 34) {
-                        qty += 1.0
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                var qty = 0.0
+                if (isGarnishSelect != -1) {
+                    if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                        qty = enterQtyEdt.text.toString().toDouble()
                     }
+                    qty++
                 } else {
-                    if (isMlSelect && qty < 950) {
-                        qty += 5.0
-                    } else if (!isMlSelect && qty < 34) {
-                        qty += 0.5
+                    if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                        qty = enterQtyEdt.text.toString().toDouble()
                     }
+                    if (isFromStation) {
+                        if (isMlSelect && qty < 750) {
+                            qty += 50.0
+                        } else if (!isMlSelect && qty < 25.36) {
+                            qty += 1.0
+                        }
+                    } else {
+                        if (isMlSelect && qty < 750) {
+                            qty += 5.0
+                        } else if (!isMlSelect && qty < 25.36) {
+                            qty += 0.5
+                        }
+                    }
+
+                }
+                /* if (qty >= 100) {
+                     enterQtyEdt.setText(qty.toInt().toString())
+                 } else {
+                     enterQtyEdt.setText(qty.toString())
+                 }*/
+
+                if (isMlSelect) {
+                    enterQtyEdt.setText(qty.toInt().toString())
+                } else {
+                    enterQtyEdt.setText(qty.toString())
                 }
 
-            }
-            /* if (qty >= 100) {
-                 enterQtyEdt.setText(qty.toInt().toString())
-             } else {
-                 enterQtyEdt.setText(qty.toString())
-             }*/
-
-            if (isMlSelect) {
-                enterQtyEdt.setText(qty.toInt().toString())
+                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
             } else {
-                enterQtyEdt.setText(qty.toString())
+                var qty = 0.0
+                if (isGarnishSelect != -1) {
+                    if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                        qty = enterQtyEdt.text.toString().toDouble()
+                    }
+                    qty++
+                } else {
+                    if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                        qty = enterQtyEdt.text.toString().toDouble()
+                    }
+                    if (isFromStation) {
+                        if (isMlSelect && qty < 950) {
+                            qty += 50.0
+                        } else if (!isMlSelect && qty < 34) {
+                            qty += 1.0
+                        }
+                    } else {
+                        if (isMlSelect && qty < 950) {
+                            qty += 5.0
+                        } else if (!isMlSelect && qty < 34) {
+                            qty += 0.5
+                        }
+                    }
+
+                }
+                /* if (qty >= 100) {
+                     enterQtyEdt.setText(qty.toInt().toString())
+                 } else {
+                     enterQtyEdt.setText(qty.toString())
+                 }*/
+
+                if (isMlSelect) {
+                    enterQtyEdt.setText(qty.toInt().toString())
+                } else {
+                    enterQtyEdt.setText(qty.toString())
+                }
+                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
             }
-
-            enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
-
         }
         removeQtyIv.setOnClickListener {
             if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
