@@ -71,9 +71,9 @@ class CraftFragment : Fragment() {
     private lateinit var placeHolderLayout: LinearLayout
     private lateinit var placeHolderTextView: TextView
     private lateinit var placeHolderTextView3: TextView
+    private lateinit var searchLayout: RelativeLayout
     private lateinit var starterKitTv: TextView
     private lateinit var searchEditText: EditText
-    private lateinit var searchLayout: RelativeLayout
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -954,8 +954,8 @@ class CraftFragment : Fragment() {
         } else {
             if (recipeModels.isEmpty() && userRecipesModel.isEmpty()) {
                 placeHolderLayout.visibility = View.VISIBLE
+                searchLayout.visibility = View.GONE
             }
-            searchLayout.visibility = View.GONE
             readyToPourRv.visibility = View.GONE
 
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
