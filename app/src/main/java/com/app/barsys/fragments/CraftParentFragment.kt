@@ -144,7 +144,6 @@ class CraftParentFragment : Fragment() {
                     Handler().postDelayed(Runnable {
                         updateFragments()
                     }, 500)
-
                 } else {
                     val currentFragment = fragmentAdapter.getItem(0)
                     if (currentFragment is StationFragment) {
