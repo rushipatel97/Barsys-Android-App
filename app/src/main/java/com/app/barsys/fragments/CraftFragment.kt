@@ -73,6 +73,7 @@ class CraftFragment : Fragment() {
     private lateinit var placeHolderTextView3: TextView
     private lateinit var starterKitTv: TextView
     private lateinit var searchEditText: EditText
+    private lateinit var searchLayout: RelativeLayout
     private var agedBlendedIntegers = java.util.ArrayList<Int>()
     private var cranberryIntegers = java.util.ArrayList<Int>()
     private var grapeFruitIntegers = java.util.ArrayList<Int>()
@@ -123,6 +124,7 @@ class CraftFragment : Fragment() {
         lockLayout = view.findViewById(R.id.lockLayout)
         placeHolderTextView3 = view.findViewById(R.id.placeHolderTextView3)
         readyToPourInfoIv = view.findViewById(R.id.readyToPourInfoIv)
+        searchLayout = view.findViewById(R.id.searchLayout)
         likeImg.setOnClickListener {
             if (Commons.isHostModeEnable()) {
                 Config.openExitHostModeConfirmationDialog(requireContext())
@@ -936,6 +938,7 @@ class CraftFragment : Fragment() {
         }
 
         if (recipeModels.isNotEmpty()) {
+            searchLayout.visibility = View.VISIBLE
             placeHolderLayout.visibility = View.GONE
             readyToPourRv.visibility = View.VISIBLE
             val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
@@ -952,7 +955,7 @@ class CraftFragment : Fragment() {
             if (recipeModels.isEmpty() && userRecipesModel.isEmpty()) {
                 placeHolderLayout.visibility = View.VISIBLE
             }
-
+            searchLayout.visibility = View.GONE
             readyToPourRv.visibility = View.GONE
 
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
