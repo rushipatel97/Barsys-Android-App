@@ -140,7 +140,7 @@ class CraftParentFragment : Fragment() {
                 if (myBarOrStationTv.text.toString()
                         .equals(resources.getString(R.string.station))
                 ) {
-                    whichDeviceSelect = -1
+//                    whichDeviceSelect = -1
                     Handler().postDelayed(Runnable {
                         updateFragments()
                     }, 500)
@@ -148,7 +148,7 @@ class CraftParentFragment : Fragment() {
                 } else {
                     val currentFragment = fragmentAdapter.getItem(0)
                     if (currentFragment is StationFragment) {
-                        whichDeviceSelect = -1
+//                        whichDeviceSelect = -1
                         Handler().postDelayed(Runnable {
                             updateFragments()
                         }, 500)

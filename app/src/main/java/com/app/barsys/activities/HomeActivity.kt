@@ -1062,23 +1062,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         disconnectTv.setOnClickListener {
             dialog.dismiss()
             if (mBindedService != null && mBindedService!!.btConnect) {
-                mBindedService!!.disconnectble(this)
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (!(this as HomeActivity).isDestroyed) {
-                        BarsysApplication.whichDeviceSelect = -1
                         (activity as HomeActivity).updateViewPagerForControlCenter()
                         (activity as HomeActivity).updateViewPagerForMyBar()
-                        Toast.makeText(
-                            activity,
-                            Html.fromHtml(
-                                "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
-                                    R.string.str_disconnected_from_barsys360
-                                ) + "</b></font>"
-                            ),
-                            Toast.LENGTH_SHORT
-                        ).show()
                     }
                 }
+                mBindedService!!.disconnectble(this)
             }
         }
 
@@ -2037,6 +2027,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 updateBluetoothIcon()
             }
+            Toast.makeText(
+                activity,
+                Html.fromHtml(
+                    "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                        R.string.str_disconnected_from_barsys360
+                    ) + "</b></font>"
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
         }
         if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
             whichDeviceSelect = -1
@@ -2049,6 +2048,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 updateBluetoothIcon()
             }
+            Toast.makeText(
+                activity,
+                Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
+                Toast.LENGTH_SHORT
+            ).show()
         }
 
         if (state == false && whichDeviceSelect == -1) {

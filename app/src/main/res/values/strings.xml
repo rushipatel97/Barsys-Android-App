@@ -111,7 +111,8 @@
     <string name="str_mobile_number_is_registered">Mobile Number is registered</string>
 
     <!--CreateEditMixlist Screen-->
-    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>
+<!--    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>-->
+    <string name="str_please_enter_playlist_name">Please provide a name for your mixlist.</string>
     <string name="str_please_add_at_least_one_recipe">Please add at least one recipe</string>
     <string name="str_recipe_already_added">Recipe Already added</string>
 

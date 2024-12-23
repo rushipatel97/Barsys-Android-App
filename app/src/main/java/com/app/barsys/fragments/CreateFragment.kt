@@ -171,7 +171,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             singleItemSelectRv.visibility = View.GONE
             resetData()
         }
-
     }
 
     private fun init(view: View) {
@@ -412,8 +411,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
         }
         setBluetoothIcon()
-
-
     }
 
     override fun setQuantity(position: Int, qty: Double, isRemoved: Boolean) {

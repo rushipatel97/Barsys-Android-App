@@ -139,7 +139,6 @@ public class BLservice implements DataListener {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
                                                 ((HomeActivity) activity).openDialog2(hashMap);
                                             }
-
                                         } else if (activity instanceof RecipeActivity) {
                                             if (!isSearchDialogCancel) {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
@@ -367,6 +366,7 @@ public class BLservice implements DataListener {
             }
             switch (newState) {
                 case BluetoothProfile.STATE_CONNECTED:
+                    Log.d("TAG", "State Connected : " + whichDeviceSelect);
                     btConnect = true;
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
