@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
+import android.text.Html
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -22,6 +23,7 @@ import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -1551,6 +1553,25 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     override fun onConnectionChanged(state: Boolean) {
         if (!state) {
             mBindedService = null
+        }
+        if (state == false && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            BarsysApplication.whichDeviceSelect = -1
+            Toast.makeText(
+                activity,
+                Html.fromHtml(
+                    "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                        R.string.str_disconnected_from_barsys360
+                    ) + "</b></font>"
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
+        } else if (state == false && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            BarsysApplication.whichDeviceSelect = -1
+            Toast.makeText(
+                activity,
+                Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
+                Toast.LENGTH_SHORT
+            ).show()
         }
         setBluetoothIcon()
     }

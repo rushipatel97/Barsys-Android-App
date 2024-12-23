@@ -102,6 +102,11 @@ class ControlCenterFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        resourceBackgroundAndName()
+        bluetoothIconService()
+    }
+
+    private fun resourceBackgroundAndName() {
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             viewBackGround.background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_360_main_bg, null)
             tvWhichCenter.text = getString(R.string.controlCenter)
@@ -113,7 +118,6 @@ class ControlCenterFragment : Fragment() {
             svBarsysCoasterControlCenter.visibility = View.VISIBLE
             svBarsys360ControlCenter.visibility = View.GONE
         }
-        bluetoothIconService()
     }
 
     private fun clickListeners() {

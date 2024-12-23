@@ -24,6 +24,7 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.activities.StationActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LiquorAndMixerItemModel
@@ -452,24 +453,48 @@ class StationFragment : Fragment() {
 
 
     private fun setStationData(isSelectedPosition: Int, itemModel: StationModel) {
-        if (isSelectedPosition == 1) {
-            qtyOneStationProgress.progress = (itemModel.quentity.toInt() / 10)
-            setQtyNameOfStation(itemModel, qtyOneStation, nameOneStation)
-        } else if (isSelectedPosition == 2) {
-            qtyTwoStationProgress.progress = (itemModel.quentity.toInt() / 10)
-            setQtyNameOfStation(itemModel, qtyTwoStation, nameTwoStation)
-        } else if (isSelectedPosition == 3) {
-            qtyThreeStationProgress.progress = (itemModel.quentity.toInt() / 10)
-            setQtyNameOfStation(itemModel, qtyThreeStation, nameThreeStation)
-        } else if (isSelectedPosition == 4) {
-            qtyFourStationProgress.progress = (itemModel.quentity.toInt() / 10)
-            setQtyNameOfStation(itemModel, qtyFourStation, nameFourStation)
-        } else if (isSelectedPosition == 5) {
-            qtyFiveStationProgress.progress = (itemModel.quentity.toInt() / 10)
-            setQtyNameOfStation(itemModel, qtyFiveStation, nameFiveStation)
-        } else if (isSelectedPosition == 6) {
-            qtySixStationProgress.progress = (itemModel.quentity.toInt() / 10)
-            setQtyNameOfStation(itemModel, qtySixStation, nameSixStation)
+        if (BluetoothService.mBindedService != null
+            && BluetoothService.mBindedService!!.btConnect
+            && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (isSelectedPosition == 1) {
+                qtyOneStationProgress.progress = (itemModel.quentity.toInt() / 7)
+                setQtyNameOfStation(itemModel, qtyOneStation, nameOneStation)
+            } else if (isSelectedPosition == 2) {
+                qtyTwoStationProgress.progress = (itemModel.quentity.toInt() / 7)
+                setQtyNameOfStation(itemModel, qtyTwoStation, nameTwoStation)
+            } else if (isSelectedPosition == 3) {
+                qtyThreeStationProgress.progress = (itemModel.quentity.toInt() / 7)
+                setQtyNameOfStation(itemModel, qtyThreeStation, nameThreeStation)
+            } else if (isSelectedPosition == 4) {
+                qtyFourStationProgress.progress = (itemModel.quentity.toInt() / 7)
+                setQtyNameOfStation(itemModel, qtyFourStation, nameFourStation)
+            } else if (isSelectedPosition == 5) {
+                qtyFiveStationProgress.progress = (itemModel.quentity.toInt() / 7)
+                setQtyNameOfStation(itemModel, qtyFiveStation, nameFiveStation)
+            } else if (isSelectedPosition == 6) {
+                qtySixStationProgress.progress = (itemModel.quentity.toInt() / 7)
+                setQtyNameOfStation(itemModel, qtySixStation, nameSixStation)
+            }
+        } else {
+            if (isSelectedPosition == 1) {
+                qtyOneStationProgress.progress = (itemModel.quentity.toInt() / 10)
+                setQtyNameOfStation(itemModel, qtyOneStation, nameOneStation)
+            } else if (isSelectedPosition == 2) {
+                qtyTwoStationProgress.progress = (itemModel.quentity.toInt() / 10)
+                setQtyNameOfStation(itemModel, qtyTwoStation, nameTwoStation)
+            } else if (isSelectedPosition == 3) {
+                qtyThreeStationProgress.progress = (itemModel.quentity.toInt() / 10)
+                setQtyNameOfStation(itemModel, qtyThreeStation, nameThreeStation)
+            } else if (isSelectedPosition == 4) {
+                qtyFourStationProgress.progress = (itemModel.quentity.toInt() / 10)
+                setQtyNameOfStation(itemModel, qtyFourStation, nameFourStation)
+            } else if (isSelectedPosition == 5) {
+                qtyFiveStationProgress.progress = (itemModel.quentity.toInt() / 10)
+                setQtyNameOfStation(itemModel, qtyFiveStation, nameFiveStation)
+            } else if (isSelectedPosition == 6) {
+                qtySixStationProgress.progress = (itemModel.quentity.toInt() / 10)
+                setQtyNameOfStation(itemModel, qtySixStation, nameSixStation)
+            }
         }
     }
 

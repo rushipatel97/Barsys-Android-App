@@ -88,7 +88,6 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             mixListRecipeRv.visibility = View.GONE
             var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
             var recipeId = intent.getIntExtra("recipeId", 0)
-
             if (isFromRecipe) {
                 noDataFoundTv.visibility = View.GONE
                 mixListRecipeRv.visibility = View.VISIBLE
@@ -100,7 +99,6 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     recipeModelsList = AppDatabase.getDatabase(this)!!.recipeDao()!!
                         .getAllById(recipeId) as ArrayList<RecipeModel>
                 }
-
                 setAdapter()
             }
         }

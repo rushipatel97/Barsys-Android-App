@@ -830,8 +830,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
-        val decorView = window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val decorView = window.decorView
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content)
 
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
@@ -1062,23 +1062,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         disconnectTv.setOnClickListener {
             dialog.dismiss()
             if (mBindedService != null && mBindedService!!.btConnect) {
-                mBindedService!!.disconnectble(this)
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (!(this as HomeActivity).isDestroyed) {
-                        BarsysApplication.whichDeviceSelect = -1
                         (activity as HomeActivity).updateViewPagerForControlCenter()
                         (activity as HomeActivity).updateViewPagerForMyBar()
-                        Toast.makeText(
-                            activity,
-                            Html.fromHtml(
-                                "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
-                                    R.string.str_disconnected_from_barsys360
-                                ) + "</b></font>"
-                            ),
-                            Toast.LENGTH_SHORT
-                        ).show()
                     }
                 }
+                mBindedService!!.disconnectble(this)
             }
         }
 
@@ -1977,17 +1967,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             //  rightArrowDevice.rotation = 90f
             deviceTv.setTextColor(resources.getColor(R.color.like_color))
             deviceIcon.visibility = View.VISIBLE
-            /* deviceInfoTv.visibility = View.VISIBLE
+            /*deviceInfoTv.visibility = View.VISIBLE
              deviceIcon.visibility = View.VISIBLE
              systemResetTv.visibility = View.VISIBLE*/
-
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_connected))
                 myBarLayout.visibility = View.VISIBLE
             } else {
                 myBarLayout.visibility = View.GONE
             }
-
         } else {
             deviceInfoTv.visibility = View.GONE
             deviceIcon.visibility = View.GONE
@@ -2003,7 +1991,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 ColorStateList.valueOf(resources.getColor(R.color.white))
             rightArrowDevice.rotation = 0f
             deviceTv.setTextColor(resources.getColor(R.color.white))
-
         }
     }
 
@@ -2037,8 +2024,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 updateBluetoothIcon()
             }
-        }
-        if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            Toast.makeText(
+                activity,
+                Html.fromHtml(
+                    "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                        R.string.str_disconnected_from_barsys360
+                    ) + "</b></font>"
+                ),
+                Toast.LENGTH_SHORT
+            ).show()
+        } else if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
             whichDeviceSelect = -1
             if (!isDestroyed) {
                 updateViewPagerForMyBar()
@@ -2049,9 +2044,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 updateBluetoothIcon()
             }
-        }
-
-        if (state == false && whichDeviceSelect == -1) {
+            Toast.makeText(
+                activity,
+                Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
+                Toast.LENGTH_SHORT
+            ).show()
+        } else if (state == false && whichDeviceSelect == -1) {
             if (!isDestroyed) {
                 updateViewPagerForMyBar()
                 if (viewPager.currentItem == 4) {
@@ -2062,7 +2060,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 updateBluetoothIcon()
             }
         }
-
 
         if (state == false && drawerLayout.isDrawerOpen(GravityCompat.END)) {
             deviceInfoTv.visibility = View.GONE
@@ -2083,8 +2080,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         if (!state) {
             mBindedService?.btConnect = false
-
         }
+
         Log.e("checkDeviceConnection", "state: " + state)
         Log.e("checkDeviceConnection", "whichDeviceSelect: " + whichDeviceSelect)
     }

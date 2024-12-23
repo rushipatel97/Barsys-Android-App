@@ -35,6 +35,7 @@ class BluetoothService : Service() {
     private var connected = false
 
     inner class LocalBinder : Binder() {
+
         val serverInstance: BluetoothService
             get() = this@BluetoothService
     }

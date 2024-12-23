@@ -111,7 +111,8 @@
     <string name="str_mobile_number_is_registered">Mobile Number is registered</string>
 
     <!--CreateEditMixlist Screen-->
-    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>
+<!--    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>-->
+    <string name="str_please_enter_playlist_name">Please provide a name for your mixlist.</string>
     <string name="str_please_add_at_least_one_recipe">Please add at least one recipe</string>
     <string name="str_recipe_already_added">Recipe Already added</string>
 
@@ -157,6 +158,8 @@
     <string name="str_please_enter_quantity">Please enter quantity</string>
     <string name="str_please_enter_quantity_950_or_below">Please enter quantity 950 or below</string>
     <string name="str_please_enter_quantity_34_or_below">Please enter quantity 34 or below</string>
+    <string name="str_please_enter_quantity_750_or_below">Each container can hold up to 750 ML (26 OZ).</string>
+    <string name="str_please_enter_quantity_25_36_or_below">Each container can hold up to 750 ML (26 OZ).</string>
 
     <!--StationSelection Screen-->
     <string name="str_no_station_selected_please_select_a_station_first">No station selected. Please select a station first.</string>
