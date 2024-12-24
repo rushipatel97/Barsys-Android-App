@@ -708,7 +708,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.white))*/
                 rightArrowDevice.rotation = 0f
                 // deviceTv.setTextColor(resources.getColor(R.color.white))
-
                 if (mBindedService != null && mBindedService!!.btConnect) {
                     mBindedService!!.disconnectble(this)
                 } else {
@@ -873,7 +872,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             Log.d("TAG", "openDialog: ${Constants.is360OnBoardOpen}")
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
@@ -895,7 +894,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             setOnResume()
             bluetoothClick()
-            isSearchDialogCancel = false;
+            isSearchDialogCancel = false
             //openDialog2(HashMap())
         }
         dialog.show()
@@ -953,7 +952,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             activity = this
             mBindedService!!.activity = this
         } else {
-            whichDeviceSelect = -1
             /*if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()

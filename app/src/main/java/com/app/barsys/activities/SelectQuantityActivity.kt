@@ -183,13 +183,15 @@ class SelectQuantityActivity : BaseActivity() {
                         if (isMlSelect && qty < 750) {
                             qty += 50.0
                         } else if (!isMlSelect && qty < 25.36) {
-                            qty += 1.0
+//                            qty += 1.0
+                            qty += 0.25
                         }
                     } else {
                         if (isMlSelect && qty < 750) {
                             qty += 5.0
                         } else if (!isMlSelect && qty < 25.36) {
-                            qty += 0.5
+//                            qty += 0.5
+                            qty += 0.25
                         }
                     }
 
@@ -222,13 +224,15 @@ class SelectQuantityActivity : BaseActivity() {
                         if (isMlSelect && qty < 950) {
                             qty += 50.0
                         } else if (!isMlSelect && qty < 34) {
-                            qty += 1.0
+//                            qty += 1.0
+                            qty += 0.25
                         }
                     } else {
                         if (isMlSelect && qty < 950) {
                             qty += 5.0
                         } else if (!isMlSelect && qty < 34) {
-                            qty += 0.5
+//                            qty += 0.5
+                            qty += 0.25
                         }
                     }
 
@@ -262,12 +266,16 @@ class SelectQuantityActivity : BaseActivity() {
                                     qty = 0.0
                                 }
                             } else {
-                                if (qty >= 1.0) {
+                                /*if (qty >= 1.0) {
                                     qty -= 1.0
                                 } else {
                                     qty = 0.0
+                                }*/
+                                if (qty >= 0.25) {
+                                    qty -= 0.25
+                                } else {
+                                    qty = 0.0
                                 }
-
                             }
                         } else {
                             if (isMlSelect) {
@@ -277,8 +285,13 @@ class SelectQuantityActivity : BaseActivity() {
                                     qty = 0.0
                                 }
                             } else {
-                                if (qty >= 0.5) {
+                                /*if (qty >= 0.5) {
                                     qty -= 0.5
+                                } else {
+                                    qty = 0.0
+                                }*/
+                                if (qty >= 0.25) {
+                                    qty -= 0.25
                                 } else {
                                     qty = 0.0
                                 }
@@ -432,8 +445,8 @@ class SelectQuantityActivity : BaseActivity() {
                         Constants.getOZToML((enterQtyEdt.text.toString().trim()))
                     enterQtyEdt.setText(quantity.toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                    Log.d("TAG", "onCreate: $quantity")
                 }
-
             }
             setOzUi()
         }
