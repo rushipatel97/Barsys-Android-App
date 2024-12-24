@@ -497,7 +497,7 @@ object Constants {
 
     fun getMLFromOz(ounces: Double): Double {
         val quantity = ounces * 29.5735f
-        return String.format("%.2f", quantity).toDouble()
+        return String.format("%.2f", truncateToTwoDecimalPlaces(quantity)).toDouble()
     }
 
     fun getMLFromOzRoundUp(ounces: Double): Double {
