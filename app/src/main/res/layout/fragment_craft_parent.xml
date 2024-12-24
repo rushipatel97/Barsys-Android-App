@@ -93,7 +93,7 @@
             android:weightSum="2">
 
             <TextView
-                android:id="@+id/myBarOrStationTv"
+                android:id="@+id/readyToPourTv"
                 android:layout_width="0dp"
                 android:layout_height="36dp"
                 android:layout_gravity="center_vertical"
@@ -102,12 +102,12 @@
                 android:background="@drawable/capsule_shape_fill_round_corner"
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center"
-                android:text="@string/my_bar"
+                android:text="Ready to Pour"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
             <TextView
-                android:id="@+id/readyToPourTv"
+                android:id="@+id/myBarOrStationTv"
                 android:layout_width="0dp"
                 android:layout_height="36dp"
                 android:layout_gravity="center_vertical"
@@ -116,7 +116,7 @@
                 android:background="@color/transparant"
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center"
-                android:text="Ready to Pour"
+                android:text="@string/my_bar"
                 android:textColor="@color/white"
                 android:textSize="13dp" />
         </LinearLayout>
