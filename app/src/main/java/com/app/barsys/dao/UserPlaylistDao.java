@@ -29,6 +29,9 @@ public interface UserPlaylistDao {
     @Query("SELECT playListImage FROM user_playlists where playListId = :playListId")
     String getPlayListImage(int playListId);
 
+    @Query("SELECT * FROM user_playlists WHERE name LIKE '%' || :search || '%'")
+    List<UserPlayListsTable> getSearchMixList(String search);
+
     @Insert
     void insert(UserPlayListsTable recipeModel);
 

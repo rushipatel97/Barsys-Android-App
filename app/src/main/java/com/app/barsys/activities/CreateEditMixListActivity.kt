@@ -204,6 +204,17 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     oldIntegers.add(oldIntegerss[i])
                 }
             }
+
+            var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
+            if (isFromRecipe) {
+                var recipeId = intent.getIntExtra("recipeId", 0)
+
+                if (!oldIntegers.contains(recipeId)) {
+                    oldIntegers.add(recipeId)
+                    integers.add(recipeId)
+                }
+
+            }
             /*for (i in customOldIntegerss.indices) {
                 if (customOldIntegerss[i] != 0) {
                     customOldIntegers.add(customOldIntegerss[i])
