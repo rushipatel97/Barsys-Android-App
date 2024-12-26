@@ -103,7 +103,7 @@ class CraftParentFragment : Fragment() {
             (activity as HomeActivity).setTab(3)
         }
 
-        val buttons = listOf(myBarOrStationTv, readyToPourTv)
+        val buttons = listOf(readyToPourTv, myBarOrStationTv)
         setViewPager(craftViewPager, buttons)
 
         buttons.forEachIndexed { index, button ->
@@ -161,10 +161,11 @@ class CraftParentFragment : Fragment() {
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         fragmentAdapter = fragmentManager?.let { ViewPagerAdapter(it) }!!
-        fragmentAdapter.addFragment(MyBarFragment())
         fragmentAdapter.addFragment(CraftFragment())
+        fragmentAdapter.addFragment(MyBarFragment())
         viewPager.offscreenPageLimit = 2
         viewPager.adapter = fragmentAdapter
+        isCraftScreenVisible = true
 
         craftViewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrolled(
@@ -191,13 +192,13 @@ class CraftParentFragment : Fragment() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 myBarOrStationTv.text = resources.getString(R.string.station)
-                updateViewPagerFragment(craftViewPager, StationFragment(), 0)
+                updateViewPagerFragment(craftViewPager, StationFragment(), 1)
             } else {
-                updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
+                updateViewPagerFragment(craftViewPager, MyBarFragment(), 1)
                 myBarOrStationTv.text = resources.getString(R.string.my_bar)
             }
         } else {
-            updateViewPagerFragment(craftViewPager, MyBarFragment(), 0)
+            updateViewPagerFragment(craftViewPager, MyBarFragment(), 1)
             myBarOrStationTv.text = resources.getString(R.string.my_bar)
         }
     }
@@ -208,10 +209,15 @@ class CraftParentFragment : Fragment() {
     }
 
     fun updateStationScreenData() {
-        val currentFragment = fragmentAdapter.getItem(0)
+        val currentFragment = fragmentAdapter.getItem(1)
         if (currentFragment is StationFragment) {
             currentFragment.updateStationData()
-            craftViewPager.setCurrentItem(0, false)
+        }
+
+        isCraftScreenVisible = true
+        val currentFragment2 = fragmentAdapter.getItem(0)
+        if (currentFragment2 is CraftFragment) {
+            currentFragment2.updateAdapter()
         }
     }
 
@@ -256,7 +262,7 @@ class CraftParentFragment : Fragment() {
     fun updateViewPagerFragment(viewPager: ViewPager, newFragment: Fragment, position: Int) {
         try {
             if (::fragmentAdapter.isInitialized) {
-                val oldFragment = fragmentAdapter.getItem(0)
+                val oldFragment = fragmentAdapter.getItem(1)
                 if (!::fragmentTransaction.isInitialized) {
                     fragmentTransaction = requireFragmentManager().beginTransaction()
                 }
@@ -287,7 +293,7 @@ class CraftParentFragment : Fragment() {
     }
 
     fun updateCraftScreen(recipeId: Int, isLikeByYou: Int?) {
-        val currentFragment = fragmentAdapter.getItem(1)
+        val currentFragment = fragmentAdapter.getItem(0)
         if (currentFragment is CraftFragment) {
             if (recipeId != null && isLikeByYou != null) {
                 currentFragment.updateList(recipeId!!, isLikeByYou!!)
@@ -298,7 +304,7 @@ class CraftParentFragment : Fragment() {
     }
 
     fun updateMyBarScreen() {
-        val currentFragment = fragmentAdapter.getItem(0)
+        val currentFragment = fragmentAdapter.getItem(1)
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (whichDeviceSelect != Constants.IS_BARSYS_360) {
                 if (currentFragment is MyBarFragment) {

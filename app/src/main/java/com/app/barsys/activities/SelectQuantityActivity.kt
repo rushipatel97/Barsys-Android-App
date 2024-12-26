@@ -186,12 +186,22 @@ class SelectQuantityActivity : BaseActivity() {
 //                            qty += 1.0
                             qty += 0.25
                         }
+                        if (isMlSelect && qty > 750) {
+                            qty = 750.0
+                        } else if (!isMlSelect && qty > 25.36) {
+                            qty = 25.36
+                        }
                     } else {
                         if (isMlSelect && qty < 750) {
                             qty += 5.0
                         } else if (!isMlSelect && qty < 25.36) {
 //                            qty += 0.5
                             qty += 0.25
+                        }
+                        if (isMlSelect && qty > 750) {
+                            qty = 750.0
+                        } else if (!isMlSelect && qty > 25.36) {
+                            qty = 25.36
                         }
                     }
 
@@ -422,7 +432,7 @@ class SelectQuantityActivity : BaseActivity() {
                 if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
                     val quantity =
                         Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
-                    var roundUpValue = Constants.getMLFromRoundUp(quantity)
+//                    var roundUpValue = Constants.getMLFromRoundUp(quantity)
 
                     /*if (roundUpValue >= 100) {
                         enterQtyEdt.setText(roundUpValue.toInt().toString())
@@ -430,7 +440,8 @@ class SelectQuantityActivity : BaseActivity() {
                         enterQtyEdt.setText(roundUpValue.toString())
                     }*/
 
-                    enterQtyEdt.setText(roundUpValue.toInt().toString())
+//                    enterQtyEdt.setText(roundUpValue.toInt().toString())
+                    enterQtyEdt.setText(quantity.toInt().toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
 
@@ -445,7 +456,6 @@ class SelectQuantityActivity : BaseActivity() {
                         Constants.getOZToML((enterQtyEdt.text.toString().trim()))
                     enterQtyEdt.setText(quantity.toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
-                    Log.d("TAG", "onCreate: $quantity")
                 }
             }
             setOzUi()
