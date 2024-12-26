@@ -204,6 +204,7 @@ class SelectQuantityActivity : BaseActivity() {
                             qty = 25.36
                         }
                     }
+
                 }
                 /* if (qty >= 100) {
                      enterQtyEdt.setText(qty.toInt().toString())
@@ -244,12 +245,14 @@ class SelectQuantityActivity : BaseActivity() {
                             qty += 0.25
                         }
                     }
+
                 }
                 /* if (qty >= 100) {
                      enterQtyEdt.setText(qty.toInt().toString())
                  } else {
                      enterQtyEdt.setText(qty.toString())
                  }*/
+
                 if (isMlSelect) {
                     enterQtyEdt.setText(qty.toInt().toString())
                 } else {
@@ -453,7 +456,6 @@ class SelectQuantityActivity : BaseActivity() {
                         Constants.getOZToML((enterQtyEdt.text.toString().trim()))
                     enterQtyEdt.setText(quantity.toString())
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
-                    Log.d("TAG", "onCreate: $quantity")
                 }
             }
             setOzUi()
