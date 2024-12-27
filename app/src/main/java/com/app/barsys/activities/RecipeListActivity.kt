@@ -63,6 +63,7 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
     private fun setCustomRecipeData(recipeId: Int): RecipeModel {
         val userRecipeModel =
             AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+        val stringBuilder = java.lang.StringBuilder()
 
         var recipeModel = RecipeModel()
         recipeModel.name = userRecipeModel.name
@@ -77,20 +78,6 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
         recipeModel.authorName = userRecipeModel.authorName
         recipeModel.likedByYou = userRecipeModel.likedByYou
 
-        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
-
-        val userCuratedMixersBaseModels =
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
-
-        for (mixer in userCuratedMixersBaseModels!!) {
-            val curatedMixer = CuratedMixersBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
-            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
-            curatedMixer.name = mixer.name
-            mixers.add(curatedMixer)
-        }
-        recipeModel.curatedMixersBaseModels = mixers
 
         val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
@@ -103,8 +90,25 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
             curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
             curatedMixer.name = mixer.name
             bases.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
         }
         recipeModel.curatedIngredientsBaseModels = bases
+
+        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+        val userCuratedMixersBaseModels =
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedMixersBaseModels!!) {
+            val curatedMixer = CuratedMixersBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+            curatedMixer.name = mixer.name
+            mixers.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
+        }
+        recipeModel.curatedMixersBaseModels = mixers
 
         val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
@@ -122,9 +126,21 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
                 curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
                 curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
+                stringBuilder.append(curatedMixer.name).append(", ")
             }
 
         }
+        var s = stringBuilder.toString().trim { it <= ' ' }
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length - 1)
+        }
+        s = s.split(",").joinToString(", ") { word ->
+            word.trim().lowercase().replaceFirstChar {
+                if (it.isLowerCase()) it.titlecase() else it.toString()
+            }
+        }
+
+        recipeModel.recipesIngredients = s
         recipeModel.curatedIngredientsGarnishModels = garnishes
         return recipeModel
     }

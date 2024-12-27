@@ -45,8 +45,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
     private lateinit var shareImageView: ImageView
     private lateinit var bottomOptionLayout: RelativeLayout
     private lateinit var btnBuyWithInstacart: TextView
-        private lateinit var servingsSlider: Slider
-//    private lateinit var servingsSlider: SeekBar
+    private lateinit var servingsSlider: Slider
+
+    //    private lateinit var servingsSlider: SeekBar
     private lateinit var tvServingsIndicator: TextView
     private var playListId = 0
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
@@ -199,7 +200,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
 
     private fun setData() {
         val userPN = Config.getPrefString(Constants.phoneNumber)
-        val userCC = userPN!!.substring(0, userPN.length-10)
+        val userCC = userPN!!.substring(0, userPN.length - 10)
         if (userCC != "+1") {
             bottomOptionLayout.visibility = View.GONE
         }
@@ -247,6 +248,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
     private fun setCustomRecipeData(recipeId: Int): RecipeModel {
         val userRecipeModel =
             AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+        val stringBuilder = java.lang.StringBuilder()
 
         val recipeModel = RecipeModel()
         recipeModel.name = userRecipeModel.name
@@ -261,6 +263,21 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
         recipeModel.authorName = userRecipeModel.authorName
         recipeModel.likedByYou = userRecipeModel.likedByYou
 
+        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+        val userCuratedIngredientsBaseModel =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedIngredientsBaseModel!!) {
+            val curatedMixer = CuratedIngredientsBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+            curatedMixer.name = mixer.name
+            bases.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
+        }
+        recipeModel.curatedIngredientsBaseModels = bases
+
         val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
         val userCuratedMixersBaseModels =
@@ -273,22 +290,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
             curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
             curatedMixer.name = mixer.name
             mixers.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
         }
         recipeModel.curatedMixersBaseModels = mixers
-
-        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
-
-        val userCuratedIngredientsBaseModel =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
-
-        for (mixer in userCuratedIngredientsBaseModel!!) {
-            val curatedMixer = CuratedIngredientsBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-            curatedMixer.name = mixer.name
-            bases.add(curatedMixer)
-        }
-        recipeModel.curatedIngredientsBaseModels = bases
 
         val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
@@ -306,9 +310,21 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
                 curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
                 curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
+                stringBuilder.append(curatedMixer.name).append(", ")
             }
 
         }
+        var s = stringBuilder.toString().trim { it <= ' ' }
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length - 1)
+        }
+        s = s.split(",").joinToString(", ") { word ->
+            word.trim().lowercase().replaceFirstChar {
+                if (it.isLowerCase()) it.titlecase() else it.toString()
+            }
+        }
+
+        recipeModel.recipesIngredients = s
         recipeModel.curatedIngredientsGarnishModels = garnishes
         return recipeModel
     }
