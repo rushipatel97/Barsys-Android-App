@@ -201,7 +201,7 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                     if (isFromStation) {
                         if (isMlSelect && qty < 750) {
-                            qty += 50.0
+                            qty += 5.0
                         } else if (!isMlSelect && qty < 25.36) {
 //                            qty += 1.0
                             qty += 0.25
@@ -252,7 +252,7 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                     if (isFromStation) {
                         if (isMlSelect && qty < 1500) {
-                            qty += 50.0
+                            qty += 5.0
                         } else if (!isMlSelect && qty < 50.72) {
 //                            qty += 1.0
                             qty += 0.25
@@ -282,7 +282,7 @@ class SelectQuantityActivity : BaseActivity() {
                      enterQtyEdt.setText(qty.toString())
                  }*/
                 if (isMlSelect) {
-                    enterQtyEdt.setText(qty.toInt().toString())
+                    enterQtyEdt.setText(qty.toString())
                 } else {
                     enterQtyEdt.setText(qty.toString())
                 }
@@ -301,7 +301,7 @@ class SelectQuantityActivity : BaseActivity() {
                         if (isFromStation) {
                             if (isMlSelect) {
                                 if (qty >= 50.0) {
-                                    qty -= 50.0
+                                    qty -= 5.0
                                 } else {
                                     qty = 0.0
                                 }
@@ -344,7 +344,7 @@ class SelectQuantityActivity : BaseActivity() {
                          enterQtyEdt.setText(qty.toString())
                      }*/
                     if (isMlSelect) {
-                        enterQtyEdt.setText(qty.toInt().toString())
+                        enterQtyEdt.setText(qty.toString())
                     } else {
                         enterQtyEdt.setText(qty.toString())
                     }
@@ -368,6 +368,17 @@ class SelectQuantityActivity : BaseActivity() {
                         showToast(resources.getString(R.string.str_please_enter_quantity))
                         return@setOnClickListener
                     }
+                }
+
+                if (enterQtyEdt.text.toString().trim() == ".") {
+                    enterQtyEdt.setText(String.format(""))
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
+                    return@setOnClickListener
+                }
+
+                if (enterQtyEdt.text.toString().trim() == ".") {
+                    enterQtyEdt.setText(String.format(""))
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
                 }
 
                 if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
@@ -403,7 +414,7 @@ class SelectQuantityActivity : BaseActivity() {
                 intent.putExtra("item", item)
                 if (isFromStation) {
                     intent.putExtra("isSelectedPosition", isSelectedPosition)
-                    Log.e("checkItemPosition", ": " + isSelectedPosition)
+                    Log.e("checkItemPosition", ": $isSelectedPosition")
                 }
                 setResult(RESULT_OK, intent)
                 finish()
@@ -418,6 +429,11 @@ class SelectQuantityActivity : BaseActivity() {
                         showToast(resources.getString(R.string.str_please_enter_quantity))
                         return@setOnClickListener
                     }
+                }
+                if (enterQtyEdt.text.toString().trim() == ".") {
+                    enterQtyEdt.setText(String.format(""))
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
+                    return@setOnClickListener
                 }
 
                 if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
@@ -435,13 +451,14 @@ class SelectQuantityActivity : BaseActivity() {
                 var quantity = 0.0
 
                 if (!isMlSelect) {
-                    quantity = Constants.getMLFromRoundUp(
+                    /*quantity = Constants.getMLFromRoundUp(
                         Constants.getMLFromOz(
                             (enterQtyEdt.text.toString().trim()).toDouble()
                         )
-                    )
+                    )*/
+                    quantity = enterQtyEdt.text.toString().trim().toDouble()
                 } else {
-                    quantity = (enterQtyEdt.text.toString().trim()).toDouble()
+                    quantity = enterQtyEdt.text.toString().trim().toDouble()
                 }
 
                 item.qty = quantity
@@ -451,7 +468,7 @@ class SelectQuantityActivity : BaseActivity() {
                 intent.putExtra("item", item)
                 if (isFromStation) {
                     intent.putExtra("isSelectedPosition", isSelectedPosition)
-                    Log.e("checkItemPosition", ": " + isSelectedPosition)
+                    Log.e("checkItemPosition", ": $isSelectedPosition")
                 }
                 setResult(RESULT_OK, intent)
                 finish()
