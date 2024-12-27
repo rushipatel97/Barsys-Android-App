@@ -76,7 +76,10 @@ class MyMixListForDialogAdapter(
             intent.putExtra("recipeId", recipeId)
             intent.putExtra("isFromRecipe", true)
             intent.putExtra("isCustom", isCustom)
-            (mContext as RecipeActivity).startActivity(intent)
+            (mContext as RecipeActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
             onItemClick(allMixList.playListName)
         }
     }
