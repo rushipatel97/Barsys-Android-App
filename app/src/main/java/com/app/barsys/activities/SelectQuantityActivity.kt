@@ -232,9 +232,9 @@ class SelectQuantityActivity : BaseActivity() {
                  }*/
 
                 if (isMlSelect) {
-                    enterQtyEdt.setText(qty.toInt().toString())
+                    enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                 } else {
-                    enterQtyEdt.setText(qty.toString())
+                    enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                 }
 
                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -248,7 +248,6 @@ class SelectQuantityActivity : BaseActivity() {
                 } else {
                     if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
                         qty = enterQtyEdt.text.toString().toDouble()
-                        Log.d("TAG", "onCreate: $qty")
                     }
                     if (isFromStation) {
                         if (isMlSelect && qty < 1500) {
@@ -282,9 +281,9 @@ class SelectQuantityActivity : BaseActivity() {
                      enterQtyEdt.setText(qty.toString())
                  }*/
                 if (isMlSelect) {
-                    enterQtyEdt.setText(qty.toString())
+                    enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                 } else {
-                    enterQtyEdt.setText(qty.toString())
+                    enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                 }
                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
             }
@@ -344,9 +343,9 @@ class SelectQuantityActivity : BaseActivity() {
                          enterQtyEdt.setText(qty.toString())
                      }*/
                     if (isMlSelect) {
-                        enterQtyEdt.setText(qty.toString())
+                        enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                     } else {
-                        enterQtyEdt.setText(qty.toString())
+                        enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                     }
 
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -439,11 +438,13 @@ class SelectQuantityActivity : BaseActivity() {
                 if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
                         .trim()).toDouble() > 1500
                 ) {
+                    enterQtyEdt.setText("1500")
                     showToast(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
                     return@setOnClickListener
                 } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
                         .trim()).toDouble() > 50.72
                 ) {
+                    enterQtyEdt.setText("50.72")
                     showToast(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
                     return@setOnClickListener
                 }
@@ -456,7 +457,12 @@ class SelectQuantityActivity : BaseActivity() {
                             (enterQtyEdt.text.toString().trim()).toDouble()
                         )
                     )*/
-                    quantity = enterQtyEdt.text.toString().trim().toDouble()
+                    quantity = Constants.getMLFromOz(
+                        (enterQtyEdt.text.toString().trim()).toDouble()
+                    )
+                    if (quantity in 1499.90..1499.99 ) {
+                        quantity = 1500.00
+                    }
                 } else {
                     quantity = enterQtyEdt.text.toString().trim().toDouble()
                 }
