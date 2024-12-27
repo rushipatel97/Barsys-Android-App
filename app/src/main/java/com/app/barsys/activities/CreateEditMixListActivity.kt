@@ -336,6 +336,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 112 && resultCode == Activity.RESULT_OK && data != null) {
             val recipeId = data.getIntExtra("item", 0)
+            val id = data.getIntExtra("id", 0)
             val item = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
 
             if (item != null) {
@@ -356,6 +357,31 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 noDataFoundTv.visibility = View.GONE
                 recipeModelsList.add(item)
                 setAdapter()
+            } else if (recipeId != 0) {
+                val userRecipe =
+                    AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+                if (integers.contains(userRecipe.id)) {
+                    showToast(resources.getString(R.string.str_recipe_already_added))
+                    return
+                }
+                if (recipeModelsList != null) {
+                    for (i in recipeModelsList.indices) {
+                        if (recipeModelsList.get(i).id == userRecipe.id) {
+                            showToast(resources.getString(R.string.str_recipe_already_added))
+                            return
+                        }
+                    }
+                }
+                integers.add(userRecipe.id)
+                mixListRecipeRv.visibility = View.VISIBLE
+                noDataFoundTv.visibility = View.GONE
+
+                recipeModelsList.add(setCustomRecipeData(recipeId))
+                setAdapter()
+            } else if (id != null && id != 0) {
+                val isLike = data.getIntExtra("isLike", 0)
+                recipeModelsList.find { it.id == id }?.likedByYou = isLike
+                mixListRecipeRv.adapter!!.notifyDataSetChanged()
             }
         }
     }
@@ -438,7 +464,12 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                         resources.getString(R.string.str_playlist_updated_successfully),
                         Toast.LENGTH_SHORT
                     ).show()
-                    setResult(RESULT_OK)
+
+                    var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
+                    if(!isFromRecipe){
+                        setResult(RESULT_OK)
+                    }
+
                     finish()
                 }
             } else {
@@ -496,7 +527,10 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     resources.getString(R.string.str_playlist_updated_successfully),
                     Toast.LENGTH_SHORT
                 ).show()
-                setResult(RESULT_OK)
+                var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
+                if(!isFromRecipe){
+                    setResult(RESULT_OK)
+                }
                 finish()
             }
 

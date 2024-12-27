@@ -1,6 +1,8 @@
 package com.app.barsys.adapter
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,6 +11,8 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.CreateEditMixListActivity
+import com.app.barsys.activities.RecipeListActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
@@ -46,25 +50,37 @@ class RecipeListAdapter(
     override fun onBindViewHolder(holder: RecipeListViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val recipeModel = recipeList[position]
-        Glide.with(mContext).load(recipeModel.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.recipeIv)
+        Glide.with(mContext).load(recipeModel.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.recipeIv)
         holder.titleTv.text = recipeModel.name
         holder.subTitleTv.text = recipeModel.recipesIngredients
 
         Config.setLikeDislike(recipeModel.likedByYou, holder.heart_tv)
 
         holder.mainRecipeLayout.setOnClickListener {
-            selectedRecipe.getRecipe(position,recipeModel)
+            selectedRecipe.getRecipe(position, recipeModel)
         }
 
         holder.heart_tv.setOnClickListener {
             val likeUnlikeModel: LikeUnlikeModel
-            if (recipeModel.likedByYou == 1) {
-                recipeModel.likedByYou = 0
-                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+            if (recipeModel.isCustom == 1) {
+                if (recipeModel.likedByYou == 1) {
+                    recipeModel.likedByYou = 0
+                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                } else {
+                    recipeModel.likedByYou = 1
+                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                }
             } else {
-                recipeModel.likedByYou = 1
-                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                if (recipeModel.likedByYou == 1) {
+                    recipeModel.likedByYou = 0
+                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                } else {
+                    recipeModel.likedByYou = 1
+                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                }
             }
+
 
             (mContext as BaseActivity).likeUnlike(
                 mContext,
@@ -72,6 +88,10 @@ class RecipeListAdapter(
                 Constants.PostUserFavoritesApiCall
             )
             Config.setLikeDislike(recipeModel.likedByYou, holder.heart_tv)
+            val intent = Intent()
+            intent.putExtra("isLike", recipeModel.likedByYou)
+            intent.putExtra("id", recipeModel.id)
+            (mContext as RecipeListActivity).setResult(Activity.RESULT_OK, intent)
         }
     }
 
