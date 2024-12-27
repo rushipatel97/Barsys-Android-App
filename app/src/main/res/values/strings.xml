@@ -175,8 +175,8 @@
     <string name="str_user_migration_are_already_completed">User migration are already completed</string>
 
     <!--CreateEditMixlist Screen-->
-    <string name="str_playlist_updated_successfully">Playlist Updated Successfully</string>
-    <string name="str_playlist_added_successfully">Playlist Added Successfully</string>
+    <string name="str_playlist_updated_successfully">Mixlist Updated Successfully</string>
+    <string name="str_playlist_added_successfully">Mixlist Added Successfully</string>
 
     <!--Pouring Screen-->
     <string name="str_drink_cancelled_successfully">Drink Cancelled Successfully</string>

@@ -14,12 +14,15 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
+import android.text.Editable
 import android.text.Html
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.Window
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -32,6 +35,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
+import com.app.barsys.adapter.MyMixListForDialogAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
@@ -40,6 +44,7 @@ import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.interfaces.ResponseInterface
@@ -56,6 +61,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
@@ -654,9 +660,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }
             val count = AppDatabase.getDatabase(this)!!.userPlaylistDao().count
             if (count > 0) {
-                val intent = Intent(this, AllMixListActivity::class.java)
-                intent.putExtra("position", 1)
-                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                openMyMixListDialog()
+                /* val intent = Intent(this, AllMixListActivity::class.java)
+                 intent.putExtra("position", 1)
+                 startActivityForResult(intent, Constants.MoreOptionRequestCode)*/
             } else {
                 val intent = Intent(this, CreateEditMixListActivity::class.java)
                 intent.putExtra("isFromEdit", false)
@@ -670,6 +677,142 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             clickOnBluetooth()
 
+        }
+    }
+
+    private fun openMyMixListDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        dialog.setContentView(R.layout.dialog_my_mixlist)
+
+        val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
+        val searchIcon = dialog.findViewById<ImageView>(R.id.searchIcon)
+        val searchEditText = dialog.findViewById<EditText>(R.id.searchEditText)
+        val myMixListRv = dialog.findViewById<RecyclerView>(R.id.myMixListRv)
+        val createMixListTv = dialog.findViewById<TextView>(R.id.createMixListTv)
+        val noDataFoundTv = dialog.findViewById<TextView>(R.id.noDataFoundTv)
+
+        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView
+        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content)
+
+        blurView.setupWith(rootView, RenderScriptBlur(this))
+            .setBlurRadius(radius)
+
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
+
+        setMyMixListData(myMixListRv, dialog)
+
+        searchEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+
+            }
+
+            override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().length > 0) {
+                    searchIcon.setImageResource(R.drawable.close_img)
+                    setSearchMixListData(myMixListRv, noDataFoundTv, p0.toString(), dialog)
+                } else {
+                    searchIcon.setImageResource(R.drawable.search_icon)
+                    noDataFoundTv.visibility = View.GONE
+                    myMixListRv.visibility = View.VISIBLE
+
+                    setMyMixListData(myMixListRv, dialog)
+                }
+
+
+            }
+
+            override fun afterTextChanged(p0: Editable?) {
+            }
+
+        })
+        searchIcon.setOnClickListener {
+            if (searchEditText.text.isNotEmpty()) {
+                searchEditText.setText("")
+            }
+        }
+
+        closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        createMixListTv.setOnClickListener {
+            dialog.dismiss()
+            val intent = Intent(this, CreateEditMixListActivity::class.java)
+            intent.putExtra("isFromEdit", false)
+            intent.putExtra("recipeId", recipeModel.id)
+            intent.putExtra("isFromRecipe", true)
+            intent.putExtra("isCustom", isCustom)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+
+        dialog.show()
+    }
+
+    private fun setSearchMixListData(
+        myMixListRv: RecyclerView,
+        noDataFoundTv: TextView,
+        search: String,
+        dialog: Dialog
+    ) {
+        val userPlayListsTables = AppDatabase.getDatabase(this)?.userPlaylistDao()
+            ?.getSearchMixList(search) as ArrayList<UserPlayListsTable>
+
+        if (userPlayListsTables.isNullOrEmpty()) {
+            noDataFoundTv.visibility = View.VISIBLE
+            myMixListRv.visibility = View.GONE
+        } else {
+            noDataFoundTv.visibility = View.GONE
+            myMixListRv.visibility = View.VISIBLE
+
+            val readyAdapter = MyMixListForDialogAdapter(
+                userPlayListsTables,
+                this,
+                recipeModel.id,
+                isCustom
+            ) { selectedItem ->
+                dialog.dismiss()
+            }
+            val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            myMixListRv.layoutManager = layoutManager
+            myMixListRv.adapter = readyAdapter
+            myMixListRv.onFlingListener = null
+
+            AnalyticsEvent().setCustomPostCountFromVerticalRecyclerView(
+                myMixListRv, this, null, userPlayListsTables,
+                myMixListRv.layoutManager as LinearLayoutManager
+            )
+        }
+    }
+
+    private fun setMyMixListData(myMixListRv: RecyclerView, dialog: Dialog) {
+        val userPlayListsTables = AppDatabase.getDatabase(this)?.userPlaylistDao()
+            ?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        if (userPlayListsTables.size > 0) {
+            val readyAdapter = MyMixListForDialogAdapter(
+                userPlayListsTables,
+                this,
+                recipeModel.id,
+                isCustom
+            ) { selectedItem ->
+                dialog.dismiss()
+            }
+
+            val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            myMixListRv.layoutManager = layoutManager
+            myMixListRv.adapter = readyAdapter
+            myMixListRv.onFlingListener = null
+
+            AnalyticsEvent().setCustomPostCountFromVerticalRecyclerView(
+                myMixListRv, this, null, userPlayListsTables,
+                myMixListRv.layoutManager as LinearLayoutManager
+            )
         }
     }
 
@@ -764,7 +907,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 mBindedService!!.disconnectble(this)
                 setBluetoothIcon()
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360 ||
-                    BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                    BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER
+                ) {
                     BarsysApplication.whichDeviceSelect = -1
                 }
             }
