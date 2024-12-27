@@ -107,6 +107,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     private fun setCustomRecipeData(recipeId: Int): RecipeModel {
         val userRecipeModel =
             AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+        val stringBuilder = java.lang.StringBuilder()
 
         var recipeModel = RecipeModel()
         recipeModel.name = userRecipeModel.name
@@ -121,6 +122,21 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         recipeModel.authorName = userRecipeModel.authorName
         recipeModel.likedByYou = userRecipeModel.likedByYou
 
+        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+        val userCuratedIngredientsBaseModel =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedIngredientsBaseModel!!) {
+            val curatedMixer = CuratedIngredientsBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+            curatedMixer.name = mixer.name
+            bases.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
+        }
+        recipeModel.curatedIngredientsBaseModels = bases
+
         val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
         val userCuratedMixersBaseModels =
@@ -133,22 +149,9 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
             curatedMixer.name = mixer.name
             mixers.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
         }
         recipeModel.curatedMixersBaseModels = mixers
-
-        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
-
-        val userCuratedIngredientsBaseModel =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
-
-        for (mixer in userCuratedIngredientsBaseModel!!) {
-            val curatedMixer = CuratedIngredientsBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-            curatedMixer.name = mixer.name
-            bases.add(curatedMixer)
-        }
-        recipeModel.curatedIngredientsBaseModels = bases
 
         val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
@@ -166,9 +169,21 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
                 curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
+                stringBuilder.append(curatedMixer.name).append(", ")
             }
 
         }
+        var s = stringBuilder.toString().trim { it <= ' ' }
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length - 1)
+        }
+        s = s.split(",").joinToString(", ") { word ->
+            word.trim().lowercase().replaceFirstChar {
+                if (it.isLowerCase()) it.titlecase() else it.toString()
+            }
+        }
+
+        recipeModel.recipesIngredients = s
         recipeModel.curatedIngredientsGarnishModels = garnishes
         return recipeModel
     }
@@ -466,7 +481,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     ).show()
 
                     var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
-                    if(!isFromRecipe){
+                    if (!isFromRecipe) {
                         setResult(RESULT_OK)
                     }
 
@@ -528,7 +543,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     Toast.LENGTH_SHORT
                 ).show()
                 var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
-                if(!isFromRecipe){
+                if (!isFromRecipe) {
                     setResult(RESULT_OK)
                 }
                 finish()

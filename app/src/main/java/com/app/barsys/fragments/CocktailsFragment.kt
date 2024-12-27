@@ -13,6 +13,7 @@ import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.RecipeModel
@@ -46,8 +47,17 @@ class CocktailsFragment(
     }
 
     private fun setData() {
+        recipeModels.forEach { item ->
+            if (item.isCustom == 0) {
+                val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+                item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+                item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+            }
+
+        }
+
         val readyAdapter = MixListDetailsAdapter(
-            Config.getRecipes(requireActivity(), recipeModels),
+            recipeModels,
             requireContext()
         )
         val layoutManager =
@@ -58,7 +68,7 @@ class CocktailsFragment(
         AnalyticsEvent().setRecipeCountFromVerticalRecyclerView(
             mixListDetailsRv,
             requireContext(),
-            Config.getRecipes(requireContext(), recipeModels),
+            recipeModels,
             mixListDetailsRv.layoutManager as LinearLayoutManager
         )
 
