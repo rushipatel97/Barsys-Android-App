@@ -488,7 +488,7 @@ object Constants {
         if (qty.trim().equals("", ignoreCase = true)) {
             return "0"
         }
-        val f = qty.toFloat() / 29.5735f
+        val f = qty.toFloat() / 29.5735
         return String.format("%.2f", f)
     }
 
