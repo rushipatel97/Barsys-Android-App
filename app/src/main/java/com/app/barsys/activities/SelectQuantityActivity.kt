@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import DecimalInputFilter
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
@@ -20,7 +21,6 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.DecimalInputFilter
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.shawnlin.numberpicker.NumberPicker
 import kotlin.math.round
@@ -187,7 +187,8 @@ class SelectQuantityActivity : BaseActivity() {
             oldMlValue = null
             oldOzValue = null
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
-                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 var qty = 0.0
                 if (isGarnishSelect != -1) {
                     if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
@@ -355,7 +356,8 @@ class SelectQuantityActivity : BaseActivity() {
 
         addTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
-                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 if (enterQtyEdt.text.toString().trim() == "") {
                     showToast(resources.getString(R.string.str_please_enter_quantity))
                     return@setOnClickListener
@@ -421,12 +423,12 @@ class SelectQuantityActivity : BaseActivity() {
                 if (isGarnishSelect == -1 && isMlSelect && (enterQtyEdt.text.toString()
                         .trim()).toDouble() > 1500
                 ) {
-                    showToast(resources.getString(R.string.str_please_enter_quantity_950_or_below))
+                    showToast(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
                     return@setOnClickListener
                 } else if (isGarnishSelect == -1 && !isMlSelect && (enterQtyEdt.text.toString()
                         .trim()).toDouble() > 50.72
                 ) {
-                    showToast(resources.getString(R.string.str_please_enter_quantity_32_12_or_below))
+                    showToast(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
                     return@setOnClickListener
                 }
 
@@ -459,44 +461,113 @@ class SelectQuantityActivity : BaseActivity() {
         mlTv.setOnClickListener {
             if (!isMlSelect) {
                 if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                    if (oldMlValue != null) {
-                        enterQtyEdt.setText(oldMlValue.toString())
-                        enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
-                    } else {
-                        oldOzValue = enterQtyEdt.text.toString().trim()
-                        val quantity =
-                            Constants.getMLFromOz((enterQtyEdt.text.toString().trim()).toDouble())
-//                    var roundUpValue = Constants.getMLFromRoundUp(quantity)
-                        /*if (roundUpValue >= 100) {
-                            enterQtyEdt.setText(roundUpValue.toInt().toString())
+                    if (BluetoothService.mBindedService != null
+                        && BluetoothService.mBindedService!!.btConnect
+                        && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        if (enterQtyEdt.text.toString().toDouble() > 25.36) {
+                            showToast(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
                         } else {
-                            enterQtyEdt.setText(roundUpValue.toString())
-                        }*/
-//                    enterQtyEdt.setText(roundUpValue.toInt().toString())
-                        enterQtyEdt.setText(quantity.toInt().toString())
-                        enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            if (oldMlValue != null) {
+                                enterQtyEdt.setText(oldMlValue.toString())
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            } else {
+                                oldOzValue = enterQtyEdt.text.toString().trim()
+                                var quantity =
+                                    Constants.getMLFromOz(
+                                        (enterQtyEdt.text.toString().trim()).toDouble()
+                                    )
+//                                var roundUpValue = Constants.getMLFromRoundUp(quantity)
+                                /*if (roundUpValue >= 100) {
+                                    enterQtyEdt.setText(roundUpValue.toInt().toString())
+                                } else {
+                                    enterQtyEdt.setText(roundUpValue.toString())
+                                }*/
+//                                enterQtyEdt.setText(roundUpValue.toInt().toString())
+                                if (quantity == 749.98) {
+                                    quantity = "750".toDouble()
+                                }
+                                enterQtyEdt.setText(quantity.toString())
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            }
+                            setMlUi()
+                        }
+                    } else {
+                        if (enterQtyEdt.text.toString().toDouble() > 50.72) {
+                            showToast(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
+                        } else {
+                            if (oldMlValue != null) {
+                                enterQtyEdt.setText(oldMlValue.toString())
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            } else {
+                                oldOzValue = enterQtyEdt.text.toString().trim()
+                                var quantity =
+                                    Constants.getMLFromOz(
+                                        (enterQtyEdt.text.toString().trim()).toDouble()
+                                    )
+        //                      var roundUpValue = Constants.getMLFromRoundUp(quantity)
+                                /*if (roundUpValue >= 100) {
+                                    enterQtyEdt.setText(roundUpValue.toInt().toString())
+                                } else {
+                                    enterQtyEdt.setText(roundUpValue.toString())
+                                }*/
+        //                      enterQtyEdt.setText(roundUpValue.toInt().toString())
+                                if (quantity == 1499.97) {
+                                    quantity = "1500".toDouble()
+                                }
+                                enterQtyEdt.setText(quantity.toString())
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            }
+                            setMlUi()
+                        }
                     }
+                } else {
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
                 }
             }
-            setMlUi()
         }
 
         ozTv.setOnClickListener {
             if (isMlSelect) {
                 if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
-                    if (oldOzValue != null) {
-                        enterQtyEdt.setText(oldOzValue.toString())
-                        enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                    if (BluetoothService.mBindedService != null
+                        && BluetoothService.mBindedService!!.btConnect
+                        && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        if (enterQtyEdt.text.toString().toDouble() > 750) {
+                            showToast(resources.getString(R.string.str_please_enter_quantity_750_or_below))
+                        } else {
+                            if (oldOzValue != null) {
+                                enterQtyEdt.setText(oldOzValue.toString())
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            } else {
+                                oldMlValue = enterQtyEdt.text.toString().trim()
+                                val quantity =
+                                    Constants.getOZToML(enterQtyEdt.text.toString().trim())
+                                enterQtyEdt.setText(quantity)
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            }
+                            setOzUi()
+                        }
                     } else {
-                        oldMlValue = enterQtyEdt.text.toString().trim()
-                        val quantity =
-                            Constants.getOZToML(enterQtyEdt.text.toString().trim())
-                        enterQtyEdt.setText(quantity)
-                        enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                        if (enterQtyEdt.text.toString().toDouble() > 1500) {
+                            showToast(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
+                        } else {
+                            if (oldOzValue != null) {
+                                enterQtyEdt.setText(oldOzValue.toString())
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            } else {
+                                oldMlValue = enterQtyEdt.text.toString().trim()
+                                val quantity =
+                                    Constants.getOZToML(enterQtyEdt.text.toString().trim())
+                                enterQtyEdt.setText(quantity)
+                                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                            }
+                            setOzUi()
+                        }
                     }
+                } else {
+                    showToast(resources.getString(R.string.str_please_enter_quantity))
                 }
             }
-            setOzUi()
         }
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)

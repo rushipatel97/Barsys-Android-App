@@ -1,5 +1,3 @@
-package com.app.barsys.utils
-
 import android.text.InputFilter
 import android.text.Spanned
 
@@ -12,10 +10,12 @@ class DecimalInputFilter : InputFilter {
         dstart: Int,
         dend: Int
     ): String? {
-        // Regular expression to allow numbers with up to two decimal places
-        val regex = "^(\\d*\\.?\\d{0,2})$"
-        val newString = dest.toString().substring(0, dstart) + source.toString() + dest.toString()
-            .substring(dend)
+        // Regular expression to allow up to 4 digits before the decimal point
+        // and up to 2 digits after the decimal point
+        val regex = "^\\d{0,4}(\\.\\d{0,2})?$"
+
+        // Build the new string by combining the existing content and the new source
+        val newString = dest.toString().substring(0, dstart) + source.toString() + dest.toString().substring(dend)
 
         // If input is a dot, ensure there are digits before it
         if (source.toString() == ".") {
@@ -24,9 +24,11 @@ class DecimalInputFilter : InputFilter {
             }
         }
 
-        // If new string matches the pattern (valid input), return null
-        return if (newString.matches(regex.toRegex())) { null } else ""
-
-        // Reject invalid input
+        // If the new string matches the regex (valid input), return null
+        return if (newString.matches(regex.toRegex())) {
+            null
+        } else {
+            "" // Reject invalid input
+        }
     }
 }
