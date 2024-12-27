@@ -1729,11 +1729,19 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            val id: Int? = data?.getIntExtra("id", 0)
             if (isTabSelected != null && isTabSelected != 0) {
                 val intent = Intent()
                 intent.putExtra("tab", isTabSelected)
                 setResult(RESULT_OK, intent)
                 finish()
+                return
+            } else if (id != null && id != 0) {
+                if (recipeModel.id == id) {
+                    val isLike: Int? = data?.getIntExtra("isLike", 0)
+                    recipeModel.likedByYou = isLike!!
+                    Config.setLikeDislike(recipeModel.likedByYou, likeImg)
+                }
                 return
             }
             setResult(RESULT_OK)

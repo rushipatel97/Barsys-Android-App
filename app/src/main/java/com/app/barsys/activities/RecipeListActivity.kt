@@ -12,14 +12,19 @@ import com.app.barsys.R
 import com.app.barsys.adapter.RecipeListAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsBaseModel
+import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 
 class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
     private lateinit var recipeRv: RecyclerView
     private lateinit var searchEditText: EditText
     private lateinit var searchIcon: ImageView
-    private var filterRecipeModels: List<RecipeModel> = ArrayList()
+    private var filterRecipeModels: ArrayList<RecipeModel> = ArrayList()
     override fun onCreate(
         savedInstanceState: Bundle?
     ) {
@@ -31,7 +36,17 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
 
     private fun setAdapter() {
         filterRecipeModels = ArrayList<RecipeModel>()
-        filterRecipeModels = AppDatabase.getDatabase(this)!!.recipeDao()?.all!!
+        filterRecipeModels =
+            (AppDatabase.getDatabase(this)!!.recipeDao()?.all as ArrayList<RecipeModel>?)!!
+        val userId: Int = Config.getPrefInt(Constants.userId)
+        val userRecipeModelList =
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
+
+        if (!userRecipeModelList.isNullOrEmpty()) {
+            for (customRecipe in userRecipeModelList) {
+                filterRecipeModels.add(0, setCustomRecipeData(customRecipe.id))
+            }
+        }
 
         val readyAdapter = RecipeListAdapter(filterRecipeModels, this, this)
         recipeRv.layoutManager = LinearLayoutManager(this)
@@ -43,6 +58,91 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
             filterRecipeModels,
             recipeRv.layoutManager as LinearLayoutManager
         )
+    }
+
+    private fun setCustomRecipeData(recipeId: Int): RecipeModel {
+        val userRecipeModel =
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+        val stringBuilder = java.lang.StringBuilder()
+
+        var recipeModel = RecipeModel()
+        recipeModel.name = userRecipeModel.name
+        recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+        recipeModel.isCustom = 1
+        recipeModel.id = userRecipeModel.id
+        recipeModel.image = userRecipeModel.image
+        recipeModel.description = userRecipeModel.description
+        recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+        recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+        recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+        recipeModel.authorName = userRecipeModel.authorName
+        recipeModel.likedByYou = userRecipeModel.likedByYou
+
+
+        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+        val userCuratedIngredientsBaseModel =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedIngredientsBaseModel!!) {
+            val curatedMixer = CuratedIngredientsBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+            curatedMixer.name = mixer.name
+            bases.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
+        }
+        recipeModel.curatedIngredientsBaseModels = bases
+
+        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+        val userCuratedMixersBaseModels =
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedMixersBaseModels!!) {
+            val curatedMixer = CuratedMixersBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+            curatedMixer.name = mixer.name
+            mixers.add(curatedMixer)
+            stringBuilder.append(mixer.name).append(", ")
+        }
+        recipeModel.curatedMixersBaseModels = mixers
+
+        val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+
+        val userCuratedIngredientsGarnishModels =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                ?.getAllById(recipeId)
+
+        for (mixer in userCuratedIngredientsGarnishModels!!) {
+            if (mixer.requiredExtra == 1) {
+                val curatedMixer = CuratedIngredientsGarnishModel()
+                curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                    ?.getNameById(mixer.fkIngredientGarnish)
+                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                curatedMixer.requiredExtra = mixer.requiredExtra
+                garnishes.add(curatedMixer)
+                stringBuilder.append(curatedMixer.name).append(", ")
+            }
+
+        }
+        var s = stringBuilder.toString().trim { it <= ' ' }
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length - 1)
+        }
+        s = s.split(",").joinToString(", ") { word ->
+            word.trim().lowercase().replaceFirstChar {
+                if (it.isLowerCase()) it.titlecase() else it.toString()
+            }
+        }
+
+        recipeModel.recipesIngredients = s
+        recipeModel.curatedIngredientsGarnishModels = garnishes
+        return recipeModel
     }
 
     private fun init() {
@@ -84,7 +184,7 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
             item.name.contains(searchText, ignoreCase = true)
         }
         val readyAdapter = RecipeListAdapter(filteredList, this, this)
-        recipeRv.adapter=readyAdapter
+        recipeRv.adapter = readyAdapter
     }
 
     override fun getRecipe(position: Int, recipeModel: RecipeModel) {

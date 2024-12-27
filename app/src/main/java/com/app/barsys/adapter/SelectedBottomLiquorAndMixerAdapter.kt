@@ -9,7 +9,9 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
@@ -65,12 +67,16 @@ class SelectedBottomLiquorAndMixerAdapter(
                         selectedQty = 0.0
                     }
                 } else {
-                    if (selectedQty >= 0.5) {
+                    /*if (selectedQty >= 0.5) {
                         selectedQty -= 0.5
                     } else {
                         selectedQty = 0.0
+                    }*/
+                    if (selectedQty >= 0.5) {
+                        selectedQty -= 0.25
+                    } else {
+                        selectedQty = 0.0
                     }
-
                 }
                 var postFix = "Ml"
                 var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
@@ -82,12 +88,34 @@ class SelectedBottomLiquorAndMixerAdapter(
             }
         }
         holder.plusSignLayout.setOnClickListener {
-            var qtyList = holder.qtyTv.text.toString().split(" ")
+            val qtyList = holder.qtyTv.text.toString().split(" ")
             var selectedQty: Double = qtyList[0].toDouble()
-            if (isMlSelect && selectedQty < 950) {
-                selectedQty += 5.0
-            } else if (!isMlSelect && selectedQty < 34) {
-                selectedQty += 0.5
+
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (isMlSelect && selectedQty < 750) {
+                    selectedQty += 5.0
+                } else if (!isMlSelect && selectedQty < 25.36) {
+                    selectedQty += 0.25
+                }
+
+                if (isMlSelect && selectedQty > 750) {
+                    selectedQty = 750.0
+                } else if (!isMlSelect && selectedQty > 25.36) {
+                    selectedQty = 25.36
+                }
+            } else {
+                if (isMlSelect && selectedQty < 1500) {
+                    selectedQty += 5.0
+                } else if (!isMlSelect && selectedQty < 50.72) {
+                    selectedQty += 0.25
+                }
+
+                if (isMlSelect && selectedQty > 1500) {
+                    selectedQty = 1500.0
+                } else if (!isMlSelect && selectedQty > 50.72) {
+                    selectedQty = 50.72
+                }
             }
             var postFix = "Ml"
             var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)

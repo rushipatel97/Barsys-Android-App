@@ -11,8 +11,10 @@ import android.widget.TextView
 import androidx.core.text.isDigitsOnly
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -113,12 +115,16 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                             selectedQty = 0.0
                         }
                     } else {
-                        if (selectedQty >= 0.5) {
+                        /*if (selectedQty >= 0.5) {
                             selectedQty -= 0.5
                         } else {
                             selectedQty = 0.0
+                        }*/
+                        if (selectedQty >= 0.5) {
+                            selectedQty -= 0.25
+                        } else {
+                            selectedQty = 0.0
                         }
-
                     }
                 }
 
@@ -129,19 +135,47 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
-            if (selectedQty < 950) {
-                if (selectedType == 3) {
-                    selectedQty += 1
-                } else {
-                    if (isMlSelect && selectedQty < 950) {
-                        selectedQty += 5.0
-                    } else if (!isMlSelect && selectedQty < 34) {
-                        selectedQty += 0.5
+            if (BluetoothService.mBindedService != null
+                && BluetoothService.mBindedService!!.btConnect
+                && whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (selectedQty < 750) {
+                    if (selectedType == 3) {
+                        selectedQty += 1
+                    } else {
+                        if (isMlSelect && selectedQty < 750) {
+                            selectedQty += 5.0
+                        } else if (!isMlSelect && selectedQty < 25.36) {
+                            selectedQty += 0.25
+                        }
+                        if (isMlSelect && selectedQty > 750) {
+                            selectedQty = 750.0
+                        } else if (!isMlSelect && selectedQty > 25.36) {
+                            selectedQty = 25.36
+                        }
                     }
+                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                    updateQuantity.setQuantity(position, selectedQty, selectedType, false)
                 }
+            } else {
+                if (selectedQty < 1500) {
+                    if (selectedType == 3) {
+                        selectedQty += 1
+                    } else {
+                        if (isMlSelect && selectedQty < 1500) {
+                            selectedQty += 5.0
+                        } else if (!isMlSelect && selectedQty < 50.72) {
+                            selectedQty += 0.25
+                        }
+                        if (isMlSelect && selectedQty > 1500) {
+                            selectedQty = 1500.0
+                        } else if (!isMlSelect && selectedQty > 50.72) {
+                            selectedQty = 50.72
+                        }
+                    }
 
-                holder.qtyTv.text = "%.2f".format(selectedQty)
-                updateQuantity.setQuantity(position, selectedQty, selectedType, false)
+                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                    updateQuantity.setQuantity(position, selectedQty, selectedType, false)
+                }
             }
         }
 
