@@ -38,6 +38,7 @@ import androidx.core.app.ActivityCompat;
 
 import com.app.barsys.R;
 import com.app.barsys.activities.HomeActivity;
+import com.app.barsys.activities.MixDetailsActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
@@ -144,6 +145,11 @@ public class BLservice implements DataListener {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
                                                 ((RecipeActivity) activity).openDialog2(hashMap);
                                             }
+                                        } else if (activity instanceof MixDetailsActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+//                                                ((MixDetailsActivity) activity).openDialog2(hashMap);
+                                            }
                                         }
                                     }
                                 }
@@ -158,6 +164,7 @@ public class BLservice implements DataListener {
                             }
                         }
                     }
+
                 }
             }
             if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_STARTED)) {
@@ -758,8 +765,8 @@ public class BLservice implements DataListener {
 
     private void callForegroundMethod() {
         bleManager = new LEManager(activity);
-        ((LEManager) bleManager).setGattCallbacks(bleManagerCallback);
-        ((LEManager) bleManager).connect(BLservice.deviceFinal).enqueue();
+        bleManager.setGattCallbacks(bleManagerCallback);
+        bleManager.connect(BLservice.deviceFinal).enqueue();
 
         DataReceiver.Companion.bindListener(this);
 

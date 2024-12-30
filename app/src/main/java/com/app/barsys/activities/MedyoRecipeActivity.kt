@@ -23,7 +23,7 @@ import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 
-class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
+class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAdapter.CraftCallBack {
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
     private lateinit var titleTv: TextView
@@ -89,7 +89,7 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
 
             if (!recipeModels.isNullOrEmpty()) {
                 val readyAdapter =
-                    MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this)
+                    MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this, this)
                 val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
                 medyoDetailsRv.layoutManager = layoutManager
                 medyoDetailsRv.adapter = readyAdapter
@@ -148,5 +148,9 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface {
                 setData()
             }
         }
+    }
+
+    override fun onCraftClick(recipeId: Int) {
+        TODO("Not yet implemented")
     }
 }

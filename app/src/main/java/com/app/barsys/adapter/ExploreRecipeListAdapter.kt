@@ -66,7 +66,11 @@ class ExploreRecipeListAdapter(
                 }
             }
             val readyAdapter =
-                MixListDetailsAdapter(Config.getRecipes(mContext, recipeModels), mContext)
+                MixListDetailsAdapter(Config.getRecipes(mContext, recipeModels), mContext, object: MixListDetailsAdapter.CraftCallBack{
+                    override fun onCraftClick(recipeId: Int) {
+
+                    }
+                })
             val layoutManager = LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, false)
             holder.recyclerViewOne.layoutManager = layoutManager
             holder.recyclerViewOne.adapter = readyAdapter

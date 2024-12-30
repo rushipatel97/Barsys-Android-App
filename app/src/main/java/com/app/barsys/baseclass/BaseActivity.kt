@@ -1855,7 +1855,6 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     open fun bluetoothClick() {
-
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (ActivityCompat.checkSelfPermission(
                     activity!!, Manifest.permission.BLUETOOTH_CONNECT
@@ -1872,6 +1871,7 @@ open class BaseActivity : AppCompatActivity() {
             val enableBtIntent = Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)
             startActivityForResult(enableBtIntent, 1)
         } else {
+            Log.d("TAG", "bluetoothClick: ${mBindedService != null}, ${mBindedService!!.btConnect}")
             if (mBindedService != null && mBindedService!!.btConnect) {
                 val availableMachinesDialog = AvailableMachinesDialog(
                     hashMap, applicationContext, mBindedService, activity
