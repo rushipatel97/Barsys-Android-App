@@ -716,7 +716,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
                 if (p0.toString().length > 0) {
                     searchIcon.setImageResource(R.drawable.close_img)
-                    setSearchMixListData(myMixListRv, noDataFoundTv, p0.toString(), dialog)
+                    setSearchMixListData(myMixListRv, noDataFoundTv, p0.toString().trim(), dialog)
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                     noDataFoundTv.visibility = View.GONE

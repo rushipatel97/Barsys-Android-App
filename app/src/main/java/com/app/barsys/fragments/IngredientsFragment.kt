@@ -195,7 +195,11 @@ class IngredientsFragment(
         for (eachStr in garnishDistinct) {
             str.append(eachStr).append(", ").trim()
         }
-        var commaseparatedlist = str.toString()
+        var s = str.toString().trim { it <= ' ' }
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length - 1)
+        }
+        var commaseparatedlist = s.toString()
         if (commaseparatedlist.isNotEmpty()) {
             commaseparatedlist = commaseparatedlist.substring(0, commaseparatedlist.length - 1).trim()
         }
