@@ -73,17 +73,29 @@ class IngredientsFragment(
             "oz"
         }
 
+        recipeModels.forEach { item ->
+            if (item.isCustom == 0) {
+                val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+                item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+                item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+                item.curatedIngredientsGarnishModels =
+                    (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
+                        ?.getAllGarnish(item.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            }
+
+        }
+
         for (recipe in recipeModels) {
-            recipe.curatedIngredientsBaseModels =
+           /* recipe.curatedIngredientsBaseModels =
                 AppDatabase.getDatabase(requireContext())?.curatedIngredientsBaseDao()
-                    ?.getAll(recipe.id) as ArrayList<CuratedIngredientsBaseModel>
+                    ?.getAll(recipe.id) as ArrayList<CuratedIngredientsBaseModel>*/
 
             for (base in recipe.curatedIngredientsBaseModels) {
                 base.recipeName.add(recipe.name)
             }
 
-            recipe.curatedMixersBaseModels = AppDatabase.getDatabase(requireContext())?.curatedIngredientsMixerDao()
-                ?.getAll(recipe.id) as ArrayList<CuratedMixersBaseModel>
+            /*recipe.curatedMixersBaseModels = AppDatabase.getDatabase(requireContext())?.curatedIngredientsMixerDao()
+                ?.getAll(recipe.id) as ArrayList<CuratedMixersBaseModel>*/
 
             for (mixer in recipe.curatedMixersBaseModels) {
                 val curatedBaseModel = CuratedIngredientsBaseModel()
@@ -111,9 +123,9 @@ class IngredientsFragment(
                 }
             }
 
-            recipe.curatedIngredientsGarnishModels =
+            /*recipe.curatedIngredientsGarnishModels =
                 (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
-                    ?.getAllGarnish(recipe.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                    ?.getAllGarnish(recipe.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!*/
 
             for (gr in recipe.curatedIngredientsGarnishModels) {
                 if (gr.requiredExtra == 1) {
@@ -183,7 +195,11 @@ class IngredientsFragment(
         for (eachStr in garnishDistinct) {
             str.append(eachStr).append(", ").trim()
         }
-        var commaseparatedlist = str.toString()
+        var s = str.toString().trim { it <= ' ' }
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length - 1)
+        }
+        var commaseparatedlist = s.toString()
         if (commaseparatedlist.isNotEmpty()) {
             commaseparatedlist = commaseparatedlist.substring(0, commaseparatedlist.length - 1).trim()
         }

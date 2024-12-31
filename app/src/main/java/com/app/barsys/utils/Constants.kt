@@ -381,6 +381,7 @@ object Constants {
             if (ingredientsTable != null) {
                 ingredientsTables.add(ingredientsTable)
             }
+
         }
 
         return ingredientsTables
@@ -403,6 +404,7 @@ object Constants {
             context,
             Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
+
     }
 
     fun requestCameraPermission(context: Activity) {
@@ -486,22 +488,17 @@ object Constants {
         if (qty.trim().equals("", ignoreCase = true)) {
             return "0"
         }
-        val f = qty.toFloat() / 29.5735f
-//        return String.format("%.2f", f)
-        return String.format("%.2f", truncateToTwoDecimalPlaces(f.toDouble()))
-    }
-
-    fun truncateToTwoDecimalPlaces(value: Double): Double {
-        return (value * 100).toInt() / 100.0
+        val f = qty.toFloat() / 29.5735
+        return String.format("%.2f", f)
     }
 
     fun getMLFromOz(ounces: Double): Double {
-        val quantity = ounces * 29.5735f
-        return String.format("%.2f", truncateToTwoDecimalPlaces(quantity)).toDouble()
+        val quantity = ounces * 29.5735
+        return String.format("%.2f", quantity).toDouble()
     }
 
     fun getMLFromOzRoundUp(ounces: Double): Double {
-        val quantity = ounces * 29.5735f
+        val quantity = ounces * 29.5735
         return ceil(quantity)
     }
 

@@ -1,6 +1,8 @@
 package com.app.barsys.adapter
 
+import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,6 +10,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.CreateEditMixListActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
@@ -44,20 +47,33 @@ class EditMixListRecipeAdapter(
 
     override fun onBindViewHolder(holder: MixListDetailsViewHolder, position: Int) {
         val recipeModel = recipeList[position]
-        Glide.with(mContext).load(recipeModel.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixlistDetailsIv)
+        Glide.with(mContext).load(recipeModel.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.mixlistDetailsIv)
         holder.titleTv.text = recipeModel.name
         holder.subTitleTv.text = recipeModel.recipesIngredients
         Config.setLikeDislike(recipeModel.likedByYou, holder.heartTv)
 
         holder.heartTv.setOnClickListener {
             val likeUnlikeModel: LikeUnlikeModel
-            if (recipeModel.likedByYou == 1) {
-                recipeModel.likedByYou = 0
-                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+            if (recipeModel.isCustom == 1) {
+                if (recipeModel.likedByYou == 1) {
+                    recipeModel.likedByYou = 0
+                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                } else {
+                    recipeModel.likedByYou = 1
+                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                }
             } else {
-                recipeModel.likedByYou = 1
-                likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                if (recipeModel.likedByYou == 1) {
+                    recipeModel.likedByYou = 0
+                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                } else {
+                    recipeModel.likedByYou = 1
+                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                }
             }
+
 
             (mContext as BaseActivity).likeUnlike(
                 mContext,
@@ -65,6 +81,10 @@ class EditMixListRecipeAdapter(
                 Constants.PostUserFavoritesApiCall
             )
             Config.setLikeDislike(recipeModel.likedByYou, holder.heartTv)
+            val intent = Intent()
+            intent.putExtra("isLike", recipeModel.likedByYou)
+            intent.putExtra("id", recipeModel.id)
+            (mContext as CreateEditMixListActivity).setResult(Activity.RESULT_OK, intent)
         }
         holder.deleteIv.setOnClickListener {
             updateRecipe.deleteRecipe(recipeModel.id)
