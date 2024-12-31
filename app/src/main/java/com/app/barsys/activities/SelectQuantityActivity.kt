@@ -201,10 +201,11 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                     if (isFromStation) {
                         if (isMlSelect && qty < 750) {
-                            qty += 5.0
+                            /*qty += 5.0*/
+                            qty += 50.0
                         } else if (!isMlSelect && qty < 25.36) {
-//                            qty += 1.0
-                            qty += 0.25
+                            qty += 1.0
+                            /*qty += 0.25*/
                         }
                         if (isMlSelect && qty > 750) {
                             qty = 750.0
@@ -213,10 +214,12 @@ class SelectQuantityActivity : BaseActivity() {
                         }
                     } else {
                         if (isMlSelect && qty < 750) {
-                            qty += 5.0
+                            /*qty += 5.0*/
+                            qty += 50.0
                         } else if (!isMlSelect && qty < 25.36) {
-//                            qty += 0.5
-                            qty += 0.25
+                            /*qty += 0.5*/
+                            /*qty += 0.25*/
+                            qty += 1.0
                         }
                         if (isMlSelect && qty > 750) {
                             qty = 750.0
@@ -251,10 +254,11 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                     if (isFromStation) {
                         if (isMlSelect && qty < 1500) {
-                            qty += 5.0
+                            /*qty += 5.0*/
+                            qty += 50.0
                         } else if (!isMlSelect && qty < 50.72) {
-//                            qty += 1.0
-                            qty += 0.25
+                            qty += 1.0
+                            /*qty += 0.25*/
                         }
                         if (isMlSelect && qty > 1500) {
                             qty = 1500.0
@@ -263,10 +267,12 @@ class SelectQuantityActivity : BaseActivity() {
                         }
                     } else {
                         if (isMlSelect && qty < 1500) {
-                            qty += 5.0
+                            /*qty += 5.0*/
+                            qty += 50.0
                         } else if (!isMlSelect && qty < 50.72) {
-//                            qty += 0.5
-                            qty += 0.25
+                            /*qty += 0.5*/
+                            /*qty += 0.25*/
+                            qty += 1.0
                         }
                         if (isMlSelect && qty > 1500) {
                             qty = 1500.0
@@ -299,8 +305,13 @@ class SelectQuantityActivity : BaseActivity() {
                     } else {
                         if (isFromStation) {
                             if (isMlSelect) {
-                                if (qty >= 50.0) {
+                                /*if (qty >= 50.0) {
                                     qty -= 5.0
+                                } else {
+                                    qty = 0.0
+                                }*/
+                                if (qty >= 50.0) {
+                                    qty -= 50.0
                                 } else {
                                     qty = 0.0
                                 }
@@ -310,16 +321,26 @@ class SelectQuantityActivity : BaseActivity() {
                                 } else {
                                     qty = 0.0
                                 }*/
-                                if (qty >= 0.25) {
+                                /*if (qty >= 0.25) {
                                     qty -= 0.25
+                                } else {
+                                    qty = 0.0
+                                }*/
+                                if (qty >= 1.0) {
+                                    qty -= 1.0
                                 } else {
                                     qty = 0.0
                                 }
                             }
                         } else {
                             if (isMlSelect) {
-                                if (qty >= 5) {
+                                /*if (qty >= 5) {
                                     qty -= 5
+                                } else {
+                                    qty = 0.0
+                                }*/
+                                if (qty >= 50.00) {
+                                    qty -= 50.00
                                 } else {
                                     qty = 0.0
                                 }
@@ -329,8 +350,13 @@ class SelectQuantityActivity : BaseActivity() {
                                 } else {
                                     qty = 0.0
                                 }*/
-                                if (qty >= 0.25) {
+                                /*if (qty >= 0.25) {
                                     qty -= 0.25
+                                } else {
+                                    qty = 0.0
+                                }*/
+                                if (qty >= 1.00) {
+                                    qty -= 1.00
                                 } else {
                                     qty = 0.0
                                 }
@@ -506,7 +532,7 @@ class SelectQuantityActivity : BaseActivity() {
                                     enterQtyEdt.setText(roundUpValue.toString())
                                 }*/
 //                                enterQtyEdt.setText(roundUpValue.toInt().toString())
-                                if (quantity == 749.98) {
+                                if (quantity in 749.94..749.99) {
                                     quantity = "750".toDouble()
                                 }
                                 enterQtyEdt.setText(quantity.toString())
