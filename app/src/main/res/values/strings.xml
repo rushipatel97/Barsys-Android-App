@@ -256,6 +256,7 @@
     //cart
     <string name="buyWithInstacart">Buy with Instacart</string>
     <string name="why_we_need_your_zipcode">Why We Need Your Zip Code</string>
+    <string name="verify_your_location_for_checkout">Verify Your Location for Checkout</string>
     <string name="zip_code_info">Please enter your zip code so we can\n check if you\'re in a state with restrictions\n on alcohol purchases and delivery.</string>
     <string name="zipcode_important">ZIP Code*</string>
     <string name="continueWithInstacart">Continue with Instacart</string>

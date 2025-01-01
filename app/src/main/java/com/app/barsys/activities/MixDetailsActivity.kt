@@ -474,7 +474,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ResponseInterfa
         val tvZipHeading = zipDialogView.findViewById<TextView>(R.id.tvZipHeading)
         val tvZipInfo = zipDialogView.findViewById<TextView>(R.id.tvZipInfo)
         val llZipCode = zipDialogView.findViewById<LinearLayout>(R.id.llZipCode)
-        tvZipHeading.text = this.getString(R.string.why_we_need_your_zipcode)
+        tvZipHeading.text = this.getString(R.string.verify_your_location_for_checkout)
         when (from) {
             0 -> {
                 llZipCode.visibility = View.VISIBLE
