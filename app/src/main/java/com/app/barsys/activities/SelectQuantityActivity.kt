@@ -5,7 +5,9 @@ import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
 import android.text.InputFilter
+import android.text.TextWatcher
 import android.util.Log
 import android.view.KeyEvent
 import android.view.View
@@ -21,13 +23,15 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.IntegerInputFilter
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.shawnlin.numberpicker.NumberPicker
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.round
 
 
 class SelectQuantityActivity : BaseActivity() {
-
     private lateinit var backImg: ImageView
     private lateinit var removeQtyIv: ImageView
     private lateinit var moreIv: ImageView
@@ -50,8 +54,9 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var llFor360: LinearLayout
     private var oldMlValue: String? = null
     private var oldOzValue: String? = null
+    private var selectML: Boolean? = null
 
-    var pickerValue = arrayOf(
+    private var pickerValue = arrayOf(
         "PIECE(S)", "PINCH(S)", "TEASPOONS(S)", "STRIP(S)", "DROP(S)", "DASH(S)", "SPLASH(ES)",
         "BARSPOON(S)"
     )
@@ -76,7 +81,6 @@ class SelectQuantityActivity : BaseActivity() {
         removeTv = findViewById(R.id.removeTv)
         changeItemTv = findViewById(R.id.changeItemTv)
         llFor360 = findViewById(R.id.llFor360)
-        enterQtyEdt.filters = arrayOf<InputFilter>(DecimalInputFilter())
         enterQtyEdt.setOnKeyListener(View.OnKeyListener { view, keyCode, keyEvent ->
             if (keyCode == KeyEvent.KEYCODE_DEL) {
                 oldOzValue = null
@@ -105,14 +109,13 @@ class SelectQuantityActivity : BaseActivity() {
             if (item.qty != 0.0) {
                 isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (!isMlSelect) {
-                    val quantity =
-                        Constants.getOZToML(item.qty.toString())
-                    enterQtyEdt.setText(quantity.toString())
+                    val quantity = Constants.getOZToML(item.qty.toString())
+                    enterQtyEdt.setText(quantity)
                 } else {
-                    var quantity = item.qty
-                    if (quantity >= 100) {
+                    val quantity = item.qty
+                    /*if (quantity >= 100) {
                         quantity = round(quantity)
-                    }
+                    }*/
                     enterQtyEdt.setText(quantity.toInt().toString())
                 }
             }
@@ -214,12 +217,10 @@ class SelectQuantityActivity : BaseActivity() {
                         }
                     } else {
                         if (isMlSelect && qty < 750) {
-                            /*qty += 5.0*/
-                            qty += 50.0
+                            qty += 5.0
                         } else if (!isMlSelect && qty < 25.36) {
                             /*qty += 0.5*/
-                            /*qty += 0.25*/
-                            qty += 1.0
+                            qty += 0.25
                         }
                         if (isMlSelect && qty > 750) {
                             qty = 750.0
@@ -235,7 +236,8 @@ class SelectQuantityActivity : BaseActivity() {
                  }*/
 
                 if (isMlSelect) {
-                    enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
+                    /*enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))*/
+                    enterQtyEdt.setText(qty.toInt().toString())
                 } else {
                     enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                 }
@@ -254,11 +256,9 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                     if (isFromStation) {
                         if (isMlSelect && qty < 1500) {
-                            /*qty += 5.0*/
-                            qty += 50.0
+                            qty += 5.0
                         } else if (!isMlSelect && qty < 50.72) {
-                            qty += 1.0
-                            /*qty += 0.25*/
+                            qty += 0.25
                         }
                         if (isMlSelect && qty > 1500) {
                             qty = 1500.0
@@ -267,12 +267,10 @@ class SelectQuantityActivity : BaseActivity() {
                         }
                     } else {
                         if (isMlSelect && qty < 1500) {
-                            /*qty += 5.0*/
-                            qty += 50.0
+                            qty += 5.0
                         } else if (!isMlSelect && qty < 50.72) {
                             /*qty += 0.5*/
-                            /*qty += 0.25*/
-                            qty += 1.0
+                            qty += 0.25
                         }
                         if (isMlSelect && qty > 1500) {
                             qty = 1500.0
@@ -287,7 +285,8 @@ class SelectQuantityActivity : BaseActivity() {
                      enterQtyEdt.setText(qty.toString())
                  }*/
                 if (isMlSelect) {
-                    enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
+                    /*enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))*/
+                    enterQtyEdt.setText(qty.toInt().toString())
                 } else {
                     enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
                 }
@@ -316,31 +315,21 @@ class SelectQuantityActivity : BaseActivity() {
                                     qty = 0.0
                                 }
                             } else {
-                                /*if (qty >= 1.0) {
-                                    qty -= 1.0
-                                } else {
-                                    qty = 0.0
-                                }*/
-                                /*if (qty >= 0.25) {
-                                    qty -= 0.25
-                                } else {
-                                    qty = 0.0
-                                }*/
                                 if (qty >= 1.0) {
                                     qty -= 1.0
                                 } else {
                                     qty = 0.0
                                 }
-                            }
-                        } else {
-                            if (isMlSelect) {
-                                /*if (qty >= 5) {
-                                    qty -= 5
+                                /*if (qty >= 0.25) {
+                                    qty -= 0.25
                                 } else {
                                     qty = 0.0
                                 }*/
-                                if (qty >= 50.00) {
-                                    qty -= 50.00
+                            }
+                        } else {
+                            if (isMlSelect) {
+                                if (qty >= 5) {
+                                    qty -= 5
                                 } else {
                                     qty = 0.0
                                 }
@@ -350,13 +339,8 @@ class SelectQuantityActivity : BaseActivity() {
                                 } else {
                                     qty = 0.0
                                 }*/
-                                /*if (qty >= 0.25) {
+                                if (qty >= 0.25) {
                                     qty -= 0.25
-                                } else {
-                                    qty = 0.0
-                                }*/
-                                if (qty >= 1.00) {
-                                    qty -= 1.00
                                 } else {
                                     qty = 0.0
                                 }
@@ -368,10 +352,15 @@ class SelectQuantityActivity : BaseActivity() {
                      } else {
                          enterQtyEdt.setText(qty.toString())
                      }*/
-                    if (isMlSelect) {
-                        enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
+                    if (qty > 0.0) {
+                        if (isMlSelect) {
+                            /*enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))*/
+                            enterQtyEdt.setText(qty.toInt().toString())
+                        } else {
+                            enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
+                        }
                     } else {
-                        enterQtyEdt.setText(String.format("%.2f", qty.toFloat()))
+                        enterQtyEdt.setText("")
                     }
 
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -423,10 +412,13 @@ class SelectQuantityActivity : BaseActivity() {
                 var quantity = 0.0
 
                 if (!isMlSelect) {
-                    quantity = Constants.getMLFromRoundUp(
+                    /*quantity = Constants.getMLFromRoundUp(
                         Constants.getMLFromOz(
                             (enterQtyEdt.text.toString().trim()).toDouble()
                         )
+                    )*/
+                    quantity = Constants.getMLFromOz(
+                        (enterQtyEdt.text.toString().trim()).toDouble()
                     )
                 } else {
                     quantity = (enterQtyEdt.text.toString().trim()).toDouble()
@@ -516,8 +508,10 @@ class SelectQuantityActivity : BaseActivity() {
                         if (enterQtyEdt.text.toString().toDouble() > 25.36) {
                             showToast(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
                         } else {
+                            selectML = true
+                            etFilters()
                             if (oldMlValue != null) {
-                                enterQtyEdt.setText(oldMlValue.toString())
+                                enterQtyEdt.setText(oldMlValue!!.toDouble().toInt().toString())
                                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                             } else {
                                 oldOzValue = enterQtyEdt.text.toString().trim()
@@ -535,7 +529,7 @@ class SelectQuantityActivity : BaseActivity() {
                                 if (quantity in 749.94..749.99) {
                                     quantity = "750".toDouble()
                                 }
-                                enterQtyEdt.setText(quantity.toString())
+                                enterQtyEdt.setText(quantity.toInt().toString())
                                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                             }
                             setMlUi()
@@ -544,8 +538,10 @@ class SelectQuantityActivity : BaseActivity() {
                         if (enterQtyEdt.text.toString().toDouble() > 50.72) {
                             showToast(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
                         } else {
+                            selectML = true
+                            etFilters()
                             if (oldMlValue != null) {
-                                enterQtyEdt.setText(oldMlValue.toString())
+                                enterQtyEdt.setText(oldMlValue!!.toDouble().toInt().toString())
                                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                             } else {
                                 oldOzValue = enterQtyEdt.text.toString().trim()
@@ -563,7 +559,7 @@ class SelectQuantityActivity : BaseActivity() {
                                 if (quantity == 1499.97) {
                                     quantity = "1500".toDouble()
                                 }
-                                enterQtyEdt.setText(quantity.toString())
+                                enterQtyEdt.setText(quantity.toInt().toString())
                                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                             }
                             setMlUi()
@@ -584,6 +580,8 @@ class SelectQuantityActivity : BaseActivity() {
                         if (enterQtyEdt.text.toString().toDouble() > 750) {
                             showToast(resources.getString(R.string.str_please_enter_quantity_750_or_below))
                         } else {
+                            selectML = false
+                            etFilters()
                             if (oldOzValue != null) {
                                 enterQtyEdt.setText(oldOzValue.toString())
                                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -600,6 +598,8 @@ class SelectQuantityActivity : BaseActivity() {
                         if (enterQtyEdt.text.toString().toDouble() > 1500) {
                             showToast(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
                         } else {
+                            selectML = false
+                            etFilters()
                             if (oldOzValue != null) {
                                 enterQtyEdt.setText(oldOzValue.toString())
                                 enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
@@ -621,6 +621,20 @@ class SelectQuantityActivity : BaseActivity() {
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        selectML = isMlSelect
+        etFilters()
+    }
+
+    private fun etFilters() {
+        if (selectML!!) {
+            enterQtyEdt.filters = arrayOf<InputFilter>(IntegerInputFilter())
+        } else {
+            enterQtyEdt.filters = arrayOf<InputFilter>(DecimalInputFilter())
         }
     }
 

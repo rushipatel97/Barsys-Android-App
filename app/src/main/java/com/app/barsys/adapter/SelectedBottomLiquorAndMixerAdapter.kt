@@ -41,7 +41,6 @@ class SelectedBottomLiquorAndMixerAdapter(
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_liquor_mixer_bottom_sheet, parent, false)
         return SelectedLiquorAndMixerViewHolder(view)
-
     }
 
     override fun onBindViewHolder(
@@ -50,11 +49,11 @@ class SelectedBottomLiquorAndMixerAdapter(
     ) {
         val item = itemList.get(position)
         holder.title.text = item.title
-        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
             holder.qtyTv.text = Constants.getOZToML(item.qty.toString()) + " Oz"
         } else {
-            holder.qtyTv.text = item.qty.toString() + " Ml"
+            holder.qtyTv.text = item.qty.toInt().toString() + " Ml"
         }
         holder.minusSignTv.setOnClickListener {
             var qtyList = holder.qtyTv.text.toString().split(" ")
@@ -79,11 +78,16 @@ class SelectedBottomLiquorAndMixerAdapter(
                     }
                 }
                 var postFix = "Ml"
-                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (!isMlSelect) {
                     postFix = "Oz"
                 }
-                holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
+
+                if (isMlSelect) {
+                    holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
+                } else {
+                    holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
+                }
                 updateQuantity.setQuantity(position, selectedQty)
             }
         }
@@ -123,7 +127,11 @@ class SelectedBottomLiquorAndMixerAdapter(
                 postFix = "Oz"
             }
 
-            holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
+            if (isMlSelect) {
+                holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
+            } else {
+                holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
+            }
             updateQuantity.setQuantity(position, selectedQty)
         }
         if (position == itemList.size - 1) {

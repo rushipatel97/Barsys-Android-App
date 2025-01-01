@@ -2,6 +2,7 @@ package com.app.barsys.models
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import com.app.barsys.utils.Config
 import com.google.gson.JsonArray
@@ -28,10 +29,11 @@ class StationModel {
     var ingredient = 0
 
     @ColumnInfo(name = "quentity")
-    var quentity = 0
+    var quentity = 0.0
 
     @ColumnInfo(name = "type")
     var type: String? = null
+
     fun getAllStations(jsonElement: JsonElement): ArrayList<StationModel>? {
         val userGarnishes = ArrayList<StationModel>()
         if (jsonElement is JsonArray) {
@@ -60,7 +62,7 @@ class StationModel {
         station_name = Config.getJsonString(jsonObject, "station_name")
         device_name = Config.getJsonString(jsonObject, "device_name")
         ingredient = Config.getJsonInt(jsonObject, "ingredient")
-        quentity = Config.getJsonInt(jsonObject, "quentity")
+        quentity = Config.getJsonDouble(jsonObject, "quentity")
         fkUserId = Config.getJsonInt(jsonObject, "fkUserId")
         type = Config.getJsonString(jsonObject, "type")
     }

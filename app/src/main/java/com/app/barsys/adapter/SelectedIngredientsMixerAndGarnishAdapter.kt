@@ -55,16 +55,15 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_selected_ingredient_mixer_garnish, parent, false)
         return SelectedIngredientsMixerAndGarnishViewHolder(view)
-
     }
 
     override fun onBindViewHolder(
         holder: SelectedIngredientsMixerAndGarnishAdapter.SelectedIngredientsMixerAndGarnishViewHolder,
         position: Int
     ) {
-        val item = itemList.get(position)
+        val item = itemList[position]
         //holder.title.text = item.title
-        var qty = item.qty.toString()
+        var qty = item.qty.toInt().toString()
         holder.qtyTv.text = qty
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360 && (selectedType == 0 || selectedType == 1)) {
@@ -129,7 +128,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 }
 
                 // selectedQty -= 0.5
-                holder.qtyTv.text = "%.2f".format(selectedQty)
+                if (isMlSelect) {
+                    holder.qtyTv.text = "${selectedQty.toInt()}"
+                } else {
+                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                }
                 updateQuantity.setQuantity(position, selectedQty, selectedType, false)
             }
         }
@@ -153,7 +156,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                             selectedQty = 25.36
                         }
                     }
-                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                    if (isMlSelect) {
+                        holder.qtyTv.text = "${selectedQty.toInt()}"
+                    } else {
+                        holder.qtyTv.text = "%.2f".format(selectedQty)
+                    }
                     updateQuantity.setQuantity(position, selectedQty, selectedType, false)
                 }
             } else {
@@ -173,7 +180,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         }
                     }
 
-                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                    if (isMlSelect) {
+                        holder.qtyTv.text = "${selectedQty.toInt()}"
+                    } else {
+                        holder.qtyTv.text = "%.2f".format(selectedQty)
+                    }
                     updateQuantity.setQuantity(position, selectedQty, selectedType, false)
                 }
             }

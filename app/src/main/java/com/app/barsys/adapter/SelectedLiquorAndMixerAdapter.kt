@@ -48,13 +48,13 @@ class SelectedLiquorAndMixerAdapter(
         holder: SelectedLiquorAndMixerAdapter.SelectedLiquorAndMixerViewHolder,
         position: Int
     ) {
-        val item = itemList.get(position)
+        val item = itemList[position]
         holder.title.text = item.title
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
             holder.qtyTv.text = Constants.getOZToML(item.qty.toString())
         } else {
-            holder.qtyTv.text = item.qty.toString()
+            holder.qtyTv.text = item.qty.toInt().toString()
         }
 
         holder.cancelImg.setOnClickListener {
@@ -80,7 +80,11 @@ class SelectedLiquorAndMixerAdapter(
                     }
                 }
 
-                holder.qtyTv.text = "%.2f".format(selectedQty)
+                if (isMlSelect) {
+                    holder.qtyTv.text = selectedQty.toInt().toString()
+                } else {
+                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                }
                 updateQuantity.setQuantity(position, selectedQty, false)
             }
         }
@@ -113,7 +117,11 @@ class SelectedLiquorAndMixerAdapter(
                 }
             }
 
-            holder.qtyTv.text = "%.2f".format(selectedQty)
+            if (isMlSelect) {
+                holder.qtyTv.text = selectedQty.toInt().toString()
+            } else {
+                holder.qtyTv.text = "%.2f".format(selectedQty)
+            }
             updateQuantity.setQuantity(position, selectedQty, false)
 
         }
