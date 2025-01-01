@@ -269,7 +269,7 @@ class SelectQuantityActivity : BaseActivity() {
                         if (isMlSelect && qty < 1500) {
                             qty += 5.0
                         } else if (!isMlSelect && qty < 50.72) {
-                            /*qty += 0.5*/
+//                            qty += 0.5
                             qty += 0.25
                         }
                         if (isMlSelect && qty > 1500) {
