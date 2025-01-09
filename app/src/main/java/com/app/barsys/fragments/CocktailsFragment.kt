@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -58,7 +59,8 @@ class CocktailsFragment(
 
         val readyAdapter = MixListDetailsAdapter(
             recipeModels,
-            requireContext()
+            requireContext(),
+            requireContext() as MixDetailsActivity
         )
         val layoutManager =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)

@@ -23,14 +23,21 @@ import com.makeramen.roundedimageview.RoundedImageView
 
 class CocktailMixologistAdapter(
     private val cocktailMixologistList: List<UserRecipeModel>,
-    private val mContext: Context
+    private val mContext: Context,
+    private val onCraftClick: CraftCallBack
 ) :
     RecyclerView.Adapter<CocktailMixologistAdapter.ReadyToPourViewHolder>() {
+
+    interface CraftCallBack {
+        fun onCraftClick(recipeId: Int)
+    }
+
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
         val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
         val readyToPourTitleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
         val infoTv: TextView = itemView.findViewById(R.id.ingredientsTv)
+        val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
        // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
@@ -78,6 +85,10 @@ class CocktailMixologistAdapter(
                 intent,
                 Constants.MoreOptionRequestCode
             )
+        }
+
+        holder.tryNowTv.setOnClickListener {
+            onCraftClick.onCraftClick(cocktailsMixologist.id)
         }
     }
 

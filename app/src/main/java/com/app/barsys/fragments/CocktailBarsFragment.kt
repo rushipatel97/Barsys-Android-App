@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.BarsActivity
 import com.app.barsys.adapter.CocktailBarsAdapter
 import com.app.barsys.adapter.CocktailMixologistAdapter
 import com.app.barsys.models.BlogPostModel
@@ -33,7 +34,7 @@ class CocktailBarsFragment : Fragment() {
 
     fun setAdapter(recipeModels: ArrayList<RecipeModel>) {
 
-        val readyAdapter = CocktailBarsAdapter(recipeModels, requireContext())
+        val readyAdapter = CocktailBarsAdapter(recipeModels, requireContext(), requireContext() as BarsActivity)
         val layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailBarsRv.layoutManager = layoutManager
