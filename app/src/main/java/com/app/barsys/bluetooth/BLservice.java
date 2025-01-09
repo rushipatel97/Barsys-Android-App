@@ -148,7 +148,7 @@ public class BLservice implements DataListener {
                                         } else if (activity instanceof MixDetailsActivity) {
                                             if (!isSearchDialogCancel) {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
-//                                                ((MixDetailsActivity) activity).openDialog2(hashMap);
+                                                ((MixDetailsActivity) activity).openDialog2(hashMap);
                                             }
                                         }
                                     }

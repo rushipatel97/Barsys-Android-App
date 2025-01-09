@@ -78,7 +78,7 @@ class BluetoothService : Service() {
             } else if (activity is RecipeActivity) {
                 (activity as RecipeActivity).openDialog2(HashMap())
             } else if (activity is MixDetailsActivity) {
-//                (activity as MixDetailsActivity).openDialog2(HashMap())
+                (activity as MixDetailsActivity).openDialog2(HashMap())
             }
 
             if (bleManager != null) {
