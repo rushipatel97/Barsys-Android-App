@@ -26,8 +26,10 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
+import com.shawnlin.numberpicker.NumberPicker
 import io.flutter.embedding.android.FlutterActivity
 import java.io.IOException
+import java.lang.reflect.Field
 import java.text.DecimalFormat
 import java.text.Normalizer
 import java.util.Locale
@@ -430,6 +432,21 @@ object Constants {
         }
 
     }
+
+    fun generatePickerValues(minValue: Double, maxValue: Double, step: Double): Array<String> {
+        val values = mutableListOf<String>()
+        var value = minValue
+        while (value <= maxValue) {
+            values.add(String.format("%.2f", value))
+            value += step
+        }
+        return values.toTypedArray()
+    }
+
+    fun generateTwoDigitValues(minValue: Int, maxValue: Int): Array<String> {
+        return (minValue..maxValue).map { String.format("%02d", it) }.toTypedArray()
+    }
+
 
     fun performListener(): Boolean {
         if ((currentInstance + 500) > System.currentTimeMillis()) {

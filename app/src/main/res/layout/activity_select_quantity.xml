@@ -163,7 +163,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="0.35"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:visibility="gone">
 
             <ImageView
                 android:id="@+id/addQtyIv"
@@ -202,6 +203,98 @@
                 android:src="@drawable/select_qty_up_arrow" />
         </LinearLayout>
 
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <com.shawnlin.numberpicker.NumberPicker
+                    android:id="@+id/quantityPicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    app:np_dividerColor="@color/transparant"
+                    app:np_itemSpacing="4dp"
+                    app:np_selectedTextColor="@color/white"
+                    app:np_selectedTextSize="20sp"
+                    app:np_textColor="@color/white"
+                    app:np_textSize="16sp"
+                    app:np_wheelItemCount="8"
+                    app:np_wrapSelectorWheel="true" />
+
+                <com.shawnlin.numberpicker.NumberPicker
+                    android:id="@+id/dotPicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    app:np_dividerColor="@color/transparant"
+                    app:np_itemSpacing="4dp"
+                    app:np_selectedTextColor="@color/white"
+                    app:np_selectedTextSize="20sp"
+                    app:np_textColor="@color/white"
+                    app:np_textSize="16sp"
+                    app:np_wheelItemCount="8"
+                    app:np_wrapSelectorWheel="true" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginHorizontal="20dp"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/etQuantitySelector"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_et_selection_quantity_left"
+                    android:cursorVisible="true"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:imeOptions="actionDone"
+                    android:inputType="number"
+                    android:lines="1"
+                    android:padding="2dp"
+                    android:textColor="@color/white"
+                    android:textCursorDrawable="@color/white"
+                    android:textSize="20sp" />
+
+                <EditText
+                    android:id="@+id/etDottedSelector"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_et_selection_quantity_right"
+                    android:cursorVisible="true"
+                    android:fontFamily="@font/sf_pro_display_regular"
+                    android:gravity="start"
+                    android:imeOptions="actionDone"
+                    android:inputType="number"
+                    android:lines="1"
+                    android:padding="2dp"
+                    android:textColor="@color/white"
+                    android:textCursorDrawable="@color/white"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivDot"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:src="@drawable/dot_svg" />
+
+        </RelativeLayout>
+
         <com.shawnlin.numberpicker.NumberPicker
             android:id="@+id/numberPicker"
             android:layout_width="0dp"
@@ -210,6 +303,7 @@
             android:layout_weight="0.65"
             android:gravity="center"
             android:showDividers="none"
+            android:visibility="gone"
             app:np_dividerColor="@color/transparant"
             app:np_height="180dp"
             app:np_orientation="vertical"
@@ -219,7 +313,6 @@
             app:np_textSize="16dp"
             app:np_typeface="sf_pro_display_regular"
             app:np_width="60dp" />
-
     </LinearLayout>
 
     <LinearLayout
@@ -276,7 +369,5 @@
                 android:textSize="16dp"
                 android:visibility="gone" />
         </RelativeLayout>
-
-
     </LinearLayout>
 </RelativeLayout>
