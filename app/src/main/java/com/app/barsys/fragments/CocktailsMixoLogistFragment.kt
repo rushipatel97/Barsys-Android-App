@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.adapter.CocktailMixologistAdapter
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
@@ -42,7 +43,7 @@ class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fr
             noDataFoundTv.visibility = View.GONE
         }
 
-        val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext())
+        val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext(), requireActivity() as MixologistActivity)
         val layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailMixologistRv.layoutManager = layoutManager

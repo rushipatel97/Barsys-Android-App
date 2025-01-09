@@ -76,8 +76,6 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     private lateinit var bottomOptionLayout: RelativeLayout
     private lateinit var btnBuyWithInstacart: TextView
     private lateinit var servingsSlider: Slider
-    var searchableDeviceDialog: Dialog? = null
-    private var countDownTimer: CountDownTimer? = null
     //    private lateinit var servingsSlider: SeekBar
     private lateinit var tvServingsIndicator: TextView
     private var playListId = 0
@@ -95,6 +93,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     private lateinit var channel: MethodChannel
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
+    var searchableDeviceDialog: Dialog? = null
+    private var countDownTimer: CountDownTimer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

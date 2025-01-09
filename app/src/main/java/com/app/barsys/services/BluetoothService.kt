@@ -18,8 +18,11 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import com.app.barsys.BuildConfig
 import com.app.barsys.R
+import com.app.barsys.activities.BarsActivity
+import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixDetailsActivity
+import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
@@ -79,6 +82,12 @@ class BluetoothService : Service() {
                 (activity as RecipeActivity).openDialog2(HashMap())
             } else if (activity is MixDetailsActivity) {
                 (activity as MixDetailsActivity).openDialog2(HashMap())
+            } else if (activity is BarsActivity) {
+                (activity as BarsActivity).openDialog2(HashMap())
+            } else if (activity is CrowdFavoritesListActivity) {
+                (activity as CrowdFavoritesListActivity).openDialog2(HashMap())
+            } else if (activity is MixologistActivity) {
+                (activity as MixologistActivity).openDialog2(HashMap())
             }
 
             if (bleManager != null) {

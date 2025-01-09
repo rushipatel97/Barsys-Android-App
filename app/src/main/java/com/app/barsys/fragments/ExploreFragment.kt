@@ -605,7 +605,8 @@ class ExploreFragment : Fragment() {
             CrowdFavoriteAdapter(
                 Config.getRecipes(requireActivity(), crwodFav),
                 requireContext(),
-                true
+                true,
+                requireActivity() as HomeActivity
             )
         val gridLayoutManager = GridLayoutManager(context, 2)
         gridLayoutManager.orientation = RecyclerView.HORIZONTAL

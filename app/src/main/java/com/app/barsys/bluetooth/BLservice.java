@@ -37,8 +37,11 @@ import androidx.annotation.RequiresApi;
 import androidx.core.app.ActivityCompat;
 
 import com.app.barsys.R;
+import com.app.barsys.activities.BarsActivity;
+import com.app.barsys.activities.CrowdFavoritesListActivity;
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.MixDetailsActivity;
+import com.app.barsys.activities.MixologistActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
@@ -149,6 +152,21 @@ public class BLservice implements DataListener {
                                             if (!isSearchDialogCancel) {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
                                                 ((MixDetailsActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof BarsActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((BarsActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof CrowdFavoritesListActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((CrowdFavoritesListActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MixologistActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((MixologistActivity) activity).openDialog2(hashMap);
                                             }
                                         }
                                     }
