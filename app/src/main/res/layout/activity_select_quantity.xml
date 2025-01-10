@@ -152,9 +152,11 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/llPickers"
         android:layout_below="@+id/optionLayout2"
-        android:layout_marginTop="40dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="10dp"
         android:gravity="center"
         android:orientation="horizontal">
 
@@ -205,11 +207,11 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="match_parent">
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="200dp"
                 android:layout_centerInParent="true"
                 android:gravity="center"
                 android:orientation="horizontal">
@@ -217,10 +219,10 @@
                 <com.shawnlin.numberpicker.NumberPicker
                     android:id="@+id/quantityPicker"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_marginEnd="10dp"
                     app:np_dividerColor="@color/transparant"
-                    app:np_itemSpacing="4dp"
+                    app:np_itemSpacing="8dp"
                     app:np_selectedTextColor="@color/white"
                     app:np_selectedTextSize="20sp"
                     app:np_textColor="@color/white"
@@ -231,10 +233,10 @@
                 <com.shawnlin.numberpicker.NumberPicker
                     android:id="@+id/dotPicker"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_marginStart="10dp"
                     app:np_dividerColor="@color/transparant"
-                    app:np_itemSpacing="4dp"
+                    app:np_itemSpacing="8dp"
                     app:np_selectedTextColor="@color/white"
                     app:np_selectedTextSize="20sp"
                     app:np_textColor="@color/white"
@@ -263,7 +265,7 @@
                     android:lines="1"
                     android:padding="2dp"
                     android:textColor="@color/white"
-                    android:textCursorDrawable="@color/white"
+                    android:textCursorDrawable="@null"
                     android:textSize="20sp" />
 
                 <EditText
@@ -316,6 +318,24 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/llPickers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/rlAddLayout"
+        android:layout_centerInParent="true"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/tvMaxVolume"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/max_volume_25_26_oz"
+            android:textColor="@color/white" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_marginTop="10dp"
+        android:id="@+id/rlAddLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"

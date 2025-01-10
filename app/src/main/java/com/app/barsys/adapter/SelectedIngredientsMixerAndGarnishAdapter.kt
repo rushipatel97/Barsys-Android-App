@@ -62,9 +62,15 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         position: Int
     ) {
         val item = itemList[position]
-        //holder.title.text = item.title
-        var qty = item.qty.toInt().toString()
-        holder.qtyTv.text = qty
+        val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
+        if (isMlSelect) {
+            val qty = item.qty.toInt().toString()
+            holder.qtyTv.text = qty
+        } else {
+            val qty = item.qty.toString()
+            holder.qtyTv.text = qty
+        }
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360 && (selectedType == 0 || selectedType == 1)) {
             holder.dropDownLayout.visibility = View.VISIBLE
@@ -96,8 +102,6 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             holder.qtyTextTv.visibility = View.GONE
         }
 
-        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
-
         holder.cancelImg.setOnClickListener {
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
         }
@@ -109,9 +113,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 } else {
                     if (isMlSelect) {
                         if (selectedQty >= 5) {
-                            selectedQty -= 5
+                            selectedQty -= 1
                         } else {
-                            selectedQty = 0.0
+                            selectedQty = 1.0
                         }
                     } else {
                         /*if (selectedQty >= 0.5) {
@@ -120,9 +124,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                             selectedQty = 0.0
                         }*/
                         if (selectedQty >= 0.5) {
-                            selectedQty -= 0.25
+                            selectedQty -= 1.0
                         } else {
-                            selectedQty = 0.0
+                            selectedQty = 1.0
                         }
                     }
                 }
@@ -146,9 +150,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         selectedQty += 1
                     } else {
                         if (isMlSelect && selectedQty < 750) {
-                            selectedQty += 5.0
+                            selectedQty += 1.0
                         } else if (!isMlSelect && selectedQty < 25.36) {
-                            selectedQty += 0.25
+                            selectedQty += 1.0
                         }
                         if (isMlSelect && selectedQty > 750) {
                             selectedQty = 750.0
@@ -169,9 +173,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         selectedQty += 1
                     } else {
                         if (isMlSelect && selectedQty < 1500) {
-                            selectedQty += 5.0
+                            selectedQty += 1.0
                         } else if (!isMlSelect && selectedQty < 50.72) {
-                            selectedQty += 0.25
+                            selectedQty += 1.0
                         }
                         if (isMlSelect && selectedQty > 1500) {
                             selectedQty = 1500.0

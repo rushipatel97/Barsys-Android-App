@@ -39,6 +39,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
+import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
@@ -171,7 +172,7 @@ import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
-    ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack {
+    ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack, RecipeAdapter.CraftCallBack {
     private lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView

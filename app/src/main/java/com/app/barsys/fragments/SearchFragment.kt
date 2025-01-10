@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.adapter.AddLiquorMixerAdapter
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.RecipeAdapter
@@ -186,7 +187,11 @@ class SearchFragment : Fragment() {
                 recipes = Config.getRecipes(requireActivity(), recipes) as ArrayList<RecipeModel>
                 filterRecipes.addAll(recipes)
 
-                readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
+                readyAdapter = RecipeAdapter(
+                    filterRecipes,
+                    requireActivity(),
+                    requireActivity() as HomeActivity
+                )
                 recyclerView.layoutManager = LinearLayoutManager(requireActivity())
                 recyclerView.adapter = readyAdapter
                 recyclerView.onFlingListener = null
@@ -333,7 +338,11 @@ class SearchFragment : Fragment() {
                         ?.getAllSearchWithIngredient("%$searchTerm%", 0) as ArrayList<RecipeModel>
                 }
                 filterRecipes.addAll(recipes)
-                readyAdapter = RecipeAdapter(filterRecipes, requireActivity())
+                readyAdapter = RecipeAdapter(
+                    filterRecipes,
+                    requireActivity(),
+                    requireActivity() as HomeActivity
+                )
                 recyclerView.layoutManager = LinearLayoutManager(requireActivity())
                 recyclerView.adapter = readyAdapter
                 recyclerView.onFlingListener = null

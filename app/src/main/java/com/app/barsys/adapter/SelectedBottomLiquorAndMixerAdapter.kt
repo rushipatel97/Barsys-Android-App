@@ -61,9 +61,9 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (selectedQty > 0) {
                 if (isMlSelect) {
                     if (selectedQty >= 5) {
-                        selectedQty -= 5
+                        selectedQty -= 1
                     } else {
-                        selectedQty = 0.0
+                        selectedQty = 1.0
                     }
                 } else {
                     /*if (selectedQty >= 0.5) {
@@ -72,9 +72,9 @@ class SelectedBottomLiquorAndMixerAdapter(
                         selectedQty = 0.0
                     }*/
                     if (selectedQty >= 0.5) {
-                        selectedQty -= 0.25
+                        selectedQty -= 1
                     } else {
-                        selectedQty = 0.0
+                        selectedQty = 1.0
                     }
                 }
                 var postFix = "Ml"
@@ -98,9 +98,9 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
                 BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 if (isMlSelect && selectedQty < 750) {
-                    selectedQty += 5.0
+                    selectedQty += 1.0
                 } else if (!isMlSelect && selectedQty < 25.36) {
-                    selectedQty += 0.25
+                    selectedQty += 1.0
                 }
 
                 if (isMlSelect && selectedQty > 750) {
@@ -110,9 +110,9 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
             } else {
                 if (isMlSelect && selectedQty < 1500) {
-                    selectedQty += 5.0
+                    selectedQty += 1.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
-                    selectedQty += 0.25
+                    selectedQty += 1.0
                 }
 
                 if (isMlSelect && selectedQty > 1500) {
