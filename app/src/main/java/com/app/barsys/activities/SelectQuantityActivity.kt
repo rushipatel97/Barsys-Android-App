@@ -51,6 +51,7 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var quantityPicker: NumberPicker
     private lateinit var dotPicker: NumberPicker
     private lateinit var swipeLayout: LinearLayout
+    private lateinit var selectQtyLayout: LinearLayout
     private lateinit var llPickers: LinearLayout
     private lateinit var tvMaxVolume: TextView
     private var isMlSelect = true
@@ -89,6 +90,7 @@ class SelectQuantityActivity : BaseActivity() {
         etQuantitySelector = findViewById(R.id.etQuantitySelector)
         moreIv = findViewById(R.id.moreIv)
         numberPicker = findViewById(R.id.numberPicker)
+        selectQtyLayout = findViewById(R.id.selectQtyLayout)
         quantityPicker = findViewById(R.id.quantityPicker)
         dotPicker = findViewById(R.id.dotPicker)
         swipeLayout = findViewById(R.id.swipeLayout)
@@ -161,6 +163,7 @@ class SelectQuantityActivity : BaseActivity() {
         if (isGarnishSelect != -1) {
             rlPickerLayout.visibility = View.GONE
             numberPicker.visibility = View.VISIBLE
+            selectQtyLayout.visibility = View.VISIBLE
             swipeLayout.visibility = View.GONE
             numberPicker.wrapSelectorWheel = true
             numberPicker.isScrollerEnabled = true
@@ -170,6 +173,7 @@ class SelectQuantityActivity : BaseActivity() {
         } else {
             rlPickerLayout.visibility = View.VISIBLE
             numberPicker.visibility = View.GONE
+            selectQtyLayout.visibility = View.GONE
             swipeLayout.visibility = View.VISIBLE
             if (isMlSelect) {
                 setMlUi()
@@ -209,6 +213,103 @@ class SelectQuantityActivity : BaseActivity() {
                 dialogInterface.dismiss()
             }
             builder.show()
+        }
+
+        addQtyIv.setOnClickListener {
+            var qty = 0.0
+            if (isGarnishSelect != -1) {
+                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                    qty = enterQtyEdt.text.toString().toDouble()
+                }
+                qty++
+            } else {
+                if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                    qty = enterQtyEdt.text.toString().toDouble()
+                }
+                if (isFromStation) {
+                    if (isMlSelect && qty < 950) {
+                        qty += 50.0
+                    } else if (!isMlSelect && qty < 34) {
+                        qty += 1.0
+                    }
+                } else {
+                    if (isMlSelect && qty < 950) {
+                        qty += 5.0
+                    } else if (!isMlSelect && qty < 34) {
+                        qty += 0.5
+                    }
+                }
+
+            }
+            /* if (qty >= 100) {
+                 enterQtyEdt.setText(qty.toInt().toString())
+             } else {
+                 enterQtyEdt.setText(qty.toString())
+             }*/
+
+            if (isMlSelect) {
+                enterQtyEdt.setText(qty.toInt().toString())
+            } else {
+                enterQtyEdt.setText(qty.toString())
+            }
+
+            enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+
+        }
+        removeQtyIv.setOnClickListener {
+            if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
+                var qty = enterQtyEdt.text.toString().toDouble()
+                if (qty > 0) {
+                    if (isGarnishSelect != -1) {
+                        qty--
+                    } else {
+                        if (isFromStation) {
+                            if (isMlSelect) {
+                                if (qty >= 50.0) {
+                                    qty -= 50.0
+                                } else {
+                                    qty = 0.0
+                                }
+                            } else {
+                                if (qty >= 1.0) {
+                                    qty -= 1.0
+                                } else {
+                                    qty = 0.0
+                                }
+
+                            }
+                        } else {
+                            if (isMlSelect) {
+                                if (qty >= 5) {
+                                    qty -= 5
+                                } else {
+                                    qty = 0.0
+                                }
+                            } else {
+                                if (qty >= 0.5) {
+                                    qty -= 0.5
+                                } else {
+                                    qty = 0.0
+                                }
+
+                            }
+                        }
+
+                    }
+                    /* if (qty >= 100) {
+                         enterQtyEdt.setText(qty.toInt().toString())
+                     } else {
+                         enterQtyEdt.setText(qty.toString())
+                     }*/
+                    if (isMlSelect) {
+                        enterQtyEdt.setText(qty.toInt().toString())
+                    } else {
+                        enterQtyEdt.setText(qty.toString())
+                    }
+
+                    enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+                }
+            }
         }
 
         /*addTv.setOnClickListener {
