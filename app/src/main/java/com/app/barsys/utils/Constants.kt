@@ -523,6 +523,14 @@ object Constants {
         return round(ounces)
     }
 
+    fun ozConverter(mlValue: Double): Double {
+        return (mlValue / 29.5735)
+    }
+
+    fun mlConverter(ozValue: Double): Double {
+        return (ozValue * 29.5735)
+    }
+
     fun getCountryFromTimezone(context: Context): String? {
         val timezoneId = TimeZone.getDefault().id
         /*val country = TimeZone.getAvailableIDs()

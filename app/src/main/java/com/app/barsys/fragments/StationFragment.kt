@@ -38,6 +38,7 @@ import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
 import com.app.barsys.utils.Constants.userId
 import com.example.circularprogressbar.CircularProgressBar
+import kotlin.math.round
 
 class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
@@ -505,9 +506,10 @@ class StationFragment : Fragment() {
     ) {
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            qtyTextView.text = Constants.getOZToML(itemModel.quentity.toString()) + "oz"
+            val formattedQuantity = String.format("%.2f", Constants.ozConverter(itemModel.quentity))
+            qtyTextView.text = "$formattedQuantity oz"
         } else {
-            qtyTextView.text = itemModel.quentity.toInt().toString() + "ml"
+            qtyTextView.text = round(itemModel.quentity).toString() + "ml"
         }
 
         var itemName = ""

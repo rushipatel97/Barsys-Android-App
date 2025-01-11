@@ -21,6 +21,7 @@ import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MedyoRecipeActivity
 import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.activities.RecipeActivity
@@ -88,6 +89,8 @@ class BluetoothService : Service() {
                 (activity as CrowdFavoritesListActivity).openDialog2(HashMap())
             } else if (activity is MixologistActivity) {
                 (activity as MixologistActivity).openDialog2(HashMap())
+            } else if (activity is MedyoRecipeActivity) {
+
             }
 
             if (bleManager != null) {

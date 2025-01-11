@@ -14,6 +14,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import kotlin.math.round
 
 class SelectedLiquorAndMixerAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
@@ -52,9 +53,10 @@ class SelectedLiquorAndMixerAdapter(
         holder.title.text = item.title
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            holder.qtyTv.text = Constants.getOZToML(item.qty.toString())
+            /*holder.qtyTv.text = Constants.getOZToML(item.qty.toString())*/
+            holder.qtyTv.text = String.format("%.2f", Constants.ozConverter(item.qty))
         } else {
-            holder.qtyTv.text = item.qty.toInt().toString()
+            holder.qtyTv.text = round(item.qty).toInt().toString()
         }
 
         holder.cancelImg.setOnClickListener {
@@ -91,7 +93,8 @@ class SelectedLiquorAndMixerAdapter(
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
-                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 if (isMlSelect && selectedQty < 750) {
                     selectedQty += 1.0
                 } else if (!isMlSelect && selectedQty < 25.36) {

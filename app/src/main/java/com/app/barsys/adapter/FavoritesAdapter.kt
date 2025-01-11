@@ -26,6 +26,8 @@ class FavoritesAdapter(
     private val deleteCount: DeleteCount,
 ) :
     RecyclerView.Adapter<FavoritesAdapter.FavoritesViewHolder>() {
+
+
     inner class FavoritesViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val crowdFavIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
         val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
@@ -98,6 +100,10 @@ class FavoritesAdapter(
                 intent,
                 Constants.MoreOptionRequestCode
             )
+        }
+
+        holder.tryNowTv.setOnClickListener {
+
         }
     }
 

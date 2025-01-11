@@ -17,6 +17,7 @@ import com.app.barsys.database.UserFavoritesModel
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
