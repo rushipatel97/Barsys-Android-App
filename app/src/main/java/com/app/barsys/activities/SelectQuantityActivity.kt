@@ -444,12 +444,21 @@ class SelectQuantityActivity : BaseActivity() {
                     var quantity = 0.0
 
                     if (!isMlSelect) {
-                        val mainValue = etQuantitySelector.text.toString()
-                        val decimalValue = etDottedSelector.text.toString()
-                        val finalValue = "$mainValue.$decimalValue"
-                        quantity = Constants.mlConverter(finalValue.toDouble())
+                        if (mlValueOfConversion != 0.0) {
+                            quantity = mlValueOfConversion
+                        } else {
+                            val mainValue = etQuantitySelector.text.toString()
+                            val decimalValue = etDottedSelector.text.toString()
+                            val finalValue = "$mainValue.$decimalValue"
+                            Log.d("TAG", "onCreate: $finalValue")
+                            quantity = Constants.mlConverter(finalValue.toDouble())
+                        }
                     } else {
-                        quantity = etQuantitySelector.text.toString().trim().toDouble()
+                        if (mlValueOfConversion != 0.0) {
+                            quantity = mlValueOfConversion
+                        } else {
+                            quantity = etQuantitySelector.text.toString().trim().toDouble()
+                        }
                     }
 
                     item.qty = quantity
