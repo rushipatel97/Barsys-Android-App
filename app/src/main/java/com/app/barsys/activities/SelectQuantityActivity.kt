@@ -367,7 +367,13 @@ class SelectQuantityActivity : BaseActivity() {
                         }
                     } else {
                         if (etQuantitySelector.text.toString().trim().isEmpty() ||
-                            etDottedSelector.text.toString().trim().isEmpty() ||
+                            etDottedSelector.text.toString().trim().isEmpty()
+                        ) {
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
+                            return@setOnClickListener
+                        }
+
+                        if (etQuantitySelector.text.toString().trim().toInt() == 0 &&
                             etDottedSelector.text.toString().trim().toInt() == 0
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
@@ -1059,8 +1065,8 @@ class SelectQuantityActivity : BaseActivity() {
                         errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
                         return false
                     }
+                    setDotPickerValues()
                 }
-                setDotPickerValues()
             }
         }
         hideKeyboard(this)
