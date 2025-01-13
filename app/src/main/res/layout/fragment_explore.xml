@@ -80,7 +80,6 @@
                             android:textSize="13dp" />
                     </LinearLayout>
 
-
                     <LinearLayout
                         android:id="@+id/dots_indicator_layout"
                         android:layout_width="wrap_content"
@@ -177,7 +176,6 @@
         </RelativeLayout>
     </ScrollView>
 
-
     <RelativeLayout
         android:id="@+id/headerLayout"
         android:layout_width="match_parent"
@@ -224,7 +222,6 @@
             android:layout_toStartOf="@+id/sound_img"
             android:contentDescription="@string/app_name"
             android:src="@drawable/user_create"
-            android:tint="@color/white"
             app:tint="@color/white" />
 
         <ImageView
@@ -236,7 +233,6 @@
             android:layout_marginEnd="15dp"
             android:contentDescription="@string/app_name"
             android:src="@drawable/ic_volume_up"
-            android:tint="@color/white"
             android:visibility="gone"
             app:tint="@color/white" />
     </RelativeLayout>

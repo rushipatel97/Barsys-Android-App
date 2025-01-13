@@ -20,8 +20,13 @@ import com.makeramen.roundedimageview.RoundedImageView
 class RecipeAdapter(
     private val exploreRecipeDetailsList: List<RecipeModel>,
     private val mContext: Context,
+    private val craftClick: CraftCallBack
 ) :
     RecyclerView.Adapter<RecipeAdapter.ExploreRecipeDetailsViewHolder>() {
+
+    interface CraftCallBack {
+        fun onCraftClick(recipeId: Int)
+    }
 
     inner class ExploreRecipeDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val exploreRecipeDetailsIv: RoundedImageView =
@@ -29,6 +34,7 @@ class RecipeAdapter(
         val titleTv: TextView = itemView.findViewById(R.id.titleTv)
         val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
         val heartTv: ImageView = itemView.findViewById(R.id.heartTv)
+        val arrowTv: TextView = itemView.findViewById(R.id.arrowTv)
     }
 
     override fun onCreateViewHolder(
@@ -80,6 +86,10 @@ class RecipeAdapter(
             } else {
                 holder.heartTv.setImageResource(R.drawable.heart_create_red)
             }
+        }
+
+        holder.arrowTv.setOnClickListener {
+            craftClick.onCraftClick(allMixList.id)
         }
     }
 

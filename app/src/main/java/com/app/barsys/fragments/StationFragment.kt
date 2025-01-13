@@ -38,6 +38,7 @@ import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
 import com.app.barsys.utils.Constants.userId
 import com.example.circularprogressbar.CircularProgressBar
+import kotlin.math.round
 
 class StationFragment : Fragment() {
     private lateinit var likeImg: ImageView
@@ -286,7 +287,7 @@ class StationFragment : Fragment() {
                 liquorAndMixerItemModel =
                     LiquorAndMixerItemModel(
                         itemName,
-                        stationModel1.quentity.toDouble(),
+                        stationModel1.quentity,
                         ingredientId
                     )
             } else {
@@ -302,7 +303,7 @@ class StationFragment : Fragment() {
                 liquorAndMixerItemModel =
                     LiquorAndMixerItemModel(
                         itemName,
-                        stationModel1.quentity.toDouble(),
+                        stationModel1.quentity,
                         ingredientId
                     )
             }
@@ -352,7 +353,7 @@ class StationFragment : Fragment() {
                     val stationModel = StationModel()
                     stationModel.station_name = isSelectedPositionTemp.toString()
 
-                    var deviceName360 = Config.getPrefString(Constants.deviceName360)
+                    val deviceName360 = Config.getPrefString(Constants.deviceName360)
                     if (!deviceName360.isNullOrEmpty()) {
                         stationModel.device_name = deviceName360
                     }
@@ -363,8 +364,8 @@ class StationFragment : Fragment() {
 
                     //stationModel.fkUserId = getPrefInt(userId)
                     stationModel.ingredient = item.id
-                    stationModel.quentity = item.qty.toInt()
-                    var getCategoryId =
+                    stationModel.quentity = item.qty
+                    val getCategoryId =
                         AppDatabase.getDatabase(requireContext())!!.buParentIngredientDao()!!
                             .getCategoryId(item.id)
                     if (getCategoryId == 2) {
@@ -504,10 +505,12 @@ class StationFragment : Fragment() {
         nameTextView: TextView
     ) {
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        Log.d("TAG", "setQtyNameOfStation: ${itemModel.quentity}")
         if (!isMlSelect) {
-            qtyTextView.text = Constants.getOZToML(itemModel.quentity.toString()) + "oz"
+            val formattedQuantity = String.format("%.2f", Constants.ozConverter(itemModel.quentity))
+            qtyTextView.text = "$formattedQuantity oz"
         } else {
-            qtyTextView.text = itemModel.quentity.toString() + "ml"
+            qtyTextView.text = round(itemModel.quentity).toInt().toString() + "ml"
         }
 
         var itemName = ""

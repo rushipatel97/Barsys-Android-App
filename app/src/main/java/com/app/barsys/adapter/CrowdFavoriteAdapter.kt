@@ -24,9 +24,14 @@ import com.makeramen.roundedimageview.RoundedImageView
 class CrowdFavoriteAdapter(
     private val crowdFavoriteList: List<RecipeModel>,
     private val mContext: Context,
-    private val isFromHomeActivity: Boolean
+    private val isFromHomeActivity: Boolean,
+    private val craftCallBack: CraftCallBack
 ) :
     RecyclerView.Adapter<CrowdFavoriteAdapter.CrowdFavoriteViewHolder>() {
+
+    interface CraftCallBack {
+        fun onCraftClick(recipeId: Int)
+    }
 
     inner class CrowdFavoriteViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val crowdFavIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
@@ -34,6 +39,7 @@ class CrowdFavoriteAdapter(
         val crowdFavTitleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
         val ingredientsTv: TextView = itemView.findViewById(R.id.ingredientsTv)
         val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
+        val tvCraft: TextView = itemView.findViewById(R.id.tvCraft)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CrowdFavoriteViewHolder {
@@ -101,6 +107,10 @@ class CrowdFavoriteAdapter(
                 )
             }
 
+        }
+
+        holder.tvCraft.setOnClickListener {
+            craftCallBack.onCraftClick(crowdFavorite.id)
         }
     }
 

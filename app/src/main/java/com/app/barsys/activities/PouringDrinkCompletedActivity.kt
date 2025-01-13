@@ -81,7 +81,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
             parsedData.forEach { (stationName, quantity) ->
 
                 AppDatabase.getDatabase(this)?.stationDao()!!.update(
-                    stationName.toString(), quantity.toInt()
+                    stationName.toString(), quantity
                 )
                 Log.e("checkStationData", "Station Name: " + stationName)
                 Log.e("checkStationData", "Quantities: " + quantity)

@@ -18,6 +18,7 @@ import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import kotlin.math.round
 
 class SelectedIngredientsMixerAndGarnishAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
@@ -55,17 +56,22 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_selected_ingredient_mixer_garnish, parent, false)
         return SelectedIngredientsMixerAndGarnishViewHolder(view)
-
     }
 
     override fun onBindViewHolder(
         holder: SelectedIngredientsMixerAndGarnishAdapter.SelectedIngredientsMixerAndGarnishViewHolder,
         position: Int
     ) {
-        val item = itemList.get(position)
-        //holder.title.text = item.title
-        var qty = item.qty.toString()
-        holder.qtyTv.text = qty
+        val item = itemList[position]
+        val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
+        if (isMlSelect) {
+            val qty = round(item.qty).toInt().toString()
+            holder.qtyTv.text = qty
+        } else {
+            val qty = String.format("%.2f", item.qty)
+            holder.qtyTv.text = qty
+        }
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360 && (selectedType == 0 || selectedType == 1)) {
             holder.dropDownLayout.visibility = View.VISIBLE
@@ -97,8 +103,6 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             holder.qtyTextTv.visibility = View.GONE
         }
 
-        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
-
         holder.cancelImg.setOnClickListener {
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
         }
@@ -110,9 +114,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 } else {
                     if (isMlSelect) {
                         if (selectedQty >= 5) {
-                            selectedQty -= 5
+                            selectedQty -= 1
                         } else {
-                            selectedQty = 0.0
+                            selectedQty = 1.0
                         }
                     } else {
                         /*if (selectedQty >= 0.5) {
@@ -121,15 +125,19 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                             selectedQty = 0.0
                         }*/
                         if (selectedQty >= 0.5) {
-                            selectedQty -= 0.25
+                            selectedQty -= 1.0
                         } else {
-                            selectedQty = 0.0
+                            selectedQty = 1.0
                         }
                     }
                 }
 
                 // selectedQty -= 0.5
-                holder.qtyTv.text = "%.2f".format(selectedQty)
+                if (isMlSelect) {
+                    holder.qtyTv.text = "${selectedQty.toInt()}"
+                } else {
+                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                }
                 updateQuantity.setQuantity(position, selectedQty, selectedType, false)
             }
         }
@@ -143,9 +151,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         selectedQty += 1
                     } else {
                         if (isMlSelect && selectedQty < 750) {
-                            selectedQty += 5.0
+                            selectedQty += 1.0
                         } else if (!isMlSelect && selectedQty < 25.36) {
-                            selectedQty += 0.25
+                            selectedQty += 1.0
                         }
                         if (isMlSelect && selectedQty > 750) {
                             selectedQty = 750.0
@@ -153,7 +161,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                             selectedQty = 25.36
                         }
                     }
-                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                    if (isMlSelect) {
+                        holder.qtyTv.text = "${selectedQty.toInt()}"
+                    } else {
+                        holder.qtyTv.text = "%.2f".format(selectedQty)
+                    }
                     updateQuantity.setQuantity(position, selectedQty, selectedType, false)
                 }
             } else {
@@ -162,9 +174,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         selectedQty += 1
                     } else {
                         if (isMlSelect && selectedQty < 1500) {
-                            selectedQty += 5.0
+                            selectedQty += 1.0
                         } else if (!isMlSelect && selectedQty < 50.72) {
-                            selectedQty += 0.25
+                            selectedQty += 1.0
                         }
                         if (isMlSelect && selectedQty > 1500) {
                             selectedQty = 1500.0
@@ -173,7 +185,11 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         }
                     }
 
-                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                    if (isMlSelect) {
+                        holder.qtyTv.text = "${selectedQty.toInt()}"
+                    } else {
+                        holder.qtyTv.text = "%.2f".format(selectedQty)
+                    }
                     updateQuantity.setQuantity(position, selectedQty, selectedType, false)
                 }
             }

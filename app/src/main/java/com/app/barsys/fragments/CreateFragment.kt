@@ -427,15 +427,16 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
         } else {
             if (isLiquorSelect) {
-                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (!isMlSelect) {
                     liquorItemList[position].qty = Constants.getMLFromOz(qty)
                 } else {
-                    liquorItemList[position].qty = String.format("%.2f", qty).toDouble()
+                    /*liquorItemList[position].qty = String.format("%.2f", qty).toDouble()*/
+                    liquorItemList[position].qty = qty.toInt().toDouble()
                 }
 
             } else {
-                var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                 if (!isMlSelect) {
                     mixerItemList[position].qty = Constants.getMLFromOz(qty)
                 } else {

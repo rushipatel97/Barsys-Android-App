@@ -36,7 +36,7 @@ import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.gson.JsonElement
 
-class BlogDetailsActivity : BaseActivity(), ResponseInterface {
+class BlogDetailsActivity : BaseActivity(), ResponseInterface, RecipeAdapter.CraftCallBack {
     var blogPostId: Int = 0
     var fkUserId: Int = 0
     private lateinit var backImg: ImageView
@@ -204,7 +204,7 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
             if (blogsModel!!.recipeModel.isNotEmpty()) {
                 val recipeModel = Config.getRecipes(this, blogsModel!!.recipeModel)
 
-                val stationReadyHomeAdapter = RecipeAdapter(recipeModel, this)
+                val stationReadyHomeAdapter = RecipeAdapter(recipeModel, this, this)
                 recipesRecyclerView!!.layoutManager = LinearLayoutManager(this)
                 recipesRecyclerView!!.adapter = stationReadyHomeAdapter
 
@@ -400,6 +400,10 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface {
         if (player != null) {
             player!!.stop()
         }
+
+    }
+
+    override fun onCraftClick(recipeId: Int) {
 
     }
 }

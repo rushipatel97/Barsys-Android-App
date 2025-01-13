@@ -14,6 +14,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import kotlin.math.round
 
 class SelectedLiquorAndMixerAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
@@ -48,13 +49,14 @@ class SelectedLiquorAndMixerAdapter(
         holder: SelectedLiquorAndMixerAdapter.SelectedLiquorAndMixerViewHolder,
         position: Int
     ) {
-        val item = itemList.get(position)
+        val item = itemList[position]
         holder.title.text = item.title
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            holder.qtyTv.text = Constants.getOZToML(item.qty.toString())
+            /*holder.qtyTv.text = Constants.getOZToML(item.qty.toString())*/
+            holder.qtyTv.text = String.format("%.2f", Constants.ozConverter(item.qty))
         } else {
-            holder.qtyTv.text = item.qty.toString()
+            holder.qtyTv.text = round(item.qty).toInt().toString()
         }
 
         holder.cancelImg.setOnClickListener {
@@ -67,31 +69,36 @@ class SelectedLiquorAndMixerAdapter(
             if (selectedQty > 0) {
                 if (isMlSelect) {
                     if (selectedQty >= 5) {
-                        selectedQty -= 5
+                        selectedQty -= 1
                     } else {
-                        selectedQty = 0.0
+                        selectedQty = 1.0
                     }
                 } else {
                     if (selectedQty >= 0.5) {
 //                        selectedQty -= 0.5
-                        selectedQty -= 0.25
+                        selectedQty -= 1
                     } else {
-                        selectedQty = 0.0
+                        selectedQty = 1.0
                     }
                 }
 
-                holder.qtyTv.text = "%.2f".format(selectedQty)
+                if (isMlSelect) {
+                    holder.qtyTv.text = selectedQty.toInt().toString()
+                } else {
+                    holder.qtyTv.text = "%.2f".format(selectedQty)
+                }
                 updateQuantity.setQuantity(position, selectedQty, false)
             }
         }
         holder.plusSignLayout.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
-                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 if (isMlSelect && selectedQty < 750) {
-                    selectedQty += 5.0
+                    selectedQty += 1.0
                 } else if (!isMlSelect && selectedQty < 25.36) {
-                    selectedQty += 0.25
+                    selectedQty += 1
                 }
 
                 if (isMlSelect && selectedQty > 750) {
@@ -101,9 +108,9 @@ class SelectedLiquorAndMixerAdapter(
                 }
             } else {
                 if (isMlSelect && selectedQty < 1500) {
-                    selectedQty += 5.0
+                    selectedQty += 1.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
-                    selectedQty += 0.25
+                    selectedQty += 1
                 }
 
                 if (isMlSelect && selectedQty > 1500) {
@@ -113,7 +120,11 @@ class SelectedLiquorAndMixerAdapter(
                 }
             }
 
-            holder.qtyTv.text = "%.2f".format(selectedQty)
+            if (isMlSelect) {
+                holder.qtyTv.text = selectedQty.toInt().toString()
+            } else {
+                holder.qtyTv.text = "%.2f".format(selectedQty)
+            }
             updateQuantity.setQuantity(position, selectedQty, false)
 
         }

@@ -24,8 +24,15 @@ class FavoritesAdapter(
     private val crowdFavoriteList: ArrayList<RecipeModel>,
     private val mContext: Context,
     private val deleteCount: DeleteCount,
+    private val onCraftCall: CraftCallback
 ) :
     RecyclerView.Adapter<FavoritesAdapter.FavoritesViewHolder>() {
+
+
+    interface  CraftCallback {
+        fun onCraftCall(recipeId: Int)
+    }
+
     inner class FavoritesViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val crowdFavIv: RoundedImageView = itemView.findViewById(R.id.crowdFavIv)
         val likeIv: ImageView = itemView.findViewById(R.id.likeIv)
@@ -98,6 +105,10 @@ class FavoritesAdapter(
                 intent,
                 Constants.MoreOptionRequestCode
             )
+        }
+
+        holder.tryNowTv.setOnClickListener {
+            onCraftCall.onCraftCall(crowdFavorite.id)
         }
     }
 

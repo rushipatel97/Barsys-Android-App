@@ -23,7 +23,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 
-class MixListDetailsActivity : BaseActivity() {
+class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBack {
 
     private lateinit var backImg: ImageView
     private lateinit var editIv: ImageView
@@ -87,7 +87,7 @@ class MixListDetailsActivity : BaseActivity() {
             }
         }
 
-        val readyAdapter = MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this)
+        val readyAdapter = MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this, this)
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         mixListDetailsRv.layoutManager = layoutManager
         mixListDetailsRv.adapter = readyAdapter
@@ -248,5 +248,9 @@ class MixListDetailsActivity : BaseActivity() {
                 finish()
             }
         }
+    }
+
+    override fun onCraftClick(recipeId: Int) {
+        TODO("Not yet implemented")
     }
 }

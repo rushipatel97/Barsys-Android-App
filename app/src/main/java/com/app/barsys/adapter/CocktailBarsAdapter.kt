@@ -22,9 +22,15 @@ import com.makeramen.roundedimageview.RoundedImageView
 
 class CocktailBarsAdapter(
     private val cocktailBarsList: List<RecipeModel>,
-    private val mContext: Context
+    private val mContext: Context,
+    private val craftCallBack: CraftCallBack
 ) :
     RecyclerView.Adapter<CocktailBarsAdapter.ReadyToPourViewHolder>() {
+
+    interface CraftCallBack {
+        fun onCraftClick(recipeId: Int)
+    }
+
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val exploreRecipeDetailsIv: RoundedImageView =
             itemView.findViewById(R.id.exploreRecipeDetailsIv)
@@ -75,6 +81,10 @@ class CocktailBarsAdapter(
                 intent,
                 Constants.MoreOptionRequestCode
             )
+        }
+
+        holder.arrowTv.setOnClickListener {
+            craftCallBack.onCraftClick(cocktailBars.id)
         }
     }
 

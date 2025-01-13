@@ -781,7 +781,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (stationModel.quentity > quantity.toInt()) {
                     stationModel.quentity = stationModel.quentity - quantity.toInt()
                     if (stationModel.quentity < 0) {
-                        stationModel.quentity = 0
+                        stationModel.quentity = 0.0
                     }
                 }
 

@@ -1,6 +1,7 @@
 package com.app.barsys.activities
 
 import android.os.Bundle
+import android.util.Log
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -8,6 +9,7 @@ import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.StationModel
 import com.app.barsys.utils.Constants
+import com.google.gson.Gson
 import com.google.gson.JsonElement
 
 class StationActivity : BaseActivity(), ResponseInterface {
@@ -49,7 +51,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
             (activity as HomeActivity).upDateCreateScreenForStation()
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
-
+            Log.d("TAG", "success: ${Gson().toJson(stationModel)}")
             if (stationModel!!.isNotEmpty()) {
                 val convertedList = stationModel.map { station ->
                     Constants.convertIfAlphabetical(station)

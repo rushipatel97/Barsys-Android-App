@@ -68,6 +68,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import okhttp3.MultipartBody
 import java.text.DecimalFormat
+import kotlin.math.round
 
 class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     SelectedIngredientsMixerAndGarnishAdapter.UpdateQuantity,
@@ -822,9 +823,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private fun setIngredientsData(isFromDialogSelection: Boolean = false) {
         var totalQty: Double = 0.0
         if (!isMlSelect && !isFromDialogSelection) {
-            totalQty =
+            /*totalQty =
                 liquorItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
-            liquorItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }
+            liquorItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }*/
+            totalQty =
+                liquorItemList.sumOf { Constants.ozConverter(it.qty) }
+            liquorItemList.map { it.qty = Constants.ozConverter(it.qty) }
         } else {
             totalQty = liquorItemList.sumOf { it.qty }
         }
@@ -832,8 +836,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
         var formattedQty = decimalFormat.format(totalQty)
 
-        ingredientsItemTextTv.text =
-            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
+        if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
+            ingredientsItemTextTv.text = round(formattedQty.toDouble()).toString()  + " ml"
+        } else {
+            ingredientsItemTextTv.text = formattedQty + " oz"
+        }
+
 
         var readyAdapter: SelectedIngredientsMixerAndGarnishAdapter? = null
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
@@ -849,7 +857,6 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         } else {
             readyAdapter =
                 SelectedIngredientsMixerAndGarnishAdapter(liquorItemList, this, ingredient, this)
-
         }
 
         ingredientsItemCountTv.text = "(" + liquorItemList.size + ")"
@@ -868,8 +875,10 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private fun setMixerData(isFromDialogSelection: Boolean = false) {
         var totalQty = 0.0
         if (!isMlSelect && !isFromDialogSelection) {
-            totalQty = mixerItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
-            mixerItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }
+            /*totalQty = mixerItemList.sumOf { Constants.getOZToML(it.qty.toString()).toDouble() }
+            mixerItemList.map { it.qty = Constants.getOZToML(it.qty.toString()).toDouble() }*/
+            totalQty = mixerItemList.sumOf { Constants.ozConverter(it.qty) }
+            mixerItemList.map { it.qty = Constants.ozConverter(it.qty) }
         } else {
             totalQty = mixerItemList.sumOf { it.qty }
         }
@@ -877,8 +886,16 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
         var formattedQty = decimalFormat.format(totalQty)
 
-        mixerItemTextTv.text =
-            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")
+        /*mixerItemTextTv.text =
+            formattedQty.toString() + (if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) " ml" else " oz")*/
+
+        if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
+            mixerItemTextTv.text = round(formattedQty.toDouble()).toString()  + " ml"
+        } else {
+            mixerItemTextTv.text = formattedQty + " oz"
+        }
+
+
         var readyAdapter: SelectedIngredientsMixerAndGarnishAdapter? = null
         val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
 

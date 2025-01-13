@@ -6,13 +6,18 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
@@ -22,8 +27,14 @@ import com.makeramen.roundedimageview.RoundedImageView
 class MixListDetailsAdapter(
     private val mixListDetailsList: List<RecipeModel>,
     private val mContext: Context,
+    private val craftCall: CraftCallBack
 ) :
     RecyclerView.Adapter<MixListDetailsAdapter.MixListDetailsViewHolder>() {
+
+    interface CraftCallBack {
+        fun onCraftClick(recipeId: Int)
+    }
+
 
     inner class MixListDetailsViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixlistDetailsIv: RoundedImageView = itemView.findViewById(R.id.mixlistDetailsIv)
@@ -31,6 +42,7 @@ class MixListDetailsAdapter(
         val subTitleTv: TextView = itemView.findViewById(R.id.subTitleTv)
         val heartIv: ImageView = itemView.findViewById(R.id.heartIv)
         val tvCraft: TextView = itemView.findViewById(R.id.tvCraft)
+        val rlCocktailItemLayout: RelativeLayout = itemView.findViewById(R.id.rlCocktailItemLayout)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MixListDetailsViewHolder {
@@ -85,7 +97,7 @@ class MixListDetailsAdapter(
             Config.setLikeDislike(allMixList.likedByYou, holder.heartIv)
         }
 
-        holder.itemView.setOnClickListener {
+        holder.rlCocktailItemLayout.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
             if (allMixList.isCustom == 1) {
@@ -95,6 +107,9 @@ class MixListDetailsAdapter(
                 intent,
                 Constants.MoreOptionRequestCode
             )
+        }
+        holder.tvCraft.setOnClickListener {
+            craftCall.onCraftClick(allMixList.id)
         }
     }
 
