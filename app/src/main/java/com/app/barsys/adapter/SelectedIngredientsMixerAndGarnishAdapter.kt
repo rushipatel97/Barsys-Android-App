@@ -18,6 +18,7 @@ import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import kotlin.math.round
 
 class SelectedIngredientsMixerAndGarnishAdapter(
     private val itemList: ArrayList<LiquorAndMixerItemModel>,
@@ -65,10 +66,10 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
         if (isMlSelect) {
-            val qty = item.qty.toInt().toString()
+            val qty = round(item.qty).toInt().toString()
             holder.qtyTv.text = qty
         } else {
-            val qty = item.qty.toString()
+            val qty = String.format("%.2f", item.qty)
             holder.qtyTv.text = qty
         }
 

@@ -14,8 +14,9 @@ import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.AddLiquorAndMixerActivity.Companion.isLiquorSelect
 import com.app.barsys.activities.SelectQuantityActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.google.gson.Gson
+import com.app.barsys.utils.Constants
 
 class AddLiquorMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>?,
@@ -64,6 +65,9 @@ class AddLiquorMixerAdapter(
                 val intent = Intent(mContext, SelectQuantityActivity::class.java)
                 intent.putExtra("item", item)
                 intent.putExtra("isGarnishSelect", isGarnishSelect)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                 intent.putExtra("isFromStation", true)
+                }
                 (mContext as Activity).startActivityForResult(intent, 111)
             } else if (isIceSelect != -1 || isGarnishSelect == 1) {
                 val intent = Intent()

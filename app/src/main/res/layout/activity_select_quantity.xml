@@ -58,8 +58,8 @@
 
         <ImageView
             android:id="@+id/barsys360Iv"
-            android:layout_width="200dp"
-            android:layout_height="196dp"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
             android:src="@drawable/barsys_360_device_img" />
 
         <TextView
@@ -70,7 +70,7 @@
             android:fontFamily="@font/sf_pro_display_semibold"
             android:text="BARSYS 360"
             android:textColor="@color/white"
-            android:textSize="20sp" />
+            android:textSize="18sp" />
     </LinearLayout>
 
     <TextView
@@ -87,14 +87,14 @@
         android:lineSpacingExtra="-1sp"
         android:text="Mixer Option A"
         android:textColor="@color/text_color_dark_grey3"
-        android:textSize="24dp" />
+        android:textSize="20sp" />
 
     <RelativeLayout
         android:id="@+id/optionLayout2"
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:layout_below="@id/itemNameTv"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="5dp"
         android:background="@drawable/select_qty_rect_bg">
 
         <TextView

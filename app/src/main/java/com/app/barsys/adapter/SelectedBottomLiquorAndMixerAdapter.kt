@@ -14,6 +14,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import kotlin.math.round
 
 class SelectedBottomLiquorAndMixerAdapter(
     private val itemList: List<LiquorAndMixerItemModel>,
@@ -51,9 +52,9 @@ class SelectedBottomLiquorAndMixerAdapter(
         holder.title.text = item.title
         val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            holder.qtyTv.text = Constants.getOZToML(item.qty.toString()) + " Oz"
+            holder.qtyTv.text = String.format("%.2f",Constants.ozConverter(item.qty)) + " Oz"
         } else {
-            holder.qtyTv.text = item.qty.toInt().toString() + " Ml"
+            holder.qtyTv.text = round(item.qty).toInt().toString() + " Ml"
         }
         holder.minusSignTv.setOnClickListener {
             var qtyList = holder.qtyTv.text.toString().split(" ")

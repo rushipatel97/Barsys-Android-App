@@ -156,10 +156,10 @@
 
     <!--SelectQuantity Screen-->
     <string name="str_please_enter_quantity">Please enter quantity</string>
-    <string name="str_please_enter_quantity_1500_or_below">Please enter quantity 1500 or below</string>
-    <string name="str_please_enter_quantity_50_72_or_below">Please enter quantity 50.72 or below</string>
-    <string name="str_please_enter_quantity_750_or_below">Each container can hold up to 750 ML (25.36 OZ).</string>
-    <string name="str_please_enter_quantity_25_36_or_below">Each container can hold up to 750 ML (25.36 OZ).</string>
+    <string name="str_please_enter_quantity_1500_or_below">The total volume for ingredients cannot exceed 1500 ML. We\'ve adjusted the quantities to fit within this limit.</string>
+    <string name="str_please_enter_quantity_50_72_or_below">The total volume for ingredients cannot exceed 50.72 Oz. We\'ve adjusted the quantities to fit within this limit.</string>
+    <string name="str_please_enter_quantity_750_or_below">The total volume for ingredients cannot exceed 750  ML. We\'ve adjusted the quantities to fit within this limit.</string>
+    <string name="str_please_enter_quantity_25_36_or_below">The total volume for ingredients cannot exceed 25.36 Oz. We\'ve adjusted the quantities to fit within this limit.</string>
 
     <!--StationSelection Screen-->
     <string name="str_no_station_selected_please_select_a_station_first">No station selected. Please select a station first.</string>

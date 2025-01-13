@@ -505,11 +505,12 @@ class StationFragment : Fragment() {
         nameTextView: TextView
     ) {
         var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        Log.d("TAG", "setQtyNameOfStation: ${itemModel.quentity}")
         if (!isMlSelect) {
             val formattedQuantity = String.format("%.2f", Constants.ozConverter(itemModel.quentity))
             qtyTextView.text = "$formattedQuantity oz"
         } else {
-            qtyTextView.text = round(itemModel.quentity).toString() + "ml"
+            qtyTextView.text = round(itemModel.quentity).toInt().toString() + "ml"
         }
 
         var itemName = ""
