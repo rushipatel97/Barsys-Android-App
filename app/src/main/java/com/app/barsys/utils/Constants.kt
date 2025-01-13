@@ -57,6 +57,7 @@ object Constants {
 
     //intent tags
     const val isFromLogin = "isFromLogin"
+    const val isFromMixologists = "isFromMixologists"
     const val isFromUserMigrationLogin = "isFromUserMigrationLogin"
     const val contentType = "contentType"
     const val contentId = "contentId"

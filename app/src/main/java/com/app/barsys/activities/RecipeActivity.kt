@@ -118,6 +118,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var zipDialog: Dialog
     private lateinit var btnBuyWithInstacart: TextView
     private var servings: Float = 10F
+    private var isFromMixologist: Boolean = false
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -132,6 +133,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         ConnectionReceiver.bindListener(this)
         recipeId = intent.getIntExtra("recipeId", 0)
         isCustom = intent.getBooleanExtra("isCustom", false)
+        isFromMixologist = intent.getBooleanExtra(Constants.isFromMixologists, false)
 
         Log.d("TAG", "onCreate: $recipeId")
 
@@ -318,6 +320,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
+
+        if (isFromMixologist) {
+            addMixListImg.visibility = View.GONE
+        } else {
+            addMixListImg.visibility = View.VISIBLE
+        }
 
         val userPN = getPrefString(phoneNumber)
         val userCC = userPN!!.substring(0, userPN.length - 10)
