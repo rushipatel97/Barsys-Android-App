@@ -16,7 +16,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
-import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -39,9 +38,7 @@ import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
-import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.services.BluetoothService
@@ -206,7 +203,7 @@ class CraftFragment : Fragment() {
                         placeHolderLayout.visibility = View.GONE
                         readyToPourRv.visibility = View.VISIBLE
                         val stationReadyAdapter =
-                            ReadyToPourAdapter(filteredRecipeModels, requireActivity())
+                            ReadyToPourAdapter(filteredRecipeModels, requireActivity(),requireActivity() as HomeActivity)
                         readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
                         readyToPourRv.setAdapter(stationReadyAdapter)
 
@@ -258,7 +255,7 @@ class CraftFragment : Fragment() {
             if (recipeModels.isNotEmpty()) {
                 placeHolderLayout.visibility = View.GONE
                 readyToPourRv.visibility = View.VISIBLE
-                val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
+                val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity(),requireActivity() as HomeActivity)
                 readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
                 readyToPourRv.setAdapter(stationReadyAdapter)
 
@@ -941,7 +938,7 @@ class CraftFragment : Fragment() {
             searchLayout.visibility = View.VISIBLE
             placeHolderLayout.visibility = View.GONE
             readyToPourRv.visibility = View.VISIBLE
-            val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity())
+            val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity(),requireActivity() as HomeActivity)
             readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
             readyToPourRv.setAdapter(stationReadyAdapter)
 

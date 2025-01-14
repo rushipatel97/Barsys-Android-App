@@ -317,7 +317,8 @@ class CrowdFavoritesListActivity : BaseActivity(), ProgressListener,
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-                intent.putExtra("recipeId", recipeModel.id)
+               // intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
 

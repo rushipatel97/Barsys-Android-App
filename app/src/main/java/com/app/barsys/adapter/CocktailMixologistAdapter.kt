@@ -59,7 +59,7 @@ class CocktailMixologistAdapter(
 
         holder.infoTv.text = Html.fromHtml(cocktailsMixologist.recipesIngredients)
         setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
-
+        holder.likeIv.visibility=View.GONE
         holder.likeIv.setOnClickListener {
             if (cocktailsMixologist.likedByYou == 1) {
                 cocktailsMixologist.likedByYou = 0

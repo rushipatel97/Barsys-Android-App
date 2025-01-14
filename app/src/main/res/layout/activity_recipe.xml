@@ -80,6 +80,7 @@
                                 android:layout_height="24dp"
                                 android:layout_marginStart="15dp"
                                 android:adjustViewBounds="true"
+
                                 android:src="@drawable/heart_header_icon" />
 
                             <ImageView

@@ -39,6 +39,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
+import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
@@ -172,7 +173,7 @@ import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
-    ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack, RecipeAdapter.CraftCallBack {
+    ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack, RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack {
     private lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -2656,7 +2657,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-                intent.putExtra("recipeId", recipeModel.id)
+               // intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
 

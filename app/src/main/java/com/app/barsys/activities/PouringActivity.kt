@@ -47,6 +47,7 @@ import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import kotlin.math.round
 
 class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, ConnectionListener {
 
@@ -78,6 +79,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var isFromMakeAgain: Boolean = false
     private var isFromBarsys360: Boolean = false
     private var isFromParentChildCheck: Boolean = false
+    private var isMlSelect: Boolean = false
     private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,6 +90,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         ConnectionReceiver.bindListener(this)
 
         isFromMakeAgain = intent.getBooleanExtra("isFromMakeAgain", false)
+        isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         //activity = this
         if (isFromMakeAgain) {
             Handler().postDelayed(Runnable {
@@ -294,7 +297,14 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             progressAnimator.start()
             Handler(Looper.getMainLooper()).post {
                 ingredientNameTextView.text = runningIngredient
-                qtyTv.text = "$quantity ml"
+                if (isMlSelect) {
+                    val mlqty = round(quantity.toDouble()).toInt()
+                    qtyTv.text = "$mlqty ML"
+                }else{
+                 //  val ozqty = Constants.ozConverter(quantity.toDouble())
+                    val ozqty = Constants.getOZToML(quantity)
+                    qtyTv.text = "$ozqty OZ"
+                }
             }
         }
     }
@@ -322,7 +332,13 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 runOnUiThread {
                     if (names.size > pos) {
                         ingredientNameTextView.text = names[pos]
-                        qtyTv.text = quantity[pos] + " ml"
+                        if (isMlSelect) {
+                            val mlqty = round(quantity[pos].toDouble()).toInt()
+                            qtyTv.text = mlqty.toString() + " ML"
+                        }else {
+                            val ozqty = Constants.getOZToML(quantity[pos])
+                            qtyTv.text = ozqty + " OZ"
+                        }
                     }
                 }
             }
@@ -332,7 +348,13 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             runOnUiThread {
                 if (names.size > pos) {
                     ingredientNameTextView.text = names[pos]
-                    qtyTv.text = quantity[pos] + " ml"
+                    if (isMlSelect) {
+                        val mlqty = round(quantity[pos].toDouble()).toInt()
+                        qtyTv.text = mlqty.toString() + " ML"
+                    }else {
+                        val ozqty = Constants.getOZToML(quantity[pos])
+                        qtyTv.text = ozqty.toString() + " OZ"
+                    }
                 }
             }
         } else if (message.startsWith("231,")) {

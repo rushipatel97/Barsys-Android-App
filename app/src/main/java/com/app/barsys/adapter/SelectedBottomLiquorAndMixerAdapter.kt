@@ -62,9 +62,9 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (selectedQty > 0) {
                 if (isMlSelect) {
                     if (selectedQty >= 5) {
-                        selectedQty -= 1
+                        selectedQty -= 5.0
                     } else {
-                        selectedQty = 1.0
+                        selectedQty = 0.0
                     }
                 } else {
                     /*if (selectedQty >= 0.5) {
@@ -72,10 +72,10 @@ class SelectedBottomLiquorAndMixerAdapter(
                     } else {
                         selectedQty = 0.0
                     }*/
-                    if (selectedQty >= 0.5) {
-                        selectedQty -= 1
+                    if (selectedQty >= 0.25) {
+                        selectedQty -= 0.25
                     } else {
-                        selectedQty = 1.0
+                        selectedQty = 0.0
                     }
                 }
                 var postFix = "Ml"
@@ -85,8 +85,14 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
 
                 if (isMlSelect) {
+//                    if (selectedQty<=6.0){
+//                        selectedQty = 6.0
+//                    }
                     holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
                 } else {
+//                    if (selectedQty<=0.20){
+//                        selectedQty = 0.20
+//                    }
                     holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
                 }
                 updateQuantity.setQuantity(position, selectedQty)
@@ -99,9 +105,9 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
                 BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 if (isMlSelect && selectedQty < 750) {
-                    selectedQty += 1.0
+                    selectedQty += 5.0
                 } else if (!isMlSelect && selectedQty < 25.36) {
-                    selectedQty += 1.0
+                    selectedQty += 0.25
                 }
 
                 if (isMlSelect && selectedQty > 750) {
@@ -111,9 +117,9 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
             } else {
                 if (isMlSelect && selectedQty < 1500) {
-                    selectedQty += 1.0
+                    selectedQty += 5.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
-                    selectedQty += 1.0
+                    selectedQty += 0.25
                 }
 
                 if (isMlSelect && selectedQty > 1500) {
