@@ -1700,6 +1700,7 @@ open class BaseActivity : AppCompatActivity() {
 
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)
+                        Log.e("TAG", "onResponse: here is my response" )
                     } else {
                         val responseBody = response.errorBody()
                         try {
