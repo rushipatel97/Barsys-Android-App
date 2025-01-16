@@ -88,7 +88,7 @@
     <string name="str_additional_ingredient_already_in_list">Additional Ingredient already in list</string>
 
     <!-- below String in Create Screen,Recipe screen-->
-    <string name="str_ingredients_quantity_not_much_available_into_station">Ingredients Quantity not much available into station</string>
+    <string name="str_ingredients_quantity_not_much_available_into_station">Ingredient Quantity Low</string>
     <string name="str_enter_quantity_5ml_or_above">Enter quantity 5 ml or above</string>
     <string name="str_enter_quantity_0_2_oz_or_above">Enter Quantity 0.2 oz or above</string>
     <string name="str_please_select_item">Please Select Item</string>

@@ -173,7 +173,8 @@ import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
-    ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack, RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack {
+    ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
+    RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack {
     private lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -2477,12 +2478,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 mixerallIds = java.util.ArrayList()
                 parentChildMap.clear()
 
-                recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-                recipeModel.curatedIngredientsGarnishModels =
-                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                        ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                val recipeModelTemp =
+                    AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                if (recipeModelTemp != null) {
+                    recipeModel = recipeModelTemp
+                    recipeModel.curatedIngredientsGarnishModels =
+                        (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                            ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
 
-                recipeModel = Config.getRecipe(this, recipeModel)
+                    recipeModel = Config.getRecipe(this, recipeModel)
+                } else {
+                    setCustomRecipeData(recipeId)
+                }
+
 
                 if (stationModelList.isNotEmpty()) {
                     val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
@@ -2568,7 +2576,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                             }
                                         }
                                     }
-                                    Log.d("TAG", "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable")
+                                    Log.d(
+                                        "TAG",
+                                        "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable"
+                                    )
                                     if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                         val gson = Gson()
                                         val parentChildMapJson = gson.toJson(parentChildMap)
@@ -2657,7 +2668,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-               // intent.putExtra("recipeId", recipeModel.id)
+                // intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
@@ -2666,6 +2677,76 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             //showToast(resources.getString(R.string.str_device_not_connected))
             openDeviceConnectPopup()
         }
+    }
+
+    private fun setCustomRecipeData(recipeId: Int) {
+        val userRecipeModel =
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+
+        recipeModel = RecipeModel()
+        recipeModel.name = userRecipeModel.name
+        recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+        recipeModel.isCustom = 1
+        recipeModel.id = userRecipeModel.id
+        recipeModel.image = userRecipeModel.image
+        recipeModel.description = userRecipeModel.description
+        recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+        recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+        recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+        recipeModel.authorName = userRecipeModel.authorName
+        recipeModel.likedByYou = userRecipeModel.likedByYou
+
+        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+
+        val userCuratedMixersBaseModels =
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedMixersBaseModels!!) {
+            val curatedMixer = CuratedMixersBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+            curatedMixer.name = mixer.name
+            curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer
+            mixers.add(curatedMixer)
+        }
+        recipeModel.curatedMixersBaseModels = mixers
+
+        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+
+        val userCuratedIngredientsBaseModel =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+
+        for (mixer in userCuratedIngredientsBaseModel!!) {
+            val curatedMixer = CuratedIngredientsBaseModel()
+            curatedMixer.id = mixer.id
+            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+            curatedMixer.name = mixer.name
+            curatedMixer.fkIngredientBase = mixer.fkIngredientBase
+            bases.add(curatedMixer)
+        }
+        recipeModel.curatedIngredientsBaseModels = bases
+
+        val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+
+        val userCuratedIngredientsGarnishModels =
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                ?.getAllById(recipeId)
+
+        for (mixer in userCuratedIngredientsGarnishModels!!) {
+            if (mixer.requiredExtra == 1) {
+                val curatedMixer = CuratedIngredientsGarnishModel()
+                curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                    ?.getNameById(mixer.fkIngredientGarnish)
+                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                curatedMixer.requiredExtra = mixer.requiredExtra
+                garnishes.add(curatedMixer)
+            }
+
+        }
+        recipeModel.curatedIngredientsGarnishModels = garnishes
     }
 
     private fun openDeviceConnectPopup() {
@@ -2815,8 +2896,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                mixerallIds.clear()
-                mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                //mixerallIds.clear()
+                //mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                mixerallIds = getParentChildMixListData(mixerallIds, stationModelList)
                 if (mixerallIds.isNotEmpty()) {
                     Log.d("TAG", "setLogic: mixer_all_ids_not_empty")
                     val mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()
@@ -2850,43 +2932,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     ): MutableList<Int> {
         val parentChainMixer: List<MixersTable> =
             Constants.getParentMixerChain(this, mixerallIds)
-        /* val childChainMixer: List<MixersTable> =
-             Constants.getChildChainMixer(this, mixerallIds)*/
         var mixerallIdsToAdd: MutableList<Int> = java.util.ArrayList()
 
         if (parentChainMixer.isNotEmpty()) {
-            /* for (id in mixerallIds) {
-                 var ingredient =
-                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
-                 outer@ while (true) {
-                     if (ingredient != null) {
-                         if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
-                                 "flavored",
-                                 true
-                             ) && !ingredient.name.contains(
-                                 "infused", true
-                             )
-                         ) {
-                             for (stationItem in stationModelList) {
-                                 if (id == stationItem.ingredient || ingredient.parent_ingredient_id == stationItem.ingredient) {
-                                     parentChildMap[id] = stationItem.ingredient
-
-                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                         mixerallIds.add(stationItem.ingredient)
-                                     }
-                                     break@outer
-                                     Log.e("justCheck", "getParentChildMixListData: ")
-                                 }
-                             }
-                             ingredient =
-                                 AppDatabase.getDatabase(this)?.mixersDao()
-                                     ?.getIngredientsById(ingredient.parent_ingredient_id)
-                         } else {
-                             break@outer
-                         }
-                     }
-                 }
-             }*/
             val iterator = mixerallIds.iterator()
             while (iterator.hasNext()) {
                 val id = iterator.next()
@@ -2909,77 +2957,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                 break@outer
                             }
                         }
-                        /*ingredient = AppDatabase.getDatabase(this)?.mixersDao()
-                            ?.getIngredientsById(ingredient.parent_ingredient_id)*/
                     }
                 }
-                //}
             }
 
             mixerallIds.addAll(mixerallIdsToAdd)
 
         }
-
-        /* if (childChainMixer.isNotEmpty()) {
-             for (id in mixerallIds) {
-                 val children =
-                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
-                 if (children != null) {
-                     outer@ for (child in children) {
-                         if (!child.name.contains("flavored", true) && !child.name.contains(
-                                 "infused",
-                                 true
-                             )
-                         ) {
-                             for (stationItem in stationModelList) {
-                                 if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
-                                     parentChildMap[id] = stationItem.ingredient
-                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                         mixerallIds.add(stationItem.ingredient)
-                                     }
-                                     break@outer
-                                 }
-                             }
-                         } else {
-                             break@outer
-                         }
-                     }
-                 }
-             }
-         }*/
-        /* if (childChainMixer.isNotEmpty()) {
-             val iterator = mixerallIds.iterator()
-             val mixerallIdsToAdd2 = mutableListOf<Int>() // Collect items to add later
-
-             while (iterator.hasNext()) {
-                 val id = iterator.next()
-                 val children =
-                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
-                 if (children != null) {
-                     outer@ for (child in children) {
-                         if (!child.name.contains("flavored", true) && !child.name.contains(
-                                 "infused",
-                                 true
-                             )
-                         ) {
-                             for (stationItem in stationModelList) {
-                                 if ((id == stationItem.ingredient && stationItem.type.equals("1")) || child.id == stationItem.ingredient) {
-                                     parentChildMap[id] = stationItem.ingredient
-                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                         mixerallIdsToAdd2.add(stationItem.ingredient) // Collect the item to add later
-                                     }
-                                     break@outer
-                                 }
-                             }
-                         } else {
-                             break@outer
-                         }
-                     }
-                 }
-             }
-
-             mixerallIds.addAll(mixerallIdsToAdd2)
-         }*/
 
         return mixerallIds
     }
