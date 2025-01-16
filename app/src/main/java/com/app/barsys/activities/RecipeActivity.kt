@@ -88,7 +88,6 @@ import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, ResponseInterface {
-
     private lateinit var backImg: ImageView
     private lateinit var bluetoothImg: ImageView
     private lateinit var addMixListImg: ImageView
@@ -118,7 +117,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var zipDialog: Dialog
     private lateinit var btnBuyWithInstacart: TextView
     private var servings: Float = 10F
-
+    private var isFromMixologist: Boolean = false
     interface LogicCallback {
         fun onLogicCompleted()
     }
@@ -130,10 +129,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         activity = this
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
-        recipeId = intent.getIntExtra("recipeId", 0)
-        isCustom = intent.getBooleanExtra("isCustom", false)
 
-        Log.d("TAG", "onCreate: $recipeId")
+        recipeId = intent.getIntExtra("recipeId", 0)
+
+        isCustom = intent.getBooleanExtra("isCustom", false)
+        isFromMixologist = intent.getBooleanExtra(Constants.isFromMixologists, false)
+
 
         if (isCustom) {
             setCustomRecipeData()
@@ -318,6 +319,16 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
+
+        if (isFromMixologist) {
+            addMixListImg.visibility = View.GONE
+            likeImg.visibility = View.GONE
+        } else {
+            addMixListImg.visibility = View.VISIBLE
+            likeImg.visibility = View.VISIBLE
+        }
+
+
 
         val userPN = getPrefString(phoneNumber)
         val userCC = userPN!!.substring(0, userPN.length - 10)
@@ -634,7 +645,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }
         }
         updateButtonBackgrounds(0, buttons)
-
         Glide.with(this).load(recipeModel.image)
             .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageViewPager)
         titleTv.text = recipeModel.name

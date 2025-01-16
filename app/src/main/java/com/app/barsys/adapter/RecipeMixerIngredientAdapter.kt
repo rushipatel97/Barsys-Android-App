@@ -57,7 +57,8 @@ class RecipeMixerIngredientAdapter(private val context: Context,
         qty = if (qtyMeasurementText == "oz") {
             Constants.mGetOZToML(ingredient.baseQuantValue.toString())
         } else {
-            Constants.mGetMLFromRoundUp(ingredient.baseQuantValue)
+            Constants.getMLFromRoundUp(ingredient.baseQuantValue).toInt().toString()
+           // Constants.mGetMLFromRoundUp(ingredient.baseQuantValue).toDouble().toInt().toString()
         }
         holder.ingredientValueTv.text = String.format(qty + " " + qtyMeasurementText.toUpperCase(Locale.getDefault()))
 //        Log.d("TAG", "Recipe Name: ${ingredient.recipeName}")

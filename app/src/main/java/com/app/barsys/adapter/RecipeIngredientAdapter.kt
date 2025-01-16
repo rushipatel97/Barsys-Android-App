@@ -53,7 +53,7 @@ class RecipeIngredientAdapter(
         if (qtyMeasurementText.equals("oz")) {
             qty = Constants.getOZToML(blogPost.baseQuantValue.toString())
         } else {
-            qty = Constants.getMLFromRoundUp(blogPost.baseQuantValue).toString()
+            qty = Constants.getMLFromRoundUp(blogPost.baseQuantValue).toInt().toString()
         }
         holder.ingredientValueTv.text = qty + " $qtyMeasurementText"
     }

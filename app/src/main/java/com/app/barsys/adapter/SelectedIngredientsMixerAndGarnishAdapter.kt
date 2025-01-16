@@ -106,17 +106,18 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         holder.cancelImg.setOnClickListener {
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
         }
+
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
                 if (selectedType == 3) {
-                    selectedQty -= 1
+                    selectedQty -= 5.0
                 } else {
                     if (isMlSelect) {
                         if (selectedQty >= 5) {
-                            selectedQty -= 1
+                            selectedQty -= 5.0
                         } else {
-                            selectedQty = 1.0
+                            selectedQty = 0.0
                         }
                     } else {
                         /*if (selectedQty >= 0.5) {
@@ -124,10 +125,10 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         } else {
                             selectedQty = 0.0
                         }*/
-                        if (selectedQty >= 0.5) {
-                            selectedQty -= 1.0
+                        if (selectedQty >= 0.25) {
+                            selectedQty -= 0.25
                         } else {
-                            selectedQty = 1.0
+                            selectedQty = 0.0
                         }
                     }
                 }
@@ -145,15 +146,16 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (BluetoothService.mBindedService != null
                 && BluetoothService.mBindedService!!.btConnect
-                && whichDeviceSelect == Constants.IS_BARSYS_360) {
+                && whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 if (selectedQty < 750) {
                     if (selectedType == 3) {
-                        selectedQty += 1
+                        selectedQty += 5
                     } else {
                         if (isMlSelect && selectedQty < 750) {
-                            selectedQty += 1.0
+                            selectedQty += 5.0
                         } else if (!isMlSelect && selectedQty < 25.36) {
-                            selectedQty += 1.0
+                            selectedQty += 0.25
                         }
                         if (isMlSelect && selectedQty > 750) {
                             selectedQty = 750.0
@@ -171,12 +173,12 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             } else {
                 if (selectedQty < 1500) {
                     if (selectedType == 3) {
-                        selectedQty += 1
+                        selectedQty += 5
                     } else {
                         if (isMlSelect && selectedQty < 1500) {
-                            selectedQty += 1.0
+                            selectedQty += 5.0
                         } else if (!isMlSelect && selectedQty < 50.72) {
-                            selectedQty += 1.0
+                            selectedQty += 0.25
                         }
                         if (isMlSelect && selectedQty > 1500) {
                             selectedQty = 1500.0
@@ -194,9 +196,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 }
             }
         }
-
     }
-
     override fun getItemCount(): Int {
         return itemList.size
     }

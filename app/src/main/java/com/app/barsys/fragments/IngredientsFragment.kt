@@ -21,10 +21,12 @@ import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.google.gson.Gson
 import java.util.Collections
 
 class IngredientsFragment(
-    private val playListId: Int, private val recipeModels: ArrayList<RecipeModel>
+    private val playListId: Int,
+    private val recipeModels: ArrayList<RecipeModel>
 ) : Fragment(), View.OnClickListener {
     private val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
     private val additionalIngredientList by lazy { ArrayList<CuratedIngredientsGarnishModel>() }
@@ -82,7 +84,6 @@ class IngredientsFragment(
                     (AppDatabase.getDatabase(requireContext())?.curatedIngredientsGarnishDao()
                         ?.getAllGarnish(item.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
             }
-
         }
 
         for (recipe in recipeModels) {
@@ -107,8 +108,8 @@ class IngredientsFragment(
                 curatedBaseModel.recipeName.add(recipe.name)
                 recipe.curatedIngredientsBaseModels.add(curatedBaseModel)
             }
-
             for (ingredient in recipe.curatedIngredientsBaseModels) {
+               // Log.e("TAG", "init: ingredientList= "+Gson().toJson(ingredientList) )
                 var isAlreadyInList = false
                 for (ing in ingredientList) {
                     if (ing.name == ingredient.name) {

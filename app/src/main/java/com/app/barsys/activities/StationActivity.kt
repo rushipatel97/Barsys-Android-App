@@ -36,6 +36,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
+
         if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
@@ -52,6 +53,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
             Log.d("TAG", "success: ${Gson().toJson(stationModel)}")
+            Log.e("TAG", "success: Get the station data: ${Gson().toJson(stationModel)}")
             if (stationModel!!.isNotEmpty()) {
                 val convertedList = stationModel.map { station ->
                     Constants.convertIfAlphabetical(station)
