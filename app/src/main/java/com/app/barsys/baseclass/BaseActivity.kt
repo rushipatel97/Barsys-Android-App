@@ -176,6 +176,7 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.UAirship
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -1838,6 +1839,7 @@ open class BaseActivity : AppCompatActivity() {
         AppPreferences.instance.editor!!.clear().apply()
         Config.setPrefBoolean(introScreens, true)
         AppDatabase.getDatabase(this)!!.clearAllTables()
+        UAirship.shared().contact.reset()
         val intent = Intent(this, LoginActivity::class.java)
         intent.putExtra("isFromLogin", true)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

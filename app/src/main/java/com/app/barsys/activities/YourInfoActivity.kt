@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.provider.MediaStore
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.widget.EditText
@@ -33,6 +34,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
+import com.urbanairship.UAirship
 import okhttp3.MultipartBody
 
 class YourInfoActivity : BaseActivity(), ResponseInterface {
@@ -279,6 +281,18 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
             Config.setPrefString(Constants.userEmail, emailET.text.toString())
             Config.setPrefString(Constants.userName, nameET.text.toString())
             showToast(resources.getString(R.string.str_update_successfully))
+
+            val airshipNamedUserId = UAirship.shared().contact.namedUserId
+            if (!airshipNamedUserId.isNullOrEmpty()) {
+                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
+                UAirship.shared().contact.editAttributes()
+                    .setAttribute("username", nameET.text.toString())
+                    .setAttribute("mobile_phone", phoneNumber!!)
+                    .setAttribute("email", emailET.text.toString())
+                    .apply()
+            }
+            Log.e("checkNamedUser", "airshipNamedUserId: " + airshipNamedUserId)
+
         } else if (tag.equals("deleteUser", ignoreCase = true)) {
             BarsysApplication.whichDeviceSelect = -1
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
