@@ -3,6 +3,7 @@ package com.app.barsys.fragments
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -107,6 +108,7 @@ class SearchFragment : Fragment() {
                     (requireActivity() as BaseActivity).addSearchEvent(p0.toString().trim())
                 }
                 resetData()
+                Log.e("TAG", "onTextChanged: "+which )
                 searchFilter(which, p0.toString(), 0)
             }
 
@@ -149,7 +151,7 @@ class SearchFragment : Fragment() {
 
                     offset += 50
 
-                    searchFilter(1, searchEditText.text.toString().trim(), offset)
+                    searchFilter(which, searchEditText.text.toString().trim(), offset)
 
                 }
             }
@@ -164,7 +166,7 @@ class SearchFragment : Fragment() {
     }
 
 
-    private fun setViews(which: Int) {
+    private fun setViews(whichActionType: Int) {
         view1.visibility = View.INVISIBLE
         view2.visibility = View.INVISIBLE
         view3.visibility = View.INVISIBLE
@@ -172,7 +174,7 @@ class SearchFragment : Fragment() {
         textView1.setTextColor(resources.getColor(R.color.white))
         textView2.setTextColor(resources.getColor(R.color.white))
         textView3.setTextColor(resources.getColor(R.color.white))
-        this.which = which
+        which = whichActionType
 
         when (which) {
             1 -> {
@@ -275,6 +277,7 @@ class SearchFragment : Fragment() {
     }
 
     fun searchFilter(which: Int, searchTerm: String, offset: Int) {
+        Log.e("TAG", "searchFilter: which="+which )
         if (which == 1) {
             if (searchTerm.isEmpty()) {
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
@@ -286,6 +289,7 @@ class SearchFragment : Fragment() {
 
             filterRecipes.addAll(recipes)
             if (filterRecipes.isEmpty()) {
+                Log.e("TAG", "called2" )
                 noDataFoundTv.visibility = View.VISIBLE
             } else {
                 noDataFoundTv.visibility = View.GONE
@@ -300,11 +304,13 @@ class SearchFragment : Fragment() {
                     filterPlayListCategoryModels.add(lm)
                 }
             }
+            Log.e("TAG", "called 3="+filterPlayListCategoryModels.size)
             if (filterPlayListCategoryModels.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE
             } else {
                 noDataFoundTv.visibility = View.GONE
             }
+            Log.e("TAG", "searchFilter: "+filterPlayListCategoryModels.size )
             if (this::mixlistAdapter.isInitialized) {
                 mixlistAdapter.notifyDataSetChanged()
             }

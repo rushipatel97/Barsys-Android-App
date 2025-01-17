@@ -18,7 +18,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
@@ -336,6 +335,8 @@ class SelectQuantityActivity : BaseActivity() {
                         showToast(resources.getString(R.string.str_please_enter_quantity))
                         return@setOnClickListener
                     }
+                }else if (checkMinimumMLValidation(enterQtyEdt.text.toString().trim())){
+                    return@setOnClickListener
                 }
                 item.qty = enterQtyEdt.text.toString().trim().toDouble()
                 item.garnishQuantMetric = (numberPicker.value - 1).toString()
@@ -364,6 +365,8 @@ class SelectQuantityActivity : BaseActivity() {
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
                             return@setOnClickListener
+                        }else if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())){
+                            return@setOnClickListener
                         }
                     } else {
                         if (etQuantitySelector.text.toString().trim().isEmpty() ||
@@ -377,6 +380,8 @@ class SelectQuantityActivity : BaseActivity() {
                             etDottedSelector.text.toString().trim().toInt() == 0
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
+                            return@setOnClickListener
+                        }else if (checkMinimumMLValidation(etQuantitySelector.text.toString()+"."+etDottedSelector.text.toString())){
                             return@setOnClickListener
                         }
 
@@ -424,8 +429,11 @@ class SelectQuantityActivity : BaseActivity() {
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
                             return@setOnClickListener
+                        } else if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())){
+                            return@setOnClickListener
                         }
                     } else {
+                        Log.e("TAG", "onCreate: without connection"+etQuantitySelector.text.toString().trim() )
                         if (etQuantitySelector.text.toString().trim().isEmpty() ||
                             etDottedSelector.text.toString().trim().isEmpty()
                         ) {
@@ -437,6 +445,8 @@ class SelectQuantityActivity : BaseActivity() {
                             etDottedSelector.text.toString().trim().toInt() == 0
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
+                            return@setOnClickListener
+                        } else if (checkMinimumMLValidation(etQuantitySelector.text.toString()+"."+etDottedSelector.text.toString())){
                             return@setOnClickListener
                         }
                     }
@@ -804,6 +814,7 @@ class SelectQuantityActivity : BaseActivity() {
             dotPicker.value = 0
         }
 
+
         if (!etQuantitySelector.text.isNullOrEmpty()) {
             quantityPicker.value = etQuantitySelector.text.toString().toInt()
         }
@@ -817,7 +828,9 @@ class SelectQuantityActivity : BaseActivity() {
         ) {
             if (isMlSelect) {
                 Log.d("TAG", "3: I am here!!!")
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
+                    return false
+                }else if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
                         .trim()).toInt() > 750
                 ) {
                     quantityPicker.value = 750
@@ -830,78 +843,90 @@ class SelectQuantityActivity : BaseActivity() {
                 }
                 quantityPicker.value = etQuantitySelector.text.toString().toInt()
             } else {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
-                        .trim()).toInt() > 25 || (etDottedSelector.text.toString()
-                        .trim()).toInt() > 36
-                ) {
-                    if (etQuantitySelector.text.isNotEmpty() &&
-                        etQuantitySelector.text.toString().trim().toInt() > 25) {
-                        quantityPicker.value = 25
-                        etQuantitySelector.setText("25")
-                        dotPicker.minValue = 0
-                        dotPicker.maxValue = 36
-                        dotPicker.displayedValues = thirtySixValues
-                        dotPicker.value = 36
-                        etDottedSelector.setText("36")
-                        quantityPicker.value = etQuantitySelector.text.toString().toInt()
-                        mlValueOfConversion = 0.0
-                        ozValueOfConversion = 0.0
-                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
-                        return false
-                    }
-
-                    if (etDottedSelector.text.isNotEmpty() &&
-                        etQuantitySelector.text.toString().trim().toInt() == 25 &&
-                        etDottedSelector.text.toString().trim().toInt() > 36) {
-                        dotPicker.minValue = 0
-                        dotPicker.maxValue = 36
-                        dotPicker.displayedValues = thirtySixValues
-                        dotPicker.value = 36
-                        etDottedSelector.setText("36")
-                        quantityPicker.value = etQuantitySelector.text.toString().toInt()
-                        mlValueOfConversion = 0.0
-                        ozValueOfConversion = 0.0
-                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
-                        return false
-                    }
-                }
-                if (quantityPicker.value == 25) {
-                    dotPicker.minValue = 0
-                    dotPicker.maxValue = 36
-                    dotPicker.displayedValues = thirtySixValues
-                    dotPicker.value = 36
-                    if (etDottedSelector.text.isNotEmpty()) {
-                        dotPicker.value = etDottedSelector.text.toString().toInt()
-                    } else {
-                        dotPicker.value = 0
-                    }
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().toString())) {
+                    return false
                 } else {
-                    dotPicker.minValue = 0
-                    dotPicker.maxValue = 99
-                    dotPicker.displayedValues = nintyNineValues
-                    if (etDottedSelector.text.isNotEmpty()) {
-                        dotPicker.value = etDottedSelector.text.toString().toInt()
+                    if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                            .trim()).toInt() > 25 || (etDottedSelector.text.toString()
+                            .trim()).toInt() > 36
+                    ) {
+                        if (etQuantitySelector.text.isNotEmpty() &&
+                            etQuantitySelector.text.toString().trim().toInt() > 25
+                        ) {
+                            quantityPicker.value = 25
+                            etQuantitySelector.setText("25")
+                            dotPicker.minValue = 0
+                            dotPicker.maxValue = 36
+                            dotPicker.displayedValues = thirtySixValues
+                            dotPicker.value = 36
+                            etDottedSelector.setText("36")
+                            quantityPicker.value = etQuantitySelector.text.toString().toInt()
+                            mlValueOfConversion = 0.0
+                            ozValueOfConversion = 0.0
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
+                            return false
+                        }
+
+                        if (etDottedSelector.text.isNotEmpty() &&
+                            etQuantitySelector.text.toString().trim().toInt() == 25 &&
+                            etDottedSelector.text.toString().trim().toInt() > 36
+                        ) {
+                            dotPicker.minValue = 0
+                            dotPicker.maxValue = 36
+                            dotPicker.displayedValues = thirtySixValues
+                            dotPicker.value = 36
+                            etDottedSelector.setText("36")
+                            quantityPicker.value = etQuantitySelector.text.toString().toInt()
+                            mlValueOfConversion = 0.0
+                            ozValueOfConversion = 0.0
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
+                            return false
+                        }
+                    }
+                    if (quantityPicker.value == 25) {
+                        dotPicker.minValue = 0
+                        dotPicker.maxValue = 36
+                        dotPicker.displayedValues = thirtySixValues
+                        dotPicker.value = 36
+                        if (etDottedSelector.text.isNotEmpty()) {
+                            dotPicker.value = etDottedSelector.text.toString().toInt()
+                        } else {
+                            dotPicker.value = 0
+                        }
                     } else {
-                        dotPicker.value = 0
+                        dotPicker.minValue = 0
+                        dotPicker.maxValue = 99
+                        dotPicker.displayedValues = nintyNineValues
+                        if (etDottedSelector.text.isNotEmpty()) {
+                            dotPicker.value = etDottedSelector.text.toString().toInt()
+                        } else {
+                            dotPicker.value = 0
+                        }
                     }
                 }
             }
         } else {
             Log.e("TAG", "mlSelectionDone: I am Here!!!!")
             if (isMlSelect) {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
-                        .trim()).toInt() > 1500
-                ) {
-                    quantityPicker.value = 1500
-                    etQuantitySelector.setText("1500")
-                    quantityPicker.value = etQuantitySelector.text.toString().toInt()
-                    mlValueOfConversion = 0.0
-                    ozValueOfConversion = 0.0
-                    errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
                     return false
+                } else {
+                    if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                            .trim()).toInt() > 1500
+                    ) {
+                        quantityPicker.value = 1500
+                        etQuantitySelector.setText("1500")
+                        quantityPicker.value = etQuantitySelector.text.toString().toInt()
+                        mlValueOfConversion = 0.0
+                        ozValueOfConversion = 0.0
+                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
+                        return false
+                    }
                 }
             } else {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().toString())) {
+                    return false
+                } else if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
                         .trim()).toInt() > 50 || (etDottedSelector.text.toString()
                         .trim()).toInt() > 72
                 ) {
@@ -984,7 +1009,9 @@ class SelectQuantityActivity : BaseActivity() {
             BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
         ) {
             if (isMlSelect) {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
+                    return false
+                } else if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
                         .trim()).toInt() > 750
                 ) {
                     quantityPicker.value = 750
@@ -996,85 +1023,99 @@ class SelectQuantityActivity : BaseActivity() {
                 }
                 quantityPicker.value = etQuantitySelector.text.toString().toInt()
             } else {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
-                        .trim()).toInt() > 25 || (etDottedSelector.text.toString()
-                        .trim()).toInt() > 36
-                ) {
-                    if (etQuantitySelector.text.isNotEmpty() &&
-                        etQuantitySelector.text.toString().trim().toInt() > 25) {
-                        quantityPicker.value = 25
-                        etQuantitySelector.setText("25")
-                        dotPicker.minValue = 0
-                        dotPicker.maxValue = 36
-                        dotPicker.value = 36
-                        dotPicker.displayedValues = thirtySixValues
-                        etDottedSelector.setText("36")
-                        mlValueOfConversion = 0.0
-                        ozValueOfConversion = 0.0
-                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
-                        return false
-                    }
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().trim())) {
+                    return false
+                }else {
+                    if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                            .trim()).toInt() > 25 || (etDottedSelector.text.toString()
+                            .trim()).toInt() > 36
+                    ) {
+                        if (etQuantitySelector.text.isNotEmpty() &&
+                            etQuantitySelector.text.toString().trim().toInt() > 25
+                        ) {
+                            quantityPicker.value = 25
+                            etQuantitySelector.setText("25")
+                            dotPicker.minValue = 0
+                            dotPicker.maxValue = 36
+                            dotPicker.value = 36
+                            dotPicker.displayedValues = thirtySixValues
+                            etDottedSelector.setText("36")
+                            mlValueOfConversion = 0.0
+                            ozValueOfConversion = 0.0
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
+                            return false
+                        }
 
-                    if (etDottedSelector.text.isNotEmpty() &&
-                        (etQuantitySelector.text.toString().trim()).toInt() == 25 &&
-                        etDottedSelector.text.toString().trim().toInt() > 36) {
-                        dotPicker.minValue = 0
-                        dotPicker.maxValue = 36
-                        dotPicker.displayedValues = thirtySixValues
-                        dotPicker.value = 36
-                        etDottedSelector.setText("36")
-                        mlValueOfConversion = 0.0
-                        ozValueOfConversion = 0.0
-                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
-                        return false
+                        if (etDottedSelector.text.isNotEmpty() &&
+                            (etQuantitySelector.text.toString().trim()).toInt() == 25 &&
+                            etDottedSelector.text.toString().trim().toInt() > 36
+                        ) {
+                            dotPicker.minValue = 0
+                            dotPicker.maxValue = 36
+                            dotPicker.displayedValues = thirtySixValues
+                            dotPicker.value = 36
+                            etDottedSelector.setText("36")
+                            mlValueOfConversion = 0.0
+                            ozValueOfConversion = 0.0
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_25_36_or_below))
+                            return false
+                        }
                     }
                 }
             }
         } else {
             if (isMlSelect) {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
-                        .trim()).toInt() > 1500
-                ) {
-                    quantityPicker.value = 1500
-                    etQuantitySelector.setText("1500")
-                    quantityPicker.value = etQuantitySelector.text.toString().toInt()
-                    mlValueOfConversion = 0.0
-                    ozValueOfConversion = 0.0
-                    errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
                     return false
+                }else{
+                    if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                            .trim()).toInt() > 1500
+                    ) {
+                        quantityPicker.value = 1500
+                        etQuantitySelector.setText("1500")
+                        quantityPicker.value = etQuantitySelector.text.toString().toInt()
+                        mlValueOfConversion = 0.0
+                        ozValueOfConversion = 0.0
+                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_1500_or_below))
+                        return false
+                    }
                 }
             } else {
-                if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
-                        .trim()).toInt() > 50 ||
-                    (etDottedSelector.text.toString().trim()).toInt() > 72
-                ) {
-                    if (etQuantitySelector.text.toString().trim().toInt() > 50) {
-                        quantityPicker.value = 50
-                        etQuantitySelector.setText("50")
-                        dotPicker.minValue = 0
-                        dotPicker.maxValue = 72
-                        dotPicker.value = 72
-                        dotPicker.displayedValues = seventyTwoValues
-                        etDottedSelector.setText("72")
-                        mlValueOfConversion = 0.0
-                        ozValueOfConversion = 0.0
-                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
-                        return false
-                    }
-                    if (etDottedSelector.text.toString().trim().toInt() > 72 &&
-                        etQuantitySelector.text.toString().trim().toInt() == 50
+                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().trim())) {
+                    return false
+                } else {
+                    if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
+                            .trim()).toInt() > 50 ||
+                        (etDottedSelector.text.toString().trim()).toInt() > 72
                     ) {
-                        dotPicker.minValue = 0
-                        dotPicker.maxValue = 72
-                        dotPicker.displayedValues = seventyTwoValues
-                        dotPicker.value = 72
-                        etDottedSelector.setText(dotPicker.maxValue.toString())
-                        mlValueOfConversion = 0.0
-                        ozValueOfConversion = 0.0
-                        errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
-                        return false
+                        if (etQuantitySelector.text.toString().trim().toInt() > 50) {
+                            quantityPicker.value = 50
+                            etQuantitySelector.setText("50")
+                            dotPicker.minValue = 0
+                            dotPicker.maxValue = 72
+                            dotPicker.value = 72
+                            dotPicker.displayedValues = seventyTwoValues
+                            etDottedSelector.setText("72")
+                            mlValueOfConversion = 0.0
+                            ozValueOfConversion = 0.0
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
+                            return false
+                        }
+                        if (etDottedSelector.text.toString().trim().toInt() > 72 &&
+                            etQuantitySelector.text.toString().trim().toInt() == 50
+                        ) {
+                            dotPicker.minValue = 0
+                            dotPicker.maxValue = 72
+                            dotPicker.displayedValues = seventyTwoValues
+                            dotPicker.value = 72
+                            etDottedSelector.setText(dotPicker.maxValue.toString())
+                            mlValueOfConversion = 0.0
+                            ozValueOfConversion = 0.0
+                            errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity_50_72_or_below))
+                            return false
+                        }
+                        setDotPickerValues()
                     }
-                    setDotPickerValues()
                 }
             }
         }
@@ -1201,5 +1242,16 @@ class SelectQuantityActivity : BaseActivity() {
 
             }
         })
+    }
+
+    fun checkMinimumMLValidation(qty: String): Boolean {
+        if (!isFromStation && qty.toDouble()<6 && qty.toDouble()>0 && isMlSelect){
+            errorDialog.showerror(getString(R.string.minimum_quantity_allowed_in_ml))
+            return true
+        }else if (!isFromStation && qty.toDouble()<0.20 && qty.toDouble()>0 && !isMlSelect){
+            errorDialog.showerror(getString(R.string.minimum_quantity_allowed_in_oz))
+            return true
+        }
+        return false
     }
 }
