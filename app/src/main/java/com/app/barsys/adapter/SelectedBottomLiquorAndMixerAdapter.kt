@@ -73,10 +73,11 @@ class SelectedBottomLiquorAndMixerAdapter(
                     } else {
                         selectedQty = 0.0
                     }*/
+
                     if (selectedQty >= 0.25) {
                         selectedQty -= 0.25
                     } else {
-                        selectedQty = 0.0
+                        selectedQty = 1.0
                     }
                 }
                 var postFix = "Ml"

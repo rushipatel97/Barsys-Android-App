@@ -52,41 +52,38 @@ class StationActivity : BaseActivity(), ResponseInterface {
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
             )
-            Log.e("TAG", "success: Get update data on station screen 2"+stationFragment)
-            if (stationFragment!=null) {
+            Log.e("TAG", "success: Get update data on station screen 2" + stationFragment)
+            if (stationFragment != null) {
                 stationFragment.onResume()
             }
             showToast(resources.getString(R.string.str_station_update_successfully))
             (activity as HomeActivity).upDateCreateScreenForStation()
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
-            Log.e("TAG", "success: Get data on station screen 1" )
+            Log.e("TAG", "success: Get data on station screen 1")
             val stationModel = StationModel().getAllStations(jsonElement!!)
-                if (stationModel!!.isNotEmpty()) {
-                    if (validatestatedata(stationModel!!,this)) {
-                        val convertedList = stationModel.map { station ->
-                            Constants.convertIfAlphabetical(station)
-                        } as ArrayList<StationModel>
-                        if (convertedList.isNotEmpty()) {
-                            AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-                            AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
-                        }
+            if (stationModel!!.isNotEmpty()) {
+                if (validatestatedata(stationModel!!, this)) {
+                    val convertedList = stationModel.map { station ->
+                        Constants.convertIfAlphabetical(station)
+                    } as ArrayList<StationModel>
+                    if (convertedList.isNotEmpty()) {
+                        AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+                        AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
                     }
-
                 } else {
                     AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
 
                 }
-            (activity as HomeActivity).upDateCreateScreenForStation()
-            (activity as HomeActivity).upDateStationScreen()
+                (activity as HomeActivity).upDateCreateScreenForStation()
+                (activity as HomeActivity).upDateStationScreen()
 
-
-        } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-            showToast(resources.getString(R.string.str_station_delete_successfully))
-            (activity as HomeActivity).upDateCreateScreenForStation()
+            } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
+                showToast(resources.getString(R.string.str_station_delete_successfully))
+                (activity as HomeActivity).upDateCreateScreenForStation()
+            }
         }
     }
-
-    private fun validatestatedata(
+    fun validatestatedata(
         stationModellist: ArrayList<StationModel>?,
         activity: Activity,
     ) : Boolean{
@@ -110,4 +107,5 @@ class StationActivity : BaseActivity(), ResponseInterface {
         }
      return true
     }
+
 }

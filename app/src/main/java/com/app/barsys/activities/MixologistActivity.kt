@@ -914,8 +914,9 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             }
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                mixerallIds.clear()
-                mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                //mixerallIds.clear()
+               // mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                mixerallIds = getParentChildMixListData(mixerallIds, stationModelList)
                 if (mixerallIds.isNotEmpty()) {
                     Log.d("TAG", "setLogic: mixer_all_ids_not_empty")
                     val mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()

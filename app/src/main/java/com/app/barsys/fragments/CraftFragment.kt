@@ -203,7 +203,11 @@ class CraftFragment : Fragment() {
                         placeHolderLayout.visibility = View.GONE
                         readyToPourRv.visibility = View.VISIBLE
                         val stationReadyAdapter =
-                            ReadyToPourAdapter(filteredRecipeModels, requireActivity(),requireActivity() as HomeActivity)
+                            ReadyToPourAdapter(
+                                filteredRecipeModels,
+                                requireActivity(),
+                                requireActivity() as HomeActivity
+                            )
                         readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
                         readyToPourRv.setAdapter(stationReadyAdapter)
 
@@ -228,7 +232,8 @@ class CraftFragment : Fragment() {
                         val stationReadyAdapter =
                             ReadyToPourCustomRecipesAdapter(
                                 filteredUserRecipesModels,
-                                requireActivity()
+                                requireActivity(),
+                                requireActivity() as HomeActivity
                             )
                         readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
                         readyToPourCustomRv.setAdapter(stationReadyAdapter)
@@ -255,7 +260,11 @@ class CraftFragment : Fragment() {
             if (recipeModels.isNotEmpty()) {
                 placeHolderLayout.visibility = View.GONE
                 readyToPourRv.visibility = View.VISIBLE
-                val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity(),requireActivity() as HomeActivity)
+                val stationReadyAdapter = ReadyToPourAdapter(
+                    recipeModels,
+                    requireActivity(),
+                    requireActivity() as HomeActivity
+                )
                 readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
                 readyToPourRv.setAdapter(stationReadyAdapter)
 
@@ -276,7 +285,11 @@ class CraftFragment : Fragment() {
                     readyToPourCustomRv.visibility = View.VISIBLE
 
                     val stationReadyAdapter =
-                        ReadyToPourCustomRecipesAdapter(userRecipeTempModel, requireActivity())
+                        ReadyToPourCustomRecipesAdapter(
+                            userRecipeTempModel,
+                            requireActivity(),
+                            requireActivity() as HomeActivity
+                        )
                     readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
                     readyToPourCustomRv.setAdapter(stationReadyAdapter)
 
@@ -916,7 +929,11 @@ class CraftFragment : Fragment() {
                 readyToPourCustomRv.visibility = View.VISIBLE
 
                 val stationReadyAdapter =
-                    ReadyToPourCustomRecipesAdapter(userRecipeTempModel, requireActivity())
+                    ReadyToPourCustomRecipesAdapter(
+                        userRecipeTempModel,
+                        requireActivity(),
+                        requireActivity() as HomeActivity
+                    )
                 readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
                 readyToPourCustomRv.setAdapter(stationReadyAdapter)
 
@@ -938,7 +955,11 @@ class CraftFragment : Fragment() {
             searchLayout.visibility = View.VISIBLE
             placeHolderLayout.visibility = View.GONE
             readyToPourRv.visibility = View.VISIBLE
-            val stationReadyAdapter = ReadyToPourAdapter(recipeModels, requireActivity(),requireActivity() as HomeActivity)
+            val stationReadyAdapter = ReadyToPourAdapter(
+                recipeModels,
+                requireActivity(),
+                requireActivity() as HomeActivity
+            )
             readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
             readyToPourRv.setAdapter(stationReadyAdapter)
 

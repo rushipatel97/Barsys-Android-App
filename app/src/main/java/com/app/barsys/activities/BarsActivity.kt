@@ -68,7 +68,7 @@ import io.flutter.embedding.engine.dart.DartExecutor
 import io.flutter.plugin.common.MethodChannel
 
 class BarsActivity : BaseActivity(), ProgressListener,
-    ConnectionListener,  ResponseInterface, CocktailBarsAdapter.CraftCallBack {
+    ConnectionListener, ResponseInterface, CocktailBarsAdapter.CraftCallBack {
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
     private lateinit var shareImg: ImageView
@@ -455,7 +455,10 @@ class BarsActivity : BaseActivity(), ProgressListener,
                                             }
                                         }
                                     }
-                                    Log.d("TAG", "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable")
+                                    Log.d(
+                                        "TAG",
+                                        "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable"
+                                    )
                                     if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                         val gson = Gson()
                                         val parentChildMapJson = gson.toJson(parentChildMap)
@@ -544,7 +547,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-              //  intent.putExtra("recipeId", recipeModel.id)
+                //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
@@ -734,7 +737,8 @@ class BarsActivity : BaseActivity(), ProgressListener,
             for (key in hashMap2.keys) {
                 list.add(hashMap2[key]!!)
             }
-            val adapter = AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+            val adapter =
+                AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
             adapter.dialog = searchableDeviceDialog
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter
@@ -939,8 +943,9 @@ class BarsActivity : BaseActivity(), ProgressListener,
             }
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                mixerallIds.clear()
-                mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                //mixerallIds.clear()
+                //mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                mixerallIds = getParentChildMixListData(mixerallIds, stationModelList)
                 if (mixerallIds.isNotEmpty()) {
                     Log.d("TAG", "setLogic: mixer_all_ids_not_empty")
                     val mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()

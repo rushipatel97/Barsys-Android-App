@@ -24,9 +24,13 @@ import com.makeramen.roundedimageview.RoundedImageView
 
 class ReadyToPourCustomRecipesAdapter(
     private val readyToPourList: List<UserRecipeModel?>,
-    private val mContext: Context
+    private val mContext: Context,
+    private val craftClick: ReadyToPourAdapter.CraftCallBack
 ) :
     RecyclerView.Adapter<ReadyToPourCustomRecipesAdapter.ReadyToPourViewHolder>() {
+    interface CraftCallBack {
+        fun onCraftClick(recipeId: Int)
+    }
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.exploreRecipeDetailsIv)
         val likeIv: ImageView = itemView.findViewById(R.id.heartTv)
@@ -79,6 +83,9 @@ class ReadyToPourCustomRecipesAdapter(
             intent.putExtra("recipeId", readyToPour.id)
             intent.putExtra("isCustom", true)
             (mContext as HomeActivity).startActivityForResult(intent, MoreOptionRequestCode)
+        }
+        holder.arrowTv.setOnClickListener {
+            craftClick.onCraftClick(readyToPour.id)
         }
     }
 

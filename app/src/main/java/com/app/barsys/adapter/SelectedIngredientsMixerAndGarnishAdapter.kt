@@ -106,6 +106,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         holder.cancelImg.setOnClickListener {
             updateQuantity.setQuantity(position, 0.0, selectedType, true)
         }
+
         holder.minusSignTv.setOnClickListener {
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
@@ -151,7 +152,8 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (BluetoothService.mBindedService != null
                 && BluetoothService.mBindedService!!.btConnect
-                && whichDeviceSelect == Constants.IS_BARSYS_360) {
+                && whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 if (selectedQty < 750) {
                     if (selectedType == 3) {
                         selectedQty += 5
@@ -200,9 +202,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 }
             }
         }
-
     }
-
     override fun getItemCount(): Int {
         return itemList.size
     }

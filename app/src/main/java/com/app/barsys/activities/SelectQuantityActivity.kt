@@ -453,6 +453,7 @@ class SelectQuantityActivity : BaseActivity() {
 
                     var quantity = 0.0
 
+
                     if (!isMlSelect) {
                         if (mlValueOfConversion != 0.0) {
                             quantity = mlValueOfConversion

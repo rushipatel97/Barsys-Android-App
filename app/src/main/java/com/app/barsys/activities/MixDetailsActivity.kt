@@ -511,7 +511,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         val tvZipHeading = zipDialogView.findViewById<TextView>(R.id.tvZipHeading)
         val tvZipInfo = zipDialogView.findViewById<TextView>(R.id.tvZipInfo)
         val llZipCode = zipDialogView.findViewById<LinearLayout>(R.id.llZipCode)
-        tvZipHeading.text = this.getString(R.string.why_we_need_your_zipcode)
+        tvZipHeading.text = this.getString(R.string.verify_your_location_for_checkout)
         when (from) {
             0 -> {
                 llZipCode.visibility = View.VISIBLE
@@ -743,7 +743,6 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-              //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
@@ -1138,8 +1137,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             }
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                mixerallIds.clear()
-                mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                //mixerallIds.clear()
+                //mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                mixerallIds = getParentChildMixListData(mixerallIds, stationModelList)
                 if (mixerallIds.isNotEmpty()) {
                     Log.d("TAG", "setLogic: mixer_all_ids_not_empty")
                     val mixerallIdsTemp: MutableList<Int> = java.util.ArrayList()
