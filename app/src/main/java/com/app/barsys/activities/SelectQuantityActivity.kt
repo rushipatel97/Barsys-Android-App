@@ -58,6 +58,7 @@ class SelectQuantityActivity : BaseActivity() {
     private lateinit var llPickers: LinearLayout
     private lateinit var tvMaxVolume: TextView
     private var isMlSelect = true
+    private var checkozMlValidation = true
     private var isFromStation = false
     private var isSelectedPosition = 0
     private var isGarnishSelect = -1
@@ -116,6 +117,7 @@ class SelectQuantityActivity : BaseActivity() {
             intent.getSerializableExtra("item") as LiquorAndMixerItemModel
         isGarnishSelect = intent.getIntExtra("isGarnishSelect", -1)
         isFromStation = intent.getBooleanExtra("isFromStation", false)
+        checkozMlValidation = intent.getBooleanExtra("checkozMlValidation", false)
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         setMaxVolume()
         Log.d("TAG", "onCreate: $isFromStation, $isMlSelect")
@@ -169,8 +171,8 @@ class SelectQuantityActivity : BaseActivity() {
                 nonStationedOZQuantity(0)
             }
         }
-
         if (isGarnishSelect != -1) {
+            checkozMlValidation = false
             llPickers.visibility = View.GONE
             rlPickerLayout.visibility = View.GONE
             numberPicker.visibility = View.VISIBLE
@@ -324,6 +326,7 @@ class SelectQuantityActivity : BaseActivity() {
         }
 
         addTv.setOnClickListener {
+            Log.e("TAG", "onCreate: isGarnishSelect="+isGarnishSelect )
             if (isGarnishSelect != -1) {
                 if (enterQtyEdt.text.toString().trim() == "") {
                     showToast(resources.getString(R.string.str_please_enter_quantity))
@@ -335,7 +338,7 @@ class SelectQuantityActivity : BaseActivity() {
                         showToast(resources.getString(R.string.str_please_enter_quantity))
                         return@setOnClickListener
                     }
-                }else if (checkMinimumMLValidation(enterQtyEdt.text.toString().trim())){
+                } else if (checkMinimumMLOzValidation(enterQtyEdt.text.toString().trim())){
                     return@setOnClickListener
                 }
                 item.qty = enterQtyEdt.text.toString().trim().toDouble()
@@ -355,7 +358,6 @@ class SelectQuantityActivity : BaseActivity() {
                 } else {
                     if (!ozSelectionDone()) return@setOnClickListener
                 }
-
                 if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
                     BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
                 ) {
@@ -365,7 +367,7 @@ class SelectQuantityActivity : BaseActivity() {
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
                             return@setOnClickListener
-                        }else if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())){
+                        }else if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim())){
                             return@setOnClickListener
                         }
                     } else {
@@ -381,7 +383,7 @@ class SelectQuantityActivity : BaseActivity() {
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
                             return@setOnClickListener
-                        }else if (checkMinimumMLValidation(etQuantitySelector.text.toString()+"."+etDottedSelector.text.toString())){
+                        }else if (checkMinimumMLOzValidation(etQuantitySelector.text.toString()+"."+etDottedSelector.text.toString())){
                             return@setOnClickListener
                         }
 
@@ -429,7 +431,7 @@ class SelectQuantityActivity : BaseActivity() {
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
                             return@setOnClickListener
-                        } else if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())){
+                        } else if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim())){
                             return@setOnClickListener
                         }
                     } else {
@@ -446,7 +448,7 @@ class SelectQuantityActivity : BaseActivity() {
                         ) {
                             errorDialog.showerror(resources.getString(R.string.str_please_enter_quantity))
                             return@setOnClickListener
-                        } else if (checkMinimumMLValidation(etQuantitySelector.text.toString()+"."+etDottedSelector.text.toString())){
+                        } else if (checkMinimumMLOzValidation(etQuantitySelector.text.toString()+"."+etDottedSelector.text.toString())){
                             return@setOnClickListener
                         }
                     }
@@ -829,7 +831,7 @@ class SelectQuantityActivity : BaseActivity() {
         ) {
             if (isMlSelect) {
                 Log.d("TAG", "3: I am here!!!")
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim())) {
                     return false
                 }else if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
                         .trim()).toInt() > 750
@@ -844,7 +846,7 @@ class SelectQuantityActivity : BaseActivity() {
                 }
                 quantityPicker.value = etQuantitySelector.text.toString().toInt()
             } else {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().toString())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().toString())) {
                     return false
                 } else {
                     if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
@@ -909,7 +911,7 @@ class SelectQuantityActivity : BaseActivity() {
         } else {
             Log.e("TAG", "mlSelectionDone: I am Here!!!!")
             if (isMlSelect) {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim())) {
                     return false
                 } else {
                     if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
@@ -925,7 +927,7 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                 }
             } else {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().toString())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().toString())) {
                     return false
                 } else if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
                         .trim()).toInt() > 50 || (etDottedSelector.text.toString()
@@ -1010,7 +1012,7 @@ class SelectQuantityActivity : BaseActivity() {
             BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
         ) {
             if (isMlSelect) {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim())) {
                     return false
                 } else if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
                         .trim()).toInt() > 750
@@ -1024,7 +1026,7 @@ class SelectQuantityActivity : BaseActivity() {
                 }
                 quantityPicker.value = etQuantitySelector.text.toString().toInt()
             } else {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().trim())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().trim())) {
                     return false
                 }else {
                     if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
@@ -1066,7 +1068,7 @@ class SelectQuantityActivity : BaseActivity() {
             }
         } else {
             if (isMlSelect) {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim())) {
                     return false
                 }else{
                     if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
@@ -1082,7 +1084,7 @@ class SelectQuantityActivity : BaseActivity() {
                     }
                 }
             } else {
-                if (checkMinimumMLValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().trim())) {
+                if (checkMinimumMLOzValidation(etQuantitySelector.text.toString().trim()+"."+etDottedSelector.text.toString().trim())) {
                     return false
                 } else {
                     if (isGarnishSelect == -1 && (etQuantitySelector.text.toString()
@@ -1245,11 +1247,21 @@ class SelectQuantityActivity : BaseActivity() {
         })
     }
 
-    fun checkMinimumMLValidation(qty: String): Boolean {
-        if (!isFromStation && qty.toDouble()<6 && qty.toDouble()>0 && isMlSelect){
+    fun checkMinimumMLOzValidation(qty: String): Boolean {
+        Log.e("TAG", "checkMinimumMLOzValidation: "+isGarnishSelect )
+        Log.e("TAG", "checkMinimumMLOzValidation: "+isFromStation )
+        Log.e("TAG", "checkMinimumMLOzValidation: "+checkozMlValidation )
+
+        if (!isFromStation && qty.toDouble()<6 && qty.toDouble()>0 && isMlSelect && isGarnishSelect!=0){
             errorDialog.showerror(getString(R.string.minimum_quantity_allowed_in_ml))
             return true
-        }else if (!isFromStation && qty.toDouble()<0.20 && qty.toDouble()>0 && !isMlSelect){
+        }else if (!isFromStation && qty.toDouble()<0.20 && qty.toDouble()>0 && !isMlSelect && isGarnishSelect!=0){
+            errorDialog.showerror(getString(R.string.minimum_quantity_allowed_in_oz))
+            return true
+        } else if(qty.toDouble()<6 && qty.toDouble()>0 && isMlSelect && checkozMlValidation){
+            errorDialog.showerror(getString(R.string.minimum_quantity_allowed_in_ml))
+            return true
+        }else if (qty.toDouble()<0.20 && qty.toDouble()>0 && !isMlSelect && checkozMlValidation){
             errorDialog.showerror(getString(R.string.minimum_quantity_allowed_in_oz))
             return true
         }
