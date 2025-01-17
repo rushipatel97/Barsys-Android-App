@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -63,8 +64,8 @@ class SelectedBottomLiquorAndMixerAdapter(
                 if (isMlSelect) {
                     if (selectedQty >= 5) {
                         selectedQty -= 5.0
-                    } else {
-                        selectedQty = 1.0
+                    }else {
+                        selectedQty = 0.0
                     }
                 } else {
                     /*if (selectedQty >= 0.5) {
@@ -81,19 +82,20 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
                 var postFix = "Ml"
                 val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
                 if (!isMlSelect) {
                     postFix = "Oz"
                 }
 
                 if (isMlSelect) {
-//                    if (selectedQty<=6.0){
-//                        selectedQty = 6.0
-//                    }
+                    if (selectedQty<=6.0){
+                        selectedQty = 6.0
+                    }
                     holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
                 } else {
-//                    if (selectedQty<=0.20){
-//                        selectedQty = 0.20
-//                    }
+                    if (selectedQty<=0.20){
+                        selectedQty = 0.20
+                    }
                     holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
                 }
                 updateQuantity.setQuantity(position, selectedQty)

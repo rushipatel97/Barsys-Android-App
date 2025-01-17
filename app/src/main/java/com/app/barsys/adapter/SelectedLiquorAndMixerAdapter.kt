@@ -84,14 +84,14 @@ class SelectedLiquorAndMixerAdapter(
                 }
 
                 if (isMlSelect) {
-//                    if (selectedQty<=6.0){
-//                        selectedQty = 6.0
-//                    }
+                    if (selectedQty<=6.0){
+                        selectedQty = 6.0
+                    }
                     holder.qtyTv.text = selectedQty.toInt().toString()
                 } else {
-//                    if (selectedQty<=0.20){
-//                        selectedQty = 0.20
-//                    }
+                    if (selectedQty<=0.20){
+                        selectedQty = 0.20
+                    }
                     holder.qtyTv.text = "%.2f".format(selectedQty)
                 }
                 updateQuantity.setQuantity(position, selectedQty, false)

@@ -299,4 +299,6 @@
     <string name="max_volume_750_ml">Maximum Volume: <b>750 ml</b></string>
     <string name="max_volume_50_72_oz">Maximum Volume: <b>50.72 Oz</b></string>
     <string name="max_volume_1500_ml">Maximum Volume: <b>1500 ml</b></string>
+    <string name="minimum_quantity_allowed_in_ml">Minimum quantity allowed is 6ml.</string>
+    <string name="minimum_quantity_allowed_in_oz">Minimum quantity allowed is 0.20oz.</string>
 </resources>

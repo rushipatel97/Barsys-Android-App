@@ -38,6 +38,8 @@ import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
 import com.app.barsys.utils.Constants.userId
 import com.example.circularprogressbar.CircularProgressBar
+import com.google.gson.Gson
+import kotlinx.coroutines.delay
 import kotlin.math.round
 
 class StationFragment : Fragment() {
@@ -90,6 +92,7 @@ class StationFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
+        Log.e("TAG", "onViewCreated: test" )
         // (requireActivity() as BaseActivity).getStations(requireContext(), Constants.GetStations)
         (requireActivity() as BaseActivity).getStationsWithDeviceName(
             requireContext(),
@@ -205,10 +208,13 @@ class StationFragment : Fragment() {
             stationIngredientsList.clear()
             stationIngredientsList = AppDatabase.getDatabase(requireContext())
                 ?.stationDao()!!.all as ArrayList<StationModel>
-
             if (stationIngredientsList.isNotEmpty()) {
                 for (station in stationIngredientsList) {
-                    setStationData(station.station_name!!.toInt(), station)
+                    Log.e("TAG", "onResume: quentity="+station.quentity)
+                    if (station.quentity<=750) {
+                        Log.e("TAG", "onActivityResult: here i am 3" )
+                        setStationData(station.station_name!!.toInt(), station)
+                    }
                 }
             }
         } else {
@@ -235,9 +241,36 @@ class StationFragment : Fragment() {
                 stationIngredientsList = AppDatabase.getDatabase(requireContext())
                     ?.stationDao()!!.all as ArrayList<StationModel>
                 if (stationIngredientsList.isNotEmpty()) {
-                    for (station in stationIngredientsList) {
-                        setStationData(station.station_name!!.toInt(), station)
+                    Log.e("TAG", "onActivityResult: here i am 5="+stationIngredientsList.size)
+                    var resetdata = false
+                        for (station in stationIngredientsList) {
+                            if (station.quentity>750) {
+                             Log.e("TAG", "updateStationData: 1")
+                             resetdata = true
+                             break
+                            }
                     }
+                        Log.e("TAG", "updateStationData: 3"+resetdata)
+                        Log.e("TAG", "updateStationData: 3"+Gson().toJson(stationIngredientsList))
+                        if (resetdata){
+                            if (validatestatedata(stationIngredientsList,requireActivity())){
+                                Handler().postDelayed({
+                                    stationIngredientsList.clear()
+                                    stationIngredientsList = AppDatabase.getDatabase(requireContext())
+                                        ?.stationDao()!!.all as ArrayList<StationModel>
+                                    Log.e("TAG", "updateStationData: 31="+Gson().toJson(stationIngredientsList))
+                                    for (station in stationIngredientsList) {
+                                        setStationData(station.station_name!!.toInt(), station)
+                                    }
+                                }, 1000)
+
+                            }
+                          //  onResume()
+                        }else {
+                            for (station in stationIngredientsList) {
+                                setStationData(station.station_name!!.toInt(), station)
+                            }
+                        }
                 }
             }, 20)
         }
@@ -322,6 +355,7 @@ class StationFragment : Fragment() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        Log.e("TAG", "onActivityResult: 12")
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val tabPosition = data?.getIntExtra("tab", 0)
             val isFromChangeItem = data?.getBooleanExtra("isFromChangeItem", false)
@@ -385,6 +419,8 @@ class StationFragment : Fragment() {
                     }
 
                     stationIngredientsList.add(stationModel)
+                    Log.e("TAG", "onActivityResult: here i am" )
+
                     setStationData(isSelectedPositionTemp!!, stationModel)
 
                     if (stationModel1 != null) {
@@ -454,6 +490,7 @@ class StationFragment : Fragment() {
 
 
     private fun setStationData(isSelectedPosition: Int, itemModel: StationModel) {
+        Log.e("TAG", "onActivityResult: here i am 2" )
         if (BluetoothService.mBindedService != null
             && BluetoothService.mBindedService!!.btConnect
             && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -528,4 +565,29 @@ class StationFragment : Fragment() {
         nameTextView.text = itemName
 
     }
+    private fun validatestatedata(
+        stationModellist: ArrayList<StationModel>?,
+        activity: Activity,
+    ) : Boolean{
+        for (i in 0..stationModellist!!.size-1) {
+            var stationModel = StationModel()
+            if (stationModellist.get(i).quentity > 750) {
+                Log.e("TAG", "success: getresponse2" )
+                stationModel.quentity = 750.0
+                stationModel.id = stationModellist.get(i).id
+                stationModel.fkUserId = stationModellist.get(i).fkUserId
+                stationModel.ingredient = stationModellist.get(i).ingredient
+                stationModel.device_name = stationModellist.get(i).device_name
+                stationModel.station_name = stationModellist.get(i).station_name
+                stationModel.type = stationModellist.get(i).type
+                (activity as BaseActivity).updateStations(
+                    activity,
+                    stationModel,
+                    Constants.PutStations
+                )
+            }
+        }
+        return true
+    }
+
 }
