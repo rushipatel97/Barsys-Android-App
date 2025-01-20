@@ -314,10 +314,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getFirebaseResult()
             }
             callSessionApi()
-            (this as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
+
         }
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
