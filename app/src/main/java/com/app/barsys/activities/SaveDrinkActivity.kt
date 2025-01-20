@@ -358,7 +358,11 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                         ?.getNameById(mixer.fkIngredientGarnish)
                     curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
                     curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                    if (mixer.garnishQuantMetric!!.isNullOrEmpty()) {
+                        curatedMixer.garnishQuantMetric = 0
+                    }else{
+                        curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                    }
                     curatedMixer.requiredExtra = mixer.requiredExtra
                     garnishes.add(curatedMixer)
                 }

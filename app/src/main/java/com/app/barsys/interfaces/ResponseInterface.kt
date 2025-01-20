@@ -6,4 +6,5 @@ interface ResponseInterface {
     fun success(jsonElement: JsonElement?, tag: String?)
     fun error(jsonError: String?, tag: String?) {
     }
+
 }

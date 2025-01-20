@@ -57,7 +57,7 @@ class StationModel {
         return null
     }
 
-    private fun decodeJson(jsonObject: JsonObject) {
+    fun decodeJson(jsonObject: JsonObject) {
         id = Config.getJsonInt(jsonObject, "id")
         station_name = Config.getJsonString(jsonObject, "station_name")
         device_name = Config.getJsonString(jsonObject, "device_name")

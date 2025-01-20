@@ -217,8 +217,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var progressLayout: RelativeLayout
     private lateinit var progressBar: ProgressBar
     var searchableDeviceDialog: Dialog? = null
+    var overQtyStationUpdated : Boolean = false
     private var countDownTimer: CountDownTimer? = null
     private lateinit var viewPagerFragmentAdapter: ViewPagerAdapter
+    lateinit var fragment2: CraftParentFragment
     private var currentIndex = 0
     private val icons = listOf(
         R.drawable.my_bar_img,
@@ -312,6 +314,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 getFirebaseResult()
             }
             callSessionApi()
+
         }
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
@@ -1799,19 +1802,28 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
             )
-            showToast(resources.getString(R.string.str_station_update_successfully))
+            if (!overQtyStationUpdated) {
+                showToast(resources.getString(R.string.str_station_update_successfully))
+            }
             upDateCreateScreenForStation()
+            Handler().postDelayed(Runnable {
+                overQtyStationUpdated = false
+            },2000)
+
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
+            Log.e("TAG", "success: Get data on Home Station screen 4")
 
             if (stationModel!!.isNotEmpty()) {
-                val convertedList = stationModel.map { station ->
-                    convertIfAlphabetical(station)
-                } as ArrayList<StationModel>
+                if (validatestatedata(stationModel!!,this)) {
+                    val convertedList = stationModel.map { station ->
+                        convertIfAlphabetical(station)
+                    } as ArrayList<StationModel>
 
-                if (convertedList.isNotEmpty()) {
-                    AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-                    AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
+                    if (convertedList.isNotEmpty()) {
+                        AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+                        AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
+                    }
                 }
 
             } else {
@@ -1819,7 +1831,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
             upDateCreateScreenForStation()
             upDateStationScreen()
-
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_station_delete_successfully))
             upDateCreateScreenForStation()
@@ -2294,7 +2305,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                     if (currentFragment is CraftParentFragment) {
-                        currentFragment.updateCraftScreen(recipeId!!, isLikeByYou!!)
+                        try {
+                            currentFragment.updateCraftScreen(recipeId!!, isLikeByYou!!)
+
+                        }catch (e :Exception){
+                            Log.e("TAG", "onActivityResult: "+e.message )
+                        }
                     }
 
                     /*val fragment3: CraftFragment = viewPager
@@ -2384,7 +2400,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun upDateStationScreen() {
         try {
-            val fragment2: CraftParentFragment = viewPager
+            fragment2 = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 0) as CraftParentFragment
             fragment2.updateStationScreenData()
@@ -2392,6 +2408,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
     }
+
 
     fun upDateControlCenterScreen() {
         try {
@@ -2988,5 +3005,31 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         return mixerallIds
+    }
+
+
+    private fun validatestatedata(
+        stationModellist: ArrayList<StationModel>?,
+        activity: Activity,
+    ) : Boolean{
+        for (i in 0..stationModellist!!.size-1) {
+            var stationModel = StationModel()
+            if (stationModellist.get(i).quentity > 750) {
+                overQtyStationUpdated = true
+                stationModel.quentity = 750.0
+                stationModel.id = stationModellist.get(i).id
+                stationModel.fkUserId = stationModellist.get(i).fkUserId
+                stationModel.ingredient = stationModellist.get(i).ingredient
+                stationModel.device_name = stationModellist.get(i).device_name
+                stationModel.station_name = stationModellist.get(i).station_name
+                stationModel.type = stationModellist.get(i).type
+                (activity as BaseActivity).updateStations(
+                    activity,
+                    stationModel,
+                    Constants.PutStations
+                )
+            }
+        }
+        return true
     }
 }
