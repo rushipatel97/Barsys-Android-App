@@ -16,8 +16,10 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -58,6 +60,15 @@ class CocktailBarsAdapter(
         Config.setLikeDislike(cocktailBars.likedByYou, holder.heartTv)
 
         holder.heartTv.setOnClickListener {
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             if (cocktailBars.likedByYou == 1) {
                 cocktailBars.likedByYou = 0
             } else {

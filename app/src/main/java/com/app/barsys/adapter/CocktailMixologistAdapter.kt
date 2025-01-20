@@ -15,9 +15,12 @@ import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.setLikeDislike
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
+import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -61,6 +64,15 @@ class CocktailMixologistAdapter(
         setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
         holder.likeIv.visibility=View.GONE
         holder.likeIv.setOnClickListener {
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             if (cocktailsMixologist.likedByYou == 1) {
                 cocktailsMixologist.likedByYou = 0
             } else {
@@ -80,7 +92,7 @@ class CocktailMixologistAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", cocktailsMixologist.id)
-            intent.putExtra(Constants.isFromMixologists, true)
+            intent.putExtra(Constants.isFromMixologist, true)
             intent.putExtra("isCustom", true)
             (mContext as BaseActivity).startActivityForResult(
                 intent,

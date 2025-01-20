@@ -68,6 +68,10 @@ class AnalyticsEvent {
         recipeModels: List<RecipeModel>,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = RecyclerView.NO_POSITION
         val displayItemList = mutableListOf<Int>()
         var lastDx = 0
@@ -113,6 +117,10 @@ class AnalyticsEvent {
     fun setRecipeCountInCurrentPositionHorizontalView(
         recyclerView: RecyclerView, recipeModels: List<RecipeModel>, context: Context
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val linearLayoutManager = recyclerView.layoutManager as LinearLayoutManager
         val firstVisibleItemPosition = linearLayoutManager.findFirstVisibleItemPosition()
         val lastVisibleItemPosition = linearLayoutManager.findLastVisibleItemPosition()
@@ -133,6 +141,10 @@ class AnalyticsEvent {
     fun setRecipeCountInCurrentPositionGridView(
         context: Context, recipeModels: List<RecipeModel>, layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
         val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
 
@@ -153,6 +165,10 @@ class AnalyticsEvent {
         garnishList: List<GarnishTable>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
         val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
 
@@ -191,6 +207,10 @@ class AnalyticsEvent {
         //categoryPlayList: List<CategoryPlayListsTable>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition()
         val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
 
@@ -230,6 +250,10 @@ class AnalyticsEvent {
         recipeModels: List<RecipeModel>,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val lastDisplayedItemPosition =
             intArrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = ArrayList<Int>()
@@ -274,6 +298,10 @@ class AnalyticsEvent {
         recipeModels: List<UserRecipeModel>,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val lastDisplayedItemPosition =
             intArrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = ArrayList<Int>()
@@ -320,6 +348,10 @@ class AnalyticsEvent {
         garnishList: List<LiquorAndMixerItemModel>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = RecyclerView.NO_POSITION
         val displayItemList = mutableListOf<Int>()
         var lastDy = 0
@@ -378,12 +410,17 @@ class AnalyticsEvent {
             }
         })
     }
+
     fun setStationIngredientCountFromVerticalRecyclerView(
         recyclerView: RecyclerView,
         context: Context,
         baseList: List<LiquorAndMixerItemModel>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = RecyclerView.NO_POSITION
         val displayItemList = mutableListOf<Int>()
         var lastDy = 0
@@ -409,8 +446,9 @@ class AnalyticsEvent {
                                     name = baseList[currentDisplayedItemPosition].title!!
                                     id = baseList[currentDisplayedItemPosition].id
 
-                                    var itemName = AppDatabase.getDatabase(context)!!.ingredientsDao()!!
-                                        .getName(id)
+                                    var itemName =
+                                        AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+                                            .getName(id)
                                     if (itemName.isNullOrEmpty() || !itemName.equals(name, true)) {
                                         whichType = 1
                                     } else {
@@ -446,6 +484,10 @@ class AnalyticsEvent {
         recipeModels: List<RecipeModel>,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = arrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = mutableListOf<Int>()
         var lastDx = 0
@@ -490,6 +532,10 @@ class AnalyticsEvent {
         garnishList: List<GarnishTable>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = arrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = arrayListOf<Int>()
         var lastDx = 0
@@ -555,6 +601,10 @@ class AnalyticsEvent {
         // categoryPlayList: List<CategoryPlayListsTable>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = arrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = mutableListOf<Int>()
         var lastDy = 0
@@ -611,6 +661,7 @@ class AnalyticsEvent {
             }
         })
     }
+
     fun setCustomPostCountFromVerticalRecyclerView(
         recyclerView: RecyclerView,
         context: Context,
@@ -619,6 +670,10 @@ class AnalyticsEvent {
         // categoryPlayList: List<CategoryPlayListsTable>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = arrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = mutableListOf<Int>()
         var lastDy = 0
@@ -684,6 +739,10 @@ class AnalyticsEvent {
         //categoryPlayList: List<CategoryPlayListsTable>?,
         layoutManager: LinearLayoutManager
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         var lastDisplayedItemPosition = arrayOf(RecyclerView.NO_POSITION, RecyclerView.NO_POSITION)
         val displayItemList = mutableListOf<Int>()
         var lastDx = 0
@@ -742,6 +801,9 @@ class AnalyticsEvent {
     }
 
     fun setRecipeCountIntoDataBase(context: Context, id: Int, isCustom: Boolean = false) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
 
         var recipeCountModel: RecipeCountModel
 
@@ -776,6 +838,10 @@ class AnalyticsEvent {
     }
 
     fun setIngredientCountIntoDataBase(context: Context, id: Int, whichType: Int) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         // whichType 0-> Base, 1-> Mixer, 2-> Garnish.
 
         var ingredientCountModel: IngredientCountModel? = null
@@ -818,6 +884,10 @@ class AnalyticsEvent {
     }
 
     fun setNewsPlayListCountIntoDataBase(context: Context, id: Int, whichType: Int) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         // whichType 0-> Blog, 1-> MixList/PlayList.
 
         var postCountModel =
@@ -863,6 +933,10 @@ class AnalyticsEvent {
         finalLiquorList: List<IngredientsTable>,
         finalmixersList: List<MixersTable>
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val layout1ViewBounds = Rect()
         layout1.getHitRect(layout1ViewBounds)
 
@@ -1034,6 +1108,10 @@ class AnalyticsEvent {
         recyclerView: RecyclerView,
         recipeModels: List<RecipeModel>
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val featuredAlternativeBounds = Rect()
         recyclerView.getHitRect(featuredAlternativeBounds)
         if (Rect.intersects(scrollBounds, featuredAlternativeBounds)) {
@@ -1070,6 +1148,10 @@ class AnalyticsEvent {
         recyclerView5: RecyclerView,
         drinksList: ArrayList<List<RecipeModel>>
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val viewOneBounds = Rect()
         viewOne.getHitRect(viewOneBounds)
 
@@ -1136,6 +1218,10 @@ class AnalyticsEvent {
         recyclerView5: RecyclerView,
         drinksList: ArrayList<List<RecipeModel>>
     ) {
+        if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+            return
+        }
+
         val viewOneBounds = Rect()
         viewOne.getHitRect(viewOneBounds)
 

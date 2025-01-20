@@ -15,8 +15,10 @@ import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -74,6 +76,15 @@ class CrowdFavoriteAdapter(
         }
 
         holder.likeIv.setOnClickListener {
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             val likeUnlikeModel: LikeUnlikeModel
             if (crowdFavorite.likedByYou == 1) {
                 crowdFavorite.likedByYou = 0

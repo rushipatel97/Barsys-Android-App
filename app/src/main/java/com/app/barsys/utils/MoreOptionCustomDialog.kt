@@ -57,6 +57,15 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
 
         craftLayout?.setOnClickListener {
             //craftClickListener?.invoke()
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             val intent = Intent()
             intent.putExtra("tab", 1)
             mContext.setResult(RESULT_OK, intent)
@@ -67,6 +76,15 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
 
         createLayout?.setOnClickListener {
             // createClickListener?.invoke()
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             val intent = Intent()
             intent.putExtra("tab", 2)
             mContext.setResult(RESULT_OK, intent)
@@ -83,6 +101,15 @@ class MoreOptionCustomDialog(private val mContext: Activity, private val anchorV
         }
         myBarLayout?.setOnClickListener {
             // myBarClickListener?.invoke()
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             val intent = Intent()
             intent.putExtra("tab", 1)
             mContext.setResult(RESULT_OK, intent)

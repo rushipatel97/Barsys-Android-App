@@ -82,11 +82,14 @@ import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
+import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
+import com.app.barsys.models.UserModel
+import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.models.VersionModel
 import com.app.barsys.otamodule.app.ConnectionListener
@@ -98,7 +101,9 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonString
+import com.app.barsys.utils.Config.Companion.getPrefBoolean
 import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Config.Companion.setPrefBoolean
 import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
@@ -152,13 +157,16 @@ import com.app.barsys.utils.Constants.playlist
 import com.app.barsys.utils.Constants.videos
 import com.app.barsys.utils.Constants.videosVersion
 import com.app.barsys.utils.FreeMixerDialog
+import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
+import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
 import eightbitlab.com.blurview.BlurView
@@ -200,6 +208,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var systemResetTv: TextView
     private lateinit var deviceTv: TextView
     private lateinit var deviceLayout: RelativeLayout
+    private lateinit var mainLayout: RelativeLayout
     private lateinit var settingsLayout: RelativeLayout
     private lateinit var myDrinkLayout: LinearLayout
     private lateinit var mixlistLayout: LinearLayout
@@ -267,52 +276,72 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
-                setViewPager()
-                // comment for lock screen
-                /* if (Commons.isHostModeEnable()) {
-                     setTab(1)
-                 } else {
-                     setTab(3)
-                 }*/
-                setTab(3)
-
-                getFirebaseResult()
-                setDeepLinks()
-            } else {
-                isFromOpen = true
-                versionCount = 21
-                if (!isDestroyed) {
-                    //fileProgressDialog = Config.customProgressBar(this)
-                    progressLayout.visibility = View.VISIBLE
-                    bottomView.visibility = View.GONE
+                val fromLoginFlow = intent.getBooleanExtra("fromLoginFlow", false)
+                if (fromLoginFlow) {
+                    callWithLoginApis()
+                } else {
+                    setViewPager()
+                    setTab(3)
+                    getFirebaseResult()
+                    setDeepLinks()
+                    setNamedUserAttributes()
                 }
-                startTimer()
+            } else {
+                if (Commons.isSuccessLogin(this) && LoginFlowDialogs.checkAllDataUpdatedForNavigation(
+                        this
+                    )
+                ) {
+                    callWithLoginApis()
+                } else {
+                    viewPager.visibility = View.GONE
+                    mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.explore_dummy_bg))
+                    setViewPager()
+                    setTab(3)
+                    Commons.showLoginAskingDialog(
+                        this,
+                        object : Commons.Companion.LoginAskingDialogClickListener {
+                            override fun onNextClicked() {
 
-                getExploreVideos(this, GetExploreVideos)
-                getBlogs(this, GetBlogs)
-                getRecipeApicall(this, RecipeApiCall)
-                getAllplaylist(this, PlayListApiCall)
-                getBars(this, getBarsData)
-                getMixologists(this, UserMixlogists)
-                brandApicall(this, IngredientsBrandCall)
-                getIngredientsApicall(this, IngredientsApiCall)
-                getIngredientMixerApicall(this, IngredientMixerApiCall)
-                searchMapping(this, SearchMappingApiCall)
-                garnishApicall(this, GarnishApiCall)
-                glassApicall(this, GlassApiCall)
-                iceApicall(this, IceApiCall)
-                getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
-                getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
-                getUserPlaylist(this, GetUserPlaylist)
-                getUserPlaylistMapping(this, GetUserPlaylistMapping)
-                getUserFavourite(this, GetUserFavoritesApiCall)
-                getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
-                getBuParentIngredients(this, Constants.GetBuParentIngredients)
-                getVersion(this, Constants.FirstVersionApiCall)
-                setTab(3)
-                getFirebaseResult()
+                            }
+
+                            override fun onSkipClicked() {
+                                isFromOpen = true
+                                versionCount = 12
+                                mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.load_screen_bg))
+                                if (!isDestroyed) {
+                                    //fileProgressDialog = Config.customProgressBar(this)
+                                    progressLayout.visibility = View.VISIBLE
+                                    bottomView.visibility = View.GONE
+                                    // viewPager.visibility = View.GONE
+                                }
+                                startTimer()
+
+                                getCommonRecipeApicall(this@HomeActivity, RecipeApiCall)
+                                getCommonExploreVideos(this@HomeActivity, GetExploreVideos)
+                                getCommonBlogs(this@HomeActivity, GetBlogs)
+                                getCommonIngredientsApicall(this@HomeActivity, IngredientsApiCall)
+                                getCommonIngredientMixerApicall(
+                                    this@HomeActivity,
+                                    IngredientMixerApiCall
+                                )
+                                commonIceApicall(this@HomeActivity, IceApiCall)
+                                commonGlassApicall(this@HomeActivity, GlassApiCall)
+                                commonGarnishApicall(this@HomeActivity, GarnishApiCall)
+                                commonBrandApicall(this@HomeActivity, IngredientsBrandCall)
+                                getCommonAllplaylist(this@HomeActivity, PlayListApiCall)
+                                getBars(this@HomeActivity, getBarsData)
+                                getCommonMixologists(this@HomeActivity, UserMixlogists)
+                            }
+                        })
+
+                }
+
             }
-            callSessionApi()
+
+            if (getPrefString(authToken) != "") {
+                callSessionApi()
+            }
+
             (this as BaseActivity).getStationsWithDeviceName(
                 this,
                 Constants.GetStations
@@ -321,7 +350,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
         Log.d("TAG", "checkMachineExistence: ${getPrefString(authToken)}")
-
         /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
             val parsedData = Constants.parseMessage(message)
@@ -334,6 +362,67 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             println(e.message)
         }*/
 
+    }
+
+    fun setNamedUserAttributes() {
+        val airshipNamedUserId = UAirship.shared().contact.namedUserId
+        if (airshipNamedUserId.isNullOrEmpty()) {
+            val userId: Int = Config.getPrefInt(Constants.userId)
+            if (userId != 0) {
+                var userName = Config.getPrefString(Constants.userName)
+                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
+                var userEmail = Config.getPrefString(Constants.userEmail)
+
+                UAirship.shared().contact.identify(userId.toString())
+                UAirship.shared().contact.editAttributes()
+                    .setAttribute("username", userName!!)
+                    .setAttribute("mobile_phone", phoneNumber!!)
+                    .setAttribute("email", userEmail!!)
+                    .apply()
+            }
+            Log.e("checkNamedUser", "userId: " + userId)
+        }
+        Log.e("checkNamedUser", "airshipNamedUserId: " + airshipNamedUserId)
+
+    }
+
+    private fun callWithLoginApis() {
+        isFromOpen = true
+        versionCount = 21
+        if (!isDestroyed) {
+            //fileProgressDialog = Config.customProgressBar(this)
+            progressLayout.visibility = View.VISIBLE
+            bottomView.visibility = View.GONE
+            viewPager.visibility = View.GONE
+        }
+        startTimer()
+
+        getExploreVideos(this, GetExploreVideos)
+        getBlogs(this, GetBlogs)
+        getRecipeApicall(this, RecipeApiCall)
+        getAllplaylist(this, PlayListApiCall)
+        getBars(this, getBarsData)
+        getMixologists(this, UserMixlogists)
+        brandApicall(this, IngredientsBrandCall)
+        getIngredientsApicall(this, IngredientsApiCall)
+        getIngredientMixerApicall(this, IngredientMixerApiCall)
+        searchMapping(this, SearchMappingApiCall)
+        garnishApicall(this, GarnishApiCall)
+        glassApicall(this, GlassApiCall)
+        iceApicall(this, IceApiCall)
+        getUserInventoryBase(this, UserInventoryBaseGetApiCallL)
+        getUserInventoryMixer(this, UserInventoryMixerGetApiCallL)
+        getUserPlaylist(this, GetUserPlaylist)
+        getUserPlaylistMapping(this, GetUserPlaylistMapping)
+        getUserFavourite(this, GetUserFavoritesApiCall)
+        getUserCustomRecipeApicall(
+            this,
+            Constants.UserRecipeGetApiCall2
+        )
+        getBuParentIngredients(this, Constants.GetBuParentIngredients)
+        getVersion(this, Constants.FirstVersionApiCall)
+        setTab(3)
+        getFirebaseResult()
     }
 
     private fun setDeepLinks() {
@@ -418,20 +507,58 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         titleTv = findViewById(R.id.titleTv)
         subTitleTv = findViewById(R.id.subTitleTv)
         progressTextTv = findViewById(R.id.progressTextTv)
+        mainLayout = findViewById(R.id.mainLayout)
+
+        mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.load_screen_bg))
 
         homeView.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
             setTab(1)
         }
         createView.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             setTab(2)
         }
         exploreView.setOnClickListener {
             setTab(3)
         }
         myBarView.setOnClickListener {
+            /*if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }*/
+
             setTab(4)
         }
         moreView.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             if (whichDeviceSelect == -1) {
                 clickOnBluetooth()
             } else {
@@ -541,7 +668,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         versionTv.setText("Version " + versionName)
 
+        if (!Commons.isSuccessLogin(this) || !LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+            logoutTv.visibility = View.GONE
+        } else {
+            logoutTv.visibility = View.VISIBLE
+        }
+
         deviceInfoTv.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.disconnectble(this)
                 drawerLayout.closeDrawer(GravityCompat.END)
@@ -573,6 +715,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         myBarLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
+
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
             val intent = Intent(this, MyBarActivity::class.java)
             startActivityForResult(intent, 111)
         }
@@ -645,11 +796,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
              emailIntent.putExtra(Intent.EXTRA_SUBJECT, "Support")
              startActivity(Intent.createChooser(emailIntent, "Ask Support"))*/
         })
+        if (!Commons.isSuccessLogin(this)) {
+            userNameTv.text = "UserName"
+            Glide.with(this).load(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+        } else {
+            userNameTv.text = getPrefString(Constants.userName)
+            val imageString = getPrefString(Constants.userDisplayImage)
+            Glide.with(this).load(imageString)
+                .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+        }
 
-        userNameTv.text = getPrefString(Constants.userName)
-        val imageString = getPrefString(Constants.userDisplayImage)
-        Glide.with(this).load(imageString)
-            .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
 
         systemResetTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
@@ -670,6 +826,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         logoutTv.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
             drawerLayout.closeDrawer(GravityCompat.END)
             openLogOutDialog()
         }
@@ -681,12 +845,30 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         yourProfileTv.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, YourInfoActivity::class.java)
             startActivity(intent)
         }
 
         userNameLayout.setOnClickListener {
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             drawerLayout.closeDrawer(GravityCompat.END)
             val intent = Intent(this, YourInfoActivity::class.java)
             startActivity(intent)
@@ -711,6 +893,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_connected))
                 }
             } else {
+                if (!Commons.isSuccessLogin(this)) {
+                    Commons.showLoginAskingDialog(this)
+                    return@setOnClickListener
+                } else {
+                    if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                        return@setOnClickListener
+                    }
+                }
+
                 deviceInfoTv.visibility = View.GONE
                 //deviceIcon.visibility = View.GONE
                 systemResetTv.visibility = View.GONE
@@ -723,6 +914,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.white))*/
                 rightArrowDevice.rotation = 0f
                 // deviceTv.setTextColor(resources.getColor(R.color.white))
+
                 if (mBindedService != null && mBindedService!!.btConnect) {
                     mBindedService!!.disconnectble(this)
                 } else {
@@ -815,18 +1007,45 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         myDrinkLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             val intent = Intent(this, MyDrinksActivity::class.java)
             startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         mixlistLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
+            /* if (!Commons.isSuccessLogin(this)) {
+                 Commons.showLoginAskingDialog(this)
+                 return@setOnClickListener
+             } else {
+                 if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                     return@setOnClickListener
+                 }
+             }*/
+
             val intent = Intent(this, AllMixListActivity::class.java)
             startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         favoriteLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
+
             val intent = Intent(this, MyFavoritesActivity::class.java)
             startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
@@ -1845,7 +2064,145 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
 
+        } else if (tag.equals("loginV1", ignoreCase = true)) {
+            if (LoginFlowDialogs.isFromLogin) {
+                parseLoginSignup(
+                    jsonElement,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            } else {
+                LoginFlowDialogs.signUpDialog(this)
+                Toast.makeText(
+                    this,
+                    resources.getString(R.string.error_msg_number_registerd),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+
+        } else if (tag.equals("verifyPhone", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                LoginFlowDialogs.confirmCodeDialog(
+                    this,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            }
+        } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
+            if (jsonElement is JsonObject) {
+                LoginFlowDialogs.confirmCodeDialog(
+                    this,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            }
+        } else if (tag.equals("signupOtp", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                Config.setPrefBoolean(Constants.codeVerified, true)
+                LoginFlowDialogs.cancelCountDownTimer()
+
+                if (LoginFlowDialogs.isFromLogin) {
+                    if (LoginFlowDialogs.checkAllDataUpdated(this)) {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        intent.putExtra("fromLoginFlow", true)
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finishAffinity()
+                    }
+                } else {
+                    val userModel = UserModel("", "", "", 0, 0)
+                    userModel.phone_number = LoginFlowDialogs.phoneString
+                    val jsonString = Gson().toJson(userModel)
+                    signUpCallv1(this, userModel, "signupApiCall")
+                }
+            } else {
+                showToast(resources.getString(R.string.str_please_enter_valid_otp));
+            }
+        } else if (tag.equals("signupApiCall", ignoreCase = true)) {
+            parseLoginSignup(jsonElement, false, "")
+            showToast(resources.getString(R.string.str_mobile_number_is_registered))
+        } else if (tag.equals("updateUser", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefLong(Constants.userDob, userModelUpdate!!.dateOfBirth)
+            showToast(resources.getString(R.string.str_dob_is_registered))
+            LoginFlowDialogs.enterNameDialog(this)
+        } else if (tag.equals("updateUserForName", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefString(Constants.userName, userModelUpdate!!.username)
+            showToast(resources.getString(R.string.str_user_name_is_registered))
+
+            val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
+            if (!preferenceOne) {
+                getPreferenceQuestions(this, "0", Constants.GetPreferenceQuestion)
+            } else {
+                val intent = Intent(this, HomeActivity::class.java)
+                intent.putExtra("fromLoginFlow", true)
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                startActivity(intent)
+                finishAffinity()
+            }
+        } else if (tag.equals(Constants.GetPreferenceQuestion, ignoreCase = true)) {
+            val preferenceQuestionList =
+                PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
+            if (preferenceQuestionList.isNotEmpty()) {
+                LoginFlowDialogs.enterPreferenceOneDialog(this, preferenceQuestionList)
+            } else {
+                // showToast("No Data Found")
+                Handler().postDelayed(kotlinx.coroutines.Runnable {
+                    getPreferenceQuestions(
+                        this,
+                        "1",
+                        Constants.GetLastPreferenceQuestion
+                    )
+                }, 50)
+            }
+        } else if (tag.equals(Constants.AddPreferenceQuestion, true)) {
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Handler().postDelayed(kotlinx.coroutines.Runnable {
+                if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
+                    getPreferenceQuestions(
+                        this,
+                        "1",
+                        Constants.GetLastPreferenceQuestion
+                    )
+                }
+            }, 50)
+
+        } else if (tag.equals(Constants.GetLastPreferenceQuestion, true)) {
+            val preferenceQuestionList =
+                PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
+            if (preferenceQuestionList.isNotEmpty()) {
+                LoginFlowDialogs.enterPreferenceTwoDialog(this, preferenceQuestionList)
+            } else {
+                showToast("No Data Found")
+            }
+        } else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Config.setPrefBoolean(Constants.preferenceTwo, true)
+            Handler().postDelayed(kotlinx.coroutines.Runnable {
+                if (LoginFlowDialogs.preferenceTwoDialog != null && !LoginFlowDialogs.preferenceTwoDialog!!.isShowing) {
+                    showToast(resources.getString(R.string.str_preferences_are_registered))
+
+                    val intent = Intent(this, HomeActivity::class.java)
+                    intent.putExtra("fromLoginFlow", true)
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                    finishAffinity()
+                }
+            }, 50)
         }
+    }
+
+    override fun error(error: String?, tag: String?) {
+        if (tag.equals("loginV1", ignoreCase = true)) {
+            if (LoginFlowDialogs.isFromLogin) {
+                LoginFlowDialogs.loginDialog(this)
+                Commons.showMessage(this, error)
+            } else {
+                verifyphonenumberv1(this, LoginFlowDialogs.phoneString, "verifyPhone")
+            }
+        }
+
     }
 
 
@@ -1923,6 +2280,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setViewPager()
                 setTab(3)
                 setDeepLinks()
+                setNamedUserAttributes()
             }
             if (progressLayout.visibility == View.VISIBLE) {
                 /* dismissCustomProgress(fileProgressDialog, this@HomeActivity)
@@ -1931,15 +2289,21 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                  }, 100)*/
                 progressLayout.visibility = View.GONE
                 bottomView.visibility = View.VISIBLE
+                viewPager.visibility = View.VISIBLE
                 stopTimer()
 
                 /*val intent = Intent(this, BarsysGuideActivity::class.java)
                 startActivity(intent)*/
-                val intent = FlutterActivity
-                    .withNewEngine()
-                    .initialRoute("barsys_app_tutorial")
-                    .build(this)
-                startActivity(intent)
+                val isOnBoardingOpen = getPrefBoolean("isOnBoardingOpen")
+                if (!isOnBoardingOpen) {
+                    setPrefBoolean("isOnBoardingOpen", true)
+                    val intent = FlutterActivity
+                        .withNewEngine()
+                        .initialRoute("barsys_app_tutorial")
+                        .build(this)
+                    startActivity(intent)
+                }
+
                 /*  val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
                   startActivity(intent)*/
             } else {
@@ -1969,10 +2333,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onDrawerOpened(drawerView: View) {
-        userNameTv.text = getPrefString(Constants.userName)
-        val imageString = getPrefString(Constants.userDisplayImage)
-        Glide.with(this).load(imageString)
-            .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+        if (!Commons.isSuccessLogin(this)) {
+            userNameTv.text = "UserName"
+            Glide.with(this).load(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+        } else {
+            userNameTv.text = getPrefString(Constants.userName)
+            val imageString = getPrefString(Constants.userDisplayImage)
+            Glide.with(this).load(imageString)
+                .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
+        }
         setDeviceUi()
         // ExploreFragment().pauseVideo()
     }

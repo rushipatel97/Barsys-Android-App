@@ -16,6 +16,7 @@ import com.app.barsys.activities.RecipeListActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
@@ -62,6 +63,11 @@ class RecipeListAdapter(
         }
 
         holder.heart_tv.setOnClickListener {
+            if (Config.getPrefString(Constants.authToken).isNullOrEmpty()) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            }
+
             val likeUnlikeModel: LikeUnlikeModel
             if (recipeModel.isCustom == 1) {
                 if (recipeModel.likedByYou == 1) {

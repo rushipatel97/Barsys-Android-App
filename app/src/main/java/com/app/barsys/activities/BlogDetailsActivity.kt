@@ -56,12 +56,17 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface, RecipeAdapter.Cra
         setContentView(R.layout.activity_blog_details)
         init()
         blogPostId = intent.getIntExtra("blogPostId", 0)
-        updateViewOfNews(this, blogPostId, "updateviewofnews")
-        fkUserId = getPrefInt(userId)
-        getNewsdetails(this, blogPostId, "getNewsdetails")
+        if (Config.getPrefString(Constants.authToken) != "") {
+            updateViewOfNews(this, blogPostId, "updateviewofnews")
+            fkUserId = getPrefInt(userId)
+            getNewsdetails(this, blogPostId, "getNewsdetails")
 
-        val postCountModel = PostCountModel(fkUserId, blogPostId, "2", 1)
-        postCount(this, postCountModel, PostCountApiCall)
+            val postCountModel = PostCountModel(fkUserId, blogPostId, "2", 1)
+            postCount(this, postCountModel, PostCountApiCall)
+        } else {
+            getCommonNewsDetails(this, blogPostId, "getNewsdetails")
+        }
+
 
     }
 

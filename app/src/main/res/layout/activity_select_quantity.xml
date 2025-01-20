@@ -330,7 +330,7 @@
             android:id="@+id/tvMaxVolume"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/max_volume_25_26_oz"
+            android:text="@string/max_volume_25_26_o"
             android:textColor="@color/white" />
     </LinearLayout>
 

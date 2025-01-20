@@ -259,7 +259,6 @@ class SelectQuantityActivity : BaseActivity() {
              } else {
                  enterQtyEdt.setText(qty.toString())
              }*/
-
             if (isMlSelect) {
                 enterQtyEdt.setText(qty.toInt().toString())
             } else {
@@ -749,7 +748,7 @@ class SelectQuantityActivity : BaseActivity() {
             if (isMlSelect) {
                 tvMaxVolume.text = resources.getString(R.string.max_volume_750_ml)
             } else {
-                tvMaxVolume.text = resources.getString(R.string.max_volume_25_26_oz)
+                tvMaxVolume.text = resources.getString(R.string.max_volume_25_26_o)
             }
         } else {
             if (isMlSelect) {

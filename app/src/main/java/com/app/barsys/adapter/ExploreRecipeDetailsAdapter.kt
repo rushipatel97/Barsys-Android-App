@@ -13,8 +13,10 @@ import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -47,6 +49,15 @@ class ExploreRecipeDetailsAdapter(
         holder.subTitleTv.text = allMixList.description
 
         holder.heart_tv.setOnClickListener {
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             val likeUnlikeModel: LikeUnlikeModel
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0

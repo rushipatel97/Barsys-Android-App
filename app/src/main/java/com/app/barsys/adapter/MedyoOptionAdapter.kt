@@ -19,7 +19,10 @@ import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 import eightbitlab.com.blurview.BlurView
@@ -64,6 +67,15 @@ class MedyoOptionAdapter(
             .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
             .into(holder.recipeImg)
         holder.exploreRecipeLayout.setOnClickListener {
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             if (position == 0 || position == 1 || position == 2) {
                 val intent = Intent(mContext, MedyoRecipeActivity::class.java)
                 intent.putExtra("title", crowdFavorite.title)

@@ -17,9 +17,11 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.utils.Commons
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 
@@ -71,6 +73,15 @@ class MixListDetailsAdapter(
         Config.setLikeDislike(allMixList.likedByYou, holder.heartIv)
 
         holder.heartIv.setOnClickListener {
+            if (!Commons.isSuccessLogin(mContext)) {
+                Commons.showLoginAskingDialog(mContext)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(mContext)) {
+                    return@setOnClickListener
+                }
+            }
+
             val likeUnlikeModel: LikeUnlikeModel
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0

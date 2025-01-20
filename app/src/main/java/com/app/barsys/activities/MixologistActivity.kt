@@ -56,6 +56,13 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.makeramen.roundedimageview.RoundedImageView
+import com.app.barsys.models.PreferenceQuestionsModel
+import com.app.barsys.models.UserModel
+import com.app.barsys.models.UserModelUpdate
+import com.google.gson.JsonObject
+import com.app.barsys.utils.LoginFlowDialogs
+import android.widget.Toast
+
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 import io.flutter.embedding.engine.FlutterEngine
@@ -125,16 +132,16 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             return
         }
         shareImg.setOnClickListener {
-           /* createDynamicLinkForMixList(
-                mixologist!!.id,
-                mixologist!!.username!!,
-                mixologist!!.aboutMe!!,
-                mixologist!!.userCoverImage!!,
-                this
-            )
-            val fkUserId: Int = Config.getPrefInt(Constants.userId)
-            val postShareModel = PostShareModel(fkUserId, mixologist!!.id, "1")
-            postShare(this, postShareModel, Constants.PostShareApiCall)*/
+            /* createDynamicLinkForMixList(
+             mixologist!!.id,
+             mixologist!!.username!!,
+             mixologist!!.aboutMe!!,
+             mixologist!!.userCoverImage!!,
+             this
+         )
+         val fkUserId: Int = Config.getPrefInt(Constants.userId)
+         val postShareModel = PostShareModel(fkUserId, mixologist!!.id, "1")
+         postShare(this, postShareModel, Constants.PostShareApiCall)*/
 
             createDyanmicLinkForAll(
                 mixologist!!.id,
@@ -151,7 +158,13 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         titleTv.text = mixologist?.username
 
         setViewPager(mixologistViewPager, buttons)
-        getMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
+
+        if (Config.getPrefString(Constants.authToken) != "") {
+            getMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
+        } else {
+            getCommonMixologistDrinks(this, mixologist?.id!!, Constants.GetMixologistsDrinks)
+        }
+
 
 
         moreIv.setOnClickListener {
@@ -189,7 +202,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         })
     }
 
-    private class ViewPagerAdapter constructor(manager: FragmentManager) :
+    private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
         override fun getItem(position: Int): Fragment {
@@ -227,7 +240,8 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
 
             //Deleting Recipes
             val recipeIds: ArrayList<Int> = ArrayList()
-            val recipes = AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(mixologist!!.id)
+            val recipes =
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(mixologist!!.id)
             if (recipes != null) {
                 for (rId in recipes) {
                     recipeIds.add(rId.id)
@@ -236,7 +250,8 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
 
             AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteByUser(mixologist!!.id)
             for (rId in recipeIds) {
-                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAllForRecipe(rId)
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()
+                    ?.deleteAllForRecipe(rId)
                 AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
                     ?.deleteAllForRecipe(rId)
                 AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
@@ -285,7 +300,145 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             if (cocktailFragment.isAdded) {
                 cocktailFragment.setAdapter(recipeModels)
             }
+        } else if (tag.equals("loginV1", ignoreCase = true)) {
+            if (LoginFlowDialogs.isFromLogin) {
+                parseLoginSignup(
+                    jsonElement,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            } else {
+                Toast.makeText(
+                    this,
+                    resources.getString(R.string.error_msg_number_registerd),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+
+        } else if (tag.equals("verifyPhone", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                LoginFlowDialogs.confirmCodeDialog(
+                    this,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            }
+        } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
+            if (jsonElement is JsonObject) {
+                LoginFlowDialogs.confirmCodeDialog(
+                    this,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            }
+        } else if (tag.equals("signupOtp", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                Config.setPrefBoolean(Constants.codeVerified, true)
+                LoginFlowDialogs.cancelCountDownTimer()
+
+                if (LoginFlowDialogs.isFromLogin) {
+                    if (LoginFlowDialogs.checkAllDataUpdated(this)) {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        intent.putExtra("fromLoginFlow", true)
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finishAffinity()
+                    }
+                } else {
+                    val userModel = UserModel("", "", "", 0, 0)
+                    userModel.phone_number = LoginFlowDialogs.phoneString
+                    val jsonString = Gson().toJson(userModel)
+                    signUpCallv1(this, userModel, "signupApiCall")
+                }
+            } else {
+                showToast(resources.getString(R.string.str_please_enter_valid_otp))
+            }
+        } else if (tag.equals("signupApiCall", ignoreCase = true)) {
+            parseLoginSignup(jsonElement, false, "")
+            showToast(resources.getString(R.string.str_mobile_number_is_registered))
+        } else if (tag.equals("updateUser", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefLong(Constants.userDob, userModelUpdate!!.dateOfBirth)
+            showToast(resources.getString(R.string.str_dob_is_registered))
+            LoginFlowDialogs.enterNameDialog(this)
+        } else if (tag.equals("updateUserForName", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefString(Constants.userName, userModelUpdate!!.username)
+            showToast(resources.getString(R.string.str_user_name_is_registered))
+
+            val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
+            if (!preferenceOne) {
+                getPreferenceQuestions(this, "0", Constants.GetPreferenceQuestion)
+            } else {
+                val intent = Intent(this, HomeActivity::class.java)
+                intent.putExtra("fromLoginFlow", true)
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                startActivity(intent)
+                finishAffinity()
+            }
+        } else if (tag.equals(Constants.GetPreferenceQuestion, ignoreCase = true)) {
+            val preferenceQuestionList =
+                PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
+            if (preferenceQuestionList.isNotEmpty()) {
+                LoginFlowDialogs.enterPreferenceOneDialog(this, preferenceQuestionList)
+            } else {
+                // showToast("No Data Found")
+                Handler().postDelayed(kotlinx.coroutines.Runnable {
+                    getPreferenceQuestions(
+                        this,
+                        "1",
+                        Constants.GetLastPreferenceQuestion
+                    )
+                }, 50)
+            }
+        } else if (tag.equals(Constants.AddPreferenceQuestion, true)) {
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Handler().postDelayed(kotlinx.coroutines.Runnable {
+                if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
+                    getPreferenceQuestions(
+                        this,
+                        "1",
+                        Constants.GetLastPreferenceQuestion
+                    )
+                }
+            }, 50)
+
+        } else if (tag.equals(Constants.GetLastPreferenceQuestion, true)) {
+            val preferenceQuestionList =
+                PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
+            if (preferenceQuestionList.isNotEmpty()) {
+                LoginFlowDialogs.enterPreferenceTwoDialog(this, preferenceQuestionList)
+            } else {
+                showToast("No Data Found")
+            }
+        } else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Config.setPrefBoolean(Constants.preferenceTwo, true)
+            Handler().postDelayed(kotlinx.coroutines.Runnable {
+                if (LoginFlowDialogs.preferenceTwoDialog != null && !LoginFlowDialogs.preferenceTwoDialog!!.isShowing) {
+                    showToast(resources.getString(R.string.str_preferences_are_registered))
+
+                    val intent = Intent(this, HomeActivity::class.java)
+                    intent.putExtra("fromLoginFlow", true)
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                    finishAffinity()
+                }
+            }, 50)
         }
+    }
+
+    override fun error(error: String?, tag: String?) {
+        if (tag.equals("loginV1", ignoreCase = true)) {
+            if (LoginFlowDialogs.isFromLogin) {
+                Commons.showMessage(
+                    this, error
+                )
+            } else {
+                verifyphonenumberv1(this, LoginFlowDialogs.phoneString, "verifyPhone")
+            }
+        }
+
     }
 
     @Deprecated("Deprecated in Java")
@@ -299,20 +452,20 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
 
                 if (isTabSelected == 2) {
                     val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
+                        data.getBooleanExtra("fromRecipeDetails", false)
 
                     if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val recipeId: Int? = data.getIntExtra("recipeId", 0)
                         val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
+                            data.getBooleanExtra("isCustom", false)
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
 
                         val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                            data.getBooleanExtra("isFromParentChildCheck", false)
                         if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                             intent.putExtra("parentChildMapJson", parentChildMapJson)
                             intent.putExtra("isFromParentChildCheck", true)
                         }
@@ -356,14 +509,14 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                             allIds.add(liquor.fkIngredientBase)
                         }
                         /* for (liquor in filteredIngredients) {
-                             isItemAvailable = Constants.isStationInIngredientsList(
-                                 stationModelList as ArrayList<StationModel>,
-                                 liquor
-                             )
-                             if (!isItemAvailable) {
-                                 break
-                             }
-                         }*/
+                         isItemAvailable = Constants.isStationInIngredientsList(
+                             stationModelList as ArrayList<StationModel>,
+                             liquor
+                         )
+                         if (!isItemAvailable) {
+                             break
+                         }
+                     }*/
                     }
                     mixerallIds.clear()
 
@@ -430,7 +583,10 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                                             }
                                         }
                                     }
-                                    Log.d("TAG", "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable")
+                                    Log.d(
+                                        "TAG",
+                                        "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable"
+                                    )
                                     if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                         val gson = Gson()
                                         val parentChildMapJson = gson.toJson(parentChildMap)
@@ -672,12 +828,16 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             searchableDeviceDialog!!.setContentView(R.layout.dialog_device_listing)
             searchableDeviceDialog!!.show()
         }
-        val closeImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.closeImageView)
+        val closeImageView =
+            searchableDeviceDialog!!.findViewById<ImageView>(R.id.closeImageView)
         val backImageView = searchableDeviceDialog!!.findViewById<ImageView>(R.id.backImageView)
         val deviceDemoImg = searchableDeviceDialog!!.findViewById<ImageView>(R.id.deviceDemoImg)
-        val recyclerView = searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
-        val lookingDeviceTv = searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
-        val deviceTypeName = searchableDeviceDialog!!.findViewById<TextView>(R.id.deviceTypeName)
+        val recyclerView =
+            searchableDeviceDialog!!.findViewById<RecyclerView>(R.id.recyclerView)
+        val lookingDeviceTv =
+            searchableDeviceDialog!!.findViewById<TextView>(R.id.lookingDeviceTv)
+        val deviceTypeName =
+            searchableDeviceDialog!!.findViewById<TextView>(R.id.deviceTypeName)
         val blurView = searchableDeviceDialog!!.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
@@ -709,7 +869,8 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             for (key in hashMap2.keys) {
                 list.add(hashMap2[key]!!)
             }
-            val adapter = AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+            val adapter =
+                AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
             adapter.dialog = searchableDeviceDialog
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter
@@ -827,7 +988,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             val parentChain: List<IngredientsTable> =
                 Constants.getParentChain(this, allIds)
             /* val childChain: List<IngredientsTable> =
-                 Constants.getChildChain(this, allIds)*/
+             Constants.getChildChain(this, allIds)*/
             if (parentChain.isNotEmpty()) {
                 for (id in allIds) {
                     val ingredient =
@@ -842,45 +1003,45 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                                 }
                             }
                             /*ingredient =
-                                AppDatabase.getDatabase(this)?.ingredientsDao()
-                                    ?.getIngredientById(ingredient.parent_ingredient_id)*/
+                            AppDatabase.getDatabase(this)?.ingredientsDao()
+                                ?.getIngredientById(ingredient.parent_ingredient_id)*/
                         }
                     }
                     //   }
                 }
             }
             /*if (childChain.isNotEmpty()) {
-                for (id in allIds) {
-                    val children =
-                        AppDatabase.getDatabase(this)?.ingredientsDao()
-                            ?.getIngredientsByParentId(id)
-                    if (children != null) {
-                        outer@ for (child in children) {
-                            if (!child.name.contains("flavored", true) && !child.name.contains(
-                                    "infused",
-                                    true
-                                )
-                            ) {
-                                for (stationItem in stationModelList) {
-                                    if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
-                                        parentChildMap[id] = stationItem.ingredient
-                                        break@outer
-                                    }
+            for (id in allIds) {
+                val children =
+                    AppDatabase.getDatabase(this)?.ingredientsDao()
+                        ?.getIngredientsByParentId(id)
+                if (children != null) {
+                    outer@ for (child in children) {
+                        if (!child.name.contains("flavored", true) && !child.name.contains(
+                                "infused",
+                                true
+                            )
+                        ) {
+                            for (stationItem in stationModelList) {
+                                if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
+                                    parentChildMap[id] = stationItem.ingredient
+                                    break@outer
                                 }
                             }
                         }
                     }
                 }
-            }*/
+            }
+        }*/
 
 
             /*  parentChain?.let { allIds.addAll(it.map { item -> item.id }) }
-              childChain?.let { allIds.addAll(it.map { item -> item.id }) }
+          childChain?.let { allIds.addAll(it.map { item -> item.id }) }
 
-              isItemAvailable = isStationInParentIngredientsList(
-                  allIds,
-                  stationModelList as ArrayList<StationModel>
-              )*/
+          isItemAvailable = isStationInParentIngredientsList(
+              allIds,
+              stationModelList as ArrayList<StationModel>
+          )*/
             var isMatchOriginalId = false
             var isMatchStationId = false
             outer@ for (id in allIds) {
@@ -951,46 +1112,47 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         val parentChainMixer: List<MixersTable> =
             Constants.getParentMixerChain(this, mixerallIds)
         /* val childChainMixer: List<MixersTable> =
-             Constants.getChildChainMixer(this, mixerallIds)*/
+         Constants.getChildChainMixer(this, mixerallIds)*/
         var mixerallIdsToAdd: MutableList<Int> = java.util.ArrayList()
 
         if (parentChainMixer.isNotEmpty()) {
             /* for (id in mixerallIds) {
-                 var ingredient =
-                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
-                 outer@ while (true) {
-                     if (ingredient != null) {
-                         if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
-                                 "flavored",
-                                 true
-                             ) && !ingredient.name.contains(
-                                 "infused", true
-                             )
-                         ) {
-                             for (stationItem in stationModelList) {
-                                 if (id == stationItem.ingredient || ingredient.parent_ingredient_id == stationItem.ingredient) {
-                                     parentChildMap[id] = stationItem.ingredient
+             var ingredient =
+                 AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+             outer@ while (true) {
+                 if (ingredient != null) {
+                     if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+                             "flavored",
+                             true
+                         ) && !ingredient.name.contains(
+                             "infused", true
+                         )
+                     ) {
+                         for (stationItem in stationModelList) {
+                             if (id == stationItem.ingredient || ingredient.parent_ingredient_id == stationItem.ingredient) {
+                                 parentChildMap[id] = stationItem.ingredient
 
-                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                         mixerallIds.add(stationItem.ingredient)
-                                     }
-                                     break@outer
-                                     Log.e("justCheck", "getParentChildMixListData: ")
+                                 if (!mixerallIds.contains(stationItem.ingredient)) {
+                                     mixerallIds.add(stationItem.ingredient)
                                  }
+                                 break@outer
+                                 Log.e("justCheck", "getParentChildMixListData: ")
                              }
-                             ingredient =
-                                 AppDatabase.getDatabase(this)?.mixersDao()
-                                     ?.getIngredientsById(ingredient.parent_ingredient_id)
-                         } else {
-                             break@outer
                          }
+                         ingredient =
+                             AppDatabase.getDatabase(this)?.mixersDao()
+                                 ?.getIngredientsById(ingredient.parent_ingredient_id)
+                     } else {
+                         break@outer
                      }
                  }
-             }*/
+             }
+         }*/
             val iterator = mixerallIds.iterator()
             while (iterator.hasNext()) {
                 val id = iterator.next()
-                var ingredient = AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+                var ingredient =
+                    AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
 
                 //   outer@ while (true) {
                 if (ingredient != null) {
@@ -1010,7 +1172,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                             }
                         }
                         /*ingredient = AppDatabase.getDatabase(this)?.mixersDao()
-                            ?.getIngredientsById(ingredient.parent_ingredient_id)*/
+                        ?.getIngredientsById(ingredient.parent_ingredient_id)*/
                     }
                 }
                 //}
@@ -1021,65 +1183,65 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         }
 
         /* if (childChainMixer.isNotEmpty()) {
-             for (id in mixerallIds) {
-                 val children =
-                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
-                 if (children != null) {
-                     outer@ for (child in children) {
-                         if (!child.name.contains("flavored", true) && !child.name.contains(
-                                 "infused",
-                                 true
-                             )
-                         ) {
-                             for (stationItem in stationModelList) {
-                                 if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
-                                     parentChildMap[id] = stationItem.ingredient
-                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                         mixerallIds.add(stationItem.ingredient)
-                                     }
-                                     break@outer
+         for (id in mixerallIds) {
+             val children =
+                 AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
+             if (children != null) {
+                 outer@ for (child in children) {
+                     if (!child.name.contains("flavored", true) && !child.name.contains(
+                             "infused",
+                             true
+                         )
+                     ) {
+                         for (stationItem in stationModelList) {
+                             if (id == stationItem.ingredient || child.id == stationItem.ingredient) {
+                                 parentChildMap[id] = stationItem.ingredient
+                                 if (!mixerallIds.contains(stationItem.ingredient)) {
+                                     mixerallIds.add(stationItem.ingredient)
                                  }
+                                 break@outer
                              }
-                         } else {
-                             break@outer
                          }
+                     } else {
+                         break@outer
                      }
                  }
              }
-         }*/
+         }
+     }*/
         /* if (childChainMixer.isNotEmpty()) {
-             val iterator = mixerallIds.iterator()
-             val mixerallIdsToAdd2 = mutableListOf<Int>() // Collect items to add later
+         val iterator = mixerallIds.iterator()
+         val mixerallIdsToAdd2 = mutableListOf<Int>() // Collect items to add later
 
-             while (iterator.hasNext()) {
-                 val id = iterator.next()
-                 val children =
-                     AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
-                 if (children != null) {
-                     outer@ for (child in children) {
-                         if (!child.name.contains("flavored", true) && !child.name.contains(
-                                 "infused",
-                                 true
-                             )
-                         ) {
-                             for (stationItem in stationModelList) {
-                                 if ((id == stationItem.ingredient && stationItem.type.equals("1")) || child.id == stationItem.ingredient) {
-                                     parentChildMap[id] = stationItem.ingredient
-                                     if (!mixerallIds.contains(stationItem.ingredient)) {
-                                         mixerallIdsToAdd2.add(stationItem.ingredient) // Collect the item to add later
-                                     }
-                                     break@outer
+         while (iterator.hasNext()) {
+             val id = iterator.next()
+             val children =
+                 AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsByParentId(id)
+             if (children != null) {
+                 outer@ for (child in children) {
+                     if (!child.name.contains("flavored", true) && !child.name.contains(
+                             "infused",
+                             true
+                         )
+                     ) {
+                         for (stationItem in stationModelList) {
+                             if ((id == stationItem.ingredient && stationItem.type.equals("1")) || child.id == stationItem.ingredient) {
+                                 parentChildMap[id] = stationItem.ingredient
+                                 if (!mixerallIds.contains(stationItem.ingredient)) {
+                                     mixerallIdsToAdd2.add(stationItem.ingredient) // Collect the item to add later
                                  }
+                                 break@outer
                              }
-                         } else {
-                             break@outer
                          }
+                     } else {
+                         break@outer
                      }
                  }
              }
+         }
 
-             mixerallIds.addAll(mixerallIdsToAdd2)
-         }*/
+         mixerallIds.addAll(mixerallIdsToAdd2)
+     }*/
 
         return mixerallIds
     }

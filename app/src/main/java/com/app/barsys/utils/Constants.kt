@@ -74,6 +74,7 @@ object Constants {
     //picker tags
     const val countryPicker = "COUNTRY_PICKER"
     const val isFromStarterKit = "StarterKit"
+    const val isFromMixologist = "isFromMixologist"
 
     //keys
     const val isFromStationActivity = "isFromStationActivity"
@@ -273,7 +274,9 @@ object Constants {
     const val GetMixologistsDrinks = "getMixologistsDrinks"
     const val GetDrinkDetail = "getDrinkDetail"
     const val GetPreferenceQuestion = "getPreferenceQuestion"
+    const val GetLastPreferenceQuestion = "getLastPreferenceQuestion"
     const val AddPreferenceQuestion = "addPreferenceQuestion"
+    const val AddLastPreferenceQuestion = "addLastPreferenceQuestion"
     const val isCoasterOnBoardOpen = "isCoasterOnBoardOpen"
     const val is360OnBoardOpen = "is360OnBoardOpen"
     const val MoreOptionRequestCode = 555
@@ -281,6 +284,7 @@ object Constants {
     const val IS_BARSYS_360 = 1
     const val IS_BARSYS_2_0 = 2
     var currentInstance: Long = 0
+    var BarsysWebAPP = "BarsysWebAPP"
 
     /*Alert Messages*/
     const val enterUserName = "Please enter username"

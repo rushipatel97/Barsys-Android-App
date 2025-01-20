@@ -9,6 +9,7 @@ import android.os.Bundle
 import android.os.Handler
 import android.provider.MediaStore
 import android.text.InputType
+import android.util.Log
 import android.view.View
 import android.view.Window
 import android.widget.EditText
@@ -33,6 +34,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
+import com.urbanairship.UAirship
 import okhttp3.MultipartBody
 
 class YourInfoActivity : BaseActivity(), ResponseInterface {

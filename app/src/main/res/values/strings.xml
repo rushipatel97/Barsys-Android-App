@@ -109,6 +109,7 @@
     <string name="str_password_changed">Password Changed</string>
     <string name="str_please_enter_valid_otp">Please enter valid otp</string>
     <string name="str_mobile_number_is_registered">Mobile Number is registered</string>
+    <string name="str_wrong_otp">Oops! You have entered wrong code. Please try again</string>
 
     <!--CreateEditMixlist Screen-->
 <!--    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>-->
@@ -295,7 +296,7 @@
     <string name="tutorial">Tutorial</string>
     <string name="station_menu">Station Menu</string>
     <string name="systemResetSuccessful">System Reset Successful!</string>
-    <string name="max_volume_25_26_oz">Maximum Volume: <b>25.36 Oz</b></string>
+    <string name="max_volume_25_26_o">Maximum Volume: <b>25.36 Oz</b></string>
     <string name="max_volume_750_ml">Maximum Volume: <b>750 ml</b></string>
     <string name="max_volume_50_72_oz">Maximum Volume: <b>50.72 Oz</b></string>
     <string name="max_volume_1500_ml">Maximum Volume: <b>1500 ml</b></string>

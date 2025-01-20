@@ -55,10 +55,12 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.AudioFocusManager
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
+import com.app.barsys.utils.LoginFlowDialogs
 
 class ExploreFragment : Fragment() {
     private lateinit var videoViewPager: ViewPager2
@@ -209,6 +211,15 @@ class ExploreFragment : Fragment() {
         seeAllLayoutProducts.visibility = View.GONE
 
         likeImg.setOnClickListener {
+            if (!Commons.isSuccessLogin(requireContext())) {
+                Commons.showLoginAskingDialog(requireContext())
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(requireContext())) {
+                    return@setOnClickListener
+                }
+            }
+
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             (requireContext() as BaseActivity).startActivityForResult(
                 intent,
@@ -222,6 +233,15 @@ class ExploreFragment : Fragment() {
             }
         }
         bluetoothImg.setOnClickListener {
+            if (!Commons.isSuccessLogin(requireContext())) {
+                Commons.showLoginAskingDialog(requireContext())
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(requireContext())) {
+                    return@setOnClickListener
+                }
+            }
+
             if (activity is HomeActivity) {
                 (activity as HomeActivity).clickOnBluetooth()
             }

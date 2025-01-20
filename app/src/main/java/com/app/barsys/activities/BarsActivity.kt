@@ -8,8 +8,8 @@ import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.os.Bundle
-import android.os.CountDownTimer
 import android.os.Handler
+import android.os.CountDownTimer
 import android.os.Looper
 import android.util.Log
 import android.view.View
@@ -19,6 +19,7 @@ import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -39,8 +40,11 @@ import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsDetailsModel
 import com.app.barsys.models.BarsModel
+import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.UserModel
+import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -51,6 +55,7 @@ import com.app.barsys.utils.CenterCropPlayerView
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.bumptech.glide.Glide
@@ -59,6 +64,7 @@ import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
@@ -237,7 +243,144 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 aboutBarsFragment.updateName(barsDetailsModel?.location!!)
             }
             setVideoView(barsDetailsModel)
+        }else if (tag.equals("loginV1", ignoreCase = true)) {
+            if (LoginFlowDialogs.isFromLogin) {
+                parseLoginSignup(
+                    jsonElement,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            } else {
+                Toast.makeText(
+                    this,
+                    resources.getString(R.string.error_msg_number_registerd),
+                    Toast.LENGTH_LONG
+                ).show()
+            }
+
+        } else if (tag.equals("verifyPhone", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                LoginFlowDialogs.confirmCodeDialog(
+                    this,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            }
+        } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
+            if (jsonElement is JsonObject) {
+                LoginFlowDialogs.confirmCodeDialog(
+                    this,
+                    LoginFlowDialogs.isFromLogin,
+                    LoginFlowDialogs.phoneString
+                )
+            }
+        } else if (tag.equals("signupOtp", ignoreCase = true)) {
+            if (jsonElement!!.asBoolean) {
+                Config.setPrefBoolean(Constants.codeVerified, true)
+                LoginFlowDialogs.cancelCountDownTimer()
+
+                if (LoginFlowDialogs.isFromLogin) {
+                    if (LoginFlowDialogs.checkAllDataUpdated(this)) {
+                        val intent = Intent(this, HomeActivity::class.java)
+                        intent.putExtra("fromLoginFlow", true)
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        startActivity(intent)
+                        finishAffinity()
+                    }
+                } else {
+                    val userModel = UserModel("", "", "", 0, 0)
+                    userModel.phone_number = LoginFlowDialogs.phoneString
+                    val jsonString = Gson().toJson(userModel)
+                    signUpCallv1(this, userModel, "signupApiCall")
+                }
+            } else {
+                showToast(resources.getString(R.string.str_please_enter_valid_otp));
+            }
+        } else if (tag.equals("signupApiCall", ignoreCase = true)) {
+            parseLoginSignup(jsonElement, false, "")
+            showToast(resources.getString(R.string.str_mobile_number_is_registered))
+        } else if (tag.equals("updateUser", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefLong(Constants.userDob, userModelUpdate!!.dateOfBirth)
+            showToast(resources.getString(R.string.str_dob_is_registered))
+            LoginFlowDialogs.enterNameDialog(this)
+        } else if (tag.equals("updateUserForName", ignoreCase = true)) {
+            val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
+            Config.setPrefString(Constants.userName, userModelUpdate!!.username)
+            showToast(resources.getString(R.string.str_user_name_is_registered))
+
+            val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
+            if (!preferenceOne) {
+                getPreferenceQuestions(this, "0", Constants.GetPreferenceQuestion)
+            } else {
+                val intent = Intent(this, HomeActivity::class.java)
+                intent.putExtra("fromLoginFlow", true)
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                startActivity(intent)
+                finishAffinity()
+            }
+        } else if (tag.equals(Constants.GetPreferenceQuestion, ignoreCase = true)) {
+            val preferenceQuestionList =
+                PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
+            if (preferenceQuestionList.isNotEmpty()) {
+                LoginFlowDialogs.enterPreferenceOneDialog(this, preferenceQuestionList)
+            } else {
+                // showToast("No Data Found")
+                Handler().postDelayed(kotlinx.coroutines.Runnable {
+                    getPreferenceQuestions(
+                        this,
+                        "1",
+                        Constants.GetLastPreferenceQuestion
+                    )
+                }, 50)
+            }
+        } else if (tag.equals(Constants.AddPreferenceQuestion, true)) {
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Handler().postDelayed(kotlinx.coroutines.Runnable {
+                if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
+                    getPreferenceQuestions(
+                        this,
+                        "1",
+                        Constants.GetLastPreferenceQuestion
+                    )
+                }
+            }, 50)
+
+        } else if (tag.equals(Constants.GetLastPreferenceQuestion, true)) {
+            val preferenceQuestionList =
+                PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
+            if (preferenceQuestionList.isNotEmpty()) {
+                LoginFlowDialogs.enterPreferenceTwoDialog(this, preferenceQuestionList)
+            } else {
+                showToast("No Data Found")
+            }
+        } else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Config.setPrefBoolean(Constants.preferenceTwo, true)
+            Handler().postDelayed(kotlinx.coroutines.Runnable {
+                if (LoginFlowDialogs.preferenceTwoDialog != null && !LoginFlowDialogs.preferenceTwoDialog!!.isShowing) {
+                    showToast(resources.getString(R.string.str_preferences_are_registered))
+
+                    val intent = Intent(this, HomeActivity::class.java)
+                    intent.putExtra("fromLoginFlow", true)
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    startActivity(intent)
+                    finishAffinity()
+                }
+            }, 50)
         }
+    }
+    override fun error(error: String?, tag: String?) {
+        if (tag.equals("loginV1", ignoreCase = true)) {
+            if (LoginFlowDialogs.isFromLogin) {
+                Commons.showMessage(
+                    this, error
+                )
+            } else {
+                verifyphonenumberv1(this, LoginFlowDialogs.phoneString, "verifyPhone")
+            }
+        }
+
     }
 
     private fun setVideoView(barsDetailsModel: BarsDetailsModel?) {

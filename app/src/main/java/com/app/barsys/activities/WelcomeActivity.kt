@@ -233,12 +233,13 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             if (progress == 100) {
                 handler.removeCallbacks(this)
 
-                showUserMigrationOption()
+                // showUserMigrationOption()
 
-                /* val intent = Intent(this@WelcomeActivity, LoginActivity::class.java)
-                 intent.putExtra("isFromLogin", true)
-                 startActivity(intent)
-                 finish()*/
+                val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+                intent.putExtra("contentType", contentType)
+                intent.putExtra("contentId", contentId)
+                startActivity(intent)
+                finish()
             }
         }
     }

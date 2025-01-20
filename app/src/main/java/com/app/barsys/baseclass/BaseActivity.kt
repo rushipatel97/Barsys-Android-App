@@ -96,6 +96,7 @@ import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryBaseGetApiCall
 import com.app.barsys.utils.Constants.AddMultipleUserInventoryMixerGetApiCall
+import com.app.barsys.utils.Constants.BarsysWebAPP
 import com.app.barsys.utils.Constants.DeleteStations
 import com.app.barsys.utils.Constants.DeleteUserRecipe
 import com.app.barsys.utils.Constants.DonotShowProgress
@@ -169,13 +170,17 @@ import com.app.barsys.utils.Constants.userName
 import com.app.barsys.utils.Constants.userSessionId
 import com.app.barsys.utils.Constants.userType
 import com.app.barsys.utils.Constants.usermagentoStoreUserId
+import com.app.barsys.utils.LoginFlowDialogs
+import com.app.barsys.utils.LoginFlowDialogs.Companion.SMS_CODE_RETRIVE
 import com.app.barsys.utils.MyProgressDialog
+import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
 import com.google.firebase.dynamiclinks.DynamicLink
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.UAirship
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -647,6 +652,13 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag, context)
     }
 
+    fun getCommonNewsDetails(context: Context, id: Int, tag: String) {
+        val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allGetServiceCall("getCommonNewsDetails?id=$id", BarsysWebAPP)
+        callService(call, tag, context)
+    }
+
     fun deleteUserInventoryBase(context: Context, id: Int, baseId: Int, tag: String) {
         val accessToken = getPrefString(authToken)
         val apiService = ApiClient.client!!.create(BarsysInterfaces::class.java)
@@ -939,11 +951,26 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
+    fun getCommonExploreVideos(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allGetServiceCall("getCommonVideoslink", BarsysWebAPP)
+        callService(call, tag!!, context)
+    }
+
     fun getBlogs(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
             "news", accessToken!!
+        )
+        callService(call, tag!!, context)
+    }
+
+    fun getCommonBlogs(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall(
+            "getCommonNews", BarsysWebAPP
         )
         callService(call, tag!!, context)
     }
@@ -959,11 +986,29 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
+    open fun getCommonRecipeApicall(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        /* val apiService: BarsysInterfaces =
+             ApiClient.clientMedyo!!.create(BarsysInterfaces::class.java)*/
+        val call = apiService.allGetServiceCall(
+            "getCommonRecipe", BarsysWebAPP
+        )
+        callService(call, tag!!, context)
+    }
+
     open fun getAllplaylist(context: Context, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
             "allplaylistwithrecipeid", accessToken!!
+        )
+        callService(call, tag!!, context)
+    }
+
+    open fun getCommonAllplaylist(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall(
+            "getAllCommonPlayListWithRecipeid", BarsysWebAPP
         )
         callService(call, tag!!, context)
     }
@@ -1038,6 +1083,14 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
+    open fun getCommonMixologists(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall(
+            "getAllCommonUserMixologist", BarsysWebAPP
+        )
+        callService(call, tag!!, context)
+    }
+
     open fun getBars(context: Context, tag: String?) {
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allGetServiceCall(
@@ -1106,7 +1159,11 @@ open class BaseActivity : AppCompatActivity() {
         var filePath: String? = null
 
         // Check if the URI is a DocumentProvider URI (e.g., via Storage Access Framework)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(context, uri)) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(
+                context,
+                uri
+            )
+        ) {
             // Handle for Document URIs
             val docId = DocumentsContract.getDocumentId(uri)
             if (uri.authority == "com.android.providers.media.documents") {
@@ -1156,11 +1213,25 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
+    open fun commonBrandApicall(context: Context, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call = apiService.allGetServiceCall("getCommonBrands", BarsysWebAPP)
+        callService(call, tag!!, context)
+    }
+
     open fun getIngredientsApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "ingredient", accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun getCommonIngredientsApicall(context: Context?, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getCommonIngredients", BarsysWebAPP
         )
         callService(call, tag!!, context!!)
     }
@@ -1175,11 +1246,27 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun getCommonIngredientMixerApicall(context: Context?, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getCommonIngredientMixer", BarsysWebAPP
+        )
+        callService(call, tag!!, context!!)
+    }
+
     open fun garnishApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "garnish", accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun commonGarnishApicall(context: Context?, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getCommonGarnish", BarsysWebAPP
         )
         callService(call, tag!!, context!!)
     }
@@ -1194,12 +1281,28 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun commonGlassApicall(context: Context?, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getCommonGlass", BarsysWebAPP
+        )
+        callService(call, tag!!, context!!)
+    }
+
     //Ice
     open fun iceApicall(context: Context?, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
             "ice", accessToken!!
+        )
+        callService(call, tag!!, context!!)
+    }
+
+    open fun commonIceApicall(context: Context?, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getCommonIce", BarsysWebAPP
         )
         callService(call, tag!!, context!!)
     }
@@ -1489,6 +1592,14 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun getCommonMixologistDrinks(context: Context?, id: Int, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getAllCommmonUserMixologistCustomRecipe/$id", BarsysWebAPP
+        )
+        callService(call, tag!!, context!!)
+    }
+
     open fun getBarBySlug(context: Context?, slug: String, tag: String?) {
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         val call = apiService.allGetServiceCall(
@@ -1580,13 +1691,14 @@ open class BaseActivity : AppCompatActivity() {
         }
 
         val strings = homePageTags()
+        val loginStrings = loginTagsTags()
 
         if (myProgressDialog == null || !myProgressDialog!!.isShowing) {
             if (context is Activity && context !is WelcomeActivity && !context.isDestroyed && tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
                     tag
                 ) && !tag.startsWith(PlayListApiCall)
             ) {
-                if (tag.startsWith("magentoUser") || context !is HomeActivity) {
+                if (tag.startsWith("magentoUser") || loginStrings.contains(tag) || context !is HomeActivity) {
                     myProgressDialog = MyProgressDialog.show(context, "", "")
                 }
             }
@@ -1600,7 +1712,7 @@ open class BaseActivity : AppCompatActivity() {
 
                     if (tag != PostUserFavoritesApiCall && tag != PostShareApiCall && tag != LikePostApiCall && tag != PostCountApiCall && !strings.contains(
                             tag
-                        ) && !tag.startsWith(PlayListApiCall) && (context !is HomeActivity)
+                        ) && !tag.startsWith(PlayListApiCall) && (loginStrings.contains(tag) || context !is HomeActivity)
                     ) {
                         dismissProgressBar(context)
                     }
@@ -1714,10 +1826,11 @@ open class BaseActivity : AppCompatActivity() {
                                 } else {
                                     //   if (tag != "loginApiCall") {
                                     when {
-                                        jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
+                                        //  jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
                                         jObjError.has("msg") -> showMessage(
                                             context, jObjError.getString("msg")
                                         )
+
                                         jObjError.has("message") -> showMessage(
                                             context, jObjError.getString("message")
                                         )
@@ -1736,7 +1849,7 @@ open class BaseActivity : AppCompatActivity() {
 
             override fun onFailure(call: Call<JsonElement>, t: Throwable) {
                 Log.d("Progreesss", "REACHED FAILED TAG $tag")
-                if (context !is HomeActivity) {
+                if (loginStrings.contains(tag) || context !is HomeActivity) {
                     dismissProgressBar(context)
                 }
             }
@@ -1824,6 +1937,22 @@ open class BaseActivity : AppCompatActivity() {
         return strings
     }
 
+    private fun loginTagsTags(): ArrayList<String> {
+        val strings = ArrayList<String>()
+        strings.add("loginV1")
+        strings.add("verifyPhoneAcc")
+        strings.add("verifyPhone")
+        strings.add("signupOtp")
+        strings.add("signupApiCall")
+        strings.add("updateUser")
+        strings.add("updateUserForName")
+        strings.add(Constants.GetPreferenceQuestion)
+        strings.add(Constants.AddPreferenceQuestion)
+        strings.add(Constants.AddLastPreferenceQuestion)
+        strings.add(Constants.GetLastPreferenceQuestion)
+        return strings
+    }
+
     fun dismissProgressBar(context: Context) {
         try {
             if (::context.isInitialized && !(context as Activity).isDestroyed && !context.isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
@@ -1838,8 +1967,11 @@ open class BaseActivity : AppCompatActivity() {
         AppPreferences.instance.editor!!.clear().apply()
         Config.setPrefBoolean(introScreens, true)
         AppDatabase.getDatabase(this)!!.clearAllTables()
-        val intent = Intent(this, LoginActivity::class.java)
-        intent.putExtra("isFromLogin", true)
+        UAirship.shared().contact.reset()
+        LoginFlowDialogs.confirmCodeDialog = null
+
+        val intent = Intent(this, HomeActivity::class.java)
+        // intent.putExtra("isFromLogin", true)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         startActivity(intent)
         finishAffinity()
@@ -2517,21 +2649,17 @@ open class BaseActivity : AppCompatActivity() {
 
                     if (isFromLogin) {
                         val intent = Intent(this, HomeActivity::class.java)
-                        intent.putExtra("isFromLogin", true)
+                        intent.putExtra("fromLoginFlow", true)
                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
                         startActivity(intent)
                         finish()
                     } else {
-                        val intent = Intent(this, DOBActivity::class.java)
+                        /*val intent = Intent(this, DOBActivity::class.java)
                         intent.putExtra("isFromLogin", isFromLogin)
                         intent.putExtra("phoneNumber", phone_number)
                         startActivity(intent)
-                        finish()
-                        /* val intent = Intent(this, EnterNameActivity::class.java)
-                         intent.putExtra("isFromLogin", true)
-                         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                         startActivity(intent)
-                         finish()*/
+                        finish()*/
+                        LoginFlowDialogs.dateOfBirthDialog(this)
                     }
                     //}
                 }
@@ -2754,5 +2882,16 @@ open class BaseActivity : AppCompatActivity() {
         recipeModel.isFromCreate = 1
 
         return recipeModel
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == SMS_CODE_RETRIVE && resultCode == RESULT_OK && data != null) {
+            Log.e("checkWhichAc", "base: ")
+            val message = data.getStringExtra(SmsRetriever.EXTRA_SMS_MESSAGE)
+            if (!message.isNullOrEmpty()) {
+                LoginFlowDialogs.addOtp(message)
+            }
+        }
     }
 }
