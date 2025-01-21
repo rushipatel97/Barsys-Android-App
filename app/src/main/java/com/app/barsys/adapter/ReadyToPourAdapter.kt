@@ -3,6 +3,7 @@ package com.app.barsys.adapter
 import android.content.Context
 import android.content.Intent
 import android.text.Html
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -62,9 +63,11 @@ class ReadyToPourAdapter(
 
        // val count = holder.infoTv.text.split(",").size
         //holder.countTv.text = "(" + count + ")"
+        Log.e("TAG", "onBindViewHolder like: "+readyToPour.likedByYou)
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {
+            Log.e("TAG", "onBindViewHolder like: "+readyToPour.likedByYou)
             val likeUnlikeModel: LikeUnlikeModel
             if (readyToPour.likedByYou == 1) {
                 readyToPour.likedByYou = 0
