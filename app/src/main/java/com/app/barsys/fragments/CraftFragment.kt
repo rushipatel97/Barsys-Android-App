@@ -636,7 +636,8 @@ class CraftFragment : Fragment() {
                   Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
                   openOnBoardingDialogsForCraft()
               }*/
-        }else{
+        }
+        else{
             getRecipes()
         }
 
@@ -910,7 +911,6 @@ class CraftFragment : Fragment() {
     }
 
     private fun getRecipes() {
-        Log.e("TAG", "getRecipes: " )
         recipeModels =
             (AppDatabase.getDatabase(requireActivity())?.recipeDao()
                 ?.getAllById(finalIntergersForResume) as ArrayList<RecipeModel>?)!!
