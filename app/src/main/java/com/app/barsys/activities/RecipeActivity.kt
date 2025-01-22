@@ -257,7 +257,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                     ?.getNameById(mixer.fkIngredientGarnish)
                 curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
                 curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                if (mixer.garnishQuantMetric!!.isNotEmpty()) {
+                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toDouble().toInt()
+                }else{
+                    curatedMixer.garnishQuantMetric = 0
+                }
                 curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
             }

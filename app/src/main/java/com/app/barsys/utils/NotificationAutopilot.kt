@@ -15,12 +15,13 @@ class NotificationAutopilot : Autopilot() {
 
         // Set default credentials. Alternatively you can set production and development separately
         builder
-            .setDevelopmentAppKey(context.resources.getString(R.string.airship_app_key))
-            .setAppKey(context.resources.getString(R.string.airship_app_key))
-            .setDevelopmentAppSecret(context.resources.getString(R.string.airship_secret_key))
-            .setAppSecret(context.resources.getString(R.string.airship_secret_key))
-            //.setProductionAppSecret(context.resources.getString(R.string.airship_secret_production_key))
-            //.setProductionAppKey(context.resources.getString(R.string.airship_app_production_key))
+
+//            .setDevelopmentAppKey(context.resources.getString(R.string.airship_app_staging_key))
+            .setAppKey(context.resources.getString(R.string.airship_app_production_key))
+//            .setDevelopmentAppSecret(context.resources.getString(R.string.airship_secret_staging_key))
+            .setAppSecret(context.resources.getString(R.string.airship_secret_production_key))
+             .setProductionAppSecret(context.resources.getString(R.string.airship_secret_production_key))
+            .setProductionAppKey(context.resources.getString(R.string.airship_app_production_key))
             .setChannelCaptureEnabled(true)
         // .applyDefaultProperties(context)
 

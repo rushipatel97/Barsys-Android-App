@@ -360,28 +360,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     }
 
-    fun setNamedUserAttributes() {
-        val airshipNamedUserId = UAirship.shared().contact.namedUserId
-        if (airshipNamedUserId.isNullOrEmpty()) {
-            val userId: Int = Config.getPrefInt(Constants.userId)
-            if (userId != 0) {
-                var userName = Config.getPrefString(Constants.userName)
-                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
-                var userEmail = Config.getPrefString(Constants.userEmail)
-
-                UAirship.shared().contact.identify(userId.toString())
-                UAirship.shared().contact.editAttributes()
-                    .setAttribute("username", userName!!)
-                    .setAttribute("mobile_phone", phoneNumber!!)
-                    .setAttribute("email", userEmail!!)
-                    .apply()
-            }
-            Log.e("checkNamedUser", "userId: " + userId)
-        }
-        Log.e("checkNamedUser", "airshipNamedUserId: " + airshipNamedUserId)
-
-    }
-
     private fun callWithLoginApis() {
         isFromOpen = true
         versionCount = 21
@@ -3062,6 +3040,26 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             //showToast(resources.getString(R.string.str_device_not_connected))
             openDeviceConnectPopup()
         }
+    }
+
+    private fun setNamedUserAttributes() {
+        val airshipNamedUserId = UAirship.shared().contact.namedUserId
+        if (airshipNamedUserId.isNullOrEmpty()) {
+            val userId: Int = Config.getPrefInt(Constants.userId)
+            if (userId != 0) {
+                var userName = Config.getPrefString(Constants.userName)
+                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
+                var userEmail = Config.getPrefString(Constants.userEmail)
+                UAirship.shared().contact.identify(userId.toString())
+                UAirship.shared().contact.editAttributes()
+                    .setAttribute("username", userName!!)
+                    .setAttribute("mobile_phone", phoneNumber!!)
+                    .setAttribute("email", userEmail!!)
+                    .apply()
+            }
+            Log.e("checkNamedUser", "userId: " + userId)
+        }
+        Log.e("checkNamedUser", "airshipNamedUserId: " + airshipNamedUserId)
     }
 
     private fun setCustomRecipeData(recipeId: Int) {

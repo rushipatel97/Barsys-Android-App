@@ -1969,7 +1969,6 @@ open class BaseActivity : AppCompatActivity() {
         AppDatabase.getDatabase(this)!!.clearAllTables()
         UAirship.shared().contact.reset()
         LoginFlowDialogs.confirmCodeDialog = null
-
         val intent = Intent(this, HomeActivity::class.java)
         // intent.putExtra("isFromLogin", true)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)

@@ -71,6 +71,11 @@ class CrowdFavoritesListActivity : BaseActivity(), ProgressListener,
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_crowd_favorites_list)
         init()
+
+    }
+
+    override fun onResume() {
+        super.onResume()
         setData()
     }
 

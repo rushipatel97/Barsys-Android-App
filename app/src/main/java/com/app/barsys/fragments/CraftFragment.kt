@@ -49,6 +49,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.isCustomRecipeAdded
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.MyProgressDialog
+import com.google.gson.Gson
 import com.urbanairship.UAirship.getApplicationContext
 
 
@@ -178,6 +179,7 @@ class CraftFragment : Fragment() {
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
+                Log.e("TAG", "onTextChanged: " )
                 setData(p0.toString())
             }
 
@@ -257,6 +259,9 @@ class CraftFragment : Fragment() {
                 }
             }
         } else {
+            Log.e("TAG", "setData: 1="+Gson().toJson(recipeModels) )
+            Log.e("TAG", "setData: 2="+Gson().toJson(userRecipesModel) )
+
             if (recipeModels.isNotEmpty()) {
                 placeHolderLayout.visibility = View.GONE
                 readyToPourRv.visibility = View.VISIBLE
@@ -383,8 +388,9 @@ class CraftFragment : Fragment() {
             orangeIntegers = java.util.ArrayList<Int>()
             var baseIds: ArrayList<UserInventoryBaseModel>? = null
             var mixerIds: ArrayList<UserInventoryMixerModel>? = null
-
+            Log.e("TAG", "setLogic: 1" )
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Log.e("TAG", "setLogic: 2" )
                 val stationModelList =
                     AppDatabase.getDatabase(requireContext())!!.stationDao().all
                 if (mixerIds.isNullOrEmpty()) {
@@ -404,6 +410,7 @@ class CraftFragment : Fragment() {
                 }
 
             } else {
+                Log.e("TAG", "setLogic: 3" )
                 baseIds =
                     (AppDatabase.getDatabase(requireActivity())
                         ?.userInventoryBaseDao()?.allCurated as ArrayList<UserInventoryBaseModel>?)!!
@@ -419,6 +426,7 @@ class CraftFragment : Fragment() {
                     tempMixerIds!!
                 )
             ) {
+                Log.e("TAG", "setLogic: 4" )
                 Log.e("checkMatchData", "match: ")
                 if (baseIds.isEmpty() && mixerIds.isEmpty()) {
                     placeHolderLayout.visibility = View.VISIBLE
@@ -449,6 +457,7 @@ class CraftFragment : Fragment() {
                 }
 
             } else {
+                Log.e("TAG", "setLogic: 5" )
                 Log.e("checkMatchData", "not match: ")
                 tempBaseIds!!.clear()
                 tempMixerIds!!.clear()
@@ -519,6 +528,7 @@ class CraftFragment : Fragment() {
             recipeIds1.clear()
             recipeIds1.addAll(hashSet3)
             val integers: MutableList<Int> = java.util.ArrayList()
+            Log.e("TAG", "setLogic: 7" )
             for (i in recipeIds1.indices) {
                 val curatedIngredientsBaseModels: List<Int> =
                     AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
@@ -548,6 +558,7 @@ class CraftFragment : Fragment() {
             checkCustomRecipes(allIds, mixerallIds)
             callback.onLogicCompleted()
             getRecipes()
+            Log.e("TAG", "setLogic: 8" )
         }, 10)
     }
 
@@ -606,10 +617,8 @@ class CraftFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-
         if (isCraftScreenVisible || isCustomRecipeAdded) {
             myProgressDialog = MyProgressDialog.show(requireContext(), "", "")
-
             setLogic(object : LogicCallback {
                 override fun onLogicCompleted() {
                     // UI thread par ProgressDialog ko dismiss karna
@@ -628,15 +637,18 @@ class CraftFragment : Fragment() {
                   openOnBoardingDialogsForCraft()
               }*/
         }
+        else{
+            getRecipes()
+        }
 
         /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
         } else {
             mainLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }*/
-
         setBluetoothIcon()
         checkLockIcon()
+
         //updateLikeOfRecipe()
     }
 

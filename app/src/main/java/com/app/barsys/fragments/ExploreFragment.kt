@@ -142,7 +142,7 @@ class ExploreFragment : Fragment() {
 //        setBarsBrandsMixologists()
         setupIndicator()
         setBlogPostLayout()
-        setCrowdFavorites()
+//        setCrowdFavorites()
         setExploreRecipes()
         setBarsysMixologist()
         setBrandRecipe()
@@ -610,6 +610,7 @@ class ExploreFragment : Fragment() {
             playAgainVideo()
         }
         setBluetoothIcon()
+        setCrowdFavorites()
     }
 
     private fun setCrowdFavorites() {

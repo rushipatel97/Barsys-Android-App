@@ -281,6 +281,18 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
             Config.setPrefString(Constants.userEmail, emailET.text.toString())
             Config.setPrefString(Constants.userName, nameET.text.toString())
             showToast(resources.getString(R.string.str_update_successfully))
+
+            val airshipNamedUserId = UAirship.shared().contact.namedUserId
+            if (!airshipNamedUserId.isNullOrEmpty()) {
+                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
+                UAirship.shared().contact.editAttributes()
+                    .setAttribute("username", nameET.text.toString())
+                    .setAttribute("mobile_phone", phoneNumber!!)
+                    .setAttribute("email", emailET.text.toString())
+                    .apply()
+            }
+            Log.e("checkNamedUser", "airshipNamedUserId: " + airshipNamedUserId)
+
         } else if (tag.equals("deleteUser", ignoreCase = true)) {
             BarsysApplication.whichDeviceSelect = -1
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
