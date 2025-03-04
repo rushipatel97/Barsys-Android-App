@@ -38,7 +38,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:includeFontPadding="false"
                 android:letterSpacing="0.01"
@@ -52,7 +52,7 @@
                 android:layout_below="@+id/cocktails_name_tv"
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="60dp"
-                android:layout_marginTop="50dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginEnd="60dp"
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center"
@@ -65,7 +65,7 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 android:layout_below="@+id/add_ingredients_tv"
-                android:layout_marginTop="60dp"
+                android:layout_marginTop="10dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"/>
 

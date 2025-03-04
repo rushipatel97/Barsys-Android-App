@@ -2,6 +2,7 @@ package com.app.barsys.dao;
 
 import androidx.room.Dao;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -38,9 +39,9 @@ public interface FavRecipeDao {
     @Query("SELECT id FROM user_fav_receipe ORDER BY id DESC LIMIT 1")
     int getId();
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<UserFavoritesModel> ingredients);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserFavoritesModel ingredients);
 }

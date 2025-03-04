@@ -7,7 +7,9 @@ import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.graphics.drawable.InsetDrawable
 import android.net.Uri
+import android.os.CountDownTimer
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.TypedValue
@@ -16,31 +18,41 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
+import android.widget.CheckBox
+import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.database.GarnishTable
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
+import com.example.circularprogressbar.CircularProgressBar
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import com.shawnlin.numberpicker.NumberPicker
 import org.json.JSONObject
 import java.text.Normalizer
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
 class Config {
 
@@ -210,7 +222,7 @@ class Config {
             return AppPreferences.instance.pref!!.getString(key, "")
         }
 
-        fun getPrefLong(key: String): Long? {
+        fun getPrefLong(key: String): Long {
             return AppPreferences.instance.pref!!.getLong(key, 0)
         }
 
@@ -416,13 +428,49 @@ class Config {
                     stringBuilder.append(recipeModels[i].curatedMixersBaseModels[j].name)
                         .append(", ")
                 }
-                var s = stringBuilder.toString().trim { it <= ' ' }
-                if (s.endsWith(",")) {
-                    s = s.substring(0, s.length - 1)
+                val arrayList3: List<UserCuratedIngredientsBaseModel> =
+                    AppDatabase.getDatabase(context)?.userCuratedIngredientsBaseDao()?.getAll(
+                        recipeModels[i].id
+                    )!!
+                val arrayList4: List<UserCuratedMixersBaseModel> =
+                    AppDatabase.getDatabase(context)?.userCuratedMixerBaseDao()?.getAll(
+                        recipeModels[i].id
+                    )!!
+                for (j in arrayList3.indices) {
+                    val curatedIngredientsBaseModel = CuratedIngredientsBaseModel()
+                    curatedIngredientsBaseModel.id = arrayList3[j].id
+                    curatedIngredientsBaseModel.name = arrayList3[j].name
+                    curatedIngredientsBaseModel.fkIngredientBase = arrayList3[j].fkIngredientBase
+                    curatedIngredientsBaseModel.baseQuantValue = arrayList3[j].baseQuantValue?.toDouble()!!
+                    recipeModels[i].curatedIngredientsBaseModels.add(curatedIngredientsBaseModel)
+                    stringBuilder.append(recipeModels[i].curatedIngredientsBaseModels[j].name)
+                        .append(", ")
                 }
-                recipeModels[i].recipesIngredients = s
+                for (j in arrayList4.indices) {
+                    val curatedMixersBaseModel = CuratedMixersBaseModel()
+                    curatedMixersBaseModel.id = arrayList4[j].id
+                    curatedMixersBaseModel.name = arrayList4[j].name
+                    curatedMixersBaseModel.fkIngredientMixer = arrayList4[j].fkIngredientMixer
+                    curatedMixersBaseModel.mixerQuantValue = arrayList4[j].mixerQuantValue
+                    recipeModels[i].curatedMixersBaseModels.add(curatedMixersBaseModel)
+                    stringBuilder.append(recipeModels[i].curatedMixersBaseModels[j].name)
+                        .append(", ")
+                }
+                if (arrayList.isNotEmpty() && arrayList2.isNotEmpty()) {
+                    recipeModels[i].recipesIngredients = setRecipeIngredients(stringBuilder)
+                } else {
+                    recipeModels[i].recipesIngredients = setRecipeIngredients(stringBuilder)
+                }
             }
             return recipeModels
+        }
+
+        private fun setRecipeIngredients(stringBuilder: StringBuilder): String {
+            var s = stringBuilder.toString().trim { it <= ' ' }
+            if (s.endsWith(",")) {
+                s = s.substring(0, s.length - 1)
+            }
+            return s
         }
 
         fun getRecipe(context: Context, recipeModels: RecipeModel): RecipeModel {
@@ -517,13 +565,13 @@ class Config {
             for (recipeModel in recipeModels) {
                 val stringBuilder = StringBuilder()
 
-                recipeModel.userCuratedIngredientsBaseModels?.forEach { ingredientModel ->
+                recipeModel.userCuratedIngredientsBaseModels.forEach { ingredientModel ->
                     val name = AppDatabase.getDatabase(context)!!.ingredientsDao()!!
                         .getName(ingredientModel.fkIngredientBase)
                     stringBuilder.append("$name, ")
                 }
 
-                recipeModel.userCuratedMixersBaseModels?.forEach { mixerModel ->
+                recipeModel.userCuratedMixersBaseModels.forEach { mixerModel ->
                     val name = AppDatabase.getDatabase(context)!!.mixersDao()!!
                         .getName(mixerModel.fkIngredientMixer)
                     stringBuilder.append("$name, ")
@@ -543,7 +591,7 @@ class Config {
             context: Context,
             recipeId: Int,
             isNotesTab: Boolean
-        ): ArrayList<String>? {
+        ): ArrayList<String> {
             val garnishModels: List<CuratedIngredientsGarnishModel>? =
                 AppDatabase.getDatabase(context)?.curatedIngredientsGarnishDao()
                     ?.getAllNotRequired(recipeId)
@@ -614,7 +662,7 @@ class Config {
 
             enterPinTv.setOnClickListener {
                 dialog.dismiss()
-                Config.openPassCodeExitDialog(context)
+                openPassCodeExitDialog(context)
             }
             cancelTv.setOnClickListener {
                 dialog.dismiss()
@@ -632,11 +680,11 @@ class Config {
             val titleTextView = dialog.findViewById<TextView>(R.id.titleTextView)
             val subTitleTv = dialog.findViewById<TextView>(R.id.subTitleTv)
             val errorTv = dialog.findViewById<TextView>(R.id.errorTv)
-            val backBtn = dialog!!.findViewById<ImageView>(R.id.backBtn)
-            val editText1 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText1)
-            val editText2 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText2)
-            val editText3 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText3)
-            val editText4 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText4)
+            val backBtn = dialog.findViewById<ImageView>(R.id.backBtn)
+            val editText1 = dialog.findViewById<EditTextBackEvent>(R.id.editText1)
+            val editText2 = dialog.findViewById<EditTextBackEvent>(R.id.editText2)
+            val editText3 = dialog.findViewById<EditTextBackEvent>(R.id.editText3)
+            val editText4 = dialog.findViewById<EditTextBackEvent>(R.id.editText4)
 
             editText1.isCursorVisible = false
             editText2.isCursorVisible = false
@@ -683,13 +731,13 @@ class Config {
                 errorTv.visibility = View.INVISIBLE
 
                 if (finalStr.length >= 4) {
-                    val hostModePassCode = Config.getPrefString(Constants.hostModePassCode)
+                    val hostModePassCode = getPrefString(Constants.hostModePassCode)
 
                     if (hostModePassCode.equals(finalStr)) {
-                        Config.setPrefString(Constants.hostModePassCode, "")
+                        setPrefString(Constants.hostModePassCode, "")
                         Commons.showMessage(context, "HostMode are Disabled!")
                         if (context is HomeActivity) {
-                            (context as HomeActivity).checkCraftScreenLockButton()
+                            context.checkCraftScreenLockButton()
                         }
                         dialog.dismiss()
                     } else {
@@ -782,11 +830,14 @@ class Config {
         }
 
         fun showCustomDialogForScreenInfo(anchor: View, context: Context, fromWhichScreen: Int) {
-            // fromWhichScreen= 0 => Ready to Pour, 1=> myBar 2=> Station
+            // fromWhichScreen: 0=> Ready to Pour, 1=> myBar 2=> Station
             val dialog = Dialog(context)
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog.setContentView(R.layout.dialog_screen_infor_layout)
-            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+            if (fromWhichScreen == 0 || fromWhichScreen == 1 || fromWhichScreen == 2 || fromWhichScreen == 3) {
+                dialog.setContentView(R.layout.dialog_screen_infor_layout)
+            } else if (fromWhichScreen == 4) {
+                dialog.setContentView(R.layout.dialog_create_custom_screen_info)
+            }
 
             val pointOneTv = dialog.findViewById<TextView>(R.id.pointOneTv)
             val pointTwoTv = dialog.findViewById<TextView>(R.id.pointTwoTv)
@@ -810,24 +861,44 @@ class Config {
             } else if (fromWhichScreen == 3) {
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     pointOneTv.text = "Connect Barsys 360: Pair your device to access all features."
-                    pointTwoTv.text = "Clean & Flush: Use these options to keep your Barsys 360 clean and ready to use."
+                    pointTwoTv.text =
+                        "Clean & Flush: Use these options to keep your Barsys 360 clean and ready to use."
                     pointThreeTv.text = "System Reset: Restart to refresh settings."
                     pointFourTv.text = "Tutorials: View guides for using your Barsys 360."
                     pointFiveTv.text = "Station Menu: Add ingredients for drink crafting."
-                    pointSixTv.text = "Disconnect: Use this option to unpair your Barsys 360 when finished."
+                    pointSixTv.text =
+                        "Disconnect: Use this option to unpair your Barsys 360 when finished."
                     pointFourLayout.visibility = View.VISIBLE
                     pointFiveLayout.visibility = View.VISIBLE
                     pointSixLayout.visibility = View.VISIBLE
                 } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    pointOneTv.text = "Connect Coaster 2.0: Pair your coaster to unlock all features."
+                    pointOneTv.text =
+                        "Connect Coaster 2.0: Pair your coaster to unlock all features."
                     pointTwoTv.text = "Disconnect: Unpair the coaster when you're done using it."
                     pointThreeTv.text = "System Reset: Restart the coaster to refresh its settings."
-                    pointFourTv.text = "Tutorials: Access step-by-step guides for using the Coaster 2.0."
-                    pointFiveTv.text = "My Bar: Input and manage your ingredients for drink preparation."
+                    pointFourTv.text =
+                        "Tutorials: Access step-by-step guides for using the Coaster 2.0."
+                    pointFiveTv.text =
+                        "My Bar: Input and manage your ingredients for drink preparation."
                     pointFourLayout.visibility = View.VISIBLE
                     pointFiveLayout.visibility = View.VISIBLE
                     pointSixLayout.visibility = View.GONE
                 }
+            } else if (fromWhichScreen == 4) {
+                /*val info = dialog.findViewById<TextView>(R.id.info)*/
+                pointOneTv.text =
+                    "Add Ingredients: Use new or existing ingredients from your Station or My Bar."
+                pointTwoTv.text =
+                    "Set Quantities: Adjust ingredient amounts to suit your preferences."
+                pointThreeTv.text =
+                    "Create Your Recipe: Mix ingredients to craft your custom drink."
+                pointFourTv.text =
+                    "Save Your Recipe: Swipe up and save your recipe with a unique name."
+                pointFiveTv.text =
+                    "Find Your Drink: Access saved recipes in “My Drinks” under Craft."
+                pointFourLayout.visibility = View.VISIBLE
+                pointFiveLayout.visibility = View.VISIBLE
+                pointSixLayout.visibility = View.GONE
             }
 
             val location = IntArray(2)
@@ -851,11 +922,228 @@ class Config {
             windowParams?.x = 15 // Center align with anchor
             windowParams?.y = anchorY - statusBarHeight + anchor.height // Place below the anchor
             dialog.window?.attributes = windowParams
-
-
-
+            dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
             dialog.show()
-
         }
+
+        fun set360RecipeAlert(context: Context, chkbox360: CheckBox, messageTxt: String) {
+            Dialog(context).apply {
+                setContentView(R.layout.errordialog_layout)
+                val okBtn = findViewById<TextView>(R.id.okaybtn)
+                val message = findViewById<TextView>(R.id.message)
+                message.text = messageTxt
+                window?.setBackgroundDrawableResource(android.R.color.transparent)
+                val inset = InsetDrawable(
+                    ResourcesCompat.getDrawable(
+                        context.resources,
+                        R.drawable.dialogbg,
+                        null
+                    ), 60
+                )
+                window!!.setBackgroundDrawable(inset)
+                window?.setGravity(Gravity.CENTER)
+                setCanceledOnTouchOutside(false)
+                setCancelable(false)
+                okBtn.setOnClickListener {
+                    dismiss()
+                    /*chkbox360.isChecked = false*/
+                }
+                show()
+            }
+        }
+
+        fun getSevenDaysAfterDate(): Long {
+            val cal: Calendar = Calendar.getInstance()
+            cal.add(Calendar.DATE, +7)
+            val date = cal.time
+            val format = SimpleDateFormat("EEE MMM dd HH:mm:ss z yyyy", Locale.ENGLISH)
+            val dateFormat = format.parse(date.toString())
+            val millis = dateFormat!!.time
+            return millis
+        }
+
+        fun set24HoursForOverPouring(): Long {
+            val cal: Calendar = Calendar.getInstance()
+            cal.add(Calendar.DATE, +1)
+            val date = cal.time
+            val format = SimpleDateFormat("EEE MMM dd HH:mm:ss z yyyy", Locale.ENGLISH)
+            val dateFormat = format.parse(date.toString())
+            val millis = dateFormat!!.time
+            return millis
+        }
+
+        fun getCurrentTimeMillis(): Long {
+            val cal: Calendar = Calendar.getInstance()
+            cal.add(Calendar.DATE, 0)
+            val date = cal.time
+            val format = SimpleDateFormat("EEE MMM dd HH:mm:ss z yyyy", Locale.ENGLISH)
+            val dateFormat = format.parse(date.toString())
+            val millis = dateFormat!!.time
+            return millis
+        }
+
+        fun getMillisFromTimeStamp(timeStamp: String?): Long {
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'", Locale.getDefault())
+            sdf.timeZone = TimeZone.getTimeZone("UTC")
+            val date: Date? = sdf.parse(timeStamp!!)
+            /*return date!!.time + (24 * 60 * 60 * 1000)*/
+            /*return date!!.time + (60000)*/
+            /*return date!!.time + (300000)*/
+            return date!!.time + (600000)
+            /*return date!!.time + (900000)*/
+            /*return date!!.time + (1800000)*/
+        }
+
+        fun getCurrentMillisForUTC(): Long {
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'", Locale.getDefault())
+            sdf.timeZone = TimeZone.getTimeZone("UTC")
+            val currentTime = Date()
+            val formattedTime = sdf.format(currentTime)
+            val parsedDate = sdf.parse(formattedTime)
+            return parsedDate?.time ?: 0L
+        }
+
+        fun setCircularProgressBarProgressColour(
+            context: Context,
+            progressBar: CircularProgressBar,
+            color: Int
+        ) {
+            progressBar.setColorProgress(
+                ContextCompat.getColor(
+                    context,
+                    color
+                )
+            )
+        }
+
+        fun setCountDownTimer(textView: TextView, time: Long) {
+            object : CountDownTimer(time, 1000) {
+                override fun onTick(millisUntilFinished: Long) {
+                    textView.text = String.format("00:%02d", (millisUntilFinished / 1000).toInt())
+                }
+
+                override fun onFinish() {
+                    textView.text = String.format("00:00")
+                }
+            }.start()
+        }
+
+        fun getWhichDeviceSelectFromStationName(stationName: String): Int? {
+            when(stationName) {
+                "Station A" -> return 1
+                "Station B" -> return 2
+                "Station C" -> return 3
+                "Station D" -> return 4
+                "Station E" -> return 5
+                "Station F" -> return 6
+            }
+            return null
+        }
+
+        fun getWhichDeviceSelectFromStationId(stationId: Int): String? {
+            when(stationId) {
+                1 -> "Station A"
+                2 -> "Station B"
+                3 -> "Station C"
+                4 -> "Station D"
+                5 -> "Station E"
+                6 -> "Station F"
+            }
+            return null
+        }
+
+        fun updateStations(context: Context, stationName: String) {
+            val stationsList = AppDatabase.getDatabase(context)?.stationDao()?.all
+            for (stationItem in stationsList!!) {
+                if (stationItem.station_name ==
+                    getWhichDeviceSelectFromStationName(stationName).toString()) {
+                    val stationModel = StationModel()
+                    stationModel.quentity = 0.0
+                    stationModel.id = stationItem.id
+                    stationModel.fkUserId = stationItem.fkUserId
+                    stationModel.ingredient = stationItem.ingredient
+                    stationModel.device_name = stationItem.device_name
+                    stationModel.station_name = stationItem.station_name
+                    stationModel.type = stationItem.type
+                    stationModel.updateQtydate = 0
+                    (BaseActivity.activity as BaseActivity).updateStations(
+                        BaseActivity.activity,
+                        stationModel,
+                        Constants.PutStations
+                    )
+                    break
+                }
+            }
+        }
+
+        fun deleteStations(context: Context, stationName: String) {
+            val stationsList = AppDatabase.getDatabase(context)?.stationDao()?.all
+            for (stationItem in stationsList!!) {
+                if (stationItem.station_name ==
+                    getWhichDeviceSelectFromStationName(stationName).toString()) {
+                    val stationModel = StationModel()
+                    stationModel.id = stationItem.id
+                    (BaseActivity.activity as BaseActivity).deleteStations(
+                        BaseActivity.activity,
+                        stationModel.id,
+                        Constants.DeleteStations
+                    )
+                    break
+                }
+            }
+        }
+
+        fun View.hideKeyboard() {
+            val inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
+        }
+
+        fun EditText.onDone(callback: () -> Unit) {
+            imeOptions = EditorInfo.IME_ACTION_DONE
+            maxLines = 1
+            setOnEditorActionListener { _, actionId, _ ->
+                if (actionId == EditorInfo.IME_ACTION_DONE) {
+                    callback.invoke()
+                }
+                false
+            }
+        }
+
+        /*fun getIndentationString(txt: String): String {
+            //"abcd defg ijkl mnop"
+            val str = " $txt"
+            var indentations = 1
+            var result = ""
+            for (i in str.indices) {
+                if (str[i] == ' ' && str[i] != indentations.toString()[0]) {
+                    result += if (indentations != 1) {
+                        "\n $indentations."
+                    } else {
+                        "$indentations."
+                    }
+                    indentations++
+                } else {
+                    result += str[i]
+                }
+            }
+            return result
+        }*/
+
+        /*fun getIndentationString(txt: String): String {
+            //"1.abcd 2.defg 3.ijkl 4.mnop"
+            val str = " $txt"
+            var indentations = 1
+            var result = ""
+            for (i in str.indices) {
+                if (str[i] == ' ') {
+                    result += "\n "
+                    indentations++
+                } else {
+                    result += str[i]
+                }
+            }
+            return result
+        }*/
+
     }
 }

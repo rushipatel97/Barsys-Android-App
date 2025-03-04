@@ -12,7 +12,7 @@ import com.google.gson.JsonObject
 @Entity(tableName = "stations")
 class StationModel {
 
-    //o - liquor 1 - mixer
+    //0 - liquor, 1 - mixer
     @PrimaryKey
     var id = 0
 
@@ -34,7 +34,19 @@ class StationModel {
     @ColumnInfo(name = "type")
     var type: String? = null
 
-    fun getAllStations(jsonElement: JsonElement): ArrayList<StationModel>? {
+    @ColumnInfo(name = "created")
+    var created: String? = null
+
+    @ColumnInfo(name = "updated")
+    var updated: String? = null
+
+    @ColumnInfo(name="perishable")
+    var perishable: Boolean? = null
+
+    @ColumnInfo(name="updateQtydate")
+    var updateQtydate: Int = 1
+
+    fun getAllStations(jsonElement: JsonElement): ArrayList<StationModel> {
         val userGarnishes = ArrayList<StationModel>()
         if (jsonElement is JsonArray) {
             val jsonArray = jsonElement.getAsJsonArray()
@@ -65,6 +77,9 @@ class StationModel {
         quentity = Config.getJsonDouble(jsonObject, "quentity")
         fkUserId = Config.getJsonInt(jsonObject, "fkUserId")
         type = Config.getJsonString(jsonObject, "type")
+        created = Config.getJsonString(jsonObject, "created")
+        updated = Config.getJsonString(jsonObject, "updated")
+        updateQtydate = Config.getJsonInt(jsonObject, "updateQtydate")
     }
 
 }

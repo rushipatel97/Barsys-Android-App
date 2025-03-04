@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.RecipeModel
@@ -107,10 +108,10 @@ interface RecipeDao {
     @Query("SELECT * FROM receipe where tagName LIKE :tagName")
     fun getAllByTags(tagName: String): List<RecipeModel>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(recipeModel: RecipeModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(recipeModel: ArrayList<RecipeModel>)
 
     @Query("DELETE FROM receipe")

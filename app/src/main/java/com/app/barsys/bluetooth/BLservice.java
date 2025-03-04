@@ -38,12 +38,15 @@ import androidx.core.app.ActivityCompat;
 
 import com.app.barsys.R;
 import com.app.barsys.activities.BarsActivity;
+import com.app.barsys.activities.BlogDetailsActivity;
 import com.app.barsys.activities.CrowdFavoritesListActivity;
 import com.app.barsys.activities.HomeActivity;
 import com.app.barsys.activities.MixDetailsActivity;
 import com.app.barsys.activities.MixologistActivity;
+import com.app.barsys.activities.MyFavoritesActivity;
 import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.RecipeActivity;
+import com.app.barsys.activities.SaveDrinkActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
@@ -167,6 +170,11 @@ public class BLservice implements DataListener {
                                             if (!isSearchDialogCancel) {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
                                                 ((MixologistActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MyFavoritesActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((MyFavoritesActivity) activity).openDialog2(hashMap);
                                             }
                                         }
                                     }

@@ -91,7 +91,7 @@
     <string name="str_ingredients_quantity_not_much_available_into_station">Ingredient Quantity Low</string>
     <string name="str_enter_quantity_5ml_or_above">Enter quantity 5 ml or above</string>
     <string name="str_enter_quantity_0_2_oz_or_above">Enter Quantity 0.2 oz or above</string>
-    <string name="str_please_select_item">Please Select Item</string>
+    <string name="str_please_select_item">Please add an ingredient to continue.</string>
 
     <!--common error message which use to device not found-->
     <string name="str_device_not_connected">Device is not connected</string>
@@ -112,7 +112,7 @@
     <string name="str_wrong_otp">Oops! You have entered wrong code. Please try again</string>
 
     <!--CreateEditMixlist Screen-->
-<!--    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>-->
+    <!--    <string name="str_please_enter_playlist_name">Please enter a playlist name</string>-->
     <string name="str_please_enter_playlist_name">Please provide a name for your mixlist.</string>
     <string name="str_please_add_at_least_one_recipe">Please add at least one recipe</string>
     <string name="str_recipe_already_added">Recipe Already added</string>
@@ -154,6 +154,7 @@
     <string name="str_enter_mixer_quantity_0_2_oz_or_above">Enter mixer quantity 0.2 oz or above</string>
     <string name="str_enter_additional_ingredient_quantity">Enter Additional Ingredient quantity</string>
     <string name="str_recipe_updated_successfully">Recipe updated successfully</string>
+    <string name="str_recipe_saved_successfully">Recipe saved successfully</string>
 
     <!--SelectQuantity Screen-->
     <string name="str_please_enter_quantity">Please enter quantity</string>
@@ -161,6 +162,7 @@
     <string name="str_please_enter_quantity_50_72_or_below">The total volume for ingredients cannot exceed 50.72 Oz. We\'ve adjusted the quantities to fit within this limit.</string>
     <string name="str_please_enter_quantity_750_or_below">The total volume for ingredients cannot exceed 750  ML. We\'ve adjusted the quantities to fit within this limit.</string>
     <string name="str_please_enter_quantity_25_36_or_below">The total volume for ingredients cannot exceed 25.36 Oz. We\'ve adjusted the quantities to fit within this limit.</string>
+    <string name="str_enter_quantity_should_be_up_to_50_items">Quantity should be up-to 50 items.</string>
 
     <!--StationSelection Screen-->
     <string name="str_no_station_selected_please_select_a_station_first">No station selected. Please select a station first.</string>
@@ -302,4 +304,35 @@
     <string name="max_volume_1500_ml">Maximum Volume: <b>1500 ml</b></string>
     <string name="minimum_quantity_allowed_in_ml">Minimum quantity allowed is 6ml.</string>
     <string name="minimum_quantity_allowed_in_oz">Minimum quantity allowed is 0.20oz.</string>
+    <string name="only_6_ingredients_allowed">Barsys 360 Recipe can only contain 6 Ingredients. Please remove some ingredient(s) to proceed.</string>
+    <string name="only_zero_proof_ingredients">You cannot add alcoholic ingredients to zero-proof recipes. Please remove some ingredient(s) to proceed.</string>
+    <string name="only_zero_proof_ingredients_only_6_ingredients_allowed">Barsys 360 recipes can only have 6 ingredients and there can be no alcoholic base spirits in Zero-Proof recipes. Please remove the extra ingredient(s) to proceed.</string>
+    <string name="drink_saved_message">Drink saved. Find all of your custom drinks in "My Custom Drinks"</string>
+    <string name="set_delete_dialog_text_in_custom_tab_delete_dialog">Delete</string>
+    <string name="recipeDeletedSuccessfully">"Deleted Successfully"</string>
+    <string name="createCustomDrink">"Create Custom Drink"</string>
+    <string name="warningPourWithCare">"Warning: Pour with Care!"</string>
+    <string name="pouringIntoFunnelFillingTheReservoir">"Pouring into the funnel has a delay in filling the reservoir. so we recommend using a measuring cup to limit the pour to 750ml/25oz. Overfilling may cause the machine to stop functioning properly."</string>
+    <string name="gotIt">Got it!</string>
+    <string name="doNotRemindMeForAWeek">Don\'t remind me for a week</string>
+    <string name="liqueurNotMatchingInStations">Liqueur Ingredients not matching in stations.</string>
+    <string name="mixerNotMatchingInStations">Mixer Ingredients not matching in stations.</string>
+    <string name="mixerQuantityNotMatchingInStations">Mixer quantity not available in station</string>
+    <string name="liqueurQuantityNotMatchingInStations">Liqueur quantity not available in station</string>
+    <string name="warning">Warning</string>
+    <string name="havingPerishableItems">It looks like you have had perishable items:</string>
+    <string name="flushCleanStations">Flush/Clean Stations</string>
+    <string name="glassOverflowInstruction">Use a glass container that can hold at least 750 ML or 25 OZ to ensure an overflow does not happen.</string>
+    <string name="pauseInstruction">Pause if you want to change the glass or stop pouring.</string>
+    <string name="continueToCleanProcess">Press continue to proceed to cleaning </string>
+    <string name="bestResultsWithWarmWater">For best results, clean with warm water and dish soap. Alternatively, use a 50/50 mixture of white vinegar and warm water.</string>
+    <string name="stationOverflowInstruction">Be sure to fill the station but not overflow it. The maximum cleaning solution used should not exceed 765ml or 26oz</string>
+    <string name="timerRecommendations">We recommend leaving the solution for at least 30 seconds or running the cleaning cycle more than once.</string>
+    <string name="like_to_flush_and_clean_other_stations">Would you like to flush and clean other stations?</string>
+    <string name="process_completed_thank_you">Thank you!</string>
+    <string name="process_completed_great_job">Great job! Your station is now clean and ready to go. You can now craft drinks with your Barsys 360. Cheers!</string>
+    <string name="processs_completed_start_crafting">Start Crafting</string>
+    <string name="scr_save_drink_upto_six_ingredients">(upto 6 ingredients)</string>
+    <string name="scr_save_drink_non_alcoholic_ingredients">(non-alcoholic ingredients)</string>
+    <string name="scr_create_custom">Custom</string>
 </resources>

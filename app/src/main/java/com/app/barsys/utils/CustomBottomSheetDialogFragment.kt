@@ -2,24 +2,33 @@ package com.app.barsys.utils
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
 import android.widget.TextView
 import android.widget.Toast
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.PouringActivity
 import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
+import com.app.barsys.application.BarsysApplication
+import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Constants.checkQuantities
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
+import com.google.gson.Gson
+import eightbitlab.com.blurview.BlurView
+import eightbitlab.com.blurview.RenderScriptBlur
 
 class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     SelectedBottomLiquorAndMixerAdapter.UpdateQuantity {
@@ -86,6 +95,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     private lateinit var bottomSheetRv: RecyclerView
     private lateinit var saveTv: TextView
     private lateinit var craftTv: TextView
+    private lateinit var blurView: BlurView
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -98,9 +108,22 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        blurView = view.findViewById(R.id.blurView)
         bottomSheetRv = view.findViewById(R.id.bottomSheetRv)
         saveTv = view.findViewById(R.id.saveTv)
         craftTv = view.findViewById(R.id.craftTv)
+
+        setBlurView()
+    }
+
+    private fun setBlurView() {
+        val radius = 5f
+        val decorView = requireActivity().window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
+        blurView.setupWith(rootView, RenderScriptBlur(requireContext())).setBlurRadius(radius)
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(radius)
     }
 
     override fun onStart() {
@@ -117,7 +140,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 ?.let { bottomSheet ->
                     bottomSheet.layoutParams as CoordinatorLayout.LayoutParams
                     val behavior = BottomSheetBehavior.from(bottomSheet)
-                    //behavior.peekHeight = 200
+                    //behavior.peekHeight = 300
                 }
             true
         }
@@ -129,6 +152,13 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
 
         craftTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (checkPerishableIngredientsInStationsDialog()) {
+                        return@setOnClickListener
+                    }
+                }
+
                 if (bothSelectedItemList.isNotEmpty()) {
                     if (!checkQuantities(bothSelectedItemList)) {
                         dialog?.dismiss()
@@ -160,11 +190,12 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 }
 
             } else {
-                Toast.makeText(
+                /*Toast.makeText(
                     requireContext(),
                     requireContext().resources.getString(R.string.str_device_not_connected),
                     Toast.LENGTH_SHORT
-                ).show()
+                ).show()*/
+                (activity as HomeActivity).openDeviceConnectPopup()
             }
         }
 
@@ -173,6 +204,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 if (!checkQuantities(bothSelectedItemList)) {
                     dialog?.dismiss()
                     val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
+                    Log.d("TAG", "onStart: ${Gson().toJson(liquorItemList)}")
                     intent.putExtra("liquorItemList", liquorItemList)
                     intent.putExtra("mixerItemList", mixerItemList)
                     if (isFromRecipeDetails) {
@@ -205,6 +237,34 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
             }
 
         }
+    }
+
+    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
+        val stationsList = AppDatabase.getDatabase(requireContext())?.stationDao()?.all
+        if (stationsList!!.isNotEmpty()) {
+            var perishableIngredient = false
+            for (stationItem in stationsList) {
+                val perishable =
+                    AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                        ?.getPerishableById(stationItem.ingredient)
+                stationItem.perishable = perishable
+                if (stationItem.perishable!!) {
+                    val timeStamp = stationItem.updated
+                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                    val currentTimeMillis = Config.getCurrentMillisForUTC()
+                    if (millisUpdated < currentTimeMillis) {
+                        perishableIngredient = true
+                    }
+                    break
+                }
+            }
+            if (perishableIngredient) {
+                PerishableIngredientsAvailableDialog(requireContext(), stationsList)
+                perishableIngredient = false
+                return true
+            }
+        }
+        return false
     }
 
     override fun getTheme(): Int {

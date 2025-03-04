@@ -81,6 +81,7 @@ import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
+import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -147,7 +148,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             init()
             setLocalBroadCast()
 
-            if (Config.getPrefString(Constants.authToken)?.isNotEmpty() == true) {
+            if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {
                 statsEventApiCall(0, recipeModel.id, 2)
             }
 
@@ -158,7 +159,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                     ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
 
-            if (Config.getPrefString(Constants.authToken)?.isNotEmpty() == true) {
+            if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {
                 statsEventApiCall(recipeModel.id, 0, 2)
             }
 
@@ -259,7 +260,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
                 if (mixer.garnishQuantMetric!!.isNotEmpty()) {
                     curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toDouble().toInt()
-                }else{
+                } else {
                     curatedMixer.garnishQuantMetric = 0
                 }
                 curatedMixer.requiredExtra = mixer.requiredExtra
@@ -365,7 +366,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }
         }
 
-
         btnBuyWithInstacart.setOnClickListener {
             if (Commons.isHostModeEnable()) {
                 Config.openExitHostModeConfirmationDialog(this)
@@ -440,7 +440,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                     this
                 )
             }
-            if (Config.getPrefString(Constants.authToken)?.isNotEmpty() == true) {
+            if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {
                 val fkUserId: Int = getPrefInt(userId)
                 val postShareModel = PostShareModel(fkUserId, recipeModel.id, "2")
                 postShare(this, postShareModel, PostShareApiCall)
@@ -498,6 +498,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             if (mBindedService != null && mBindedService!!.btConnect) {
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+
+                    if (checkPerishableIngredientsInStationsDialog()) {
+                        return@setOnClickListener
+                    }
+
                     val stationModelList =
                         AppDatabase.getDatabase(this)!!.stationDao().all
                     var isIngredientsQtyAvailable = false
@@ -765,6 +770,34 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
     }
 
+    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
+        val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
+        if (stationsList!!.isNotEmpty()) {
+            var perishableIngredient = false
+            for (stationItem in stationsList) {
+                val perishable =
+                    AppDatabase.getDatabase(this)?.buParentIngredientDao()
+                        ?.getPerishableById(stationItem.ingredient)
+                stationItem.perishable = perishable
+                if (stationItem.perishable!!) {
+                    val timeStamp = stationItem.updated
+                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                    val currentTimeMillis = Config.getCurrentMillisForUTC()
+                    if (millisUpdated < currentTimeMillis) {
+                        perishableIngredient = true
+                    }
+                    break
+                }
+            }
+            if (perishableIngredient) {
+                PerishableIngredientsAvailableDialog(this, stationsList)
+                perishableIngredient = false
+                return true
+            }
+        }
+        return false
+    }
+
     private fun openMyMixListDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -778,11 +811,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         val createMixListTv = dialog.findViewById<TextView>(R.id.createMixListTv)
         val noDataFoundTv = dialog.findViewById<TextView>(R.id.noDataFoundTv)
 
-        val blurView = dialog!!.findViewById<BlurView>(R.id.blurView)
+        val blurView = dialog.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
         val decorView = window.decorView
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content)
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
@@ -1400,7 +1433,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                 finish()
                             } else {
                                 showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
-
                             }
 
                             if (myProgressDialog != null && myProgressDialog!!.isShowing) {
@@ -1823,7 +1855,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 return
             } else if (id != null && id != 0) {
                 if (recipeModel.id == id) {
-                    val isLike: Int? = data?.getIntExtra("isLike", 0)
+                    val isLike: Int? = data.getIntExtra("isLike", 0)
                     recipeModel.likedByYou = isLike!!
                     Config.setLikeDislike(recipeModel.likedByYou, likeImg)
                 }
@@ -1934,7 +1966,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                     signUpCallv1(this, userModel, "signupApiCall")
                 }
             } else {
-                showToast(resources.getString(R.string.str_please_enter_valid_otp));
+                showToast(resources.getString(R.string.str_please_enter_valid_otp))
             }
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
@@ -2010,6 +2042,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }, 50)
         }
     }
+
     override fun error(error: String?, tag: String?) {
         if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {

@@ -479,6 +479,15 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     }
 
     override fun onCraftClick(recipeId: Int) {
+        if (!Commons.isSuccessLogin(this)) {
+            Commons.showLoginAskingDialog(this)
+            return
+        } else {
+            if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                return
+            }
+        }
+
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 val stationModelList =

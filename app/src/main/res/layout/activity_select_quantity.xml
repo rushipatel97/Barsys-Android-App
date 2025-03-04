@@ -186,6 +186,7 @@
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
                 android:hint="000"
+                android:maxLength="2"
                 android:importantForAutofill="no"
                 android:inputType="numberDecimal"
                 android:maxLines="1"

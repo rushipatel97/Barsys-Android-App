@@ -41,11 +41,14 @@
 
                     <ImageView
                         android:id="@+id/ivBack"
-                        android:layout_width="8dp"
-                        android:layout_height="16dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:layout_marginEnd="24dp"
+                        android:paddingTop="10dp"
+                        android:paddingRight="10dp"
+                        android:paddingBottom="10dp"
                         android:src="@drawable/icon_back_button"
-                        android:visibility="gone"
+                        android:visibility="visible"
                         tools:ignore="ContentDescription" />
 
                     <TextView

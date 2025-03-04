@@ -2,6 +2,7 @@ package com.app.barsys.dao;
 
 import androidx.room.Dao;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 
 import com.app.barsys.database.BuParentIngredientsModel;
@@ -10,7 +11,7 @@ import java.util.List;
 
 @Dao
 public interface BuParentIngredientDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<BuParentIngredientsModel> buParentIngredientsModels);
 
     @Query("delete from bu_parent_ingredients")
@@ -33,4 +34,10 @@ public interface BuParentIngredientDao {
 
     @Query("select id from bu_parent_ingredients where name = :name")
     int getIngredientIdByName(String name);
+
+    @Query("select is_perishable from bu_parent_ingredients where id = :id")
+    Boolean getPerishableById(int id);
+
+    @Query("select * from bu_parent_ingredients where id = :id")
+    BuParentIngredientsModel getAllById(int id);
 }

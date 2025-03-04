@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.IngredientsBrand
@@ -48,10 +49,10 @@ interface IngredientsBrandDao {
     @Query("SELECT * FROM ingredients_brand WHERE parentCompanyName = :parentId AND id != :id")
     fun getIdsForParentExcept(parentId: Int, id: Int): List<IngredientsBrand>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(ingredients: IngredientsBrand)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(ingredients: ArrayList<IngredientsBrand>)
 
     @Query("DELETE FROM ingredients_brand")

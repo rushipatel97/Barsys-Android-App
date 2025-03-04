@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.BarsModel
@@ -21,10 +22,10 @@ interface BarsDao {
     @Query("SELECT * FROM bars where id = :id")
     fun getFromId(id: Int): BarsModel
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(ingredients: BarsModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(ingredients: ArrayList<BarsModel>)
 
     @Query("DELETE FROM bars")

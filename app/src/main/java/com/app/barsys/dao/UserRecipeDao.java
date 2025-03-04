@@ -14,7 +14,10 @@ import java.util.List;
 
 @Dao
 public interface UserRecipeDao {
-    @Query("SELECT * FROM user_receipe WHERE fkUserId = :userId ORDER BY name ASC")
+    /*@Query("SELECT * FROM user_receipe WHERE fkUserId = :userId ORDER BY name ASC")
+    List<UserRecipeModel> getAll(int userId);*/
+
+    @Query("SELECT * FROM user_receipe WHERE fkUserId = :userId")
     List<UserRecipeModel> getAll(int userId);
 
     @Query("SELECT * FROM user_receipe WHERE id = :id")

@@ -45,6 +45,9 @@ public class GarnishTable implements Parcelable {
     @ColumnInfo(name = "quantity")
     public String quantity;
 
+    @ColumnInfo(name = "is_zero_proof")
+    public String zero_proof = "0";
+
     @Ignore
     public String garnishQuantMetric;
 
@@ -79,10 +82,10 @@ public class GarnishTable implements Parcelable {
         lastModifiedByAdminId = Config.Companion.getJsonInt(jsonObject, "lastModifiedByAdminId");
         created = Config.Companion.getJsonString(jsonObject, "created");
         updated = Config.Companion.getJsonString(jsonObject, "updated");
+        zero_proof = Config.Companion.getJsonString(jsonObject, "is_zero_proof");
     }
 
-    public GarnishTable() {
-    }
+    public GarnishTable() {}
 
     @Override
     public int describeContents() {
@@ -101,6 +104,7 @@ public class GarnishTable implements Parcelable {
         dest.writeString(this.updated);
         dest.writeString(this.quantity);
         dest.writeString(this.garnishQuantMetric);
+        dest.writeString(this.zero_proof);
     }
 
     protected GarnishTable(Parcel in) {
@@ -114,6 +118,7 @@ public class GarnishTable implements Parcelable {
         this.updated = in.readString();
         this.quantity = in.readString();
         this.garnishQuantMetric = in.readString();
+        this.zero_proof = in.readString();
     }
 
     public static final Creator<GarnishTable> CREATOR = new Creator<GarnishTable>() {

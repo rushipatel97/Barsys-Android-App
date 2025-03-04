@@ -45,6 +45,9 @@ public class MixersTable implements Parcelable {
     @ColumnInfo(name = "updated")
     public String updated;
 
+    @ColumnInfo(name = "is_zero_proof")
+    public String zero_proof = "0";
+
     @Ignore
     public String quantity;
 
@@ -74,11 +77,10 @@ public class MixersTable implements Parcelable {
         lastModifiedByAdminId = Config.Companion.getJsonInt(jsonObject, "lastModifiedByAdminId");
         created = Config.Companion.getJsonString(jsonObject, "created");
         updated = Config.Companion.getJsonString(jsonObject, "updated");
+        zero_proof = Config.Companion.getJsonString(jsonObject, "is_zero_proof");
     }
 
-
-    public MixersTable() {
-    }
+    public MixersTable() {}
 
     public MixersTable(int id, String name,
                        String fkBaseSponsor, String baseSponsorImage,
@@ -95,6 +97,7 @@ public class MixersTable implements Parcelable {
         this.updated = updated;
         this.quantity = quantity;
         this.isCustom = isCustom;
+        this.zero_proof = zero_proof;
     }
 
     @Override
@@ -114,6 +117,7 @@ public class MixersTable implements Parcelable {
         dest.writeString(this.updated);
         dest.writeString(this.quantity);
         dest.writeInt(this.isCustom);
+        dest.writeString(this.zero_proof);
     }
 
     protected MixersTable(Parcel in) {
@@ -127,6 +131,7 @@ public class MixersTable implements Parcelable {
         this.updated = in.readString();
         this.quantity = in.readString();
         this.isCustom = in.readInt();
+        this.zero_proof = in.readString();
     }
 
     public static final Creator<MixersTable> CREATOR = new Creator<MixersTable>() {

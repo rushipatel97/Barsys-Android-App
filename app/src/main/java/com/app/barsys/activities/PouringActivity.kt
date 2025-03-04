@@ -447,6 +447,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     }
                     if (isFromParentChildCheck) {
                         val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
+                        Log.d("TAG", "setReadData: $parentChildMapJson")
                         intent.putExtra("isFromParentChildCheck", true)
                         intent.putExtra("parentChildMapJson", parentChildMapJson)
                     }

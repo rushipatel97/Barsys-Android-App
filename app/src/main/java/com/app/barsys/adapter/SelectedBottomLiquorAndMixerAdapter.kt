@@ -53,18 +53,18 @@ class SelectedBottomLiquorAndMixerAdapter(
         holder.title.text = item.title
         val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            holder.qtyTv.text = String.format("%.2f",Constants.ozConverter(item.qty)) + " Oz"
+            holder.qtyTv.text = String.format("%.2f",Constants.ozConverter(item.qty)) + " oz"
         } else {
-            holder.qtyTv.text = round(item.qty).toInt().toString() + " Ml"
+            holder.qtyTv.text = round(item.qty).toInt().toString() + " ml"
         }
         holder.minusSignTv.setOnClickListener {
             var qtyList = holder.qtyTv.text.toString().split(" ")
             var selectedQty: Double = qtyList[0].toDouble()
             if (selectedQty > 0) {
                 if (isMlSelect) {
-                    if (selectedQty >= 5) {
-                        selectedQty -= 5.0
-                    }else {
+                    if (selectedQty >= 6) {
+                        selectedQty -= 6.0
+                    } else {
                         selectedQty = 0.0
                     }
                 } else {
@@ -74,26 +74,26 @@ class SelectedBottomLiquorAndMixerAdapter(
                         selectedQty = 0.0
                     }*/
 
-                    if (selectedQty >= 0.25) {
-                        selectedQty -= 0.25
+                    if (selectedQty >= 0.20) {
+                        selectedQty -= 0.20
                     } else {
-                        selectedQty = 1.0
+                        selectedQty = 0.0
                     }
                 }
-                var postFix = "Ml"
+                var postFix = "ml"
                 val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
 
                 if (!isMlSelect) {
-                    postFix = "Oz"
+                    postFix = "oz"
                 }
 
                 if (isMlSelect) {
-                    if (selectedQty<=6.0){
+                    if (selectedQty <= 6.0){
                         selectedQty = 6.0
                     }
                     holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
                 } else {
-                    if (selectedQty<=0.20){
+                    if (selectedQty <= 0.20){
                         selectedQty = 0.20
                     }
                     holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
@@ -108,9 +108,9 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
                 BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 if (isMlSelect && selectedQty < 750) {
-                    selectedQty += 5.0
+                    selectedQty += 6.0
                 } else if (!isMlSelect && selectedQty < 25.36) {
-                    selectedQty += 0.25
+                    selectedQty += 0.20
                 }
 
                 if (isMlSelect && selectedQty > 750) {
@@ -120,9 +120,9 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
             } else {
                 if (isMlSelect && selectedQty < 1500) {
-                    selectedQty += 5.0
+                    selectedQty += 6.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
-                    selectedQty += 0.25
+                    selectedQty += 0.20
                 }
 
                 if (isMlSelect && selectedQty > 1500) {
@@ -131,10 +131,10 @@ class SelectedBottomLiquorAndMixerAdapter(
                     selectedQty = 50.72
                 }
             }
-            var postFix = "Ml"
+            var postFix = "ml"
             var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
             if (!isMlSelect) {
-                postFix = "Oz"
+                postFix = "oz"
             }
 
             if (isMlSelect) {

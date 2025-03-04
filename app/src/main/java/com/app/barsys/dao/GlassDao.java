@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -22,10 +23,10 @@ public interface GlassDao {
     @Query("SELECT glassSponsorImage FROM glass where id = :id")
     String getImage(int id);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(GlassModel iceModel);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<GlassModel> iceModel);
 
     @Query("DELETE FROM glass")

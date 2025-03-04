@@ -7,9 +7,11 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="devider_color">#1C1C1C</color>
+    <color name="white_devider_color">#FFFFFF</color>
     <color name="black_full">#000000</color>
     <color name="transparant_black">#90000000</color>
     <color name="white">#FFFFFF</color>
+    <color name="black_card_bgcolor">#202020</color>
     <color name="white_transparent">#80FFFFFF</color>
     <color name="white_transparent2">#BFFFFFFF</color>
     <color name="white2">#F1F1F1</color>
@@ -24,6 +26,7 @@
     <color name="transparant">#00000000</color>
     <color name="box_text_color">#E6E0E9</color>
     <color name="gray_cap_border">#49454F</color>
+    <color name="gray_bgcolor">#313131</color>
     <color name="loginbuttoncolor">#744646</color>
     <color name="gray_capsule_bg">#514D4A</color>
     <color name="like_color">#FF8F7B</color>
@@ -43,4 +46,9 @@
     <color name="bg_info">#707070</color>
     <color name="bg_connected_Info">#0062FF</color>
     <color name="bg_disconnected">#FF5050</color>
+    <color name="blur_white">#CBFFFFFF</color>
+    <color name="bsdf_blur_white">#60A9A7A7</color>
+    <color name="blur_black">#C6000000</color>
+    <color name="progress_green">#4CD964</color>
+    <color name="progress_red">#FF5050</color>
 </resources>

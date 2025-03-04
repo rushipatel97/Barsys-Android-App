@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.AddLiquorAndMixerActivity.Companion.isLiquorSelect
+import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.google.gson.Gson
@@ -59,7 +60,7 @@ class AddStationIngredientsAdapter(
             intent.putExtra("item", item)
             intent.putExtra("isFromStation", true)
             intent.putExtra("isSelectedPosition", isSelectedPosition)
-            (mContext as Activity).startActivityForResult(intent, 111)
+            (mContext as AddStationIngredientsActivity).startActivityForResult(intent, 111)
         }
 
     }

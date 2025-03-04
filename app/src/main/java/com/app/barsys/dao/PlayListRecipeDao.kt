@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.PlayListCategoryModel
@@ -18,10 +19,10 @@ interface PlayListRecipeDao {
     @Query("SELECT fkRecipeDisp FROM playlistrecipes where fkPlayList = :playListId")
     fun getAllIds(playListId: Int): List<Int>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(recipeModel: PlayListCategoryModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(recipeModel: ArrayList<PlayListCategoryModel>)
 
     @Query("DELETE FROM playlistrecipes")

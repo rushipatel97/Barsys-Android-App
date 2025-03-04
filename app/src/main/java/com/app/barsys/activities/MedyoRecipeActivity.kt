@@ -42,6 +42,7 @@ import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.Gson
@@ -191,6 +192,15 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
     }
 
     override fun onCraftClick(recipeId: Int) {
+        if (!Commons.isSuccessLogin(this)) {
+            Commons.showLoginAskingDialog(this)
+            return
+        } else {
+            if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                return
+            }
+        }
+
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 val stationModelList =

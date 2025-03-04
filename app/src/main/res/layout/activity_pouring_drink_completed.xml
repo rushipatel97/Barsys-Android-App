@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/pouring_screen_bg"
-    android:layout_marginTop="-15dp">
+    android:layout_marginTop="-15dp"
+    android:background="@drawable/pouring_screen_bg">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -30,10 +30,10 @@
                     android:layout_height="24dp"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:visibility="gone"
                     android:layout_marginEnd="20dp"
                     android:contentDescription="@string/app_name"
-                    android:src="@drawable/close_img" />
+                    android:src="@drawable/close_img"
+                    android:visibility="gone" />
             </RelativeLayout>
 
             <TextView
@@ -42,7 +42,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/topLayout"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="30dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:includeFontPadding="false"
                 android:letterSpacing="0.01"
@@ -51,14 +51,14 @@
                 android:textSize="24dp" />
 
             <TextView
+                android:layout_below="@+id/cocktails_name_tv"
                 android:id="@+id/drink_complete_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_above="@+id/item_name_tv"
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="60dp"
                 android:layout_marginEnd="60dp"
-                android:layout_marginBottom="40dp"
+                android:layout_marginTop="10dp"
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:gravity="center"
                 android:letterSpacing="0.01"
@@ -70,6 +70,8 @@
                 android:id="@+id/item_name_tv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_below="@+id/drink_complete_tv"
                 android:layout_centerInParent="true"
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:includeFontPadding="false"
@@ -84,13 +86,15 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/item_name_tv"
                 android:layout_centerHorizontal="true"
+                android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:includeFontPadding="false"
                 android:letterSpacing="0.01"
                 android:text="Lemon Slices, Mint Leaves"
                 android:textColor="@color/white"
-                android:textSize="20dp" />
+                android:textSize="13sp" />
 
             <TextView
                 android:id="@+id/info_tv"
@@ -100,7 +104,7 @@
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="40dp"
                 android:layout_marginEnd="40dp"
-                android:layout_marginBottom="25dp"
+                android:layout_marginBottom="10dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
                 android:letterSpacing="0.02"

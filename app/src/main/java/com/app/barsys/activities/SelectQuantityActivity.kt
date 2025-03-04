@@ -28,6 +28,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
+import com.app.barsys.utils.Config.Companion.onDone
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.IntegerInputFilter
 import com.app.barsys.utils.IntegerInputFilterTwoValues
@@ -207,6 +208,7 @@ class SelectQuantityActivity : BaseActivity() {
             setResult(RESULT_OK, intent)
             finish()
         }
+
         removeTv.setOnClickListener {
             val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
             builder.setTitle("Alert!")
@@ -228,7 +230,18 @@ class SelectQuantityActivity : BaseActivity() {
             builder.show()
         }
 
-        addQtyIv.setOnClickListener {
+        enterQtyEdt.onDone {
+            val quantity = enterQtyEdt.text.toString().trim().toDouble()
+            if (quantity > 50) {
+                enterQtyEdt.text = SpannableStringBuilder("50")
+            } else if (quantity < 0) {
+                enterQtyEdt.text = SpannableStringBuilder("1")
+            }
+            enterQtyEdt.setSelection(enterQtyEdt.text.length)
+            enterQtyEdt.hideKeyboard()
+        }
+
+        /*addQtyIv.setOnClickListener {
             var qty = 0.0
             if (isGarnishSelect != -1) {
                 if (enterQtyEdt.text.toString().trim().isNotEmpty()) {
@@ -254,11 +267,11 @@ class SelectQuantityActivity : BaseActivity() {
                 }
 
             }
-            /* if (qty >= 100) {
+            *//* if (qty >= 100) {
                  enterQtyEdt.setText(qty.toInt().toString())
              } else {
                  enterQtyEdt.setText(qty.toString())
-             }*/
+             }*//*
             if (isMlSelect) {
                 enterQtyEdt.setText(qty.toInt().toString())
             } else {
@@ -308,11 +321,11 @@ class SelectQuantityActivity : BaseActivity() {
                         }
 
                     }
-                    /* if (qty >= 100) {
+                    *//* if (qty >= 100) {
                          enterQtyEdt.setText(qty.toInt().toString())
                      } else {
                          enterQtyEdt.setText(qty.toString())
-                     }*/
+                     }*//*
                     if (isMlSelect) {
                         enterQtyEdt.setText(qty.toInt().toString())
                     } else {
@@ -321,6 +334,46 @@ class SelectQuantityActivity : BaseActivity() {
 
                     enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
                 }
+            }
+        }*/
+
+        addQtyIv.setOnClickListener {
+            var qty = 0.0
+
+            if (enterQtyEdt.text.toString().trim().isNotEmpty() && isGarnishSelect != -1) {
+                qty = enterQtyEdt.text.toString().toDouble()
+            }
+            qty++
+            if (qty > 50) {
+                enterQtyEdt.text = SpannableStringBuilder("50")
+                qty--
+            }
+
+            if (isMlSelect) {
+                enterQtyEdt.setText(qty.toInt().toString())
+            } else {
+                enterQtyEdt.setText(qty.toInt().toString())
+            }
+
+            enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
+
+        }
+        removeQtyIv.setOnClickListener {
+            if (enterQtyEdt.text.toString().trim().isNotEmpty() && isGarnishSelect != -1) {
+                var qty = enterQtyEdt.text.toString().toDouble()
+                qty--
+                if (qty < 1) {
+                    enterQtyEdt.text = SpannableStringBuilder("1")
+                    qty++
+                }
+
+                if (isMlSelect) {
+                    enterQtyEdt.setText(qty.toInt().toString())
+                } else {
+                    enterQtyEdt.setText(qty.toInt().toString())
+                }
+
+                enterQtyEdt.setSelection(enterQtyEdt.text!!.length)
             }
         }
 
@@ -337,6 +390,9 @@ class SelectQuantityActivity : BaseActivity() {
                         showToast(resources.getString(R.string.str_please_enter_quantity))
                         return@setOnClickListener
                     }
+                } else if (enterQtyEdt.text.toString().trim().toDouble() > 50.0) {
+                    showToast(resources.getString(R.string.str_enter_quantity_should_be_up_to_50_items))
+                    return@setOnClickListener
                 } else if (checkMinimumMLOzValidation(enterQtyEdt.text.toString().trim())){
                     return@setOnClickListener
                 }
@@ -345,10 +401,10 @@ class SelectQuantityActivity : BaseActivity() {
 
                 val intent = Intent()
                 intent.putExtra("item", item)
-                if (isFromStation) {
+                /*if (isFromStation) {
                     intent.putExtra("isSelectedPosition", isSelectedPosition)
                     Log.e("checkItemPosition", ": $isSelectedPosition")
-                }
+                }*/
                 setResult(RESULT_OK, intent)
                 finish()
             } else {
@@ -360,6 +416,7 @@ class SelectQuantityActivity : BaseActivity() {
                 if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
                     BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
                 ) {
+                    Log.e("TAG", "Connected with 360")
                     if (isMlSelect) {
                         if (etQuantitySelector.text.toString().trim().toInt() == 0 ||
                             etQuantitySelector.text.toString().trim().isEmpty()
@@ -418,6 +475,7 @@ class SelectQuantityActivity : BaseActivity() {
                     val intent = Intent()
                     intent.putExtra("item", item)
                     if (isFromStation) {
+                        Log.e("TAG", "onCreate: running with stations")
                         intent.putExtra("isSelectedPosition", isSelectedPosition)
                         Log.e("checkItemPosition", ": $isSelectedPosition")
                     }
@@ -478,10 +536,10 @@ class SelectQuantityActivity : BaseActivity() {
 
                     val intent = Intent()
                     intent.putExtra("item", item)
-                    if (isFromStation) {
+                    /*if (isFromStation) {
                         intent.putExtra("isSelectedPosition", isSelectedPosition)
                         Log.e("checkItemPosition", ": $isSelectedPosition")
-                    }
+                    }*/
                     setResult(RESULT_OK, intent)
                     finish()
                 }

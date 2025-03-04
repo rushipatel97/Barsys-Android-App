@@ -19,12 +19,15 @@ import androidx.core.app.NotificationCompat
 import com.app.barsys.BuildConfig
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
+import com.app.barsys.activities.BlogDetailsActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoRecipeActivity
 import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixologistActivity
+import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity.Companion.activity
@@ -90,7 +93,9 @@ class BluetoothService : Service() {
             } else if (activity is MixologistActivity) {
                 (activity as MixologistActivity).openDialog2(HashMap())
             } else if (activity is MedyoRecipeActivity) {
-
+                (activity as MedyoRecipeActivity).openDialog2(HashMap())
+            } else if (activity is MyFavoritesActivity) {
+                (activity as MyFavoritesActivity).openDialog2(HashMap())
             }
 
             if (bleManager != null) {

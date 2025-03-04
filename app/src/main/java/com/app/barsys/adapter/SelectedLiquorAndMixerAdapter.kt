@@ -30,6 +30,7 @@ class SelectedLiquorAndMixerAdapter(
         RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.titleTv)
         val qtyTv: TextView = itemView.findViewById(R.id.qtyTv)
+        val qtyTextTv: TextView = itemView.findViewById(R.id.qtyTextTv)
         val cancelImg: ImageView = itemView.findViewById(R.id.cancelImg)
         val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
         val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
@@ -55,8 +56,10 @@ class SelectedLiquorAndMixerAdapter(
         if (!isMlSelect) {
             /*holder.qtyTv.text = Constants.getOZToML(item.qty.toString())*/
             holder.qtyTv.text = String.format("%.2f", Constants.ozConverter(item.qty))
+            holder.qtyTextTv.text = "oz"
         } else {
             holder.qtyTv.text = round(item.qty).toInt().toString()
+            holder.qtyTextTv.text = "ml"
         }
 
         holder.cancelImg.setOnClickListener {
@@ -88,11 +91,13 @@ class SelectedLiquorAndMixerAdapter(
                         selectedQty = 6.0
                     }
                     holder.qtyTv.text = selectedQty.toInt().toString()
+                    holder.qtyTextTv.text = "ml"
                 } else {
                     if (selectedQty<=0.20){
                         selectedQty = 0.20
                     }
                     holder.qtyTv.text = "%.2f".format(selectedQty)
+                    holder.qtyTextTv.text = "oz"
                 }
                 updateQuantity.setQuantity(position, selectedQty, false)
             }
@@ -129,8 +134,10 @@ class SelectedLiquorAndMixerAdapter(
 
             if (isMlSelect) {
                 holder.qtyTv.text = selectedQty.toInt().toString()
+                holder.qtyTextTv.text = "ml"
             } else {
                 holder.qtyTv.text = "%.2f".format(selectedQty)
+                holder.qtyTextTv.text = "oz"
             }
             updateQuantity.setQuantity(position, selectedQty, false)
 

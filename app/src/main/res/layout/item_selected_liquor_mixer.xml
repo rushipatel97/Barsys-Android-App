@@ -8,7 +8,7 @@
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:layout_marginStart="5dp"
-        android:src="@drawable/close_img_2" />
+        android:src="@drawable/icon_delete_white" />
 
     <TextView
         android:id="@+id/titleTv"
@@ -58,10 +58,23 @@
             android:id="@+id/qtyTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_toLeftOf="@id/plusSignLayout"
+            android:layout_toLeftOf="@id/qtyTextTv"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center"
             android:text="0.75"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/qtyTextTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toLeftOf="@id/plusSignLayout"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:gravity="center"
+            android:text="ml"
             android:layout_marginStart="3dp"
             android:layout_marginEnd="3dp"
             android:textColor="@color/white"

@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -39,10 +40,10 @@ interface CuratedIngredientsBaseDao {
     @Query("SELECT fkRecipeDisp FROM ingredients_base WHERE fkIngredientBase IN (:ids) AND fkRecipeDisp != :id")
     fun getRecipesids(ids: List<Int>, id: Int): List<Int>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(curatedIngredientsBaseModel: CuratedIngredientsBaseModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(curatedIngredientsBaseModel: List<CuratedIngredientsBaseModel>)
 
     @Query("DELETE from ingredients_base")

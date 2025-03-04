@@ -74,7 +74,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         init()
     }
 
-    fun updateToStationQuantity(message: String) {
+    /*fun updateToStationQuantity(message: String) {
         try {
             Log.e("checkMsgForCoaster", "callMethod2: ")
             val parsedData = Constants.parseMessage(message)
@@ -99,7 +99,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         } catch (e: IllegalArgumentException) {
             println(e.message)
         }
-    }
+    }*/
 
     private fun init() {
         closeImg = findViewById(R.id.close_img)
@@ -163,7 +163,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 if (isFromParentChildCheck) {
                     val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
                     intent.putExtra("isFromParentChildCheck", true)
-                    intent.putExtra("parentChildMapJson", parentChildMapJson)
+                    intent.putExtra("parentChildMapJson", parentChildMap)
                 }
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 finish()

@@ -75,6 +75,12 @@ class UserRecipeModel  {
     @ColumnInfo(name = "authorName")
     var authorName: String = ""
 
+    @ColumnInfo(name = "is_zero_proof")
+    var zero_proof: String = ""
+
+    @ColumnInfo(name = "is_barsys_360_recipe")
+    var barsys_360_recipe: String = ""
+
     @Ignore
     var userCuratedIngredientsBaseModels: ArrayList<UserCuratedIngredientsBaseModel> =
         ArrayList<UserCuratedIngredientsBaseModel>()
@@ -135,6 +141,9 @@ class UserRecipeModel  {
         byMixologist = getJsonInt(jsonObject, "byMixologist")
         val custom_recipe_ingredient_base: JsonArray? =
             getJsonArray(jsonObject, "custom_recipe_ingredient_base")
+        barsys_360_recipe = getJsonString(jsonObject, "is_barsys_360_recipe")
+        zero_proof = getJsonString(jsonObject, "is_zero_proof")
+        
         if (custom_recipe_ingredient_base != null) {
             userCuratedIngredientsBaseModels =
                 getCuratedUserIngredientsBase(custom_recipe_ingredient_base)

@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -40,9 +41,9 @@ public interface UserInventoryMixerDao {
     @Query("DELETE FROM user_inventory_mixer")
     void deleteAll();
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<UserInventoryMixerModel> userInventoryMixerModels);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserInventoryMixerModel userInventoryMixerModels);
 }

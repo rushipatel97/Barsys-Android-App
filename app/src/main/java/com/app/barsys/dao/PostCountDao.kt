@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.PostCountModel
@@ -18,10 +19,10 @@ interface PostCountDao {
     @Query("SELECT * FROM postCountModel WHERE fk_post_id = :id AND post_type = :type")
     fun getPost(id: Int, type: Int): PostCountModel?
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(postCountModel: PostCountModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(postCountModels: List<PostCountModel>)
 
     @Query("DELETE FROM postCountModel")

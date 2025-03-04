@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -24,7 +25,7 @@ interface CuratedIngredientsGarnishDao {
     @Query("SELECT * FROM ingredients_garnish where fkRecipeDisp = :recipeId")
     fun getAllGarnish(recipeId: Int): List<CuratedIngredientsGarnishModel>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(curatedIngredientsGarnishModel: CuratedIngredientsGarnishModel)
 
     @Query("SELECT * FROM ingredients_garnish where fkRecipeDisp = :id")
@@ -36,7 +37,7 @@ interface CuratedIngredientsGarnishDao {
     @Query("SELECT garnishQuantMetric FROM ingredients_garnish where fkRecipeDisp = :id AND fkIngredientGarnish = :garnishId")
     fun garnishQuantMetric(id: Int, garnishId: Int): Int
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(curatedIngredientsGarnishModel: List<CuratedIngredientsGarnishModel>)
 
     @Query("DELETE from ingredients_garnish")

@@ -6,6 +6,7 @@ import android.os.AsyncTask
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.widget.EditText
 import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -437,6 +438,7 @@ class AddStationIngredientsActivity : BaseActivity() {
                 finish()
             } else {
                 val isFromChangeItem = data?.getBooleanExtra("isFromChangeItem", false)
+                Log.d("TAG", "onActivityResult: add_station_ingredients_activity -- 1 -- $isFromChangeItem")
                 if (isFromChangeItem!!) {
                     val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
                     isSelectedPosition = isSelectedPositionTemp!!

@@ -589,5 +589,9 @@ class CircularProgressBar : View {
         mAlphaAnimator.start()
     }
 
+    fun setColorProgress(color: Int) {
+        this.progressColor = color
+        invalidate()
+    }
 
 }

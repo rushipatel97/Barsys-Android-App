@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -17,7 +18,10 @@ public interface GarnishDao {
     @Query("SELECT * FROM garnish ORDER BY name ASC")
     List<GarnishTable> getAll();
 
-    @Insert
+    @Query("SELECT * FROM garnish where id = :id")
+    GarnishTable getGarnishById(int id);
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(GarnishTable garnishModel);
 
     @Query("Select name FROM garnish where id = :id")
@@ -29,7 +33,7 @@ public interface GarnishDao {
     @Query("Select garnishSponsorImage FROM garnish where id = :id")
     String getSponsorImageById(int id);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<GarnishTable> garnishModel);
 
     @Query("DELETE FROM garnish")

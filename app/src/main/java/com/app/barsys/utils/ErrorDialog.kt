@@ -14,7 +14,7 @@ class ErrorDialog (context: Context) : Dialog(context) {
     init {
         dialog.setContentView(R.layout.errordialog_layout)
         val okaybtn = dialog.findViewById<TextView>(R.id.okaybtn)
-         message = dialog.findViewById<TextView>(R.id.message)
+        message = dialog.findViewById<TextView>(R.id.message)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         val inset = InsetDrawable(getDrawable(context.resources,R.drawable.dialogbg,null), 60)
         dialog.window!!.setBackgroundDrawable(inset)

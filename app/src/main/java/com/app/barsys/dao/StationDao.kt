@@ -3,6 +3,7 @@ package com.app.barsys.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
 import com.app.barsys.models.StationModel
@@ -17,10 +18,10 @@ interface StationDao {
     @Query("SELECT * FROM stations where station_name = :station")
     fun getAll(station: String): StationModel
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(iceModel: StationModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(iceModel: ArrayList<StationModel>)
 
     @Query("DELETE FROM stations")

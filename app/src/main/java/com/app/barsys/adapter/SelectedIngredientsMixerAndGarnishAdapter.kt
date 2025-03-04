@@ -1,6 +1,7 @@
 package com.app.barsys.adapter
 
 import android.content.Context
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,6 +29,9 @@ class SelectedIngredientsMixerAndGarnishAdapter(
     private val ingredientsDialog: IngredientsDialog? = null
 ) :
     RecyclerView.Adapter<SelectedIngredientsMixerAndGarnishAdapter.SelectedIngredientsMixerAndGarnishViewHolder>() {
+
+    private var str_zero_proof: String = "0"
+
     interface UpdateQuantity {
         fun setQuantity(position: Int, qty: Double, selectedType: Int, isRemoved: Boolean)
     }
@@ -41,12 +45,14 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         val title: TextView = itemView.findViewById(R.id.titleTv)
         val qtyTv: TextView = itemView.findViewById(R.id.qtyTv)
         val qtyTextTv: TextView = itemView.findViewById(R.id.qtyTextTv)
+        val qtyTxtTv: TextView = itemView.findViewById(R.id.qtyTxtTv)
         val dropDownTitleTv: TextView = itemView.findViewById(R.id.dropDownTitleTv)
         val cancelImg: ImageView = itemView.findViewById(R.id.cancelImg)
         val minusSignTv: ImageView = itemView.findViewById(R.id.minusSignTv)
         val plusSignLayout: RelativeLayout = itemView.findViewById(R.id.plusSignLayout)
         val dropDownLayout: RelativeLayout = itemView.findViewById(R.id.dropDownLayout)
         val optionLayout: LinearLayout = itemView.findViewById(R.id.optionLayout)
+        val qtyunit: TextView = itemView.findViewById(R.id.qtyTextTv)
     }
 
     override fun onCreateViewHolder(
@@ -68,13 +74,16 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         if (isMlSelect) {
             val qty = round(item.qty).toInt().toString()
             holder.qtyTv.text = qty
+            holder.qtyTxtTv.text = "ml"
         } else {
             val qty = String.format("%.2f", item.qty)
             holder.qtyTv.text = qty
+            holder.qtyTxtTv.text = "oz"
         }
 
         if (whichDeviceSelect == Constants.IS_BARSYS_360 && (selectedType == 0 || selectedType == 1)) {
             holder.dropDownLayout.visibility = View.VISIBLE
+            holder.qtyTxtTv.visibility = View.VISIBLE
             holder.dropDownTitleTv.text = item.title
             holder.title.text = item.parentTitle
             holder.dropDownLayout.setOnClickListener {
@@ -83,16 +92,19 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 }
             }
         } else {
+            holder.qtyTxtTv.visibility = View.VISIBLE
             holder.dropDownLayout.visibility = View.GONE
             holder.title.text = item.title
         }
 
         if (selectedType == 2) {
+            holder.qtyTxtTv.visibility = View.GONE
             holder.optionLayout.visibility = View.GONE
         } else {
             holder.optionLayout.visibility = View.VISIBLE
         }
         if (selectedType == 3) {
+            holder.qtyTxtTv.visibility = View.GONE
             holder.qtyTextTv.visibility = View.VISIBLE
 
             if (item.garnishQuantMetric.isNotEmpty() && item.garnishQuantMetric.isDigitsOnly()) {
@@ -112,6 +124,12 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             if (selectedQty > 0) {
                 if (selectedType == 3) {
                     selectedQty -= 5.0
+                    if (selectedQty > 50.0) {
+                        selectedQty = 50.0
+                    }
+                    if (selectedQty <= 1) {
+                        selectedQty = 1.0
+                    }
                 } else {
                     if (isMlSelect) {
                         if (selectedQty >= 5) {
@@ -157,6 +175,12 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 if (selectedQty < 750) {
                     if (selectedType == 3) {
                         selectedQty += 5
+                        if (selectedQty > 50.0) {
+                            selectedQty = 50.0
+                        }
+                        if (selectedQty <= 1) {
+                            selectedQty = 1.0
+                        }
                     } else {
                         if (isMlSelect && selectedQty < 750) {
                             selectedQty += 5.0
@@ -202,8 +226,26 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 }
             }
         }
+
+        if (str_zero_proof == "1" && item.zeroProof == "0") {
+            holder.title.setTextColor(Color.parseColor("#FF8F7B"))
+            holder.qtyTv.setTextColor(Color.parseColor("#FF8F7B"))
+            holder.qtyunit.setTextColor(Color.parseColor("#FF8F7B"))
+            holder.qtyTextTv.setTextColor(Color.parseColor("#FF8F7B"))
+        } else {
+            holder.title.setTextColor(Color.parseColor("#FFFFFF"))
+            holder.qtyTv.setTextColor(Color.parseColor("#FFFFFF"))
+            holder.qtyunit.setTextColor(Color.parseColor("#FFFFFF"))
+            holder.qtyTextTv.setTextColor(Color.parseColor("#FFFFFF"))
+        }
+
     }
     override fun getItemCount(): Int {
         return itemList.size
+    }
+
+    fun setZeroProofIdentification(str_zero_proof: String) {
+        this.str_zero_proof = str_zero_proof
+        notifyDataSetChanged()
     }
 }

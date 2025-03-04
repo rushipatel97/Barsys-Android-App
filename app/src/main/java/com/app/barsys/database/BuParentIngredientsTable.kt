@@ -22,6 +22,9 @@ class BuParentIngredientsModel {
     @ColumnInfo(name = "name")
     var name: String? = null
 
+    @ColumnInfo(name = "is_perishable")
+    var perishable: Boolean? = null
+
     companion object {
         fun getAllBuParentIngredients(jsonElement: JsonElement): ArrayList<BuParentIngredientsModel>? {
             val getAllBuParentIngredients = ArrayList<BuParentIngredientsModel>()
@@ -42,6 +45,7 @@ class BuParentIngredientsModel {
         category_name = Config.getJsonString(jsonObject, "category_name")
         ingredient_category_id = Config.getJsonInt(jsonObject, "ingredient_category_id")
         name = Config.getJsonString(jsonObject, "name")
+        perishable = Config.getJsonBoolean(jsonObject, "is_perishable")
     }
 
 }

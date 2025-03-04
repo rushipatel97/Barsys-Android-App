@@ -1,15 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp">
+
+    <eightbitlab.com.blurview.BlurView
+        android:id="@+id/blurView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/rounded_rectangle_radius"
+        app:blurOverlayColor="@color/bsdf_blur_white" />
 
     <ImageView
+        android:id="@+id/ivBsdfOpen"
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:layout_centerHorizontal="true"
         android:src="@drawable/up_arrow" />
 
     <androidx.core.widget.NestedScrollView
+        android:layout_below="@+id/ivBsdfOpen"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
@@ -21,15 +32,15 @@
                 android:id="@+id/itemLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="10dp"
                 android:layout_marginTop="10dp"
-                android:layout_marginEnd="5dp">
+                android:layout_marginEnd="10dp">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/bottomSheetRv"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:nestedScrollingEnabled="false"
+                    android:nestedScrollingEnabled="true"
                     android:overScrollMode="never" />
 
             </RelativeLayout>
@@ -38,10 +49,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/itemLayout"
-                android:layout_marginStart="30dp"
-                android:layout_marginTop="350dp"
-                android:layout_marginEnd="30dp"
-                android:layout_marginBottom="80dp"
+                android:layout_marginStart="40dp"
+                android:layout_marginTop="300dp"
+                android:layout_marginEnd="40dp"
+                android:layout_marginBottom="20dp"
                 android:orientation="vertical">
 
                 <TextView
@@ -50,25 +61,24 @@
                     android:layout_height="40dp"
                     android:layout_above="@id/saveTv"
                     android:layout_marginBottom="15dp"
-                    android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
+                    android:background="@drawable/capsule_red_shape_fill_round_corner"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:gravity="center"
                     android:letterSpacing="0.17"
                     android:text="Craft"
-                    android:textColor="@color/white"
+                    android:textColor="@color/black"
                     android:textSize="16dp" />
 
                 <TextView
                     android:id="@+id/saveTv"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
-                    android:layout_marginBottom="30dp"
-                    android:background="@drawable/capsule_red_shape_fill_round_corner"
+                    android:background="@drawable/capsule_shape_gray_fill_round_corner_16"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:gravity="center"
                     android:letterSpacing="0.17"
                     android:text="Save"
-                    android:textColor="@color/black"
+                    android:textColor="@color/white"
                     android:textSize="16dp" />
             </LinearLayout>
         </RelativeLayout>

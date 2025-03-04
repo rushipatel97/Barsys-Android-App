@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -17,10 +18,10 @@ public interface InterCuratedMixerDao {
     @Query("SELECT * FROM inter_curated_mixer_mapping")
     List<InterCuratedMixerMapping> getAll();
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(InterCuratedMixerMapping ingredients);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<InterCuratedMixerMapping> ingredients);
 
     @Query("DELETE FROM inter_curated_mixer_mapping")

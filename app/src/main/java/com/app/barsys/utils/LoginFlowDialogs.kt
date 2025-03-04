@@ -18,7 +18,6 @@ import android.view.KeyEvent
 import android.view.View
 import android.view.Window
 import android.widget.CheckBox
-import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -34,6 +33,7 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CountryDetailsModel
 import com.app.barsys.models.CountryTimeZone
@@ -59,6 +59,7 @@ class LoginFlowDialogs {
         var countDownTimer: CountDownTimer? = null
         var confirmCodeDialog: Dialog? = null
         var preferenceDialog: Dialog? = null
+        var loginDialog: Dialog? = null
         var preferenceTwoDialog: Dialog? = null
         var drinking_age = ""
         var smsBroadcastReceiver: MySMSBroadcastReceiver? = null
@@ -68,25 +69,44 @@ class LoginFlowDialogs {
         lateinit var editText3: EditTextBackEvent
         lateinit var editText4: EditTextBackEvent
         fun loginDialog(context: Context) {
-            val dialog = Dialog(context, R.style.CustomDialogStyle)
-            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dialog.setCancelable(false)
-            dialog.setContentView(R.layout.dialog_login)
+            loginDialog = Dialog(context, R.style.CustomDialogStyle)
+            loginDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            loginDialog!!.setCancelable(false)
+            loginDialog!!.setContentView(R.layout.dialog_login)
 
-            val backBtn = dialog.findViewById<ImageView>(R.id.backBtn)
-            val nextTv = dialog.findViewById<TextView>(R.id.nextTv)
-            val codeTextView = dialog.findViewById<TextView>(R.id.codeTextView)
-            val migrateClickHereTv = dialog.findViewById<TextView>(R.id.migrateClickHereTv)
-            val signUpTv = dialog.findViewById<TextView>(R.id.signUpTv)
-            val flagImageView = dialog.findViewById<AppCompatImageView>(R.id.flagImageView)
-            val downArrowIv = dialog.findViewById<AppCompatImageView>(R.id.downArrowIv)
-            val phoneEditText = dialog.findViewById<EditTextBackEvent>(R.id.phoneEditText)
+            val backBtn = loginDialog!!.findViewById<ImageView>(R.id.backBtn)
+            val nextTv = loginDialog!!.findViewById<TextView>(R.id.nextTv)
+            val codeTextView = loginDialog!!.findViewById<TextView>(R.id.codeTextView)
+            val migrateClickHereTv = loginDialog!!.findViewById<TextView>(R.id.migrateClickHereTv)
+            val signUpTv = loginDialog!!.findViewById<TextView>(R.id.signUpTv)
+            val flagImageView = loginDialog!!.findViewById<AppCompatImageView>(R.id.flagImageView)
+            val downArrowIv = loginDialog!!.findViewById<AppCompatImageView>(R.id.downArrowIv)
+            val phoneEditText = loginDialog!!.findViewById<EditTextBackEvent>(R.id.phoneEditText)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
 
 
             backBtn?.setOnClickListener {
-                dialog.dismiss()
+                loginDialog!!.dismiss()
+                Commons.showLoginAskingDialog(
+                    context,
+                    object : Commons.Companion.LoginAskingDialogClickListener {
+                        override fun onNextClicked() {
+
+                        }
+
+                        override fun onSkipClicked() {
+                            if (context is HomeActivity) {
+                                if (AppDatabase.getDatabase(context)?.recipeDao()
+                                        ?.getAllLimit(10)?.size == 0
+                                ) {
+                                    (context as HomeActivity).callingCommonApis()
+                                }
+
+                            }
+
+                        }
+                    })
             }
 
             nextTv?.setOnClickListener {
@@ -97,7 +117,7 @@ class LoginFlowDialogs {
 
                 if (phoneString.isNotEmpty()) {
                     if (Commons.isMobileNumber(phoneString)) {
-                        dialog.dismiss()
+                        // dialog.dismiss()
 
                         phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                         phoneString = phoneString.replace("+", "%2B")
@@ -122,11 +142,11 @@ class LoginFlowDialogs {
                 // confirmCodeDialog(context, true, phoneNumber)
             }
             signUpTv?.setOnClickListener {
-                dialog.dismiss()
+                loginDialog!!.dismiss()
                 signUpDialog(context)
             }
             migrateClickHereTv?.setOnClickListener {
-                dialog.dismiss()
+                //loginDialog!!.dismiss()
                 Constants.openUrlInBrowser(
                     "https://migration.thebarsys.com/Login.html",
                     context as Activity
@@ -139,7 +159,7 @@ class LoginFlowDialogs {
                 openCountryPickerDialog(context, flagImageView, codeTextView)
             }
 
-            dialog.show()
+            loginDialog!!.show()
         }
 
         fun signUpDialog(context: Context) {
@@ -254,6 +274,10 @@ class LoginFlowDialogs {
                 confirmCodeDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
                 confirmCodeDialog!!.setCancelable(false)
                 confirmCodeDialog!!.setContentView(R.layout.dialog_confirm_code)
+            }
+
+            if (loginDialog != null) {
+                loginDialog!!.dismiss()
             }
 
             val backBtn = confirmCodeDialog!!.findViewById<ImageView>(R.id.backBtn)

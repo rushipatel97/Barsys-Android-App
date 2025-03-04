@@ -5,12 +5,14 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -41,6 +43,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.isLiquorOrMixerItemInList
 import com.app.barsys.utils.CustomBottomSheetDialogFragment
+import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 
@@ -63,6 +66,9 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     lateinit var bottomViewRelativeLayout: RelativeLayout
     lateinit var myBarCreateLayout: ScrollView
     lateinit var stationCreateLayout: RelativeLayout
+    lateinit var addIngredientLayout: RelativeLayout
+    lateinit var bottomOptionLayout: LinearLayout
+    lateinit var ivInfo: ImageView
     private var isLiquorSelect = true
     private var bottomSheetFragment: CustomBottomSheetDialogFragment? = null
     private var currentTime = 0L
@@ -113,7 +119,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         }
         resetData()
     }
-
 
     private fun setLiquorData() {
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
@@ -193,6 +198,9 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         saveTv = view.findViewById(R.id.saveTv)
         placeHolderTextView = view.findViewById(R.id.placeHolderTextView)
         mainBGLayout = view.findViewById(R.id.mainBGLayout)
+        ivInfo = view.findViewById(R.id.ivInfo)
+        addIngredientLayout = view.findViewById(R.id.addIngredientLayout)
+        bottomOptionLayout = view.findViewById(R.id.bottomOptionLayout)
         bottomViewRelativeLayout.visibility = View.GONE
 
         itemTotalQtyTextTv.text =
@@ -203,18 +211,24 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         isFromRecipeDetails = false
 
         liqourButtonTv.setOnClickListener {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
+            /*mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
+            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))*/
+            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_fill_round_corner))
+            liqourButtonTv.setTextColor(Color.BLACK)
+            mixerButtonTv.setBackgroundColor(Color.TRANSPARENT)
+            mixerButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = true
             selectionTextTv.text = "Add Liquor"
             setLiquorData()
         }
 
         mixerButtonTv.setOnClickListener {
-            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
-
-            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))
+            /*mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
+            liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))*/
+            mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_fill_round_corner))
+            mixerButtonTv.setTextColor(Color.BLACK)
+            liqourButtonTv.setBackgroundColor(Color.TRANSPARENT)
+            liqourButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = false
             selectionTextTv.text = "Add Mixer"
             setMixerData()
@@ -225,7 +239,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             startActivity(intent)
         }
 
-        addItemLayout.setOnClickListener {
+        /*addItemLayout.setOnClickListener {
+            val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
+            intent.putExtra("isLiquorSelect", isLiquorSelect)
+            startActivityForResult(intent, 111)
+        }*/
+        addIngredientLayout.setOnClickListener {
             val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
             intent.putExtra("isLiquorSelect", isLiquorSelect)
             startActivityForResult(intent, 111)
@@ -243,6 +262,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
 
         barsys_img.setOnClickListener {
             (activity as HomeActivity).setTab(3)
+        }
+
+        ivInfo.setOnClickListener {
+            Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 4)
         }
 
         bottomViewRelativeLayout.setOnTouchListener { view, motionEvent ->
@@ -325,6 +348,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             } else {
                 val item: LiquorAndMixerItemModel =
                     data.getSerializableExtra("item") as LiquorAndMixerItemModel
+                val ingredient = AppDatabase.getDatabase(requireContext())?.ingredientsDao()?.getIngredientById(item.id)
+                val mixer = AppDatabase.getDatabase(requireContext())?.mixersDao()?.getIngredientsById(item.id)
                 if (isLiquorSelect) {
                     val isLiquorExist = isLiquorOrMixerItemInList(liquorItemList, item)
                     if (isLiquorExist) {
@@ -343,7 +368,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             item.qty,
                             item.id,
                             item.brandId,
-                            item.isCustom
+                            item.isCustom,
+                            zeroProof = ingredient?.zero_proof!!
                         )
                     )
                     setLiquorData()
@@ -365,7 +391,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             item.qty,
                             item.id,
                             item.brandId,
-                            item.isCustom
+                            item.isCustom,
+                            zeroProof = mixer?.zero_proof!!
                         )
                     )
                     setMixerData()
@@ -667,6 +694,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             if (bothSelectedStationItemList.isNotEmpty()) {
                 placeHolderTextView.visibility = View.GONE
                 stationCreateRv.visibility = View.VISIBLE
+                bottomOptionLayout.visibility = View.VISIBLE
 
                 val readyAdapter =
                     SelectedBottomLiquorAndMixerAdapter(
@@ -680,10 +708,18 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             } else {
                 placeHolderTextView.visibility = View.VISIBLE
                 stationCreateRv.visibility = View.GONE
+                bottomOptionLayout.visibility = View.GONE
             }
 
             craftTv.setOnClickListener {
                 if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+
+                    if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        if (checkPerishableIngredientsInStationsDialog()) {
+                            return@setOnClickListener
+                        }
+                    }
+
                     if (bothSelectedStationItemList.isNotEmpty()) {
                         val filteredLiquorStationItemList =
                             liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
@@ -900,8 +936,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 val curatedMixer = CuratedIngredientsBaseModel()
                 curatedMixer.id = mixer.id
                 curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-                curatedMixer.fkIngredientBase = mixer.fkIngredientBase!!
-                curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase!!
+                curatedMixer.fkIngredientBase = mixer.fkIngredientBase
+                curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase
                 curatedMixer.name = mixer.name
                 bases.add(curatedMixer)
             }
@@ -922,6 +958,34 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             }
         }
 
+    }
+
+    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
+        val stationsList = AppDatabase.getDatabase(requireContext())?.stationDao()?.all
+        if (stationsList!!.isNotEmpty()) {
+            var perishableIngredient = false
+            for (stationItem in stationsList) {
+                val perishable =
+                    AppDatabase.getDatabase(requireContext())?.buParentIngredientDao()
+                        ?.getPerishableById(stationItem.ingredient)
+                stationItem.perishable = perishable
+                if (stationItem.perishable!!) {
+                    val timeStamp = stationItem.updated
+                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                    val currentTimeMillis = Config.getCurrentMillisForUTC()
+                    if (millisUpdated < currentTimeMillis) {
+                        perishableIngredient = true
+                    }
+                    break
+                }
+            }
+            if (perishableIngredient) {
+                PerishableIngredientsAvailableDialog(requireContext(), stationsList)
+                perishableIngredient = false
+                return true
+            }
+        }
+        return false
     }
 
     fun customizeRecipe360Data(parentChildMapJson: String?, recipeId: Int?, isCustom: Boolean?) {
@@ -968,8 +1032,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 val curatedMixer = CuratedIngredientsBaseModel()
                 curatedMixer.id = mixer.id
                 curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-                curatedMixer.fkIngredientBase = mixer.fkIngredientBase!!
-                curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase!!
+                curatedMixer.fkIngredientBase = mixer.fkIngredientBase
+                curatedMixer.fkNewIngredientBase = mixer.fkNewIngredientBase
                 curatedMixer.name = mixer.name
                 bases.add(curatedMixer)
             }

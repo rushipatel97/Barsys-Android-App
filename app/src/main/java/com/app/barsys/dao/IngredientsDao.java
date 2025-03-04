@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -68,6 +69,9 @@ public interface IngredientsDao {
     @Query("SELECT id FROM ingredients WHERE name = :name")
     int getIngredientIdByName(String name);
 
+    @Query("SELECT parent_ingredient_id FROM ingredients WHERE name = :name")
+    int getParentIngredientIdByName(String name);
+
     @Query("SELECT ingredient_quantity FROM ingredients WHERE id = :id")
     int getQuantity(int id);
 
@@ -89,10 +93,10 @@ public interface IngredientsDao {
     @Query("SELECT * FROM ingredients WHERE id = :id")
     IngredientsTable getIngredientById(int id);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(IngredientsTable ingredients);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<IngredientsTable> ingredients);
 
     @Query("DELETE FROM ingredients")

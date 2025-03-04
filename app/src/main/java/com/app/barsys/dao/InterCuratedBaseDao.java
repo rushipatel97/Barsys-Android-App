@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -24,10 +25,10 @@ public interface InterCuratedBaseDao {
     @Query("SELECT fkIngredientBase FROM inter_curated_base_mapping where isChildOfBase = :id")
     List<Integer> getAllByParent(int id);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(InterCuratedBaseMapping ingredients);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<InterCuratedBaseMapping> ingredients);
 
     @Query("DELETE FROM inter_curated_base_mapping")

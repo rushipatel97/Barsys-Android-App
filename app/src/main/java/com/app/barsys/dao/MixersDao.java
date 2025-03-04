@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -64,12 +65,12 @@ public interface MixersDao {
     int getIngredientIdByName(String name);
 
     @Query("SELECT * FROM mixers WHERE name = :name")
-    List<MixersTable> getMixerByName(String name);
+    MixersTable getMixerByName(String name);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(MixersTable mixersTable);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<MixersTable> mixersTable);
 
     @Query("DELETE FROM mixers")
@@ -83,6 +84,10 @@ public interface MixersDao {
 
     @Query("SELECT * FROM mixers where REPLACE(LOWER(name), '''', '') LIKE :name")
     List<MixersTable> getAllLimit(String name);
+
     @Query("SELECT parent_ingredient_id FROM mixers WHERE id = :id")
     int getParentIngredientId(int id);
+
+    @Query("SELECT parent_ingredient_id FROM mixers WHERE name = :name")
+    int getParentIngredientIdByName(String name);
 }

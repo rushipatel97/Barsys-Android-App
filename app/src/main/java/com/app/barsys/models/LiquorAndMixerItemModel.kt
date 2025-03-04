@@ -15,6 +15,7 @@ class LiquorAndMixerItemModel : Serializable {
     var isCustom: Int = 0
     var brandId: Int = 0
     var garnishQuantMetric: String = ""
+    var zeroProof: String = "0"
 
     constructor(
         title: String?,
@@ -25,7 +26,8 @@ class LiquorAndMixerItemModel : Serializable {
         id: Int = 0,
         brandId: Int = 0,
         isCustom: Int = 0,
-        garnishQuantMetric: String = ""
+        garnishQuantMetric: String = "",
+        zeroProof: String = "0"
     ) {
         this.title = title
         this.subTitle = subTitle
@@ -36,6 +38,7 @@ class LiquorAndMixerItemModel : Serializable {
         this.brandId = brandId
         this.isCustom = isCustom
         this.garnishQuantMetric = garnishQuantMetric
+        this.zeroProof = zeroProof
     }
 
     constructor(
@@ -49,7 +52,8 @@ class LiquorAndMixerItemModel : Serializable {
         isCustom: Int = 0,
         garnishQuantMetric: String = "",
         parentTitle: String?,
-        parentId: Int = 0
+        parentId: Int = 0,
+        zeroProof: String
     ) {
         this.title = title
         this.subTitle = subTitle
@@ -62,6 +66,7 @@ class LiquorAndMixerItemModel : Serializable {
         this.garnishQuantMetric = garnishQuantMetric
         this.parentTitle = parentTitle
         this.parentId = parentId
+        this.zeroProof = zeroProof
     }
 
     constructor(

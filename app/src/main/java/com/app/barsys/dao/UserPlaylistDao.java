@@ -32,10 +32,10 @@ public interface UserPlaylistDao {
     @Query("SELECT * FROM user_playlists WHERE name LIKE '%' || :search || '%'")
     List<UserPlayListsTable> getSearchMixList(String search);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserPlayListsTable recipeModel);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<UserPlayListsTable> playListsTable);
 
     @Query("DELETE FROM user_playlists")

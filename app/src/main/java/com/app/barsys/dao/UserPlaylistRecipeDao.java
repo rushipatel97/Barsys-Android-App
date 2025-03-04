@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -32,10 +33,10 @@ public interface UserPlaylistRecipeDao {
     @Query("SELECT * FROM user_playlist_recipes")
     List<UserPlayListRecipes> getAll();
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserPlayListRecipes recipeModel);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<UserPlayListRecipes> playListsTable);
 
     @Query("DELETE FROM user_playlist_recipes")

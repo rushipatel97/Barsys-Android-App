@@ -109,6 +109,7 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
                     ?.getAll(userId) as ArrayList<UserRecipeModel>
                 filterRecipeModels.clear()
                 filterRecipeModels.addAll(recipeModels)
+                filterRecipeModels.reverse()
 
                 val readyAdapter = MyDrinkDetailsAdapter(filterRecipeModels, this, this)
                 myDrinksRv.layoutManager = LinearLayoutManager(this)
@@ -126,7 +127,7 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
             }
 
         } else if (tag.equals(Constants.DeleteUserRecipe, ignoreCase = true)) {
-
+            showToast(getString(R.string.recipeDeletedSuccessfully))
         }
     }
 

@@ -16,10 +16,10 @@ interface RecipeCountDao {
     @Query("SELECT * FROM recipeCountModel ORDER BY id DESC LIMIT 3")
     fun getAllLimit(): List<RecipeCountModel>
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(recipeCount: RecipeCountModel)
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertAll(recipeCount: List<RecipeCountModel>)
 
     @Query("DELETE FROM recipeCountModel")

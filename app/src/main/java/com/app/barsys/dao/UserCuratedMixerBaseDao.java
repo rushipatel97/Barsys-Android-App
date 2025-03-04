@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -24,10 +25,10 @@ public interface UserCuratedMixerBaseDao {
     @Query("SELECT fkIngredientMixer FROM user_mixers_base where fkCustomRecipeDisp = :id")
     List<Integer> getAllIds(int id);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserCuratedMixersBaseModel userCuratedMixersBaseModel);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<UserCuratedMixersBaseModel> userCuratedMixersBaseModel);
 
     @Query("DELETE FROM user_mixers_base")

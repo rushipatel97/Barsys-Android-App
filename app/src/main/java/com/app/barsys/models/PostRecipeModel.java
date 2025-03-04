@@ -25,6 +25,8 @@ public class PostRecipeModel {
     public String created;
     public String updated;
     public String authorName;
+    public String is_zero_proof;
+    public String is_barsys_360_recipe;
     public ArrayList<UserCuratedIngredientsBaseModel> custom_recipe_ingredient_base;
     public ArrayList<UserCuratedIngredientsGarnishModel> custom_recipe_ingredient_garnish;
     public ArrayList<UserCuratedMixersBaseModel> custom_recipe_ingredient_mixer;
@@ -36,7 +38,8 @@ public class PostRecipeModel {
                            int byMixologist, int isActive, int isPublic, int fkVideoMapping,
                            ArrayList<UserCuratedIngredientsBaseModel> custom_recipe_ingredient_base,
                            ArrayList<UserCuratedIngredientsGarnishModel> custom_recipe_ingredient_garnish,
-                           ArrayList<UserCuratedMixersBaseModel> custom_recipe_ingredient_mixer, String authorName) {
+                           ArrayList<UserCuratedMixersBaseModel> custom_recipe_ingredient_mixer, String authorName,
+                           String is_zero_proof, String is_barsys_360_recipe) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -59,5 +62,7 @@ public class PostRecipeModel {
         this.custom_recipe_ingredient_garnish = custom_recipe_ingredient_garnish;
         this.custom_recipe_ingredient_mixer = custom_recipe_ingredient_mixer;
         this.authorName = authorName;
+        this.is_zero_proof = is_zero_proof;
+        this.is_barsys_360_recipe = is_barsys_360_recipe;
     }
 }
