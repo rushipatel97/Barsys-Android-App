@@ -65,7 +65,7 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
             AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
         val stringBuilder = java.lang.StringBuilder()
 
-        var recipeModel = RecipeModel()
+        val recipeModel = RecipeModel()
         recipeModel.name = userRecipeModel.name
         recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
         recipeModel.isCustom = 1
@@ -77,7 +77,6 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
         recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
         recipeModel.authorName = userRecipeModel.authorName
         recipeModel.likedByYou = userRecipeModel.likedByYou
-
 
         val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 

@@ -956,7 +956,10 @@ object Constants {
             val stationName = dataParts[i].toDoubleOrNull()
             val quantity = dataParts[i + 1].toDoubleOrNull()
 
-            if (stationName != null && quantity != null && quantity != 0.0) {
+            /*if (stationName != null && quantity != null && quantity != 0.0) {
+                result.add(Pair(stationName.toInt(), quantity))
+            }*/
+            if (stationName != null && quantity != null && quantity <= 0.0) {
                 result.add(Pair(stationName.toInt(), quantity))
             }
         }

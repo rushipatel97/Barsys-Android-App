@@ -84,8 +84,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_my_favorites)
         init()
-        setFavoriteLayout()
         setLocalBroadCast()
+        setFavoriteLayout()
     }
 
     private fun setLocalBroadCast() {
@@ -305,8 +305,11 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
 
                     val curatedRecipe =
                         AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
-                    val userCuratedRecipe =
-                        AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
+                    var userCuratedRecipe: UserRecipeModel? = null
+                    if (curatedRecipe == null) {
+                        userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
+                    }
+                    setLocalBroadCast()
                     if (curatedRecipe != null) {
                         recipeModel = curatedRecipe
                         recipeModel.curatedIngredientsGarnishModels =
@@ -625,7 +628,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            /*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -635,7 +638,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -650,7 +653,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            /*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -660,7 +663,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 

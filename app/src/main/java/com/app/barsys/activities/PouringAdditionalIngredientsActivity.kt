@@ -35,7 +35,7 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
                 recipeModel!!.curatedIngredientsGarnishModels =
                     (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                         ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
-            }else {
+            } else {
                 recipeModel = Constants.setCustomRecipeData(this, recipeId)
             }
 

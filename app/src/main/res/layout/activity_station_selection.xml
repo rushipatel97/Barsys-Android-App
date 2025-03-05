@@ -144,6 +144,7 @@
                     android:layout_marginTop="5dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:gravity="center"
+                    android:text="Ingredient One"
                     android:textColor="@color/white"
                     android:textSize="12dp" />
 
@@ -216,6 +217,7 @@
                     android:layout_marginTop="5dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:gravity="center"
+                    android:text="Ingredient Two"
                     android:textColor="@color/white"
                     android:textSize="12dp" />
 
@@ -288,6 +290,7 @@
                     android:layout_marginTop="5dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:gravity="center"
+                    android:text="Ingredient Three"
                     android:textColor="@color/white"
                     android:textSize="12dp" />
 
@@ -374,6 +377,7 @@
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:gravity="center"
                     android:textColor="@color/white"
+                    android:text="Ingredient Four"
                     android:textSize="12dp" />
 
             </LinearLayout>
@@ -447,6 +451,7 @@
                     android:layout_marginTop="5dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:gravity="center"
+                    android:text="Ingredient Five"
                     android:textColor="@color/white"
                     android:textSize="12dp" />
 
@@ -520,6 +525,7 @@
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:gravity="center"
                     android:textColor="@color/white"
+                    android:text="Ingredient Six"
                     android:textSize="12dp" />
 
             </LinearLayout>

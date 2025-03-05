@@ -56,6 +56,7 @@ class AddStationIngredientsAdapter(
         holder.subTitle.text = item.subTitle
 
         holder.itemLayout.setOnClickListener {
+            Log.d("TAG", "onBindViewHolder: item is from this: $item")
             val intent = Intent(mContext, SelectQuantityActivity::class.java)
             intent.putExtra("item", item)
             intent.putExtra("isFromStation", true)

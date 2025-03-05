@@ -988,8 +988,9 @@ class Config {
             val date: Date? = sdf.parse(timeStamp!!)
             /*return date!!.time + (24 * 60 * 60 * 1000)*/
             /*return date!!.time + (60000)*/
+            return date!!.time + (120000)
             /*return date!!.time + (300000)*/
-            return date!!.time + (600000)
+            /*return date!!.time + (600000)*/
             /*return date!!.time + (900000)*/
             /*return date!!.time + (1800000)*/
         }

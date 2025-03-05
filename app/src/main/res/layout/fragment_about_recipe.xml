@@ -149,7 +149,7 @@
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_gravity="center_vertical"
+                    android:layout_gravity="top"
                     android:layout_weight="0.2"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0"
@@ -167,7 +167,7 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:letterSpacing="0.01"
                     android:lineSpacingExtra="6dp"
-                    android:text="Cherry"
+                    android:text="garnish"
                     android:textColor="@color/white"
                     android:textSize="14dp" />
 

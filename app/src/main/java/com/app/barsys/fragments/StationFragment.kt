@@ -74,8 +74,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
     private lateinit var topLayout: RelativeLayout
     private lateinit var stationBgView: View
     private var isSelectedPosition = -1
-    private var stationIngredientsList = ArrayList<StationModel>()
-    private var isFromUpdateOrInsert = false
+    var stationIngredientsList = ArrayList<StationModel>()
+    var isFromUpdateOrInsert = false
     //    private lateinit var stationInfoIv: ImageView
 
     override fun onCreateView(
@@ -443,15 +443,15 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             intent.putExtra("item", liquorAndMixerItemModel)
             intent.putExtra("isFromStation", true)
             intent.putExtra("isSelectedPosition", isSelectedPosition)
-            startActivityForResult(intent, 111)
+            (activity as StationActivity).startActivityForResult(intent, 111)
         } else {
             val intent = Intent(requireActivity(), AddStationIngredientsActivity::class.java)
             intent.putExtra("isSelectedPosition", isSelectedPosition)
-            startActivityForResult(intent, 111)
+            (activity as StationActivity).startActivityForResult(intent, 111)
         }
     }
 
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+    /*override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         Log.e("TAG", "onActivityResult: 12")
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
@@ -526,7 +526,7 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                     stationIngredientsList.remove(stationModel)
                     Log.e("TAG", "onActivityResult: here i am" )
 
-                    /*setStationData(isSelectedPositionTemp!!, stationModel)*/
+                    *//*setStationData(isSelectedPositionTemp!!, stationModel)*//*
 
                     if (stationModel1 != null) {
                         stationModel.id = stationModel1.id
@@ -549,9 +549,9 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
         }
 
-    }
+    }*/
 
-    private fun cleanStation(isSelectedPosition: Int) {
+    fun cleanStation(isSelectedPosition: Int) {
         val stationModel1 =
             AppDatabase.getDatabase(requireContext())!!.stationDao()
                 .getAll(isSelectedPosition.toString())

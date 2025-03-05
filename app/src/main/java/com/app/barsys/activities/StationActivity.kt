@@ -2,6 +2,7 @@ package com.app.barsys.activities
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -11,7 +12,10 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.StationModel
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -40,6 +44,107 @@ class StationActivity : BaseActivity(), ResponseInterface {
 
     fun callFunctionAtHomeActivity() {
         (activity as HomeActivity).clickOnBluetooth()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        Log.e("TAG", "onActivityResult: 12")
+        if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+            var tabPosition: Int = 0
+            var isFromChangeItem: Boolean = false
+            if (data?.hasExtra("tab")!!) {
+                tabPosition = data.getIntExtra("tab", 0)
+            }
+            if (data.hasExtra("isFromChangeItem")) {
+                isFromChangeItem = data.getBooleanExtra("isFromChangeItem", false)
+                Log.d("TAG", "onActivityResult: isfromchangeposition $isFromChangeItem")
+            }
+            if (tabPosition != 0) {
+                if (activity is HomeActivity) {
+                    (activity as HomeActivity).setTab(tabPosition!!)
+                }
+            } else if (isFromChangeItem) {
+                val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                val intent =
+                    Intent(this, AddStationIngredientsActivity::class.java)
+                intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
+                (activity as BaseActivity).startActivityForResult(intent, 111)
+
+                stationFragment.stationIngredientsList.clear()
+                stationFragment.stationIngredientsList = AppDatabase.getDatabase(this)
+                    ?.stationDao()!!.all as ArrayList<StationModel>
+
+                Handler(Looper.getMainLooper()).postDelayed(Runnable {
+                    stationFragment.isFromUpdateOrInsert = true
+                }, 100)
+            } else {
+                val removeStation = data?.getBooleanExtra("removeStation", false)
+                Log.d("TAG", "onActivityResult: insider remove station ++++ $removeStation")
+                if (removeStation == false) {
+                    val item: LiquorAndMixerItemModel =
+                        data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+
+                    val stationModel = StationModel()
+                    stationModel.station_name = isSelectedPositionTemp.toString()
+
+                    val deviceName360 = Config.getPrefString(Constants.deviceName360)
+                    if (!deviceName360.isNullOrEmpty()) {
+                        stationModel.device_name = deviceName360
+                    }
+
+                    val stationModel1 =
+                        AppDatabase.getDatabase(this)!!.stationDao()
+                            .getAll(stationModel.station_name!!)
+
+                    //stationModel.fkUserId = getPrefInt(userId)
+                    stationModel.ingredient = item.id
+                    stationModel.quentity = item.qty
+                    val getCategoryId =
+                        AppDatabase.getDatabase(this)!!.buParentIngredientDao()!!
+                            .getCategoryId(item.id)
+                    if (getCategoryId == 2) {
+                        stationModel.type = "1"
+                    } else {
+                        stationModel.type = "0"
+                    }
+
+                    val isLiquorExist =
+                        Constants.isStationInList(stationFragment.stationIngredientsList, stationModel)
+                    if (isLiquorExist) {
+                        Commons.showMessage(
+                            this,
+                            resources.getString(R.string.str_item_already_in_list)
+                        )
+                        return
+                    }
+
+                    stationFragment.stationIngredientsList.remove(stationModel)
+                    Log.e("TAG", "onActivityResult: here i am" )
+
+                    /*setStationData(isSelectedPositionTemp!!, stationModel)*/
+
+                    if (stationModel1 != null) {
+                        stationModel.id = stationModel1.id
+                        (activity as BaseActivity).updateStations(
+                            this,
+                            stationModel,
+                            Constants.PutStations
+                        )
+                    } else {
+                        (activity as BaseActivity).addStations(
+                            this,
+                            stationModel,
+                            Constants.PostStations
+                        )
+                    }
+                } else {
+                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    stationFragment.cleanStation(isSelectedPositionTemp!!)
+                }
+            }
+        }
+
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
@@ -98,10 +203,10 @@ class StationActivity : BaseActivity(), ResponseInterface {
     private fun callStationsOnResponse() {
         if (!isShowPerishableDialog) {
             isShowPerishableDialog = true
-            stationFragment.checkPerishableIngredientsInStationsDialog()
+            if (stationFragment.isResumed) stationFragment.checkPerishableIngredientsInStationsDialog()
         }
 
-        if (!stationFragment.isDetached) stationFragment.onResume()
+        if (stationFragment.isResumed) stationFragment.onResume()
         if (activity is HomeActivity) {
             (activity as HomeActivity).upDateStationScreen()
             (activity as HomeActivity).upDateCreateScreenForStation()

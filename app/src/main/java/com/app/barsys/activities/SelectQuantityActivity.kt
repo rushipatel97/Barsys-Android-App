@@ -33,6 +33,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.IntegerInputFilter
 import com.app.barsys.utils.IntegerInputFilterTwoValues
 import com.app.barsys.utils.MoreOptionCustomDialog
+import com.google.gson.Gson
 import com.shawnlin.numberpicker.NumberPicker
 import kotlin.math.round
 
@@ -475,7 +476,6 @@ class SelectQuantityActivity : BaseActivity() {
                     val intent = Intent()
                     intent.putExtra("item", item)
                     if (isFromStation) {
-                        Log.e("TAG", "onCreate: running with stations")
                         intent.putExtra("isSelectedPosition", isSelectedPosition)
                         Log.e("checkItemPosition", ": $isSelectedPosition")
                     }

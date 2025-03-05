@@ -312,15 +312,16 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
     private fun resetPreferences() {
         whichStationSelected = 0
         isFromStationCleanUp = false
-        oneStationProgress.progress = 0
-        twoStationProgress.progress = 0
-        threeStationProgress.progress = 0
-        fourStationProgress.progress = 0
-        fiveStationProgress.progress = 0
-        sixStationProgress.progress = 0
+        oneStationSelectionProgress.progress = 0
+        twoStationSelectionProgress.progress = 0
+        threeStationSelectionProgress.progress = 0
+        fourStationSelectionProgress.progress = 0
+        fiveStationSelectionProgress.progress = 0
+        sixStationSelectionProgress.progress = 0
     }
 
     private fun setStationSelection(position: Int) {
+        resetPreferences()
         /*whichStationSelected = position
         oneStationProgress.progress = 0
         twoStationProgress.progress = 0
@@ -362,6 +363,18 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
         fourStationSelectionProgress.progress = 0
         fiveStationSelectionProgress.progress = 0
         sixStationSelectionProgress.progress = 0
+        nameOneStation.setTextColor(resources.getColor(R.color.white))
+        nameTwoStation.setTextColor(resources.getColor(R.color.white))
+        nameThreeStation.setTextColor(resources.getColor(R.color.white))
+        nameFourStation.setTextColor(resources.getColor(R.color.white))
+        nameFiveStation.setTextColor(resources.getColor(R.color.white))
+        nameSixStation.setTextColor(resources.getColor(R.color.white))
+        nameOneStationIngredient.setTextColor(resources.getColor(R.color.white))
+        nameTwoStationIngredient.setTextColor(resources.getColor(R.color.white))
+        nameThreeStationIngredient.setTextColor(resources.getColor(R.color.white))
+        nameFourStationIngredient.setTextColor(resources.getColor(R.color.white))
+        nameFiveStationIngredient.setTextColor(resources.getColor(R.color.white))
+        nameSixStationIngredient.setTextColor(resources.getColor(R.color.white))
 
         when (position) {
             1 -> {
