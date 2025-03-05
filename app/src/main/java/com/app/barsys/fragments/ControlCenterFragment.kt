@@ -86,10 +86,10 @@ class ControlCenterFragment : Fragment() {
         llStationFlush = view.findViewById(R.id.llStationFlush)
         llDisconnect = view.findViewById(R.id.llDisconnect)
         llSystemReset = view.findViewById(R.id.llSystemReset)
-        llTutorial = view.findViewById(R.id.llTutorial)
+        /*llTutorial = view.findViewById(R.id.llTutorial)*/
         llStationMenu = view.findViewById(R.id.llStationMenu)
         llDisconnectCoaster = view.findViewById(R.id.llDisconnectCoaster)
-        llTutorialCoaster = view.findViewById(R.id.llTutorialCoaster)
+        /*llTutorialCoaster = view.findViewById(R.id.llTutorialCoaster)*/
         llSystemResetCoaster = view.findViewById(R.id.llSystemResetCoaster)
         tvWhichCenter = view.findViewById(R.id.tvWhichCenter)
         llMyBar = view.findViewById(R.id.llMyBar)
@@ -203,12 +203,12 @@ class ControlCenterFragment : Fragment() {
                 ).show()
             }
         }
-        llTutorial.setOnClickListener {
+        /*llTutorial.setOnClickListener {
             barsysAppTutorial360()
         }
         llTutorialCoaster.setOnClickListener {
             barsysAppTutorialCoaster()
-        }
+        }*/
         llStationMenu.setOnClickListener {
             startActivity(Intent(requireActivity(), StationActivity::class.java))
         }

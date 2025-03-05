@@ -230,7 +230,7 @@
                     android:textColor="@color/white" />
             </LinearLayout>
 
-            <LinearLayout
+            <!--<LinearLayout
                 android:id="@+id/llTutorial"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -253,7 +253,7 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text="@string/tutorial"
                     android:textColor="@color/white" />
-            </LinearLayout>
+            </LinearLayout>-->
 
             <LinearLayout
                 android:id="@+id/llStationMenu"
@@ -349,7 +349,7 @@
                     android:textColor="@color/white" />
             </LinearLayout>
 
-            <LinearLayout
+            <!--<LinearLayout
                 android:id="@+id/llTutorialCoaster"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -372,7 +372,7 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text="@string/tutorial"
                     android:textColor="@color/white" />
-            </LinearLayout>
+            </LinearLayout>-->
 
             <LinearLayout
                 android:id="@+id/llMyBar"

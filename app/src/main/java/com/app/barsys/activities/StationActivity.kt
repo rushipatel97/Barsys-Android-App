@@ -15,6 +15,7 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.utils.Constants
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import kotlinx.coroutines.delay
 
 class StationActivity : BaseActivity(), ResponseInterface {
     private lateinit var stationFragment: StationFragment
@@ -46,24 +47,16 @@ class StationActivity : BaseActivity(), ResponseInterface {
             val stationModel = StationModel().getStation(jsonElement!!)
             /*AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)*/
             showToast(resources.getString(R.string.str_station_add_successfully))
-            (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
+            callGetStationsApi()
             /*(activity as HomeActivity).upDateCreateScreenForStation()*/
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
-            Log.d("TAG", "success: ${Gson().toJson(stationModel)}")
             /*AppDatabase.getDatabase(this)?.stationDao()!!.update(
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
             )*/
-            Log.e("TAG", "success: Get update data on station screen 2" + stationFragment)
             showToast(resources.getString(R.string.str_station_update_successfully))
-            (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
+            callGetStationsApi()
             /*if (stationFragment != null) {
                 stationFragment.onResume()
             }*/
@@ -78,29 +71,28 @@ class StationActivity : BaseActivity(), ResponseInterface {
                     if (convertedList.isNotEmpty()) {
                         AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
                         AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList)
-                        callStationsOnResponse()
                     }
                 } else {
                     AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-                    callStationsOnResponse()
                 }
             } else {
                 AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+            }
+            Handler().postDelayed({
                 callStationsOnResponse()
-            }
-            /*AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-            if (stationModel.isNotEmpty()) {
-                AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(stationModel)
-            }
-            Thread(Runnable {  }, ).start()*/
+            }, 1000)
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_station_delete_successfully))
-            (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
             /*(activity as HomeActivity).upDateCreateScreenForStation()*/
+            callGetStationsApi()
         }
+    }
+
+    private fun callGetStationsApi() {
+        (activity as BaseActivity).getStationsWithDeviceName(
+            this,
+            Constants.GetStations
+        )
     }
 
     private fun callStationsOnResponse() {
@@ -108,7 +100,8 @@ class StationActivity : BaseActivity(), ResponseInterface {
             isShowPerishableDialog = true
             stationFragment.checkPerishableIngredientsInStationsDialog()
         }
-        stationFragment.onResume()
+
+        if (!stationFragment.isDetached) stationFragment.onResume()
         if (activity is HomeActivity) {
             (activity as HomeActivity).upDateStationScreen()
             (activity as HomeActivity).upDateCreateScreenForStation()
@@ -153,6 +146,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
         return true
     }
 }
+
 
 
 

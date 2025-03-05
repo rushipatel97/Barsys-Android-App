@@ -463,7 +463,6 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             if (data.hasExtra("isFromChangeItem")) {
                 isFromChangeItem = data.getBooleanExtra("isFromChangeItem", false)
             }
-            Log.d("TAG", "onActivityResult: add_station_ingredients_activity -- 2 -- $isFromChangeItem")
             if (tabPosition != 0) {
                 if (activity is HomeActivity) {
                     (activity as HomeActivity).setTab(tabPosition!!)
@@ -473,7 +472,7 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                 val intent =
                     Intent(requireActivity(), AddStationIngredientsActivity::class.java)
                 intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
-                startActivityForResult(intent, 111)
+                (activity as BaseActivity).startActivityForResult(intent, 111)
 
                 stationIngredientsList.clear()
                 stationIngredientsList = AppDatabase.getDatabase(requireContext())
@@ -524,10 +523,10 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                         return
                     }
 
-                    stationIngredientsList.add(stationModel)
+                    stationIngredientsList.remove(stationModel)
                     Log.e("TAG", "onActivityResult: here i am" )
 
-                    setStationData(isSelectedPositionTemp!!, stationModel)
+                    /*setStationData(isSelectedPositionTemp!!, stationModel)*/
 
                     if (stationModel1 != null) {
                         stationModel.id = stationModel1.id

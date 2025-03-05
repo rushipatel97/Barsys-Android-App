@@ -195,22 +195,19 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
 
     override fun onResume() {
         super.onResume()
-
-        Handler(Looper.getMainLooper()).postDelayed({
-            val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
-            if (stationsList!!.isNotEmpty()) {
-                for (station in stationsList) {
-                    if (station.quentity <= 750) {
-                        setStationData(station.station_name!!.toInt(), station)
-                        setDefaultStationSelectionAndQuantity(
-                            station.station_name!!.toInt(),
-                            station.quentity,
-                            station
-                        )
-                    }
+        val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
+        if (stationsList!!.isNotEmpty()) {
+            for (station in stationsList) {
+                if (station.quentity <= 750) {
+                    setStationData(station.station_name!!.toInt(), station)
+                    setDefaultStationSelectionAndQuantity(
+                        station.station_name!!.toInt(),
+                        station.quentity,
+                        station
+                    )
                 }
             }
-        }, 1000)
+        }
     }
 
     private fun setStationData(isSelectedPosition: Int, itemModel: StationModel) {

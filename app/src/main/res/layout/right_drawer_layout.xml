@@ -375,7 +375,7 @@
                     android:layout_toRightOf="@id/helpImg"
                     android:visibility="gone">
 
-                    <TextView
+                    <!--<TextView
                         android:id="@+id/barsysGuidTv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -386,13 +386,25 @@
                         android:lineSpacingExtra="9dp"
                         android:text="Barsys App guide"
                         android:textColor="@color/white"
-                        android:textSize="14dp" />
+                        android:textSize="14dp" />-->
 
-                    <TextView
+                    <!--<TextView
                         android:id="@+id/FAQTv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_below="@id/barsysGuidTv"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:letterSpacing="0.01"
+                        android:lineSpacingExtra="9dp"
+                        android:text="FAQs"
+                        android:textColor="@color/white"
+                        android:textSize="14dp" />-->
+                    <TextView
+                        android:id="@+id/FAQTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:layout_marginStart="25dp"
                         android:layout_marginTop="8dp"
                         android:fontFamily="@font/sf_pro_display_regular"

@@ -638,7 +638,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
         val contactUsTv = findViewById<TextView>(R.id.contactUsTv)
         val FAQTv = findViewById<TextView>(R.id.FAQTv)
-        val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)
+        /*val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)*/
         val terms_service_tv = findViewById<TextView>(R.id.terms_service_tv)
         val about_us_Tv = findViewById<TextView>(R.id.about_us_Tv)
 
@@ -755,18 +755,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             startActivity(intent)
         }
 
-        barsysGuidTv.setOnClickListener { v: View? ->
+        /*barsysGuidTv.setOnClickListener { v: View? ->
             drawerLayout.closeDrawer(GravityCompat.END)
-            /*val intent = Intent(this, BarsysGuideActivity::class.java)
-            startActivity(intent)*/
-            /*  val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
-              startActivity(intent)*/
+            *//*val intent = Intent(this, BarsysGuideActivity::class.java)
+            startActivity(intent)*//*
+            *//*  val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
+              startActivity(intent)*//*
             val intent = FlutterActivity
                 .withNewEngine()
                 .initialRoute("device_onboarding_all")
                 .build(this)
             startActivity(intent)
-        }
+        }*/
 
         contactUsTv.setOnClickListener(View.OnClickListener { v: View? ->
             val intent = Intent(
@@ -1069,7 +1069,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             dialog.dismiss()
             val isCoasterOnBoardOpen1 = getPrefBoolean(Constants.isCoasterOnBoardOpen)
 
-            if (!isCoasterOnBoardOpen1) {
+            /*if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
                 callBackFromFlutterCode()
@@ -1078,7 +1078,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -1094,8 +1094,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
             val is360OnBoardOpen1 = getPrefBoolean(Constants.is360OnBoardOpen)
-            Log.d("TAG", "openDialog: ${Constants.is360OnBoardOpen}")
-            if (!is360OnBoardOpen1) {
+
+            /*if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
                 callBackFromFlutterCode()
@@ -1104,7 +1104,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setPrefBoolean(Constants.is360OnBoardOpen, true)
                 openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -1999,7 +1999,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             )
             AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
             incrementApiCall()
-        }/* else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
+        } /*else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
             showToast(resources.getString(R.string.str_station_add_successfully))
@@ -2044,28 +2044,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             upDateCreateScreenForStation()
         }*/ else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
-            /*AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)*/
+            AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
             showToast(resources.getString(R.string.str_station_add_successfully))
-            (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
-            /*upDateCreateScreenForStation()*/
+            callGetStationsApi()
+            upDateCreateScreenForStation()
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
-            /*AppDatabase.getDatabase(this)?.stationDao()!!.update(
+            AppDatabase.getDatabase(this)?.stationDao()!!.update(
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
-            )*/
+            )
             if (!overQtyStationUpdated) {
                 showToast(resources.getString(R.string.str_station_update_successfully))
             }
-            (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
+            callGetStationsApi()
 
-            /*upDateCreateScreenForStation()*/
+            upDateCreateScreenForStation()
             Handler().postDelayed(Runnable {
                 overQtyStationUpdated = false
             }, 2000)
@@ -2091,11 +2085,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_station_delete_successfully))
-            (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
-            )
-            /*upDateCreateScreenForStation()*/
+            callGetStationsApi()
+            upDateCreateScreenForStation()
         } else if (tag.equals(Constants.FirstVersionApiCall, ignoreCase = true)) {
             val versionList = VersionModel().getVersionList(jsonElement!!)
 
@@ -2234,6 +2225,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+    private fun callGetStationsApi() {
+        Handler(Looper.getMainLooper()).postDelayed({
+            (activity as BaseActivity).getStationsWithDeviceName(
+                this,
+                Constants.GetStations
+            )
+        }, 1000)
+    }
+
     override fun error(error: String?, tag: String?) {
         if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
@@ -2335,7 +2335,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                 /*val intent = Intent(this, BarsysGuideActivity::class.java)
                 startActivity(intent)*/
-                val isOnBoardingOpen = getPrefBoolean("isOnBoardingOpen")
+                /*val isOnBoardingOpen = getPrefBoolean("isOnBoardingOpen")
                 if (!isOnBoardingOpen) {
                     setPrefBoolean("isOnBoardingOpen", true)
                     val intent = FlutterActivity
@@ -2343,7 +2343,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         .initialRoute("barsys_app_tutorial")
                         .build(this)
                     startActivity(intent)
-                }
+                }*/
 
                 /*  val intent = Intent(this@HomeActivity, FlutterActivity::class.java)
                   startActivity(intent)*/
