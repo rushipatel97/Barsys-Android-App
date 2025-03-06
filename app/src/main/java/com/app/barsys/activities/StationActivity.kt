@@ -48,7 +48,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        Log.e("TAG", "onActivityResult: 12")
+        Log.e("TAG", "onActivityResult: 12, request code === $requestCode, result code === $resultCode")
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             var tabPosition: Int = 0
             var isFromChangeItem: Boolean = false
@@ -61,14 +61,14 @@ class StationActivity : BaseActivity(), ResponseInterface {
             }
             if (tabPosition != 0) {
                 if (activity is HomeActivity) {
-                    (activity as HomeActivity).setTab(tabPosition!!)
+                    (activity as HomeActivity).setTab(tabPosition)
                 }
             } else if (isFromChangeItem) {
-                val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
                 val intent =
                     Intent(this, AddStationIngredientsActivity::class.java)
                 intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
-                (activity as BaseActivity).startActivityForResult(intent, 111)
+                startActivityForResult(intent, 111)
 
                 stationFragment.stationIngredientsList.clear()
                 stationFragment.stationIngredientsList = AppDatabase.getDatabase(this)
@@ -78,12 +78,12 @@ class StationActivity : BaseActivity(), ResponseInterface {
                     stationFragment.isFromUpdateOrInsert = true
                 }, 100)
             } else {
-                val removeStation = data?.getBooleanExtra("removeStation", false)
+                val removeStation = data.getBooleanExtra("removeStation", false)
                 Log.d("TAG", "onActivityResult: insider remove station ++++ $removeStation")
                 if (removeStation == false) {
                     val item: LiquorAndMixerItemModel =
-                        data?.getSerializableExtra("item") as LiquorAndMixerItemModel
-                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                        data.getSerializableExtra("item") as LiquorAndMixerItemModel
+                    val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
 
                     val stationModel = StationModel()
                     stationModel.station_name = isSelectedPositionTemp.toString()
@@ -101,7 +101,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
                     stationModel.ingredient = item.id
                     stationModel.quentity = item.qty
                     val getCategoryId =
-                        AppDatabase.getDatabase(this)!!.buParentIngredientDao()!!
+                        AppDatabase.getDatabase(this)!!.buParentIngredientDao()
                             .getCategoryId(item.id)
                     if (getCategoryId == 2) {
                         stationModel.type = "1"
@@ -110,7 +110,10 @@ class StationActivity : BaseActivity(), ResponseInterface {
                     }
 
                     val isLiquorExist =
-                        Constants.isStationInList(stationFragment.stationIngredientsList, stationModel)
+                        Constants.isStationInList(
+                            stationFragment.stationIngredientsList,
+                            stationModel
+                        )
                     if (isLiquorExist) {
                         Commons.showMessage(
                             this,
@@ -120,7 +123,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
                     }
 
                     stationFragment.stationIngredientsList.remove(stationModel)
-                    Log.e("TAG", "onActivityResult: here i am" )
+                    Log.e("TAG", "onActivityResult: here i am")
 
                     /*setStationData(isSelectedPositionTemp!!, stationModel)*/
 
@@ -139,7 +142,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
                         )
                     }
                 } else {
-                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
                     stationFragment.cleanStation(isSelectedPositionTemp!!)
                 }
             }
@@ -168,7 +171,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
             /*(activity as HomeActivity).upDateCreateScreenForStation()*/
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
-            if (stationModel!!.isNotEmpty()) {
+            if (stationModel.isNotEmpty()) {
                 if (validatestatedata(stationModel, this)) {
                     val convertedList = stationModel.map { station ->
                         Constants.convertIfAlphabetical(station)
@@ -251,17 +254,6 @@ class StationActivity : BaseActivity(), ResponseInterface {
         return true
     }
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 /*

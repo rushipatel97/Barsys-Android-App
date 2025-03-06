@@ -134,7 +134,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
             ingredient_tv.text = stringBuilder.toString().trim()
 
         } else {
-            ingredient_tv.text = Config.getNonRequiredGarnish(this, recipeModel!!.id, true)!![0]
+            ingredient_tv.text = Config.getNonRequiredGarnish(this, recipeModel!!.id, true)[0]
         }
 
         if (ingredient_tv.text.toString().trim().isEmpty()) {
@@ -143,7 +143,6 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         }
 
         makeAgainTv.setOnClickListener {
-
             if (!isDeviceConnected) {
                 showToast(resources.getString(R.string.str_no_device_is_connected))
                 return@setOnClickListener

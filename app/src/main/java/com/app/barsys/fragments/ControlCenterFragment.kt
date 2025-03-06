@@ -128,7 +128,8 @@ class ControlCenterFragment : Fragment() {
         }
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
-            startActivity(intent)
+            /*startActivity(intent)*/
+            (activity as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
         userImg.setOnClickListener {
             if (activity is HomeActivity) {

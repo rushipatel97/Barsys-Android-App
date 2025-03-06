@@ -221,7 +221,7 @@ class ExploreFragment : Fragment() {
             }
 
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
-            startActivityForResult(
+            (activity as HomeActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode
             )

@@ -986,13 +986,13 @@ class Config {
             val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'", Locale.getDefault())
             sdf.timeZone = TimeZone.getTimeZone("UTC")
             val date: Date? = sdf.parse(timeStamp!!)
-            /*return date!!.time + (24 * 60 * 60 * 1000)*/
-            /*return date!!.time + (60000)*/
-            return date!!.time + (120000)
-            /*return date!!.time + (300000)*/
-            /*return date!!.time + (600000)*/
-            /*return date!!.time + (900000)*/
-            /*return date!!.time + (1800000)*/
+            /*return date!!.time + (24 * 60 * 60 * 1000)*/ //24 hours
+            /*return date!!.time + (60000)*/ //1 minute
+            /*return date!!.time + (120000)*/ //2 minutes
+            /*return date!!.time + (300000)*/ //3 minutes
+            return date!!.time + (600000) //10 minutes
+            /*return date!!.time + (900000)*/ //15 minutes
+            /*return date!!.time + (1800000)*/ //30 minutes
         }
 
         fun getCurrentMillisForUTC(): Long {

@@ -799,11 +799,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 Log.e("checkMsgForCoaster", "stationName: " + stationName)
                 Log.e("checkMsgForCoaster", "quantity: " + quantity)
 
-                var stationModel =
+                val stationModel =
                     AppDatabase.getDatabase(this)?.stationDao()!!.getAll(stationName.toString())
-                if (stationModel.quentity > quantity.toInt()) {
+                if (stationModel.quentity >= quantity.toInt()) {
                     stationModel.quentity = stationModel.quentity - quantity.toInt()
-                    if (stationModel.quentity < 0) {
+                    if (stationModel.quentity <= 0) {
                         stationModel.quentity = 0.0
                     }
                 }
@@ -811,7 +811,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 AppDatabase.getDatabase(this)?.stationDao()!!.update(
                     stationName.toString(), stationModel.quentity
                 )
-                val stationModel1 =
+                /*val stationModel1 =
                     AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
                 if (stationModel1 != null) {
                     updateStations(
@@ -819,7 +819,12 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         stationModel1,
                         Constants.PutStations
                     )
-                }
+                }*/
+                updateStations(
+                    this,
+                    stationModel,
+                    Constants.PutStations
+                )
             }
 
         } catch (e: IllegalArgumentException) {

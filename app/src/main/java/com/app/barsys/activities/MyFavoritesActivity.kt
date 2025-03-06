@@ -77,6 +77,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     private lateinit var channel: MethodChannel
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
+    private var recipeId: Int = 0
+    private var isCustom: Boolean = false
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
 
@@ -103,9 +105,9 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
 
                 val intent = Intent()
                 intent.putExtra("tab", 2)
-                intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("recipeId", recipeId)
                 intent.putExtra("fromRecipeDetails", true)
-                intent.putExtra("isCustom", recipeModel.isCustom != 0)
+                intent.putExtra("isCustom", isCustom)
                 setResult(RESULT_OK, intent)
                 finish()
             }
@@ -198,7 +200,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            Log.d("TAG", "onActivityResult: istabselected ----- ---- $isTabSelected")
             if (isTabSelected != null && isTabSelected != 0) {
                 val intent = Intent()
                 intent.putExtra("tab", isTabSelected)
@@ -206,7 +207,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 if (isTabSelected == 2) {
                     val fromRecipeDetails: Boolean =
                         data.getBooleanExtra("fromRecipeDetails", false)
-
+                    Log.d("TAG", "onActivityResult: istabselected ----- ---- $isTabSelected, $fromRecipeDetails")
                     if (fromRecipeDetails == true) {
                         val recipeId: Int = data.getIntExtra("recipeId", 0)
                         val isCustom: Boolean =
@@ -309,7 +310,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                     if (curatedRecipe == null) {
                         userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
                     }
-                    setLocalBroadCast()
                     if (curatedRecipe != null) {
                         recipeModel = curatedRecipe
                         recipeModel.curatedIngredientsGarnishModels =
@@ -317,6 +317,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                 ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
 
                         recipeModel = Config.getRecipe(this, recipeModel)
+                        this.recipeId = recipeModel.id
+                        this.isCustom = recipeModel.isCustom != 0
                     } else if (userCuratedRecipe != null) {
                         val customRecipeModel = RecipeModel()
                         customRecipeModel.id = userCuratedRecipe.id
@@ -359,6 +361,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                             customRecipeModel.curatedIngredientsGarnishModels.add(curatedIngredientGarnishModel)
                         }
                         recipeModel = customRecipeModel
+                        this.recipeId = recipeModel.id
+                        this.isCustom = recipeModel.isCustom != 0
                     }
 
                     if (stationModelList.isNotEmpty()) {
@@ -376,6 +380,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                      liquor
                                  )
                                  if (!isItemAvailable) {
+                                     break
                                      break
                                  }
                              }*/
@@ -445,10 +450,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                                 }
                                             }
                                         }
-                                        Log.d(
-                                            "TAG",
-                                            "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable"
-                                        )
                                         if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                             val gson = Gson()
                                             val parentChildMapJson = gson.toJson(parentChildMap)
@@ -541,8 +542,9 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                this@MyFavoritesActivity.recipeId = recipeId
+                this@MyFavoritesActivity.isCustom = false
             }
-
         } else {
             //showToast(resources.getString(R.string.str_device_not_connected))
             openDeviceConnectPopup()

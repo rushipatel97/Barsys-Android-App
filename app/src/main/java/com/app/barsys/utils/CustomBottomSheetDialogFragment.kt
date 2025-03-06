@@ -172,12 +172,12 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                         if (isMlSelect) {
                             Commons.showMessage(
                                 context,
-                                requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above)
+                                requireContext().resources.getString(R.string.str_enter_quantity_6ml_or_above)
                             )
                         } else {
                             Commons.showMessage(
                                 context,
-                                requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above)
+                                requireContext().resources.getString(R.string.str_enter_quantity_0_20_oz_or_above)
                             )
                         }
                     }
@@ -218,12 +218,12 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                     if (isMlSelect) {
                         Commons.showMessage(
                             context,
-                            requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above)
+                            requireContext().resources.getString(R.string.str_enter_quantity_6ml_or_above)
                         )
                     } else {
                         Commons.showMessage(
                             context,
-                            requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above)
+                            requireContext().resources.getString(R.string.str_enter_quantity_0_20_oz_or_above)
                         )
                     }
 

@@ -621,7 +621,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                             } else {
                                                 showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                             }
-
                                         }
 
                                         if (myProgressDialog != null && myProgressDialog!!.isShowing) {
@@ -630,7 +629,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                     }
                                 }
                             }, allIds, stationModelList)
-
                         }
 
                         if (filteredIngredients.isNotEmpty()) {

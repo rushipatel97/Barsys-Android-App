@@ -89,8 +89,8 @@
 
     <!-- below String in Create Screen,Recipe screen-->
     <string name="str_ingredients_quantity_not_much_available_into_station">Ingredient Quantity Low</string>
-    <string name="str_enter_quantity_5ml_or_above">Enter quantity 5 ml or above</string>
-    <string name="str_enter_quantity_0_2_oz_or_above">Enter Quantity 0.2 oz or above</string>
+    <string name="str_enter_quantity_6ml_or_above">Enter quantity 6 ml or above</string>
+    <string name="str_enter_quantity_0_20_oz_or_above">Enter Quantity 0.20 oz or above</string>
     <string name="str_please_select_item">Please add an ingredient to continue.</string>
 
     <!--common error message which use to device not found-->
@@ -322,7 +322,7 @@
     <string name="warning">Warning</string>
     <string name="havingPerishableItems">It looks like you have had perishable items:</string>
     <string name="flushCleanStations">Flush/Clean Stations</string>
-    <string name="glassOverflowInstruction">Use a glass container that can hold at least 750 ML or 25 OZ to ensure an overflow does not happen.</string>
+    <string name="glassOverflowInstruction">Use a glass container that can hold at least 750ML or 25.36OZ to ensure an overflow does not happen.</string>
     <string name="pauseInstruction">Pause if you want to change the glass or stop pouring.</string>
     <string name="continueToCleanProcess">Press continue to proceed to cleaning </string>
     <string name="bestResultsWithWarmWater">For best results, clean with warm water and dish soap. Alternatively, use a 50/50 mixture of white vinegar and warm water.</string>

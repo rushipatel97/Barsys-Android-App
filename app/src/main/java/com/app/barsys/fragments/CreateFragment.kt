@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -218,7 +219,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             mixerButtonTv.setBackgroundColor(Color.TRANSPARENT)
             mixerButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = true
-            selectionTextTv.text = "Add Liquor"
+            selectionTextTv.text = "Add Liquor Inventory"
             setLiquorData()
         }
 
@@ -230,13 +231,14 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             liqourButtonTv.setBackgroundColor(Color.TRANSPARENT)
             liqourButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = false
-            selectionTextTv.text = "Add Mixer"
+            selectionTextTv.text = "Add Mixer Inventory"
             setMixerData()
         }
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
-            startActivity(intent)
+            /*startActivity(intent)*/
+            (activity as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
 
         /*addItemLayout.setOnClickListener {
@@ -816,12 +818,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             if (isMlSelect) {
                                 Commons.showMessage(
                                     context,
-                                    requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above)
+                                    requireContext().resources.getString(R.string.str_enter_quantity_6ml_or_above)
                                 )
                             } else {
                                 Commons.showMessage(
                                     context,
-                                    requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above)
+                                    requireContext().resources.getString(R.string.str_enter_quantity_0_20_oz_or_above)
                                 )
                             }
                         }
@@ -868,12 +870,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         if (isMlSelect) {
                             Commons.showMessage(
                                 context,
-                                requireContext().resources.getString(R.string.str_enter_quantity_5ml_or_above)
+                                requireContext().resources.getString(R.string.str_enter_quantity_6ml_or_above)
                             )
                         } else {
                             Commons.showMessage(
                                 context,
-                                requireContext().resources.getString(R.string.str_enter_quantity_0_2_oz_or_above)
+                                requireContext().resources.getString(R.string.str_enter_quantity_0_20_oz_or_above)
                             )
                         }
 
@@ -905,6 +907,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         isFromRecipeDetails = true
         this.recipeId = recipeId
         this.isCustom = isCustom
+        Log.d("TAG", "addRecipeData: checkFromRecipeDetails: MyFavouritesActivity, $recipeId, $isCustom")
         if (isCustom) {
             var recipeModel = RecipeModel()
 

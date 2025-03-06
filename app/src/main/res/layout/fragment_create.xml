@@ -204,7 +204,7 @@
                         android:layout_toEndOf="@id/addicon"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:letterSpacing="0.01"
-                        android:text="Add Liquor"
+                        android:text="Add Liquor Inventory"
                         android:textColor="@color/white"
                         android:textSize="16dp" />
 

@@ -4,8 +4,11 @@ import android.Manifest
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.DialogInterface
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.net.Uri
@@ -259,6 +262,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         setContentView(R.layout.activity_home)
         Log.d("TAG", "onCreate: accessToken: ${getPrefString(authToken)}")
         init()
+        setLocalBroadCast()
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
@@ -331,6 +335,31 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             println(e.message)
         }*/
 
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("customRecipeBroadcastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(customRecipeBroadcastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(customRecipeBroadcastReceiver, intentFilter)
+        }
+    }
+
+    val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if ("customRecipeBroadcastReceiver" == intent.action) {
+
+                setTab(2)
+                /*val intent = Intent()
+                intent.putExtra("tab", 2)
+                intent.putExtra("recipeId", recipeId)
+                intent.putExtra("fromRecipeDetails", true)
+                intent.putExtra("isCustom", isCustom)
+                setResult(RESULT_OK, intent)
+                finish()*/
+            }
+        }
     }
 
     fun callingCommonApis() {
@@ -1009,7 +1038,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         mixlistLayout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
-            /* if (!Commons.isSuccessLogin(this)) {
+            /*if (!Commons.isSuccessLogin(this)) {
                  Commons.showLoginAskingDialog(this)
                  return@setOnClickListener
              } else {
@@ -2774,7 +2803,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             data.getBooleanExtra("fromRecipeDetails", false)
         val isFromSavedRecipe: Boolean? =
             data.getBooleanExtra("isFromSavedRecipe", false)
-
+        Log.d("TAG", "checkFromRecipeDetails: MyFavouritesActivity $fromRecipeDetails, $isFromSavedRecipe")
         if (fromRecipeDetails == true) {
             val isFromParentChildCheck: Boolean? =
                 data.getBooleanExtra("isFromParentChildCheck", false)
