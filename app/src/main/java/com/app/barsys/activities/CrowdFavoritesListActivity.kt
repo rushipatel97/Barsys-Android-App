@@ -147,6 +147,8 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         moreIv = findViewById(R.id.moreIv)
         crowdFavoriteListRv = findViewById(R.id.crowdFavoriteListRv)

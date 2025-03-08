@@ -60,6 +60,8 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
 
+        registerScreenName(javaClass.simpleName)
+
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
         isFromUserMigrationLogin = intent.getBooleanExtra("isFromUserMigrationLogin", false)
 

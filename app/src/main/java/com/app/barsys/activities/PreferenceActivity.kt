@@ -7,11 +7,12 @@ import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 
-class PreferenceActivity : AppCompatActivity() {
+class PreferenceActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var moreIv: ImageView
@@ -21,6 +22,8 @@ class PreferenceActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preference)
+
+        registerScreenName(javaClass.simpleName)
 
         backImg = findViewById(R.id.back_img)
         mlTv = findViewById(R.id.mlTv)

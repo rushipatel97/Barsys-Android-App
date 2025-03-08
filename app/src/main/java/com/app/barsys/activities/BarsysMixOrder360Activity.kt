@@ -19,7 +19,7 @@ import com.app.barsys.utils.EditTextBackEvent
 import com.google.gson.JsonElement
 
 
-class BarsysMixOrder360Activity : AppCompatActivity(), ResponseInterface {
+class BarsysMixOrder360Activity : BaseActivity(), ResponseInterface {
     private lateinit var closeBtn: ImageView
     private lateinit var submitBtn: AppCompatButton
     private lateinit var machineIdTv: TextView
@@ -40,6 +40,8 @@ class BarsysMixOrder360Activity : AppCompatActivity(), ResponseInterface {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         closeBtn = findViewById(R.id.closeImg)
         machineIdTv = findViewById(R.id.machineIdTv)
         contactNameET = findViewById(R.id.contactPersonNameET)

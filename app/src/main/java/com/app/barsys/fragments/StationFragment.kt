@@ -36,6 +36,7 @@ import com.app.barsys.utils.OverPouringWarningFor360StationsDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.example.circularprogressbar.CircularProgressBar
 import com.google.gson.Gson
+import com.urbanairship.UAirship
 import kotlin.math.round
 
 
@@ -97,6 +98,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
     }
 
     private fun init(view: View) {
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         likeImg = view.findViewById(R.id.likeImg)
         profileImg = view.findViewById(R.id.profileImg)
         bluetoothImg = view.findViewById(R.id.bluetoothImg)

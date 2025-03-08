@@ -22,6 +22,9 @@ interface RecipeDao {
     @Query("SELECT * FROM receipe where LOWER(name) LIKE :name ORDER BY name ASC LIMIT 50 OFFSET :offset")
     fun getAllSearch(name: String, offset: Int): List<RecipeModel>
 
+    @Query("SELECT * FROM receipe where slug = :slug")
+    fun getFromSlug(slug: String): RecipeModel
+
    // @Query("SELECT * FROM receipe WHERE LOWER(name) LIKE :name OR LOWER(recipesIngredients) LIKE :name ORDER BY name ASC LIMIT 50 OFFSET :offset")
     @Query("SELECT * FROM receipe WHERE LOWER(name) LIKE :name OR LOWER(recipesIngredients) LIKE :name OR :name = '' ORDER BY CASE WHEN :name = '' THEN name ELSE NULL END, name ASC LIMIT 100 OFFSET :offset")
 

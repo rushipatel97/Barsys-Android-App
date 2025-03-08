@@ -37,6 +37,8 @@ class BarsListActivity : BaseActivity() {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         moreIv = findViewById(R.id.moreIv)
         barsAndMixListRv = findViewById(R.id.barsAndMixListRv)

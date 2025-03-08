@@ -53,6 +53,8 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.back_img)
         titleTv = findViewById(R.id.titleTv)
         createIv = findViewById(R.id.createIv)

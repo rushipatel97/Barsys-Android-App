@@ -61,6 +61,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 import com.app.barsys.utils.LoginFlowDialogs
+import com.urbanairship.UAirship
 
 class ExploreFragment : Fragment() {
     private lateinit var videoViewPager: ViewPager2
@@ -151,6 +152,8 @@ class ExploreFragment : Fragment() {
     }
 
     private fun init(view: View) {
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         videoViewPager = view.findViewById(R.id.imageViewPager)
         titleTextView = view.findViewById(R.id.titleTextView)
         dotsIndicatorLayout = view.findViewById(R.id.dots_indicator_layout)

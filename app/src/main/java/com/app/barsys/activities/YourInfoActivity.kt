@@ -119,6 +119,8 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         val backImg = findViewById<ImageView>(R.id.backImg)
         backImg.setOnClickListener { finish() }
         placerHolderIv = findViewById(R.id.placerHolderIv)

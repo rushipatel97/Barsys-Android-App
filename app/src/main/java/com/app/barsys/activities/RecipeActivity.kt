@@ -322,6 +322,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         val imageViewPager = findViewById<ImageView>(R.id.imageViewPager)
         val titleTv = findViewById<TextView>(R.id.titleTv)
         val drinkByTextView = findViewById<TextView>(R.id.drinkByTextView)
@@ -435,7 +437,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                     recipeModel.name,
                     recipeModel.description,
                     recipeModel.image,
-                    this
+                    this, recipeModel.slug
                 )
             }
             if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {

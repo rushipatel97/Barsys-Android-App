@@ -27,6 +27,8 @@ class PouringCompleteActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_complete)
 
+        registerScreenName(javaClass.simpleName)
+
         activity = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)

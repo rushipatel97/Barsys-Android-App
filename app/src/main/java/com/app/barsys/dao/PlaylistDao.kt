@@ -19,6 +19,9 @@ interface PlaylistDao {
     @Query("SELECT * FROM playlists where LOWER(name) LIKE :name ORDER BY id DESC")
     fun getAllsearch(name: String): List<PlayListsTable>
 
+    @Query("SELECT * FROM playlists where LOWER(name) LIKE :name ORDER BY id DESC")
+    fun getBySlugName(name: String): List<PlayListsTable>
+
     @get:Query("SELECT * FROM playlists ORDER BY id DESC LIMIT 12")
     val allLimit5: List<PlayListsTable>
 

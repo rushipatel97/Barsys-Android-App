@@ -179,6 +179,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)

@@ -69,6 +69,7 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.UAirship
 import okhttp3.MultipartBody
 import java.text.DecimalFormat
 import kotlin.math.round
@@ -135,6 +136,9 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_save_drink)
+
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         init()
         setIngredientsData()
         setMixerData()

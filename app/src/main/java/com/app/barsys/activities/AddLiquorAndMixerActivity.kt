@@ -579,6 +579,8 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.back_img)
         searchEditText = findViewById(R.id.searchEditText)
         itemRecyclerview = findViewById(R.id.item_recyclerview)

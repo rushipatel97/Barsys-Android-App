@@ -45,10 +45,13 @@ class PlayListsTable {
         likedByYou = getJsonInt(jsonObject, "isLikedByYou")
         starterKit = getJsonInt(jsonObject, "isStarterKit")
         recipes = ArrayList()
-        val recipesArr: JsonArray = getJsonArray(jsonObject, "recipes")!!
+        val recipesArr: JsonArray? = getJsonArray(jsonObject, "recipes")
         if (recipesArr != null) {
             for (i in 0 until recipesArr.size()) {
-                recipes.add(recipesArr[i].asInt)
+                if (recipesArr[i] is JsonObject){
+                }else{
+                    recipes.add(recipesArr[i].asInt)
+                }
             }
         }
     }
@@ -65,6 +68,15 @@ class PlayListsTable {
                 }
             }
             return recipeModelss
+        }
+
+        fun getPlayList(jsonElement: JsonElement): PlayListsTable? {
+            if (jsonElement is JsonObject) {
+                val recipeModels = PlayListsTable()
+                recipeModels.decodeJson(jsonElement.asJsonObject)
+                return recipeModels
+            }
+            return null
         }
 
         fun getPlayListArray(jsonArray: JsonArray): ArrayList<PlayListsTable> {

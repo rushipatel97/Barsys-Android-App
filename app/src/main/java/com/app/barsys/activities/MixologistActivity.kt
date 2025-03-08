@@ -101,6 +101,8 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         shareImg = findViewById(R.id.shareImg)
         backImg = findViewById(R.id.backImg)
         aboutTv = findViewById(R.id.aboutTv)
@@ -143,14 +145,17 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
          val postShareModel = PostShareModel(fkUserId, mixologist!!.id, "1")
          postShare(this, postShareModel, Constants.PostShareApiCall)*/
 
-            createDyanmicLinkForAll(
-                mixologist!!.id,
-                "mixologist",
-                mixologist!!.username!!,
-                mixologist!!.aboutMe!!,
-                mixologist!!.userCoverImage!!,
-                this
-            )
+            mixologist?.let { mixo ->
+                createDyanmicLinkForAll(
+                    mixo.id,
+                    "mixologist",
+                    mixo.username!!,
+                    mixo.aboutMe!!,
+                    mixo.userCoverImage!!,
+                    this,
+                    mixo.slug!!
+                )
+            }
         }
 
         Glide.with(this).load(mixologist?.userCoverImage)

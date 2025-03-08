@@ -41,8 +41,12 @@ class MixologistModel : Parcelable {
     @ColumnInfo(name = "hasHardware")
     var hasHardware = 0
 
+    @ColumnInfo(name = "slug")
+    var slug : String? = null
+
     @ColumnInfo(name = "usertype")
     var usertype = 0
+
     private fun decodeJson(jsonObject: JsonObject) {
         id = Config.getJsonInt(jsonObject, "id")
         username = Config.getJsonString(jsonObject, "username")
@@ -55,6 +59,7 @@ class MixologistModel : Parcelable {
         instagram_profile_url = Config.getJsonString(jsonObject, "instagram_profile_url")
         twitter_profile_url = Config.getJsonString(jsonObject, "twitter_profile_url")
         facebook_profile_url = Config.getJsonString(jsonObject, "facebook_profile_url")
+        slug = Config.getJsonString(jsonObject, "slug")
     }
 
     override fun describeContents(): Int {
@@ -66,6 +71,7 @@ class MixologistModel : Parcelable {
         dest.writeString(username)
         dest.writeString(email)
         dest.writeString(aboutMe)
+        dest.writeString(slug)
         dest.writeString(userCoverImage)
         dest.writeString(userDisplayImage)
         dest.writeInt(hasHardware)
@@ -78,6 +84,7 @@ class MixologistModel : Parcelable {
         username = `in`.readString()
         email = `in`.readString()
         aboutMe = `in`.readString()
+        slug = `in`.readString()
         userCoverImage = `in`.readString()
         userDisplayImage = `in`.readString()
         hasHardware = `in`.readInt()

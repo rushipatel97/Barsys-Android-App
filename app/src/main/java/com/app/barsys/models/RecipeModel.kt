@@ -110,6 +110,9 @@ class RecipeModel {
     @ColumnInfo(name = "recipesIngredients")
     var recipesIngredients: String? = ""
 
+    @ColumnInfo(name = "slug")
+    var slug: String = ""
+
     @Ignore
     var curatedIngredientsBaseModels: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
@@ -154,6 +157,7 @@ class RecipeModel {
         likedByYou = Config.getJsonInt(jsonObject, "isLikedByYou")
         makecount = Config.getJsonInt(jsonObject, "makecount")
         likecount = Config.getJsonInt(jsonObject, "likecount")
+        slug = Config.getJsonString(jsonObject, "slug")
 
         curatedIngredientsBaseModels = ArrayList()
         curatedMixersBaseModels = ArrayList()

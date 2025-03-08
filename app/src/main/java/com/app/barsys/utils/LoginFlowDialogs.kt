@@ -122,9 +122,9 @@ class LoginFlowDialogs {
                         phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                         phoneString = phoneString.replace("+", "%2B")
 
-                        (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
                         this.isFromLogin = true
                         this.phoneString = phoneString
+                        (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
 
                         Config.setPrefString("dialCode", codeTextView.text.toString().trim())
                     } else {

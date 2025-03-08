@@ -50,6 +50,7 @@ import com.app.barsys.utils.Constants.isCustomRecipeAdded
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.Gson
+import com.urbanairship.UAirship
 import com.urbanairship.UAirship.getApplicationContext
 
 
@@ -106,6 +107,8 @@ class CraftFragment : Fragment() {
     }
 
     private fun init(view: View) {
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         likeImg = view.findViewById(R.id.likeImg)
         userImg = view.findViewById(R.id.userImg)
         searchIcon = view.findViewById(R.id.searchIcon)

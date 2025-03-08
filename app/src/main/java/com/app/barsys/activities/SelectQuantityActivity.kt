@@ -85,6 +85,8 @@ class SelectQuantityActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_select_quantity)
 
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         removeQtyIv = findViewById(R.id.removeQtyIv)
         addQtyIv = findViewById(R.id.addQtyIv)

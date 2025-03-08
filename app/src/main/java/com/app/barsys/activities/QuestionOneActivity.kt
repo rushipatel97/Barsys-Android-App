@@ -53,6 +53,8 @@ class QuestionOneActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         val isFromConfirmCode = intent.getBooleanExtra("isFromConfirmCode", false)
         val backImageView: ImageView = findViewById(R.id.back_btn)
         backImageView.setOnClickListener { v: View? -> finish() }

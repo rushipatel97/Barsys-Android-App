@@ -113,6 +113,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         closeImg = findViewById(R.id.close_img)
         lockIv = findViewById(R.id.lockIv)
         nowCraftTv = findViewById(R.id.now_craft_tv)

@@ -72,6 +72,8 @@ class BlogListActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         moreIv = findViewById(R.id.moreIv)
         titleTv = findViewById(R.id.titleTv)

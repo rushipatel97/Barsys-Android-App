@@ -16,6 +16,9 @@ interface BlogsDao {
     @Query("SELECT * FROM blogs WHERE id==:id")
     operator fun get(id: Int): BlogsModel
 
+    @Query("SELECT id FROM blogs WHERE slug==:slug")
+    fun getBySlug(slug: String): Int
+
     @get:Query("SELECT * FROM blogs Order by id DESC LIMIT 3")
     val allLimit: List<BlogsModel>
 

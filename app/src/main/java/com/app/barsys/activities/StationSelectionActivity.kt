@@ -75,6 +75,8 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
         subTitleTv = findViewById(R.id.subTitleTv)

@@ -16,6 +16,9 @@ interface BarsDao {
     @Query("SELECT * FROM bars where id != :id")
     fun getAll(id: Int): List<BarsModel>
 
+    @Query("SELECT * FROM bars where slug == :name")
+    fun getByName(name: String): BarsModel
+
     @get:Query("SELECT * FROM bars LIMIT 6")
     val allLimit5: List<BarsModel>
 

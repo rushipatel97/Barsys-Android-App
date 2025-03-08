@@ -31,16 +31,38 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
+import com.app.barsys.activities.AllMixListActivity
+import com.app.barsys.activities.BarsActivity
+import com.app.barsys.activities.BarsAndMixologistsListActivity
+import com.app.barsys.activities.BarsListActivity
+import com.app.barsys.activities.BlogDetailsActivity
+import com.app.barsys.activities.BlogListActivity
+import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.DOBActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.LoginActivity
+import com.app.barsys.activities.MedyoOptionListActivity
+import com.app.barsys.activities.MedyoRecipeActivity
+import com.app.barsys.activities.MixListDetailsActivity
+import com.app.barsys.activities.MixologistActivity
+import com.app.barsys.activities.MyDrinksActivity
+import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.activities.PreferenceActivity
+import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.activities.StationActivity
+import com.app.barsys.activities.StationSelectionActivity
+import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.activities.WelcomeActivity
+import com.app.barsys.activities.YourInfoActivity
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.application.BarsysApplication.Companion.deepLinkStr
 import com.app.barsys.application.BarsysApplication.Companion.hashMap
+import com.app.barsys.application.BarsysApplication.Companion.isFromDeepLinks
 import com.app.barsys.bluetooth.AvailableMachinesDialog
 import com.app.barsys.bluetooth.BLservice
 import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.database.UserFavoritesModel
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
@@ -80,6 +102,7 @@ import com.app.barsys.rest.ApiClient
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.showMessage
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonInt
@@ -181,6 +204,7 @@ import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.urbanairship.UAirship
+import io.flutter.embedding.android.FlutterActivity
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -201,6 +225,7 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.Executors
 
 open class BaseActivity : AppCompatActivity() {
     companion object {
@@ -1608,6 +1633,14 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    open fun getPlaylistsBySlug(context: Context?, slug: String, tag: String?) {
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call = apiService.allGetServiceCall(
+            "getPlaylistsBySlug?slug=" + slug, "BarsysWebAPP"
+        )
+        callService(call, tag!!, context!!)
+    }
+
     open fun getCocktailMedyo(context: Context?, userId: String, tag: String?) {
         val accessToken = getPrefString(authToken)
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
@@ -1812,7 +1845,7 @@ open class BaseActivity : AppCompatActivity() {
 
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)
-                        Log.e("TAG", "onResponse: here is my response" )
+                        Log.e("TAG", "onResponse: here is my response")
                     } else {
                         val responseBody = response.errorBody()
                         try {
@@ -2794,52 +2827,42 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     open fun createDyanmicLinkForAll(
-        id: Int, type: String, recipeName: String,
-        description: String, imageUrl: String, context: Context?
+        id: Int,
+        type: String,
+        recipeName: String,
+        description: String,
+        imageUrl: String,
+        context: Context,
+        slugName: String
     ) {
-
-        if (context != null) {
-            var myProgressDialog: MyProgressDialog? = null
-            if (!(context as Activity).isDestroyed) {
-                myProgressDialog = MyProgressDialog.show(context, "", "")
+        when (type) {
+            "recipe" -> {
+                sendLink(
+                    Uri.parse("https://deeplinking-ci-47447659942.us-central1.run.app/recipe?slug=$slugName"),
+                    context
+                )
             }
-            val finalMyProgressDialog = myProgressDialog
-            FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://thebarsys.com?id=$id&type=$type"))
-                .setDomainUriPrefix("https://barsysc.page.link").setSocialMetaTagParameters(
-                    DynamicLink.SocialMetaTagParameters.Builder().setTitle(recipeName)
-                        .setDescription(
-                            Html.fromHtml(description).toString()
-                        ).setImageUrl(
-                            Uri.parse(imageUrl)
-                        ).build()
-                ).setAndroidParameters(
-                    DynamicLink.AndroidParameters.Builder().build()
-                ) // Open links with com.example.ios on iOS
-                .setIosParameters(
-                    DynamicLink.IosParameters.Builder("com.llc.barsysapp").build()
-                ).buildShortDynamicLink()
-                .addOnCompleteListener { task ->
-                    if (task.isSuccessful) {
-                        if (task.result != null) {
-                            val shortLink: Uri? = task.result.shortLink
-                            if (shortLink != null) {
-                                if (type.equals("recipe")) {
-                                    sendLink(shortLink, context)
-                                } else if (type.equals("mixologist")) {
-                                    sendLinkForMixologist(shortLink, context)
-                                } else if (type.equals("mixlist")) {
-                                    sendLinkForMixlist(shortLink, context)
-                                } else if (type.equals("bars")) {
-                                    sendLinkForBars(shortLink, context)
-                                }
-                            }
-                        }
-                    }
-                    if (!context.isDestroyed && finalMyProgressDialog != null && finalMyProgressDialog.isShowing) {
-                        finalMyProgressDialog.dismiss()
-                    }
-                }
+
+            "mixologist" -> {
+                sendLinkForMixologist(
+                    Uri.parse("https://deeplinking-ci-47447659942.us-central1.run.app/mixologist?slug=$slugName"),
+                    context
+                )
+            }
+
+            "mixlist" -> {
+                sendLinkForMixlist(
+                    Uri.parse("https://deeplinking-ci-47447659942.us-central1.run.app/?slug=$slugName"),
+                    context
+                )
+            }
+
+            "bars" -> {
+                sendLinkForBars(
+                    Uri.parse("https://deeplinking-ci-47447659942.us-central1.run.app/bars_and_brands?slug=$slugName"),
+                    context
+                )
+            }
         }
     }
 
@@ -2892,5 +2915,390 @@ open class BaseActivity : AppCompatActivity() {
                 LoginFlowDialogs.addOtp(message)
             }
         }
+    }
+
+    fun registerScreenName(screenName: String) {
+        UAirship.shared().analytics.trackScreen(screenName);
+    }
+
+    fun checkForDeepLink(deepLink: String) {
+        val screenName = deepLink
+        var idForModule = ""
+
+        if (screenName.contains("slug", true)) {
+            val splitArr = deepLink.split("slug=")
+            if (splitArr.isNotEmpty()) {
+                idForModule = splitArr[splitArr.size - 1]
+            }
+        }
+
+        deepLinkStr = deepLink
+
+        if (screenName.contains("craft", true)) {
+            if (isUserLoggedIn()) {
+                if (screenName.contains("ready_to_pour", true)) {
+                    activity?.let { ac ->
+                        if (ac is HomeActivity) {
+                            ac.viewPager.setCurrentItem(0, false)
+                            ac.setTab(1)
+                        }
+                    }
+                }
+            }
+        } else if (screenName.contains("recipe", true) && screenName.contains("slug", true)) {
+            val recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromSlug(idForModule)
+            recipeModel?.let { rModel ->
+                val intent = Intent(this, RecipeActivity::class.java)
+                intent.putExtra("recipeId", rModel.id)
+                startActivity(intent)
+            }
+        } else if (screenName.contains("explore", true)) {
+            if (screenName.contains("barsys_mixlist", true)) {
+                val intent = Intent(context, AllMixListActivity::class.java)
+                intent.putExtra(Constants.isFromStarterKit, false)
+                startActivity(intent)
+            } else if (screenName.contains("starter_kit", true)) {
+                val intent = Intent(context, AllMixListActivity::class.java)
+                intent.putExtra(Constants.isFromStarterKit, true)
+                startActivity(intent)
+            } else if (screenName.contains("crowd_favorite", true)) {
+                val intent = Intent(this, CrowdFavoritesListActivity::class.java)
+                startActivity(intent)
+            } else if (screenName.contains("explore_cocktails", true)) {
+                val intent = Intent(this, MedyoOptionListActivity::class.java)
+                startActivity(intent)
+            } else if (screenName.contains("cocktails", true)) {
+                val intent = Intent(this, MedyoRecipeActivity::class.java)
+                intent.putExtra("title", "Cocktails")
+                intent.putExtra("position", 0)
+                startActivity(intent)
+            } else if (screenName.contains("popular_cocktails", true)) {
+                val intent = Intent(this, MedyoRecipeActivity::class.java)
+                intent.putExtra("title", "Popular Cocktails")
+                intent.putExtra("position", 1)
+                startActivity(intent)
+            } else if (screenName.contains("cocktail_of_the_week", true)) {
+                val intent = Intent(this, MedyoRecipeActivity::class.java)
+                intent.putExtra("title", "Cocktail Of The Week")
+                intent.putExtra("position", 2)
+                startActivity(intent)
+            } else if (screenName.contains("coaster_2", true)) {
+                val intent = Intent(this, TermsConditionsScreen::class.java)
+                val url = "https://barsys.com/product/coaster-20"
+                intent.putExtra("url", url)
+                intent.putExtra("terms", "Coaster 2.0")
+                startActivity(intent)
+            } else if (screenName.contains("barsys_360", true)) {
+                val intent = Intent(this, TermsConditionsScreen::class.java)
+                val url = "https://barsys.com/product/barsys-360"
+                intent.putExtra("url", url)
+                intent.putExtra("terms", "Barsys 360")
+                startActivity(intent)
+            } else if (screenName.contains("barsys_2", true)) {
+                val intent = Intent(this, TermsConditionsScreen::class.java)
+                val url = "https://barsys.com/product/barsys-20"
+                intent.putExtra("url", url)
+                intent.putExtra("terms", "Barsys 2.0 +")
+                startActivity(intent)
+            } else if (screenName.contains("explore_cocktails/popular_blogs", true)) {
+                if (idForModule == "") {
+                    val intent = Intent(context, BlogListActivity::class.java)
+                    intent.putExtra("isFromMedyoData", true)
+                    startActivity(intent)
+                } else {
+                    val blogId = AppDatabase.getDatabase(this)?.blogsDao()?.getBySlug(idForModule)
+                    val intent = Intent(this, BlogDetailsActivity::class.java)
+                    intent.putExtra("blogPostId", blogId)
+                    startActivity(intent)
+                }
+            } else if (screenName.contains("explore_cocktails/blogs", true)) {
+                if (idForModule == "") {
+                    val intent = Intent(context, BlogListActivity::class.java)
+                    intent.putExtra("isFromMedyoData", true)
+                    startActivity(intent)
+                } else {
+                    val blogId = AppDatabase.getDatabase(this)?.blogsDao()?.getBySlug(idForModule)
+                    val intent = Intent(this, BlogDetailsActivity::class.java)
+                    intent.putExtra("blogPostId", blogId)
+                    startActivity(intent)
+                }
+            } else if (screenName.contains("blog", true)) {
+                if (idForModule == "") {
+                    val intent = Intent(context, BlogListActivity::class.java)
+                    startActivity(intent)
+                } else {
+                    val blogId = AppDatabase.getDatabase(this)?.blogsDao()?.getBySlug(idForModule)
+                    val intent = Intent(this, BlogDetailsActivity::class.java)
+                    intent.putExtra("blogPostId", blogId)
+                    startActivity(intent)
+                }
+            } else if (screenName.contains("mixlist", true)) {
+                val apiService: BarsysInterfaces =
+                    ApiClient.client?.create(BarsysInterfaces::class.java)!!
+                val call = apiService.allGetServiceCall(
+                    "getPlaylistsBySlug?slug=$idForModule",
+                    "BarsysWebAPP"
+                )
+
+                val executor = Executors.newSingleThreadExecutor()
+                executor.execute {
+                    val response = call.execute()
+                    val playListsTable = response.body()?.let { PlayListsTable.getPlayList(it) }
+                    runOnUiThread {
+                        // Update UI with the result
+                        playListsTable?.let { playTable ->
+                            val intent = Intent(this, MixListDetailsActivity::class.java)
+                            intent.putExtra("playListId", playTable.playListId)
+                            intent.putExtra("isFromMyMixList", false)
+                            startActivity(intent)
+                        }
+                    }
+                }
+            } else {
+                activity?.let { ac ->
+                    if (ac is HomeActivity) {
+                        ac.viewPager.setCurrentItem(2, false)
+                        ac.setTab(3)
+                    }
+                }
+            }
+        } else if (screenName.contains("bars_and_brands", true)) {
+            if (idForModule == "") {
+                val intent = Intent(this, BarsListActivity::class.java)
+                startActivity(intent)
+            } else {
+                val crowdFavorite = AppDatabase.getDatabase(this)?.barsDao()?.getByName(idForModule)
+                val intent = Intent(this, BarsActivity::class.java)
+                intent.putExtra("bars", crowdFavorite)
+                startActivity(intent)
+            }
+        } else if (screenName.contains("mixologist", true)) {
+            if (idForModule == "") {
+                val intent = Intent(this, BarsAndMixologistsListActivity::class.java)
+                startActivity(intent)
+            } else {
+                val mixologist =
+                    AppDatabase.getDatabase(this)?.mixologistsDao()?.getFromSlug(idForModule)
+                val intent = Intent(this, MixologistActivity::class.java)
+                intent.putExtra("mixologist", mixologist)
+                startActivity(intent)
+            }
+        } else if (screenName.contains("units", true)) {
+            val intent = Intent(this, PreferenceActivity::class.java)
+            startActivity(intent)
+        } else if (screenName.contains("product", true)) {
+            if (idForModule.contains("coaster_2", true)) {
+                val intent = Intent(this, TermsConditionsScreen::class.java)
+                val url = "https://barsys.com/product/coaster-20"
+                intent.putExtra("url", url)
+                intent.putExtra("terms", "Coaster 2.0")
+                startActivity(intent)
+            } else if (idForModule.contains("barsys_360", true)) {
+                val intent = Intent(this, TermsConditionsScreen::class.java)
+                val url = "https://barsys.com/product/barsys-360"
+                intent.putExtra("url", url)
+                intent.putExtra("terms", "Barsys 360")
+                startActivity(intent)
+            } else if (idForModule.contains("barsys_2", true)) {
+                val intent = Intent(this, TermsConditionsScreen::class.java)
+                val url = "https://barsys.com/product/barsys-20"
+                intent.putExtra("url", url)
+                intent.putExtra("terms", "Barsys 2.0 +")
+                startActivity(intent)
+            } else {
+                activity?.let { ac ->
+                    if (ac is HomeActivity) {
+                        ac.viewPager.setCurrentItem(2, false)
+                        ac.setTab(3)
+                    }
+                }
+            }
+        } else if (screenName.contains("search", true)) {
+            if (screenName.contains("recipe", true)) {
+                activity?.let { ac ->
+                    if (ac is HomeActivity) {
+                        ac.viewPager.setCurrentItem(3, false)
+                        ac.setTab(4)
+                    }
+                }
+            } else if (screenName.contains("mixlist", true)) {
+                activity?.let { ac ->
+                    if (ac is HomeActivity) {
+                        ac.viewPager.setCurrentItem(3, false)
+                        ac.setTab(4)
+                    }
+                }
+            } else {
+                activity?.let { ac ->
+                    if (ac is HomeActivity) {
+                        ac.viewPager.setCurrentItem(3, false)
+                        ac.setTab(4)
+                    }
+                }
+            }
+        } else if (screenName.contains("menu", true)) {
+            if (isUserLoggedIn()) {
+                if (screenName.contains("profile", true)) {
+                    val intent = Intent(this, YourInfoActivity::class.java)
+                    startActivity(intent)
+                } else if (screenName.contains("favorites", true)) {
+                    val intent = Intent(this, MyFavoritesActivity::class.java)
+                    startActivity(intent)
+                } else if (screenName.contains("my_drinks", true)) {
+                    val intent = Intent(this, MyDrinksActivity::class.java)
+                    startActivity(intent)
+                } else if (screenName.contains("my_mixlist", true)) {
+                    val intent = Intent(this, AllMixListActivity::class.java)
+                    startActivity(intent)
+                } else if (screenName.contains("preferences", true)) {
+                    val intent = Intent(this, PreferenceActivity::class.java)
+                    startActivity(intent)
+                } else if (screenName.contains("app_guide", true)) {
+                    val intent = FlutterActivity
+                        .withNewEngine()
+                        .initialRoute("device_onboarding_all")
+                        .build(this)
+                    startActivity(intent)
+                } else {
+                    activity?.let { ac ->
+                        if (ac is HomeActivity) {
+                            ac.callDrawerMethod()
+                        }
+                    }
+                }
+            }
+        } else if (screenName.contains("page", true)) {
+            if (screenName.contains("faq", false)) {
+                val intent = Intent(
+                    this,
+                    TermsConditionsScreen::class.java
+                )
+                intent.putExtra("url", "https://barsys.com/faqs")
+                intent.putExtra("terms", "FAQs")
+                startActivity(intent)
+            } else if (screenName.contains("contact_us", true)) {
+                val intent = Intent(
+                    this,
+                    TermsConditionsScreen::class.java
+                )
+                intent.putExtra("url", "https://barsys.com/contact-us")
+                intent.putExtra("terms", "Contact Us")
+                startActivity(intent)
+            } else if (screenName.contains("privacy_policy", true)) {
+                val intent = Intent(
+                    this,
+                    TermsConditionsScreen::class.java
+                )
+                intent.putExtra("url", "https://barsys.com/privacy-policy")
+                intent.putExtra("terms", "Privacy Policy")
+                startActivity(intent)
+            } else if (screenName.contains("terms_of_service", true)) {
+                val intent = Intent(
+                    this,
+                    TermsConditionsScreen::class.java
+                )
+                intent.putExtra("url", "https://barsys.com/terms-of-service")
+                intent.putExtra("terms", "Terms of Service")
+                startActivity(intent)
+            }
+        } else if (screenName.contains("about_us", true)) {
+            val intent = Intent(
+                this,
+                TermsConditionsScreen::class.java
+            )
+            intent.putExtra("url", "https://barsys.com/our-story")
+            intent.putExtra("terms", "About Us")
+            startActivity(intent)
+        } else if (screenName.contains("control_center", true)) {
+            if (isUserLoggedIn()) {
+                if (isConnectedToDevice()) {
+                    if (screenName.contains("my_bar", false)) {
+                        activity?.let { ac ->
+                            if (ac is HomeActivity) {
+                                ac.viewPager.setCurrentItem(0, false)
+                                ac.setTab(1)
+                            }
+                        }
+                    } else if (screenName.contains("station", true)) {
+                        startActivity(Intent(this, StationActivity::class.java))
+                    } else if (screenName.contains("flush", true)) {
+                        val intent = Intent(this, StationSelectionActivity::class.java)
+                        intent.putExtra("isFromStationCleanUp", false)
+                        startActivity(intent)
+                    } else if (screenName.contains("clean", true)) {
+                        val intent = Intent(this, StationSelectionActivity::class.java)
+                        intent.putExtra("isFromStationCleanUp", true)
+                        startActivity(intent)
+                    } else {
+                        activity?.let { ac ->
+                            if (ac is HomeActivity) {
+                                ac.viewPager.setCurrentItem(4, false)
+                                ac.setTab(5)
+                            }
+                        }
+                    }
+                }
+            }
+        } else if (screenName.contains("custom", true)) {
+            if (isUserLoggedIn()) {
+                activity?.let { ac ->
+                    if (ac is HomeActivity) {
+                        ac.viewPager.setCurrentItem(1, false)
+                        ac.setTab(2)
+                    }
+                }
+            }
+        } else if (screenName.contains("available_device", true)) {
+            if (isUserLoggedIn()) {
+                if (isConnectedToDevice()) {
+                    activity?.let { ac ->
+                        if (ac is HomeActivity) {
+                            ac.viewPager.setCurrentItem(4, false)
+                            ac.setTab(5)
+                        }
+                    }
+                }
+            }
+        } else if (screenName.contains("device_selection", true)) {
+            if (isUserLoggedIn()) {
+                if (isConnectedToDevice()) {
+                    activity?.let { act ->
+                        if (act is HomeActivity) {
+                            act.clickOnBluetooth()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun isUserLoggedIn(): Boolean {
+        if (!Commons.isSuccessLogin(this)) {
+            Commons.showLoginAskingDialog(this)
+            isFromDeepLinks = true
+            return false
+        } else {
+            if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                isFromDeepLinks = true
+                return false
+            }
+        }
+        isFromDeepLinks = false
+        return true
+    }
+
+    private fun isConnectedToDevice(): Boolean {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            isFromDeepLinks = false
+            return true
+        } else {
+            activity?.let { act ->
+                if (act is HomeActivity) {
+                    act.openDeviceConnectPopup()
+                }
+            }
+        }
+        isFromDeepLinks = true
+        return false
     }
 }

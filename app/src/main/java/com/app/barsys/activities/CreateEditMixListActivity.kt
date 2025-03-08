@@ -271,6 +271,8 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
         mixListImageView = findViewById(R.id.mixListImageView)

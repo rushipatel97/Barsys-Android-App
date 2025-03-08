@@ -9,9 +9,7 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.MixDetailsActivity
-import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.Constants

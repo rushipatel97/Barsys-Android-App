@@ -8,6 +8,7 @@ import com.app.barsys.utils.AppPreferences
 import com.bumptech.glide.Glide
 import com.app.barsys.otamodule.ble.LeManagerCallbacks
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.NotificationAutopilot
 import com.google.firebase.FirebaseApp
 import com.kochava.tracker.Tracker
 import com.urbanairship.UAirship
@@ -17,6 +18,12 @@ class BarsysApplication : Application() {
     companion object {
         @kotlin.jvm.JvmField
         var isSendMessage: Boolean = false
+
+        @kotlin.jvm.JvmField
+        var isFromDeepLinks: Boolean = false
+
+        @kotlin.jvm.JvmField
+        var deepLinkStr: String = ""
 
         @kotlin.jvm.JvmField
         var message: String = ""
@@ -65,6 +72,7 @@ class BarsysApplication : Application() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         FirebaseApp.initializeApp(this)
         UAirship.takeOff(this)
+        NotificationAutopilot().createAirshipConfigOptions(this)
         Tracker.getInstance().startWithAppGuid(applicationContext, "kobarsys-android-d6x7")
         //Tracker.getInstance().setIntelligentConsentGranted(false)
         // FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);

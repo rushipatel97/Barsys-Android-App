@@ -55,6 +55,8 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_confirm_code)
 
+        registerScreenName(javaClass.simpleName)
+
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
         isFromUserMigrationLogin = intent.getBooleanExtra("isFromUserMigrationLogin", false)
         isForgotPassword = intent.getBooleanExtra("isForgotPassword", false)

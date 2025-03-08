@@ -60,6 +60,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         isFromStationCleanUp = intent.getBooleanExtra("isFromStationCleanUp", false)
         whichStationSelected = intent.getIntExtra("whichStationSelected", 0)
         isFromPerishableDialog = intent.getBooleanExtra(Constants.isFromPerishableDialog, false)

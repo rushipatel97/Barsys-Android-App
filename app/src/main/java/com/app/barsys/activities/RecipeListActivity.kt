@@ -145,6 +145,8 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         recipeRv = findViewById(R.id.recipeRv)
         searchEditText = findViewById(R.id.searchEditText)
         searchIcon = findViewById(R.id.searchIcon)

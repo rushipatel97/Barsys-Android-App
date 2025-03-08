@@ -7,6 +7,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import com.app.barsys.R
 import com.app.barsys.activities.BarsysMixOrder360Activity
+import com.urbanairship.UAirship
 
 class FreeMixerDialog(
     context: Context
@@ -16,6 +17,9 @@ class FreeMixerDialog(
     init {
         val rootview = layoutInflater.inflate(R.layout.fragment_free_mixer, null, false)
         dialog.setContentView(rootview)
+
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         val nextBtn = rootview.findViewById<AppCompatButton>(R.id.nextBtn)
         val skipBtn = rootview.findViewById<TextView>(R.id.skipTv)
         dialog.setCanceledOnTouchOutside(false)

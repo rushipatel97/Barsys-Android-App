@@ -45,6 +45,8 @@ import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.application.BarsysApplication.Companion.deepLinkStr
+import com.app.barsys.application.BarsysApplication.Companion.isFromDeepLinks
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
 import com.app.barsys.application.BarsysApplication.Companion.isSearchWorking
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
@@ -186,7 +188,7 @@ import java.util.concurrent.TimeUnit
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
     RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack {
-    private lateinit var viewPager: NonSwipeableViewPager
+    lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
     private lateinit var imageView3: ImageView
@@ -261,6 +263,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         Log.d("TAG", "onCreate: accessToken: ${getPrefString(authToken)}")
+
+        activity = this
+
         init()
         setLocalBroadCast()
         if (!isNetworkConnected(this)) {
@@ -335,6 +340,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             println(e.message)
         }*/
 
+        /*Deep Linking Code*/
+        val intent = intent
+        if (intent != null && intent.data != null) {
+            val data = intent.data
+            val deepLink = data.toString()
+            checkForDeepLink(deepLink)
+        }
     }
 
     private fun setLocalBroadCast() {
@@ -497,6 +509,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         initDrawer()
         viewPager = findViewById(R.id.viewPager)
 
@@ -2351,6 +2365,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 setTab(3)
                 setDeepLinks()
                 setNamedUserAttributes()
+
+                if (isFromDeepLinks) {
+                    isFromDeepLinks = false
+                    checkForDeepLink(deepLinkStr)
+                }
             }
             if (progressLayout.visibility == View.VISIBLE) {
                 /* dismissCustomProgress(fileProgressDialog, this@HomeActivity)

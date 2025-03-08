@@ -1,26 +1,20 @@
 package com.app.barsys.adapter
 
-import android.app.AlertDialog
 import android.content.Context
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.CreateEditMixListActivity
-import com.app.barsys.activities.MixDetailsActivity
-import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.MoreOptionMixListCustomDialog
 import com.bumptech.glide.Glide
 import com.makeramen.roundedimageview.RoundedImageView
 

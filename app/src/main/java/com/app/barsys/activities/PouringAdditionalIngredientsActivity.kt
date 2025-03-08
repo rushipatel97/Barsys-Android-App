@@ -28,6 +28,8 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_additional_ingredients)
 
+        registerScreenName(javaClass.simpleName)
+
         val recipeId = intent.getIntExtra("recipeId", 0)
         if (recipeId > 0) {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)

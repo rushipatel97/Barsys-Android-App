@@ -14,7 +14,6 @@ import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.CreateEditMixListActivity
 import com.app.barsys.activities.MixDetailsActivity
-import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.utils.Config

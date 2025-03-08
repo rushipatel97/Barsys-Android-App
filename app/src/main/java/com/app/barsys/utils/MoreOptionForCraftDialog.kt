@@ -18,6 +18,7 @@ import com.app.barsys.activities.MyDrinksActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.PreferenceActivity
 import com.app.barsys.activities.TermsConditionsScreen
+import com.urbanairship.UAirship
 
 class MoreOptionForCraftDialog(private val mContext: Activity, private val anchorView: ImageView) :
     Dialog(mContext) {
@@ -38,6 +39,9 @@ class MoreOptionForCraftDialog(private val mContext: Activity, private val ancho
         super.onCreate(savedInstanceState)
         requestWindowFeature(Window.FEATURE_NO_TITLE)
         setContentView(R.layout.dialog_more_option_craft)
+
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         window?.setBackgroundDrawableResource(android.R.color.transparent)
         myDrinkLayout = findViewById(R.id.myDrinkLayout)
         favoriteLayout = findViewById(R.id.favoriteLayout)

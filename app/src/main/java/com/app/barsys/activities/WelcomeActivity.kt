@@ -156,6 +156,8 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         createNewAccountTv = findViewById(R.id.createNewAccountTv)
         migrateAccountTv = findViewById(R.id.migrateAccountTv)
         migrationOptionLayout = findViewById(R.id.migrationOptionLayout)
@@ -206,9 +208,9 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        val data: Uri? = intent?.data
+        val data: Uri? = intent.data
 
         if (data != null) {
             val pathSegments = data.pathSegments

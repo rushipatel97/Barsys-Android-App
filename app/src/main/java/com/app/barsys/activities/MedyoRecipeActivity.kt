@@ -91,6 +91,8 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
         moreIv = findViewById(R.id.moreIv)

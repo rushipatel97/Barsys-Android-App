@@ -266,7 +266,26 @@
             android:name=".activities.HomeActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme" />
+            android:theme="@style/HomePageTheme">
+
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="barsysapp" />
+        </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+
+            <data android:scheme="https" />
+            <data android:host="deeplinking-ci-47447659942.us-central1.run.app" />
+        </intent-filter>
+    </activity>
         <activity
             android:name=".activities.ConfirmCodeActivity"
             android:exported="false"
@@ -349,16 +368,6 @@
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-
-                <data
-                    android:host="open"
-                    android:scheme="barsys" />
             </intent-filter>
         </activity>
         <activity

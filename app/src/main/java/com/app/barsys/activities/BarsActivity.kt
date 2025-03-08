@@ -106,6 +106,8 @@ class BarsActivity : BaseActivity(), ProgressListener,
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         shareImg = findViewById(R.id.shareImg)
         backImg = findViewById(R.id.backImg)
         aboutTv = findViewById(R.id.aboutTv)
@@ -146,7 +148,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 mixologist!!.name!!,
                 mixologist!!.description!!,
                 mixologist!!.imageUrl!!,
-                this
+                this, mixologist!!.slug!!
             )
         }
 

@@ -55,6 +55,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.google.gson.Gson
+import com.urbanairship.UAirship
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 import io.flutter.embedding.engine.FlutterEngine
@@ -105,6 +106,8 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
     }
 
     private fun init(view: View) {
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         recyclerView = view.findViewById(R.id.recyclerView)
         textView1 = view.findViewById(R.id.textView1)
         textView2 = view.findViewById(R.id.textView2)

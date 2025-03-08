@@ -23,6 +23,12 @@ interface MixologistsDao {
     @Query("SELECT * FROM mixologists where id = :id")
     fun getFromId(id: Int): MixologistModel
 
+    @Query("SELECT * FROM mixologists where username = :name")
+    fun getFromName(name: String): MixologistModel
+
+    @Query("SELECT * FROM mixologists where slug = :slug")
+    fun getFromSlug(slug: String): MixologistModel
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(ingredients: MixologistModel)
 

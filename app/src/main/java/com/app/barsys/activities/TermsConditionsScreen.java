@@ -1,10 +1,7 @@
 package com.app.barsys.activities;
 
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
-import android.os.Handler;
-import android.util.Log;
 import android.view.View;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -13,11 +10,10 @@ import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.app.barsys.R;
+import com.app.barsys.baseclass.BaseActivity;
 
-public class TermsConditionsScreen extends AppCompatActivity {
+public class TermsConditionsScreen extends BaseActivity {
 
     private WebView webView;
 
@@ -25,6 +21,8 @@ public class TermsConditionsScreen extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_web_view);
+
+        registerScreenName(this.getClass().getSimpleName());
 
         ImageView leftIcon = findViewById(R.id.leftIcon);
         TextView titleTextView = findViewById(R.id.titleTextView);

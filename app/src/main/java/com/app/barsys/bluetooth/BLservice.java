@@ -1,7 +1,9 @@
 package com.app.barsys.bluetooth;
 
 import static com.app.barsys.application.BarsysApplication.bleManager;
+import static com.app.barsys.application.BarsysApplication.deepLinkStr;
 import static com.app.barsys.application.BarsysApplication.hashMap;
+import static com.app.barsys.application.BarsysApplication.isFromDeepLinks;
 import static com.app.barsys.application.BarsysApplication.isSearchDialogCancel;
 import static com.app.barsys.application.BarsysApplication.isSearchWorking;
 import static com.app.barsys.application.BarsysApplication.isSendMessage;
@@ -361,6 +363,13 @@ public class BLservice implements DataListener {
         Intent intent = new Intent();
         intent.setAction("barsys.coaster.connected");
         activity.sendBroadcast(intent);
+
+        if (isFromDeepLinks) {
+            if (!activity.isDestroyed() && activity instanceof HomeActivity) {
+                isFromDeepLinks = false;
+                ((HomeActivity) activity).checkForDeepLink(deepLinkStr);
+            }
+        }
     }
 
     public boolean disconnectble(Activity activity) {

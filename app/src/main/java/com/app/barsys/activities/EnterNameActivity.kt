@@ -22,6 +22,8 @@ class EnterNameActivity : BaseActivity(), ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_enter_name)
 
+        registerScreenName(javaClass.simpleName)
+
         val firstNameEt: EditTextBackEvent = findViewById(R.id.firstNameEt)
         val nextTv: TextView = findViewById(R.id.next_tv)
         backBtn = findViewById(R.id.back_btn)

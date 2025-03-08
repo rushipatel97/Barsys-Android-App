@@ -38,6 +38,8 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dobactivity)
 
+        registerScreenName(javaClass.simpleName)
+
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)
 
         bottomLayout = findViewById(R.id.bottomLayout)

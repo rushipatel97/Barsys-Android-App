@@ -27,6 +27,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MoreOptionForCraftDialog
+import com.urbanairship.UAirship
 
 class CraftParentFragment : Fragment() {
     private lateinit var myBarOrStationTv: TextView
@@ -60,6 +61,8 @@ class CraftParentFragment : Fragment() {
     }
 
     private fun init(view: View) {
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+
         myBarOrStationTv = view.findViewById(R.id.myBarOrStationTv)
         readyToPourTv = view.findViewById(R.id.readyToPourTv)
         craftViewPager = view.findViewById(R.id.craftViewPager)

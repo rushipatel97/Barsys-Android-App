@@ -71,6 +71,8 @@ class BlogDetailsActivity : BaseActivity(), ResponseInterface, RecipeAdapter.Cra
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         backImg = findViewById(R.id.backImg)
         moreIv = findViewById(R.id.moreIv)
         recipeTextView = findViewById(R.id.recipeTextView)

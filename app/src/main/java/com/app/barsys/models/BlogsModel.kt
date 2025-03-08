@@ -112,6 +112,9 @@ class BlogsModel : Parcelable {
     @ColumnInfo(name = "isLikedByYou")
     var likedByYou = 0
 
+    @ColumnInfo(name = "slug")
+    var slug : String? = null
+
     @Ignore
     var whatToPairModel1: ArrayList<WhatToPairModel> = ArrayList<WhatToPairModel>()
 
@@ -160,6 +163,7 @@ class BlogsModel : Parcelable {
         whattopair = Config.getJsonString(jsonObject, "whattopair")
         ingredientimage = Config.getJsonString(jsonObject, "ingredientimage")
         viewcount = Config.getJsonString(jsonObject, "viewcount")
+        slug = Config.getJsonString(jsonObject, "slug")
         likedByYou = Config.getJsonInt(jsonObject, "isLikedByYou")
         val whattopair1list: JsonArray? = Config.getJsonArray(jsonObject, "whattopair1list")
         val whattopair2list: JsonArray? = Config.getJsonArray(jsonObject, "whattopair2list")
@@ -204,6 +208,7 @@ class BlogsModel : Parcelable {
         dest.writeString(heading1)
         dest.writeString(heading2)
         dest.writeString(heading3)
+        dest.writeString(slug)
         dest.writeString(description1)
         dest.writeString(description2)
         dest.writeString(description3)
@@ -240,6 +245,7 @@ class BlogsModel : Parcelable {
         whattopair2_heading = source.readString()
         whattopair2_description = source.readString()
         history_description = source.readString()
+        slug = source.readString()
         heading = source.readString()
         heading1 = source.readString()
         heading2 = source.readString()
@@ -271,6 +277,7 @@ class BlogsModel : Parcelable {
     protected constructor(`in`: Parcel) {
         id = `in`.readInt()
         fkUserId = `in`.readInt()
+        slug = `in`.readString()
         title = `in`.readString()
         description = `in`.readString()
         introduction_heading = `in`.readString()

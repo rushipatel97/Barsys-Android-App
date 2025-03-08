@@ -116,6 +116,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     }
 
     private fun init() {
+        registerScreenName(javaClass.simpleName)
+
         tvCocktails = findViewById(R.id.tvCocktails)
         tvIngredients = findViewById(R.id.tvIngredients)
         tvTitle = findViewById(R.id.titleTv)
@@ -213,13 +215,17 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     //description for user playlist dao is not available in database.
                 }
                 val name = tvTitle.text.toString()
+
+                var slug = name.lowercase().replace(" ", "-")
+                slug = slug.replace(":", "")
+
                 createDyanmicLinkForAll(
                     playListId,
                     "mixlist",
                     name,
                     description = if (isFromMyMixList!! || description.isNullOrEmpty()) "" else description!!,
                     playListImg!!,
-                    this
+                    this, slug
                 )
             }
 
