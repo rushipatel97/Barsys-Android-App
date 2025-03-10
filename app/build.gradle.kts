@@ -44,7 +44,7 @@ android {
         viewBinding = true
     }
     composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.15"
+        kotlinCompilerExtensionVersion = "1.5.1"
     }
     packaging {
         resources {
@@ -125,7 +125,7 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-auth-api-phone:18.1.0")
 
-    val airshipVersion = "19.1.0"
+    val airshipVersion = "17.8.0"
     // ADM & FCM push providers
     implementation("com.urbanairship.android:urbanairship-fcm:$airshipVersion")
     implementation("com.urbanairship.android:urbanairship-adm:$airshipVersion")
@@ -137,7 +137,7 @@ dependencies {
     implementation("com.urbanairship.android:urbanairship-message-center:$airshipVersion")
 
     //BlurView
-    implementation ("com.github.Dimezis:BlurView:version-2.0.6")
+    implementation ("com.github.Dimezis:BlurView:version-2.0.5")
 
     // Flutter Module
     debugImplementation("com.barsys.flutter_module:flutter_debug:1.0")
