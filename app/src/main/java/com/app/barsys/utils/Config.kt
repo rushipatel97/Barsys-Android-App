@@ -989,8 +989,8 @@ class Config {
             /*return date!!.time + (24 * 60 * 60 * 1000)*/ //24 hours
             /*return date!!.time + (60000)*/ //1 minute
             /*return date!!.time + (120000)*/ //2 minutes
-            /*return date!!.time + (300000)*/ //3 minutes
-            return date!!.time + (600000) //10 minutes
+            return date!!.time + (300000) //5 minutes
+            /*return date!!.time + (600000)*/ //10 minutes
             /*return date!!.time + (900000)*/ //15 minutes
             /*return date!!.time + (1800000)*/ //30 minutes
         }

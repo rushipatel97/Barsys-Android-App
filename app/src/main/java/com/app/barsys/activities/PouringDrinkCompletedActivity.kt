@@ -10,7 +10,9 @@ import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StatEventIngredients
@@ -44,7 +46,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
 
             if (recipeModel != null) {
-                recipeModel!!.curatedIngredientsGarnishModels =
+                recipeModel?.curatedIngredientsGarnishModels =
                     (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                         ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
             } else {
@@ -150,7 +152,37 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
             }
+
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    var isLiqueurQuantityLow = false
+                    var isMixerQuantityLow = false
+                    val stationList = AppDatabase.getDatabase(this)?.stationDao()?.all
+                    if (!stationList.isNullOrEmpty() && (recipeModel?.curatedIngredientsBaseModels!!.isNotEmpty() ||
+                                recipeModel?.curatedMixersBaseModels!!.isNotEmpty())
+                    ) {
+                        for (item in stationList) {
+                            for (lq in recipeModel?.curatedIngredientsBaseModels!!) {
+                                if (item.quentity < lq.baseQuantValue && item.ingredient == lq.fkIngredientBase) {
+                                    isLiqueurQuantityLow = true
+                                    break
+                                }
+                            }
+                            for (lq in recipeModel?.curatedMixersBaseModels!!) {
+                                if (item.quentity < lq.mixerQuantValue && item.ingredient == lq.fkIngredientMixer) {
+                                    isMixerQuantityLow = true
+                                    break
+                                }
+                            }
+                        }
+                        if (isMixerQuantityLow || isLiqueurQuantityLow) {
+                            showToast(getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                            return@setOnClickListener
+                        }
+                    }
+                }
+
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel!!.id)
                 intent.putExtra("isFromMakeAgain", true)

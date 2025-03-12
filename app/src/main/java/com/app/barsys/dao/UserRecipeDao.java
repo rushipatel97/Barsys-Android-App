@@ -3,6 +3,7 @@ package com.app.barsys.dao;
 import androidx.room.Dao;
 import androidx.room.Delete;
 import androidx.room.Insert;
+import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
@@ -26,10 +27,10 @@ public interface UserRecipeDao {
     @Query("SELECT * FROM user_receipe where id IN (:ids)")
     List<UserRecipeModel> getAllById(List<Integer> ids);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserRecipeModel userRecipeModel);
 
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(ArrayList<UserRecipeModel> userRecipeModel);
 
     @Query("DELETE FROM user_receipe")

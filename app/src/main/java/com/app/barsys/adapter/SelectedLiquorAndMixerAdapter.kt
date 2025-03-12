@@ -87,13 +87,13 @@ class SelectedLiquorAndMixerAdapter(
                 }
 
                 if (isMlSelect) {
-                    if (selectedQty<=6.0){
+                    if (selectedQty <= 6.0){
                         selectedQty = 6.0
                     }
                     holder.qtyTv.text = selectedQty.toInt().toString()
                     holder.qtyTextTv.text = "ml"
                 } else {
-                    if (selectedQty<=0.20){
+                    if (selectedQty <= 0.20){
                         selectedQty = 0.20
                     }
                     holder.qtyTv.text = "%.2f".format(selectedQty)
@@ -110,7 +110,7 @@ class SelectedLiquorAndMixerAdapter(
                 if (isMlSelect && selectedQty < 750) {
                     selectedQty += 5.0
                 } else if (!isMlSelect && selectedQty < 25.36) {
-                    selectedQty += 0.25
+                    selectedQty += 0.20
                 }
 
                 if (isMlSelect && selectedQty > 750) {
@@ -122,7 +122,7 @@ class SelectedLiquorAndMixerAdapter(
                 if (isMlSelect && selectedQty < 1500) {
                     selectedQty += 5.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
-                    selectedQty += 0.25
+                    selectedQty += 0.20
                 }
 
                 if (isMlSelect && selectedQty > 1500) {

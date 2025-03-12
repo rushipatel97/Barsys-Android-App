@@ -8,8 +8,8 @@ import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
 import android.os.CountDownTimer
+import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.View
@@ -40,12 +40,12 @@ import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsDetailsModel
 import com.app.barsys.models.BarsModel
-import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
+import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
-import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
@@ -68,10 +68,6 @@ import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class BarsActivity : BaseActivity(), ProgressListener,
     ConnectionListener, ResponseInterface, CocktailBarsAdapter.CraftCallBack {
@@ -91,8 +87,8 @@ class BarsActivity : BaseActivity(), ProgressListener,
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
@@ -117,6 +113,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
         playerView = findViewById(R.id.playerView)
+        recipeModel = RecipeModel()
 
         backImg.setOnClickListener { finish() }
 
@@ -791,7 +788,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            /*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -801,7 +798,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -816,7 +813,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            /*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -826,7 +823,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -965,7 +962,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         }.start()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -999,7 +996,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
             BarsysApplication.isSearchDialogCancel = false
         }
 
-    }
+    }*/
 
     private fun setLogic(
         callback: MixDetailsActivity.LogicCallback,

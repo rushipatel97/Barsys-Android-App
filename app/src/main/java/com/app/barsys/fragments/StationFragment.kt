@@ -188,8 +188,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
 
             val currentTimeMillis = Config.getCurrentTimeMillis()
-            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)!!
-                && getPrefLong(Constants.setOneDayAfterDate)!! < currentTimeMillis
+            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
+                && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
             ) {
                 OverPouringWarningFor360StationsDialog(requireContext(), 1, this)
             } else {
@@ -203,8 +203,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
 
             val currentTimeMillis = Config.getCurrentTimeMillis()
-            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)!!
-                && getPrefLong(Constants.setOneDayAfterDate)!! < currentTimeMillis
+            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
+                && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
             ) {
                 OverPouringWarningFor360StationsDialog(requireContext(), 2, this)
             } else {
@@ -218,8 +218,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
 
             val currentTimeMillis = Config.getCurrentTimeMillis()
-            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)!!
-                && getPrefLong(Constants.setOneDayAfterDate)!! < currentTimeMillis
+            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
+                && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
             ) {
                 OverPouringWarningFor360StationsDialog(requireContext(), 3, this)
             } else {
@@ -233,8 +233,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
 
             val currentTimeMillis = Config.getCurrentTimeMillis()
-            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)!!
-                && getPrefLong(Constants.setOneDayAfterDate)!! < currentTimeMillis
+            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
+                && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
             ) {
                 OverPouringWarningFor360StationsDialog(requireContext(), 4, this)
             } else {
@@ -248,8 +248,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
 
             val currentTimeMillis = Config.getCurrentTimeMillis()
-            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)!!
-                && getPrefLong(Constants.setOneDayAfterDate)!! < currentTimeMillis
+            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
+                && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
             ) {
                 OverPouringWarningFor360StationsDialog(requireContext(), 5, this)
             } else {
@@ -263,8 +263,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
 
             val currentTimeMillis = Config.getCurrentTimeMillis()
-            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)!! &&
-                getPrefLong(Constants.setOneDayAfterDate)!! < currentTimeMillis
+            if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime) &&
+                getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
             ) {
                 OverPouringWarningFor360StationsDialog(requireContext(), 6, this)
             } else {
@@ -408,7 +408,7 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
 
         if (stationModel1 != null) {
             var itemName = ""
-            var liquorAndMixerItemModel: LiquorAndMixerItemModel
+            val liquorAndMixerItemModel: LiquorAndMixerItemModel
             if (stationModel1.type.equals("1")) {
 //                itemName = AppDatabase.getDatabase(requireContext())!!.mixersDao()!!
 //                    .getName(stationModel1.ingredient)
@@ -446,11 +446,20 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             intent.putExtra("item", liquorAndMixerItemModel)
             intent.putExtra("isFromStation", true)
             intent.putExtra("isSelectedPosition", isSelectedPosition)
-            (activity as StationActivity).startActivityForResult(intent, 111)
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).startActivityForResult(intent, 111)
+            } else {
+                (activity as StationActivity).startActivityForResult(intent, 111)
+            }
+
         } else {
             val intent = Intent(requireActivity(), AddStationIngredientsActivity::class.java)
             intent.putExtra("isSelectedPosition", isSelectedPosition)
-            (activity as StationActivity).startActivityForResult(intent, 111)
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).startActivityForResult(intent, 111)
+            } else {
+                (activity as StationActivity).startActivityForResult(intent, 111)
+            }
         }
     }
 
@@ -605,32 +614,62 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             when (isSelectedPosition) {
                 1 -> {
                     qtyOneStationProgress.progress = (itemModel.quentity.toInt() / 7)
-                    setQtyNameOfStation(itemModel, qtyOneStation, nameOneStation, qtyOneStationProgress)
+                    setQtyNameOfStation(
+                        itemModel,
+                        qtyOneStation,
+                        nameOneStation,
+                        qtyOneStationProgress
+                    )
                 }
 
                 2 -> {
                     qtyTwoStationProgress.progress = (itemModel.quentity.toInt() / 7)
-                    setQtyNameOfStation(itemModel, qtyTwoStation, nameTwoStation, qtyTwoStationProgress)
+                    setQtyNameOfStation(
+                        itemModel,
+                        qtyTwoStation,
+                        nameTwoStation,
+                        qtyTwoStationProgress
+                    )
                 }
 
                 3 -> {
                     qtyThreeStationProgress.progress = (itemModel.quentity.toInt() / 7)
-                    setQtyNameOfStation(itemModel, qtyThreeStation, nameThreeStation, qtyThreeStationProgress)
+                    setQtyNameOfStation(
+                        itemModel,
+                        qtyThreeStation,
+                        nameThreeStation,
+                        qtyThreeStationProgress
+                    )
                 }
 
                 4 -> {
                     qtyFourStationProgress.progress = (itemModel.quentity.toInt() / 7)
-                    setQtyNameOfStation(itemModel, qtyFourStation, nameFourStation, qtyFourStationProgress)
+                    setQtyNameOfStation(
+                        itemModel,
+                        qtyFourStation,
+                        nameFourStation,
+                        qtyFourStationProgress
+                    )
                 }
 
                 5 -> {
                     qtyFiveStationProgress.progress = (itemModel.quentity.toInt() / 7)
-                    setQtyNameOfStation(itemModel, qtyFiveStation, nameFiveStation, qtyFiveStationProgress)
+                    setQtyNameOfStation(
+                        itemModel,
+                        qtyFiveStation,
+                        nameFiveStation,
+                        qtyFiveStationProgress
+                    )
                 }
 
                 6 -> {
                     qtySixStationProgress.progress = (itemModel.quentity.toInt() / 7)
-                    setQtyNameOfStation(itemModel, qtySixStation, nameSixStation, qtySixStationProgress)
+                    setQtyNameOfStation(
+                        itemModel,
+                        qtySixStation,
+                        nameSixStation,
+                        qtySixStationProgress
+                    )
                 }
             }
         }
@@ -760,19 +799,6 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
     }
 
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /*

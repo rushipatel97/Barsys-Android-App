@@ -303,7 +303,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     val mlqty = round(quantity.toDouble()).toInt()
                     qtyTv.text = "$mlqty ML"
                 }else{
-                 //  val ozqty = Constants.ozConverter(quantity.toDouble())
+                    //  val ozqty = Constants.ozConverter(quantity.toDouble())
                     val ozqty = Constants.getOZToML(quantity)
                     qtyTv.text = "$ozqty OZ"
                 }
@@ -803,11 +803,13 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
                 val stationModel =
                     AppDatabase.getDatabase(this)?.stationDao()!!.getAll(stationName.toString())
-                if (stationModel.quentity >= quantity.toInt()) {
-                    stationModel.quentity = stationModel.quentity - quantity.toInt()
+                if (stationModel.quentity >= quantity) {
+                    stationModel.quentity = stationModel.quentity - quantity
                     if (stationModel.quentity <= 0) {
                         stationModel.quentity = 0.0
                     }
+                } else {
+                    stationModel.quentity = 0.0
                 }
 
                 AppDatabase.getDatabase(this)?.stationDao()!!.update(
@@ -822,7 +824,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         Constants.PutStations
                     )
                 }*/
-                updateStations(
+                (activity as BaseActivity).updateStations(
                     this,
                     stationModel,
                     Constants.PutStations

@@ -49,16 +49,13 @@ import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.DeleteCount,
     ProgressListener, ConnectionListener, FavoritesAdapter.CraftCallback {
@@ -73,12 +70,10 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
-    private var recipeId: Int = 0
-    private var isCustom: Boolean = false
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
 
@@ -105,9 +100,13 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
 
                 val intent = Intent()
                 intent.putExtra("tab", 2)
-                intent.putExtra("recipeId", recipeId)
+                intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("fromRecipeDetails", true)
-                intent.putExtra("isCustom", isCustom)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    intent.putExtra("isFromParentChildCheck", true)
+                    intent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                }
+                intent.putExtra("isCustom", recipeModel.isCustom != 0)
                 setResult(RESULT_OK, intent)
                 finish()
             }
@@ -152,6 +151,14 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 recipeModels.add(recipeModel)
             }
 
+            val deleted_recipe = userRecipeModels.find { it.id == 176767 && it.fkUserId == 72641 }
+
+            userRecipeModels.remove(deleted_recipe)
+            if (userRecipeModels.isEmpty()) {
+                noDataFoundTv.visibility = View.VISIBLE
+                myFavoritesRv.visibility = View.GONE
+            }
+
             val readyAdapter =
                 FavoritesAdapter(
                     Config.getRecipes(this, recipeModels) as ArrayList<RecipeModel>,
@@ -185,6 +192,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)
         mainBGLayout = findViewById(R.id.mainBGLayout)
+        recipeModel = RecipeModel()
 
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
@@ -209,7 +217,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 if (isTabSelected == 2) {
                     val fromRecipeDetails: Boolean =
                         data.getBooleanExtra("fromRecipeDetails", false)
-                    Log.d("TAG", "onActivityResult: istabselected ----- ---- $isTabSelected, $fromRecipeDetails")
                     if (fromRecipeDetails == true) {
                         val recipeId: Int = data.getIntExtra("recipeId", 0)
                         val isCustom: Boolean =
@@ -289,6 +296,16 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     }
 
     override fun onCraftCall(recipeId: Int) {
+
+        if (!Commons.isSuccessLogin(this)) {
+            Commons.showLoginAskingDialog(this)
+            return
+        } else {
+            if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                return
+            }
+        }
+
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
 
@@ -306,22 +323,16 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                     mixerallIds = java.util.ArrayList()
                     parentChildMap.clear()
 
-                    val curatedRecipe =
-                        AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
-                    var userCuratedRecipe: UserRecipeModel? = null
-                    if (curatedRecipe == null) {
-                        userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
-                    }
+                    val curatedRecipe = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
                     if (curatedRecipe != null) {
                         recipeModel = curatedRecipe
                         recipeModel.curatedIngredientsGarnishModels =
                             (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
                                 ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
-
                         recipeModel = Config.getRecipe(this, recipeModel)
-                        this.recipeId = recipeModel.id
-                        this.isCustom = recipeModel.isCustom != 0
-                    } else if (userCuratedRecipe != null) {
+                        recipeModel.isCustom = 0
+                    } else {
+                        val userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
                         val customRecipeModel = RecipeModel()
                         customRecipeModel.id = userCuratedRecipe.id
                         customRecipeModel.name = userCuratedRecipe.name
@@ -330,6 +341,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                         customRecipeModel.fkIngredientGlass = userCuratedRecipe.fkIngrediendGlass
                         customRecipeModel.mixTechnique = userCuratedRecipe.mixTechnique
                         customRecipeModel.likedByYou = userCuratedRecipe.likedByYou
+                        customRecipeModel.isCustom = 1
+
                         val userCuratedBase = AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(userCuratedRecipe.id)!!
                         for (userBase in userCuratedBase) {
                             val curatedIngredientBaseModel = CuratedIngredientsBaseModel()
@@ -363,8 +376,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                             customRecipeModel.curatedIngredientsGarnishModels.add(curatedIngredientGarnishModel)
                         }
                         recipeModel = customRecipeModel
-                        this.recipeId = recipeModel.id
-                        this.isCustom = recipeModel.isCustom != 0
                     }
 
                     if (stationModelList.isNotEmpty()) {
@@ -382,7 +393,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                      liquor
                                  )
                                  if (!isItemAvailable) {
-                                     break
                                      break
                                  }
                              }*/
@@ -540,12 +550,10 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                     }
                 }
             } else {
+                recipeModel.id = recipeId
                 val intent = Intent(this, PouringActivity::class.java)
-                //  intent.putExtra("recipeId", recipeModel.id)
-                intent.putExtra("recipeId", recipeId)
+                intent.putExtra("recipeId", recipeModel.id)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
-                this@MyFavoritesActivity.recipeId = recipeId
-                this@MyFavoritesActivity.isCustom = false
             }
         } else {
             //showToast(resources.getString(R.string.str_device_not_connected))
@@ -806,7 +814,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         }.start()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -826,9 +834,9 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 else -> result.notImplemented()
             }
         }
-    }
+    }*/
 
-    private fun completion() {
+    /*private fun completion() {
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER || BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             activity = this
 
@@ -840,7 +848,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
             BarsysApplication.isSearchDialogCancel = false
         }
 
-    }
+    }*/
 
     private fun setLogic(
         callback: MixDetailsActivity.LogicCallback,
@@ -1014,7 +1022,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
             val iterator = mixerallIds.iterator()
             while (iterator.hasNext()) {
                 val id = iterator.next()
-                var ingredient = AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
+                val ingredient = AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
 
                 //   outer@ while (true) {
                 if (ingredient != null) {

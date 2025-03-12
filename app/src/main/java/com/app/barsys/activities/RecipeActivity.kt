@@ -64,8 +64,8 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
-import com.app.barsys.utils.Commons
 import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
@@ -88,10 +88,6 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, ResponseInterface {
     private lateinit var backImg: ImageView
@@ -117,8 +113,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     var parentChildMap = HashMap<Int, Int>()
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var zipCodeText: String? = null
     private lateinit var zipDialog: Dialog
     private lateinit var btnBuyWithInstacart: TextView
@@ -1250,8 +1246,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            var isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
-
+            /*var isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -1261,7 +1256,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -1276,8 +1271,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
-
+            /*var is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -1287,7 +1281,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -1306,7 +1300,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         dialog.show()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -1340,7 +1334,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             BarsysApplication.isSearchDialogCancel = false
         }
 
-    }
+    }*/
 
     override fun onResume() {
         super.onResume()

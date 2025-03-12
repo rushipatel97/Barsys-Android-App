@@ -62,18 +62,12 @@ class SelectedBottomLiquorAndMixerAdapter(
             var selectedQty: Double = qtyList[0].toDouble()
             if (selectedQty > 0) {
                 if (isMlSelect) {
-                    if (selectedQty >= 6) {
-                        selectedQty -= 6.0
+                    if (selectedQty >= 5) {
+                        selectedQty -= 5.0
                     } else {
                         selectedQty = 0.0
                     }
                 } else {
-                    /*if (selectedQty >= 0.5) {
-                        selectedQty -= 0.5
-                    } else {
-                        selectedQty = 0.0
-                    }*/
-
                     if (selectedQty >= 0.20) {
                         selectedQty -= 0.20
                     } else {
@@ -108,7 +102,11 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
                 BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 if (isMlSelect && selectedQty < 750) {
-                    selectedQty += 6.0
+                    selectedQty += if (selectedQty == 0.0) {
+                        6.0
+                    } else {
+                        5.0
+                    }
                 } else if (!isMlSelect && selectedQty < 25.36) {
                     selectedQty += 0.20
                 }
@@ -120,7 +118,7 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
             } else {
                 if (isMlSelect && selectedQty < 1500) {
-                    selectedQty += 6.0
+                    selectedQty += 5.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
                     selectedQty += 0.20
                 }
@@ -132,7 +130,7 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
             }
             var postFix = "ml"
-            var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+            val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
             if (!isMlSelect) {
                 postFix = "oz"
             }
@@ -144,6 +142,7 @@ class SelectedBottomLiquorAndMixerAdapter(
             }
             updateQuantity.setQuantity(position, selectedQty)
         }
+
         if (position == itemList.size - 1) {
             holder.view1.visibility = View.INVISIBLE
         } else {

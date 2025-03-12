@@ -1,6 +1,5 @@
 package com.app.barsys.adapter
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -13,9 +12,12 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
@@ -30,7 +32,7 @@ class FavoritesAdapter(
     RecyclerView.Adapter<FavoritesAdapter.FavoritesViewHolder>() {
 
 
-    interface  CraftCallback {
+    interface CraftCallback {
         fun onCraftCall(recipeId: Int)
     }
 
@@ -41,9 +43,11 @@ class FavoritesAdapter(
         val ingredientsTv: TextView = itemView.findViewById(R.id.ingredientsTv)
         val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
     }
+
     interface DeleteCount {
         fun onDeleteCount(position: Int)
     }
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FavoritesViewHolder {
 
         val view = LayoutInflater.from(parent.context)
@@ -75,7 +79,7 @@ class FavoritesAdapter(
                 returnIntent.putExtra("isLike", false)
                 returnIntent.putExtra("id", crowdFavorite.id)
 
-                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
+                (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK, returnIntent)
                 crowdFavoriteList.removeAt(position)
             } else {
                 crowdFavorite.likedByYou = 1
@@ -92,7 +96,7 @@ class FavoritesAdapter(
                 Constants.PostUserFavoritesApiCall
             )
             deleteCount.onDeleteCount(position)
-            Log.e("TAG", "onBindViewHolder: likedByYou ="+crowdFavorite.likedByYou )
+            Log.e("TAG", "onBindViewHolder: likedByYou =" + crowdFavorite.likedByYou)
             Config.setLikeDislike(crowdFavorite.likedByYou, holder.likeIv)
             notifyDataSetChanged()
         }
@@ -110,6 +114,36 @@ class FavoritesAdapter(
         }
 
         holder.tryNowTv.setOnClickListener {
+            if (BluetoothService.mBindedService != null && BluetoothService.mBindedService?.btConnect!! &&
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                var isLiqueurQuantityLow = false
+                var isMixerQuantityLow = false
+                val stationList = AppDatabase.getDatabase(mContext)?.stationDao()?.all
+                if (!stationList.isNullOrEmpty() && (crowdFavorite.curatedIngredientsBaseModels.isNotEmpty() || crowdFavorite.curatedMixersBaseModels.isNotEmpty())) {
+                    for (item in stationList) {
+                        for (lq in crowdFavorite.curatedIngredientsBaseModels) {
+                            val parentIngredientId = AppDatabase.getDatabase(mContext)?.ingredientsDao()?.getParentIngredientId(lq.fkIngredientBase)
+                            if (item.quentity < lq.baseQuantValue  && item.ingredient == parentIngredientId) {
+                                isLiqueurQuantityLow = true
+                                break
+                            }
+                        }
+                    }
+                    for (item in stationList) {
+                        for (lq in crowdFavorite.curatedMixersBaseModels) {
+                            val parentIngredientId = AppDatabase.getDatabase(mContext)?.mixersDao()?.getParentIngredientId(lq.fkIngredientMixer)
+                            if (item.quentity < lq.mixerQuantValue  && item.ingredient == parentIngredientId) {
+                                isMixerQuantityLow = true
+                                break
+                            }
+                        }
+                    }
+                    if (isMixerQuantityLow || isLiqueurQuantityLow) {
+                        (mContext as BaseActivity).showToast(mContext.resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                        return@setOnClickListener
+                    }
+                }
+            }
             onCraftCall.onCraftCall(crowdFavorite.id)
         }
     }

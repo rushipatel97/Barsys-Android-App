@@ -48,7 +48,6 @@ class StationActivity : BaseActivity(), ResponseInterface {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        Log.e("TAG", "onActivityResult: 12, request code === $requestCode, result code === $resultCode")
         if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             var tabPosition: Int = 0
             var isFromChangeItem: Boolean = false
@@ -57,7 +56,6 @@ class StationActivity : BaseActivity(), ResponseInterface {
             }
             if (data.hasExtra("isFromChangeItem")) {
                 isFromChangeItem = data.getBooleanExtra("isFromChangeItem", false)
-                Log.d("TAG", "onActivityResult: isfromchangeposition $isFromChangeItem")
             }
             if (tabPosition != 0) {
                 if (activity is HomeActivity) {
@@ -79,7 +77,6 @@ class StationActivity : BaseActivity(), ResponseInterface {
                 }, 100)
             } else {
                 val removeStation = data.getBooleanExtra("removeStation", false)
-                Log.d("TAG", "onActivityResult: insider remove station ++++ $removeStation")
                 if (removeStation == false) {
                     val item: LiquorAndMixerItemModel =
                         data.getSerializableExtra("item") as LiquorAndMixerItemModel
@@ -146,15 +143,45 @@ class StationActivity : BaseActivity(), ResponseInterface {
                     stationFragment.cleanStation(isSelectedPositionTemp!!)
                 }
             }
-        }
+        } else if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                val intent = Intent()
+                intent.putExtra("tab", isTabSelected)
 
+                if (isTabSelected == 2) {
+                    val fromRecipeDetails: Boolean =
+                        data.getBooleanExtra("fromRecipeDetails", false)
+                    if (fromRecipeDetails == true) {
+                        val recipeId: Int = data.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean =
+                            data.getBooleanExtra("isCustom", false)
+                        intent.putExtra("recipeId", recipeId)
+                        intent.putExtra("fromRecipeDetails", true)
+                        intent.putExtra("isCustom", isCustom)
+
+                        val isFromParentChildCheck: Boolean =
+                            data.getBooleanExtra("isFromParentChildCheck", false)
+                        if (isFromParentChildCheck == true) {
+                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
+                            intent.putExtra("parentChildMapJson", parentChildMapJson)
+                            intent.putExtra("isFromParentChildCheck", true)
+                        }
+                    }
+                }
+
+                setResult(RESULT_OK, intent)
+                finish()
+                return
+            }
+        }
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             /*AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)*/
-            showToast(resources.getString(R.string.str_station_add_successfully))
+            /*showToast(resources.getString(R.string.str_station_add_successfully))*/
             callGetStationsApi()
             /*(activity as HomeActivity).upDateCreateScreenForStation()*/
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
@@ -163,7 +190,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
             )*/
-            showToast(resources.getString(R.string.str_station_update_successfully))
+            /*showToast(resources.getString(R.string.str_station_update_successfully))*/
             callGetStationsApi()
             /*if (stationFragment != null) {
                 stationFragment.onResume()
@@ -190,7 +217,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
                 callStationsOnResponse()
             }, 1000)
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-            showToast(resources.getString(R.string.str_station_delete_successfully))
+            /*showToast(resources.getString(R.string.str_station_delete_successfully))*/
             /*(activity as HomeActivity).upDateCreateScreenForStation()*/
             callGetStationsApi()
         }
@@ -212,7 +239,7 @@ class StationActivity : BaseActivity(), ResponseInterface {
         if (stationFragment.isResumed) stationFragment.onResume()
         if (activity is HomeActivity) {
             (activity as HomeActivity).upDateStationScreen()
-            (activity as HomeActivity).upDateCreateScreenForStation()
+            (activity as HomeActivity).upDateCreateScreenForStationFromStation()
         }
     }
 
@@ -236,7 +263,6 @@ class StationActivity : BaseActivity(), ResponseInterface {
         for (i in 0..<stationModellist!!.size) {
             val stationModel = StationModel()
             if (stationModellist[i].quentity > 750) {
-                Log.e("TAG", "success: getresponse2")
                 stationModel.quentity = 750.0
                 stationModel.id = stationModellist.get(i).id
                 stationModel.fkUserId = stationModellist.get(i).fkUserId

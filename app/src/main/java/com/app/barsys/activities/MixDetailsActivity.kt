@@ -66,10 +66,6 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListener,
     ConnectionListener, ResponseInterface, MixListDetailsAdapter.CraftCallBack {
@@ -97,8 +93,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
@@ -129,6 +125,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
         servingsSlider = findViewById(R.id.servingsSlider)
         tvServingsIndicator = findViewById(R.id.tvServingsIndicator)
+        recipeModel = RecipeModel()
         getIntentInfo()
         setClickListeners()
         setViewPagerButtons()
@@ -1033,7 +1030,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            /*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -1043,7 +1040,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -1058,7 +1055,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            /*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -1068,7 +1065,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -1207,7 +1204,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         }.start()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -1241,7 +1238,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             BarsysApplication.isSearchDialogCancel = false
         }
 
-    }
+    }*/
 
     private fun setLogic(
         callback: LogicCallback,

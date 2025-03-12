@@ -20,6 +20,7 @@ import com.app.barsys.utils.Config.Companion.setCircularProgressBarProgressColou
 import com.app.barsys.utils.Constants
 import com.example.circularprogressbar.CircularProgressBar
 import com.google.gson.JsonElement
+import kotlin.math.round
 
 
 class StationSelectionActivity : BaseActivity(), ResponseInterface {
@@ -639,32 +640,32 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
 
         when (position) {
             1 -> {
-                oneStationProgress.progress = qty.toInt() / 7
+                oneStationProgress.progress = round(qty / 7.5).toInt()
                 selectedStationData(stationModel, oneStationProgress, nameOneStationIngredient)
             }
 
             2 -> {
-                twoStationProgress.progress = qty.toInt() / 7
+                twoStationProgress.progress = round(qty / 7.5).toInt()
                 selectedStationData(stationModel, twoStationProgress, nameTwoStationIngredient)
             }
 
             3 -> {
-                threeStationProgress.progress = qty.toInt() / 7
+                threeStationProgress.progress = round(qty / 7.5).toInt()
                 selectedStationData(stationModel, threeStationProgress, nameThreeStationIngredient)
             }
 
             4 -> {
-                fourStationProgress.progress = qty.toInt() / 7
+                fourStationProgress.progress = round(qty / 7.5).toInt()
                 selectedStationData(stationModel, fourStationProgress, nameFourStationIngredient)
             }
 
             5 -> {
-                fiveStationProgress.progress = qty.toInt() / 7
+                fiveStationProgress.progress = round(qty / 7.5).toInt()
                 selectedStationData(stationModel, fiveStationProgress, nameFiveStationIngredient)
             }
 
             6 -> {
-                sixStationProgress.progress = qty.toInt() / 7
+                sixStationProgress.progress = round(qty / 7.5).toInt()
                 selectedStationData(stationModel, sixStationProgress, nameSixStationIngredient)
             }
         }

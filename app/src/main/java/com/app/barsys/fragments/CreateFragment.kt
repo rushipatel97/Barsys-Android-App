@@ -535,6 +535,11 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
 
     fun setStationData(recipeModel: RecipeModel? = null) {
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (recipeModel == null) {
+                isFromRecipeDetails = false
+                isCustom = false
+                recipeId = 0
+            }
             stationCreateLayout.visibility = View.VISIBLE
             myBarCreateLayout.visibility = View.GONE
             mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
@@ -707,6 +712,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 stationCreateRv.layoutManager =
                     LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
                 stationCreateRv.adapter = readyAdapter
+
             } else {
                 placeHolderTextView.visibility = View.VISIBLE
                 stationCreateRv.visibility = View.GONE
@@ -866,7 +872,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                         }
                         requireActivity().startActivityForResult(intent, 111)
                     } else {
-                        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                        val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                         if (isMlSelect) {
                             Commons.showMessage(
                                 context,
@@ -907,7 +913,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         isFromRecipeDetails = true
         this.recipeId = recipeId
         this.isCustom = isCustom
-        Log.d("TAG", "addRecipeData: checkFromRecipeDetails: MyFavouritesActivity, $recipeId, $isCustom")
         if (isCustom) {
             var recipeModel = RecipeModel()
 

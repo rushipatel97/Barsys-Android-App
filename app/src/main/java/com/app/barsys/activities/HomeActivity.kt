@@ -44,7 +44,6 @@ import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.deepLinkStr
 import com.app.barsys.application.BarsysApplication.Companion.isFromDeepLinks
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
@@ -76,6 +75,7 @@ import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisib
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.SearchFragment
+import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
@@ -85,6 +85,7 @@ import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
+import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PlayListCategoryModel
 import com.app.barsys.models.PreferenceQuestionsModel
@@ -101,7 +102,6 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -155,7 +155,6 @@ import com.app.barsys.utils.Constants.ingredientsMixer
 import com.app.barsys.utils.Constants.mixlistVersion
 import com.app.barsys.utils.Constants.mixologist
 import com.app.barsys.utils.Constants.mixologistVersion
-import com.app.barsys.utils.Constants.openFlutterCode
 import com.app.barsys.utils.Constants.parentIngredient
 import com.app.barsys.utils.Constants.parentIngredientVersion
 import com.app.barsys.utils.Constants.playlist
@@ -165,9 +164,9 @@ import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
+import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
-import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -176,11 +175,6 @@ import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.android.FlutterActivity
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -252,8 +246,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
     )
     private var scheduledExecutor: ScheduledExecutorService? = null
-    private lateinit var channel: MethodChannel
-    private lateinit var flutterEngine: FlutterEngine
+    /*private lateinit var channel: MethodChannel
+    private lateinit var flutterEngine: FlutterEngine*/
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
@@ -527,6 +521,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         subTitleTv = findViewById(R.id.subTitleTv)
         progressTextTv = findViewById(R.id.progressTextTv)
         mainLayout = findViewById(R.id.mainLayout)
+        recipeModel = RecipeModel()
 
         mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.load_screen_bg))
 
@@ -1110,9 +1105,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            val isCoasterOnBoardOpen1 = getPrefBoolean(Constants.isCoasterOnBoardOpen)
-
-            /*if (!isCoasterOnBoardOpen1) {
+            /*val isCoasterOnBoardOpen1 = getPrefBoolean(Constants.isCoasterOnBoardOpen)
+             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
                 callBackFromFlutterCode()
@@ -1136,9 +1130,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            val is360OnBoardOpen1 = getPrefBoolean(Constants.is360OnBoardOpen)
-
-            /*if (!is360OnBoardOpen1) {
+            /*val is360OnBoardOpen1 = getPrefBoolean(Constants.is360OnBoardOpen)
+            if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
                 callBackFromFlutterCode()
@@ -1164,7 +1157,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.show()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -1184,7 +1177,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 else -> result.notImplemented()
             }
         }
-    }
+    }*/
 
     private fun startTimer() {
         scheduledExecutor = Executors.newSingleThreadScheduledExecutor()
@@ -2088,7 +2081,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }*/ else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
-            showToast(resources.getString(R.string.str_station_add_successfully))
+            /*showToast(resources.getString(R.string.str_station_add_successfully))*/
             callGetStationsApi()
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
@@ -2098,7 +2091,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 stationModel.quentity, stationModel.type!!
             )
             if (!overQtyStationUpdated) {
-                showToast(resources.getString(R.string.str_station_update_successfully))
+                /*showToast(resources.getString(R.string.str_station_update_successfully))*/
             }
             callGetStationsApi()
 
@@ -2108,8 +2101,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }, 2000)
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
-            Log.e("TAG", "success: Get data on Home Station screen 4")
-
             if (stationModel.isNotEmpty()) {
                 if (validatestatedata(stationModel, this)) {
                     val convertedList = stationModel.map { station ->
@@ -2127,7 +2118,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             upDateStationScreen()
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-            showToast(resources.getString(R.string.str_station_delete_successfully))
+            /*showToast(resources.getString(R.string.str_station_delete_successfully))*/
             callGetStationsApi()
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.FirstVersionApiCall, ignoreCase = true)) {
@@ -2784,20 +2775,121 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                setTab(isTabSelected)
-                if (isTabSelected == 2) {
-                    checkFromRecipeDetails(data)
+            val stationFragment = if (::fragment2.isInitialized) fragment2.fragmentAdapter.getItem(1) as StationFragment else null
+            if (stationFragment == null) {
+                if (isTabSelected != null && isTabSelected != 0) {
+                    setTab(isTabSelected)
+                    if (isTabSelected == 2) {
+                        checkFromRecipeDetails(data)
+                    }
+                } else {
+                    val isNeedToRefreshMyBar: Boolean? =
+                        data?.getBooleanExtra("isNeedToRefreshMyBar", false)
+                    if (isNeedToRefreshMyBar == true) {
+                        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+                        if (currentFragment is CraftParentFragment) {
+                            currentFragment.updateMyBarScreen()
+                        }
+                    }
                 }
-
             } else {
-                val isNeedToRefreshMyBar: Boolean? =
-                    data?.getBooleanExtra("isNeedToRefreshMyBar", false)
-                if (isNeedToRefreshMyBar == true) {
-                    val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+                var tabPosition: Int = 0
+                var isFromChangeItem: Boolean = false
+                if (data?.hasExtra("tab")!!) {
+                    tabPosition = data.getIntExtra("tab", 0)
+                }
+                if (data.hasExtra("isFromChangeItem")) {
+                    isFromChangeItem = data.getBooleanExtra("isFromChangeItem", false)
+                }
+                if (tabPosition != 0) {
+                    if (activity is HomeActivity) {
+                        (activity as HomeActivity).setTab(tabPosition)
+                    }
+                } else if (isFromChangeItem) {
+                    val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
+                    val intent =
+                        Intent(this, AddStationIngredientsActivity::class.java)
+                    intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
+                    startActivityForResult(intent, 111)
 
-                    if (currentFragment is CraftParentFragment) {
-                        currentFragment.updateMyBarScreen()
+                    stationFragment.stationIngredientsList.clear()
+                    stationFragment.stationIngredientsList = AppDatabase.getDatabase(this)
+                        ?.stationDao()!!.all as ArrayList<StationModel>
+
+                    Handler(Looper.getMainLooper()).postDelayed(Runnable {
+                        stationFragment.isFromUpdateOrInsert = true
+                    }, 100)
+                } else {
+                    val removeStation = data.getBooleanExtra("removeStation", false)
+                    if (removeStation == false) {
+                        val item: LiquorAndMixerItemModel =
+                            data.getSerializableExtra("item") as LiquorAndMixerItemModel
+                        val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
+
+                        val stationModel = StationModel()
+                        stationModel.station_name = isSelectedPositionTemp.toString()
+
+                        val deviceName360 = getPrefString(Constants.deviceName360)
+                        if (!deviceName360.isNullOrEmpty()) {
+                            stationModel.device_name = deviceName360
+                        }
+
+                        val stationModel1 =
+                            AppDatabase.getDatabase(this)!!.stationDao()
+                                .getAll(stationModel.station_name!!)
+
+                        //stationModel.fkUserId = getPrefInt(userId)
+                        stationModel.ingredient = item.id
+                        stationModel.quentity = item.qty
+                        val getCategoryId =
+                            AppDatabase.getDatabase(this)!!.buParentIngredientDao()
+                                .getCategoryId(item.id)
+                        if (getCategoryId == 2) {
+                            stationModel.type = "1"
+                        } else {
+                            stationModel.type = "0"
+                        }
+
+                        val isLiquorExist =
+                            Constants.isStationInList(
+                                stationFragment.stationIngredientsList,
+                                stationModel
+                            )
+                        if (isLiquorExist) {
+                            Commons.showMessage(
+                                this,
+                                resources.getString(R.string.str_item_already_in_list)
+                            )
+                            return
+                        }
+
+                        stationFragment.stationIngredientsList.remove(stationModel)
+                        Log.e("TAG", "onActivityResult: here i am")
+
+                        /*setStationData(isSelectedPositionTemp!!, stationModel)*/
+
+                        if (stationModel1 != null) {
+                            stationModel.id = stationModel1.id
+                            (activity as BaseActivity).updateStations(
+                                this,
+                                stationModel,
+                                Constants.PutStations
+                            )
+                        } else {
+                            (activity as BaseActivity).addStations(
+                                this,
+                                stationModel,
+                                Constants.PostStations
+                            )
+                        }
+                    } else {
+                        val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
+                        Log.d(
+                            "TAG",
+                            "onActivityResult: isSelectedPositionTemp $isSelectedPositionTemp"
+                        )
+                        stationFragment.cleanStation(isSelectedPositionTemp)
                     }
                 }
             }
@@ -2817,26 +2909,24 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
 
     private fun checkFromRecipeDetails(data: Intent) {
-
-        val fromRecipeDetails: Boolean? =
+        val fromRecipeDetails: Boolean =
             data.getBooleanExtra("fromRecipeDetails", false)
-        val isFromSavedRecipe: Boolean? =
+        val isFromSavedRecipe: Boolean =
             data.getBooleanExtra("isFromSavedRecipe", false)
-        Log.d("TAG", "checkFromRecipeDetails: MyFavouritesActivity $fromRecipeDetails, $isFromSavedRecipe")
         if (fromRecipeDetails == true) {
-            val isFromParentChildCheck: Boolean? =
+            val isFromParentChildCheck: Boolean =
                 data.getBooleanExtra("isFromParentChildCheck", false)
             val fragment: CreateFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 1) as CreateFragment
             if (isFromParentChildCheck == true) {
                 val parentChildMapJson = data.getStringExtra("parentChildMapJson")
-                val recipeId: Int? = data.getIntExtra("recipeId", 0)
-                val isCustom: Boolean? = data.getBooleanExtra("isCustom", false)
+                val recipeId: Int = data.getIntExtra("recipeId", 0)
+                val isCustom: Boolean = data.getBooleanExtra("isCustom", false)
                 fragment.customizeRecipe360Data(parentChildMapJson, recipeId, isCustom)
             } else {
-                val recipeId: Int? = data.getIntExtra("recipeId", 0)
-                val isCustom: Boolean? =
+                val recipeId: Int = data.getIntExtra("recipeId", 0)
+                val isCustom: Boolean =
                     data.getBooleanExtra("isCustom", false)
                 fragment.addRecipeData(recipeId!!, isCustom!!)
             }
@@ -2853,6 +2943,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             .adapter!!
             .instantiateItem(viewPager, 1) as CreateFragment
         fragment.setStationData()
+    }
+
+    fun upDateCreateScreenForStationFromStation() {
+        val fragment: CreateFragment = viewPager
+            .adapter!!
+            .instantiateItem(viewPager, 1) as CreateFragment
+        fragment.setStationData(recipeModel = null)
     }
 
     fun upDateStationScreen() {
@@ -2940,7 +3037,37 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onProgress(progress: Int, text: String) {}
+
+    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
+        val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
+        if (stationsList!!.isNotEmpty()) {
+            var perishableIngredient = false
+            for (stationItem in stationsList) {
+                val perishable =
+                    AppDatabase.getDatabase(this)?.buParentIngredientDao()
+                        ?.getPerishableById(stationItem.ingredient)
+                stationItem.perishable = perishable
+                if (stationItem.perishable!!) {
+                    val timeStamp = stationItem.updated
+                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                    val currentTimeMillis = Config.getCurrentMillisForUTC()
+                    if (millisUpdated < currentTimeMillis) {
+                        perishableIngredient = true
+                    }
+                    break
+                }
+            }
+            if (perishableIngredient) {
+                PerishableIngredientsAvailableDialog(this, stationsList)
+                perishableIngredient = false
+                return true
+            }
+        }
+        return false
+    }
+
     override fun onCraftClick(recipeId: Int) {
+
         if (!Commons.isSuccessLogin(this)) {
             Commons.showLoginAskingDialog(this)
             return
@@ -2950,214 +3077,256 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
         }
 
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                val stationModelList =
-                    AppDatabase.getDatabase(this)!!.stationDao().all
-                var isIngredientsQtyAvailable = false
-                var isMixerQtyAvailable = false
-                var isCheckParentChild = false
-                isItemAvailable = false
-                val allIds: MutableList<Int> = java.util.ArrayList()
-                mixerallIds.clear()
-                mixerallIds = java.util.ArrayList()
-                parentChildMap.clear()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
 
-                val recipeModelTemp =
-                    AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
-                if (recipeModelTemp != null) {
-                    recipeModel = recipeModelTemp
-                    recipeModel.curatedIngredientsGarnishModels =
-                        (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                            ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
-
-                    recipeModel = Config.getRecipe(this, recipeModel)
+                if (checkPerishableIngredientsInStationsDialog()) {
+                    //not-to-do
                 } else {
-                    setCustomRecipeData(recipeId)
-                }
-
-
-                if (stationModelList.isNotEmpty()) {
-                    val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
-                        it.fkIngredientBase != 0
-                    }
-
-                    if (filteredIngredients.isNotEmpty()) {
-                        for (liquor in filteredIngredients) {
-                            allIds.add(liquor.fkIngredientBase)
-                        }
-                        /* for (liquor in filteredIngredients) {
-                             isItemAvailable = Constants.isStationInIngredientsList(
-                                 stationModelList as ArrayList<StationModel>,
-                                 liquor
-                             )
-                             if (!isItemAvailable) {
-                                 break
-                             }
-                         }*/
-                    }
+                    val stationModelList =
+                        AppDatabase.getDatabase(this)!!.stationDao().all
+                    var isIngredientsQtyAvailable = false
+                    var isMixerQtyAvailable = false
+                    var isCheckParentChild = false
+                    isItemAvailable = false
+                    val allIds: MutableList<Int> = java.util.ArrayList()
                     mixerallIds.clear()
+                    mixerallIds = java.util.ArrayList()
+                    parentChildMap.clear()
 
-                    if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                        for (mixer in recipeModel.curatedMixersBaseModels) {
-                            mixerallIds.add(mixer.fkIngredientMixer)
-                        }
-
-                        for (mixer in recipeModel.curatedMixersBaseModels) {
-                            isItemAvailable = Constants.isStationInMixerList(
-                                stationModelList as ArrayList<StationModel>,
-                                mixer
-                            )
-                            if (!isItemAvailable) {
-                                break
-                            }
-                        }
+                    val curatedRecipe = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                    if (curatedRecipe != null) {
+                        recipeModel = curatedRecipe
+                        recipeModel.curatedIngredientsGarnishModels =
+                            (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                                ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                        recipeModel = Config.getRecipe(this, recipeModel)
+                        recipeModel.isCustom = 0
                     } else {
-                        for (mixer in recipeModel.curatedMixersBaseModels) {
-                            mixerallIds.add(mixer.fkIngredientMixer)
+                        val userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+                        val customRecipeModel = RecipeModel()
+                        customRecipeModel.id = userCuratedRecipe.id
+                        customRecipeModel.name = userCuratedRecipe.name
+                        customRecipeModel.image = userCuratedRecipe.image
+                        customRecipeModel.description = userCuratedRecipe.description
+                        customRecipeModel.fkIngredientGlass = userCuratedRecipe.fkIngrediendGlass
+                        customRecipeModel.mixTechnique = userCuratedRecipe.mixTechnique
+                        customRecipeModel.likedByYou = userCuratedRecipe.likedByYou
+                        customRecipeModel.isCustom = 1
+
+                        val userCuratedBase = AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(userCuratedRecipe.id)!!
+                        for (userBase in userCuratedBase) {
+                            val curatedIngredientBaseModel = CuratedIngredientsBaseModel()
+                            curatedIngredientBaseModel.id = userBase.id
+                            curatedIngredientBaseModel.name = userBase.name
+                            curatedIngredientBaseModel.fkIngredientBase = userBase.fkIngredientBase
+                            curatedIngredientBaseModel.baseQuantValue = userBase.baseQuantValue!!.toDouble()
+                            curatedIngredientBaseModel.fkNewIngredientBase = userBase.fkNewIngredientBase
+                            customRecipeModel.curatedIngredientsBaseModels.add(curatedIngredientBaseModel)
                         }
+
+                        val userCuratedMixer = AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(userCuratedRecipe.id)!!
+                        for (userMixer in userCuratedMixer) {
+                            val curatedIngredientMixerModel = CuratedMixersBaseModel()
+                            curatedIngredientMixerModel.id = userMixer.id
+                            curatedIngredientMixerModel.name = userMixer.name
+                            curatedIngredientMixerModel.fkIngredientMixer = userMixer.fkIngredientMixer
+                            curatedIngredientMixerModel.mixerQuantValue = userMixer.mixerQuantValue
+                            curatedIngredientMixerModel.fkNewIngredientMixer = userMixer.fkNewIngredientMixer
+                            customRecipeModel.curatedMixersBaseModels.add(curatedIngredientMixerModel)
+                        }
+
+                        val userCuratedGarnish = AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.getAllById(userCuratedRecipe.id)!!
+                        for (userGarnish in userCuratedGarnish) {
+                            val curatedIngredientGarnishModel = CuratedIngredientsGarnishModel()
+                            curatedIngredientGarnishModel.id = userGarnish.id
+                            curatedIngredientGarnishModel.fkIngredientGarnish = userGarnish.fkIngredientGarnish
+                            curatedIngredientGarnishModel.garnishQuantMetric = userGarnish.garnishQuantMetric?.toInt()!!
+                            curatedIngredientGarnishModel.garnishQuantValue = userGarnish.garnishQuantValue?.toDouble()!!
+                            curatedIngredientGarnishModel.fkNewIngredientGarnish = userGarnish.fkNewIngredientGarnish
+                            customRecipeModel.curatedIngredientsGarnishModels.add(curatedIngredientGarnishModel)
+                        }
+                        recipeModel = customRecipeModel
                     }
 
-                    if (!isItemAvailable) {
-                        isCheckParentChild = true
-                        myProgressDialog = MyProgressDialog.show(this, "", "")
-                        setLogic(object : MixDetailsActivity.LogicCallback {
-                            override fun onLogicCompleted() {
-                                // UI thread par ProgressDialog ko dismiss karna
+                    if (stationModelList.isNotEmpty()) {
+                        val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
+                            it.fkIngredientBase != 0
+                        }
 
-                                Handler(Looper.getMainLooper()).post {
-                                    isCheckParentChild = false
-                                    if (allIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
-                                        outer@ for ((originalId, stationId) in parentChildMap) {
-                                            for (itemIngredients in filteredIngredients) {
-                                                if (itemIngredients.fkIngredientBase == originalId) {
-                                                    isIngredientsQtyAvailable =
-                                                        Constants.isQtyInParentChildList(
-                                                            stationModelList as ArrayList<StationModel>,
-                                                            stationId,
-                                                            itemIngredients.baseQuantValue
-                                                        )
-                                                    if (!isIngredientsQtyAvailable) {
-                                                        break@outer
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    if (mixerallIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
-                                        outer@ for ((originalId, stationId) in parentChildMap) {
-                                            for (mixer in recipeModel.curatedMixersBaseModels) {
-                                                if (mixer.fkIngredientMixer == originalId) {
-                                                    isMixerQtyAvailable =
-                                                        Constants.isQtyInParentChildList(
-                                                            stationModelList as ArrayList<StationModel>,
-                                                            stationId,
-                                                            mixer.mixerQuantValue
-                                                        )
-                                                    if (!isMixerQtyAvailable) {
-                                                        break@outer
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                    Log.d(
-                                        "TAG",
-                                        "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable"
-                                    )
-                                    if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
-                                        val gson = Gson()
-                                        val parentChildMapJson = gson.toJson(parentChildMap)
-                                        Log.d("TAG", "onLogicCompleted: hello - 1")
-                                        val intent = Intent(
-                                            applicationContext,
-                                            PouringActivity::class.java
-                                        )
-                                        intent.putExtra("recipeId", recipeModel.id)
-                                        intent.putExtra("isFromParentChildCheck", true)
-                                        intent.putExtra(
-                                            "parentChildMapJson",
-                                            parentChildMapJson
-                                        )
-                                        startActivityForResult(
-                                            intent,
-                                            MoreOptionRequestCode
-                                        )
-                                    } else {
-                                        Log.d("TAG", "onLogicCompleted: hello - 1 - err")
-                                        if (!isItemAvailable) {
-                                            showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
-                                        } else {
-                                            showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
-                                        }
+                        if (filteredIngredients.isNotEmpty()) {
+                            for (liquor in filteredIngredients) {
+                                allIds.add(liquor.fkIngredientBase)
+                            }
+                            /* for (liquor in filteredIngredients) {
+                                 isItemAvailable = Constants.isStationInIngredientsList(
+                                     stationModelList as ArrayList<StationModel>,
+                                     liquor
+                                 )
+                                 if (!isItemAvailable) {
+                                     break
+                                     break
+                                 }
+                             }*/
+                        }
+                        mixerallIds.clear()
 
-                                    }
+                        if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                mixerallIds.add(mixer.fkIngredientMixer)
+                            }
 
-                                    if (myProgressDialog != null && myProgressDialog!!.isShowing) {
-                                        myProgressDialog!!.dismiss()
-                                    }
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                isItemAvailable = Constants.isStationInMixerList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    mixer
+                                )
+                                if (!isItemAvailable) {
+                                    break
                                 }
                             }
-                        }, allIds, stationModelList)
-
-                    }
-
-                    if (filteredIngredients.isNotEmpty()) {
-                        for (liquor in filteredIngredients) {
-                            isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
-                                stationModelList as ArrayList<StationModel>,
-                                liquor,
-                                isIngredientsQtyAvailable
-                            )
-                            if (!isIngredientsQtyAvailable) {
-                                break
-                            }
-                        }
-                    } else {
-                        isIngredientsQtyAvailable = true
-                    }
-
-                    if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                        for (mixer in recipeModel.curatedMixersBaseModels) {
-                            isMixerQtyAvailable = Constants.isQtyInMixerList(
-                                stationModelList as ArrayList<StationModel>,
-                                mixer,
-                                isMixerQtyAvailable
-                            )
-                            if (!isMixerQtyAvailable) {
-                                break
-                            }
-                        }
-                    } else {
-                        isMixerQtyAvailable = true
-                    }
-
-                    if (!isCheckParentChild) {
-                        Log.d("TAG", "onLogicCompleted: hello - 2")
-                        if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
-                            val intent = Intent(this, PouringActivity::class.java)
-                            intent.putExtra("recipeId", recipeModel.id)
-                            startActivityForResult(intent, MoreOptionRequestCode)
                         } else {
-                            Log.d("TAG", "onLogicCompleted: hello - 2 - err")
-                            if (!isItemAvailable) {
-                                showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
-                            } else {
-                                showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                mixerallIds.add(mixer.fkIngredientMixer)
                             }
+                        }
+
+                        if (!isItemAvailable) {
+                            isCheckParentChild = true
+                            myProgressDialog = MyProgressDialog.show(this, "", "")
+                            setLogic(object : MixDetailsActivity.LogicCallback {
+                                override fun onLogicCompleted() {
+                                    // UI thread par ProgressDialog ko dismiss karna
+
+                                    Handler(Looper.getMainLooper()).post {
+                                        isCheckParentChild = false
+                                        if (allIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
+                                            outer@ for ((originalId, stationId) in parentChildMap) {
+                                                for (itemIngredients in filteredIngredients) {
+                                                    if (itemIngredients.fkIngredientBase == originalId) {
+                                                        isIngredientsQtyAvailable =
+                                                            Constants.isQtyInParentChildList(
+                                                                stationModelList as ArrayList<StationModel>,
+                                                                stationId,
+                                                                itemIngredients.baseQuantValue
+                                                            )
+                                                        if (!isIngredientsQtyAvailable) {
+                                                            break@outer
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (mixerallIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
+                                            outer@ for ((originalId, stationId) in parentChildMap) {
+                                                for (mixer in recipeModel.curatedMixersBaseModels) {
+                                                    if (mixer.fkIngredientMixer == originalId) {
+                                                        isMixerQtyAvailable =
+                                                            Constants.isQtyInParentChildList(
+                                                                stationModelList as ArrayList<StationModel>,
+                                                                stationId,
+                                                                mixer.mixerQuantValue
+                                                            )
+                                                        if (!isMixerQtyAvailable) {
+                                                            break@outer
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
+                                            val gson = Gson()
+                                            val parentChildMapJson = gson.toJson(parentChildMap)
+                                            Log.d("TAG", "onLogicCompleted: hello - 1")
+                                            val intent = Intent(
+                                                applicationContext,
+                                                PouringActivity::class.java
+                                            )
+                                            intent.putExtra("recipeId", recipeModel.id)
+                                            intent.putExtra("isFromParentChildCheck", true)
+                                            intent.putExtra(
+                                                "parentChildMapJson",
+                                                parentChildMapJson
+                                            )
+                                            startActivityForResult(
+                                                intent,
+                                                MoreOptionRequestCode
+                                            )
+                                        } else {
+                                            Log.d("TAG", "onLogicCompleted: hello - 1 - err")
+                                            if (!isItemAvailable) {
+                                                showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
+                                            } else {
+                                                showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                                            }
+
+                                        }
+
+                                        if (myProgressDialog != null && myProgressDialog!!.isShowing) {
+                                            myProgressDialog!!.dismiss()
+                                        }
+                                    }
+                                }
+                            }, allIds, stationModelList)
 
                         }
+
+                        if (filteredIngredients.isNotEmpty()) {
+                            for (liquor in filteredIngredients) {
+                                isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    liquor,
+                                    isIngredientsQtyAvailable
+                                )
+                                if (!isIngredientsQtyAvailable) {
+                                    break
+                                }
+                            }
+                        } else {
+                            isIngredientsQtyAvailable = true
+                        }
+
+                        if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                isMixerQtyAvailable = Constants.isQtyInMixerList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    mixer,
+                                    isMixerQtyAvailable
+                                )
+                                if (!isMixerQtyAvailable) {
+                                    break
+                                }
+                            }
+                        } else {
+                            isMixerQtyAvailable = true
+                        }
+
+                        if (!isCheckParentChild) {
+                            Log.d("TAG", "onLogicCompleted: hello - 2")
+                            if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
+                                val intent = Intent(this, PouringActivity::class.java)
+                                intent.putExtra("recipeId", recipeModel.id)
+                                startActivityForResult(intent, MoreOptionRequestCode)
+                            } else {
+                                Log.d("TAG", "onLogicCompleted: hello - 2 - err")
+                                if (!isItemAvailable) {
+                                    showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
+                                } else {
+                                    showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                                }
+
+                            }
+                        }
+                    } else {
+                        showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                     }
-                } else {
-                    showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-                // intent.putExtra("recipeId", recipeModel.id)
+                //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, MoreOptionRequestCode)
             }
-
         } else {
             //showToast(resources.getString(R.string.str_device_not_connected))
             openDeviceConnectPopup()
@@ -3169,9 +3338,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (airshipNamedUserId.isNullOrEmpty()) {
             val userId: Int = Config.getPrefInt(Constants.userId)
             if (userId != 0) {
-                var userName = Config.getPrefString(Constants.userName)
-                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
-                var userEmail = Config.getPrefString(Constants.userEmail)
+                var userName = getPrefString(Constants.userName)
+                var phoneNumber = getPrefString(Constants.phoneNumber)
+                var userEmail = getPrefString(Constants.userEmail)
                 UAirship.shared().contact.identify(userId.toString())
                 UAirship.shared().contact.editAttributes()
                     .setAttribute("username", userName!!)

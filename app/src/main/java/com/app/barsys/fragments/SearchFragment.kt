@@ -1,7 +1,6 @@
 package com.app.barsys.fragments
 
 import android.app.Dialog
-import android.bluetooth.BluetoothAdapter
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -13,11 +12,8 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.ViewOutlineProvider
-import android.view.Window
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -27,14 +23,11 @@ import com.app.barsys.activities.AddLiquorAndMixerActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.PouringActivity
-import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.adapter.AddLiquorMixerAdapter
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.bluetooth.AvailableMachineAdapter
-import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
@@ -45,23 +38,14 @@ import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
-import com.app.barsys.otamodule.app.ConnectionReceiver
-import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.AnalyticsEvent
-import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.google.gson.Gson
 import com.urbanairship.UAirship
-import eightbitlab.com.blurview.BlurView
-import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
 
@@ -425,8 +409,8 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null

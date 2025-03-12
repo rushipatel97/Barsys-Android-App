@@ -123,7 +123,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             var selectedQty: Double = holder.qtyTv.text.toString().toDouble()
             if (selectedQty > 0) {
                 if (selectedType == 3) {
-                    selectedQty -= 5.0
+                    selectedQty -= 1.0
                     if (selectedQty > 50.0) {
                         selectedQty = 50.0
                     }
@@ -153,12 +153,12 @@ class SelectedIngredientsMixerAndGarnishAdapter(
 
                 // selectedQty -= 0.5
                 if (isMlSelect) {
-                    if (selectedQty<=6.0){
+                    if (selectedQty <= 6.0){
                         selectedQty = 6.0
                     }
                     holder.qtyTv.text = "${selectedQty.toInt()}"
                 } else {
-                    if (selectedQty<=0.20){
+                    if (selectedQty <= 0.20){
                         selectedQty = 0.20
                     }
                     holder.qtyTv.text = "%.2f".format(selectedQty)
@@ -174,7 +174,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             ) {
                 if (selectedQty < 750) {
                     if (selectedType == 3) {
-                        selectedQty += 5
+                        selectedQty += 1
                         if (selectedQty > 50.0) {
                             selectedQty = 50.0
                         }
@@ -185,7 +185,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                         if (isMlSelect && selectedQty < 750) {
                             selectedQty += 5.0
                         } else if (!isMlSelect && selectedQty < 25.36) {
-                            selectedQty += 0.25
+                            selectedQty += 0.20
                         }
                         if (isMlSelect && selectedQty > 750) {
                             selectedQty = 750.0
@@ -203,12 +203,12 @@ class SelectedIngredientsMixerAndGarnishAdapter(
             } else {
                 if (selectedQty < 1500) {
                     if (selectedType == 3) {
-                        selectedQty += 5
+                        selectedQty += 1
                     } else {
                         if (isMlSelect && selectedQty < 1500) {
                             selectedQty += 5.0
                         } else if (!isMlSelect && selectedQty < 50.72) {
-                            selectedQty += 0.25
+                            selectedQty += 0.20
                         }
                         if (isMlSelect && selectedQty > 1500) {
                             selectedQty = 1500.0

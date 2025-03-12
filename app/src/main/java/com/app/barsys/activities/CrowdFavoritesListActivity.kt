@@ -8,7 +8,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.Build
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -22,11 +21,9 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -36,7 +33,6 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -63,10 +59,6 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressListener,
     ConnectionListener, CrowdFavoriteAdapter.CraftCallBack {
@@ -76,8 +68,8 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
@@ -563,7 +555,7 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            /*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -573,7 +565,7 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -588,7 +580,7 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            /*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -598,7 +590,7 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -737,7 +729,7 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
         }.start()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -771,7 +763,7 @@ class CrowdFavoritesListActivity : BaseActivity(), ResponseInterface, ProgressLi
             BarsysApplication.isSearchDialogCancel = false
         }
 
-    }
+    }*/
 
     private fun setLogic(
         callback: MixDetailsActivity.LogicCallback,

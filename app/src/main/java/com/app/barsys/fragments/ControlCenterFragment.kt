@@ -2,17 +2,13 @@ package com.app.barsys.fragments
 
 import android.content.DialogInterface
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.text.Html
-import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.PopupWindow
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
@@ -25,15 +21,10 @@ import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.activities.StationSelectionActivity
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class ControlCenterFragment : Fragment() {
     private lateinit var likeImg: ImageView
@@ -57,8 +48,8 @@ class ControlCenterFragment : Fragment() {
     private lateinit var svBarsysCoasterControlCenter: ScrollView
     private lateinit var viewBackGround: View
     private lateinit var tvWhichCenter: TextView
-    private lateinit var channel: MethodChannel
-    private lateinit var flutterEngine: FlutterEngine
+    /*private lateinit var channel: MethodChannel
+    private lateinit var flutterEngine: FlutterEngine*/
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -220,7 +211,7 @@ class ControlCenterFragment : Fragment() {
         }
     }
 
-    private fun barsysAppTutorial360() {
+    /*private fun barsysAppTutorial360() {
         flutterEngine = FlutterEngine(requireActivity())
         flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
         callBackFromFlutterCode()
@@ -238,7 +229,7 @@ class ControlCenterFragment : Fragment() {
         whichDeviceSelect = Constants.IS_BARSYS_COSTER
         Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
         Constants.openFlutterCode("device_onboarding_only_coaster", requireActivity())
-    }
+    }*/
 
     fun bluetoothIconService() {
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
@@ -248,7 +239,7 @@ class ControlCenterFragment : Fragment() {
         }
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -267,5 +258,5 @@ class ControlCenterFragment : Fragment() {
                 else -> result.notImplemented()
             }
         }
-    }
+    }*/
 }

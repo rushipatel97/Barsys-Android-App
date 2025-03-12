@@ -1,7 +1,6 @@
 package com.app.barsys.baseclass
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.bluetooth.BluetoothAdapter
@@ -38,7 +37,6 @@ import com.app.barsys.activities.BarsListActivity
 import com.app.barsys.activities.BlogDetailsActivity
 import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
-import com.app.barsys.activities.DOBActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.LoginActivity
 import com.app.barsys.activities.MedyoOptionListActivity
@@ -104,7 +102,6 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.showMessage
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
 import com.app.barsys.utils.Config.Companion.getJsonObject
@@ -204,7 +201,6 @@ import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.urbanairship.UAirship
-import io.flutter.embedding.android.FlutterActivity
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
@@ -745,7 +741,7 @@ open class BaseActivity : AppCompatActivity() {
 
         }
         if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
-            AppDatabase.getDatabase(context)!!.userRecipeDao()!!
+            AppDatabase.getDatabase(context)!!.userRecipeDao()
                 .update(likeUnlikeModel.fkCustomRecipeDisp, likeUnlikeModel.isLike)
         } else {
             AppDatabase.getDatabase(context)!!.recipeDao()!!
@@ -774,7 +770,7 @@ open class BaseActivity : AppCompatActivity() {
         var isLike = 0
         if (fkRecipeId != 0) {
             val recipeModel =
-                AppDatabase.getDatabase(this)!!.recipeDao()!!.getFromId(fkRecipeId) ?: return
+                AppDatabase.getDatabase(this)!!.recipeDao()!!.getFromId(fkRecipeId)
             recipeModel.curatedIngredientsBaseModels =
                 AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!
                     .getAll(fkRecipeId) as ArrayList<CuratedIngredientsBaseModel>
@@ -1448,38 +1444,38 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     fun sendLinkFormixsList(uri: Uri, context: Context) {
-        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val intent = Intent(Intent.ACTION_SEND)
         val shareBody =
-            "Come see what mixsList I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+            "Come see what mixsList I am sharing on Barsys! Tap link below to get the app $uri"
         intent.type = "text/plain"
-        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        intent.putExtra(Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share MixsList"))
     }
 
     fun sendLinkForMixologist(uri: Uri, context: Context) {
-        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val intent = Intent(Intent.ACTION_SEND)
         val shareBody =
-            "Come see what mixologist I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+            "Come see what mixologist I am sharing on Barsys! Tap link below to get the app $uri"
         intent.type = "text/plain"
-        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        intent.putExtra(Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share Mixologist"))
     }
 
     fun sendLinkForBars(uri: Uri, context: Context) {
-        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val intent = Intent(Intent.ACTION_SEND)
         val shareBody =
-            "Come see what Bars I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+            "Come see what Bars I am sharing on Barsys! Tap link below to get the app $uri"
         intent.type = "text/plain"
-        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        intent.putExtra(Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share Bars"))
     }
 
     fun sendLinkForMixlist(uri: Uri, context: Context) {
-        val intent = Intent(android.content.Intent.ACTION_SEND)
+        val intent = Intent(Intent.ACTION_SEND)
         val shareBody =
-            "Come see what mixlist I am sharing on Barsys! Tap link below to get the app ${uri.toString()}"
+            "Come see what mixlist I am sharing on Barsys! Tap link below to get the app $uri"
         intent.type = "text/plain"
-        intent.putExtra(android.content.Intent.EXTRA_TEXT, shareBody)
+        intent.putExtra(Intent.EXTRA_TEXT, shareBody)
         context.startActivity(Intent.createChooser(intent, "Share MixsList"))
     }
 
@@ -1498,7 +1494,7 @@ open class BaseActivity : AppCompatActivity() {
             ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call = apiService.allPutServiceCall(
             "tbl/station/" + stationModel!!.id,
-            stationModel!!,
+            stationModel,
             accessToken
         )
         callService(call, tag!!, context!!)
@@ -1769,7 +1765,7 @@ open class BaseActivity : AppCompatActivity() {
                             isCountRecipeApiCall = true
                             val recipeCountModels = getRecipeList(response.body()!!)
                             // Delete only data which is uploaded.
-                            recipeCountModels?.let {
+                            recipeCountModels.let {
                                 if (it.isNotEmpty()) {
                                     for (recipeCountModel in it) {
                                         AppDatabase.getDatabase(context)!!.recipeCountDao()!!
@@ -1781,7 +1777,7 @@ open class BaseActivity : AppCompatActivity() {
                             isCountIngredientApiCall = true
                             val ingredientCountModelList = getIngredientList(response.body()!!)
                             // Delete only data which is uploaded.
-                            ingredientCountModelList?.let {
+                            ingredientCountModelList.let {
                                 if (it.isNotEmpty()) {
                                     for (ingredientCountModel in it) {
                                         when {
@@ -1790,7 +1786,7 @@ open class BaseActivity : AppCompatActivity() {
                                                     AppDatabase.getDatabase(context)!!
                                                         .ingredientCountDao()!!
                                                         .getBase(ingredientCountModel.fkIngredientBase)
-                                                ingredientCountModelBase?.let {
+                                                ingredientCountModelBase.let {
                                                     AppDatabase.getDatabase(context)!!
                                                         .ingredientCountDao()!!.delete(it)
                                                 }
@@ -1801,7 +1797,7 @@ open class BaseActivity : AppCompatActivity() {
                                                     AppDatabase.getDatabase(context)!!
                                                         .ingredientCountDao()!!
                                                         .getGarnish(ingredientCountModel.fkIngredientGarnish)
-                                                ingredientCountModelGarnish?.let {
+                                                ingredientCountModelGarnish.let {
                                                     AppDatabase.getDatabase(context)!!
                                                         .ingredientCountDao()!!.delete(it)
                                                 }
@@ -1812,7 +1808,7 @@ open class BaseActivity : AppCompatActivity() {
                                                     AppDatabase.getDatabase(context)!!
                                                         .ingredientCountDao()!!
                                                         .getMixer(ingredientCountModel.fkIngredientMixer)
-                                                ingredientCountModelMixer?.let {
+                                                ingredientCountModelMixer.let {
                                                     AppDatabase.getDatabase(context)!!
                                                         .ingredientCountDao()!!.delete(it)
                                                 }
@@ -1825,7 +1821,7 @@ open class BaseActivity : AppCompatActivity() {
                             isCountPostApiCall = true
                             val postCountModelList = getPostCountList(response.body()!!)
                             // Delete only data which is uploaded.
-                            postCountModelList?.let {
+                            postCountModelList.let {
                                 if (it.isNotEmpty()) {
                                     for (postCountModel in it) {
                                         val postCountModelToDelete =
@@ -1998,7 +1994,7 @@ open class BaseActivity : AppCompatActivity() {
 
     fun logout() {
         AppPreferences.instance.editor!!.clear().apply()
-        Config.setPrefBoolean(introScreens, true)
+        setPrefBoolean(introScreens, true)
         AppDatabase.getDatabase(this)!!.clearAllTables()
         UAirship.shared().contact.reset()
         LoginFlowDialogs.confirmCodeDialog = null
@@ -2525,8 +2521,8 @@ open class BaseActivity : AppCompatActivity() {
                     // updateDeviceToken(this, "accessTokenUpdate")
 
                     if (isPreferenceQuestionDone == 1) {
-                        Config.setPrefBoolean(Constants.preferenceOne, true)
-                        Config.setPrefBoolean(Constants.preferenceTwo, true)
+                        setPrefBoolean(Constants.preferenceOne, true)
+                        setPrefBoolean(Constants.preferenceTwo, true)
                     }
                     if (is_phone_verify == 0) {
                         val intent = Intent(this, LoginActivity::class.java)
@@ -2628,8 +2624,8 @@ open class BaseActivity : AppCompatActivity() {
                         }
 
                         if (isPreferenceQuestionDone == 1) {
-                            Config.setPrefBoolean(Constants.preferenceOne, true)
-                            Config.setPrefBoolean(Constants.preferenceTwo, true)
+                            setPrefBoolean(Constants.preferenceOne, true)
+                            setPrefBoolean(Constants.preferenceTwo, true)
                         }
                     }
 
@@ -2713,12 +2709,12 @@ open class BaseActivity : AppCompatActivity() {
         try {
             val url = URL("https://www.googleapis.com/oauth2/v4/token")
             conn = url.openConnection() as HttpURLConnection
-            conn!!.requestMethod = "POST"
-            conn!!.useCaches = false
-            conn!!.doInput = true
-            conn!!.doOutput = true
-            conn!!.connectTimeout = 3000
-            conn!!.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
+            conn.requestMethod = "POST"
+            conn.useCaches = false
+            conn.doInput = true
+            conn.doOutput = true
+            conn.connectTimeout = 3000
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
 
             //.append("client_secret=").append("X9f1VRSH6SyLPqj21IDbsG5n").append('&')
             val b = StringBuilder()
@@ -2727,15 +2723,15 @@ open class BaseActivity : AppCompatActivity() {
                 .append("5C3_9C3k6ek2dWHtYvl4MqOk").append('&').append("redirect_uri=").append("")
                 .append('&').append("grant_type=").append("authorization_code")
             val postData = b.toString().toByteArray(StandardCharsets.UTF_8)
-            os = conn!!.outputStream
+            os = conn.outputStream
             os.write(postData)
-            val responseCode = conn!!.responseCode
+            val responseCode = conn.responseCode
             if (200 <= responseCode && responseCode <= 299) {
-                `is` = conn!!.inputStream
+                `is` = conn.inputStream
                 isr = InputStreamReader(`is`)
                 br = BufferedReader(isr)
             } else {
-                Log.d("Error:", conn!!.responseMessage)
+                Log.d("Error:", conn.responseMessage)
                 return ""
             }
             b.setLength(0)
@@ -3154,11 +3150,11 @@ open class BaseActivity : AppCompatActivity() {
                     val intent = Intent(this, PreferenceActivity::class.java)
                     startActivity(intent)
                 } else if (screenName.contains("app_guide", true)) {
-                    val intent = FlutterActivity
+                    /*val intent = FlutterActivity
                         .withNewEngine()
                         .initialRoute("device_onboarding_all")
                         .build(this)
-                    startActivity(intent)
+                    startActivity(intent)*/
                 } else {
                     activity?.let { ac ->
                         if (ac is HomeActivity) {

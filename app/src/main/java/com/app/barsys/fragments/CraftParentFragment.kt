@@ -35,7 +35,7 @@ class CraftParentFragment : Fragment() {
     private lateinit var moreIv: ImageView
     private lateinit var swipeLayout: LinearLayout
     private lateinit var craftViewPager: ViewPager
-    private lateinit var fragmentAdapter: ViewPagerAdapter
+    lateinit var fragmentAdapter: ViewPagerAdapter
     private lateinit var likeImg: ImageView
     private lateinit var userImg: ImageView
     private lateinit var bluetoothImg: ImageView
@@ -237,7 +237,7 @@ class CraftParentFragment : Fragment() {
         }
     }
 
-    private class ViewPagerAdapter constructor(manager: FragmentManager) :
+    class ViewPagerAdapter constructor(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
         override fun getItem(position: Int): Fragment {

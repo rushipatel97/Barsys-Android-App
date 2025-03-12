@@ -155,13 +155,13 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
 
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (checkPerishableIngredientsInStationsDialog()) {
+                        dialog?.dismiss()
                         return@setOnClickListener
                     }
                 }
 
                 if (bothSelectedItemList.isNotEmpty()) {
                     if (!checkQuantities(bothSelectedItemList)) {
-                        dialog?.dismiss()
                         val intent = Intent(requireActivity(), PouringActivity::class.java)
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
@@ -197,6 +197,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 ).show()*/
                 (activity as HomeActivity).openDeviceConnectPopup()
             }
+            dialog?.dismiss()
         }
 
         saveTv.setOnClickListener {

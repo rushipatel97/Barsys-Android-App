@@ -20,6 +20,9 @@ public interface GlassDao {
     @Query("SELECT name FROM glass where id = :id")
     String getById(int id);
 
+    @Query("SELECT id FROM glass where name = :name")
+    int getGlassIdByName(String name);
+
     @Query("SELECT glassSponsorImage FROM glass where id = :id")
     String getImage(int id);
 

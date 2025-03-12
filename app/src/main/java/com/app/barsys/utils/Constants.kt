@@ -26,10 +26,7 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
 import com.google.gson.JsonParser
-import com.shawnlin.numberpicker.NumberPicker
-import io.flutter.embedding.android.FlutterActivity
 import java.io.IOException
-import java.lang.reflect.Field
 import java.text.DecimalFormat
 import java.text.Normalizer
 import java.util.Locale
@@ -956,10 +953,7 @@ object Constants {
             val stationName = dataParts[i].toDoubleOrNull()
             val quantity = dataParts[i + 1].toDoubleOrNull()
 
-            /*if (stationName != null && quantity != null && quantity != 0.0) {
-                result.add(Pair(stationName.toInt(), quantity))
-            }*/
-            if (stationName != null && quantity != null && quantity <= 0.0) {
+            if (stationName != null && quantity != null && quantity != 0.0) {
                 result.add(Pair(stationName.toInt(), quantity))
             }
         }
@@ -1098,10 +1092,10 @@ object Constants {
     }
 
     fun openFlutterCode(path: String, activity: Activity) {
-        val intent = FlutterActivity
+        /*val intent = FlutterActivity
             .withCachedEngine("my_engine_id")
             .build(activity)
-        activity.startActivity(intent)
+        activity.startActivity(intent)*/
     }
 
     fun openUrlInBrowser(url: String, activity: Activity) {

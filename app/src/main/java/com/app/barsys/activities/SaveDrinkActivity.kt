@@ -13,7 +13,6 @@ import android.text.Html
 import android.text.TextWatcher
 import android.util.Log
 import android.view.LayoutInflater
-import android.view.View
 import android.view.Window
 import android.widget.ArrayAdapter
 import android.widget.CheckBox
@@ -30,7 +29,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AddIngredientsDialogAdapter
-import com.app.barsys.adapter.MyDrinkDetailsAdapter
 import com.app.barsys.adapter.SelectedIngredientsMixerAndGarnishAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -50,7 +48,6 @@ import com.app.barsys.models.UserGarnish
 import com.app.barsys.models.UserIngredients
 import com.app.barsys.models.UserMixerModel
 import com.app.barsys.models.UserRecipeModel
-import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
@@ -63,6 +60,7 @@ import com.app.barsys.utils.Constants.checkAdditionalIngredientQuantities
 import com.app.barsys.utils.Constants.checkQuantities
 import com.app.barsys.utils.Constants.isCustomRecipeAdded
 import com.app.barsys.utils.Constants.userId
+import com.app.barsys.utils.DrinkSavedDialog
 import com.app.barsys.utils.IngredientsDeleteDialog
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.bumptech.glide.Glide
@@ -113,13 +111,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     private lateinit var descriptionEt: AppCompatEditText
     private var str_zero_proof = ""
     private lateinit var errorDialog: ErrorDialog
-
+    private lateinit var drinkSavedDialog: DrinkSavedDialog
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var garnishItemList = ArrayList<LiquorAndMixerItemModel>()
     private var additionalIngredientsItemList = ArrayList<LiquorAndMixerItemModel>()
     private lateinit var ingredientsDeleteDialog: IngredientsDeleteDialog
-
     private val ingredient = 0
     private val mixer = 1
     private val garnish = 2
@@ -133,6 +130,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
     var isMlSelect = true
     var isCustom = false
     private var ingredientSelectionDialog: Dialog? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_save_drink)
@@ -302,10 +300,12 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
         cb360Recipe = findViewById(R.id.chkbox360)
         errorDialog = ErrorDialog(this)
         ingredientsDeleteDialog = IngredientsDeleteDialog(this, this)
+        drinkSavedDialog = DrinkSavedDialog(this)
 
         backImg.setOnClickListener { finish() }
 
         iceId = AppDatabase.getDatabase(this)?.iceDao()?.getIdByName("Cubes")!!
+        glassId = AppDatabase.getDatabase(this)?.glassDao()?.getGlassIdByName("Beer Goblet")!!
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         val fromRecipeDetails = intent.getBooleanExtra("fromRecipeDetails", false)
         isCustom = intent.getBooleanExtra("isCustom", false)
@@ -314,7 +314,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             val recipeId = intent.getIntExtra("recipeId", 0)
 
             if (isCustom) {
-                var recipeModel = RecipeModel()
+                val recipeModel = RecipeModel()
                 val userRecipeModel =
                     AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
                 recipeModel.name = userRecipeModel.name
@@ -1129,7 +1129,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
             val isIceSelect: Int = data.getSerializableExtra("isIceSelect") as Int
             val item: LiquorAndMixerItemModel =
                 data.getSerializableExtra("item") as LiquorAndMixerItemModel
-            var isMlSelected = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+            val isMlSelected = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
             if (isGarnishSelect == -1) {
                 if (isIceSelect == -1) {
                     isMlSelect = true
@@ -1416,7 +1416,7 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
                 uploadRecipeData()
             }
         } else if (tag.equals(UserRecipePostApiCall, ignoreCase = true)) {
-            showToast(resources.getString(R.string.str_recipe_saved_successfully))
+            /*showToast(resources.getString(R.string.str_recipe_saved_successfully))*/
             getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
         } else if (tag.equals(UserRecipePutApiCall, ignoreCase = true)) {
             val recipeId = intent.getIntExtra("recipeId", 0)
@@ -1510,12 +1510,14 @@ class SaveDrinkActivity : BaseActivity(), ResponseInterface,
 
             }
             isCustomRecipeAdded = true
-            val intent = Intent()
+            //this is important code
+            /*val intent = Intent()
             intent.putExtra("isFromSavedRecipe", true)
             intent.putExtra("tab", 2)
             setResult(RESULT_OK, intent)
-            finish()
+            finish()*/
 
+            drinkSavedDialog.showError(getString(R.string.drink_saved_message))
         }
     }
 

@@ -16,6 +16,7 @@ import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -36,11 +37,14 @@ import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
+import com.app.barsys.models.UserModel
+import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -50,25 +54,16 @@ import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
-import com.makeramen.roundedimageview.RoundedImageView
-import com.app.barsys.models.PreferenceQuestionsModel
-import com.app.barsys.models.UserModel
-import com.app.barsys.models.UserModelUpdate
 import com.google.gson.JsonObject
-import com.app.barsys.utils.LoginFlowDialogs
-import android.widget.Toast
-
+import com.makeramen.roundedimageview.RoundedImageView
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import io.flutter.embedding.engine.FlutterEngine
-import io.flutter.embedding.engine.FlutterEngineCache
-import io.flutter.embedding.engine.dart.DartExecutor
-import io.flutter.plugin.common.MethodChannel
 
 class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     ConnectionListener, CocktailMixologistAdapter.CraftCallBack {
@@ -86,8 +81,8 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
@@ -779,7 +774,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
 
         barsysCoasterLayout.setOnClickListener {
             dialog.dismiss()
-            val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            /*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -789,7 +784,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                 Config.setPrefBoolean(Constants.isCoasterOnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -804,7 +799,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         }
         barsys360Layout.setOnClickListener {
             dialog.dismiss()
-            val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            /*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -814,7 +809,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                 Config.setPrefBoolean(Constants.is360OnBoardOpen, true)
                 Constants.openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
-            }
+            }*/
 
             activity = this
 
@@ -957,7 +952,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         }.start()
     }
 
-    private fun callBackFromFlutterCode() {
+    /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
         )
@@ -991,7 +986,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             BarsysApplication.isSearchDialogCancel = false
         }
 
-    }
+    }*/
 
     private fun setLogic(
         callback: MixDetailsActivity.LogicCallback,
