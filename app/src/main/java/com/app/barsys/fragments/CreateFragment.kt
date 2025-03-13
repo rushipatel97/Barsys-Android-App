@@ -31,6 +31,7 @@ import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.adapter.SelectedLiquorAndMixerAdapter
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -645,7 +646,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                 }
                             }
                         }
-
                     }
                 }
 
@@ -721,7 +721,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
 
             craftTv.setOnClickListener {
                 if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-
                     if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                         if (checkPerishableIngredientsInStationsDialog()) {
                             return@setOnClickListener
@@ -733,6 +732,32 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
                         val filteredMixerStationItemList =
                             mixerStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
+
+                        var isLiqueurQuantityLow = false
+                        var isMixerQuantityLow = false
+                        val stationList = AppDatabase.getDatabase(requireContext())?.stationDao()?.all
+                        if (!stationList.isNullOrEmpty() && (filteredLiquorStationItemList.isNotEmpty() ||
+                                    filteredMixerStationItemList.isNotEmpty())
+                        ) {
+                            for (item in stationList) {
+                                for (lq in filteredLiquorStationItemList) {
+                                    if (item.quentity < lq.qty && item.ingredient == lq.id) {
+                                        isLiqueurQuantityLow = true
+                                        break
+                                    }
+                                }
+                                for (lq in filteredMixerStationItemList) {
+                                    if (item.quentity < lq.qty && item.ingredient == lq.id) {
+                                        isMixerQuantityLow = true
+                                        break
+                                    }
+                                }
+                            }
+                            if (isMixerQuantityLow || isLiqueurQuantityLow) {
+                                (activity as BaseActivity).showToast(getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                                return@setOnClickListener
+                            }
+                        }
 
                         if ((filteredLiquorStationItemList.isNotEmpty() ||
                                     filteredMixerStationItemList.isNotEmpty()) &&
@@ -777,7 +802,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                                 parentChildMap,
                                                 "1"
                                             )
-
                                     } else {
                                         isMixerQtyAvailable = Constants.isStationQtyInCustomList(
                                             stationModelList as ArrayList<StationModel>,
@@ -794,7 +818,6 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                             } else {
                                 isMixerQtyAvailable = true
                             }
-
                             if (isLiquorQtyAvailable && isMixerQtyAvailable) {
                                 val filteredLiquorStationItemList =
                                     liquorStationItemList.filter { it.qty > 0 } as ArrayList<LiquorAndMixerItemModel>
@@ -818,9 +841,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                     requireContext().resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station)
                                 )
                             }
-
                         } else {
-                            var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                            val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                             if (isMlSelect) {
                                 Commons.showMessage(
                                     context,
@@ -833,21 +855,18 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                                 )
                             }
                         }
-
                     } else {
                         Commons.showMessage(
                             context,
                             requireContext().resources.getString(R.string.str_please_select_item)
                         )
                     }
-
                 } else {
                     Toast.makeText(
                         requireContext(),
                         requireContext().resources.getString(R.string.str_device_not_connected),
                         Toast.LENGTH_SHORT
-                    )
-                        .show()
+                    ).show()
                 }
             }
             saveTv.setOnClickListener {

@@ -175,7 +175,9 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             return
         }
 
-        if (recipeModel!!.curatedIngredientsBaseModels != null) {
+        if (!recipeModel?.curatedIngredientsBaseModels.isNullOrEmpty() ||
+            !recipeModel?.curatedMixersBaseModels.isNullOrEmpty()
+        ) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 isFromBarsys360 = true
                 isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
@@ -302,7 +304,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 if (isMlSelect) {
                     val mlqty = round(quantity.toDouble()).toInt()
                     qtyTv.text = "$mlqty ML"
-                }else{
+                } else {
                     //  val ozqty = Constants.ozConverter(quantity.toDouble())
                     val ozqty = Constants.getOZToML(quantity)
                     qtyTv.text = "$ozqty OZ"
@@ -337,7 +339,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         if (isMlSelect) {
                             val mlqty = round(quantity[pos].toDouble()).toInt()
                             qtyTv.text = mlqty.toString() + " ML"
-                        }else {
+                        } else {
                             val ozqty = Constants.getOZToML(quantity[pos])
                             qtyTv.text = ozqty + " OZ"
                         }
@@ -353,7 +355,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     if (isMlSelect) {
                         val mlqty = round(quantity[pos].toDouble()).toInt()
                         qtyTv.text = mlqty.toString() + " ML"
-                    }else {
+                    } else {
                         val ozqty = Constants.getOZToML(quantity[pos])
                         qtyTv.text = ozqty.toString() + " OZ"
                     }
@@ -841,7 +843,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(Constants.StatUserEventMake, true)) {
             if (jsonElement is JsonObject) {
-                BarsysApplication.makeId = Config.getJsonInt(jsonElement as JsonObject, "id")
+                BarsysApplication.makeId = Config.getJsonInt(jsonElement, "id")
                 var statEvent = StatEvent.getStatEventModel(jsonElement)
                 statEventIngredients.clear()
                 if (statEvent != null && !statEvent.stat_user_event_make_ingredient.isNullOrEmpty()) {

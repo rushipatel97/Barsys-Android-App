@@ -3,7 +3,11 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -126,6 +130,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         servingsSlider = findViewById(R.id.servingsSlider)
         tvServingsIndicator = findViewById(R.id.tvServingsIndicator)
         recipeModel = RecipeModel()
+        setLocalBroadCast()
         getIntentInfo()
         setClickListeners()
         setViewPagerButtons()
@@ -729,6 +734,29 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             }
         }
         return false
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("customRecipeBroadcastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(customRecipeBroadcastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(customRecipeBroadcastReceiver, intentFilter)
+        }
+    }
+
+    private val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if ("customRecipeBroadcastReceiver" == intent.action) {
+                val itnt = Intent()
+                itnt.putExtra("tab", 2)
+                itnt.putExtra("recipeId", recipeModel.id)
+                itnt.putExtra("fromRecipeDetails", true)
+                itnt.putExtra("isCustom", recipeModel.isCustom)
+                setResult(RESULT_OK, itnt)
+                finish()
+            }
+        }
     }
 
     override fun onCraftClick(recipeId: Int) {

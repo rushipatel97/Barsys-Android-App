@@ -90,7 +90,6 @@ class MixListDetailsAdapter(
                 } else {
                     likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
                 }
-
             } else {
                 allMixList.likedByYou = 1
                 if (allMixList.isCustom == 1) {
@@ -105,6 +104,7 @@ class MixListDetailsAdapter(
                 likeUnlikeModel,
                 Constants.PostUserFavoritesApiCall
             )
+
             Config.setLikeDislike(allMixList.likedByYou, holder.heartIv)
         }
 

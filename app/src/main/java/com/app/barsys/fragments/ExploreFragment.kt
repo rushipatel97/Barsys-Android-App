@@ -532,8 +532,6 @@ class ExploreFragment : Fragment() {
             layoutTitleTextNine.text = context?.getString(R.string.cocktailsStarterKit)
             val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
             val readyAdapter = ExploreRecipeAdapter(playListCategoryModels, requireContext())
-            val gridLayoutManager = GridLayoutManager(context, 2)
-            gridLayoutManager.orientation = RecyclerView.HORIZONTAL
             recyclerViewNine.layoutManager = layoutManager
             recyclerViewNine.adapter = readyAdapter
             recyclerViewNine.onFlingListener = null

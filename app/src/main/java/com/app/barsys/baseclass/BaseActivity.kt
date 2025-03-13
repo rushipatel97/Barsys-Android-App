@@ -102,6 +102,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.showMessage
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
 import com.app.barsys.utils.Config.Companion.getJsonObject
@@ -722,6 +723,7 @@ open class BaseActivity : AppCompatActivity() {
             }
         } else {
             val userFavoritesModel = UserFavoritesModel()
+            userFavoritesModel.fkUserId = Config.getPrefInt(Constants.userId)
             userFavoritesModel.fkCuratedRecipeDisp = likeUnlikeModel.fkCuratedRecipeDisp
             userFavoritesModel.fkCustomRecipeDisp = likeUnlikeModel.fkCustomRecipeDisp
             userFavoritesModel.isLike = likeUnlikeModel.isLike
@@ -738,7 +740,6 @@ open class BaseActivity : AppCompatActivity() {
                 return
             }
             AppDatabase.getDatabase(context)!!.favRecipeDao().insert(userFavoritesModel)
-
         }
         if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
             AppDatabase.getDatabase(context)!!.userRecipeDao()
@@ -1758,9 +1759,9 @@ open class BaseActivity : AppCompatActivity() {
 
                     if (response.isSuccessful) {
 
-                        if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
+                        /*if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
                             return
-                        }
+                        }*/
                         if (tag.equals(ViewListForRecipe, ignoreCase = true)) {
                             isCountRecipeApiCall = true
                             val recipeCountModels = getRecipeList(response.body()!!)

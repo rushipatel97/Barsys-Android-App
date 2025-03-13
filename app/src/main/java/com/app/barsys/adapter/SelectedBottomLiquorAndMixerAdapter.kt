@@ -69,7 +69,7 @@ class SelectedBottomLiquorAndMixerAdapter(
                     }
                 } else {
                     if (selectedQty >= 0.20) {
-                        selectedQty -= 0.20
+                        selectedQty -= 0.25
                     } else {
                         selectedQty = 0.0
                     }
@@ -108,7 +108,11 @@ class SelectedBottomLiquorAndMixerAdapter(
                         5.0
                     }
                 } else if (!isMlSelect && selectedQty < 25.36) {
-                    selectedQty += 0.20
+                    selectedQty += if (selectedQty == 0.0) {
+                        0.20
+                    } else {
+                        0.25
+                    }
                 }
 
                 if (isMlSelect && selectedQty > 750) {
@@ -120,7 +124,7 @@ class SelectedBottomLiquorAndMixerAdapter(
                 if (isMlSelect && selectedQty < 1500) {
                     selectedQty += 5.0
                 } else if (!isMlSelect && selectedQty < 50.72) {
-                    selectedQty += 0.20
+                    selectedQty += 0.25
                 }
 
                 if (isMlSelect && selectedQty > 1500) {

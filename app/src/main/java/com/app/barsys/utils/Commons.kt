@@ -137,7 +137,6 @@ class Commons {
             val nextTv = dialog.findViewById<TextView>(R.id.nextTv)
             val skipLoginTv = dialog.findViewById<TextView>(R.id.skipLoginTv)
 
-
             nextTv?.setOnClickListener {
                 listener?.onNextClicked()
                 dialog.dismiss()

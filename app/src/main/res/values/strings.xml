@@ -312,7 +312,7 @@
     <string name="recipeDeletedSuccessfully">"Deleted Successfully"</string>
     <string name="createCustomDrink">"Create Custom Drink"</string>
     <string name="warningPourWithCare">"Warning: Pour with Care!"</string>
-    <string name="pouringIntoFunnelFillingTheReservoir">"Pouring into the funnel has a delay in filling the reservoir. so we recommend using a measuring cup to limit the pour to 750ml/25oz. Overfilling may cause the machine to stop functioning properly."</string>
+    <string name="pouringIntoFunnelFillingTheReservoir">"Pouring into the funnel has a delay in filling the reservoir. So, we recommend using a measuring cup to limit the pour to 750ml/25.36oz. Overfilling may cause the machine to stop functioning properly."</string>
     <string name="gotIt">Got it!</string>
     <string name="doNotRemindMeForAWeek">Don\'t remind me for a week</string>
     <string name="liqueurNotMatchingInStations">Liqueur Ingredients not matching in stations.</string>

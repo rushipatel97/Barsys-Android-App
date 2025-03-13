@@ -82,7 +82,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         setContentView(R.layout.activity_my_favorites)
         init()
         setLocalBroadCast()
-        setFavoriteLayout()
     }
 
     private fun setLocalBroadCast() {
@@ -123,7 +122,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         if (userFavoritesModelList.size > 0) {
             noDataFoundTv.visibility = View.GONE
             myFavoritesRv.visibility = View.VISIBLE
-            for (i in userFavoritesModels.indices) {
+            for (i in userFavoritesModelList.indices) {
                 val recipeModel: RecipeModel? =
                     AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(
                         userFavoritesModels[i].fkCuratedRecipeDisp
@@ -151,10 +150,10 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 recipeModels.add(recipeModel)
             }
 
-            val deleted_recipe = userRecipeModels.find { it.id == 176767 && it.fkUserId == 72641 }
+            val deleted_recipe = userFavoritesModelList.find { it.id == 176767 && it.fkUserId == 72641 }
+            userFavoritesModelList.remove(deleted_recipe)
 
-            userRecipeModels.remove(deleted_recipe)
-            if (userRecipeModels.isEmpty()) {
+            if (recipeModels.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE
                 myFavoritesRv.visibility = View.GONE
             }
@@ -166,8 +165,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                     this,
                     this
                 )
-            myFavoritesRv.layoutManager =
-                LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            myFavoritesRv.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
             myFavoritesRv.adapter = readyAdapter
             myFavoritesRv.onFlingListener = null
 
@@ -253,7 +251,11 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-
+        if (tag == Constants.PostUserFavoritesApiCall || tag == Constants.StatUserEventLike) {
+            getUserFavourite(this, Constants.GetUserFavoritesApiCall)
+        } else if (tag == Constants.GetUserFavoritesApiCall) {
+            setFavoriteLayout()
+        }
     }
 
     override fun onDeleteCount(position: Int) {
@@ -694,6 +696,11 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         dialog.show()
     }
 
+    override fun onResume() {
+        super.onResume()
+        getUserFavourite(this, Constants.GetUserFavoritesApiCall)
+    }
+
     fun openDialog2(hashMap2: HashMap<String, BLEdevice>) {
         if (searchableDeviceDialog == null || !searchableDeviceDialog!!.isShowing) {
             //searchableDeviceDialog!!.dismiss()
@@ -749,7 +756,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
             if (countDownTimer == null) {
                 startCountdown()
             }
-
         }
 
         searchableDeviceDialog!!.setOnDismissListener {

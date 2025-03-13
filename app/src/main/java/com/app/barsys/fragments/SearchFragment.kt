@@ -297,7 +297,6 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
     }
 
     fun searchFilter(which: Int, searchTerm: String, offset: Int) {
-        Log.e("TAG", "searchFilter: which=" + which)
         if (which == 1) {
             if (searchTerm.isEmpty()) {
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
@@ -309,7 +308,6 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
 
             filterRecipes.addAll(recipes)
             if (filterRecipes.isEmpty()) {
-                Log.e("TAG", "called2")
                 noDataFoundTv.visibility = View.VISIBLE
             } else {
                 noDataFoundTv.visibility = View.GONE
@@ -324,13 +322,11 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                     filterPlayListCategoryModels.add(lm)
                 }
             }
-            Log.e("TAG", "called 3=" + filterPlayListCategoryModels.size)
             if (filterPlayListCategoryModels.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE
             } else {
                 noDataFoundTv.visibility = View.GONE
             }
-            Log.e("TAG", "searchFilter: " + filterPlayListCategoryModels.size)
             if (this::mixlistAdapter.isInitialized) {
                 mixlistAdapter.notifyDataSetChanged()
             }

@@ -456,18 +456,17 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             val likeUnlikeModel: LikeUnlikeModel
             if (recipeModel.likedByYou == 1) {
                 recipeModel.likedByYou = 0
-                if (isCustom) {
-                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                likeUnlikeModel = if (isCustom) {
+                    LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
                 } else {
-                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                    LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
                 }
-
             } else {
                 recipeModel.likedByYou = 1
-                if (isCustom) {
-                    likeUnlikeModel = LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
+                likeUnlikeModel = if (isCustom) {
+                    LikeUnlikeModel(0, recipeModel.id, recipeModel.likedByYou)
                 } else {
-                    likeUnlikeModel = LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
+                    LikeUnlikeModel(recipeModel.id, 0, recipeModel.likedByYou)
                 }
             }
 
@@ -682,7 +681,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                     intent.putExtra("recipeId", recipeModel.id)
                     startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 }
-
             } else {
                 //showToast(resources.getString(R.string.str_device_not_connected))
                 openDeviceConnectPopup()
