@@ -43,6 +43,7 @@ import com.app.barsys.activities.BarsActivity;
 import com.app.barsys.activities.BlogDetailsActivity;
 import com.app.barsys.activities.CrowdFavoritesListActivity;
 import com.app.barsys.activities.HomeActivity;
+import com.app.barsys.activities.MedyoRecipeActivity;
 import com.app.barsys.activities.MixDetailsActivity;
 import com.app.barsys.activities.MixologistActivity;
 import com.app.barsys.activities.MyFavoritesActivity;
@@ -177,6 +178,10 @@ public class BLservice implements DataListener {
                                             if (!isSearchDialogCancel) {
                                                 Log.e("checkBluetoothFunction", "deviceAdded: ");
                                                 ((MyFavoritesActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MedyoRecipeActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                ((MedyoRecipeActivity) activity).openDialog2(hashMap);
                                             }
                                         }
                                     }

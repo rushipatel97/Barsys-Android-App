@@ -253,7 +253,11 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag == Constants.PostUserFavoritesApiCall || tag == Constants.StatUserEventLike) {
             getUserFavourite(this, Constants.GetUserFavoritesApiCall)
-        } else if (tag == Constants.GetUserFavoritesApiCall) {
+        } else if (tag.equals(Constants.GetUserFavoritesApiCall, ignoreCase = true)) {
+            val userFavoritesModels: java.util.ArrayList<UserFavoritesModel> =
+                UserFavoritesModel.getUserFavorite(jsonElement)
+            AppDatabase.getDatabase(this)!!.favRecipeDao().deleteAll()
+            AppDatabase.getDatabase(this)!!.favRecipeDao().insertAll(userFavoritesModels)
             setFavoriteLayout()
         }
     }

@@ -93,8 +93,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         //activity = this
         if (isFromMakeAgain) {
+            setOnResume()
             Handler().postDelayed(Runnable {
-                setOnResume()
                 mBindedService!!.startCommand()
             }, 2000)
         } else {
@@ -140,7 +140,6 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         context = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
-
         if (recipeId != 0) {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
             if (recipeModel != null) {
@@ -175,38 +174,36 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             return
         }
 
-        if (!recipeModel?.curatedIngredientsBaseModels.isNullOrEmpty() ||
-            !recipeModel?.curatedMixersBaseModels.isNullOrEmpty()
+        if (recipeModel!!.curatedIngredientsBaseModels.isNotEmpty() ||
+            recipeModel!!.curatedMixersBaseModels.isNotEmpty()
         ) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 isFromBarsys360 = true
                 isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
-
                 if (isFromParentChildCheck) {
                     val json = intent.getStringExtra("parentChildMapJson")
-                    if (!json.isNullOrEmpty()) {
+                    Log.d("TAG", "onCreate: get recipeid and parentchildcheck in :::: $recipeId, $json, $isFromParentChildCheck, ${Gson().toJson(recipeModel)}")
+                    message = if (!json.isNullOrEmpty()) {
                         val gson = Gson()
                         val type = object : TypeToken<HashMap<Int, Int>>() {}.type
                         val parentChildMap: HashMap<Int, Int> = gson.fromJson(json, type)
-                        message = makeStringFor360(
+                        makeStringFor360(
                             recipeModel!!.curatedIngredientsBaseModels,
                             recipeModel!!.curatedMixersBaseModels,
                             parentChildMap
                         )
                     } else {
-                        message = makeStringFor360(
+                        makeStringFor360(
                             recipeModel!!.curatedIngredientsBaseModels,
                             recipeModel!!.curatedMixersBaseModels
                         )
                     }
-
                 } else {
                     message = makeStringFor360(
                         recipeModel!!.curatedIngredientsBaseModels,
                         recipeModel!!.curatedMixersBaseModels
                     )
                 }
-
 
                 Log.e("messageFor360", ": " + message)
             } else {

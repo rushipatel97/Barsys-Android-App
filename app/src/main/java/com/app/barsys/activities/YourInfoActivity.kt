@@ -26,6 +26,7 @@ import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getJsonObject
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.REQUEST_CAMERA_PERMISSION
 import com.app.barsys.utils.ImagePickerCustomDialog
@@ -56,7 +57,8 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_your_info)
         init()
-        setData()
+        loginApiCallv1(this, Config.getPrefString(Constants.phoneNumber)!!, "loginV1")
+        /*setData()*/
     }
 
     private fun setData() {
@@ -110,7 +112,7 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         val dateOfBirth = Config.getPrefLong(Constants.userDob)
         if (dateOfBirth != 0L) {
             userModelUpdate.is_user_migration_dob_updated = "1"
-            userModelUpdate.dateOfBirth = dateOfBirth!!
+            userModelUpdate.dateOfBirth = dateOfBirth
         }
 
         userModelUpdate.is_user_migration_user_name_updated = "1"
@@ -272,7 +274,22 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
 
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        if (tag.equals(Constants.UploadImage, ignoreCase = true)) {
+        if (tag.equals("loginV1", ignoreCase = true)) {
+            if (!jsonElement?.isJsonNull!!) {
+                val user: JsonObject? = getJsonObject(jsonElement.asJsonObject, "user")
+                val username: String = Config.getJsonString(user, "username")
+                val userImage = Config.getJsonString(user, "userDisplayImage")
+                val email: String = Config.getJsonString(user, "email")
+                val phone_number = Config.getJsonString(user, "phone_number")
+                Config.setPrefString(Constants.userDisplayImage, userImage)
+                Config.setPrefString(Constants.phoneNumber, phone_number)
+                Config.setPrefString(Constants.userEmail, email)
+                Config.setPrefString(Constants.userName, username)
+                setData()
+            } else {
+                showToast("Info not update")
+            }
+        } else if (tag.equals(Constants.UploadImage, ignoreCase = true)) {
             if (jsonElement is JsonObject) {
                 profileImageString =
                     Config.getJsonString(jsonElement.getAsJsonObject(), "ImageUrl")

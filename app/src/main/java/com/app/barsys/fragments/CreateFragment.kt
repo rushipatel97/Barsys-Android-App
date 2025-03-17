@@ -220,7 +220,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             mixerButtonTv.setBackgroundColor(Color.TRANSPARENT)
             mixerButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = true
-            selectionTextTv.text = "Add Liquor Inventory"
+            selectionTextTv.text = "My Liquor Inventory"
             setLiquorData()
         }
 
@@ -232,7 +232,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             liqourButtonTv.setBackgroundColor(Color.TRANSPARENT)
             liqourButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = false
-            selectionTextTv.text = "Add Mixer Inventory"
+            selectionTextTv.text = "My Mixer Inventory"
             setMixerData()
         }
 
