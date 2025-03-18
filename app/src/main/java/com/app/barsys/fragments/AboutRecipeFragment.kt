@@ -45,6 +45,7 @@ class AboutRecipeFragment : Fragment {
         val infoLayout3: LinearLayout = view.findViewById(R.id.infoLayout3)
         val infoLayout4: LinearLayout = view.findViewById(R.id.infoLayout4)
         val nameLayout: RelativeLayout = view.findViewById(R.id.nameLayout)
+        recipeModel = RecipeModel()
 
 
         if (recipeModel.fkPublishedBy != 0) {

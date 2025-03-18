@@ -284,7 +284,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     if (recipeModel != null) {
                         recipeModels.add(recipeModel)
                     } else {
-                        recipeModels.add(setCustomRecipeData(rIds))
+                        if (setCustomRecipeData(rIds) != null) {
+                            recipeModels.add(setCustomRecipeData(rIds)!!)
+                        }
                     }
                 }
             }
@@ -304,88 +306,92 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         }
     }
 
-    private fun setCustomRecipeData(recipeId: Int): RecipeModel {
+    private fun setCustomRecipeData(recipeId: Int): RecipeModel? {
         val userRecipeModel =
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
-        val stringBuilder = java.lang.StringBuilder()
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
+        if (userRecipeModel == null) {
+            return null
+        } else {
+            val stringBuilder = java.lang.StringBuilder()
 
-        val recipeModel = RecipeModel()
-        recipeModel.name = userRecipeModel.name
-        recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
-        recipeModel.isCustom = 1
-        recipeModel.id = userRecipeModel.id
-        recipeModel.image = userRecipeModel.image
-        recipeModel.description = userRecipeModel.description
-        recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
-        recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
-        recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
-        recipeModel.authorName = userRecipeModel.authorName
-        recipeModel.likedByYou = userRecipeModel.likedByYou
+            val recipeModel = RecipeModel()
+            recipeModel.name = userRecipeModel.name
+            recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+            recipeModel.isCustom = 1
+            recipeModel.id = userRecipeModel.id
+            recipeModel.image = userRecipeModel.image
+            recipeModel.description = userRecipeModel.description
+            recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+            recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+            recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+            recipeModel.authorName = userRecipeModel.authorName
+            recipeModel.likedByYou = userRecipeModel.likedByYou
 
-        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+            val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
-        val userCuratedIngredientsBaseModel =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+            val userCuratedIngredientsBaseModel =
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
 
-        for (mixer in userCuratedIngredientsBaseModel!!) {
-            val curatedMixer = CuratedIngredientsBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-            curatedMixer.name = mixer.name
-            bases.add(curatedMixer)
-            stringBuilder.append(mixer.name).append(", ")
-        }
-        recipeModel.curatedIngredientsBaseModels = bases
+            for (mixer in userCuratedIngredientsBaseModel!!) {
+                val curatedMixer = CuratedIngredientsBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                curatedMixer.name = mixer.name
+                bases.add(curatedMixer)
+                stringBuilder.append(mixer.name).append(", ")
+            }
+            recipeModel.curatedIngredientsBaseModels = bases
 
-        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
-        val userCuratedMixersBaseModels =
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+            val userCuratedMixersBaseModels =
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
 
-        for (mixer in userCuratedMixersBaseModels!!) {
-            val curatedMixer = CuratedMixersBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
-            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
-            curatedMixer.name = mixer.name
-            mixers.add(curatedMixer)
-            stringBuilder.append(mixer.name).append(", ")
-        }
-        recipeModel.curatedMixersBaseModels = mixers
+            for (mixer in userCuratedMixersBaseModels!!) {
+                val curatedMixer = CuratedMixersBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+                curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                curatedMixer.name = mixer.name
+                mixers.add(curatedMixer)
+                stringBuilder.append(mixer.name).append(", ")
+            }
+            recipeModel.curatedMixersBaseModels = mixers
 
-        val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+            val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
-        val userCuratedIngredientsGarnishModels =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
-                ?.getAllById(recipeId)
+            val userCuratedIngredientsGarnishModels =
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                    ?.getAllById(recipeId)
 
-        for (mixer in userCuratedIngredientsGarnishModels!!) {
-            if (mixer.requiredExtra == 1) {
-                val curatedMixer = CuratedIngredientsGarnishModel()
-                curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
-                    ?.getNameById(mixer.fkIngredientGarnish)
-                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
-                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
-                curatedMixer.requiredExtra = mixer.requiredExtra
-                garnishes.add(curatedMixer)
-                stringBuilder.append(curatedMixer.name).append(", ")
+            for (mixer in userCuratedIngredientsGarnishModels!!) {
+                if (mixer.requiredExtra == 1) {
+                    val curatedMixer = CuratedIngredientsGarnishModel()
+                    curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                        ?.getNameById(mixer.fkIngredientGarnish)
+                    curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                    curatedMixer.requiredExtra = mixer.requiredExtra
+                    garnishes.add(curatedMixer)
+                    stringBuilder.append(curatedMixer.name).append(", ")
+                }
+
+            }
+            var s = stringBuilder.toString().trim { it <= ' ' }
+            if (s.endsWith(",")) {
+                s = s.substring(0, s.length - 1)
+            }
+            s = s.split(",").joinToString(", ") { word ->
+                word.trim().lowercase().replaceFirstChar {
+                    if (it.isLowerCase()) it.titlecase() else it.toString()
+                }
             }
 
+            recipeModel.recipesIngredients = s
+            recipeModel.curatedIngredientsGarnishModels = garnishes
+            return recipeModel
         }
-        var s = stringBuilder.toString().trim { it <= ' ' }
-        if (s.endsWith(",")) {
-            s = s.substring(0, s.length - 1)
-        }
-        s = s.split(",").joinToString(", ") { word ->
-            word.trim().lowercase().replaceFirstChar {
-                if (it.isLowerCase()) it.titlecase() else it.toString()
-            }
-        }
-
-        recipeModel.recipesIngredients = s
-        recipeModel.curatedIngredientsGarnishModels = garnishes
-        return recipeModel
     }
 
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {

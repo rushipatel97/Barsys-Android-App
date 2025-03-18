@@ -215,7 +215,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                     }
                     requireActivity().startActivityForResult(intent, 111)
                 } else {
-                    var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                    val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                     if (isMlSelect) {
                         Commons.showMessage(
                             context,

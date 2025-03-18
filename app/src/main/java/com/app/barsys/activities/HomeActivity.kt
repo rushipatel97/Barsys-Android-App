@@ -2774,9 +2774,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }, 100)
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
             val stationFragment = if (::fragment2.isInitialized) fragment2.fragmentAdapter.getItem(1) as StationFragment else null
             if (stationFragment == null) {
+                val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
                     setTab(isTabSelected)
                     if (isTabSelected == 2) {

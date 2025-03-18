@@ -39,6 +39,9 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
+import com.app.barsys.models.UserCuratedIngredientsBaseModel
+import com.app.barsys.models.UserCuratedIngredientsGarnishModel
+import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -70,6 +73,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
+
     /*private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
@@ -150,7 +154,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 recipeModels.add(recipeModel)
             }
 
-            val deleted_recipe = userFavoritesModelList.find { it.id == 176767 && it.fkUserId == 72641 }
+            val deleted_recipe =
+                userFavoritesModelList.find { it.id == 176767 && it.fkUserId == 72641 }
             userFavoritesModelList.remove(deleted_recipe)
 
             if (recipeModels.isEmpty()) {
@@ -165,7 +170,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                     this,
                     this
                 )
-            myFavoritesRv.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+            myFavoritesRv.layoutManager =
+                LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
             myFavoritesRv.adapter = readyAdapter
             myFavoritesRv.onFlingListener = null
 
@@ -258,19 +264,103 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 UserFavoritesModel.getUserFavorite(jsonElement)
             AppDatabase.getDatabase(this)!!.favRecipeDao().deleteAll()
             AppDatabase.getDatabase(this)!!.favRecipeDao().insertAll(userFavoritesModels)
+            getRecipeApicall(this, Constants.RecipeApiCall)
+        } else if (tag.equals(Constants.RecipeApiCall, ignoreCase = true)) {
+            Log.d("TAG", "success: I am here 1 -- curated recipes")
+            val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
+            if (!recipeModels.isNullOrEmpty()) {
+                Constants.normalizeRecipeModels(recipeModels)
+            }
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.deleteAll()
+            val ingre: ArrayList<CuratedIngredientsBaseModel> =
+                ArrayList()
+            for (i in recipeModels.indices) {
+                ingre.addAll(recipeModels[i].curatedIngredientsBaseModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.insertAll(ingre)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.deleteAll()
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+            for (i in recipeModels.indices) {
+                mixers.addAll(recipeModels[i].curatedMixersBaseModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.insertAll(mixers)
+
+            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.deleteAll()
+            val garni: ArrayList<CuratedIngredientsGarnishModel> =
+                ArrayList<CuratedIngredientsGarnishModel>()
+            for (i in recipeModels.indices) {
+                garni.addAll(recipeModels[i].curatedIngredientsGarnishModels)
+            }
+            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.insertAll(garni)
+
+            val recipeModelss: List<RecipeModel> = Config.getRecipes(
+                this, AppDatabase.getDatabase(this)!!.recipeDao()!!.all
+            )
+            AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
+
+            getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
+        } else if (tag.equals(Constants.UserRecipeGetApiCall2, ignoreCase = true)) {
+            Log.d("TAG", "success: I am here 2 -- custom recipes")
+            val recipeModels: java.util.ArrayList<UserRecipeModel> =
+                UserRecipeModel().getAllUserRecipe(jsonElement!!)
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAll()
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
+            val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
+                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
+            for (i in recipeModels.indices) {
+                for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
+                    recipeModels[i].userCuratedIngredientsBaseModels.get(k).name =
+                        AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
+                            recipeModels[i].userCuratedIngredientsBaseModels.get(k).fkIngredientBase
+                        )
+                }
+                ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
+            }
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
+            val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
+                java.util.ArrayList<UserCuratedMixersBaseModel>()
+            for (i in recipeModels.indices) {
+                for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
+                    recipeModels[i].userCuratedMixersBaseModels.get(k).name =
+                        AppDatabase.getDatabase(this)?.mixersDao()?.getName(
+                            recipeModels[i].userCuratedMixersBaseModels.get(k).fkIngredientMixer
+                        )
+                }
+                mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
+            }
+            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
+            val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
+                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
+            for (i in recipeModels.indices) {
+                garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
+            }
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
+            val userId: Int = Config.getPrefInt(Constants.userId)
+            val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
+                this,
+                AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
+            )
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
+
             setFavoriteLayout()
         }
     }
 
     override fun onDeleteCount(position: Int) {
-        if (userFavoritesModelList.isNotEmpty()) {
+        /*if (userFavoritesModelList.isNotEmpty()) {
             userFavoritesModelList.removeAt(position)
             if (userFavoritesModelList.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE
                 myFavoritesRv.visibility = View.GONE
             }
-
-        }
+        }*/
     }
 
     private fun checkPerishableIngredientsInStationsDialog(): Boolean {
@@ -329,7 +419,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                     mixerallIds = java.util.ArrayList()
                     parentChildMap.clear()
 
-                    val curatedRecipe = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                    val curatedRecipe =
+                        AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
                     if (curatedRecipe != null) {
                         recipeModel = curatedRecipe
                         recipeModel.curatedIngredientsGarnishModels =
@@ -338,7 +429,8 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                         recipeModel = Config.getRecipe(this, recipeModel)
                         recipeModel.isCustom = 0
                     } else {
-                        val userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+                        val userCuratedRecipe =
+                            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
                         val customRecipeModel = RecipeModel()
                         customRecipeModel.id = userCuratedRecipe.id
                         customRecipeModel.name = userCuratedRecipe.name
@@ -349,37 +441,57 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                         customRecipeModel.likedByYou = userCuratedRecipe.likedByYou
                         customRecipeModel.isCustom = 1
 
-                        val userCuratedBase = AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(userCuratedRecipe.id)!!
+                        val userCuratedBase =
+                            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
+                                ?.getAll(userCuratedRecipe.id)!!
                         for (userBase in userCuratedBase) {
                             val curatedIngredientBaseModel = CuratedIngredientsBaseModel()
                             curatedIngredientBaseModel.id = userBase.id
                             curatedIngredientBaseModel.name = userBase.name
                             curatedIngredientBaseModel.fkIngredientBase = userBase.fkIngredientBase
-                            curatedIngredientBaseModel.baseQuantValue = userBase.baseQuantValue!!.toDouble()
-                            curatedIngredientBaseModel.fkNewIngredientBase = userBase.fkNewIngredientBase
-                            customRecipeModel.curatedIngredientsBaseModels.add(curatedIngredientBaseModel)
+                            curatedIngredientBaseModel.baseQuantValue =
+                                userBase.baseQuantValue!!.toDouble()
+                            curatedIngredientBaseModel.fkNewIngredientBase =
+                                userBase.fkNewIngredientBase
+                            customRecipeModel.curatedIngredientsBaseModels.add(
+                                curatedIngredientBaseModel
+                            )
                         }
 
-                        val userCuratedMixer = AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(userCuratedRecipe.id)!!
+                        val userCuratedMixer =
+                            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()
+                                ?.getAll(userCuratedRecipe.id)!!
                         for (userMixer in userCuratedMixer) {
                             val curatedIngredientMixerModel = CuratedMixersBaseModel()
                             curatedIngredientMixerModel.id = userMixer.id
                             curatedIngredientMixerModel.name = userMixer.name
-                            curatedIngredientMixerModel.fkIngredientMixer = userMixer.fkIngredientMixer
+                            curatedIngredientMixerModel.fkIngredientMixer =
+                                userMixer.fkIngredientMixer
                             curatedIngredientMixerModel.mixerQuantValue = userMixer.mixerQuantValue
-                            curatedIngredientMixerModel.fkNewIngredientMixer = userMixer.fkNewIngredientMixer
-                            customRecipeModel.curatedMixersBaseModels.add(curatedIngredientMixerModel)
+                            curatedIngredientMixerModel.fkNewIngredientMixer =
+                                userMixer.fkNewIngredientMixer
+                            customRecipeModel.curatedMixersBaseModels.add(
+                                curatedIngredientMixerModel
+                            )
                         }
 
-                        val userCuratedGarnish = AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.getAllById(userCuratedRecipe.id)!!
+                        val userCuratedGarnish =
+                            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                                ?.getAllById(userCuratedRecipe.id)!!
                         for (userGarnish in userCuratedGarnish) {
                             val curatedIngredientGarnishModel = CuratedIngredientsGarnishModel()
                             curatedIngredientGarnishModel.id = userGarnish.id
-                            curatedIngredientGarnishModel.fkIngredientGarnish = userGarnish.fkIngredientGarnish
-                            curatedIngredientGarnishModel.garnishQuantMetric = userGarnish.garnishQuantMetric?.toInt()!!
-                            curatedIngredientGarnishModel.garnishQuantValue = userGarnish.garnishQuantValue?.toDouble()!!
-                            curatedIngredientGarnishModel.fkNewIngredientGarnish = userGarnish.fkNewIngredientGarnish
-                            customRecipeModel.curatedIngredientsGarnishModels.add(curatedIngredientGarnishModel)
+                            curatedIngredientGarnishModel.fkIngredientGarnish =
+                                userGarnish.fkIngredientGarnish
+                            curatedIngredientGarnishModel.garnishQuantMetric =
+                                userGarnish.garnishQuantMetric?.toInt()!!
+                            curatedIngredientGarnishModel.garnishQuantValue =
+                                userGarnish.garnishQuantValue?.toDouble()!!
+                            curatedIngredientGarnishModel.fkNewIngredientGarnish =
+                                userGarnish.fkNewIngredientGarnish
+                            customRecipeModel.curatedIngredientsGarnishModels.add(
+                                curatedIngredientGarnishModel
+                            )
                         }
                         recipeModel = customRecipeModel
                     }

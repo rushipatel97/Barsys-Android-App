@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.EditText
 import android.widget.ImageView
@@ -64,6 +65,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     private var cnt = 0
     private var mixListId = 0
     private val STORAGE_PERMISSION_CODE = 101
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_create_edit_mix_list)
@@ -86,15 +88,18 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             editImageTv.text = "Add"
             noDataFoundTv.visibility = View.VISIBLE
             mixListRecipeRv.visibility = View.GONE
-            var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
-            var recipeId = intent.getIntExtra("recipeId", 0)
+            val isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
+            val recipeId = intent.getIntExtra("recipeId", 0)
+
             if (isFromRecipe) {
                 noDataFoundTv.visibility = View.GONE
                 mixListRecipeRv.visibility = View.VISIBLE
                 integers.add(recipeId)
-                var isCustom = intent.getBooleanExtra("isCustom", false)
+                val isCustom = intent.getBooleanExtra("isCustom", false)
                 if (isCustom) {
-                    recipeModelsList.add(setCustomRecipeData(recipeId))
+                    if (setCustomRecipeData(recipeId) != null) {
+                        recipeModelsList.add(setCustomRecipeData(recipeId)!!)
+                    }
                 } else {
                     recipeModelsList = AppDatabase.getDatabase(this)!!.recipeDao()!!
                         .getAllById(recipeId) as ArrayList<RecipeModel>
@@ -104,88 +109,93 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
         }
     }
 
-    private fun setCustomRecipeData(recipeId: Int): RecipeModel {
+    private fun setCustomRecipeData(recipeId: Int): RecipeModel? {
+        Log.d("TAG", "setCustomRecipeData: for mixlist: $recipeId")
         val userRecipeModel =
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
-        val stringBuilder = java.lang.StringBuilder()
+            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
+        if (userRecipeModel == null) {
+            return null
+        } else {
+            val stringBuilder = java.lang.StringBuilder()
 
-        var recipeModel = RecipeModel()
-        recipeModel.name = userRecipeModel.name
-        recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
-        recipeModel.isCustom = 1
-        recipeModel.id = userRecipeModel.id
-        recipeModel.image = userRecipeModel.image
-        recipeModel.description = userRecipeModel.description
-        recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
-        recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
-        recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
-        recipeModel.authorName = userRecipeModel.authorName
-        recipeModel.likedByYou = userRecipeModel.likedByYou
+            val recipeModel = RecipeModel()
+            recipeModel.name = userRecipeModel.name
+            recipeModel.additionalInstrucutions = userRecipeModel.additionalInstrucutions
+            recipeModel.isCustom = 1
+            recipeModel.id = userRecipeModel.id
+            recipeModel.image = userRecipeModel.image
+            recipeModel.description = userRecipeModel.description
+            recipeModel.fkIngredientGlass = userRecipeModel.fkIngrediendGlass
+            recipeModel.fkIngredientIce = userRecipeModel.fkIngredientIce
+            recipeModel.iceQuantValue = userRecipeModel.iceQuantValue.toDouble()
+            recipeModel.authorName = userRecipeModel.authorName
+            recipeModel.likedByYou = userRecipeModel.likedByYou
 
-        val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
+            val bases: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
 
-        val userCuratedIngredientsBaseModel =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
+            val userCuratedIngredientsBaseModel =
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(recipeId)
 
-        for (mixer in userCuratedIngredientsBaseModel!!) {
-            val curatedMixer = CuratedIngredientsBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-            curatedMixer.name = mixer.name
-            bases.add(curatedMixer)
-            stringBuilder.append(mixer.name).append(", ")
-        }
-        recipeModel.curatedIngredientsBaseModels = bases
+            for (mixer in userCuratedIngredientsBaseModel!!) {
+                val curatedMixer = CuratedIngredientsBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
+                curatedMixer.name = mixer.name
+                bases.add(curatedMixer)
+                stringBuilder.append(mixer.name).append(", ")
+            }
+            recipeModel.curatedIngredientsBaseModels = bases
 
-        val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
+            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
-        val userCuratedMixersBaseModels =
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+            val userCuratedMixersBaseModels =
+                AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(recipeId)
 
-        for (mixer in userCuratedMixersBaseModels!!) {
-            val curatedMixer = CuratedMixersBaseModel()
-            curatedMixer.id = mixer.id
-            curatedMixer.mixerQuantValue = mixer.mixerQuantValue
-            curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
-            curatedMixer.name = mixer.name
-            mixers.add(curatedMixer)
-            stringBuilder.append(mixer.name).append(", ")
-        }
-        recipeModel.curatedMixersBaseModels = mixers
+            for (mixer in userCuratedMixersBaseModels!!) {
+                val curatedMixer = CuratedMixersBaseModel()
+                curatedMixer.id = mixer.id
+                curatedMixer.mixerQuantValue = mixer.mixerQuantValue
+                curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
+                curatedMixer.name = mixer.name
+                mixers.add(curatedMixer)
+                stringBuilder.append(mixer.name).append(", ")
+            }
+            recipeModel.curatedMixersBaseModels = mixers
 
-        val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
+            val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
-        val userCuratedIngredientsGarnishModels =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
-                ?.getAllById(recipeId)
+            val userCuratedIngredientsGarnishModels =
+                AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                    ?.getAllById(recipeId)
 
-        for (mixer in userCuratedIngredientsGarnishModels!!) {
-            if (mixer.requiredExtra == 1) {
-                val curatedMixer = CuratedIngredientsGarnishModel()
-                curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
-                    ?.getNameById(mixer.fkIngredientGarnish)
-                curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
-                curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
-                curatedMixer.requiredExtra = mixer.requiredExtra
-                garnishes.add(curatedMixer)
-                stringBuilder.append(curatedMixer.name).append(", ")
+            for (mixer in userCuratedIngredientsGarnishModels!!) {
+                if (mixer.requiredExtra == 1) {
+                    val curatedMixer = CuratedIngredientsGarnishModel()
+                    curatedMixer.name = AppDatabase.getDatabase(this)?.garnishDao()
+                        ?.getNameById(mixer.fkIngredientGarnish)
+                    curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
+                    curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
+                    curatedMixer.garnishQuantMetric = mixer.garnishQuantMetric!!.toInt()
+                    curatedMixer.requiredExtra = mixer.requiredExtra
+                    garnishes.add(curatedMixer)
+                    stringBuilder.append(curatedMixer.name).append(", ")
+                }
+
+            }
+            var s = stringBuilder.toString().trim { it <= ' ' }
+            if (s.endsWith(",")) {
+                s = s.substring(0, s.length - 1)
+            }
+            s = s.split(",").joinToString(", ") { word ->
+                word.trim().lowercase().replaceFirstChar {
+                    if (it.isLowerCase()) it.titlecase() else it.toString()
+                }
             }
 
+            recipeModel.recipesIngredients = s
+            recipeModel.curatedIngredientsGarnishModels = garnishes
+            return recipeModel
         }
-        var s = stringBuilder.toString().trim { it <= ' ' }
-        if (s.endsWith(",")) {
-            s = s.substring(0, s.length - 1)
-        }
-        s = s.split(",").joinToString(", ") { word ->
-            word.trim().lowercase().replaceFirstChar {
-                if (it.isLowerCase()) it.titlecase() else it.toString()
-            }
-        }
-
-        recipeModel.recipesIngredients = s
-        recipeModel.curatedIngredientsGarnishModels = garnishes
-        return recipeModel
     }
 
     private fun setRecipeData() {
@@ -245,7 +255,9 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 if (recipeModel != null) {
                     recipeModelsList.add(recipeModel)
                 } else {
-                    recipeModelsList.add(setCustomRecipeData(id))
+                    if (setCustomRecipeData(id) != null) {
+                        recipeModelsList.add(setCustomRecipeData(id)!!)
+                    }
                 }
 
             }
@@ -393,7 +405,9 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                 mixListRecipeRv.visibility = View.VISIBLE
                 noDataFoundTv.visibility = View.GONE
 
-                recipeModelsList.add(setCustomRecipeData(recipeId))
+                if (setCustomRecipeData(recipeId) != null) {
+                    recipeModelsList.add(setCustomRecipeData(recipeId)!!)
+                }
                 setAdapter()
             } else if (id != null && id != 0) {
                 val isLike = data.getIntExtra("isLike", 0)
