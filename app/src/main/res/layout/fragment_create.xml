@@ -204,7 +204,7 @@
                         android:layout_toEndOf="@id/addicon"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:letterSpacing="0.01"
-                            android:text="My Liquor Inventory"
+                            android:text="Base Spirits"
                         android:textColor="@color/white"
                         android:textSize="16dp" />
 

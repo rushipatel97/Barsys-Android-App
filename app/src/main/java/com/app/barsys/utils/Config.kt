@@ -845,18 +845,20 @@ class Config {
             val pointFourTv = dialog.findViewById<TextView>(R.id.pointFourTv)
             val pointFiveTv = dialog.findViewById<TextView>(R.id.pointFiveTv)
             val pointSixTv = dialog.findViewById<TextView>(R.id.pointSixTv)
+            val tvIndentFive = dialog.findViewById<TextView>(R.id.tvIndentFive)
+            val tvIndentSix = dialog.findViewById<TextView>(R.id.tvIndentSix)
             val pointFourLayout = dialog.findViewById<LinearLayout>(R.id.pointFourLayout)
             val pointFiveLayout = dialog.findViewById<LinearLayout>(R.id.pointFiveLayout)
             val pointSixLayout = dialog.findViewById<LinearLayout>(R.id.pointSixLayout)
             val triangleIv = dialog.findViewById<ImageView>(R.id.triangleIv)
 
             if (fromWhichScreen == 1) {
-                pointOneTv.text = "Add liquor and mixer to \'My Bar.\'"
-                pointTwoTv.text = "View cocktail recipes under \'Ready to Pour.\'"
+                pointOneTv.text = "Add base spirit and mixer to \"My Bar.\""
+                pointTwoTv.text = "View cocktail recipes under \"Ready to Pour.\""
                 pointThreeTv.text = "Select a cocktail and enjoy!"
             } else if (fromWhichScreen == 2) {
-                pointOneTv.text = "Add ingredients to \'Stations.\'"
-                pointTwoTv.text = "View cocktail recipes under \'Ready to Pour.\'"
+                pointOneTv.text = "Add ingredients to \"Stations.\""
+                pointTwoTv.text = "View cocktail recipes under \"Ready to Pour.\""
                 pointThreeTv.text = "Select a cocktail and enjoy!"
             } else if (fromWhichScreen == 3) {
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -868,7 +870,9 @@ class Config {
                     pointFiveTv.text = "Station Menu: Add ingredients for drink crafting."
                     pointSixTv.text =
                         "Disconnect: Use this option to unpair your Barsys 360 when finished."
-                    pointFourLayout.visibility = View.VISIBLE
+                    tvIndentFive.text = String.format("4. ")
+                    tvIndentSix.text = String.format("5. ")
+                    pointFourLayout.visibility = View.GONE
                     pointFiveLayout.visibility = View.VISIBLE
                     pointSixLayout.visibility = View.VISIBLE
                 } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -880,7 +884,8 @@ class Config {
                         "Tutorials: Access step-by-step guides for using the Coaster 2.0."
                     pointFiveTv.text =
                         "My Bar: Input and manage your ingredients for drink preparation."
-                    pointFourLayout.visibility = View.VISIBLE
+                    tvIndentFive.text = String.format("4. ")
+                    pointFourLayout.visibility = View.GONE
                     pointFiveLayout.visibility = View.VISIBLE
                     pointSixLayout.visibility = View.GONE
                 }

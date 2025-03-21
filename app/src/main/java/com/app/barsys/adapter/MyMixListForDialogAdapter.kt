@@ -2,6 +2,7 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,9 +14,11 @@ import com.app.barsys.activities.CreateEditMixListActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
+import com.google.gson.Gson
 import com.makeramen.roundedimageview.RoundedImageView
 
 class MyMixListForDialogAdapter(
@@ -26,6 +29,7 @@ class MyMixListForDialogAdapter(
     private val onItemClick: (String) -> Unit
 ) :
     RecyclerView.Adapter<MyMixListForDialogAdapter.AllMixListViewHolder>() {
+        val errorDialog: ErrorDialog = ErrorDialog(mContext)
 
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
@@ -48,6 +52,22 @@ class MyMixListForDialogAdapter(
         holder.mixListTitleTv.text = allMixList.playListName
 
         holder.mixListMainLayout.setOnClickListener {
+            var recipeAlreadyExist = false
+            val userPlaylistRecipes = AppDatabase.getDatabase(mContext)?.userPlaylistRecipeDao()?.getAll(allMixList.playListId)
+            if (userPlaylistRecipes != null) {
+                for (item in userPlaylistRecipes) {
+                    if (item.fkRecipeDisp == recipeId) {
+                        recipeAlreadyExist = true
+                        break
+                    }
+                }
+            }
+            if (recipeAlreadyExist) {
+                /*(mContext as RecipeActivity).showToast("Recipe already exists.")*/
+                errorDialog.showerror(mContext.resources.getString(R.string.dialog_recipe_already_exists))
+                return@setOnClickListener
+            }
+
             val userPlayList =
                 AppDatabase.getDatabase(mContext)?.userPlaylistDao()?.getAllRecipe(
                     Config.getPrefInt(

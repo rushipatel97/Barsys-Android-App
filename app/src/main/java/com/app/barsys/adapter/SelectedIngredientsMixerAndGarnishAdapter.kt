@@ -153,8 +153,14 @@ class SelectedIngredientsMixerAndGarnishAdapter(
 
                 // selectedQty -= 0.5
                 if (isMlSelect) {
-                    if (selectedQty <= 6.0){
-                        selectedQty = 6.0
+                    if (selectedType == 3) {
+                        if (selectedQty <= 1.0){
+                            selectedQty = 1.0
+                        }
+                    } else {
+                        if (selectedQty <= 6.0){
+                            selectedQty = 6.0
+                        }
                     }
                     holder.qtyTv.text = "${selectedQty.toInt()}"
                 } else {

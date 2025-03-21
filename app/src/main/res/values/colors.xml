@@ -47,8 +47,9 @@
     <color name="bg_connected_Info">#0062FF</color>
     <color name="bg_disconnected">#FF5050</color>
     <color name="blur_white">#CBFFFFFF</color>
-    <color name="bsdf_blur_white">#60A9A7A7</color>
+    <color name="bsdf_blur_white">#7ED0C4C4</color>
     <color name="blur_black">#C6000000</color>
     <color name="progress_green">#4CD964</color>
     <color name="progress_red">#FF5050</color>
+    <color name="connected_blue">#0062FF</color>
 </resources>

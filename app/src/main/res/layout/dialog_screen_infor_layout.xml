@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/sf_pro_display_medium"
                 android:lineSpacingExtra="3sp"
-                android:text="Start with \'Ready to Pour'\ to explore cocktail possibilities."
+                android:text="@string/ready_to_pour_instruction_1"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
         </LinearLayout>
@@ -84,7 +84,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/sf_pro_display_medium"
                 android:lineSpacingExtra="3sp"
-                android:text="Add your ingredients to the \'My Bar\'."
+                android:text="@string/ready_to_pour_instruction_2"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
         </LinearLayout>
@@ -113,7 +113,7 @@
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/sf_pro_display_medium"
                 android:lineSpacingExtra="3sp"
-                android:text="Select a cocktail and savor the experience!"
+                android:text="@string/ready_to_pour_instruction_3"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
         </LinearLayout>
@@ -160,6 +160,7 @@
             android:visibility="gone">
 
             <TextView
+                android:id="@+id/tvIndentFive"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/sf_pro_display_bold"
@@ -190,6 +191,7 @@
             android:visibility="gone">
 
             <TextView
+                android:id="@+id/tvIndentSix"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/sf_pro_display_bold"

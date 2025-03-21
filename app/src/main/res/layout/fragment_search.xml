@@ -49,17 +49,48 @@
             android:src="@drawable/search_icon" />
     </RelativeLayout>
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/labelsLinearLayout"
+        android:layout_below="@+id/searchLayout"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never"/>
+
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="center"
+        android:letterSpacing="0.02"
+        android:text="No matches found"
+        android:textColor="@color/white"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:id="@+id/labelsLinearLayout"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_below="@+id/searchLayout"
+        android:layout_height="46dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="75dp"
+        android:background="@drawable/mixlist_swipe_bg"
         android:layout_marginHorizontal="10dp"
-        android:layout_marginTop="5dp"
         android:gravity="center"
         android:weightSum="2">
 
-        <TextView
+        <!--<TextView
             android:id="@+id/textView1"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -68,18 +99,29 @@
             android:gravity="center"
             android:text="Recipes"
             android:textColor="@color/like_color"
-            android:textSize="16dp" />
+            android:textSize="16dp" />-->
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:gravity="center"
+            android:text="Recipes"
+            android:background="@drawable/capsule_shape_fill_round_corner"
+            android:textColor="@color/black"
+            android:textSize="13dp" />
 
         <TextView
             android:id="@+id/textView2"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="36dp"
             android:layout_weight="1"
-            android:fontFamily="@font/sf_pro_display_regular"
+            android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center"
             android:text="Mixlists"
             android:textColor="@color/white"
-            android:textSize="16dp" />
+            android:textSize="13sp" />
 
         <TextView
             android:id="@+id/textView3"
@@ -90,12 +132,13 @@
             android:gravity="center"
             android:text="Ingredients"
             android:textColor="@color/white"
-            android:textSize="16dp"
+            android:textSize="16sp"
             android:visibility="gone" />
 
     </LinearLayout>
 
     <LinearLayout
+        android:visibility="gone"
         android:id="@+id/viewLineLinearLayout"
         android:layout_width="match_parent"
         android:layout_height="4dp"
@@ -127,32 +170,4 @@
             android:background="@color/like_color"
             android:visibility="gone" />
     </LinearLayout>
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_below="@+id/viewLineLinearLayout"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp"
-        android:nestedScrollingEnabled="false"
-        android:overScrollMode="never"
-        android:paddingBottom="60dp" />
-
-    <TextView
-        android:id="@+id/noDataFoundTv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:layout_marginHorizontal="20dp"
-        android:layout_marginTop="5dp"
-        android:fontFamily="@font/sf_pro_display_regular"
-        android:gravity="center"
-        android:letterSpacing="0.02"
-        android:text="No matches found"
-        android:textColor="@color/white"
-        android:textSize="16sp"
-        android:visibility="gone" />
 </RelativeLayout>

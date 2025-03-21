@@ -2,6 +2,7 @@ package com.app.barsys.fragments
 
 import android.os.Bundle
 import android.text.Html
+import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
@@ -15,11 +16,12 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.utils.Config
 import com.bumptech.glide.Glide
+import com.google.gson.Gson
 import com.makeramen.roundedimageview.RoundedImageView
 
 class AboutRecipeFragment : Fragment {
 
-    lateinit var recipeModel: RecipeModel
+    private var recipeModel = RecipeModel()
 
     constructor()
     constructor(recipeModel: RecipeModel) {
@@ -45,8 +47,6 @@ class AboutRecipeFragment : Fragment {
         val infoLayout3: LinearLayout = view.findViewById(R.id.infoLayout3)
         val infoLayout4: LinearLayout = view.findViewById(R.id.infoLayout4)
         val nameLayout: RelativeLayout = view.findViewById(R.id.nameLayout)
-        recipeModel = RecipeModel()
-
 
         if (recipeModel.fkPublishedBy != 0) {
             val brand = AppDatabase.getDatabase(requireActivity())?.ingredientsBrandDao()

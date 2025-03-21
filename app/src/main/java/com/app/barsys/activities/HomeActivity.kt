@@ -613,7 +613,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView3.text = "Explore"
 //        tabTextView4.text = "MyBar"
         tabTextView4.text = "Search"
-        tabTextView5.text = "Control Center"
+        /*tabTextView5.text = "Control Center"*/
+        tabTextView5.text = "Devices"
     }
 
     private fun completion() {
@@ -1224,7 +1225,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (mBindedService != null && mBindedService!!.btConnect) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
-                        resources, R.drawable.station_img, null
+                        resources, R.drawable.icon_device_360, null
                     )
                 )
             }
@@ -1594,7 +1595,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (mBindedService != null && mBindedService!!.btConnect) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
-                        resources, R.drawable.station_img, null
+                        resources, R.drawable.icon_device_360, null
                     )
                 )
             }
@@ -1750,7 +1751,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     if (mBindedService != null && mBindedService!!.btConnect) {
                         imageView5.setImageDrawable(
                             ResourcesCompat.getDrawable(
-                                resources, R.drawable.station_img, null
+                                resources, R.drawable.icon_device_360, null
                             )
                         )
                     }
@@ -1774,7 +1775,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     )
                 }
 
-                tabTextView5.text = "Control Center"
+                /*tabTextView5.text = "Control Center"*/
+                tabTextView5.text = "Devices"
             } catch (e: Exception) {
                 Log.e("catchError", ": " + e.message)
             }

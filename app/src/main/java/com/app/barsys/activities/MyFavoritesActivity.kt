@@ -266,89 +266,24 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
             AppDatabase.getDatabase(this)!!.favRecipeDao().insertAll(userFavoritesModels)
             getRecipeApicall(this, Constants.RecipeApiCall)
         } else if (tag.equals(Constants.RecipeApiCall, ignoreCase = true)) {
-            Log.d("TAG", "success: I am here 1 -- curated recipes")
-            val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
-            if (!recipeModels.isNullOrEmpty()) {
-                Constants.normalizeRecipeModels(recipeModels)
+            val recipeModels: ArrayList<RecipeModel>? =
+                jsonElement?.let { RecipeModel().getAllRecipe(it) }
+            for (i in recipeModels!!.indices) {
+                if (recipeModels[i].likedByYou == 1) {
+                    AppDatabase.getDatabase(this)!!.recipeDao()!!
+                        .update(recipeModels[i].id, recipeModels[i].likedByYou)
+                }
             }
-            AppDatabase.getDatabase(this)!!.recipeDao()!!.deleteAll()
-            AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
-
-            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.deleteAll()
-            val ingre: ArrayList<CuratedIngredientsBaseModel> =
-                ArrayList()
-            for (i in recipeModels.indices) {
-                ingre.addAll(recipeModels[i].curatedIngredientsBaseModels)
-            }
-            AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.insertAll(ingre)
-
-            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.deleteAll()
-            val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
-            for (i in recipeModels.indices) {
-                mixers.addAll(recipeModels[i].curatedMixersBaseModels)
-            }
-            AppDatabase.getDatabase(this)!!.curatedIngredientsMixerDao()!!.insertAll(mixers)
-
-            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.deleteAll()
-            val garni: ArrayList<CuratedIngredientsGarnishModel> =
-                ArrayList<CuratedIngredientsGarnishModel>()
-            for (i in recipeModels.indices) {
-                garni.addAll(recipeModels[i].curatedIngredientsGarnishModels)
-            }
-            AppDatabase.getDatabase(this)!!.curatedIngredientsGarnishDao()!!.insertAll(garni)
-
-            val recipeModelss: List<RecipeModel> = Config.getRecipes(
-                this, AppDatabase.getDatabase(this)!!.recipeDao()!!.all
-            )
-            AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
-
             getUserCustomRecipeApicall(this, Constants.UserRecipeGetApiCall2)
         } else if (tag.equals(Constants.UserRecipeGetApiCall2, ignoreCase = true)) {
-            Log.d("TAG", "success: I am here 2 -- custom recipes")
-            val recipeModels: java.util.ArrayList<UserRecipeModel> =
+            val userRecipeModels: java.util.ArrayList<UserRecipeModel> =
                 UserRecipeModel().getAllUserRecipe(jsonElement!!)
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.deleteAll()
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.insertAll(recipeModels)
-            val ingre: java.util.ArrayList<UserCuratedIngredientsBaseModel> =
-                java.util.ArrayList<UserCuratedIngredientsBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedIngredientsBaseModels.size) {
-                    recipeModels[i].userCuratedIngredientsBaseModels.get(k).name =
-                        AppDatabase.getDatabase(this)?.ingredientsDao()?.getName(
-                            recipeModels[i].userCuratedIngredientsBaseModels.get(k).fkIngredientBase
-                        )
+            for (i in userRecipeModels.indices) {
+                if (userRecipeModels[i].likedByYou == 1) {
+                    AppDatabase.getDatabase(this)!!.userRecipeDao()
+                        .update(userRecipeModels[i].id, userRecipeModels[i].likedByYou)
                 }
-                ingre.addAll(recipeModels[i].userCuratedIngredientsBaseModels)
             }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.insertAll(ingre)
-            val mixers: java.util.ArrayList<UserCuratedMixersBaseModel> =
-                java.util.ArrayList<UserCuratedMixersBaseModel>()
-            for (i in recipeModels.indices) {
-                for (k in 0 until recipeModels[i].userCuratedMixersBaseModels.size) {
-                    recipeModels[i].userCuratedMixersBaseModels.get(k).name =
-                        AppDatabase.getDatabase(this)?.mixersDao()?.getName(
-                            recipeModels[i].userCuratedMixersBaseModels.get(k).fkIngredientMixer
-                        )
-                }
-                mixers.addAll(recipeModels[i].userCuratedMixersBaseModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.insertAll(mixers)
-            val garni: java.util.ArrayList<UserCuratedIngredientsGarnishModel> =
-                java.util.ArrayList<UserCuratedIngredientsGarnishModel>()
-            for (i in recipeModels.indices) {
-                garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
-            }
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
-            val userId: Int = Config.getPrefInt(Constants.userId)
-            val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
-                this,
-                AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
-            )
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
-
             setFavoriteLayout()
         }
     }
@@ -392,7 +327,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     }
 
     override fun onCraftCall(recipeId: Int) {
-
         if (!Commons.isSuccessLogin(this)) {
             Commons.showLoginAskingDialog(this)
             return
@@ -401,7 +335,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                 return
             }
         }
-
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
 

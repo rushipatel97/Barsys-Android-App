@@ -12,6 +12,7 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewTreeObserver
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -132,7 +133,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
             singleItemSelectRv.adapter = liquorAdapter
             singleItemSelectRv.onFlingListener = null
-
+            setRecyclerViewHeightBehaviourDynamically()
             /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
                  singleItemSelectRv, requireContext(), liquorItemList,
                  null, null,
@@ -166,7 +167,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)
             singleItemSelectRv.adapter = mixerAdapter
             singleItemSelectRv.onFlingListener = null
-
+            setRecyclerViewHeightBehaviourDynamically()
             /* AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
                  singleItemSelectRv, requireContext(), null,
                  mixerItemList, null,
@@ -178,6 +179,36 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             singleItemSelectRv.visibility = View.GONE
             resetData()
         }
+    }
+
+    private fun setRecyclerViewHeightBehaviourDynamically() {
+        singleItemSelectRv.viewTreeObserver.addOnGlobalLayoutListener(object :
+            ViewTreeObserver.OnGlobalLayoutListener {
+            override fun onGlobalLayout() {
+                singleItemSelectRv.viewTreeObserver.removeOnGlobalLayoutListener(this)
+                /*val itemCount = singleItemSelectRv.childCount*/
+                val itemCount = if (isLiquorSelect) {
+                    liquorItemList.size
+                } else {
+                    mixerItemList.size
+                }
+                if (itemCount > 8) {
+                    val layoutParams = singleItemSelectRv.layoutParams
+                    layoutParams.height = 700
+                    singleItemSelectRv.layoutParams = layoutParams
+                } else {
+                    val layoutParams = singleItemSelectRv.layoutParams
+                    layoutParams.height = ViewGroup.LayoutParams.WRAP_CONTENT
+                    singleItemSelectRv.layoutParams = layoutParams
+                }
+            }
+        })
+    }
+
+    private fun resetRecyclerViewStates() {
+        val layoutParams = singleItemSelectRv.layoutParams
+        layoutParams.height = 0
+        singleItemSelectRv.layoutParams = layoutParams
     }
 
     private fun init(view: View) {
@@ -220,11 +251,12 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             mixerButtonTv.setBackgroundColor(Color.TRANSPARENT)
             mixerButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = true
-            selectionTextTv.text = "My Liquor Inventory"
+            selectionTextTv.text = "Base Spirits"
             setLiquorData()
         }
 
         mixerButtonTv.setOnClickListener {
+
             /*mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_gray_fill_round_corner_16))
             liqourButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_round_corner_16))*/
             mixerButtonTv.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_fill_round_corner))
@@ -232,14 +264,17 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             liqourButtonTv.setBackgroundColor(Color.TRANSPARENT)
             liqourButtonTv.setTextColor(Color.WHITE)
             isLiquorSelect = false
-            selectionTextTv.text = "My Mixer Inventory"
+            selectionTextTv.text = "Mixers"
             setMixerData()
         }
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             /*startActivity(intent)*/
-            (activity as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            (activity as HomeActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
 
         /*addItemLayout.setOnClickListener {
@@ -351,8 +386,10 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             } else {
                 val item: LiquorAndMixerItemModel =
                     data.getSerializableExtra("item") as LiquorAndMixerItemModel
-                val ingredient = AppDatabase.getDatabase(requireContext())?.ingredientsDao()?.getIngredientById(item.id)
-                val mixer = AppDatabase.getDatabase(requireContext())?.mixersDao()?.getIngredientsById(item.id)
+                val ingredient = AppDatabase.getDatabase(requireContext())?.ingredientsDao()
+                    ?.getIngredientById(item.id)
+                val mixer = AppDatabase.getDatabase(requireContext())?.mixersDao()
+                    ?.getIngredientsById(item.id)
                 if (isLiquorSelect) {
                     val isLiquorExist = isLiquorOrMixerItemInList(liquorItemList, item)
                     if (isLiquorExist) {
@@ -454,6 +491,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
                 bottomViewRelativeLayout.visibility = View.GONE
                 setLiquorData()
                 setMixerData()
+            } else {
+                setRecyclerViewHeightBehaviourDynamically()
             }
         } else {
             if (isLiquorSelect) {
@@ -735,7 +774,8 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
 
                         var isLiqueurQuantityLow = false
                         var isMixerQuantityLow = false
-                        val stationList = AppDatabase.getDatabase(requireContext())?.stationDao()?.all
+                        val stationList =
+                            AppDatabase.getDatabase(requireContext())?.stationDao()?.all
                         if (!stationList.isNullOrEmpty() && (filteredLiquorStationItemList.isNotEmpty() ||
                                     filteredMixerStationItemList.isNotEmpty())
                         ) {

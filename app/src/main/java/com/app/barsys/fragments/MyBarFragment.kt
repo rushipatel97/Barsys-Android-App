@@ -276,7 +276,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
 
         if (userInventoryBaseModels.size > 0) {
             myLiquorSelectRv.visibility = View.VISIBLE
-            myLiquorTextTv.text = "Add Liquor"
+            myLiquorTextTv.text = "Add Base Spirit"
             liquorCountTv.text = "(" + userInventoryBaseModels.size.toString() + ")"
 
             var liquorAndMixerItemModel: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
@@ -298,7 +298,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
 
         } else {
             myLiquorSelectRv.visibility = View.GONE
-            myLiquorTextTv.text = "Add Liquor"
+            myLiquorTextTv.text = "Add Base Spirit"
             liquorCountTv.text = "(0)"
         }
 

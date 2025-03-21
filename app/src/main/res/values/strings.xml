@@ -307,7 +307,7 @@
     <string name="only_6_ingredients_allowed">Barsys 360 Recipe can only contain 6 Ingredients. Please remove some ingredient(s) to proceed.</string>
     <string name="only_zero_proof_ingredients">You cannot add alcoholic ingredients to zero-proof recipes. Please remove some ingredient(s) to proceed.</string>
     <string name="only_zero_proof_ingredients_only_6_ingredients_allowed">Barsys 360 recipes can only have 6 ingredients and there can be no alcoholic base spirits in Zero-Proof recipes. Please remove the extra ingredient(s) to proceed.</string>
-    <string name="drink_saved_message">Drink saved. Find all of your custom drinks in "My Custom Drinks"</string>
+    <string name="drink_saved_message">Drink saved. Find all of your custom drinks in "My Drinks"</string>
     <string name="set_delete_dialog_text_in_custom_tab_delete_dialog">Delete</string>
     <string name="recipeDeletedSuccessfully">"Deleted Successfully"</string>
     <string name="createCustomDrink">"Create Custom Drink"</string>
@@ -334,5 +334,9 @@
     <string name="processs_completed_start_crafting">Start Crafting</string>
     <string name="scr_save_drink_upto_six_ingredients">(upto 6 ingredients)</string>
     <string name="scr_save_drink_non_alcoholic_ingredients">(non-alcoholic ingredients)</string>
-    <string name="scr_create_custom">Custom</string>
+    <string name="scr_create_custom">Create</string>
+    <string name="ready_to_pour_instruction_1">Start with \"Ready to Pour\" to explore cocktail possibilities.</string>
+    <string name="ready_to_pour_instruction_2">Add your ingredients to the \"My Bar\".</string>
+    <string name="ready_to_pour_instruction_3">Select a cocktail and savor the experience!</string>
+    <string name="dialog_recipe_already_exists">"Recipe already exists!, Please try to Add another Recipe."</string>
 </resources>

@@ -2,11 +2,14 @@ package com.app.barsys.utils
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.DisplayMetrics
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -41,6 +44,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
     private var isFromRecipeDetails: Boolean = false
     private var recipeId: Int = 0
     private var isCustom = false
+    private var ivBsdfClose: ImageView? = null
 
     constructor()
 
@@ -112,6 +116,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         bottomSheetRv = view.findViewById(R.id.bottomSheetRv)
         saveTv = view.findViewById(R.id.saveTv)
         craftTv = view.findViewById(R.id.craftTv)
+        ivBsdfClose = view.findViewById<ImageView>(R.id.ivBsdfClose)
 
         setBlurView()
     }
@@ -128,7 +133,6 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
 
     override fun onStart() {
         super.onStart()
-
         val readyAdapter =
             SelectedBottomLiquorAndMixerAdapter(bothSelectedItemList, requireActivity(), this)
         bottomSheetRv.layoutManager =
@@ -138,9 +142,15 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         bottomSheetRv.viewTreeObserver.addOnPreDrawListener {
             dialog?.findViewById<View>(com.google.android.material.R.id.design_bottom_sheet)
                 ?.let { bottomSheet ->
-                    bottomSheet.layoutParams as CoordinatorLayout.LayoutParams
                     val behavior = BottomSheetBehavior.from(bottomSheet)
-                    //behavior.peekHeight = 300
+                    val displayMetrics = DisplayMetrics()
+                    requireActivity().windowManager.defaultDisplay.getMetrics(displayMetrics)
+                    val screenHeight = displayMetrics.heightPixels
+                    val maxHeight = 1400
+                    val layoutParams = bottomSheet.layoutParams
+                    layoutParams.height = maxHeight
+                    bottomSheet.layoutParams = layoutParams
+                    behavior.peekHeight = maxHeight
                 }
             true
         }
@@ -151,11 +161,10 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
         }
 
         craftTv.setOnClickListener {
+            dialog?.dismiss()
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                     if (checkPerishableIngredientsInStationsDialog()) {
-                        dialog?.dismiss()
                         return@setOnClickListener
                     }
                 }
@@ -168,7 +177,7 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                         intent.putExtra("recipeId", 0)
                         startActivity(intent)
                     } else {
-                        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+                        val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
                         if (isMlSelect) {
                             Commons.showMessage(
                                 context,
@@ -181,14 +190,12 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                             )
                         }
                     }
-
                 } else {
                     Commons.showMessage(
                         context,
                         requireContext().resources.getString(R.string.str_please_select_item)
                     )
                 }
-
             } else {
                 /*Toast.makeText(
                     requireContext(),
@@ -197,13 +204,12 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                 ).show()*/
                 (activity as HomeActivity).openDeviceConnectPopup()
             }
-            dialog?.dismiss()
         }
 
         saveTv.setOnClickListener {
+            dialog?.dismiss()
             if (bothSelectedItemList.isNotEmpty()) {
                 if (!checkQuantities(bothSelectedItemList)) {
-                    dialog?.dismiss()
                     val intent = Intent(requireActivity(), SaveDrinkActivity::class.java)
                     Log.d("TAG", "onStart: ${Gson().toJson(liquorItemList)}")
                     intent.putExtra("liquorItemList", liquorItemList)
@@ -227,16 +233,17 @@ class CustomBottomSheetDialogFragment : BottomSheetDialogFragment,
                             requireContext().resources.getString(R.string.str_enter_quantity_0_20_oz_or_above)
                         )
                     }
-
                 }
-
             } else {
                 Commons.showMessage(
                     context,
                     requireContext().resources.getString(R.string.str_please_select_item)
                 )
             }
+        }
 
+        ivBsdfClose!!.setOnClickListener {
+            dialog?.dismiss()
         }
     }
 

@@ -2,6 +2,7 @@ package com.app.barsys.fragments
 
 import android.app.Dialog
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -200,7 +201,11 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
             1 -> {
                 searchEditText.setText("")
                 view1.visibility = View.VISIBLE
-                textView1.setTextColor(resources.getColor(R.color.like_color))
+                /*textView1.setTextColor(resources.getColor(R.color.like_color))*/
+                textView1.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_fill_round_corner))
+                textView1.setTextColor(resources.getColor(R.color.black))
+                textView2.setBackgroundColor(Color.TRANSPARENT)
+                textView2.setTextColor(Color.WHITE)
                 recipes.clear()
                 filterRecipes.clear()
 
@@ -229,7 +234,11 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
             2 -> {
                 searchEditText.setText("")
                 view2.visibility = View.VISIBLE
-                textView2.setTextColor(resources.getColor(R.color.like_color))
+                /*textView2.setTextColor(resources.getColor(R.color.like_color))*/
+                textView2.setBackgroundDrawable(resources.getDrawable(R.drawable.capsule_shape_fill_round_corner))
+                textView2.setTextColor(resources.getColor(R.color.black))
+                textView1.setBackgroundColor(Color.TRANSPARENT)
+                textView1.setTextColor(Color.WHITE)
 
                 playListCategoryModels =
                     (AppDatabase.getDatabase(requireActivity())

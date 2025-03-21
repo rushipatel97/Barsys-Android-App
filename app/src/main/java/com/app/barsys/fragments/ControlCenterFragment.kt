@@ -2,6 +2,7 @@ package com.app.barsys.fragments
 
 import android.content.DialogInterface
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.text.Html
 import android.view.LayoutInflater
@@ -13,6 +14,7 @@ import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
@@ -25,6 +27,7 @@ import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+
 
 class ControlCenterFragment : Fragment() {
     private lateinit var likeImg: ImageView
@@ -98,17 +101,35 @@ class ControlCenterFragment : Fragment() {
     }
 
     private fun resourceBackgroundAndName() {
+        val centerName = getString(R.string.controlCenter)
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            viewBackGround.background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_360_main_bg, null)
-            tvWhichCenter.text = getString(R.string.controlCenter)
-            svBarsysCoasterControlCenter.visibility = View.GONE
-            svBarsys360ControlCenter.visibility = View.VISIBLE
+            val background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_360_main_bg, null)
+            val barsysCoasterVisibility = View.GONE
+            val barsys360Visibility = View.VISIBLE
+            val drawable = ContextCompat.getDrawable(requireContext(), R.drawable.icon_device_360)
+            drawable!!.setTint(ContextCompat.getColor(requireContext(), R.color.connected_blue))
+            setBackgroundResourceAndName(background, centerName, barsysCoasterVisibility, barsys360Visibility, drawable)
         } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            viewBackGround.background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_coaster_main_bg, null)
-            tvWhichCenter.text = getString(R.string.controlCenter)
-            svBarsysCoasterControlCenter.visibility = View.VISIBLE
-            svBarsys360ControlCenter.visibility = View.GONE
+            val background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_coaster_main_bg, null)
+            val barsysCoasterVisibility = View.VISIBLE
+            val barsys360Visibility = View.GONE
+            val drawable = ContextCompat.getDrawable(requireContext(), R.drawable.icon_device_coaster)
+            drawable!!.setTint(ContextCompat.getColor(requireContext(), R.color.connected_blue))
+            setBackgroundResourceAndName(background, centerName, barsysCoasterVisibility, barsys360Visibility, drawable)
         }
+    }
+
+    private fun setBackgroundResourceAndName(background: Drawable?,
+                                             whichCenterName: String?,
+                                             barsysCoasterVisibility: Int,
+                                             barsys360Visibility: Int,
+                                             connectionIconDrawable: Drawable?
+    ) {
+        viewBackGround.background = background
+        tvWhichCenter.text = whichCenterName
+        svBarsysCoasterControlCenter.visibility = barsysCoasterVisibility
+        svBarsys360ControlCenter.visibility = barsys360Visibility
+        ivConnectedInfo.setImageDrawable(connectionIconDrawable)
     }
 
     private fun clickListeners() {
