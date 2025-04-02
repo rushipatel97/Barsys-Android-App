@@ -14,8 +14,8 @@ android {
         applicationId = "com.app.barsys"
         minSdk = 23
         targetSdk = 34
-        versionCode = 14
-        versionName = "2.0.6"
+        versionCode = 17
+        versionName = "2.0.9"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

@@ -114,7 +114,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         buttonTwoTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-                if (buttonTwoTv.text.toString().equals("Cancel", true)) {
+                if (buttonTwoTv.text.toString().equals("Stop", true)) {
                     if (itemNameTv.text.toString().equals("Dispensing from station", true)) {
                         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                             BluetoothService.mBindedService!!.sendMessage("227,222,")
@@ -145,14 +145,14 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                             showToast(resources.getString(R.string.str_device_not_connected))
                         }
                     }
-                } else if (buttonTwoTv.text.toString().equals("Stop", true)) {
+                } /*else if (buttonTwoTv.text.toString().equals("Stop", true)) {
                     if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
                         BluetoothService.mBindedService!!.sendMessage("227,222,")
                         isPressWhichButton = 1
                     } else {
                         showToast(resources.getString(R.string.str_device_not_connected))
                     }
-                } else if (buttonTwoTv.text.toString().equals("Finish", true)) {
+                }*/ else if (buttonTwoTv.text.toString().equals("Finish", true)) {
                     finish()
                 }
             }
@@ -333,7 +333,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             buttonTwoTv.visibility = View.VISIBLE
             /*itemNameTv.text = "Place Glass"*/
             itemNameTv.text = "Place Container"
-            buttonTwoTv.text = "Cancel"
+            buttonTwoTv.text = "Stop"
         }
         clCleanInstructions.visibility = View.GONE
         infoTv.visibility = View.GONE
@@ -408,7 +408,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         buttonOneTv.text = "Pause"
         /*buttonTwoTv.text = "Stop"*/
-        buttonTwoTv.text = "Cancel"
+        buttonTwoTv.text = "Stop"
     }
 
     private fun showProcessCompletedFlushScreen() {
