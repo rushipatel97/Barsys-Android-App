@@ -37,6 +37,12 @@ class PlayListsTable {
     @Ignore
     var recipes = ArrayList<Int>()
 
+    @Ignore
+    var viewType: Int? = null
+
+    @Ignore
+    var totalIngredients: Int? = null
+
     fun decodeJson(jsonObject: JsonObject?) {
         playListId = getJsonInt(jsonObject, "id")
         name = getJsonString(jsonObject, "playListName")

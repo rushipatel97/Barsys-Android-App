@@ -1,7 +1,6 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,10 +11,6 @@ import com.app.barsys.R
 import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.database.AppDatabase
-import com.app.barsys.models.CuratedIngredientsBaseModel
-import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent

@@ -23,6 +23,7 @@ import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.activities.StationSelectionActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
@@ -103,27 +104,43 @@ class ControlCenterFragment : Fragment() {
     private fun resourceBackgroundAndName() {
         val centerName = getString(R.string.controlCenter)
         if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            val background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_360_main_bg, null)
+            val background =
+                ResourcesCompat.getDrawable(resources, R.drawable.barsys_360_main_bg, null)
             val barsysCoasterVisibility = View.GONE
             val barsys360Visibility = View.VISIBLE
             val drawable = ContextCompat.getDrawable(requireContext(), R.drawable.icon_device_360)
             drawable!!.setTint(ContextCompat.getColor(requireContext(), R.color.connected_blue))
-            setBackgroundResourceAndName(background, centerName, barsysCoasterVisibility, barsys360Visibility, drawable)
+            setBackgroundResourceAndName(
+                background,
+                centerName,
+                barsysCoasterVisibility,
+                barsys360Visibility,
+                drawable
+            )
         } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            val background = ResourcesCompat.getDrawable(resources, R.drawable.barsys_coaster_main_bg, null)
+            val background =
+                ResourcesCompat.getDrawable(resources, R.drawable.barsys_coaster_main_bg, null)
             val barsysCoasterVisibility = View.VISIBLE
             val barsys360Visibility = View.GONE
-            val drawable = ContextCompat.getDrawable(requireContext(), R.drawable.icon_device_coaster)
+            val drawable =
+                ContextCompat.getDrawable(requireContext(), R.drawable.icon_device_coaster)
             drawable!!.setTint(ContextCompat.getColor(requireContext(), R.color.connected_blue))
-            setBackgroundResourceAndName(background, centerName, barsysCoasterVisibility, barsys360Visibility, drawable)
+            setBackgroundResourceAndName(
+                background,
+                centerName,
+                barsysCoasterVisibility,
+                barsys360Visibility,
+                drawable
+            )
         }
     }
 
-    private fun setBackgroundResourceAndName(background: Drawable?,
-                                             whichCenterName: String?,
-                                             barsysCoasterVisibility: Int,
-                                             barsys360Visibility: Int,
-                                             connectionIconDrawable: Drawable?
+    private fun setBackgroundResourceAndName(
+        background: Drawable?,
+        whichCenterName: String?,
+        barsysCoasterVisibility: Int,
+        barsys360Visibility: Int,
+        connectionIconDrawable: Drawable?
     ) {
         viewBackGround.background = background
         tvWhichCenter.text = whichCenterName
@@ -141,7 +158,10 @@ class ControlCenterFragment : Fragment() {
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
             /*startActivity(intent)*/
-            (activity as HomeActivity).startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            (activity as HomeActivity).startActivityForResult(
+                intent,
+                Constants.MoreOptionRequestCode
+            )
         }
         userImg.setOnClickListener {
             if (activity is HomeActivity) {
@@ -253,7 +273,7 @@ class ControlCenterFragment : Fragment() {
     }*/
 
     fun bluetoothIconService() {
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect && whichDeviceSelect != -1) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))

@@ -33,7 +33,7 @@ class RecipeMixerAdditionalIngredientsAdapter(
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
         val additionalIngredient = exploreRecipeDetailsList[position]
         holder.item1Tv.text = additionalIngredient.name
-        if (additionalIngredient.garnishQuantMetricName == null) {
+        /*if (additionalIngredient.garnishQuantMetricName == null) {
             holder.qtyItem1.text =
                 String.format(
                     "%.02f ${if (Commons.pickerValue.size > additionalIngredient.garnishQuantMetric) Commons.pickerValue[additionalIngredient.garnishQuantMetric] else "Piece(s)"}",
@@ -45,7 +45,7 @@ class RecipeMixerAdditionalIngredientsAdapter(
                     "%.02f ${Commons.pickerValue[additionalIngredient.garnishQuantMetric]}",
                     additionalIngredient.garnishQuantValue
                 )
-        }
+        }*/
     }
 
     override fun getItemCount(): Int {

@@ -20,6 +20,10 @@ public interface UserPlaylistDao {
     @Query("SELECT * FROM user_playlists where fkUserId = :userId")
     List<UserPlayListsTable> getAllRecipe(int userId);
 
+    /*"SELECT * FROM user_playlists where fkUserId = :userId order by id desc limit 12"*/
+    @Query("SELECT * FROM user_playlists where fkUserId = :userId order by id desc")
+    List<UserPlayListsTable> getLimitedPlaylists(int userId);
+
     @Query("SELECT COUNT(*) FROM user_playlists")
     int getCount();
 

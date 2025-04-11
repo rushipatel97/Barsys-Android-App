@@ -23,6 +23,8 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
     private var recipeModel: RecipeModel? = null
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var isFromParentChildCheck: Boolean = false
+    private var parentChildJson: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +33,11 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
         registerScreenName(javaClass.simpleName)
 
         val recipeId = intent.getIntExtra("recipeId", 0)
+        isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
+        if (isFromParentChildCheck) {
+            parentChildJson = intent.getStringExtra("parentChildMapJson")!!
+        }
+
         if (recipeId > 0) {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
             if (recipeModel != null) {
@@ -77,11 +84,9 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            val isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
             if (isFromParentChildCheck) {
-                val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
-                intent.putExtra("isFromParentChildCheck", true)
-                intent.putExtra("parentChildMapJson", parentChildMapJson)
+                intent.putExtra("isFromParentChildCheck", isFromParentChildCheck)
+                intent.putExtra("parentChildMapJson", parentChildJson)
             }
             startActivity(intent)
             finish()

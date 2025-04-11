@@ -25,6 +25,7 @@ import android.view.Window
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
@@ -99,6 +100,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var aboutTv: TextView
     private lateinit var recipeTv: TextView
     private lateinit var recipeViewPager: ViewPager
+    private lateinit var party_mode_bottomOptionLayout: RelativeLayout
     private lateinit var recipeModel: RecipeModel
     private var isCustom = false
     var recipeId = 0
@@ -113,6 +115,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     var parentChildMap = HashMap<Int, Int>()
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
+
     /*private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
     private var zipCodeText: String? = null
@@ -120,6 +123,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var btnBuyWithInstacart: TextView
     private var servings: Float = 10F
     private var isFromMixologist: Boolean = false
+    private var fromPartyModeMixlists: Boolean = false
 
     interface LogicCallback {
         fun onLogicCompleted()
@@ -133,8 +137,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
 
+        fromPartyModeMixlists =
+            intent.getBooleanExtra(Constants.isFromPartyModeMixlistDetails, false)
         recipeId = intent.getIntExtra("recipeId", 0)
-
         isCustom = intent.getBooleanExtra("isCustom", false)
         isFromMixologist = intent.getBooleanExtra(Constants.isFromMixologist, false)
 
@@ -337,18 +342,21 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
 
+        if (fromPartyModeMixlists) {
+            party_mode_bottomOptionLayout = findViewById(R.id.party_mode_bottomOptionLayout)
+            party_mode_bottomOptionLayout.visibility = View.VISIBLE
+            likeImg.visibility = View.GONE
+            addMixListImg.visibility = View.GONE
+            shareImageView.visibility = View.GONE
+        }
+
         if (isFromMixologist) {
             addMixListImg.visibility = View.GONE
-        } else {
-            addMixListImg.visibility = View.VISIBLE
         }
 
         if (!Commons.isSuccessLogin(this) || !LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
             likeImg.visibility = View.GONE
         } else {
-            addMixListImg.visibility = View.VISIBLE
-            likeImg.visibility = View.VISIBLE
-
             val userPN = getPrefString(phoneNumber)
             val userCC = userPN!!.substring(0, userPN.length - 10)
             if (userCC != "+1") {
@@ -375,7 +383,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
         if (isCustom) {
-            shareImageView.visibility = View.INVISIBLE
+            shareImageView.visibility = View.GONE
         }
 
         customizeImageView.setOnClickListener {
@@ -975,11 +983,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     }
 
     fun setBluetoothIcon() {
-        if (mBindedService != null && mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect != -1) {
             Log.d("TAG", "setBluetoothIcon: connected")
             bluetoothImg.setImageDrawable(resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
-            Log.d("TAG", "setBluetoothIcon: connected")
+            Log.d("TAG", "setBluetoothIcon:  dis-connected")
             bluetoothImg.setImageDrawable(resources.getDrawable(R.drawable.bluetooth_disable))
         }
     }
@@ -1216,6 +1224,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }.start()
     }
 
+
     private fun openDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
@@ -1337,9 +1346,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     override fun onResume() {
         super.onResume()
         setBluetoothIcon()
-        if (mBindedService != null && mBindedService!!.btConnect) {
+        if (BarsysApplication.whichDeviceSelect == -1 && fromPartyModeMixlists) {
+            Config.bluetoothOff(this, HomeActivity::class.java)
+        } else if (fromPartyModeMixlists) {
             ConnectionReceiver.bindListener(this)
-            activity = this
         }
     }
 
@@ -1423,6 +1433,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                 finish()
                             } else {
                                 showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
+
                             }
 
                             if (myProgressDialog != null && myProgressDialog!!.isShowing) {
@@ -1803,26 +1814,28 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
     override fun onConnectionChanged(state: Boolean) {
         if (!state) {
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Toast.makeText(
+                    activity,
+                    Html.fromHtml(
+                        "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                            R.string.str_disconnected_from_barsys360
+                        ) + "</b></font>"
+                    ),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                Toast.makeText(
+                    activity,
+                    Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
             mBindedService = null
-        }
-        if (state == false && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             BarsysApplication.whichDeviceSelect = -1
-            Toast.makeText(
-                activity,
-                Html.fromHtml(
-                    "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
-                        R.string.str_disconnected_from_barsys360
-                    ) + "</b></font>"
-                ),
-                Toast.LENGTH_SHORT
-            ).show()
-        } else if (state == false && BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            BarsysApplication.whichDeviceSelect = -1
-            Toast.makeText(
-                activity,
-                Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
-                Toast.LENGTH_SHORT
-            ).show()
+            if (fromPartyModeMixlists) {
+                Config.bluetoothOff(this, HomeActivity::class.java)
+            }
         }
         setBluetoothIcon()
     }
@@ -1831,7 +1844,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
     }
 
-    @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
@@ -1845,14 +1857,25 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 return
             } else if (id != null && id != 0) {
                 if (recipeModel.id == id) {
-                    val isLike: Int? = data.getIntExtra("isLike", 0)
-                    recipeModel.likedByYou = isLike!!
+                    val isLike: Int = data.getIntExtra("isLike", 0)
+                    recipeModel.likedByYou = isLike
                     Config.setLikeDislike(recipeModel.likedByYou, likeImg)
                 }
                 return
             }
             setResult(RESULT_OK)
             finish()
+        } else if (requestCode == Constants.RESULT_CLOSE_ALL) {
+            val abc = data?.getBooleanExtra("ABC", false)
+            if (abc != null) {
+                if (abc) {
+                    Log.d("TAG", "init: inside start TVVVVVVVV ---- 2")
+                    val intent = Intent()
+                    intent.putExtra("ABC",true)
+                    setResult(Constants.RESULT_CLOSE_ALL, intent)
+                    finish()
+                }
+            }
         }
     }
 

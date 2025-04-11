@@ -179,7 +179,6 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
         fun addFragment(fragment: Fragment) {
             mFragmentList.add(fragment)
         }
-
     }
 
     override fun getDeleteItemPosition(position: Int, playListId: Int) {

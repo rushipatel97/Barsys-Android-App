@@ -290,6 +290,7 @@
     <string name="enter_valid_passcode">Enter valid passcode</string>
     <string name="controlCenter">Control Center</string>
     <string name="connect">Connected</string>
+    <string name="_connect">Connect</string>
     <string name="quickGuide">Quick Guide:</string>
     <string name="station_clean">Station Clean</string>
     <string name="station_flush">Station Flush</string>
@@ -339,4 +340,24 @@
     <string name="ready_to_pour_instruction_2">Add your ingredients to the \"My Bar\".</string>
     <string name="ready_to_pour_instruction_3">Select a cocktail and savor the experience!</string>
     <string name="dialog_recipe_already_exists">"Recipe already exists!, Please try to Add another Recipe."</string>
+    <string name="str_party_mode">Party Mode</string>
+    <string name="str_party_mode_info">Party mode lets you showcase your Barsys 360 in self-service mode. To start, make sure you have flushed and cleaned all stations before you continue.</string>
+    <string name="str_party_mode_info_2">Barsys 360 requires cleaning. Please clean the stations before proceeding</string>
+    <string name="str_choose_mixlist_choose_a_mixlist">Choose a Mixlist</string>
+    <string name="str_choose_mixlist_btn_create_a_new_mixlist">Create a new mixlist</string>
+    <string name="noDataAvailable">No data available</string>
+    <string name="str_setupStations">Setup Stations</string>
+    <string name="str_party_mode_create_mixlist_info">Choose recipes to add to your mixlist. Ensure they use a similar base of 6 ingredients for a seamless cocktail-making experience!</string>
+    <string name="flushStations">Flush Stations</string>
+    <string name="cleanStations">Clean Stations</string>
+    <string name="str_selected_mixlist">The selected mixlist has more than 6 ingredients and cannot be used with Barsys 360.</string>
+    <string name="str_fill_stations_ingredients">Please fill your stations with the ingredients as shown on the next screen</string>
+    <string name="str_start_hosting">Start Hosting</string>
+    <string name="str_continue">Continue</string>
+    <string name="str_disconnect_coaster_device">Please disconnect Coaster 2.0 to start party mode.</string>
+    <string name="str_screen_is_loading">Please wait for loading the screen.</string>
+    <string name="str_connect_barsys_360_to_access_party_mode">You need to be connected to a Barsys 360 device to access party mode</string>
+    <string name="str_connected_to_coaster_instead_to_360">Party mode is a Barsys 360 only feature. Would you like to connect to a Barsys 360 near you?\n\nNote: Your Coaster device will be\ndisconnected</string>
+    <string name="_clean">Clean</string>
+    <string name="_barsys_360_requires_cleaning">Barsys 360 requires cleaning. Please clean the stations before proceeding</string>
 </resources>

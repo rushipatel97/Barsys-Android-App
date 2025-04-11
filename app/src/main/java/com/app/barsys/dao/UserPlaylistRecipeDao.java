@@ -15,6 +15,9 @@ import java.util.List;
 
 @Dao
 public interface UserPlaylistRecipeDao {
+    @Query("SELECT fkRecipeDisp FROM user_playlist_recipes where fkPlayList = :playListId")
+    List<Integer> getAllRecipes(int playListId);
+
     @Query("SELECT * FROM user_playlist_recipes where fkPlayList = :playListId")
     List<UserPlayListRecipes> getAll(int playListId);
 

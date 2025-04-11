@@ -7,7 +7,6 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
-
 import com.app.barsys.models.UserCuratedMixersBaseModel;
 
 import java.util.List;
@@ -17,11 +16,15 @@ public interface UserCuratedMixerBaseDao {
     @Query("SELECT * FROM user_mixers_base")
     List<UserCuratedMixersBaseModel> getAll();
 
+    @Query("SELECT * FROM user_mixers_base where id = :id")
+    UserCuratedMixersBaseModel getMixer(int id);
+
     @Query("SELECT * FROM user_mixers_base where fkCustomRecipeDisp = :id")
     List<UserCuratedMixersBaseModel> getAll(int id);
 
     @Query("SELECT fkCustomRecipeDisp FROM user_mixers_base WHERE fkIngredientMixer IN (:ids)")
     List<Integer> getRecipesids(List<Integer> ids);
+
     @Query("SELECT fkIngredientMixer FROM user_mixers_base where fkCustomRecipeDisp = :id")
     List<Integer> getAllIds(int id);
 

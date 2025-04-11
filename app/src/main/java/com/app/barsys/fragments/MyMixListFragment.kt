@@ -48,6 +48,7 @@ class MyMixListFragment : Fragment() {
         val userPlayListsTables = AppDatabase.getDatabase(requireContext())?.userPlaylistDao()
             ?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
         if (userPlayListsTables.size > 0) {
+            userPlayListsTables.reverse()
             noDataFoundTv.visibility = View.GONE
             myMixListRv.visibility = View.VISIBLE
             val readyAdapter = MyMixListAdapter(

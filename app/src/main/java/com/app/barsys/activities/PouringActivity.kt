@@ -79,6 +79,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var isFromMakeAgain: Boolean = false
     private var isFromBarsys360: Boolean = false
     private var isFromParentChildCheck: Boolean = false
+    private var parentChildJson: String = ""
     private var isMlSelect: Boolean = false
     private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
 
@@ -128,14 +129,14 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         closeImg.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.isCancellDrink = true
-                mBindedService!!.sendMessage("202")
+                mBindedService!!.sendMessage("202,401")
             }
         }
-        if (Commons.isHostModeEnable()) {
+        /*if (Commons.isHostModeEnable()) {
             lockIv.visibility = View.VISIBLE
         } else {
             lockIv.visibility = View.GONE
-        }
+        }*/
 
         context = this
 
@@ -181,12 +182,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 isFromBarsys360 = true
                 isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
                 if (isFromParentChildCheck) {
-                    val json = intent.getStringExtra("parentChildMapJson")
-                    Log.d("TAG", "onCreate: get recipeid and parentchildcheck in :::: $recipeId, $json, $isFromParentChildCheck, ${Gson().toJson(recipeModel)}")
-                    message = if (!json.isNullOrEmpty()) {
+                    parentChildJson = intent.getStringExtra("parentChildMapJson")!!
+                    message = if (parentChildJson.isNotEmpty()) {
                         val gson = Gson()
                         val type = object : TypeToken<HashMap<Int, Int>>() {}.type
-                        val parentChildMap: HashMap<Int, Int> = gson.fromJson(json, type)
+                        val parentChildMap: HashMap<Int, Int> = gson.fromJson(parentChildJson, type)
                         makeStringFor360(
                             recipeModel!!.curatedIngredientsBaseModels,
                             recipeModel!!.curatedMixersBaseModels,
@@ -432,9 +432,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         intent.putExtra("mixerItemList", mixerItemList)
                     }
                     if (isFromParentChildCheck) {
-                        val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
-                        intent.putExtra("isFromParentChildCheck", true)
-                        intent.putExtra("parentChildMapJson", parentChildMapJson)
+                        intent.putExtra("isFromParentChildCheck", isFromParentChildCheck)
+                        intent.putExtra("parentChildMapJson", parentChildJson)
                     }
                     startActivity(intent)
                     finish()
@@ -447,10 +446,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         intent.putExtra("mixerItemList", mixerItemList)
                     }
                     if (isFromParentChildCheck) {
-                        val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
-                        Log.d("TAG", "setReadData: $parentChildMapJson")
-                        intent.putExtra("isFromParentChildCheck", true)
-                        intent.putExtra("parentChildMapJson", parentChildMapJson)
+                        intent.putExtra("isFromParentChildCheck", isFromParentChildCheck)
+                        intent.putExtra("parentChildMapJson", parentChildJson)
                     }
                     startActivity(intent)
                     finish()
@@ -778,7 +775,9 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     }
 
     override fun onConnectionChanged(state: Boolean) {
-
+        if (!state) {
+            whichDeviceSelect = -1
+        }
     }
 
     override fun onProgress(progress: Int, text: String) {

@@ -347,7 +347,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     }
 
     fun setBluetoothIcon() {
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect != -1) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
@@ -1186,23 +1186,21 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
             it.id == bothSelectedStationItemList[position].id && it.title.equals(
                 bothSelectedStationItemList[position].title
             )
+        }.map {
+            it.qty =
+                if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
+                    bothSelectedStationItemList[position].qty
+                )
         }
-            .map {
-                it.qty =
-                    if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
-                        bothSelectedStationItemList[position].qty
-                    )
-            }
         mixerStationItemList.filter {
             it.id == bothSelectedStationItemList[position].id && it.title.equals(
                 bothSelectedStationItemList[position].title
             )
+        }.map {
+            it.qty =
+                if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
+                    bothSelectedStationItemList[position].qty
+                )
         }
-            .map {
-                it.qty =
-                    if (isMlSelect) bothSelectedStationItemList[position].qty else Constants.getMLFromOz(
-                        bothSelectedStationItemList[position].qty
-                    )
-            }
     }
 }

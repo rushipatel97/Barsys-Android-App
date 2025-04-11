@@ -11,6 +11,13 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.database.Cursor
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.Rect
+import android.graphics.RectF
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -131,7 +138,6 @@ import com.app.barsys.utils.Constants.GetFollowersRecipe
 import com.app.barsys.utils.Constants.GetFollowing
 import com.app.barsys.utils.Constants.GetUserBases
 import com.app.barsys.utils.Constants.GetUserBrands
-import com.app.barsys.utils.Constants.GetUserFavoritesApiCall
 import com.app.barsys.utils.Constants.GetUserMixers
 import com.app.barsys.utils.Constants.GetUserPlaylist
 import com.app.barsys.utils.Constants.GetUserPlaylistMapping
@@ -157,7 +163,6 @@ import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
 import com.app.barsys.utils.Constants.PostViewList
 import com.app.barsys.utils.Constants.PutStations
-import com.app.barsys.utils.Constants.RecipeApiCall
 import com.app.barsys.utils.Constants.SearchMappingApiCall
 import com.app.barsys.utils.Constants.Session
 import com.app.barsys.utils.Constants.StatSearchEvent
@@ -172,7 +177,6 @@ import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.UserInventoryMixerGetApiCallL
 import com.app.barsys.utils.Constants.UserMixlogists
 import com.app.barsys.utils.Constants.UserPopularDrinks
-import com.app.barsys.utils.Constants.UserRecipeGetApiCall
 import com.app.barsys.utils.Constants.UserRecommendations
 import com.app.barsys.utils.Constants.VersionApiCall
 import com.app.barsys.utils.Constants.ViewListForRecipe
@@ -224,7 +228,22 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
 
+
 open class BaseActivity : AppCompatActivity() {
+
+    open fun getRoundedCornerBitmap(bitmap: Bitmap, radius: Float): Bitmap? {
+        val output = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(output)
+        val paint = Paint()
+        val rect = Rect(0, 0, bitmap.width, bitmap.height)
+        val rectF = RectF(rect)
+        paint.isAntiAlias = true
+        canvas.drawRoundRect(rectF, radius, radius, paint)
+        paint.setXfermode(PorterDuffXfermode(PorterDuff.Mode.SRC_IN))
+        canvas.drawBitmap(bitmap, rect, rect, paint)
+        return output
+    }
+
     companion object {
         var activity: Activity? = null
         var isCountRecipeApiCall = true
@@ -786,8 +805,10 @@ open class BaseActivity : AppCompatActivity() {
             publishedBy = AppDatabase.getDatabase(this)!!.recipeDao()!!.getPublishedBy(fkRecipeId)
         } else if (fkCustomRecipeId != 0 && whichEvent == 3) {
             val recipeModel = Constants.setCustomRecipeData(this, fkCustomRecipeId)
-            isLike = recipeModel.likedByYou
-            statEventIngredients = getIngredients(recipeModel)
+            if (recipeModel != null) {
+                isLike = recipeModel.likedByYou
+                statEventIngredients = getIngredients(recipeModel)
+            }
         }
         if (whichEvent == 1) {
             val statEventLike = StatEvent(
@@ -1153,7 +1174,7 @@ open class BaseActivity : AppCompatActivity() {
             integers = if (limit == 0) {
                 AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllIds(fkPlayList)
             } else {
-                AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllRecipes(fkPlayList)
+                AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllRecipesWithLimit(fkPlayList)
             }
             return AppDatabase.getDatabase(context)!!.recipeDao()!!.getAllById(integers)
         }
@@ -1729,6 +1750,7 @@ open class BaseActivity : AppCompatActivity() {
                 ) && !tag.startsWith(PlayListApiCall)
             ) {
                 if (tag.startsWith("magentoUser") || loginStrings.contains(tag) || context !is HomeActivity) {
+                    Log.d("TAG", "callService: Showing progress dialog!!!!!!!!!!!!!!")
                     myProgressDialog = MyProgressDialog.show(context, "", "")
                 }
             }
@@ -1899,7 +1921,7 @@ open class BaseActivity : AppCompatActivity() {
         strings.add(GarnishApiCall)
         strings.add(GlassApiCall)
         strings.add(IceApiCall)
-        strings.add(RecipeApiCall)
+        //strings.add(RecipeApiCall)
         strings.add(PopularDrinks)
         strings.add(PlayListApiCall)
         strings.add(PlayListApiCall1)
@@ -1910,7 +1932,7 @@ open class BaseActivity : AppCompatActivity() {
         strings.add(UserRecommendations)
         strings.add(IngredientMixerApiCall)
         strings.add(UserMixlogists)
-        strings.add(GetUserFavoritesApiCall)
+        //strings.add(GetUserFavoritesApiCall)
         strings.add(UserInventoryBaseGetApiCall)
         strings.add(UserInventoryBaseGetApiCallL)
         strings.add(UserInventoryMixerGetApiCallL)
@@ -1925,7 +1947,7 @@ open class BaseActivity : AppCompatActivity() {
         strings.add(GetUserBases)
         strings.add(GetUserMixers)
         strings.add(GetUserBrands)
-        strings.add(UserRecipeGetApiCall)
+        //strings.add(UserRecipeGetApiCall)
         strings.add(DeleteUserRecipe)
         strings.add(VersionApiCall)
         strings.add(UserPopularDrinks)
@@ -2049,39 +2071,35 @@ open class BaseActivity : AppCompatActivity() {
     open fun startSearchForBluetooth() {
         if (BluetoothAdapter.getDefaultAdapter().isEnabled) {
             if (checkPermission()) {
-                if (checkPermission()) {
-                    if (!checkGPSStatus(activity!!)) {
-                        Toast.makeText(
-                            activity!!, "Please enable GPS to find coaster", Toast.LENGTH_SHORT
-                        ).show()
-                        val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
-                        startActivityForResult(intent, 29)
-                        return
-                    }
-                    if (isMyServiceRunning(BluetoothService::class.java, this)) {
-                        stopService(Intent(this, BluetoothService::class.java))
-                    }
-                    if (Build.VERSION.SDK_INT >= 34 && ContextCompat.checkSelfPermission(
-                            this, Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE
-                        ) != PackageManager.PERMISSION_GRANTED
-                    ) {
-                        ActivityCompat.requestPermissions(
-                            this,
-                            arrayOf(Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE),
-                            181
-                        )
-                        return
-                    }
-                    val serviceIntent = Intent(
-                        this, BluetoothService::class.java
+                if (!checkGPSStatus(activity!!)) {
+                    Toast.makeText(
+                        activity!!, "Please enable GPS to find coaster", Toast.LENGTH_SHORT
+                    ).show()
+                    val intent = Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)
+                    startActivityForResult(intent, 29)
+                    return
+                }
+                if (isMyServiceRunning(BluetoothService::class.java, this)) {
+                    stopService(Intent(this, BluetoothService::class.java))
+                }
+                if (Build.VERSION.SDK_INT >= 34 && ContextCompat.checkSelfPermission(
+                        this, Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    ActivityCompat.requestPermissions(
+                        this,
+                        arrayOf(Manifest.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE),
+                        181
                     )
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        startForegroundService(serviceIntent)
-                    } else {
-                        startService(serviceIntent)
-                    }
+                    return
+                }
+                val serviceIntent = Intent(
+                    this, BluetoothService::class.java
+                )
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    startForegroundService(serviceIntent)
                 } else {
-                    askPermission()
+                    startService(serviceIntent)
                 }
             } else {
                 askPermission()

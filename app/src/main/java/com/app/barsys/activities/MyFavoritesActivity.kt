@@ -472,7 +472,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
 
                         if (!isItemAvailable) {
                             isCheckParentChild = true
-                            myProgressDialog = MyProgressDialog.show(this, "", "")
                             setLogic(object : MixDetailsActivity.LogicCallback {
                                 override fun onLogicCompleted() {
                                     // UI thread par ProgressDialog ko dismiss karna
@@ -540,10 +539,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                             }
 
                                         }
-
-                                        if (myProgressDialog != null && myProgressDialog!!.isShowing) {
-                                            myProgressDialog!!.dismiss()
-                                        }
                                     }
                                 }
                             }, allIds, stationModelList)
@@ -609,6 +604,15 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         } else {
             //showToast(resources.getString(R.string.str_device_not_connected))
             openDeviceConnectPopup()
+        }
+    }
+
+    private fun inspectProgressDialog() {
+        myProgressDialog = if (myProgressDialog != null && myProgressDialog!!.isShowing) {
+            myProgressDialog!!.dismiss()
+            null
+        } else {
+            MyProgressDialog.show(this, "", "")
         }
     }
 

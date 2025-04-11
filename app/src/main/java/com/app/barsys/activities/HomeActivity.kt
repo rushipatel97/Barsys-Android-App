@@ -32,6 +32,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -44,6 +45,8 @@ import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
+import com.app.barsys.application.BarsysApplication
+import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.application.BarsysApplication.Companion.deepLinkStr
 import com.app.barsys.application.BarsysApplication.Companion.isFromDeepLinks
 import com.app.barsys.application.BarsysApplication.Companion.isSearchDialogCancel
@@ -69,6 +72,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftParentFragment
 import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
@@ -102,14 +106,10 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.getJsonString
-import com.app.barsys.utils.Config.Companion.getPrefBoolean
-import com.app.barsys.utils.Config.Companion.getPrefString
-import com.app.barsys.utils.Config.Companion.setPrefBoolean
-import com.app.barsys.utils.Config.Companion.setPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.GarnishApiCall
@@ -164,6 +164,9 @@ import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NonSwipeableViewPager
+import com.app.barsys.utils.PartyModeCleanDialog
+import com.app.barsys.utils.PartyModeConnectionAlert
+import com.app.barsys.utils.PartyModeDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
@@ -179,9 +182,11 @@ import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
 
+
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
-    RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack {
+    RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack,
+    PartyModeDialog.OpenPartyModeCleanDialog {
     lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -213,6 +218,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var mixlistLayout: LinearLayout
     private lateinit var favoriteLayout: LinearLayout
     private lateinit var myBarLayout: LinearLayout
+    private lateinit var party_mode_layout: LinearLayout
     private var fileProgressDialog: LottieProgressDialog? = null
     private var myProgressDialog: MyProgressDialog? = null
     private var isFromOpen: Boolean = false
@@ -246,17 +252,33 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
     )
     private var scheduledExecutor: ScheduledExecutorService? = null
+
     /*private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine*/
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
     private lateinit var recipeModel: RecipeModel
+    private lateinit var partyModeDialog: PartyModeDialog
+    private lateinit var partyModeConnectionAlert: PartyModeConnectionAlert
+    private lateinit var partyModeCleanDialog: PartyModeCleanDialog
+
+    companion object {
+        var isFromPartyMode: Boolean = false
+    }
+
+    private lateinit var errorDialog: ErrorDialog
+
+    private val craftParentFragment = CraftParentFragment()
+    private val createFragment = CreateFragment()
+    private val exploreFragment = ExploreFragment()
+    private val searchFragment = SearchFragment()
+    private val controlCenterFragment = ControlCenterFragment()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
-        Log.d("TAG", "onCreate: accessToken: ${getPrefString(authToken)}")
+        Log.d("TAG", "onCreate: accessToken: ${Config.getPrefString(authToken)}")
 
         activity = this
 
@@ -315,13 +337,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
 
             }
-            if (getPrefString(authToken) != "") {
+            if (Config.getPrefString(authToken) != "") {
                 callSessionApi()
             }
         }
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
-        Log.d("TAG", "checkMachineExistence: ${getPrefString(authToken)}")
+        Log.d("TAG", "checkMachineExistence: ${Config.getPrefString(authToken)}")
         /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
             val parsedData = Constants.parseMessage(message)
@@ -522,7 +544,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         progressTextTv = findViewById(R.id.progressTextTv)
         mainLayout = findViewById(R.id.mainLayout)
         recipeModel = RecipeModel()
-
+        errorDialog = ErrorDialog(this)
+        partyModeDialog = PartyModeDialog(this, this)
+        partyModeConnectionAlert = PartyModeConnectionAlert(this)
+        partyModeCleanDialog = PartyModeCleanDialog(this, object : PartyModeCleanDialog.OpenPartyModelDialog{
+            override fun openPartyModeDialogCallback() {
+                partyModeCleanDialog.hideDialog()
+                partyModeDialog.showDialog()
+            }
+        })
         mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.load_screen_bg))
 
         homeView.setOnClickListener {
@@ -674,6 +704,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         deviceInfoTv = findViewById(R.id.deviceInfoTv)
         deviceTv = findViewById(R.id.deviceTv)
         myBarLayout = findViewById(R.id.myBarLayout)
+        party_mode_layout = findViewById(R.id.party_mode_layout)
         val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
         val contactUsTv = findViewById<TextView>(R.id.contactUsTv)
         val FAQTv = findViewById<TextView>(R.id.FAQTv)
@@ -753,6 +784,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val intent = Intent(this, MyBarActivity::class.java)
             startActivityForResult(intent, 111)
         }
+        party_mode_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            if (mBindedService != null && mBindedService?.btConnect!!) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    partyModeDialog.showDialog()
+                } else {
+                    partyModeConnectionAlert.showDialog()
+                }
+            } else {
+                partyModeConnectionAlert.showDialog()
+            }
+        }
 
         privacy_policy_Tv.setOnClickListener {
             val intent = Intent(
@@ -826,8 +869,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             userNameTv.text = "UserName"
             Glide.with(this).load(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         } else {
-            userNameTv.text = getPrefString(Constants.userName)
-            val imageString = getPrefString(Constants.userDisplayImage)
+            userNameTv.text = Config.getPrefString(Constants.userName)
+            val imageString = Config.getPrefString(Constants.userDisplayImage)
             Glide.with(this).load(imageString)
                 .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         }
@@ -1077,7 +1120,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-    private fun openDialog() {
+    fun openDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -1158,6 +1201,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.show()
     }
 
+    fun openBtScanDialogFor360(isFromPartyMode: Boolean) {
+        HomeActivity.isFromPartyMode = isFromPartyMode
+        activity = this
+        ProgressReceiver.bindListener(this)
+        ConnectionReceiver.bindListener(this)
+        whichDeviceSelect = Constants.IS_BARSYS_360
+        setOnResume()
+        bluetoothClick()
+        isSearchDialogCancel = false
+    }
+
     /*private fun callBackFromFlutterCode() {
         flutterEngine.dartExecutor.executeDartEntrypoint(
             DartExecutor.DartEntrypoint.createDefault()
@@ -1204,39 +1258,38 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     override fun onResume() {
         super.onResume()
+        Config.setPrefString(Constants.hostModePassCode, "")
+        isFromPartyMode = false
         if (mBindedService != null && mBindedService!!.btConnect) {
             ConnectionReceiver.bindListener(this)
             updateBluetoothIcon()
             activity = this
             mBindedService!!.activity = this
-        } else {
-            /*if (whichDeviceSelect != -1) {
-                whichDeviceSelect = -1
-                updateViewPagerForMyBar()
-            }*/
-        }
-        if (whichDeviceSelect == -1) {
-            imageView5.setImageDrawable(
-                ResourcesCompat.getDrawable(
-                    resources, R.drawable.bluetooth_disable, null
-                )
-            )
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.icon_device_360, null
                     )
                 )
-            }
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            if (mBindedService != null && mBindedService!!.btConnect) {
+            } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 imageView5.setImageDrawable(
                     ResourcesCompat.getDrawable(
                         resources, R.drawable.icon_coaster, null
                     )
                 )
             }
+        } else {
+            whichDeviceSelect = -1
+            updateBluetoothIcon()
+            imageView5.setImageDrawable(
+                ResourcesCompat.getDrawable(
+                    resources, R.drawable.bluetooth_disable, null
+                )
+            )
+            /*if (whichDeviceSelect != -1) {
+                whichDeviceSelect = -1
+                updateViewPagerForMyBar()
+            }*/
         }
     }
 
@@ -1288,7 +1341,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         arrayOf()
     }
 
-    private fun openDeviceConnectedDialog() {
+    fun disconnectCoasterForPartyMode() {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            mBindedService!!.disconnectble(this)
+        }
+    }
+
+    fun openDeviceConnectedDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
@@ -1485,11 +1544,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             searchableDeviceDialog!!.dismiss()
-            openDialog()
+            if (isFromPartyMode) {
+                partyModeConnectionAlert.showDialog()
+            } else {
+                openDialog()
+            }
 
         }
 
         closeImageView.setOnClickListener {
+            isFromPartyMode = false
             isSearchDialogCancel = true
             if (countDownTimer != null) {
                 countDownTimer!!.cancel()
@@ -1544,19 +1608,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (countDownTimer != null) {
             countDownTimer!!.cancel()
         }
-
     }
 
     private fun setViewPager() {
         viewPagerFragmentAdapter = ViewPagerAdapter(
             supportFragmentManager
         )
-
-        viewPagerFragmentAdapter.addFragment(CraftParentFragment())
-        viewPagerFragmentAdapter.addFragment(CreateFragment())
-        viewPagerFragmentAdapter.addFragment(ExploreFragment())
-        viewPagerFragmentAdapter.addFragment(SearchFragment())
-        viewPagerFragmentAdapter.addFragment(ControlCenterFragment())
+        viewPagerFragmentAdapter.addFragment(craftParentFragment)
+        viewPagerFragmentAdapter.addFragment(createFragment)
+        viewPagerFragmentAdapter.addFragment(exploreFragment)
+        viewPagerFragmentAdapter.addFragment(searchFragment)
+        viewPagerFragmentAdapter.addFragment(controlCenterFragment)
         viewPager.adapter = viewPagerFragmentAdapter
         viewPager.offscreenPageLimit = 5
 
@@ -1712,7 +1774,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun saveDeviceName360(machineName: String) {
-        setPrefString(deviceName360, machineName)
+        Config.setPrefString(deviceName360, machineName)
         // Config.setPrefString(Constants.deviceName360, "Barsys_360abcde")
     }
 
@@ -1830,7 +1892,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             incrementApiCall()
         } else if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
             val jsonObject = jsonElement?.asJsonObject
-            val message = getJsonString(jsonObject, "msg")
+            val message = Config.getJsonString(jsonObject, "msg")
             FreeMixerDialog(this).showdialog()
         } else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
             val exploreVideoModels: ArrayList<ExploreVideoModel> =
@@ -2119,6 +2181,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
             upDateStationScreen()
             upDateCreateScreenForStation()
+            if (isFromPartyMode && whichDeviceSelect == Constants.IS_BARSYS_360) {
+                partyModeConnectionAlert.hideDialog()
+                partyModeDialog.showDialog()
+            }
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             /*showToast(resources.getString(R.string.str_station_delete_successfully))*/
             callGetStationsApi()
@@ -2166,7 +2232,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
         } else if (tag.equals("signupOtp", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
-                setPrefBoolean(Constants.codeVerified, true)
+                Config.setPrefBoolean(Constants.codeVerified, true)
                 LoginFlowDialogs.cancelCountDownTimer()
 
                 if (LoginFlowDialogs.isFromLogin) {
@@ -2196,10 +2262,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             LoginFlowDialogs.enterNameDialog(this)
         } else if (tag.equals("updateUserForName", ignoreCase = true)) {
             val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
-            setPrefString(Constants.userName, userModelUpdate!!.username)
+            Config.setPrefString(Constants.userName, userModelUpdate!!.username)
             showToast(resources.getString(R.string.str_user_name_is_registered))
 
-            val preferenceOne = getPrefBoolean(Constants.preferenceOne)
+            val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
             if (!preferenceOne) {
                 getPreferenceQuestions(this, "0", Constants.GetPreferenceQuestion)
             } else {
@@ -2225,7 +2291,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }, 50)
             }
         } else if (tag.equals(Constants.AddPreferenceQuestion, true)) {
-            setPrefBoolean(Constants.preferenceOne, true)
+            Config.setPrefBoolean(Constants.preferenceOne, true)
             Handler().postDelayed(kotlinx.coroutines.Runnable {
                 if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
                     getPreferenceQuestions(
@@ -2245,8 +2311,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 showToast("No Data Found")
             }
         } else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
-            setPrefBoolean(Constants.preferenceOne, true)
-            setPrefBoolean(Constants.preferenceTwo, true)
+            Config.setPrefBoolean(Constants.preferenceOne, true)
+            Config.setPrefBoolean(Constants.preferenceTwo, true)
             Handler().postDelayed(kotlinx.coroutines.Runnable {
                 if (LoginFlowDialogs.preferenceTwoDialog != null && !LoginFlowDialogs.preferenceTwoDialog!!.isShowing) {
                     showToast(resources.getString(R.string.str_preferences_are_registered))
@@ -2287,55 +2353,55 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         for (versionModel in versionModels) {
             when {
                 versionModel.settingKey.equals(ingredientBase, ignoreCase = true) -> {
-                    setPrefString(ingredientBaseVersion, versionModel.settingVersion)
+                    Config.setPrefString(ingredientBaseVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(ingredientBrand, ignoreCase = true) -> {
-                    setPrefString(ingredientBrandVersion, versionModel.settingVersion)
+                    Config.setPrefString(ingredientBrandVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(garnish, ignoreCase = true) -> {
-                    setPrefString(garnishVersion, versionModel.settingVersion)
+                    Config.setPrefString(garnishVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(glass, ignoreCase = true) -> {
-                    setPrefString(glassVersion, versionModel.settingVersion)
+                    Config.setPrefString(glassVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(curatedRecipe, ignoreCase = true) -> {
-                    setPrefString(curatedRecipeVersion, versionModel.settingVersion)
+                    Config.setPrefString(curatedRecipeVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(ingredientsMixer, ignoreCase = true) -> {
-                    setPrefString(ingredientMixerVersion, versionModel.settingVersion)
+                    Config.setPrefString(ingredientMixerVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(playlist, ignoreCase = true) -> {
-                    setPrefString(mixlistVersion, versionModel.settingVersion)
+                    Config.setPrefString(mixlistVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(bars, ignoreCase = true) -> {
-                    setPrefString(barsVersion, versionModel.settingVersion)
+                    Config.setPrefString(barsVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(mixologist, ignoreCase = true) -> {
-                    setPrefString(mixologistVersion, versionModel.settingVersion)
+                    Config.setPrefString(mixologistVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(blogs, ignoreCase = true) -> {
-                    setPrefString(blogsVersion, versionModel.settingVersion)
+                    Config.setPrefString(blogsVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(ice, ignoreCase = true) -> {
-                    setPrefString(iceVersion, versionModel.settingVersion)
+                    Config.setPrefString(iceVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(parentIngredient, ignoreCase = true) -> {
-                    setPrefString(parentIngredientVersion, versionModel.settingVersion)
+                    Config.setPrefString(parentIngredientVersion, versionModel.settingVersion)
                 }
 
                 versionModel.settingKey.equals(videos, ignoreCase = true) -> {
-                    setPrefString(videosVersion, versionModel.settingVersion)
+                    Config.setPrefString(videosVersion, versionModel.settingVersion)
                 }
             }
         }
@@ -2419,8 +2485,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             userNameTv.text = "UserName"
             Glide.with(this).load(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         } else {
-            userNameTv.text = getPrefString(Constants.userName)
-            val imageString = getPrefString(Constants.userDisplayImage)
+            userNameTv.text = Config.getPrefString(Constants.userName)
+            val imageString = Config.getPrefString(Constants.userDisplayImage)
             Glide.with(this).load(imageString)
                 .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         }
@@ -2485,77 +2551,80 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun onConnectionChanged(state: Boolean) {
-        if (state == false && whichDeviceSelect == Constants.IS_BARSYS_360) {
+        if (state) {
+            (activity as BaseActivity).getStationsWithDeviceName(
+                this,
+                Constants.GetStations
+            )
+            updateBluetoothIcon()
+        } else {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Toast.makeText(
+                    activity,
+                    Html.fromHtml(
+                        "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                            R.string.str_disconnected_from_barsys360
+                        ) + "</b></font>"
+                    ),
+                    Toast.LENGTH_SHORT
+                ).show()
+            } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                Toast.makeText(
+                    activity,
+                    Html.fromHtml(
+                        "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
+                            R.string.str_disconnected_from_coaster
+                        ) + "</b></font>"
+                    ),
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            if (!isDestroyed) {
+                updateViewPagerForMyBar()
+                if (viewPager.currentItem == 4) {
+                    setTab(3)
+                } else {
+                    updateViewPagerForControlCenter()
+                }
+            }
+            bleManager = null
+            mBindedService = null
             whichDeviceSelect = -1
-            if (!isDestroyed) {
-                updateViewPagerForMyBar()
-                if (viewPager.currentItem == 4) {
-                    setTab(3)
-                } else {
-                    updateViewPagerForControlCenter()
-                }
-                updateBluetoothIcon()
-            }
-            Toast.makeText(
-                activity,
-                Html.fromHtml(
-                    "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
-                        R.string.str_disconnected_from_barsys360
-                    ) + "</b></font>"
-                ),
-                Toast.LENGTH_SHORT
-            ).show()
-        } else if (state == false && whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            whichDeviceSelect = -1
-            if (!isDestroyed) {
-                updateViewPagerForMyBar()
-                if (viewPager.currentItem == 4) {
-                    setTab(3)
-                } else {
-                    updateViewPagerForControlCenter()
-                }
-                updateBluetoothIcon()
-            }
-            Toast.makeText(
-                activity,
-                Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
-                Toast.LENGTH_SHORT
-            ).show()
-        } else if (state == false && whichDeviceSelect == -1) {
-            if (!isDestroyed) {
-                updateViewPagerForMyBar()
-                if (viewPager.currentItem == 4) {
-                    setTab(3)
-                } else {
-                    updateViewPagerForControlCenter()
-                }
-                updateBluetoothIcon()
-            }
-        }
+            isFromPartyMode = false
+            updateBluetoothIcon()
+            partyModeDialog.hideDialog()
+            partyModeConnectionAlert.hideDialog()
 
-        if (state == false && drawerLayout.isDrawerOpen(GravityCompat.END)) {
-            deviceInfoTv.visibility = View.GONE
-            deviceIcon.visibility = View.GONE
-            systemResetTv.visibility = View.GONE
-            stationFlushTv.visibility = View.GONE
-            stationCleanTv.visibility = View.GONE
-            myBarLayout.visibility = View.GONE
-            deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.device_connected_img))
-            bluetoothIv.imageTintList =
-                ColorStateList.valueOf(resources.getColor(R.color.white))
-            deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
-            rightArrowDevice.imageTintList =
-                ColorStateList.valueOf(resources.getColor(R.color.white))
-            rightArrowDevice.rotation = 0f
-            deviceTv.setTextColor(resources.getColor(R.color.white))
-        }
-
-        if (!state) {
-            mBindedService?.btConnect = false
+            if (drawerLayout.isDrawerOpen(GravityCompat.END)) {
+                deviceInfoTv.visibility = View.GONE
+                deviceIcon.visibility = View.GONE
+                systemResetTv.visibility = View.GONE
+                stationFlushTv.visibility = View.GONE
+                stationCleanTv.visibility = View.GONE
+                myBarLayout.visibility = View.GONE
+                deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.device_connected_img))
+                bluetoothIv.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowDevice.imageTintList =
+                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                rightArrowDevice.rotation = 0f
+                deviceTv.setTextColor(resources.getColor(R.color.white))
+            }
         }
 
         Log.e("checkDeviceConnection", "state: " + state)
         Log.e("checkDeviceConnection", "whichDeviceSelect: " + whichDeviceSelect)
+    }
+
+    private fun openPartyModeMixlists() {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (isFromPartyMode) {
+                val bundle = Bundle()
+                bundle.putBoolean(Constants.fromPartyMode, true)
+                Config.startNewActivity(this, PartyModeChooseMixlist::class.java, bundle)
+            }
+        }
     }
 
     private fun getFirebaseResult() {
@@ -2776,7 +2845,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }, 100)
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
-            val stationFragment = if (::fragment2.isInitialized) fragment2.fragmentAdapter.getItem(1) as StationFragment else null
+            val stationFragment =
+                if (::fragment2.isInitialized) fragment2.fragmentAdapter.getItem(1) as StationFragment else null
             if (stationFragment == null) {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
@@ -2832,7 +2902,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         val stationModel = StationModel()
                         stationModel.station_name = isSelectedPositionTemp.toString()
 
-                        val deviceName360 = getPrefString(Constants.deviceName360)
+                        val deviceName360 = Config.getPrefString(Constants.deviceName360)
                         if (!deviceName360.isNullOrEmpty()) {
                             stationModel.device_name = deviceName360
                         }
@@ -2930,7 +3000,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 val recipeId: Int = data.getIntExtra("recipeId", 0)
                 val isCustom: Boolean =
                     data.getBooleanExtra("isCustom", false)
-                fragment.addRecipeData(recipeId!!, isCustom!!)
+                fragment.addRecipeData(recipeId, isCustom)
             }
         } else if (isFromSavedRecipe == true) {
             val fragment: CreateFragment = viewPager
@@ -2976,42 +3046,40 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun updateBluetoothIcon() {
         try {
-            val fragment: ExploreFragment = viewPager
+            /*val fragment: ExploreFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 2) as ExploreFragment
-            fragment.setBluetoothIcon()
+                .instantiateItem(viewPager, 2) as ExploreFragment*/
+            exploreFragment.setBluetoothIcon()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
 
         try {
-            val fragment: CraftParentFragment = viewPager
+            /*val fragment: CraftParentFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 0) as CraftParentFragment
-            fragment.setBluetoothIcon()
+                .instantiateItem(viewPager, 0) as CraftParentFragment*/
+            craftParentFragment.setBluetoothIcon()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
 
         try {
-            val fragment: CreateFragment = viewPager
+            /*val fragment: CreateFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 1) as CreateFragment
-            fragment.setBluetoothIcon()
+                .instantiateItem(viewPager, 1) as CreateFragment*/
+            createFragment.setBluetoothIcon()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
 
         try {
-            val fragment: ControlCenterFragment = viewPager
+            /*val fragment: ControlCenterFragment = viewPager
                 .adapter!!
-                .instantiateItem(viewPager, 4) as ControlCenterFragment
-            fragment.bluetoothIconService()
+                .instantiateItem(viewPager, 4) as ControlCenterFragment*/
+            controlCenterFragment.bluetoothIconService()
         } catch (e: Exception) {
             Log.e("getError", ": " + e.message)
         }
-
-        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(4)
 
         /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             (currentFragment as StationFragment).setBluetoothIcon()
@@ -3028,19 +3096,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         ) {
             (currentFragment as ControlCenterFragment).bluetoothIconService()
         }*/
-
-        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-            (currentFragment as ControlCenterFragment).bluetoothIconService()
-        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            (currentFragment as ControlCenterFragment).bluetoothIconService()
-        } else if (whichDeviceSelect == -1) {
-            (currentFragment as ControlCenterFragment).bluetoothIconService()
-        }
     }
 
     override fun onProgress(progress: Int, text: String) {}
 
-    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
+    fun checkPerishableIngredientsInStationsDialog(): Boolean {
         val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
         if (stationsList!!.isNotEmpty()) {
             var perishableIngredient = false
@@ -3096,7 +3156,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     mixerallIds = java.util.ArrayList()
                     parentChildMap.clear()
 
-                    val curatedRecipe = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                    val curatedRecipe =
+                        AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
                     if (curatedRecipe != null) {
                         recipeModel = curatedRecipe
                         recipeModel.curatedIngredientsGarnishModels =
@@ -3105,7 +3166,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         recipeModel = Config.getRecipe(this, recipeModel)
                         recipeModel.isCustom = 0
                     } else {
-                        val userCuratedRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+                        val userCuratedRecipe =
+                            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
                         val customRecipeModel = RecipeModel()
                         customRecipeModel.id = userCuratedRecipe.id
                         customRecipeModel.name = userCuratedRecipe.name
@@ -3116,37 +3178,57 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         customRecipeModel.likedByYou = userCuratedRecipe.likedByYou
                         customRecipeModel.isCustom = 1
 
-                        val userCuratedBase = AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()?.getAll(userCuratedRecipe.id)!!
+                        val userCuratedBase =
+                            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
+                                ?.getAll(userCuratedRecipe.id)!!
                         for (userBase in userCuratedBase) {
                             val curatedIngredientBaseModel = CuratedIngredientsBaseModel()
                             curatedIngredientBaseModel.id = userBase.id
                             curatedIngredientBaseModel.name = userBase.name
                             curatedIngredientBaseModel.fkIngredientBase = userBase.fkIngredientBase
-                            curatedIngredientBaseModel.baseQuantValue = userBase.baseQuantValue!!.toDouble()
-                            curatedIngredientBaseModel.fkNewIngredientBase = userBase.fkNewIngredientBase
-                            customRecipeModel.curatedIngredientsBaseModels.add(curatedIngredientBaseModel)
+                            curatedIngredientBaseModel.baseQuantValue =
+                                userBase.baseQuantValue!!.toDouble()
+                            curatedIngredientBaseModel.fkNewIngredientBase =
+                                userBase.fkNewIngredientBase
+                            customRecipeModel.curatedIngredientsBaseModels.add(
+                                curatedIngredientBaseModel
+                            )
                         }
 
-                        val userCuratedMixer = AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()?.getAll(userCuratedRecipe.id)!!
+                        val userCuratedMixer =
+                            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()
+                                ?.getAll(userCuratedRecipe.id)!!
                         for (userMixer in userCuratedMixer) {
                             val curatedIngredientMixerModel = CuratedMixersBaseModel()
                             curatedIngredientMixerModel.id = userMixer.id
                             curatedIngredientMixerModel.name = userMixer.name
-                            curatedIngredientMixerModel.fkIngredientMixer = userMixer.fkIngredientMixer
+                            curatedIngredientMixerModel.fkIngredientMixer =
+                                userMixer.fkIngredientMixer
                             curatedIngredientMixerModel.mixerQuantValue = userMixer.mixerQuantValue
-                            curatedIngredientMixerModel.fkNewIngredientMixer = userMixer.fkNewIngredientMixer
-                            customRecipeModel.curatedMixersBaseModels.add(curatedIngredientMixerModel)
+                            curatedIngredientMixerModel.fkNewIngredientMixer =
+                                userMixer.fkNewIngredientMixer
+                            customRecipeModel.curatedMixersBaseModels.add(
+                                curatedIngredientMixerModel
+                            )
                         }
 
-                        val userCuratedGarnish = AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.getAllById(userCuratedRecipe.id)!!
+                        val userCuratedGarnish =
+                            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                                ?.getAllById(userCuratedRecipe.id)!!
                         for (userGarnish in userCuratedGarnish) {
                             val curatedIngredientGarnishModel = CuratedIngredientsGarnishModel()
                             curatedIngredientGarnishModel.id = userGarnish.id
-                            curatedIngredientGarnishModel.fkIngredientGarnish = userGarnish.fkIngredientGarnish
-                            curatedIngredientGarnishModel.garnishQuantMetric = userGarnish.garnishQuantMetric?.toInt()!!
-                            curatedIngredientGarnishModel.garnishQuantValue = userGarnish.garnishQuantValue?.toDouble()!!
-                            curatedIngredientGarnishModel.fkNewIngredientGarnish = userGarnish.fkNewIngredientGarnish
-                            customRecipeModel.curatedIngredientsGarnishModels.add(curatedIngredientGarnishModel)
+                            curatedIngredientGarnishModel.fkIngredientGarnish =
+                                userGarnish.fkIngredientGarnish
+                            curatedIngredientGarnishModel.garnishQuantMetric =
+                                userGarnish.garnishQuantMetric?.toInt()!!
+                            curatedIngredientGarnishModel.garnishQuantValue =
+                                userGarnish.garnishQuantValue?.toDouble()!!
+                            curatedIngredientGarnishModel.fkNewIngredientGarnish =
+                                userGarnish.fkNewIngredientGarnish
+                            customRecipeModel.curatedIngredientsGarnishModels.add(
+                                curatedIngredientGarnishModel
+                            )
                         }
                         recipeModel = customRecipeModel
                     }
@@ -3340,9 +3422,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (airshipNamedUserId.isNullOrEmpty()) {
             val userId: Int = Config.getPrefInt(Constants.userId)
             if (userId != 0) {
-                var userName = getPrefString(Constants.userName)
-                var phoneNumber = getPrefString(Constants.phoneNumber)
-                var userEmail = getPrefString(Constants.userEmail)
+                var userName = Config.getPrefString(Constants.userName)
+                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
+                var userEmail = Config.getPrefString(Constants.userEmail)
                 UAirship.shared().contact.identify(userId.toString())
                 UAirship.shared().contact.editAttributes()
                     .setAttribute("username", userName!!)
@@ -3668,5 +3750,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
         }
         return true
+    }
+
+    override fun openPartyModeCleanDialog() {
+        partyModeDialog.hideDialog()
+        partyModeCleanDialog.showDialog()
     }
 }

@@ -1,5 +1,6 @@
 package com.app.barsys.utils
 
+import android.app.Activity
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent
@@ -7,12 +8,16 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.PartyModeReadyToPour
+import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.activities.StationSelectionActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.StationModel
 
 class PerishableIngredientsAvailableDialog(context: Context, stationsList: List<StationModel>?) :
     Dialog(context) {
+        private val mContext = context
     init {
         setContentView(R.layout.dialog_perishable_ingredients_available)
         window?.setBackgroundDrawableResource(R.color.transparant)
@@ -82,7 +87,11 @@ class PerishableIngredientsAvailableDialog(context: Context, stationsList: List<
             val intent = Intent(context, StationSelectionActivity::class.java)
             intent.putExtra("isFromStationCleanUp", false)
             intent.putExtra(Constants.isFromPerishableDialog, true)
-            context.startActivity(intent)
+            if (HomeActivity.isFromPartyMode) {
+                (mContext as Activity).startActivityForResult(intent, Constants.RESULT_CLOSE_ALL)
+            } else {
+                context.startActivity(intent)
+            }
             dismiss()
         }
         btnGotIt.setOnClickListener {

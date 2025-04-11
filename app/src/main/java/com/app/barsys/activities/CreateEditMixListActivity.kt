@@ -110,7 +110,6 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
     }
 
     private fun setCustomRecipeData(recipeId: Int): RecipeModel? {
-        Log.d("TAG", "setCustomRecipeData: for mixlist: $recipeId")
         val userRecipeModel =
             AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
         if (userRecipeModel == null) {
@@ -435,7 +434,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     Config.getJsonString(jsonElement.getAsJsonObject(), "ImageUrl")
                 uploadPlayList()
             }
-        } else if (tag.equals(Constants.PostUserPlaylist, ignoreCase = true)) {
+        } else if (tag.equals(PostUserPlaylist, ignoreCase = true)) {
             if (jsonElement is JsonObject) {
                 val id = Config.getJsonInt(jsonElement.asJsonObject, "id")
 
@@ -558,7 +557,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
                     resources.getString(R.string.str_playlist_updated_successfully),
                     Toast.LENGTH_SHORT
                 ).show()
-                var isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
+                val isFromRecipe = intent.getBooleanExtra("isFromRecipe", false)
                 if (!isFromRecipe) {
                     setResult(RESULT_OK)
                 }
@@ -579,7 +578,7 @@ class CreateEditMixListActivity : BaseActivity(), ResponseInterface,
             addDeletedIds.add(recipeId)
         }
 
-        recipeModelsList?.let { models ->
+        recipeModelsList.let { models ->
             val iterator = models.iterator()
             while (iterator.hasNext()) {
                 val model = iterator.next()

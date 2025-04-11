@@ -29,6 +29,9 @@ interface PlaylistDao {
     val allStarterKitLimit: List<PlayListsTable>
 
     @get:Query("SELECT * FROM playlists where isStarterKit = 1 ORDER BY id DESC")
+    val allStarterKitLimited: List<PlayListsTable>
+
+    @get:Query("SELECT * FROM playlists where isStarterKit = 1 ORDER BY id DESC")
     val allStarterKit: List<PlayListsTable>
 
     @Query("SELECT name FROM playlists where playListId = :playListId")

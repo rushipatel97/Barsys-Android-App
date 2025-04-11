@@ -19,6 +19,7 @@ import com.app.barsys.R
 import com.app.barsys.activities.AllMixListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
@@ -43,7 +44,7 @@ class CraftParentFragment : Fragment() {
     private lateinit var fragmentTransaction: FragmentTransaction
 
     companion object {
-        public var isCraftScreenVisible = false
+        var isCraftScreenVisible = false
     }
 
 
@@ -192,7 +193,7 @@ class CraftParentFragment : Fragment() {
     fun updateFragments() {
         isCraftScreenVisible = true
 
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 myBarOrStationTv.text = resources.getString(R.string.station)
                 updateViewPagerFragment(craftViewPager, StationFragment(), 1)
@@ -237,7 +238,7 @@ class CraftParentFragment : Fragment() {
         }
     }
 
-    class ViewPagerAdapter constructor(manager: FragmentManager) :
+    class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
         override fun getItem(position: Int): Fragment {
@@ -288,7 +289,7 @@ class CraftParentFragment : Fragment() {
     }
 
     fun setBluetoothIcon() {
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect && whichDeviceSelect != -1) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
@@ -299,7 +300,7 @@ class CraftParentFragment : Fragment() {
         val currentFragment = fragmentAdapter.getItem(0)
         if (currentFragment is CraftFragment) {
             if (recipeId != null && isLikeByYou != null) {
-                currentFragment.updateList(recipeId!!, isLikeByYou!!)
+                currentFragment.updateList(recipeId, isLikeByYou)
             } else if (recipeId == -1) {
                 currentFragment.updateAdapter()
             }
@@ -308,7 +309,7 @@ class CraftParentFragment : Fragment() {
 
     fun updateMyBarScreen() {
         val currentFragment = fragmentAdapter.getItem(1)
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect) {
             if (whichDeviceSelect != Constants.IS_BARSYS_360) {
                 if (currentFragment is MyBarFragment) {
                     currentFragment.updateAdapter()

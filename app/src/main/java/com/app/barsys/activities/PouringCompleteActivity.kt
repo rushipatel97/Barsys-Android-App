@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.app.barsys.R
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -13,6 +14,8 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.utils.Constants
+import com.google.common.reflect.TypeToken
+import com.google.gson.Gson
 
 class PouringCompleteActivity : BaseActivity() {
 
@@ -22,6 +25,8 @@ class PouringCompleteActivity : BaseActivity() {
     private var recipeModel: RecipeModel? = null
     private var mixerItemList = ArrayList<LiquorAndMixerItemModel>()
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
+    private var isFromParentChildCheck: Boolean = false
+    private var parentChildJson: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +37,11 @@ class PouringCompleteActivity : BaseActivity() {
         activity = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
+
+        isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
+        if (isFromParentChildCheck) {
+            parentChildJson = intent.getStringExtra("parentChildMapJson")!!
+        }
 
         if (recipeId > 0) {
             recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
@@ -90,11 +100,9 @@ class PouringCompleteActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            val isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
             if (isFromParentChildCheck) {
-                val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
-                intent.putExtra("isFromParentChildCheck", true)
-                intent.putExtra("parentChildMapJson", parentChildMapJson)
+                intent.putExtra("isFromParentChildCheck", isFromParentChildCheck)
+                intent.putExtra("parentChildMapJson", parentChildJson)
             }
             startActivity(intent)
             finish()
@@ -108,11 +116,9 @@ class PouringCompleteActivity : BaseActivity() {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
             }
-            val isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
             if (isFromParentChildCheck) {
-                val parentChildMapJson = intent.getStringExtra("parentChildMapJson")
-                intent.putExtra("isFromParentChildCheck", true)
-                intent.putExtra("parentChildMapJson", parentChildMapJson)
+                intent.putExtra("isFromParentChildCheck", isFromParentChildCheck)
+                intent.putExtra("parentChildMapJson", parentChildJson)
             }
             startActivity(intent)
             finish()

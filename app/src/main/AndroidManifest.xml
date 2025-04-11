@@ -47,7 +47,7 @@
             android:name=".activities.MedyoOptionListActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/HomePageTheme"/>
+            android:theme="@style/HomePageTheme" />
         <activity
             android:name=".activities.BarsListActivity"
             android:exported="false"
@@ -58,12 +58,12 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-        <activity
+        <!--<activity
             android:name="io.flutter.embedding.android.FlutterActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
             android:theme="@style/HomePageTheme"
-            android:windowSoftInputMode="adjustResize" />
+            android:windowSoftInputMode="adjustResize" />-->
         <activity
             android:name=".activities.ChangePasswordActivity"
             android:exported="false"
@@ -268,24 +268,24 @@
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme">
 
-        <intent-filter>
-            <action android:name="android.intent.action.VIEW" />
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
 
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
 
-            <data android:scheme="barsysapp" />
-        </intent-filter>
-        <intent-filter android:autoVerify="true">
-            <action android:name="android.intent.action.VIEW" />
+                <data android:scheme="barsysapp" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
 
-            <category android:name="android.intent.category.DEFAULT" />
-            <category android:name="android.intent.category.BROWSABLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
 
-            <data android:scheme="https" />
-            <data android:host="deeplinking-ci-47447659942.us-central1.run.app" />
-        </intent-filter>
-    </activity>
+                <data android:scheme="https" />
+                <data android:host="deeplinking-ci-47447659942.us-central1.run.app" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".activities.ConfirmCodeActivity"
             android:exported="false"
@@ -316,11 +316,11 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
-        <activity
+        <!--<activity
             android:name=".activities.SignupActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/AppTheme" />-->
         <activity
             android:name=".activities.SignupActivityNew"
             android:exported="false"
@@ -378,6 +378,41 @@
             android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".activities.MixDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+        <activity
+            android:name=".activities.PartyModeChooseMixlist"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+
+        <activity
+            android:name=".activities.PartyModeMixlistActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+
+        <activity
+            android:name=".activities.PartyModeMixlistDetailsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+
+        <activity
+            android:name=".activities.PartyModeCreateYourMixlist"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+
+        <activity
+            android:name=".activities.PartyModeAddRecipes"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme" />
+
+        <activity
+            android:name=".activities.PartyModeReadyToPour"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />

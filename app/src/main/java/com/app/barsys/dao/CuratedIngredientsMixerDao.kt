@@ -35,6 +35,9 @@ interface CuratedIngredientsMixerDao {
     @Query("SELECT DISTINCT fkRecipeDisp FROM ingredients_mixer WHERE fkIngredientMixer = :ids")
     fun getRecipeIdsByMixer(ids: Int): List<Int>
 
+    @Query("SELECT * FROM ingredients_mixer WHERE name Like :name")
+    fun getMixerModel(name: String): CuratedMixersBaseModel
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insert(curatedMixersBaseModels: CuratedMixersBaseModel)
 

@@ -52,4 +52,9 @@
     <color name="progress_green">#4CD964</color>
     <color name="progress_red">#FF5050</color>
     <color name="connected_blue">#0062FF</color>
+    <color name="party_mode_bg">#1F1F1F</color>
+    <color name="blur_white_party_mode">#ADFFFFFF</color>
+    <color name="blur_black_party_mode">#A4000000</color>
+    <color name="faded_black">#A1434141</color>
+    <color name="party_mode_dialog_red">#DC5858</color>
 </resources>

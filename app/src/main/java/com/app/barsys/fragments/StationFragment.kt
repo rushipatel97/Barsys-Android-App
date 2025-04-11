@@ -1,7 +1,12 @@
 package com.app.barsys.fragments
 
+import android.Manifest
 import android.app.Activity
+import android.app.Dialog
+import android.bluetooth.BluetoothAdapter
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -9,36 +14,43 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.ViewOutlineProvider
+import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.appcompat.widget.AppCompatButton
+import androidx.core.app.ActivityCompat
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
 import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.activities.PartyModeReadyToPour
 import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefLong
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
+import com.app.barsys.utils.OpenWarningDialog
 import com.app.barsys.utils.OverPouringWarningFor360StationsDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.example.circularprogressbar.CircularProgressBar
-import com.google.gson.Gson
 import com.urbanairship.UAirship
+import eightbitlab.com.blurview.BlurView
+import eightbitlab.com.blurview.RenderScriptBlur
 import kotlin.math.round
-
 
 class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenStation {
     private lateinit var likeImg: ImageView
@@ -74,9 +86,14 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
     private lateinit var stationMainLayout: RelativeLayout
     private lateinit var topLayout: RelativeLayout
     private lateinit var stationBgView: View
+    private lateinit var ll_start_hosting: LinearLayout
+    private lateinit var btnStartHosting: AppCompatButton
     private var isSelectedPosition = -1
     var stationIngredientsList = ArrayList<StationModel>()
     var isFromUpdateOrInsert = false
+    private var isFromPartyModeMixlistDetails: Boolean = false
+    private val ingredientsList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
+    private var openWarningDialog: OpenWarningDialog? = null
     //    private lateinit var stationInfoIv: ImageView
 
     override fun onCreateView(
@@ -90,11 +107,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init(view)
+        getArgumentInfo()
         // (requireActivity() as BaseActivity).getStations(requireContext(), Constants.GetStations)
-        (activity as BaseActivity).getStationsWithDeviceName(
-            requireContext(),
-            Constants.GetStations
-        )
     }
 
     private fun init(view: View) {
@@ -134,18 +148,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
         stationBgView = view.findViewById(R.id.stationBgView)
         stationMainLayout = view.findViewById(R.id.stationMainLayout)
         topLayout = view.findViewById(R.id.topLayout)
-
-        val arg = arguments
-        if (arg != null && arg.containsKey(Constants.isFromStationActivity)) {
-            val isFromStationActivity = arg.getBoolean(Constants.isFromStationActivity, false)
-            if (isFromStationActivity) {
-                ivBack.visibility = View.VISIBLE
-            }
-            ivBack.setOnClickListener {
-                (activity as StationActivity).finishStationActivity()
-            }
-            setBluetoothIcon()
-        }
+        ll_start_hosting = view.findViewById(R.id.ll_start_hosting)
+        btnStartHosting = view.findViewById(R.id.btnStartHosting)
 
         likeImg.setOnClickListener {
             val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
@@ -153,19 +157,18 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                 intent,
                 Constants.MoreOptionRequestCode
             )
+            if (isFromPartyModeMixlistDetails) {
+                requireActivity().finish()
+            }
         }
         bluetoothImg.setOnClickListener {
-            if (activity is HomeActivity) {
-                (activity as HomeActivity).clickOnBluetooth()
-            } else if (activity is StationActivity) {
-                (activity as StationActivity).callFunctionAtHomeActivity()
-                (activity as StationActivity).finish()
-            }
+            (activity as StationActivity).clickOnBluetooth()
         }
 
         ivInfo.setOnClickListener {
             Config.showCustomDialogForScreenInfo(ivInfo, requireContext(), 2)
         }
+
         if (activity is HomeActivity) {
             stationMainLayout.setBackgroundColor(resources.getColor(R.color.transparant))
             topLayout.setBackgroundColor(resources.getColor(R.color.transparant))
@@ -173,14 +176,16 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             headerIconLayout.visibility = View.GONE
         } else {
             headerIconLayout.visibility = View.VISIBLE
-            profileImg.visibility = View.GONE
         }
 
-        profileImg.setOnClickListener {
+        /*profileImg.setOnClickListener {
             if (activity is HomeActivity) {
                 (activity as HomeActivity).callDrawerMethod()
             }
-        }
+        }*/
+    }
+
+    private fun addIngredientsToStations() {
         layoutOneStation.setOnClickListener {
 
             if (checkPerishableIngredientsInStationsDialog()) {
@@ -227,11 +232,9 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
         }
         layoutFourStation.setOnClickListener {
-
             if (checkPerishableIngredientsInStationsDialog()) {
                 return@setOnClickListener
             }
-
             val currentTimeMillis = Config.getCurrentTimeMillis()
             if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
                 && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
@@ -242,11 +245,9 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
         }
         layoutFiveStation.setOnClickListener {
-
             if (checkPerishableIngredientsInStationsDialog()) {
                 return@setOnClickListener
             }
-
             val currentTimeMillis = Config.getCurrentTimeMillis()
             if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime)
                 && getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
@@ -257,11 +258,9 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             }
         }
         layoutSixStation.setOnClickListener {
-
             if (checkPerishableIngredientsInStationsDialog()) {
                 return@setOnClickListener
             }
-
             val currentTimeMillis = Config.getCurrentTimeMillis()
             if (currentTimeMillis > getPrefLong(Constants.setSevenDaysAfterTime) &&
                 getPrefLong(Constants.setOneDayAfterDate) < currentTimeMillis
@@ -303,7 +302,146 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
 
     override fun onResume() {
         super.onResume()
+        updateStations()
+    }
 
+    private fun getArgumentInfo() {
+        val arg = arguments
+        if (arg != null) {
+            if (arg.containsKey(Constants.isFromStationActivity)) {
+                val isFromStationActivity = arg.getBoolean(Constants.isFromStationActivity, false)
+                if (isFromStationActivity) {
+                    ivBack.visibility = View.VISIBLE
+                }
+                ivBack.setOnClickListener {
+                    (activity as StationActivity).finishStationActivity()
+                }
+                setBluetoothIcon()
+            }
+            if (arg.containsKey(Constants.isFromPartyModeMixlistDetails)) {
+                isFromPartyModeMixlistDetails =
+                    arg.getBoolean(Constants.isFromPartyModeMixlistDetails, false)
+                if (isFromPartyModeMixlistDetails) {
+                    ll_start_hosting.visibility = View.VISIBLE
+                    openWarningDialog = OpenWarningDialog(requireContext(),
+                        getString(R.string.str_fill_stations_ingredients),
+                        "Continue")
+                    openWarningDialog?.showDialog()
+                }
+            }
+            if (!isFromPartyModeMixlistDetails) {
+                (activity as BaseActivity).getStationsWithDeviceName(
+                    requireContext(),
+                    Constants.GetStations
+                )
+            }
+
+            if (arg.containsKey(Constants.isSerializableExtra)) {
+                val serializableList =
+                    arg.getParcelableArrayList<CuratedIngredientsBaseModel>(Constants.isSerializableExtra)
+
+                btnStartHosting.setOnClickListener {
+                    if (!checkPerishableIngredientsInStationsDialog()) {
+                        val bundle = Bundle()
+                        bundle.putParcelableArrayList(Constants.isSerializableExtra, serializableList)
+                        val intent = Intent(context, PartyModeReadyToPour::class.java)
+                        intent.putExtra(Constants.bundleParams, bundle)
+                        /*Config.startNewActivity(
+                            requireContext(),
+                            PartyModeReadyToPour::class.java,
+                            bundle
+                        )*/
+                        /*(activity as StationActivity).finish()*/
+                        (activity as StationActivity).startActivityForResult(intent, Constants.RESULT_CLOSE_ALL, null)
+                    }
+                }
+
+                if (!serializableList.isNullOrEmpty()) {
+                    ingredientsList.addAll(serializableList)
+                    val stationsList = AppDatabase.getDatabase(requireContext())?.stationDao()?.all
+                    if (stationsList.isNullOrEmpty()) {
+                        setupStationsForPartyMode()
+                    } else {
+                        AppDatabase.getDatabase(requireContext())?.stationDao()?.deleteAll()
+                        for (station in stationsList) {
+                            (activity as BaseActivity).deleteStations(
+                                requireContext(),
+                                station.id,
+                                Constants.DeleteStations
+                            )
+                        }
+                        Handler(Looper.getMainLooper()).postDelayed(
+                            { setupStationsForPartyMode() },
+                            4000
+                        )
+                    }
+                }
+            }
+        }
+        if (!isFromPartyModeMixlistDetails) {
+            addIngredientsToStations()
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        openWarningDialog?.hideDialog()
+    }
+
+    private fun setupStationsForPartyMode() {
+        for (i in ingredientsList.indices) {
+            addStationDataForPartyMode(i)
+        }
+        Handler(Looper.getMainLooper()).postDelayed({
+            val stationsList = AppDatabase.getDatabase(requireActivity())?.stationDao()?.all
+            stationIngredientsList.addAll(stationsList!!)
+            if (stationIngredientsList.isNotEmpty()) {
+                for (station in stationIngredientsList) {
+                    if (station.quentity <= 750) {
+                        setStationData(station.station_name!!.toInt(), station)
+                    }
+                }
+            }
+        }, 1000)
+    }
+
+    private fun addStationDataForPartyMode(index: Int) {
+        val stationModel = StationModel()
+        val parent_base = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
+            ?.getParentIngredientId(ingredientsList[index].fkIngredientBase)
+        if (parent_base == null || parent_base == 0) {
+            val parent_mixer = AppDatabase.getDatabase(requireActivity())?.mixersDao()
+                ?.getParentIngredientId(ingredientsList[index].fkIngredientBase)
+            if (parent_mixer != null) {
+                stationModel.ingredient = parent_mixer
+                val parent_mixer_perishable =
+                    AppDatabase.getDatabase(requireActivity())?.buParentIngredientDao()
+                        ?.getPerishableById(parent_mixer)
+                stationModel.perishable = parent_mixer_perishable
+            }
+        } else {
+            stationModel.ingredient = parent_base
+            val parent_base_perishable =
+                AppDatabase.getDatabase(requireActivity())?.buParentIngredientDao()
+                    ?.getPerishableById(parent_base)
+            stationModel.perishable = parent_base_perishable
+        }
+        stationModel.station_name = (index + 1).toString()
+        val deviceName360 = Config.getPrefString(Constants.deviceName360)
+        if (!deviceName360.isNullOrEmpty()) {
+            stationModel.device_name = deviceName360
+        }
+        stationModel.quentity = 750.0
+        stationModel.fkUserId = Config.getPrefInt(Constants.userId)
+        stationModel.type = if (parent_base == 0) "1" else "0"
+        (activity as BaseActivity).addStations(
+            requireContext(),
+            stationModel,
+            PostStations
+        )
+    }
+
+    private fun updateStations() {
         if (!isFromUpdateOrInsert) {
             stationIngredientsList.clear()
             /*stationIngredientsList = AppDatabase.getDatabase(requireContext())
@@ -332,49 +470,44 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
 
     var lastClickTime: Long = 0
     fun updateStationData() {
-        val currentTime = System.currentTimeMillis()
-        if (currentTime - lastClickTime >= 500) {
-            lastClickTime = currentTime
-            clearAllData()
-            Handler().postDelayed(Runnable {
-                stationIngredientsList.clear()
-                stationIngredientsList = AppDatabase.getDatabase(requireContext())
-                    ?.stationDao()!!.all as ArrayList<StationModel>
-                if (stationIngredientsList.isNotEmpty()) {
-                    Log.e("TAG", "onActivityResult: here i am 5=" + stationIngredientsList.size)
-                    var resetdata = false
-                    for (station in stationIngredientsList) {
-                        if (station.quentity > 750) {
-                            Log.e("TAG", "updateStationData: 1")
-                            resetdata = true
-                            break
-                        }
-                    }
-                    Log.e("TAG", "updateStationData: 3" + resetdata)
-                    Log.e("TAG", "updateStationData: 3" + Gson().toJson(stationIngredientsList))
-                    if (resetdata) {
-                        if (validatestatedata(stationIngredientsList, requireActivity())) {
-                            Handler().postDelayed({
-                                stationIngredientsList.clear()
-                                stationIngredientsList = AppDatabase.getDatabase(requireContext())
-                                    ?.stationDao()!!.all as ArrayList<StationModel>
-                                Log.e(
-                                    "TAG",
-                                    "updateStationData: 31=" + Gson().toJson(stationIngredientsList)
-                                )
-                                for (station in stationIngredientsList) {
-                                    setStationData(station.station_name!!.toInt(), station)
-                                }
-                            }, 1000)
-                        }
-                        //  onResume()
-                    } else {
+        if (!isFromPartyModeMixlistDetails) {
+            val currentTime = System.currentTimeMillis()
+            if (currentTime - lastClickTime >= 500) {
+                lastClickTime = currentTime
+                clearAllData()
+                Handler().postDelayed(Runnable {
+                    stationIngredientsList.clear()
+                    stationIngredientsList = AppDatabase.getDatabase(requireContext())
+                        ?.stationDao()!!.all as ArrayList<StationModel>
+                    if (stationIngredientsList.isNotEmpty()) {
+                        var resetdata = false
                         for (station in stationIngredientsList) {
-                            setStationData(station.station_name!!.toInt(), station)
+                            if (station.quentity > 750) {
+                                resetdata = true
+                                break
+                            }
+                        }
+                        if (resetdata) {
+                            if (validatestatedata(stationIngredientsList, requireActivity())) {
+                                Handler().postDelayed({
+                                    stationIngredientsList.clear()
+                                    stationIngredientsList =
+                                        AppDatabase.getDatabase(requireContext())
+                                            ?.stationDao()!!.all as ArrayList<StationModel>
+                                    for (station in stationIngredientsList) {
+                                        setStationData(station.station_name!!.toInt(), station)
+                                    }
+                                }, 1000)
+                            }
+                            //  onResume()
+                        } else {
+                            for (station in stationIngredientsList) {
+                                setStationData(station.station_name!!.toInt(), station)
+                            }
                         }
                     }
-                }
-            }, 500)
+                }, 500)
+            }
         }
     }
 
@@ -406,7 +539,7 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             AppDatabase.getDatabase(requireContext())!!.stationDao()
                 .getAll(isSelectedPosition.toString())
 
-        if (stationModel1 != null) {
+        if (stationModel1 != null && !isFromPartyModeMixlistDetails) {
             var itemName = ""
             val liquorAndMixerItemModel: LiquorAndMixerItemModel
             if (stationModel1.type.equals("1")) {
@@ -767,7 +900,6 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
             val timeStamp = itemModel.updated
             val currentTimeMillis = Config.getCurrentMillisForUTC()
             val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
-
             if (!itemModel.perishable!!) {
                 Config.setCircularProgressBarProgressColour(
                     requireContext(),

@@ -35,6 +35,8 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
     private var isDeviceConnected = true
     private var isFromParentChildCheck: Boolean = false
     private var parentChildMap = HashMap<Int, Int>()
+    private var parentChildJson: String = ""
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring_drink_completed)
@@ -64,13 +66,12 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
 
         isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
         if (isFromParentChildCheck) {
-            val json = intent.getStringExtra("parentChildMapJson")
-            if (!json.isNullOrEmpty()) {
+            parentChildJson = intent.getStringExtra("parentChildMapJson")!!
+            if (parentChildJson.isNotEmpty()) {
                 val gson = Gson()
                 val type = object : TypeToken<HashMap<Int, Int>>() {}.type
-                parentChildMap = gson.fromJson(json, type)
+                parentChildMap = gson.fromJson(parentChildJson, type)
             }
-
         }
 
         init()
@@ -197,9 +198,8 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     intent.putExtra("parentChildMapJson", parentChildMapJson)
                 }*/
                 if (isFromParentChildCheck) {
-                    val json = intent.getStringExtra("parentChildMapJson")
                     intent.putExtra("isFromParentChildCheck", isFromParentChildCheck)
-                    intent.putExtra("parentChildMapJson", json)
+                    intent.putExtra("parentChildMapJson", parentChildJson)
                 }
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 finish()
@@ -207,6 +207,10 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 showToast(resources.getString(R.string.str_device_not_connected))
             }
 
+        }
+
+        if (HomeActivity.isFromPartyMode) {
+            customizeTv.visibility = View.GONE
         }
 
         customizeTv.setOnClickListener {
@@ -299,6 +303,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
     override fun onConnectionChanged(state: Boolean) {
         isDeviceConnected = state
         if (!isDeviceConnected) {
+            BarsysApplication.whichDeviceSelect = -1
             BarsysApplication.drinkStarted = false
         }
     }

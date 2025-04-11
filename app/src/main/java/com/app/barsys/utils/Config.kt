@@ -9,13 +9,18 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.drawable.InsetDrawable
 import android.net.Uri
+import android.os.Bundle
 import android.os.CountDownTimer
+import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
@@ -27,10 +32,12 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.PartyModeReadyToPour
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -42,8 +49,10 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.services.BluetoothService
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.example.circularprogressbar.CircularProgressBar
+import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import org.json.JSONObject
@@ -441,7 +450,8 @@ class Config {
                     curatedIngredientsBaseModel.id = arrayList3[j].id
                     curatedIngredientsBaseModel.name = arrayList3[j].name
                     curatedIngredientsBaseModel.fkIngredientBase = arrayList3[j].fkIngredientBase
-                    curatedIngredientsBaseModel.baseQuantValue = arrayList3[j].baseQuantValue?.toDouble()!!
+                    curatedIngredientsBaseModel.baseQuantValue =
+                        arrayList3[j].baseQuantValue?.toDouble()!!
                     recipeModels[i].curatedIngredientsBaseModels.add(curatedIngredientsBaseModel)
                     stringBuilder.append(recipeModels[i].curatedIngredientsBaseModels[j].name)
                         .append(", ")
@@ -499,6 +509,34 @@ class Config {
             }
             recipeModels.recipesIngredients = s
             return recipeModels
+        }
+
+        fun getUserRecipe(context: Context, userRecipeModels: UserRecipeModel): UserRecipeModel {
+            val stringBuilder = java.lang.StringBuilder()
+            val arrayList: List<UserCuratedIngredientsBaseModel> =
+                AppDatabase.getDatabase(context)?.userCuratedIngredientsBaseDao()?.getAll(
+                    userRecipeModels.id
+                )!!
+            val arrayList2: List<UserCuratedMixersBaseModel> =
+                AppDatabase.getDatabase(context)?.userCuratedMixerBaseDao()?.getAll(
+                    userRecipeModels.id
+                )!!
+            for (j in arrayList.indices) {
+                userRecipeModels.userCuratedIngredientsBaseModels.add(arrayList[j])
+                stringBuilder.append(userRecipeModels.userCuratedIngredientsBaseModels[j].name)
+                    .append(", ")
+            }
+            for (j in arrayList2.indices) {
+                userRecipeModels.userCuratedMixersBaseModels.add(arrayList2[j])
+                stringBuilder.append(userRecipeModels.userCuratedMixersBaseModels[j].name)
+                    .append(", ")
+            }
+            var s = stringBuilder.toString().trim { it <= ' ' }
+            if (s.endsWith(",")) {
+                s = s.substring(0, s.length - 1)
+            }
+            userRecipeModels.recipesIngredients = s
+            return userRecipeModels
         }
 
         fun getUserRecipes(
@@ -739,6 +777,9 @@ class Config {
                         if (context is HomeActivity) {
                             context.checkCraftScreenLockButton()
                         }
+                        if (context is PartyModeReadyToPour) {
+                            context.checkLockIcon()
+                        }
                         dialog.dismiss()
                     } else {
                         errorTv.visibility = View.VISIBLE
@@ -833,7 +874,7 @@ class Config {
             // fromWhichScreen: 0=> Ready to Pour, 1=> myBar 2=> Station
             val dialog = Dialog(context)
             dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            if (fromWhichScreen == 0 || fromWhichScreen == 1 || fromWhichScreen == 2 || fromWhichScreen == 3) {
+            if (fromWhichScreen == 0 || fromWhichScreen == 1 || fromWhichScreen == 2 || fromWhichScreen == 3 || fromWhichScreen == 5) {
                 dialog.setContentView(R.layout.dialog_screen_infor_layout)
             } else if (fromWhichScreen == 4) {
                 dialog.setContentView(R.layout.dialog_create_custom_screen_info)
@@ -847,6 +888,7 @@ class Config {
             val pointSixTv = dialog.findViewById<TextView>(R.id.pointSixTv)
             val tvIndentFive = dialog.findViewById<TextView>(R.id.tvIndentFive)
             val tvIndentSix = dialog.findViewById<TextView>(R.id.tvIndentSix)
+            val pointThreeLayout = dialog.findViewById<LinearLayout>(R.id.pointThreeLayout)
             val pointFourLayout = dialog.findViewById<LinearLayout>(R.id.pointFourLayout)
             val pointFiveLayout = dialog.findViewById<LinearLayout>(R.id.pointFiveLayout)
             val pointSixLayout = dialog.findViewById<LinearLayout>(R.id.pointSixLayout)
@@ -904,6 +946,14 @@ class Config {
                 pointFourLayout.visibility = View.VISIBLE
                 pointFiveLayout.visibility = View.VISIBLE
                 pointSixLayout.visibility = View.GONE
+            } else if (fromWhichScreen == 5) {
+                val titleTv = dialog.findViewById<TextView>(R.id.titleTv)
+                titleTv.text = "Here you can select a mixlist for your party from either:"
+                pointOneTv.text =
+                    "Our ever growing list of Barsys cocktail starter kits curated especially for use with Barsys 360  for different moods and occasions."
+                pointTwoTv.text =
+                    "Your own personally curated mixlists from the 'My Mixlist' section (Mixlists that require more than 6 ingredients are incompatible with the Barsys 360 and will be inaccessible for Party Mode)."
+                pointThreeLayout.visibility = View.GONE
             }
 
             val location = IntArray(2)
@@ -991,7 +1041,7 @@ class Config {
             val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSSSS'Z'", Locale.getDefault())
             sdf.timeZone = TimeZone.getTimeZone("UTC")
             val date: Date? = sdf.parse(timeStamp!!)
-            return date!!.time + (24 * 60 * 60 * 1000) //24 hours
+            return date!!.time + (24 * 60 * 60 * 1000) //24 hours - client's
             /*return date!!.time + (60000)*/ //1 minute
             /*return date!!.time + (120000)*/ //2 minutes
             /*return date!!.time + (300000)*/ //5 minutes
@@ -1035,7 +1085,7 @@ class Config {
         }
 
         fun getWhichDeviceSelectFromStationName(stationName: String): Int? {
-            when(stationName) {
+            when (stationName) {
                 "Station A" -> return 1
                 "Station B" -> return 2
                 "Station C" -> return 3
@@ -1047,13 +1097,13 @@ class Config {
         }
 
         fun getWhichDeviceSelectFromStationId(stationId: Int): String? {
-            when(stationId) {
-                1 -> "Station A"
-                2 -> "Station B"
-                3 -> "Station C"
-                4 -> "Station D"
-                5 -> "Station E"
-                6 -> "Station F"
+            when (stationId) {
+                1 -> return "Station A"
+                2 -> return "Station B"
+                3 -> return "Station C"
+                4 -> return "Station D"
+                5 -> return "Station E"
+                6 -> return "Station F"
             }
             return null
         }
@@ -1062,7 +1112,8 @@ class Config {
             val stationsList = AppDatabase.getDatabase(context)?.stationDao()?.all
             for (stationItem in stationsList!!) {
                 if (stationItem.station_name ==
-                    getWhichDeviceSelectFromStationName(stationName).toString()) {
+                    getWhichDeviceSelectFromStationName(stationName).toString()
+                ) {
                     val stationModel = StationModel()
                     stationModel.quentity = 0.0
                     stationModel.id = stationItem.id
@@ -1086,7 +1137,8 @@ class Config {
             val stationsList = AppDatabase.getDatabase(context)?.stationDao()?.all
             for (stationItem in stationsList!!) {
                 if (stationItem.station_name ==
-                    getWhichDeviceSelectFromStationName(stationName).toString()) {
+                    getWhichDeviceSelectFromStationName(stationName).toString()
+                ) {
                     val stationModel = StationModel()
                     stationModel.id = stationItem.id
                     (BaseActivity.activity as BaseActivity).deleteStations(
@@ -1100,7 +1152,8 @@ class Config {
         }
 
         fun View.hideKeyboard() {
-            val inputMethodManager = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            val inputMethodManager =
+                context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
             inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
         }
 
@@ -1150,6 +1203,136 @@ class Config {
             }
             return result
         }*/
+        fun startNewActivity(context: Context, cls: Class<out Any>, bundleParams: Bundle?) {
+            val intent = Intent(context, cls)
+            intent.putExtra(Constants.bundleParams, bundleParams)
+            context.startActivity(intent)
+        }
+
+        fun updateButtonBackgrounds(context: Context, selectedIndex: Int, buttons: List<TextView>) {
+            buttons.forEachIndexed { index, button ->
+                val isSelected = index == selectedIndex
+                val backgroundResource =
+                    if (isSelected) R.drawable.capsule_shape_fill_round_corner else R.drawable.capsule_shape_gray_fill_round_corner_28
+                val textColor =
+                    if (isSelected) context.resources.getColor(R.color.black) else context.resources.getColor(
+                        R.color.white
+                    )
+                button.setBackgroundResource(backgroundResource)
+                button.setTextColor(textColor)
+            }
+        }
+
+        fun getMixlistIngredientsSize(
+            context: Context,
+            userRecipeModels: ArrayList<UserRecipeModel>?,
+            recipeModels: ArrayList<RecipeModel>?
+        ): Int {
+            val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
+            val recipeList by lazy { ArrayList<RecipeModel>() }
+            val userRecipeList by lazy { ArrayList<UserRecipeModel>() }
+
+            if (!userRecipeModels.isNullOrEmpty()) {
+                userRecipeList.addAll(userRecipeModels)
+            }
+
+            if (userRecipeList.isNotEmpty()) {
+                for (ur in userRecipeList) {
+                    val recipeModel = Constants.setCustomRecipeData(context, ur.id)
+                    if (recipeModel == null) {
+                        val rm = AppDatabase.getDatabase(context)?.recipeDao()?.getFromId(ur.id)
+                        if (rm != null) {
+                            rm.curatedIngredientsBaseModels =
+                                AppDatabase.getDatabase(context)?.curatedIngredientsBaseDao()
+                                    ?.getAll(rm.id) as ArrayList<CuratedIngredientsBaseModel>
+                            rm.curatedMixersBaseModels =
+                                AppDatabase.getDatabase(context)?.curatedIngredientsMixerDao()
+                                    ?.getAll(rm.id) as ArrayList<CuratedMixersBaseModel>
+                            recipeList.add(rm)
+                        }
+                    } else {
+                        recipeList.add(recipeModel)
+                    }
+                }
+            }
+
+            if (!recipeModels.isNullOrEmpty()) {
+                for (rm in recipeModels) {
+                    val recipeModel =
+                        AppDatabase.getDatabase(context)?.recipeDao()?.getFromId(rm.id)
+                    if (recipeModel != null) {
+                        recipeModel.id = rm.id
+                        recipeModel.name = rm.name
+                        recipeModel.curatedIngredientsBaseModels =
+                            AppDatabase.getDatabase(context)?.curatedIngredientsBaseDao()
+                                ?.getAll(rm.id) as ArrayList<CuratedIngredientsBaseModel>
+                        recipeModel.curatedMixersBaseModels =
+                            AppDatabase.getDatabase(context)?.curatedIngredientsMixerDao()
+                                ?.getAll(rm.id) as ArrayList<CuratedMixersBaseModel>
+                        recipeList.add(recipeModel)
+                    }
+                }
+            }
+
+            for (recipe in recipeList) {
+                for (mixer in recipe.curatedMixersBaseModels) {
+                    val curatedBaseModel = CuratedIngredientsBaseModel()
+                    curatedBaseModel.name = mixer.name
+                    curatedBaseModel.baseQuantValue = mixer.mixerQuantValue
+                    curatedBaseModel.id = mixer.fkIngredientMixer
+                    curatedBaseModel.brand = mixer.brand
+                    curatedBaseModel.brandIcon = mixer.brandIcon
+                    curatedBaseModel.recipeName.add(recipe.name)
+                    recipe.curatedIngredientsBaseModels.add(curatedBaseModel)
+                }
+                for (ingredient in recipe.curatedIngredientsBaseModels) {
+                    var isAlreadyInList = false
+                    for (ing in ingredientList) {
+                        if (ing.name == ingredient.name) {
+                            ing.baseQuantValue += ingredient.baseQuantValue
+                            ing.recipeName.addAll(ingredient.recipeName)
+                            isAlreadyInList = true
+                            break
+                        }
+                    }
+                    if (!isAlreadyInList) {
+                        ingredientList.add(ingredient)
+                    }
+                }
+            }
+
+            //check for child ingredients whose parent id is 0
+            var isParentIdZero = false
+            if (ingredientList.size <= 6) {
+                outer@ for (ingr in ingredientList) {
+                    val mixer =
+                        AppDatabase.getDatabase(context)?.mixersDao()?.getIngredientsById(ingr.id)
+                    if (mixer != null && mixer.parent_ingredient_id == 0) {
+                        isParentIdZero = true
+                        break@outer
+                    }
+                    val liqueur = AppDatabase.getDatabase(context)?.ingredientsDao()
+                        ?.getIngredientById(ingr.id)
+                    if (liqueur != null && liqueur.parent_ingredient_id == 0) {
+                        isParentIdZero = true
+                        break@outer
+                    }
+                }
+            }
+
+            return if (isParentIdZero) {
+                7
+            } else {
+                ingredientList.size
+            }
+        }
+
+        fun bluetoothOff(activity: Activity, cls: Class<out Any>) {
+            val intent = Intent(activity.applicationContext, cls)
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            activity.applicationContext.startActivity(intent)
+            activity.finishAffinity()
+        }
 
     }
 }

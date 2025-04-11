@@ -14,6 +14,9 @@ interface PlayListRecipeDao {
     fun getAll(playListId: Int): List<PlayListCategoryModel>
 
     @Query("SELECT fkRecipeDisp FROM playlistrecipes where fkPlayList = :playListId Limit 6")
+    fun getAllRecipesWithLimit(playListId: Int): List<Int>
+
+    @Query("SELECT fkRecipeDisp FROM playlistrecipes where fkPlayList = :playListId")
     fun getAllRecipes(playListId: Int): List<Int>
 
     @Query("SELECT fkRecipeDisp FROM playlistrecipes where fkPlayList = :playListId")

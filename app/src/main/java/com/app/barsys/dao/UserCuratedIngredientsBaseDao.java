@@ -19,6 +19,9 @@ public interface UserCuratedIngredientsBaseDao {
     @Query("SELECT * FROM user_ingredients_base where fkCustomRecipeDisp = :id")
     List<UserCuratedIngredientsBaseModel> getAll(int id);
 
+    @Query("SELECT * FROM user_ingredients_base where id = :id")
+    UserCuratedIngredientsBaseModel getIngredient(int id);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(UserCuratedIngredientsBaseModel userCuratedIngredientsBaseModel);
 

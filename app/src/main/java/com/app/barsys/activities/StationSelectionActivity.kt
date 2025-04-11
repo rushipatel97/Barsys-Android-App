@@ -1,9 +1,11 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -14,6 +16,8 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.StationModel
+import com.app.barsys.otamodule.app.ConnectionListener
+import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.setCircularProgressBarProgressColour
@@ -23,7 +27,7 @@ import com.google.gson.JsonElement
 import kotlin.math.round
 
 
-class StationSelectionActivity : BaseActivity(), ResponseInterface {
+class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionListener {
     private lateinit var backImg: ImageView
     private lateinit var titleTv: TextView
     private lateinit var subTitleTv: TextView
@@ -72,6 +76,7 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_station_selection)
+        ConnectionReceiver.bindListener(this)
         init()
     }
 
@@ -124,11 +129,6 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
 
         isFromStationCleanUp = intent.getBooleanExtra("isFromStationCleanUp", false)
         isFromPerishableDialog = intent.getBooleanExtra(Constants.isFromPerishableDialog, false)
-
-        (activity as BaseActivity).getStationsWithDeviceName(
-            this,
-            Constants.GetStations
-        )
 
         if (!isFromStationCleanUp) {
             titleTv.text = "Station Flush"
@@ -184,6 +184,12 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
                         intent.putExtra(Constants.isFromPerishableDialog, isFromPerishableDialog)
                     }
                     startActivity(intent)
+
+                    if (HomeActivity.isFromPartyMode) {
+                        val resultIntent = Intent()
+                        resultIntent.putExtra("ABC", true)
+                        setResult(Constants.RESULT_CLOSE_ALL, resultIntent)
+                    }
                     finish()
                     /*Handler(Looper.getMainLooper()).postDelayed({ resetPreferences() }, 1000L)*/
                     /*Handler(Looper.getMainLooper()).postDelayed({ resetPreferences() }, 500L)*/
@@ -198,6 +204,13 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
 
     override fun onResume() {
         super.onResume()
+        (activity as BaseActivity).getStationsWithDeviceName(
+            this,
+            Constants.GetStations
+        )
+    }
+
+    private fun setupStations() {
         val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
         if (stationsList!!.isNotEmpty()) {
             for (station in stationsList) {
@@ -716,7 +729,53 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface {
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(Constants.GetStations, ignoreCase = true)) {
-            onResume()
+            val stationModel = StationModel().getAllStations(jsonElement!!)
+            if (stationModel.isNotEmpty()) {
+                if (validatestatedata(stationModel, this)) {
+                    val convertedList = stationModel.map { station ->
+                        Constants.convertIfAlphabetical(station)
+                    } as ArrayList<StationModel>
+
+                    if (convertedList.isNotEmpty()) {
+                        AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+                        AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList)
+                    }
+                }
+            } else {
+                AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
+            }
+            setupStations()
+        }
+    }
+
+    private fun validatestatedata(
+        stationModellist: ArrayList<StationModel>?,
+        activity: Activity,
+    ): Boolean {
+        for (i in 0..<stationModellist!!.size) {
+            val stationModel = StationModel()
+            if (stationModellist[i].quentity > 750) {
+                stationModel.quentity = 750.0
+                stationModel.id = stationModellist.get(i).id
+                stationModel.fkUserId = stationModellist.get(i).fkUserId
+                stationModel.ingredient = stationModellist.get(i).ingredient
+                stationModel.device_name = stationModellist.get(i).device_name
+                stationModel.station_name = stationModellist.get(i).station_name
+                stationModel.type = stationModellist.get(i).type
+                (activity as BaseActivity).updateStations(
+                    activity,
+                    stationModel,
+                    Constants.PutStations
+                )
+            }
+        }
+        return true
+    }
+
+    override fun onConnectionChanged(state: Boolean) {
+        if (!state) {
+            BarsysApplication.whichDeviceSelect = -1
+            Config.bluetoothOff(this, HomeActivity::class.java)
         }
     }
 }

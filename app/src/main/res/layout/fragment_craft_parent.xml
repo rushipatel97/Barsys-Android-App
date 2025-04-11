@@ -79,7 +79,8 @@
             android:id="@+id/moreIv"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:src="@drawable/more_white_bg" />
+            android:src="@drawable/more_white_bg"
+            android:visibility="gone" />
 
         <LinearLayout
             android:id="@+id/swipeLayout"

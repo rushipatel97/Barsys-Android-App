@@ -77,7 +77,7 @@ class IngredientsFragment(
 
         recipeModels.forEach { item ->
             if (item.isCustom == 0) {
-                val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+                val recipeTempModel = Config.getRecipe(requireContext(), item)
                 item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
                 item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
                 item.curatedIngredientsGarnishModels =
@@ -87,9 +87,9 @@ class IngredientsFragment(
         }
 
         for (recipe in recipeModels) {
-           /* recipe.curatedIngredientsBaseModels =
-                AppDatabase.getDatabase(requireContext())?.curatedIngredientsBaseDao()
-                    ?.getAll(recipe.id) as ArrayList<CuratedIngredientsBaseModel>*/
+            /* recipe.curatedIngredientsBaseModels =
+                 AppDatabase.getDatabase(requireContext())?.curatedIngredientsBaseDao()
+                     ?.getAll(recipe.id) as ArrayList<CuratedIngredientsBaseModel>*/
 
             for (base in recipe.curatedIngredientsBaseModels) {
                 base.recipeName.add(recipe.name)
@@ -109,7 +109,7 @@ class IngredientsFragment(
                 recipe.curatedIngredientsBaseModels.add(curatedBaseModel)
             }
             for (ingredient in recipe.curatedIngredientsBaseModels) {
-               // Log.e("TAG", "init: ingredientList= "+Gson().toJson(ingredientList) )
+                // Log.e("TAG", "init: ingredientList= "+Gson().toJson(ingredientList) )
                 var isAlreadyInList = false
                 for (ing in ingredientList) {
                     if (ing.name == ingredient.name) {
@@ -202,7 +202,8 @@ class IngredientsFragment(
         }
         var commaseparatedlist = s.toString()
         if (commaseparatedlist.isNotEmpty()) {
-            commaseparatedlist = commaseparatedlist.substring(0, commaseparatedlist.length - 1).trim()
+            commaseparatedlist =
+                commaseparatedlist.substring(0, commaseparatedlist.length - 1).trim()
         }
         garnishInfoTv.text = commaseparatedlist
 
