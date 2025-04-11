@@ -1072,14 +1072,16 @@ class Config {
             )
         }
 
+        private var currentTimer: CountDownTimer? = null
         fun setCountDownTimer(textView: TextView, time: Long) {
-            object : CountDownTimer(time, 1000) {
+            currentTimer?.cancel()
+            currentTimer = null
+            currentTimer = object : CountDownTimer(time, 1000) {
                 override fun onTick(millisUntilFinished: Long) {
                     textView.text = String.format("00:%02d", (millisUntilFinished / 1000).toInt())
                 }
-
                 override fun onFinish() {
-                    textView.text = String.format("00:00")
+                    textView.text = "00:00"
                 }
             }.start()
         }
