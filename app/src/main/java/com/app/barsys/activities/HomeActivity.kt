@@ -176,12 +176,12 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
+import com.urbanairship.analytics.CustomEvent
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
-
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
@@ -282,6 +282,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         activity = this
 
+        onboardingHome()
+
         init()
         setLocalBroadCast()
         if (!isNetworkConnected(this)) {
@@ -322,8 +324,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.explore_dummy_bg))
                     setViewPager()
                     setTab(3)
-                    Commons.showLoginAskingDialog(
-                        this,
+                    Commons.showLoginAskingDialog(this,
                         object : Commons.Companion.LoginAskingDialogClickListener {
                             override fun onNextClicked() {
 
@@ -407,8 +408,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         getCommonBlogs(this@HomeActivity, GetBlogs)
         getCommonIngredientsApicall(this@HomeActivity, IngredientsApiCall)
         getCommonIngredientMixerApicall(
-            this@HomeActivity,
-            IngredientMixerApiCall
+            this@HomeActivity, IngredientMixerApiCall
         )
         commonIceApicall(this@HomeActivity, IceApiCall)
         commonGlassApicall(this@HomeActivity, GlassApiCall)
@@ -449,8 +449,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         getUserPlaylistMapping(this, GetUserPlaylistMapping)
         getUserFavourite(this, GetUserFavoritesApiCall)
         getUserCustomRecipeApicall(
-            this,
-            Constants.UserRecipeGetApiCall2
+            this, Constants.UserRecipeGetApiCall2
         )
         getBuParentIngredients(this, Constants.GetBuParentIngredients)
         getVersion(this, Constants.FirstVersionApiCall)
@@ -1881,6 +1880,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
+        println("$jsonElement")
         if (tag.equals(Constants.GetBuParentIngredients, ignoreCase = true)) {
 //            val jsonObject = jsonElement?.asJsonObject
             val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
@@ -2230,7 +2230,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     LoginFlowDialogs.phoneString
                 )
             }
-        } else if (tag.equals("signupOtp", ignoreCase = true)) {
+        }
+        else if (tag.equals("signupOtp", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 Config.setPrefBoolean(Constants.codeVerified, true)
                 LoginFlowDialogs.cancelCountDownTimer()
@@ -3756,4 +3757,54 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         partyModeDialog.hideDialog()
         partyModeCleanDialog.showDialog()
     }
+
+    fun trackEvent() {
+        //custom event track
+        val builder = CustomEvent.newBuilder("barsys360conneted") //"device_connection_seen"
+        val customEvent = builder.build()
+        customEvent.track() // Using track() directly on the event
+        UAirship.shared().analytics.addEvent(customEvent)
+        UAirship.shared().setDeepLinkListener { deepLinkUri ->
+            // Handle the deep link here
+            try {
+                if (deepLinkUri != null) {
+                    // Example: Log the deep link or navigate to a particular page
+                    println("Deep Link received: $deepLinkUri")
+                    // Handle the navigation or any other action based on the deep link URI.
+                    val uri = deepLinkUri // Using deepLinkUri instead of intent?.data
+                    val intent = Intent(this@HomeActivity, MyBarActivity::class.java)
+                    intent.putExtra(Constants.isFromControlCenter, true)
+
+                    // If you're using a Fragment, make sure you're calling startActivity() on the Activity
+                    // You could also use requireActivity().startActivity(intent) instead of (activity as HomeActivity).
+                    startActivityForResult(intent, 111)
+                    println("App opened with deep link: $uri")
+                }
+            } catch (e: Exception) {
+                println("Deep Link received: ${e.message}")
+
+            }
+            true // Return true to indicate the deep link has been handled.
+        }
+    }
+
+    private fun onboardingHome() {
+        val builder = CustomEvent.newBuilder("onboarding_screen_for_nonhardware") //"device_connection_seen"
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+
+    fun onboarding360() {
+        val builder = CustomEvent.newBuilder("onboarding_screen_for_360") //"device_connection_seen"
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+
+    fun onboardingCoaster() {
+        val builder =
+            CustomEvent.newBuilder("onboarding_screen_for_coaster") //"device_connection_seen"
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+
 }

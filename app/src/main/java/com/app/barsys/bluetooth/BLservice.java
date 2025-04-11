@@ -60,8 +60,12 @@ import com.app.barsys.otamodule.ble.LeManagerCallbacks;
 import com.app.barsys.utils.Config;
 import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
+import com.urbanairship.UAirship;
+import com.urbanairship.analytics.CustomEvent;
+import com.urbanairship.json.JsonValue;
 
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -121,7 +125,8 @@ public class BLservice implements DataListener {
 
                 if (device != null && device.getName() != null) {
                     String name = device.getName();
-                    String bt_target_name = "barsys_c";
+                    String bt_target_name = "Barsys_360abcde  ";
+                    String bt_target_name1 = "barsys_c";
                     String bt_target_name2 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                         bt_target_name = "barsys_360";
@@ -137,8 +142,8 @@ public class BLservice implements DataListener {
                                     Short s = (Short) intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI);
                                     if (s != null) {
                                         blEdevice.rssi = s;
-                                    }
-                                }
+                                                                    }
+}
                                 hashMap.put(device.getName(), blEdevice);
                                 Log.e("checkBluetoothFunction", "deviceFound: ");
 
@@ -375,6 +380,16 @@ public class BLservice implements DataListener {
                 ((HomeActivity) activity).checkForDeepLink(deepLinkStr);
             }
         }
+        //Air ship Tag
+        if (!activity.isDestroyed() && activity instanceof HomeActivity) {
+              if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    ((HomeActivity) activity).assignChannelTagGroup("360");
+              }else {
+                    ((HomeActivity) activity).assignChannelTagUser("coaster");
+                  ((HomeActivity) activity).assignChannelTagGroup("coaster");
+              }
+            ((HomeActivity) activity).trackEvent();
+        }
     }
 
     public boolean disconnectble(Activity activity) {
@@ -421,6 +436,7 @@ public class BLservice implements DataListener {
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
+                            ((HomeActivity) activity).onboardingCoaster();
                             Toast.makeText(
                                     activity,
                                     Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"),
@@ -442,6 +458,7 @@ public class BLservice implements DataListener {
                                 ((HomeActivity) activity).updateViewPagerForStation();
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
                             }
+                            ((HomeActivity) activity).onboarding360();
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(
                                     activity,

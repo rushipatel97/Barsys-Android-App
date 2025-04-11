@@ -47,8 +47,10 @@ import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.analytics.CustomEvent
+import java.util.Date
 import kotlin.math.round
-
+import kotlin.concurrent.thread
 class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, ConnectionListener {
 
     private lateinit var closeImg: ImageView
@@ -847,6 +849,43 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
 
             }
+        }
+    }
+
+    fun airshipCustomMakeEvent() {
+        thread(start = true) {
+            // Get user data (Replace with actual method to fetch user data)
+            val userID = Config.getPrefInt(Constants.userId).toString()
+            val userName = Config.getPrefString(Constants.userName)
+
+            // Filter the drinks list based on type
+            val mixers = mixerItemList.map { it.title }
+            val liquors = liquorItemList.map { it.title }
+
+            // Create the event object
+            val  properties = mapOf(
+                "user_id" to (userID ?: "0"),
+                "user_name" to (userName ?: ""),
+                // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
+                "recipe_name" to (recipeModel?.name ?: ""),
+                "base_spirits" to liquors,
+                "mixers" to mixers,
+                "complete_on_date" to Date()
+            )
+          println("properties==> $properties")
+            //custom event track
+            val builder = CustomEvent.newBuilder("360_drink_crafted") //"device_connection_seen"
+            val customEvent = builder.build()
+            customEvent.properties[mapOf(
+                "user_id" to (userID ?: "0"),
+                "user_name" to (userName ?: ""),
+                // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
+                "recipe_name" to (recipeModel?.name ?: ""),
+                "base_spirits" to liquors,
+                "mixers" to mixers,
+                "complete_on_date" to Date()
+            ).toString()]
+            customEvent.track()
         }
     }
 }

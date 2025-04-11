@@ -110,6 +110,7 @@ import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.showMessage
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getJsonArray
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
 import com.app.barsys.utils.Config.Companion.getJsonObject
@@ -2622,6 +2623,7 @@ open class BaseActivity : AppCompatActivity() {
                     val is_user_migration_user_name_updated =
                         getJsonString(user, "is_user_migration_user_name_updated")
                     val isPreferenceQuestionDone = getJsonInt(user, "isPreferenceQuestionDone")
+                    val isPreferenceQuestionAnswerArray = getJsonArray(user, "isPreferenceQuestionAnswer")
 
                     setPrefInt(userId, id)
                     setPrefString(userDisplayImage, userImage)
@@ -3316,4 +3318,30 @@ open class BaseActivity : AppCompatActivity() {
         isFromDeepLinks = true
         return false
     }
+    fun assignChannelTagUser(tag: String) {
+        UAirship.shared().channel.editTags()
+            .addTag(tag)
+            .apply()
+    }
+    fun assignChannelTagGroup(tag: String) {
+        UAirship.shared().channel.editTagGroups()
+            .addTag("has360Machine", tag)
+            .apply()
+    }
+    fun assignChannelSetTagGroup(category: Array<String>) {
+        UAirship.shared().channel.editTagGroups()
+            .setTags("preferences",category.toSet())
+            .apply()
+    }
+     fun assignChannelRemoveTagUser(tag: String) {
+        UAirship.shared().channel.editTags()
+            .removeTag(tag)
+            .apply()
+    }
+    fun assignChannelRemoveTagGroup(tag: String) {
+        UAirship.shared().channel.editTagGroups()
+            .removeTag("has360Machine", tag)
+            .apply()
+    }
+
 }

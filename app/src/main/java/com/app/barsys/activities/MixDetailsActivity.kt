@@ -59,6 +59,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.BarsysInstacartCall
 import com.app.barsys.utils.Constants.ZipCodeCall
+import com.app.barsys.utils.Constants.segregateLiquorsAndMixers
 import com.app.barsys.utils.EditTextBackEvent
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog
@@ -68,8 +69,11 @@ import com.google.android.material.slider.Slider
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.analytics.CustomEvent
+import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import kotlin.concurrent.thread
 
 class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListener,
     ConnectionListener, ResponseInterface, MixListDetailsAdapter.CraftCallBack {
@@ -227,7 +231,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     name,
                     description = if (isFromMyMixList!! || description.isNullOrEmpty()) "" else description!!,
                     playListImg!!,
-                    this, slug
+                    this,
+                    slug
                 )
             }
 
@@ -304,6 +309,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 }
             }
         }
+        storeIngredients()
     }
 
     private fun setCustomRecipeData(recipeId: Int): RecipeModel? {
@@ -1545,4 +1551,64 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     }
 
     override fun onProgress(progress: Int, text: String) {}
+
+    private fun storeIngredients() {
+        val ingredientNamesList = mutableListOf<String>()
+        if (recipeModels.isNotEmpty()) {
+            // Process each recipe and assign necessary data
+            recipeModels.filter { it.isCustom == 0 }
+                .forEach { item ->
+                    val recipeTempModel = Config.getRecipe(this, item)
+                    item.apply {
+                        curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+                        curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+                        curatedIngredientsGarnishModels =
+                            AppDatabase.getDatabase(this@MixDetailsActivity)
+                                ?.curatedIngredientsGarnishDao()
+                                ?.getAllGarnish(id) as? ArrayList<CuratedIngredientsGarnishModel>
+                                ?: arrayListOf()
+                    }
+                }
+
+            // Process the recipes to add the base models and ingredient names
+            recipeModels.forEach { recipe ->
+                recipe.curatedMixersBaseModels.forEach { mixer ->
+                    recipe.curatedIngredientsBaseModels.add(CuratedIngredientsBaseModel().apply {
+                        name = mixer.name
+                        baseQuantValue = mixer.mixerQuantValue
+                        id = mixer.id
+                        brand = mixer.brand
+                        brandIcon = mixer.brandIcon
+                        recipeName.add(recipe.name)
+                    })
+                }
+
+                // Collect all ingredient names
+                ingredientNamesList.addAll(recipe.curatedIngredientsBaseModels.map { it.name.toString() })
+            }
+
+            // Segregate ingredients into liquor and mixer lists
+            val (liquorItemList, mixerItemList) = segregateLiquorsAndMixers(ingredientNamesList)
+
+            // Call the airshipMixList with the segregated lists
+            airshipMixList(mixerItemList, liquorItemList)
+        }
+    }
+    private fun airshipMixList(
+        mixerItemList: List<String>, liquorItemList: List<String>
+    ) {
+        thread(start = true) {
+            //custom event track
+            val builder =
+                CustomEvent.newBuilder("recipe_or_mixlist_viewed_by_user")
+            builder.addProperty("type", "mixlist")
+            builder.addProperty("name", tvTitle.text.toString())
+            builder.addProperty("mixers", JsonValue.wrapOpt(mixerItemList))
+            builder.addProperty("viewed_on", System.currentTimeMillis())
+            builder.addProperty("id", playListId)
+            builder.addProperty("base_spirits", JsonValue.wrapOpt(liquorItemList))
+            val customEvent = builder.build()
+            customEvent.track()
+        }
+    }
 }

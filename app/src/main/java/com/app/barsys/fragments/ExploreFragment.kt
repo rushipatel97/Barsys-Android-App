@@ -62,6 +62,7 @@ import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 import com.app.barsys.utils.LoginFlowDialogs
 import com.urbanairship.UAirship
+import com.urbanairship.analytics.CustomEvent
 
 class ExploreFragment : Fragment() {
     private lateinit var videoViewPager: ViewPager2
@@ -266,6 +267,13 @@ class ExploreFragment : Fragment() {
         }
         isPlayingVideo1 = true
         headerLayout.bringToFront()
+        trackEvent()  }
+    fun trackEvent(){
+        //custom event track
+        val builder = CustomEvent.newBuilder("enable_pushnotification_permission") //"device_connection_seen"
+        val customEvent = builder.build()
+        customEvent.track() // Using track() directly on the event
+       // requestNotificationPermission()
     }
 
 

@@ -52,6 +52,8 @@ import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.Gson
 import com.urbanairship.UAirship
 import com.urbanairship.UAirship.getApplicationContext
+import com.urbanairship.analytics.CustomEvent
+import kotlin.concurrent.thread
 
 
 class CraftFragment : Fragment() {
@@ -183,6 +185,9 @@ class CraftFragment : Fragment() {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
                 Log.e("TAG", "onTextChanged: " )
+                if (p0.toString().trim().length >= 3) {
+                    airshipRecipeSearch(searchEditText.text.toString())
+                }
                 setData(p0.toString())
             }
 
@@ -196,7 +201,15 @@ class CraftFragment : Fragment() {
             }
         }
     }
-
+    private fun airshipRecipeSearch(recipeName:String) {
+        thread(start = true) {
+            //custom event track
+            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName",recipeName)
+            val customEvent = builder.build()
+            customEvent.track()
+        }
+    }
     private fun setData(search: String) {
         if (search.trim().isNotEmpty()) {
             if (recipeModels.isNotEmpty() || userRecipesModel.isNotEmpty()) {

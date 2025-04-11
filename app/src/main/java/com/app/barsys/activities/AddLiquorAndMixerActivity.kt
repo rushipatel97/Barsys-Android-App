@@ -36,6 +36,8 @@ import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import com.urbanairship.analytics.CustomEvent
+import kotlin.concurrent.thread
 
 class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter.AdapterCallback,
     ResponseInterface {
@@ -623,6 +625,9 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
+                if (p0.toString().trim().length >= 3) {
+                    airshipMixListSearch(searchEditText.text.toString())
+                }
                 setData(p0.toString())
             }
 
@@ -636,7 +641,15 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             }
         }
     }
-
+    private fun airshipMixListSearch(recipeName:String) {
+        thread(start = true) {
+            //custom event track
+            val builder = CustomEvent.newBuilder("searched_mixlist_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName",recipeName)
+            val customEvent = builder.build()
+            customEvent.track()
+        }
+    }
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 

@@ -326,7 +326,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             clTimerLayout.visibility = View.VISIBLE
             stationNameTv.visibility = View.GONE
             buttonTwoTv.text = "Continue"
-            runOnUiThread { Config.setCountDownTimer(timerTv, 30000) }
+            Config.setCountDownTimer(timerTv, 30000)
             isTimeLayoutVisible = false
         } else {
             clTimerLayout.visibility = View.GONE

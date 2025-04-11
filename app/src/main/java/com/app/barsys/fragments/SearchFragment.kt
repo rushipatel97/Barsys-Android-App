@@ -47,6 +47,9 @@ import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.google.gson.Gson
 import com.urbanairship.UAirship
+import com.urbanairship.analytics.CustomEvent
+import java.util.Date
+import kotlin.concurrent.thread
 
 class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
 
@@ -314,7 +317,9 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
                     ?.getAllSearchWithIngredient("%$searchTerm%", offset) as ArrayList<RecipeModel>
             }
-
+            if (searchTerm.trim().length >= 3) {
+                airshipRecipeSearch(searchEditText.text.toString())
+            }
             filterRecipes.addAll(recipes)
             if (filterRecipes.isEmpty()) {
                 noDataFoundTv.visibility = View.VISIBLE
@@ -325,6 +330,9 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 readyAdapter.notifyDataSetChanged()
             }
         } else if (which == 2) {
+            if (searchTerm.trim().length >= 3) {
+                airshipMixListSearch(searchEditText.text.toString())
+            }
             filterPlayListCategoryModels.clear()
             for (lm in playListCategoryModels) {
                 if (lm.name?.contains(searchTerm, true) == true) {
@@ -381,6 +389,26 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
         }
 
     }
+    private fun airshipMixListSearch(mixlistName:String) {
+        thread(start = true) {
+            //custom event track
+            val builder = CustomEvent.newBuilder("searched_mixlist_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName",mixlistName)
+            val customEvent = builder.build()
+            customEvent.track()
+        }
+    }
+
+    private fun airshipRecipeSearch(recipeName:String) {
+        thread(start = true) {
+            //custom event track
+            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName",recipeName)
+            val customEvent = builder.build()
+            customEvent.track()
+        }
+    }
+
 
     private fun checkPerishableIngredientsInStationsDialog(): Boolean {
         val stationsList = AppDatabase.getDatabase(requireActivity())?.stationDao()?.all

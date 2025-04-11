@@ -19,6 +19,8 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.urbanairship.analytics.CustomEvent
+import kotlin.concurrent.thread
 
 class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
     private lateinit var recipeRv: RecyclerView
@@ -166,6 +168,9 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
+                if (p0.toString().trim().length >= 3) {
+                    airshipRecipeSearch(searchEditText.text.toString())
+                }
                 setSearchableData(p0.toString())
             }
 
@@ -193,5 +198,15 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
         intent.putExtra("item", recipeModel.id)
         setResult(RESULT_OK, intent)
         finish()
+    }
+
+    private fun airshipRecipeSearch(recipeName:String) {
+        thread(start = true) {
+            //custom event track
+            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName",recipeName)
+            val customEvent = builder.build()
+            customEvent.track()
+        }
     }
 }

@@ -87,8 +87,11 @@ import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.analytics.CustomEvent
+import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import kotlin.concurrent.thread
 
 class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, ResponseInterface {
     private lateinit var backImg: ImageView
@@ -99,6 +102,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var craftTv: TextView
     private lateinit var aboutTv: TextView
     private lateinit var recipeTv: TextView
+    private lateinit var titleTv: TextView
     private lateinit var recipeViewPager: ViewPager
     private lateinit var party_mode_bottomOptionLayout: RelativeLayout
     private lateinit var recipeModel: RecipeModel
@@ -168,6 +172,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         recipeModel = Config.getRecipe(this, recipeModel)
 
+        storeIngredients()
         init()
         setLocalBroadCast()
     }
@@ -326,7 +331,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         registerScreenName(javaClass.simpleName)
 
         val imageViewPager = findViewById<ImageView>(R.id.imageViewPager)
-        val titleTv = findViewById<TextView>(R.id.titleTv)
+        titleTv = findViewById<TextView>(R.id.titleTv)
         val drinkByTextView = findViewById<TextView>(R.id.drinkByTextView)
         val shareImageView = findViewById<ImageView>(R.id.shareImageView)
 
@@ -832,6 +837,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }
 
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
+                if (p0.toString().trim().length >= 3) {
+                    airshipRecipeSearch(searchEditText.text.toString())
+                }
                 if (p0.toString().length > 0) {
                     searchIcon.setImageResource(R.drawable.close_img)
                     setSearchMixListData(myMixListRv, noDataFoundTv, p0.toString().trim(), dialog)
@@ -906,6 +914,15 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 myMixListRv, this, null, userPlayListsTables,
                 myMixListRv.layoutManager as LinearLayoutManager
             )
+        }
+    }
+    private fun airshipRecipeSearch(recipeName:String) {
+        thread(start = true) {
+            //custom event track
+            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName",recipeName)
+            val customEvent = builder.build()
+            customEvent.track()
         }
     }
 
@@ -2068,4 +2085,45 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
     }
+    private fun storeIngredients() {
+        val ingredientNamesList = mutableListOf<String>()
+        if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+            // Process the recipes to add the base models and ingredient names
+            for (mixer in recipeModel.curatedMixersBaseModels) {
+                val curatedBaseModel = CuratedIngredientsBaseModel()
+                curatedBaseModel.name = mixer.name
+                curatedBaseModel.baseQuantValue = mixer.mixerQuantValue
+                curatedBaseModel.id = mixer.id
+                recipeModel.curatedIngredientsBaseModels.add(curatedBaseModel)
+            }
+            println("recipe==> ${recipeModel.curatedIngredientsBaseModels}")
+            recipeModel.curatedIngredientsBaseModels.forEach {
+                ingredientNamesList.add(it.name.toString())
+            }
+            // Segregate ingredients into liquor and mixer lists
+            val (liquorItemList, mixerItemList) = Constants.segregateLiquorsAndMixers(
+                ingredientNamesList
+            )
+
+            // Call the airshipMixList with the segregated lists
+            airshipRecipe(mixerItemList, liquorItemList)
+        }
+    }
+    private fun airshipRecipe(
+          mixerItemList: List<String>, liquorItemList: List<String>
+      ) {
+          thread(start = true) {
+              //custom event track
+              val builder =
+                  CustomEvent.newBuilder("recipe_or_mixlist_viewed_by_user")
+              builder.addProperty("type", "recipe")
+              builder.addProperty("name", titleTv.text.toString())
+              builder.addProperty("mixers", JsonValue.wrapOpt(mixerItemList))
+              builder.addProperty("viewed_on", System.currentTimeMillis())
+              builder.addProperty("id", recipeId)
+              builder.addProperty("base_spirits", JsonValue.wrapOpt(liquorItemList))
+              val customEvent = builder.build()
+              customEvent.track()
+          }
+      }
 }

@@ -1161,5 +1161,16 @@ object Constants {
         val twoDecimals = DecimalFormat("0.00")
         return java.lang.Double.valueOf(twoDecimals.format(d))
     }
+    fun isLiquor(ingredientName: String): Boolean {
+        // Define common patterns that might identify a liquor (this can be dynamic)
+        val liquorPatterns = listOf(
+            "Rum", "Vodka", "Whiskey", "Gin", "Tequila", "Brandy", "Cognac", "Scotch", "Absinthe", "Liqueur", "Bourbon"
+        )
 
+        // Check if the ingredient name contains any of the patterns
+        return liquorPatterns.any { ingredientName.contains(it, ignoreCase = true) }
+    }
+    fun segregateLiquorsAndMixers(ingredientNamesList: List<String>): Pair<List<String>, List<String>> {
+        return ingredientNamesList.partition { isLiquor(it) }
+    }
 }
