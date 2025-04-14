@@ -22,6 +22,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.appcompat.widget.AppCompatImageView
@@ -453,6 +454,7 @@ class LoginFlowDialogs {
             }
         }
 
+        @RequiresApi(Build.VERSION_CODES.O)
         fun registerBroadcastReceiver(context: Context) {
             smsBroadcastReceiver = MySMSBroadcastReceiver()
             smsBroadcastReceiver!!.smsBroadCastReceiverListener =
@@ -852,6 +854,7 @@ class LoginFlowDialogs {
             context: Context,
             preferenceQuestionList: ArrayList<PreferenceQuestionsModel>
         ) {
+            val answerOptionList: ArrayList<String> = ArrayList()
             if (confirmCodeDialog != null && confirmCodeDialog!!.isShowing) {
                 confirmCodeDialog!!.dismiss()
             }
@@ -978,7 +981,15 @@ class LoginFlowDialogs {
                 addPreferenceQuestionsModel.descriptions = preferenceQuestionModel.descriptions
                 addPreferenceQuestionsModel.fk_preferences_questions_answer_options_id =
                     selectedAnswerOptionList!!.map { it.id }.joinToString(",")
-
+                for (option in selectedAnswerOptionList) {
+                    option.title?.let {
+                        answerOptionList.add(it)  // Add the title if it's not null
+                    }
+                }
+                println("selectedAnswerOptionList $answerOptionList")
+                if(answerOptionList.isNotEmpty()) {
+                    (context as HomeActivity).preferencesCustomEvent(answerOptionList)
+                }
                 (context as BaseActivity).addPreferenceQuestions(
                     context, addPreferenceQuestionsModel,
                     Constants.AddLastPreferenceQuestion

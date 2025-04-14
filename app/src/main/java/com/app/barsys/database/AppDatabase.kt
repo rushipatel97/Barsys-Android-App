@@ -12,6 +12,7 @@ import com.app.barsys.dao.CuratedIngredientsGarnishDao
 import com.app.barsys.dao.CuratedIngredientsMixerDao
 import com.app.barsys.dao.ExploreVideosDao
 import com.app.barsys.dao.FavRecipeDao
+import com.app.barsys.dao.FrequentlyUsedIngredientsDao
 import com.app.barsys.dao.GarnishDao
 import com.app.barsys.dao.GlassDao
 import com.app.barsys.dao.IceDao
@@ -68,7 +69,8 @@ import kotlin.concurrent.Volatile
         UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
         UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
         UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class,
-        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class],
+        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class
+               ,FrequentlyUsedIngredientsModel::class],
     version = 10
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -118,6 +120,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun favRecipeDao(): FavRecipeDao
 
     abstract fun buParentIngredientDao(): BuParentIngredientDao
+    abstract fun frequentlyUsedIngredientsDao(): FrequentlyUsedIngredientsDao
 
     companion object {
         @Volatile
@@ -140,3 +143,4 @@ abstract class AppDatabase : RoomDatabase() {
         }
     }
 }
+

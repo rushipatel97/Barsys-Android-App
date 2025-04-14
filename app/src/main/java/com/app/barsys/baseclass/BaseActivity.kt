@@ -1,6 +1,7 @@
 package com.app.barsys.baseclass
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.bluetooth.BluetoothAdapter
@@ -206,6 +207,7 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import com.urbanairship.UAirship
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
@@ -229,7 +231,6 @@ import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
 
-
 open class BaseActivity : AppCompatActivity() {
 
     open fun getRoundedCornerBitmap(bitmap: Bitmap, radius: Float): Bitmap? {
@@ -250,6 +251,7 @@ open class BaseActivity : AppCompatActivity() {
         var isCountRecipeApiCall = true
         var isCountIngredientApiCall = true
         var isCountPostApiCall = true
+        var connectedDeviceName = ""
     }
 
     private val BLUETOOTH_PERMISSIONS_S = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -846,7 +848,8 @@ open class BaseActivity : AppCompatActivity() {
                 month,
                 year,
                 isLike,
-                statEventIngredients, 0
+                statEventIngredients,
+                0
             )
             statUserEventView(this, statEventLike, StatUserEventView)
         } else if (whichEvent == 3) {
@@ -1204,8 +1207,7 @@ open class BaseActivity : AppCompatActivity() {
 
         // Check if the URI is a DocumentProvider URI (e.g., via Storage Access Framework)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(
-                context,
-                uri
+                context, uri
             )
         ) {
             // Handle for Document URIs
@@ -1751,7 +1753,6 @@ open class BaseActivity : AppCompatActivity() {
                 ) && !tag.startsWith(PlayListApiCall)
             ) {
                 if (tag.startsWith("magentoUser") || loginStrings.contains(tag) || context !is HomeActivity) {
-                    Log.d("TAG", "callService: Showing progress dialog!!!!!!!!!!!!!!")
                     myProgressDialog = MyProgressDialog.show(context, "", "")
                 }
             }
@@ -1781,7 +1782,9 @@ open class BaseActivity : AppCompatActivity() {
                     }
 
                     if (response.isSuccessful) {
-
+                        val responseString = response.body()?.toString()
+                        val jsonElement = JsonParser.parseString(responseString)
+                        Log.e("jsonElement", "onResponse: $jsonElement")
                         /*if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
                             return
                         }*/
@@ -2116,6 +2119,8 @@ open class BaseActivity : AppCompatActivity() {
             mBindedService!!.activity = this
             mBindedService!!.btConnect = false
             mBindedService!!.isCancellDrink = false
+           //connectedDeviceName = mBindedService!!.getName()
+
         }
         filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
         filter.addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED)
@@ -2802,8 +2807,13 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     open fun createDyanmicLink(
-        recipeId: Int, recipeType: Int, mixologist: Int, recipeName: String,
-        description: String, imageUrl: String, context: Context?
+        recipeId: Int,
+        recipeType: Int,
+        mixologist: Int,
+        recipeName: String,
+        description: String,
+        imageUrl: String,
+        context: Context?
     ) {
 
         if (context != null) {
@@ -2826,8 +2836,7 @@ open class BaseActivity : AppCompatActivity() {
                 ) // Open links with com.example.ios on iOS
                 .setIosParameters(
                     DynamicLink.IosParameters.Builder("com.Barsys.Test").build()
-                ).buildShortDynamicLink()
-                .addOnCompleteListener { task ->
+                ).buildShortDynamicLink().addOnCompleteListener { task ->
                     if (task.isSuccessful) {
                         if (task.result != null) {
                             val shortLink: Uri? = task.result.shortLink
@@ -2935,7 +2944,7 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     fun registerScreenName(screenName: String) {
-        UAirship.shared().analytics.trackScreen(screenName);
+        UAirship.shared().analytics.trackScreen(screenName)
     }
 
     fun checkForDeepLink(deepLink: String) {
@@ -3053,8 +3062,7 @@ open class BaseActivity : AppCompatActivity() {
                 val apiService: BarsysInterfaces =
                     ApiClient.client?.create(BarsysInterfaces::class.java)!!
                 val call = apiService.allGetServiceCall(
-                    "getPlaylistsBySlug?slug=$idForModule",
-                    "BarsysWebAPP"
+                    "getPlaylistsBySlug?slug=$idForModule", "BarsysWebAPP"
                 )
 
                 val executor = Executors.newSingleThreadExecutor()

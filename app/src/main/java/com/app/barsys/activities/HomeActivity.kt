@@ -45,7 +45,6 @@ import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.application.BarsysApplication.Companion.deepLinkStr
 import com.app.barsys.application.BarsysApplication.Companion.isFromDeepLinks
@@ -177,6 +176,7 @@ import com.google.gson.JsonObject
 import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
 import com.urbanairship.analytics.CustomEvent
+import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
 import java.util.concurrent.Executors
@@ -274,6 +274,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private val exploreFragment = ExploreFragment()
     private val searchFragment = SearchFragment()
     private val controlCenterFragment = ControlCenterFragment()
+    val answerOptionList: ArrayList<String> = ArrayList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -324,7 +325,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.explore_dummy_bg))
                     setViewPager()
                     setTab(3)
-                    Commons.showLoginAskingDialog(this,
+                    Commons.showLoginAskingDialog(
+                        this,
                         object : Commons.Companion.LoginAskingDialogClickListener {
                             override fun onNextClicked() {
 
@@ -408,7 +410,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         getCommonBlogs(this@HomeActivity, GetBlogs)
         getCommonIngredientsApicall(this@HomeActivity, IngredientsApiCall)
         getCommonIngredientMixerApicall(
-            this@HomeActivity, IngredientMixerApiCall
+            this@HomeActivity,
+            IngredientMixerApiCall
         )
         commonIceApicall(this@HomeActivity, IceApiCall)
         commonGlassApicall(this@HomeActivity, GlassApiCall)
@@ -449,7 +452,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         getUserPlaylistMapping(this, GetUserPlaylistMapping)
         getUserFavourite(this, GetUserFavoritesApiCall)
         getUserCustomRecipeApicall(
-            this, Constants.UserRecipeGetApiCall2
+            this,
+            Constants.UserRecipeGetApiCall2
         )
         getBuParentIngredients(this, Constants.GetBuParentIngredients)
         getVersion(this, Constants.FirstVersionApiCall)
@@ -2200,6 +2204,31 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         } else if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
+                val userModelUpdate = UserModelUpdate().getUser(jsonElement!!)
+                if (userModelUpdate != null) {
+                    Log.d("UserModel", userModelUpdate.username.toString())
+                    Log.e("UserModel", "UserModel==${Gson().toJson(userModelUpdate)}")
+                    if (!userModelUpdate.isPreferenceQuestionAnswer.isNullOrEmpty()) {
+                        userModelUpdate.isPreferenceQuestionAnswer!!.forEach { preferenceQuestionAnswer ->
+                            if (preferenceQuestionAnswer.question!!.contains("3 categories")) {
+                                preferenceQuestionAnswer.answerlist?.let { answerList ->
+                                    if (answerList.isNotEmpty()) {
+                                        answerList.forEach { preferenceAnswer ->
+                                            val title = preferenceAnswer.title
+                                            if (!title.isNullOrEmpty()) {
+                                                answerOptionList.add(title)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    println("selectedAnswerOptionList $answerOptionList")
+                    if (answerOptionList.isNotEmpty()) {
+                        preferencesCustomEvent(answerOptionList)
+                    }
+                }
                 parseLoginSignup(
                     jsonElement,
                     LoginFlowDialogs.isFromLogin,
@@ -2230,8 +2259,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     LoginFlowDialogs.phoneString
                 )
             }
-        }
-        else if (tag.equals("signupOtp", ignoreCase = true)) {
+        } else if (tag.equals("signupOtp", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 Config.setPrefBoolean(Constants.codeVerified, true)
                 LoginFlowDialogs.cancelCountDownTimer()
@@ -3082,6 +3110,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
 
+        //val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(4)
+
         /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             (currentFragment as StationFragment).setBluetoothIcon()
         } else if (tabTextView4.text.toString().contains("My Bar", true) ||
@@ -3097,11 +3127,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         ) {
             (currentFragment as ControlCenterFragment).bluetoothIconService()
         }*/
+
+        /*if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        } else if (whichDeviceSelect == -1) {
+            (currentFragment as ControlCenterFragment).bluetoothIconService()
+        }*/
     }
 
     override fun onProgress(progress: Int, text: String) {}
 
-    fun checkPerishableIngredientsInStationsDialog(): Boolean {
+    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
         val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
         if (stationsList!!.isNotEmpty()) {
             var perishableIngredient = false
@@ -3760,7 +3798,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     fun trackEvent() {
         //custom event track
-        val builder = CustomEvent.newBuilder("barsys360conneted") //"device_connection_seen"
+        val builder = CustomEvent.newBuilder("barsys360conneted")
         val customEvent = builder.build()
         customEvent.track() // Using track() directly on the event
         UAirship.shared().analytics.addEvent(customEvent)
@@ -3789,20 +3827,28 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun onboardingHome() {
-        val builder = CustomEvent.newBuilder("onboarding_screen_for_nonhardware") //"device_connection_seen"
+        val builder = CustomEvent.newBuilder("onboarding_screen_for_nonhardware")
         val customEvent = builder.build()
         customEvent.track()
     }
 
     fun onboarding360() {
-        val builder = CustomEvent.newBuilder("onboarding_screen_for_360") //"device_connection_seen"
+        val builder = CustomEvent.newBuilder("onboarding_screen_for_360")
         val customEvent = builder.build()
         customEvent.track()
     }
 
     fun onboardingCoaster() {
         val builder =
-            CustomEvent.newBuilder("onboarding_screen_for_coaster") //"device_connection_seen"
+            CustomEvent.newBuilder("onboarding_screen_for_coaster")
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+
+    fun preferencesCustomEvent(answerOptionList: ArrayList<String>) {
+        val builder =
+            CustomEvent.newBuilder("preferences")
+        builder.addProperty("name", JsonValue.wrapOpt(answerOptionList))
         val customEvent = builder.build()
         customEvent.track()
     }

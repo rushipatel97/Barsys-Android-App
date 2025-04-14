@@ -27,6 +27,8 @@ import com.app.barsys.application.BarsysApplication.Companion.message
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.FrequentlyUsedIngredientsModel
+import com.app.barsys.database.FrequentlyUsedIngredientsRepository
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -40,17 +42,22 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
-import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.urbanairship.UAirship
 import com.urbanairship.analytics.CustomEvent
+import kotlinx.coroutines.DelicateCoroutinesApi
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import java.util.Calendar
 import java.util.Date
-import kotlin.math.round
 import kotlin.concurrent.thread
+import kotlin.math.round
+
 class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, ConnectionListener {
 
     private lateinit var closeImg: ImageView
@@ -84,11 +91,13 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var parentChildJson: String = ""
     private var isMlSelect: Boolean = false
     private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
-
+    private var deviceName = ""
+    private lateinit var repository: FrequentlyUsedIngredientsRepository
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
 
+        repository = FrequentlyUsedIngredientsRepository(applicationContext)
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
 
@@ -116,6 +125,11 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
 
     private fun init() {
+        deviceName =  if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+            "360"
+        } else {
+            "coaster"
+        }
         registerScreenName(javaClass.simpleName)
 
         closeImg = findViewById(R.id.close_img)
@@ -168,6 +182,10 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
             liquorItemList =
                 (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+            val liquors = liquorItemList.mapNotNull { it.title }
+            airshipCustomMakeEvent()
+            val repository = FrequentlyUsedIngredientsRepository(this) // or get from DI / singleton
+            addIngredient(repository,liquors)
 
             recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
             statsCustomMakeEventApiCall(liquorItemList, mixerItemList)
@@ -280,6 +298,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     ).show()
                 }
             }
+            cancelledWithOutCompletionCustomEvent()
         } else if (s.equals("Bluetooth", ignoreCase = true)) {
             mBindedService!!.sendMessage(message)
         } else if (s.equals("BluetoothDisconnect", ignoreCase = true)) {
@@ -483,6 +502,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
                 isCancelled = true
             }
+            cancelledWithOutCompletionCustomEvent()
             Log.e("checkGlass", "no msg: " + message)
         } else if (message.equals("221,401", ignoreCase = true)) {
             //glass removed
@@ -779,6 +799,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     override fun onConnectionChanged(state: Boolean) {
         if (!state) {
             whichDeviceSelect = -1
+            connectionLostCustomEvent()
         }
     }
 
@@ -842,7 +863,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         if (tag.equals(Constants.StatUserEventMake, true)) {
             if (jsonElement is JsonObject) {
                 BarsysApplication.makeId = Config.getJsonInt(jsonElement, "id")
-                var statEvent = StatEvent.getStatEventModel(jsonElement)
+                val statEvent = StatEvent.getStatEventModel(jsonElement)
                 statEventIngredients.clear()
                 if (statEvent != null && !statEvent.stat_user_event_make_ingredient.isNullOrEmpty()) {
                     statEventIngredients = statEvent.stat_user_event_make_ingredient
@@ -853,39 +874,114 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     }
 
     fun airshipCustomMakeEvent() {
-        thread(start = true) {
-            // Get user data (Replace with actual method to fetch user data)
-            val userID = Config.getPrefInt(Constants.userId).toString()
-            val userName = Config.getPrefString(Constants.userName)
+       kotlin.runCatching {
+           thread(start = true) {
+               // Get user data (Replace with actual method to fetch user data)
+               val userID = Config.getPrefInt(Constants.userId).toString()
+               val userName = Config.getPrefString(Constants.userName)
+               mixerItemList =
+                   (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+               liquorItemList =
+                   (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+               // Filter the drinks list based on type
+               val mixers = mixerItemList.map { it.title }
+               val liquors = liquorItemList.map { it.title }
 
-            // Filter the drinks list based on type
-            val mixers = mixerItemList.map { it.title }
-            val liquors = liquorItemList.map { it.title }
+               // Create the event object
+               val  properties = mapOf(
+                   "user_id" to (userID ?: "0"),
+                   "user_name" to (userName ?: ""),
+                   // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
+                   "recipe_name" to (recipeModel?.name ?: ""),
+                   "base_spirits" to liquors,
+                   "mixers" to mixers,
+                   "complete_on_date" to Date()
+               )
+               println("properties==> $properties")
+               //custom event track
+               val builder = CustomEvent.newBuilder("360_drink_crafted") //"device_connection_seen"
+               val customEvent = builder.build()
+               customEvent.properties[mapOf(
+                   "user_id" to (userID ?: "0"),
+                   "user_name" to (userName ?: ""),
+                   // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
+                   "recipe_name" to (recipeModel?.name ?: ""),
+                   "base_spirits" to liquors,
+                   "mixers" to mixers,
+                   "complete_on_date" to Date()
+               ).toString()]
+               customEvent.track()
+           }
+       }
+    }
 
-            // Create the event object
-            val  properties = mapOf(
-                "user_id" to (userID ?: "0"),
-                "user_name" to (userName ?: ""),
-                // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
-                "recipe_name" to (recipeModel?.name ?: ""),
-                "base_spirits" to liquors,
-                "mixers" to mixers,
-                "complete_on_date" to Date()
-            )
-          println("properties==> $properties")
-            //custom event track
-            val builder = CustomEvent.newBuilder("360_drink_crafted") //"device_connection_seen"
-            val customEvent = builder.build()
-            customEvent.properties[mapOf(
-                "user_id" to (userID ?: "0"),
-                "user_name" to (userName ?: ""),
-                // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
-                "recipe_name" to (recipeModel?.name ?: ""),
-                "base_spirits" to liquors,
-                "mixers" to mixers,
-                "complete_on_date" to Date()
-            ).toString()]
-            customEvent.track()
+    //call on cancle
+    fun cancelledWithOutCompletionCustomEvent() {
+        val userID = Config.getPrefInt(Constants.userId).toString()
+        val builder = CustomEvent.newBuilder("drink_cancelled_by_user_without_completion")
+        builder.addProperty("Device_type", deviceName)
+        builder.addProperty("User_id", userID)
+        builder.addProperty("Device_id", connectedDeviceName)
+        builder.addProperty("Recipe_name", recipeModel?.name.toString())
+        builder.addProperty("Date", System.currentTimeMillis())
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+
+    fun connectionLostCustomEvent() {
+        val userID = Config.getPrefInt(Constants.userId).toString()
+        val builder = CustomEvent.newBuilder("drink_cancelled_connection_lost")
+        builder.addProperty("Device_type", deviceName)
+        builder.addProperty("User_id", userID)
+        builder.addProperty("Device_id", connectedDeviceName)
+        builder.addProperty("Recipe_name", recipeModel?.name.toString())
+        builder.addProperty("Date", System.currentTimeMillis())
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+    @OptIn(DelicateCoroutinesApi::class)
+    fun addIngredient(repository: FrequentlyUsedIngredientsRepository, ingredientNames: List<String>) {
+        kotlin.runCatching {
+            ingredientNames.forEach { name ->
+                GlobalScope.launch {
+                    val result = repository.getIngredientFromName(name)
+                    if (result != null) {
+                        if (result.dateAfterTwoMonths >= System.currentTimeMillis() / 1000 && result.count >= 250) {
+                            repository.deleteIngredient(result.name)
+                            // Call addIngridientToAirship() with the name here
+                            addIngridientToAirship(result.name)
+                        } else {
+                            val updatedData = FrequentlyUsedIngredientsModel(
+                                name = result.name,
+                                count = result.count + 1,
+                                createdAt = result.createdAt,
+                                dateAfterTwoMonths = result.dateAfterTwoMonths
+                            )
+                            repository.saveIngredientArray(listOf(updatedData))
+                        }
+                    } else {
+                        val currentTimestamp = (System.currentTimeMillis() / 1000).toInt()
+                        val futureTimestamp = timestampAfterMonths(2)
+                        val newIngredient = FrequentlyUsedIngredientsModel(
+                            name = name,
+                            count = 1,
+                            createdAt = currentTimestamp,
+                            dateAfterTwoMonths = futureTimestamp
+                        )
+                        repository.saveIngredientArray(listOf(newIngredient))
+                    }
+                }
+            }
         }
     }
+
+    private fun timestampAfterMonths(months: Int): Int {
+        val calendar = Calendar.getInstance()
+        calendar.add(Calendar.MONTH, months)
+        return (calendar.timeInMillis / 1000).toInt()
+    }
+    private fun addIngridientToAirship(tag: String) {
+        UAirship.shared().channel.editTagGroups().addTag("tag", tag).apply()
+    }
+
 }

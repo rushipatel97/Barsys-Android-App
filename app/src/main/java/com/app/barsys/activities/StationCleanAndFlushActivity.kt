@@ -27,6 +27,7 @@ import com.app.barsys.utils.Config.Companion.getWhichDeviceSelectFromStationName
 import com.app.barsys.utils.Constants
 import com.google.gson.Gson
 import com.google.gson.JsonElement
+import com.urbanairship.analytics.CustomEvent
 
 class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, ConnectionListener, ResponseInterface {
     private var isFromStationCleanUp = false
@@ -430,6 +431,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         buttonOneTv.visibility = View.GONE
         buttonTwoTv.visibility = View.GONE
 
+        monitorStationFlushCustomEvent()
         itemNameTv.text = "Process Completed"
         /*infoTv.text = "Would you like to continue to cleaning process ?"*/
         infoTv.text =
@@ -455,7 +457,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             buttonTwoTv.visibility = View.VISIBLE
 
             itemNameTv.text = "Process Completed"
-
+            monitorStationCleaningCustomEvent()
             if (!isFromStationCleanUp) {
                 if (checkPerishableIngredientsInStationsDialog() &&
                     (perishableStationsList[perishableStationsList.lastIndex] != stationNameTv.text.toString())
@@ -581,6 +583,47 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             }
         }
         return true
+    }
+
+    fun stationCleaningCancelledCustomEvent() {
+        val userID = Config.getPrefInt(Constants.userId).toString()
+        val builder = CustomEvent.newBuilder("station_cleaning_cancelled")
+        builder.addProperty("User_id", userID)
+        builder.addProperty("Device_id", connectedDeviceName)
+        builder.addProperty("Station", stationNameTv.text.toString())
+        builder.addProperty("Date", System.currentTimeMillis())
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+    fun stationFlushCancelledCustomEvent() {
+        val userID = Config.getPrefInt(Constants.userId).toString()
+        val builder = CustomEvent.newBuilder("station_flush_cancelled")
+        builder.addProperty("User_id", userID)
+        builder.addProperty("Device_id", connectedDeviceName)
+        builder.addProperty("Station", stationNameTv.text.toString())
+        builder.addProperty("Date", System.currentTimeMillis())
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+    fun monitorStationCleaningCustomEvent() {
+        val userID = Config.getPrefInt(Constants.userId).toString()
+        val builder = CustomEvent.newBuilder("monitor_station_cleaning")
+        builder.addProperty("User_id", userID)
+        builder.addProperty("Device_id", connectedDeviceName)
+        builder.addProperty("Station", stationNameTv.text.toString())
+        builder.addProperty("Date", System.currentTimeMillis())
+        val customEvent = builder.build()
+        customEvent.track()
+    }
+    fun monitorStationFlushCustomEvent() {
+        val userID = Config.getPrefInt(Constants.userId).toString()
+        val builder = CustomEvent.newBuilder("monitor_station_flush")
+        builder.addProperty("User_id", userID)
+        builder.addProperty("Device_id", connectedDeviceName)
+        builder.addProperty("Station", stationNameTv.text.toString())
+        builder.addProperty("Date", System.currentTimeMillis())
+        val customEvent = builder.build()
+        customEvent.track()
     }
 }
 
