@@ -172,7 +172,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         recipeModel = Config.getRecipe(this, recipeModel)
 
-        storeIngredients()
         init()
         storeIngredients()
         setLocalBroadCast()
