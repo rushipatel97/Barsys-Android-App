@@ -174,6 +174,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         storeIngredients()
         init()
+        storeIngredients()
         setLocalBroadCast()
     }
 
