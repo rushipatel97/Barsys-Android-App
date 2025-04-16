@@ -899,7 +899,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                )
                println("properties==> $properties")
                //custom event track
-               val builder = CustomEvent.newBuilder("360_drink_crafted") //"device_connection_seen"
+               val builder = CustomEvent.newBuilder("drink_crafted") //"device_connection_seen"
                val customEvent = builder.build()
                customEvent.properties[mapOf(
                    "user_id" to (userID ?: "0"),
@@ -918,7 +918,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     //call on cancle
     fun cancelledWithOutCompletionCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
-        val builder = CustomEvent.newBuilder("drink_cancelled_by_user_without_completion")
+        val builder = CustomEvent.newBuilder("drink_cancelled_by_user")
         builder.addProperty("Device_type", deviceName)
         builder.addProperty("User_id", userID)
         builder.addProperty("Device_id", connectedDeviceName)
@@ -930,7 +930,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
     fun connectionLostCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
-        val builder = CustomEvent.newBuilder("drink_cancelled_connection_lost")
+        val builder = CustomEvent.newBuilder("drink_cancelled_due_to_lost_connection")
         builder.addProperty("Device_type", deviceName)
         builder.addProperty("User_id", userID)
         builder.addProperty("Device_id", connectedDeviceName)

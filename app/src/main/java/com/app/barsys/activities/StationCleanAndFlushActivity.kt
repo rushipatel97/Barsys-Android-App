@@ -587,7 +587,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
     fun stationCleaningCancelledCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
-        val builder = CustomEvent.newBuilder("station_cleaning_cancelled")
+        val builder = CustomEvent.newBuilder("360_cleaning_station_without_complition")
         builder.addProperty("User_id", userID)
         builder.addProperty("Device_id", connectedDeviceName)
         builder.addProperty("Station", stationNameTv.text.toString())
@@ -597,7 +597,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     }
     fun stationFlushCancelledCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
-        val builder = CustomEvent.newBuilder("station_flush_cancelled")
+        val builder = CustomEvent.newBuilder("360_flush_station_without_complition")
         builder.addProperty("User_id", userID)
         builder.addProperty("Device_id", connectedDeviceName)
         builder.addProperty("Station", stationNameTv.text.toString())
@@ -607,7 +607,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     }
     fun monitorStationCleaningCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
-        val builder = CustomEvent.newBuilder("monitor_station_cleaning")
+        val builder = CustomEvent.newBuilder("360_cleaning_station")
         builder.addProperty("User_id", userID)
         builder.addProperty("Device_id", connectedDeviceName)
         builder.addProperty("Station", stationNameTv.text.toString())
@@ -617,7 +617,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     }
     fun monitorStationFlushCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
-        val builder = CustomEvent.newBuilder("monitor_station_flush")
+        val builder = CustomEvent.newBuilder("360_flush_station")
         builder.addProperty("User_id", userID)
         builder.addProperty("Device_id", connectedDeviceName)
         builder.addProperty("Station", stationNameTv.text.toString())
