@@ -382,6 +382,11 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         itemNameTv.text = "Process Cancelled"
         instructionTv.text = "Remove the glass from the glass tray to continue."
+        if (isFromContinueCleanUp) {
+            runOnUiThread { stationCleaningCancelledCustomEvent() }
+        } else {
+            runOnUiThread { stationFlushCancelledCustomEvent() }
+        }
     }
 
     private fun showProcessCancelWithButtonScreen() {

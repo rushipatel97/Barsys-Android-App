@@ -24,6 +24,8 @@
     <uses-feature android:name="android.hardware.camera" />
     <uses-feature android:name="android.hardware.camera.autofocus" />
 
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
     <uses-permission
         android:name="com.google.android.gms.permission.AD_ID"
         tools:node="remove" />
@@ -44,6 +46,12 @@
         tools:replace="android:allowBackup"
         tools:targetApi="31">
         <activity
+            android:name=".activities.AIChatbotActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".activities.MedyoOptionListActivity"
             android:exported="false"
             android:screenOrientation="portrait"
@@ -58,12 +66,14 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-        <!--<activity
+        <!--
+<activity
             android:name="io.flutter.embedding.android.FlutterActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
             android:theme="@style/HomePageTheme"
-            android:windowSoftInputMode="adjustResize" />-->
+            android:windowSoftInputMode="adjustResize" />
+        -->
         <activity
             android:name=".activities.ChangePasswordActivity"
             android:exported="false"
@@ -316,11 +326,13 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme" />
-        <!--<activity
+        <!--
+<activity
             android:name=".activities.SignupActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme" />-->
+            android:theme="@style/AppTheme" />
+        -->
         <activity
             android:name=".activities.SignupActivityNew"
             android:exported="false"
@@ -386,31 +398,26 @@
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-
         <activity
             android:name=".activities.PartyModeMixlistActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-
         <activity
             android:name=".activities.PartyModeMixlistDetailsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-
         <activity
             android:name=".activities.PartyModeCreateYourMixlist"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-
         <activity
             android:name=".activities.PartyModeAddRecipes"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme" />
-
         <activity
             android:name=".activities.PartyModeReadyToPour"
             android:exported="false"
@@ -440,6 +447,7 @@
         <meta-data
             android:name="com.urbanairship.autopilot"
             android:value="com.app.barsys.utils.NotificationAutopilot" />
+
     </application>
 
 </manifest>

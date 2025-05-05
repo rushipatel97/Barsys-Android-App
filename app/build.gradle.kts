@@ -8,12 +8,12 @@ plugins {
 
 android {
     namespace = "com.app.barsys"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.app.barsys"
         minSdk = 23
-        targetSdk = 34
+        targetSdk = 35
         versionCode = 17
         versionName = "2.0.9"
 
@@ -76,6 +76,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-auth:21.0.0")
     implementation("com.google.firebase:firebase-dynamic-links-ktx:21.2.0")
     implementation(project(":circularprogressbar"))
+    implementation("androidx.activity:activity:1.10.1")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
@@ -145,4 +146,8 @@ dependencies {
 
     // Kochava
     implementation("com.kochava.tracker:tracker:5.6.0")
+
+    implementation ("com.intuit.sdp:sdp-android:1.1.1")
+    implementation ("com.intuit.ssp:ssp-android:1.1.1")
+
 }

@@ -32,7 +32,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
@@ -105,7 +104,6 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -219,6 +217,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var favoriteLayout: LinearLayout
     private lateinit var myBarLayout: LinearLayout
     private lateinit var party_mode_layout: LinearLayout
+    private lateinit var ai_chatbot_layout: LinearLayout
     private var fileProgressDialog: LottieProgressDialog? = null
     private var myProgressDialog: MyProgressDialog? = null
     private var isFromOpen: Boolean = false
@@ -708,6 +707,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         deviceTv = findViewById(R.id.deviceTv)
         myBarLayout = findViewById(R.id.myBarLayout)
         party_mode_layout = findViewById(R.id.party_mode_layout)
+        ai_chatbot_layout = findViewById(R.id.ai_chatbot_layout)
         val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
         val contactUsTv = findViewById<TextView>(R.id.contactUsTv)
         val FAQTv = findViewById<TextView>(R.id.FAQTv)
@@ -798,6 +798,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             } else {
                 partyModeConnectionAlert.showDialog()
             }
+        }
+        ai_chatbot_layout.setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.END)
+            val intent = Intent(this, AIChatbotActivity::class.java)
+            startActivity(intent)
         }
 
         privacy_policy_Tv.setOnClickListener {
