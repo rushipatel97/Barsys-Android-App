@@ -165,6 +165,7 @@ import com.app.barsys.utils.PartyModeCleanDialog
 import com.app.barsys.utils.PartyModeConnectionAlert
 import com.app.barsys.utils.PartyModeDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
+import com.appsflyer.AppsFlyerLib
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
@@ -177,6 +178,7 @@ import com.urbanairship.analytics.CustomEvent
 import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -274,6 +276,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private val searchFragment = SearchFragment()
     private val controlCenterFragment = ControlCenterFragment()
     val answerOptionList: ArrayList<String> = ArrayList()
+    private val afDevKey = "zBmx3FGzR8AyA3g4vFY5SV"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -365,6 +368,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val deepLink = data.toString()
             checkForDeepLink(deepLink)
         }
+        appsFlyer()
     }
 
     private fun setLocalBroadCast() {
@@ -3857,5 +3861,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val customEvent = builder.build()
         customEvent.track()
     }
-
+    private fun appsFlyer(){
+        // Set custom user ID
+        AppsFlyerLib.getInstance().setCustomerUserId(Config.getPrefInt(Constants.userId).toString())
+        // Initialize and start AppsFlyer
+        AppsFlyerLib.getInstance().init(afDevKey, null, this)
+        AppsFlyerLib.getInstance().start(this)
+    }
 }

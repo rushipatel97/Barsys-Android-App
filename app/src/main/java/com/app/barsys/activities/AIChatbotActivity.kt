@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
+import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -18,32 +19,48 @@ import android.widget.PopupWindow
 import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.FileProvider
 import androidx.core.graphics.drawable.toDrawable
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.app.barsys.ChatBotMessageModel
-import com.app.barsys.MessageType
+import com.app.barsys.AIChatBotResponse
+import com.app.barsys.ChatVisionRequest
+import com.app.barsys.R
 import com.app.barsys.adapter.AIChatSuggestionAdapter
 import com.app.barsys.adapter.AiChatbotAdapter
-import com.app.barsys.baseclass.BaseActivity.Companion.activity
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.databinding.ActivityAichatBinding
 import com.app.barsys.databinding.FileUploadPopupBinding
+import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.rest.ApiClientAIChatBot
+import com.app.barsys.utils.Commons.Companion.showMessage
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MyProgressDialog
+import com.google.gson.JsonElement
+import com.google.gson.JsonObject
+import okhttp3.MultipartBody
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import java.io.File
 import java.io.InputStream
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class AIChatbotActivity : AppCompatActivity() {
+
+class AIChatbotActivity : BaseActivity(),ResponseInterface {
     private lateinit var galleryLauncher: ActivityResultLauncher<Intent>
     private lateinit var cameraLauncher: ActivityResultLauncher<Intent>
     private lateinit var fileLauncher: ActivityResultLauncher<Intent>
     private var photoUri: Uri? = null
     private lateinit var binding: ActivityAichatBinding
-    private val suggestionList = ArrayList<ChatBotMessageModel>()
+    private var myProgressDialog: MyProgressDialog? = null
+    private val chatList = mutableListOf<AIChatBotResponse>()
+    private var messageStr = ""
+    private lateinit var chatAdapter: AiChatbotAdapter
 
     companion object {
         private const val PERMISSION_CODE = 101
@@ -54,7 +71,11 @@ class AIChatbotActivity : AppCompatActivity() {
         binding = ActivityAichatBinding.inflate(layoutInflater)
         setContentView(binding.root)
         onClickListener()
-        setSuggestionAdapter()
+        chatAdapter = AiChatbotAdapter(this, chatList)
+        binding.rvChat.layoutManager = LinearLayoutManager(this)
+        binding.rvChat.adapter = chatAdapter
+
+        //  setSuggestionAdapter()
     }
 
     private fun onClickListener() {
@@ -90,19 +111,18 @@ class AIChatbotActivity : AppCompatActivity() {
             binding.ingredientImage.visibility = View.GONE
             binding.ivClose.visibility = View.GONE
             binding.ivAlbums.visibility = View.VISIBLE
-            val msg = binding.messageInput.text.toString()
+            messageStr = binding.messageInput.text.toString()
+            setLiveChatAdapter(messageStr)
             binding.messageInput.setText("")
+
+            if (photoUri != null) {
+                val part: MultipartBody.Part = getMultipartFromUri(this, photoUri!!)!!
+                uploadMedia(this, Constants.UploadImage, part)
+            }
             hideKeyboard()
-            setChatAdapter(msg)
         }
         binding.ivAlbums.setOnClickListener {
             showUploadOptions()
-        }
-        binding.ivMenu.setOnClickListener {
-            val action = intent.getStringExtra("action")
-            if (action == "open_drawer") {
-                (activity as? HomeActivity)?.callDrawerMethod()
-            }
         }
         binding.ivBack.setOnClickListener {
             finish()
@@ -213,12 +233,101 @@ class AIChatbotActivity : AppCompatActivity() {
         val aiChatSuggestionAdapter = AIChatSuggestionAdapter(suggestionList) { clickedText ->
             // Handle suggestion click here
             binding.lblTitle.visibility = View.GONE
-            setChatAdapter(clickedText)
+            //  setChatAdapter(clickedText)
         }
         binding.rvSuggestion.adapter = aiChatSuggestionAdapter
     }
 
-    private fun setChatAdapter(userMessage: String) {
+    private fun setLiveChatAdapter(message: String) {
+        binding.rvSuggestion.adapter = null
+        binding.rvSuggestion.visibility = View.GONE
+        val userMsg = AIChatBotResponse(
+            userMessage = message,
+            imageUrl = photoUri.toString(),
+            isUserMessage = true // Ensure this is true for user messages
+        )
+
+        addMessage(userMsg)
+    }
+
+    fun Activity.hideKeyboard() {
+        val inputMethodManager = getSystemService(InputMethodManager::class.java)
+        currentFocus?.let { view ->
+            inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
+        }
+    }
+
+    private fun callChatVisionAPI(userId: String, imageUrl: String, prompt: String) {
+        val request = ChatVisionRequest(
+            user_id = userId, image_url = imageUrl, prompt = prompt
+        )
+        if (!isNetworkConnected(this)) {
+            showMessage(this, resources.getString(R.string.no_internet_message))
+            return
+        }
+        myProgressDialog = MyProgressDialog.show(this, "", "")
+        ApiClientAIChatBot.chatVisionService.sendRequest(request)
+            .enqueue(object : Callback<AIChatBotResponse> {
+                override fun onResponse(
+                    call: Call<AIChatBotResponse>, response: Response<AIChatBotResponse>
+                ) {
+                    if (response.isSuccessful) {
+                        val data = response.body()
+                        if (data != null) {
+                            Log.d("ChatVision", "Reply: ${data.reply}")
+
+                            if (data.actions.isNotEmpty()) {
+
+                                val userReplyMsg = AIChatBotResponse(
+                                    isUserMessage = false,
+                                    actions = data.actions,
+                                    conversation_id = data.conversation_id,
+                                    reply = data.reply
+                                )
+                                addMessage(userReplyMsg)
+                            } else {
+                                Log.w("ChatVision", "No actions returned. Showing reply only.")
+                            }
+                        } else {
+                            Log.e("ChatVision", "Response body is null.")
+                        }
+                    } else {
+                        val error = response.errorBody()?.string()
+                        Log.e("ChatVision", "API Error: $error")
+                    }
+                    myProgressDialog!!.dismiss()
+                }
+
+                override fun onFailure(call: Call<AIChatBotResponse>, t: Throwable) {
+                    Log.e("ChatVision", "Network Failure: ${t.localizedMessage}")
+                    myProgressDialog!!.dismiss()
+                }
+            })
+    }
+
+    private fun addMessage(userMsg: AIChatBotResponse) {
+        chatList.add(userMsg)
+        binding.rvChat.layoutManager = LinearLayoutManager(this)
+        binding.rvChat.adapter = chatAdapter
+        binding.rvChat.scrollToPosition(chatList.size - 1)
+        chatAdapter.notifyItemInserted(chatList.size - 1) // Notify adapter to add a new item at the end
+    }
+
+    override fun success(jsonElement: JsonElement?, tag: String?) {
+        if (tag.equals(Constants.UploadImage, ignoreCase = true)) {
+            if (jsonElement is JsonObject) {
+                val imageString = Config.getJsonString(jsonElement.getAsJsonObject(), "ImageUrl")
+                println("imageString==> $imageString")
+                val fkUserId = Config.getPrefInt(Constants.userId)
+                callChatVisionAPI(fkUserId.toString(), imageString, messageStr)
+            }
+        }
+    }
+
+}
+
+
+/*    private fun setChatAdapter(userMessage: String) {
         binding.rvSuggestion.adapter = null
         binding.rvSuggestion.visibility = View.GONE
         if (photoUri != null) {
@@ -249,11 +358,4 @@ class AIChatbotActivity : AppCompatActivity() {
         binding.rvChat.layoutManager = LinearLayoutManager(this)
         binding.rvChat.adapter = AiChatbotAdapter(suggestionList)
         binding.rvChat.scrollToPosition(suggestionList.size - 1)
-    }
-    fun Activity.hideKeyboard() {
-        val inputMethodManager = getSystemService(InputMethodManager::class.java)
-        currentFocus?.let { view ->
-            inputMethodManager.hideSoftInputFromWindow(view.windowToken, 0)
-        }
-    }
-}
+    }*/

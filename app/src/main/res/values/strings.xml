@@ -365,4 +365,6 @@
     <string name="str_camera">Camera</string>
     <string name="str_photos">Photos</string>
     <string name="type_here">Type here</string>
+    <string name="add_these_ingredients_to_stations">Add these Ingredients to Stations</string>
+    <string name="craft_cocktails">Craft Cocktails</string>
 </resources>

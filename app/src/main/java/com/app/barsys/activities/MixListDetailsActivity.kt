@@ -181,7 +181,7 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
         titleTv = findViewById(R.id.titleTv)
         mixListDetailsRv = findViewById(R.id.mixListDetailsRv)
         editIv = findViewById(R.id.editIv)
-        moreIv = findViewById(R.id.moreIv)
+       // moreIv = findViewById(R.id.moreIv)
 
         backImg.setOnClickListener {
             finish()
@@ -209,10 +209,10 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
             startActivityForResult(intent, 222)
         }
 
-        moreIv.setOnClickListener {
+       /* moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
-        }
+        }*/
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

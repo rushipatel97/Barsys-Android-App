@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:padding="@dimen/_20sdp">
+        android:padding="@dimen/_14sdp">
 
         <ImageView
             android:id="@+id/ivBack"
@@ -28,19 +28,11 @@
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
             android:layout_alignParentTop="true"
-            android:layout_centerInParent="true"
-            android:adjustViewBounds="true"
-            android:src="@drawable/iv_ai_app_icon" />
-
-        <ImageView
-            android:id="@+id/ivMenu"
-            android:layout_width="@dimen/_36sdp"
-            android:layout_height="@dimen/_36sdp"
-            android:layout_alignParentTop="true"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:adjustViewBounds="true"
-            android:src="@drawable/iv_menu_icon" />
+            android:src="@drawable/iv_ai_app_icon" />
+
     </RelativeLayout>
 
     <TextView
@@ -50,8 +42,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/_60sdp"
         android:fontFamily="@font/sf_pro_display_medium"
-        android:paddingStart="@dimen/_20sdp"
-        android:paddingEnd="@dimen/_20sdp"
+        android:paddingStart="@dimen/_14sdp"
+        android:paddingEnd="@dimen/_14sdp"
         android:text="@string/cheers_nlet_s_craft_a_ndrink"
         android:textColor="@color/white_50"
         android:textSize="40sp" />
@@ -63,17 +55,19 @@
         android:layout_above="@+id/aiChateditView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="@dimen/_20sdp"
-        android:layout_marginEnd="@dimen/_20sdp"
-        tools:listitem="@layout/item_suggestion_ai_chat" />
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        tools:itemCount="1"
+        tools:listitem="@layout/item_user_chat_view" />
     <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSuggestion"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_above="@+id/lyUploadPhoto"
-        android:layout_marginStart="@dimen/_20sdp"
-        android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginEnd="@dimen/_14sdp"
+        tools:itemCount="1"
         tools:listitem="@layout/item_suggestion_ai_chat" />
 
     <RelativeLayout
@@ -81,8 +75,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_above="@+id/aiChateditView"
-        android:layout_marginStart="@dimen/_20sdp"
-        android:layout_marginEnd="@dimen/_20sdp">
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginEnd="@dimen/_14sdp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/ingredientImage"

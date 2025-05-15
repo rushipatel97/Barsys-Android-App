@@ -1,5 +1,7 @@
 package com.app.barsys.interfaces
 
+import com.app.barsys.AIChatBotResponse
+import com.app.barsys.ChatVisionRequest
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.models.AddPreferenceQuestionsModel
@@ -11,7 +13,6 @@ import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.PostShareModel
 import com.app.barsys.models.SearchModel
 import com.app.barsys.models.SessionModel
-import com.app.barsys.models.ShippingInfoModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
@@ -19,11 +20,15 @@ import com.app.barsys.models.ViewListModel
 import com.google.android.material.textfield.TextInputLayout.BoxBackgroundMode
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
+import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.DELETE
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
 import retrofit2.http.Header
+import retrofit2.http.Headers
 import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -234,4 +239,11 @@ interface BarsysInterfaces {
         @Part file: MultipartBody.Part?,
         @Header("Accesstoken") header: String?
     ): Call<JsonElement>
+
+    @Headers("Content-Type: application/json")
+    @POST("api/chatvision")
+    fun sendRequest(
+        @Body request: ChatVisionRequest
+    ): Call<AIChatBotResponse>
+
 }

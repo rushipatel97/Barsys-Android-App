@@ -9,9 +9,9 @@
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imgUserUpload"
-        android:layout_width="@dimen/_155sdp"
+        android:layout_width="@dimen/_135sdp"
         android:layout_height="wrap_content"
-        android:maxWidth="@dimen/_210sdp"
+        android:maxHeight="@dimen/_135sdp"
         android:adjustViewBounds="true"
         android:layout_alignParentEnd="true"
         android:contentDescription="@string/app_name"
@@ -34,7 +34,7 @@
         android:textColor="@color/white"
         tools:text="Hey, Barsys"
         android:includeFontPadding="false"
-        android:fontFamily="@font/sf_pro_display_medium"
+        android:fontFamily="@font/sf_pro_display_regular"
         android:textSize="@dimen/_14ssp" />
 
 </RelativeLayout>

@@ -4,12 +4,7 @@ import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.app.barsys.ChatBotMessageModel
-import com.app.barsys.R
-import com.app.barsys.database.PlayListsTable
-import com.app.barsys.databinding.ItemAssistantChatViewBinding
 import com.app.barsys.databinding.ItemSuggestionAiChatBinding
-import com.app.barsys.databinding.ItemUserChatViewBinding
 
 
 class AIChatSuggestionAdapter(
