@@ -1447,7 +1447,7 @@ class Config {
         ) {
             tvName.text = AppDatabase.getDatabase(context)?.buParentIngredientDao()
                 ?.getName(stationModel.ingredient)
-            val isML = getPrefBoolean(Constants.isMlSelect)
+            val isML = getPrefBooleanDefTrue(Constants.isMlSelect)
             if (isML) {
                 tvQuantity.text = "${stationModel.quentity.toInt()} Ml"
             } else {

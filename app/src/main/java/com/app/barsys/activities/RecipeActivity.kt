@@ -1354,9 +1354,13 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         } else {
             craftTv.visibility = View.VISIBLE
             val userPN = getPrefString(phoneNumber)
-            val userCC = userPN!!.substring(0, userPN.length - 10)
-            if (userCC == "+1") {
-                btnBuyWithInstacart.visibility = View.VISIBLE
+            if (!userPN.isNullOrEmpty()) {
+                val userCC = userPN!!.substring(0, userPN.length - 10)
+                if (userCC == "+1") {
+                    btnBuyWithInstacart.visibility = View.VISIBLE
+                }
+            } else {
+                btnBuyWithInstacart.visibility = View.GONE
             }
         }
     }

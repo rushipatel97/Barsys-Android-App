@@ -314,7 +314,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
     private fun setData() {
         if (!Commons.isSuccessLogin(this) || !LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
-            llServings.visibility = View.VISIBLE
+            llServings.visibility = View.GONE
         } else {
             val userPN = Config.getPrefString(Constants.phoneNumber)
             val userCC = userPN!!.substring(0, userPN.length - 10)
@@ -1409,9 +1409,13 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         } else {
             btnSetupStations.visibility = View.GONE
             val userPN = Config.getPrefString(Constants.phoneNumber)
-            val userCC = userPN!!.substring(0, userPN.length - 10)
-            if (userCC == "+1") {
-                llServings.visibility = View.VISIBLE
+            if (!userPN.isNullOrEmpty()) {
+                val userCC = userPN!!.substring(0, userPN.length - 10)
+                if (userCC == "+1") {
+                    llServings.visibility = View.VISIBLE
+                }
+            } else {
+                llServings.visibility = View.GONE
             }
         }
     }
