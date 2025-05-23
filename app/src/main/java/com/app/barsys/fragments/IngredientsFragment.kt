@@ -1,7 +1,6 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,12 +16,9 @@ import com.app.barsys.adapter.RecipeMixerIngredientAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.google.gson.Gson
-import java.util.Collections
 
 class IngredientsFragment(
     private val playListId: Int,

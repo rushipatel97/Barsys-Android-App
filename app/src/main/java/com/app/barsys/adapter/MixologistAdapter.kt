@@ -74,8 +74,8 @@ class MixologistAdapter(
         }
         val radius = 5f
 
-        val decorView = (mContext as BaseActivity).window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val decorView = (mContext as BaseActivity).window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         holder.blurView.setupWith(rootView, RenderScriptBlur(mContext))
             .setBlurRadius(radius)

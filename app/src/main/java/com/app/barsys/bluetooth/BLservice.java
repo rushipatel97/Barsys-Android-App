@@ -331,8 +331,8 @@ public class BLservice implements DataListener {
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             if (activity instanceof HomeActivity) {
                                 ((HomeActivity) activity).updateViewPagerForControlCenter();
+                                ((HomeActivity) activity).onboardingCoaster();
                             }
-                            ((HomeActivity) activity).onboardingCoaster();
                             Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
@@ -341,15 +341,13 @@ public class BLservice implements DataListener {
                             if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) || machineName.toUpperCase().contains("basys_360".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceName360(machineName.trim());
+                                    ((HomeActivity) activity).updateViewPagerForStation();
+                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
+                                    ((HomeActivity) activity).onboarding360();
                                 } else if (activity instanceof RecipeActivity) {
                                     ((RecipeActivity) activity).saveDeviceName360(machineName.trim());
                                 }
                             }
-                            if (activity instanceof HomeActivity) {
-                                ((HomeActivity) activity).updateViewPagerForStation();
-                                ((HomeActivity) activity).updateViewPagerForControlCenter();
-                            }
-                            ((HomeActivity) activity).onboarding360();
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_barsys360) + "</b></font>"), Toast.LENGTH_SHORT).show();
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();

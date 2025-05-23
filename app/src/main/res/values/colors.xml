@@ -58,4 +58,5 @@
     <color name="blur_black_party_mode">#A4000000</color>
     <color name="faded_black">#A1434141</color>
     <color name="party_mode_dialog_red">#DC5858</color>
+    <color name="cocktails_starter_kit_chip_ingredient">#999999</color>
 </resources>

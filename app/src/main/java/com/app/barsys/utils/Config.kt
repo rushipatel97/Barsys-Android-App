@@ -11,16 +11,12 @@ import android.graphics.drawable.InsetDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.os.CountDownTimer
-import android.os.Handler
-import android.os.Looper
 import android.text.Editable
 import android.text.TextWatcher
-import android.util.Log
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
-import android.view.ViewGroup
 import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
@@ -32,7 +28,6 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
@@ -41,6 +36,8 @@ import com.app.barsys.activities.PartyModeReadyToPour
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.BuParentIngredientsModel
+import com.app.barsys.database.PlayListsTable
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -49,10 +46,8 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
-import com.app.barsys.services.BluetoothService
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.example.circularprogressbar.CircularProgressBar
-import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import org.json.JSONObject
@@ -1080,6 +1075,7 @@ class Config {
                 override fun onTick(millisUntilFinished: Long) {
                     textView.text = String.format("00:%02d", (millisUntilFinished / 1000).toInt())
                 }
+
                 override fun onFinish() {
                     textView.text = "00:00"
                 }
@@ -1205,9 +1201,10 @@ class Config {
             }
             return result
         }*/
+
         fun startNewActivity(context: Context, cls: Class<out Any>, bundleParams: Bundle?) {
             val intent = Intent(context, cls)
-            intent.putExtra(Constants.bundleParams, bundleParams)
+            if (bundleParams != null) intent.putExtra(Constants.bundleParams, bundleParams)
             context.startActivity(intent)
         }
 
@@ -1334,6 +1331,297 @@ class Config {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
             activity.applicationContext.startActivity(intent)
             activity.finishAffinity()
+        }
+
+        fun getMixologistRecipe(context: Context, recipeId: Int): RecipeModel {
+            val recipeModel = RecipeModel()
+            val userRecipeModel =
+                AppDatabase.getDatabase(context)?.userRecipeDao()?.getById(recipeId)
+            userRecipeModel?.let { urm ->
+                recipeModel.id = urm.id
+                recipeModel.name = urm.name
+                recipeModel.authorName = urm.authorName
+                recipeModel.isCustom = 1
+                recipeModel.likedByYou = urm.likedByYou
+                recipeModel.description = urm.description
+                recipeModel.mixTechnique = urm.mixTechnique
+                recipeModel.image = urm.image
+                recipeModel.recipesIngredients = urm.recipesIngredients
+                recipeModel.additionalInstrucutions = urm.additionalInstrucutions
+                val userIngredients =
+                    AppDatabase.getDatabase(context)?.userCuratedIngredientsBaseDao()
+                        ?.getAll(recipeId)
+                userIngredients?.let { uingre ->
+                    for (item in uingre) {
+                        val curatedIngredientsBaseModel = CuratedIngredientsBaseModel()
+                        curatedIngredientsBaseModel.id = item.id
+                        curatedIngredientsBaseModel.name = item.name
+                        curatedIngredientsBaseModel.fkIngredientBase = item.fkIngredientBase
+                        curatedIngredientsBaseModel.baseQuantMetric = item.baseQuantMetric
+                        curatedIngredientsBaseModel.fkRecipeDisp = item.fkCustomRecipeDisp
+                        curatedIngredientsBaseModel.baseQuantValue =
+                            if (item.baseQuantValue.isNullOrEmpty()) 0.0 else item.baseQuantValue?.toDouble()!!
+                        recipeModel.curatedIngredientsBaseModels.add(curatedIngredientsBaseModel)
+                    }
+                }
+                val userMixers =
+                    AppDatabase.getDatabase(context)?.userCuratedMixerBaseDao()?.getAll(recipeId)
+                userMixers?.let { umxr ->
+                    for (item in umxr) {
+                        val curatedMixersBaseModel = CuratedMixersBaseModel()
+                        curatedMixersBaseModel.id = item.id
+                        curatedMixersBaseModel.name = item.name
+                        curatedMixersBaseModel.fkIngredientMixer = item.fkIngredientMixer
+                        curatedMixersBaseModel.mixerQuantMetric = item.mixerQuantMetric
+                        curatedMixersBaseModel.fkRecipeDisp = item.fkCustomRecipeDisp
+                        curatedMixersBaseModel.mixerQuantValue = item.mixerQuantValue
+                        recipeModel.curatedMixersBaseModels.add(curatedMixersBaseModel)
+                    }
+                }
+                val userGarnishes =
+                    AppDatabase.getDatabase(context)?.userCuratedIngredientsGarnishDao()
+                        ?.getAllById(recipeId)
+                userGarnishes?.let { ugarnshes ->
+                    for (item in ugarnshes) {
+                        val curatedGarnishBaseModel = CuratedIngredientsGarnishModel()
+                        curatedGarnishBaseModel.id = item.id
+                        val garnishName =
+                            AppDatabase.getDatabase(context)?.garnishDao()?.getNameById(item.id)
+                        curatedGarnishBaseModel.name = garnishName
+                        curatedGarnishBaseModel.fkIngredientGarnish = item.fkIngredientGarnish
+                        curatedGarnishBaseModel.garnishQuantMetric =
+                            if (item.garnishQuantMetric.isNullOrEmpty()) 0 else item.garnishQuantMetric?.toInt()!!
+                        curatedGarnishBaseModel.fkRecipeDisp = item.fkCustomRecipeDisp
+                        curatedGarnishBaseModel.requiredExtra = item.requiredExtra
+                        curatedGarnishBaseModel.garnishQuantMetricName =
+                            AppDatabase.getDatabase(context)?.garnishDao()?.getNameById(item.id)
+                        recipeModel.curatedIngredientsGarnishModels.add(curatedGarnishBaseModel)
+                    }
+                }
+            }
+            return recipeModel
+        }
+
+        fun getStationDataForPartyMode(
+            context: Context,
+            index: Int,
+            curatedIngredientsBaseModel: CuratedIngredientsBaseModel
+        ): StationModel {
+            val stationModel = StationModel()
+            val parent_base = AppDatabase.getDatabase(context)?.ingredientsDao()
+                ?.getParentIngredientIdByName(curatedIngredientsBaseModel.name)
+            if (parent_base == null || parent_base == 0) {
+                val parent_mixer = AppDatabase.getDatabase(context)?.mixersDao()
+                    ?.getParentIngredientIdByName(curatedIngredientsBaseModel.name)
+                if (parent_mixer != null) {
+                    stationModel.ingredient = parent_mixer
+                    val parent_mixer_perishable =
+                        AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                            ?.getPerishableById(parent_mixer)
+                    stationModel.perishable = parent_mixer_perishable
+                }
+            } else {
+                stationModel.ingredient = parent_base
+                val parent_base_perishable =
+                    AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getPerishableById(parent_base)
+                stationModel.perishable = parent_base_perishable
+            }
+            stationModel.station_name = (index + 1).toString()
+            val deviceName360 = getPrefString(Constants.deviceName360)
+            if (!deviceName360.isNullOrEmpty()) {
+                stationModel.device_name = deviceName360
+            }
+            stationModel.quentity = curatedIngredientsBaseModel.baseQuantValue
+            stationModel.fkUserId = getPrefInt(Constants.userId)
+            stationModel.type = if (parent_base == 0) "1" else "0"
+            return stationModel
+        }
+
+        fun fakeFillStationData(
+            context: Context,
+            tvName: TextView,
+            tvQuantity: TextView,
+            circularProgressBar: CircularProgressBar,
+            stationModel: StationModel
+        ) {
+            tvName.text = AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                ?.getName(stationModel.ingredient)
+            val isML = getPrefBoolean(Constants.isMlSelect)
+            if (isML) {
+                tvQuantity.text = "${stationModel.quentity.toInt()} Ml"
+            } else {
+                tvQuantity.text = "${stationModel.quentity.mlToOz().toTwoDecimalPlaces()} Oz"
+            }
+            circularProgressBar.progress = (stationModel.quentity.toInt() / 7)
+            circularProgressBar.setColorProgress(context.getColor(R.color.progress_green))
+        }
+
+        fun checkPerishableIngredientsInStationsDialog(context: Context): Boolean {
+            val stationsList = AppDatabase.getDatabase(context)?.stationDao()?.all
+            if (stationsList!!.isNotEmpty()) {
+                var perishableIngredient = false
+                for (stationItem in stationsList) {
+                    val perishable =
+                        AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                            ?.getPerishableById(stationItem.ingredient)
+                    if (perishable != null) {
+                        stationItem.perishable = perishable
+                        if (stationItem.perishable!!) {
+                            val timeStamp = stationItem.updated
+                            val millisUpdated = getMillisFromTimeStamp(timeStamp)
+                            val currentTimeMillis = getCurrentMillisForUTC()
+                            if (millisUpdated < currentTimeMillis) {
+                                perishableIngredient = true
+                            }
+                            break
+                        }
+                    }
+                }
+                if (perishableIngredient) {
+                    PerishableIngredientsAvailableDialog(context, stationsList)
+                    return true
+                }
+            }
+            return false
+        }
+
+        fun Double.mlToOz(): Double {
+            return this / 29.5735
+        }
+
+        fun Double.ozToMl(): Double {
+            return this * 29.5735
+        }
+
+        fun Double.toTwoDecimalPlaces(): String {
+            return String.format("%.2f", this)
+        }
+
+        fun Double.adjustByTen(
+            unit: String,
+            increase: Boolean,
+            min: Double,
+            max: Double
+        ): Double {
+            val step = when (unit.lowercase()) {
+                "ml" -> 10.0
+                "oz" -> 0.33814
+                else -> throw IllegalArgumentException("Unsupported unit: $unit")
+            }
+            println("Adjusting: value=$this, unit=$unit, increase=$increase, step=$step, min=$min, max=$max")
+            val adjusted = if (increase) this + step else this - step
+            return if (unit == "oz") adjusted.ozToMl() else adjusted
+        }
+
+        fun getParentIngredientsList(
+            context: Context,
+            curatedIngredients: List<CuratedIngredientsBaseModel>
+        ): List<BuParentIngredientsModel> {
+            val parentsList = ArrayList<BuParentIngredientsModel>()
+            for (item in curatedIngredients) {
+                val baseParentId = AppDatabase.getDatabase(context)?.ingredientsDao()
+                    ?.getParentIngredientIdByName(item.name)
+                if (baseParentId != null && baseParentId != 0) {
+                    val baseParent = AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getAllById(baseParentId)
+                    if (baseParent != null) {
+                        parentsList.add(baseParent)
+                    }
+                } else {
+                    val mixerParentId = AppDatabase.getDatabase(context)?.mixersDao()
+                        ?.getParentIngredientIdByName(item.name)
+                    if (mixerParentId != null) {
+                        val mixerParent = AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                            ?.getAllById(mixerParentId)
+                        if (mixerParent != null) {
+                            parentsList.add(mixerParent)
+                        }
+                    }
+                }
+            }
+            return parentsList
+        }
+
+        fun getParentIngredient(
+            context: Context,
+            curatedIngredient: CuratedIngredientsBaseModel
+        ): BuParentIngredientsModel? {
+            val baseParentId = AppDatabase.getDatabase(context)?.ingredientsDao()
+                ?.getParentIngredientIdByName(curatedIngredient.name)
+            if (baseParentId != null && baseParentId != 0) {
+                return AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                    ?.getAllById(baseParentId)
+            } else {
+                val mixerParentId = AppDatabase.getDatabase(context)?.mixersDao()
+                    ?.getParentIngredientIdByName(curatedIngredient.name)
+                if (mixerParentId != null) {
+                    val mixerParent = AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getAllById(mixerParentId)
+                    if (mixerParent != null) {
+                        return AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                            ?.getAllById(mixerParentId)
+                    }
+                }
+            }
+            return null
+        }
+
+        fun get360FilteredMixlist(context: Context, mixlists: List<PlayListsTable>): List<PlayListsTable> {
+            val recipeModels = ArrayList<RecipeModel>()
+            val playlistWith6Ingredients = ArrayList<PlayListsTable>()
+            for (item in mixlists) {
+                recipeModels.clear()
+                val playlistRecipes =
+                    AppDatabase.getDatabase(context)?.playListRecipeDao()
+                        ?.getAllRecipes(item.playListId)
+                if (playlistRecipes != null) {
+                    for (r in playlistRecipes) {
+                        val recipe =
+                            AppDatabase.getDatabase(context)?.recipeDao()
+                                ?.getFromId(r)
+                        if (recipe != null) {
+                            recipeModels.add(recipe)
+                        }
+                    }
+                }
+                val mixlistIngredientSize =
+                    getMixlistIngredientsSize(
+                        context,
+                        null,
+                        recipeModels
+                    )
+                val playListsTable = PlayListsTable()
+                playListsTable.id = item.id
+                playListsTable.playListId = item.playListId
+                playListsTable.playListImage = item.playListImage
+                playListsTable.name = item.name
+                playListsTable.description = item.description
+                playListsTable.likedByYou = item.likedByYou
+                playListsTable.recipes = item.recipes
+                playListsTable.starterKit = item.starterKit
+                if (mixlistIngredientSize in 1..6) {
+                    playListsTable.totalIngredients = mixlistIngredientSize
+                    playlistWith6Ingredients.add(playListsTable)
+                }
+            }
+            return playlistWith6Ingredients
+        }
+
+        fun getValidStarterKit(context: Context, playListId: Int): Boolean {
+            var isContainsPlaylist = false
+            val playLists = AppDatabase.getDatabase(context)?.playlistDao()?.allStarterKit
+            if (!playLists.isNullOrEmpty()) {
+                val filteredMixlistsFor360 = get360FilteredMixlist(context, playLists)
+                for (p in filteredMixlistsFor360) {
+                    if (p.playListId == playListId) {
+                        println("Hello I am in falsessssssssss:::::::::::::::::::::::: ${p.id}")
+                        isContainsPlaylist = true
+                        break
+                    }
+                }
+            }
+            return isContainsPlaylist
         }
 
     }

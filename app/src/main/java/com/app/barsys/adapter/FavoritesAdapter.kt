@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -104,10 +105,8 @@ class FavoritesAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            if (crowdFavorite.isCustom == 1) {
-                intent.putExtra("isCustom", true)
-            }
-            (mContext as BaseActivity).startActivityForResult(
+            intent.putExtra("isCustom", if (crowdFavorite.isCustom == 1) true else false)
+            (mContext as MyFavoritesActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode
             )

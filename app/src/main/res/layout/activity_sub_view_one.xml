@@ -20,7 +20,7 @@
             android:layout_toLeftOf="@id/seeAllLayout"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center|start"
-            android:text="Blog Posts"
+            android:text=""
             android:textColor="@color/white"
             android:textSize="20dp" />
 

@@ -146,8 +146,11 @@ dependencies {
 
     // Kochava
     implementation("com.kochava.tracker:tracker:5.6.0")
-
+    //sdp, ssp
     implementation ("com.intuit.sdp:sdp-android:1.1.1")
     implementation ("com.intuit.ssp:ssp-android:1.1.1")
+    //appflyer
     implementation ("com.appsflyer:af-android-sdk:6.12.3")
+    //flex-box layout
+    implementation("com.google.android.flexbox:flexbox:3.0.0")
 }

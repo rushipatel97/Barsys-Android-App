@@ -360,6 +360,7 @@
     <string name="str_connected_to_coaster_instead_to_360">Party mode is a Barsys 360 only feature. Would you like to connect to a Barsys 360 near you?\n\nNote: Your Coaster device will be\ndisconnected</string>
     <string name="_clean">Clean</string>
     <string name="_barsys_360_requires_cleaning">Barsys 360 requires cleaning. Please clean the stations before proceeding</string>
+    <string name="please_empty_your_stations">Please empty your stations before proceeding</string>
     <string name="cheers_nlet_s_craft_a_ndrink">Cheers! \nLet’s craft a \ndrink.</string>
     <string name="str_files">Files</string>
     <string name="str_camera">Camera</string>
@@ -367,4 +368,8 @@
     <string name="type_here">Type here</string>
     <string name="add_these_ingredients_to_stations">Add these Ingredients to Stations</string>
     <string name="craft_cocktails">Craft Cocktails</string>
+    <string name="total_cocktails_starter_kit_drinks_in_playlist">%s drinks</string>
+    <string name="configure_your_barsys_360">Configure your Barsys 360 with the right ingredients in each slot.</string>
+    <string name="set_up_my_station">Set Up My Station</string>
+    <string name="proceed_to_fill_stations">Proceed to Fill Stations</string>
 </resources>

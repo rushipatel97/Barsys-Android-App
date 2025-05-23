@@ -59,7 +59,8 @@ class MyMixListAdapter(
             val intent = Intent(mContext, MixDetailsActivity::class.java)
             intent.putExtra("playListId", allMixList.playListId)
             intent.putExtra("isFromMyMixList", true)
-            (mContext as AllMixListActivity).startActivityForResult(intent, 222)
+            /*(mContext as AllMixListActivity).startActivityForResult(intent, 222)*/
+            (mContext as AllMixListActivity).startActivityForResult(intent, 555)
         }
         holder.rightArrowIv.setOnClickListener {
             val customDialog = MoreOptionMixListCustomDialog(mContext, holder.rightArrowIv, true)

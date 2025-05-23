@@ -2,17 +2,21 @@ package com.app.barsys.models
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
-import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import com.app.barsys.utils.Config
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import java.io.Serializable
 
 @Entity(tableName = "stations")
-class StationModel {
+class StationModel : Serializable {
 
-    //0 - liquor, 1 - mixer
+    companion object {
+        @JvmField
+        val serialVersionUID = 1L
+    }
+
     @PrimaryKey
     var id = 0
 
@@ -40,10 +44,10 @@ class StationModel {
     @ColumnInfo(name = "updated")
     var updated: String? = null
 
-    @ColumnInfo(name="perishable")
+    @ColumnInfo(name = "perishable")
     var perishable: Boolean? = null
 
-    @ColumnInfo(name="updateQtydate")
+    @ColumnInfo(name = "updateQtydate")
     var updateQtydate: Int = 1
 
     fun getAllStations(jsonElement: JsonElement): ArrayList<StationModel> {
@@ -81,5 +85,4 @@ class StationModel {
         updated = Config.getJsonString(jsonObject, "updated")
         updateQtydate = Config.getJsonInt(jsonObject, "updateQtydate")
     }
-
 }

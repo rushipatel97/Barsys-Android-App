@@ -1,5 +1,6 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
@@ -109,13 +110,9 @@ class MedyoOptionListActivity : BaseActivity(), ResponseInterface {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-        if (isTabSelected != null && isTabSelected != 0) {
-            val intent = Intent()
-            intent.putExtra("tab", isTabSelected)
-            setResult(RESULT_OK, intent)
+        if(Constants.MoreOptionRequestCode == requestCode && resultCode == Activity.RESULT_OK) {
+            setResult(Activity.RESULT_OK, data)
             finish()
-            return
         }
     }
 

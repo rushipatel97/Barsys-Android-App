@@ -27,6 +27,7 @@ class PouringCompleteActivity : BaseActivity() {
     private var liquorItemList = ArrayList<LiquorAndMixerItemModel>()
     private var isFromParentChildCheck: Boolean = false
     private var parentChildJson: String = ""
+    private var isFromMixologist: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +38,7 @@ class PouringCompleteActivity : BaseActivity() {
         activity = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
+        isFromMixologist = intent.getBooleanExtra("from_mixologist", false)
 
         isFromParentChildCheck = intent.getBooleanExtra("isFromParentChildCheck", false)
         if (isFromParentChildCheck) {
@@ -96,6 +98,7 @@ class PouringCompleteActivity : BaseActivity() {
             val intent = Intent(this, PouringAdditionalIngredientsActivity::class.java)
             intent.putExtra("recipeId", recipeModel!!.id)
             intent.putExtra("statEventIngredients", statEventIngredients)
+            intent.putExtra("from_mixologist", isFromMixologist)
             if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)
@@ -112,6 +115,7 @@ class PouringCompleteActivity : BaseActivity() {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             intent.putExtra("recipeId", recipeModel!!.id)
             intent.putExtra("statEventIngredients", statEventIngredients)
+            intent.putExtra("from_mixologist", isFromMixologist)
             if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)

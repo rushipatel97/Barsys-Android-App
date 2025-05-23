@@ -131,11 +131,20 @@ class RecipeDetailsFragment : Fragment {
         recipeHeaderTv.text = "Recipe"
 
         for (mixer in recipeModel.curatedMixersBaseModels) {
+            var isAlreadyContains = false
             val curatedBaseModel = CuratedIngredientsBaseModel()
             curatedBaseModel.name = mixer.name
             curatedBaseModel.baseQuantValue = mixer.mixerQuantValue
             curatedBaseModel.id = mixer.id
-            recipeModel.curatedIngredientsBaseModels.add(curatedBaseModel)
+            for (item in recipeModel.curatedIngredientsBaseModels) {
+                if(item.name == mixer.name) {
+                    isAlreadyContains = true
+                    break
+                }
+            }
+            if (!isAlreadyContains) {
+                recipeModel.curatedIngredientsBaseModels.add(curatedBaseModel)
+            }
         }
 
         ingredientCountTv.text =

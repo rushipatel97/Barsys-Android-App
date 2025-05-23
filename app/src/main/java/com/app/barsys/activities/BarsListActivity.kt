@@ -1,7 +1,9 @@
 package com.app.barsys.activities
 
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.widget.ImageView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -11,6 +13,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.MixologistModel
+import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 
 class BarsListActivity : BaseActivity() {
@@ -38,7 +41,6 @@ class BarsListActivity : BaseActivity() {
 
     private fun init() {
         registerScreenName(javaClass.simpleName)
-
         backImg = findViewById(R.id.backImg)
         moreIv = findViewById(R.id.moreIv)
         barsAndMixListRv = findViewById(R.id.barsAndMixListRv)
@@ -52,13 +54,9 @@ class BarsListActivity : BaseActivity() {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-        if (isTabSelected != null && isTabSelected != 0) {
-            val intent = Intent()
-            intent.putExtra("tab", isTabSelected)
-            setResult(RESULT_OK, intent)
+        if (Constants.MoreOptionRequestCode == requestCode && resultCode == Activity.RESULT_OK) {
+            setResult(RESULT_OK, data)
             finish()
-            return
         }
     }
 }

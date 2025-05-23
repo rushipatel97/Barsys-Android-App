@@ -10,9 +10,7 @@ import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StatEventIngredients
@@ -36,6 +34,8 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
     private var isFromParentChildCheck: Boolean = false
     private var parentChildMap = HashMap<Int, Int>()
     private var parentChildJson: String = ""
+    private var isFromMixologist: Boolean = false
+    private var recipeId: Int = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,18 +43,22 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         ConnectionReceiver.bindListener(this)
         activity = this
 
-        val recipeId = intent.getIntExtra("recipeId", 0)
+        recipeId = intent.getIntExtra("recipeId", 0)
+        isFromMixologist = intent.getBooleanExtra("from_mixologist", false)
         if (recipeId > 0) {
-            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
-
-            if (recipeModel != null) {
-                recipeModel?.curatedIngredientsGarnishModels =
-                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                        ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+            if (isFromMixologist) {
+                recipeModel = Config.getMixologistRecipe(this, recipeId)
             } else {
-                recipeModel = Constants.setCustomRecipeData(this, recipeId)
-            }
+                recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
 
+                if (recipeModel != null) {
+                    recipeModel?.curatedIngredientsGarnishModels =
+                        (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                            ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                } else {
+                    recipeModel = Constants.setCustomRecipeData(this, recipeId)
+                }
+            }
         } else {
             mixerItemList =
                 (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
@@ -187,6 +191,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel!!.id)
                 intent.putExtra("isFromMakeAgain", true)
+                intent.putExtra("from_mixologist", isFromMixologist)
                 if (recipeModel!!.id == 0) {
                     intent.putExtra("liquorItemList", liquorItemList)
                     intent.putExtra("mixerItemList", mixerItemList)
@@ -223,15 +228,35 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
             }
+
             if (recipeModel!!.id != 0) {
-                val broadcastIntent = Intent("customRecipeBroadcastReceiver")
-                sendBroadcast(broadcastIntent)
+                if (RecipeActivity.isFromRecipeActivity) {
+                    val broadcastIntent = Intent("customRecipeBroadcastReceiver")
+                    sendBroadcast(broadcastIntent)
+                } else if (HomeActivity.isFromHomeActivity) {
+                    val homeScreenBroadCast = Intent("homeScreenCustomizeBroadCastReceiver")
+                    homeScreenBroadCast.putExtra("recipeId", recipeId)
+                    homeScreenBroadCast.putExtra("tab", 2)
+                    homeScreenBroadCast.putExtra("fromRecipeDetails", true)
+                    if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        homeScreenBroadCast.putExtra("isFromParentChildCheck", true)
+                        homeScreenBroadCast.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                    }
+                    homeScreenBroadCast.putExtra("isCustom", recipeModel?.isCustom == 1)
+                    sendBroadcast(homeScreenBroadCast)
+                } else {
+                    val craftChipBroadCast = Intent("craftChipBroadCastReceiver")
+                    sendBroadcast(craftChipBroadCast)
+                }
             }
 
             finish()
         }
 
         doneTv.setOnClickListener {
+            RecipeActivity.isFromRecipeActivity = false
+            HomeActivity.isFromHomeActivity = false
+
             if (BarsysApplication.drinkStarted) {
                 showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener
@@ -292,6 +317,9 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
         }
 
         closeImg.setOnClickListener {
+            RecipeActivity.isFromRecipeActivity = false
+            HomeActivity.isFromHomeActivity = false
+
             if (BarsysApplication.drinkStarted) {
                 showToast(resources.getString(R.string.str_please_lift_glass_to_complete_the_previous_make_process))
                 return@setOnClickListener

@@ -30,10 +30,10 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
-import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.checkPerishableIngredientsInStationsDialog
 import com.app.barsys.utils.Constants
 import com.google.gson.JsonElement
 import eightbitlab.com.blurview.BlurView
@@ -43,7 +43,7 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
     private lateinit var stationFragment: StationFragment
     private var isShowPerishableDialog: Boolean = false
     private var isFromPartyModeMixlistDetails: Boolean = false
-    private val ingredientsList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
+    val ingredientsList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_station)
@@ -77,17 +77,12 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
         val bundle = Bundle()
         bundle.putBoolean(Constants.isFromStationActivity, true)
         bundle.putBoolean(Constants.isFromPartyModeMixlistDetails, isFromPartyModeMixlistDetails)
-        bundle.putParcelableArrayList(Constants.isSerializableExtra, ingredientsList)
         stationFragment.arguments = bundle
         supportFragmentManager
             .beginTransaction()
             .add(R.id.fragment_container_view, stationFragment, Constants.station)
             .disallowAddToBackStack()
             .commit()
-    }
-
-    fun finishStationActivity() {
-        finish()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -218,7 +213,7 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
                 finish()
                 return
             }
-        } else if(resultCode == Constants.RESULT_CLOSE_ALL) {
+        } else if (resultCode == Constants.RESULT_CLOSE_ALL) {
             val abc = data?.getBooleanExtra("ABC", false)
             if (abc != null) {
                 if (abc) {
@@ -231,23 +226,23 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
         if (tag.equals(Constants.PostStations, ignoreCase = true)) {
-            val stationModel = StationModel().getStation(jsonElement!!)
-            /*AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)*/
-            /*showToast(resources.getString(R.string.str_station_add_successfully))*/
+            /*val stationModel = StationModel().getStation(jsonElement!!)
+            AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
+            showToast(resources.getString(R.string.str_station_add_successfully))
+            (activity as HomeActivity).upDateCreateScreenForStation()*/
             callGetStationsApi()
-            /*(activity as HomeActivity).upDateCreateScreenForStation()*/
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
-            val stationModel = StationModel().getStation(jsonElement!!)
-            /*AppDatabase.getDatabase(this)?.stationDao()!!.update(
+            /*val stationModel = StationModel().getStation(jsonElement!!)
+            AppDatabase.getDatabase(this)?.stationDao()!!.update(
                 stationModel!!.station_name!!, stationModel.ingredient,
                 stationModel.quentity, stationModel.type!!
-            )*/
-            /*showToast(resources.getString(R.string.str_station_update_successfully))*/
-            callGetStationsApi()
-            /*if (stationFragment != null) {
+            )
+            showToast(resources.getString(R.string.str_station_update_successfully))
+            if (stationFragment != null) {
                 stationFragment.onResume()
-            }*/
-            /*(activity as HomeActivity).upDateCreateScreenForStation()*/
+            }
+            (activity as HomeActivity).upDateCreateScreenForStation()*/
+            callGetStationsApi()
         } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
             if (stationModel.isNotEmpty()) {
@@ -265,12 +260,10 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
             } else {
                 AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
             }
-            Handler().postDelayed({
-                callStationsOnResponse()
-            }, 1000)
+            Handler(Looper.getMainLooper()).postDelayed({ callStationsOnResponse() }, 2000)
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-            /*showToast(resources.getString(R.string.str_station_delete_successfully))*/
-            /*(activity as HomeActivity).upDateCreateScreenForStation()*/
+            /*showToast(resources.getString(R.string.str_station_delete_successfully))
+            (activity as HomeActivity).upDateCreateScreenForStation()*/
             callGetStationsApi()
         }
     }
@@ -285,7 +278,9 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
     private fun callStationsOnResponse() {
         if (!isShowPerishableDialog) {
             isShowPerishableDialog = true
-            if (stationFragment.isResumed) stationFragment.checkPerishableIngredientsInStationsDialog()
+            if (stationFragment.isResumed && !stationFragment.isFromPartyModeMixlistDetails) {
+                checkPerishableIngredientsInStationsDialog(this@StationActivity)
+            }
         }
 
         if (stationFragment.isResumed) stationFragment.onResume()
@@ -361,23 +356,18 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.dialog_choose_device)
-
         val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
         val barsysCoasterLayout = dialog.findViewById<LinearLayout>(R.id.barsys_coaster_layout)
         val barsys360Layout = dialog.findViewById<LinearLayout>(R.id.barsys360Layout)
         val blurView = dialog.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
-
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
-
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
-
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
         blurView.setBlurRadius(20f)
-
         closeImageView.setOnClickListener {
             BarsysApplication.whichDeviceSelect = -1
             dialog.dismiss()
@@ -396,11 +386,8 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
                 openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
             }*/
-
             activity = this
-
             ConnectionReceiver.bindListener(this)
-
             setOnResume()
             bluetoothClick()
             BarsysApplication.isSearchDialogCancel = false
@@ -420,13 +407,9 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
                 openFlutterCode("device_onboarding_only_360", this)
                 return@setOnClickListener
             }*/
-
             activity = this
-
             ConnectionReceiver.bindListener(this)
-
             BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
-
             setOnResume()
             bluetoothClick()
             BarsysApplication.isSearchDialogCancel = false
@@ -440,9 +423,7 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.dialog_bluetooth_permission)
-
         val enableTv = dialog.findViewById<TextView>(R.id.enableTv)
-
         enableTv.setOnClickListener {
             dialog.dismiss()
             activity = this
@@ -460,16 +441,13 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
             }
             startActivityForResult(enableBtIntent, 1)
         }
-
         dialog.show()
     }
-
     private fun openDeviceConnectedDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(true)
         dialog.setContentView(R.layout.dialog_device_connected)
-
         val closeImageView = dialog.findViewById<ImageView>(R.id.closeImageView)
         val deviceImg = dialog.findViewById<ImageView>(R.id.deviceImg)
         val deviceTitle = dialog.findViewById<TextView>(R.id.deviceTitle)
@@ -477,17 +455,13 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
         val disconnectTv = dialog.findViewById<TextView>(R.id.disconnectTv)
         val blurView = dialog.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
-
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
-
         blurView.setupWith(rootView, RenderScriptBlur(this))
             .setBlurRadius(radius)
-
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
         blurView.setBlurRadius(20f)
-
         closeImageView.setOnClickListener {
             dialog.dismiss()
         }
@@ -503,128 +477,11 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
                 BluetoothService.mBindedService!!.disconnectble(this)
             }
         }
-
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             deviceImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
             deviceTitle.text = "Barsys360"
         }
-
         deviceName.text = Interchange.name
-
         dialog.show()
     }
 }
-
-
-/*
-package com.app.barsys.activities
-
-import android.annotation.SuppressLint
-import android.app.Activity
-import android.os.Bundle
-import android.util.Log
-import com.app.barsys.R
-import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.database.AppDatabase
-import com.app.barsys.fragments.StationFragment
-import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.StationModel
-import com.app.barsys.utils.Constants
-import com.google.gson.Gson
-import com.google.gson.JsonElement
-
-class StationActivity : BaseActivity(), ResponseInterface {
-    lateinit var stationFragment : StationFragment
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_station)
-         stationFragment = StationFragment()
-        val bundle = Bundle()
-        bundle.putBoolean(Constants.isFromStationActivity, true)
-        stationFragment.arguments = bundle
-        supportFragmentManager
-            .beginTransaction()
-            .add(R.id.fragment_container_view, stationFragment, Constants.station)
-            .disallowAddToBackStack()
-            .commit()
-    }
-
-    fun finishStationActivity() {
-        finish()
-    }
-
-    fun callFunctionAtHomeActivity() {
-        (activity as HomeActivity).clickOnBluetooth()
-    }
-
-    @SuppressLint("SuspiciousIndentation")
-    override fun success(jsonElement: JsonElement?, tag: String?) {
-
-        if (tag.equals(Constants.PostStations, ignoreCase = true)) {
-            val stationModel = StationModel().getStation(jsonElement!!)
-            AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
-            showToast(resources.getString(R.string.str_station_add_successfully))
-            (activity as HomeActivity).upDateCreateScreenForStation()
-        } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
-            val stationModel = StationModel().getStation(jsonElement!!)
-            AppDatabase.getDatabase(this)?.stationDao()!!.update(
-                stationModel!!.station_name!!, stationModel.ingredient,
-                stationModel.quentity, stationModel.type!!
-            )
-            Log.e("TAG", "success: Get update data on station screen 2" + stationFragment)
-            if (stationFragment != null) {
-                stationFragment.onResume()
-            }
-            showToast(resources.getString(R.string.str_station_update_successfully))
-            (activity as HomeActivity).upDateCreateScreenForStation()
-        } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
-            Log.e("TAG", "success: Get data on station screen 1")
-            val stationModel = StationModel().getAllStations(jsonElement!!)
-            if (stationModel!!.isNotEmpty()) {
-                if (validatestatedata(stationModel!!, this)) {
-                    val convertedList = stationModel.map { station ->
-                        Constants.convertIfAlphabetical(station)
-                    } as ArrayList<StationModel>
-                    if (convertedList.isNotEmpty()) {
-                        AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-                        AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList!!)
-                    }
-                } else {
-                    AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
-
-                }
-                (activity as HomeActivity).upDateCreateScreenForStation()
-                (activity as HomeActivity).upDateStationScreen()
-
-            } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-                showToast(resources.getString(R.string.str_station_delete_successfully))
-                (activity as HomeActivity).upDateCreateScreenForStation()
-            }
-        }
-    }
-    fun validatestatedata(
-        stationModellist: ArrayList<StationModel>?,
-        activity: Activity,
-    ) : Boolean{
-        for (i in 0..stationModellist!!.size-1) {
-            var stationModel = StationModel()
-            if (stationModellist.get(i).quentity > 750) {
-                Log.e("TAG", "success: getresponse2" )
-                stationModel.quentity = 750.0
-                stationModel.id = stationModellist.get(i).id
-                stationModel.fkUserId = stationModellist.get(i).fkUserId
-                stationModel.ingredient = stationModellist.get(i).ingredient
-                stationModel.device_name = stationModellist.get(i).device_name
-                stationModel.station_name = stationModellist.get(i).station_name
-                stationModel.type = stationModellist.get(i).type
-                (activity as BaseActivity).updateStations(
-                    activity,
-                    stationModel,
-                    Constants.PutStations
-                )
-            }
-        }
-     return true
-    }
-
-}*/

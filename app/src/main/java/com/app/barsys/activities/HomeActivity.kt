@@ -178,7 +178,6 @@ import com.urbanairship.analytics.CustomEvent
 import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -266,6 +265,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     companion object {
         var isFromPartyMode: Boolean = false
+        var isFromHomeActivity: Boolean = false
     }
 
     private lateinit var errorDialog: ErrorDialog
@@ -278,17 +278,37 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     val answerOptionList: ArrayList<String> = ArrayList()
     private val afDevKey = "zBmx3FGzR8AyA3g4vFY5SV"
 
+    private val homeScreenCustomizeBroadCastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            val isTabSelected: Int? = intent?.getIntExtra("tab", 0)
+            if (isTabSelected != null && isTabSelected != 0) {
+                setTab(isTabSelected)
+                if (isTabSelected == 2) {
+                    checkFromRecipeDetails(intent)
+                }
+            }
+        }
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("homeScreenCustomizeBroadCastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(homeScreenCustomizeBroadCastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(homeScreenCustomizeBroadCastReceiver, intentFilter)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
         Log.d("TAG", "onCreate: accessToken: ${Config.getPrefString(authToken)}")
-
+        setLocalBroadCast()
         activity = this
 
         onboardingHome()
 
         init()
-        setLocalBroadCast()
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
@@ -369,31 +389,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             checkForDeepLink(deepLink)
         }
         appsFlyer()
-    }
-
-    private fun setLocalBroadCast() {
-        val intentFilter = IntentFilter("customRecipeBroadcastReceiver")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(customRecipeBroadcastReceiver, intentFilter, RECEIVER_EXPORTED)
-        } else {
-            registerReceiver(customRecipeBroadcastReceiver, intentFilter)
-        }
-    }
-
-    val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if ("customRecipeBroadcastReceiver" == intent.action) {
-
-                setTab(2)
-                /*val intent = Intent()
-                intent.putExtra("tab", 2)
-                intent.putExtra("recipeId", recipeId)
-                intent.putExtra("fromRecipeDetails", true)
-                intent.putExtra("isCustom", isCustom)
-                setResult(RESULT_OK, intent)
-                finish()*/
-            }
-        }
     }
 
     fun callingCommonApis() {
@@ -553,12 +548,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         errorDialog = ErrorDialog(this)
         partyModeDialog = PartyModeDialog(this, this)
         partyModeConnectionAlert = PartyModeConnectionAlert(this)
-        partyModeCleanDialog = PartyModeCleanDialog(this, object : PartyModeCleanDialog.OpenPartyModelDialog{
-            override fun openPartyModeDialogCallback() {
-                partyModeCleanDialog.hideDialog()
-                partyModeDialog.showDialog()
-            }
-        })
+        partyModeCleanDialog =
+            PartyModeCleanDialog(this, object : PartyModeCleanDialog.OpenPartyModelDialog {
+                override fun openPartyModeDialogCallback() {
+                    partyModeCleanDialog.hideDialog()
+                    partyModeDialog.showDialog()
+                }
+            })
         mainLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.load_screen_bg))
 
         homeView.setOnClickListener {
@@ -1113,7 +1109,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
              }*/
 
             val intent = Intent(this, AllMixListActivity::class.java)
-            startActivityForResult(intent, MoreOptionRequestCode)
+            (activity as HomeActivity).startActivityForResult(intent, MoreOptionRequestCode)
         }
 
         favoriteLayout.setOnClickListener {
@@ -1617,6 +1613,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     override fun onDestroy() {
         super.onDestroy()
+        HomeActivity.isFromHomeActivity = false
         if (countDownTimer != null) {
             countDownTimer!!.cancel()
         }
@@ -2595,6 +2592,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 Constants.GetStations
             )
             updateBluetoothIcon()
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                exploreFragment.onlyStarterKitAndProductsVisible()
+            }
         } else {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 Toast.makeText(
@@ -2649,8 +2649,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 rightArrowDevice.rotation = 0f
                 deviceTv.setTextColor(resources.getColor(R.color.white))
             }
+            exploreFragment.showAll()
         }
-
+        exploreFragment.onResume()
+        exploreFragment.setCocktailsStarterKit()
         Log.e("checkDeviceConnection", "state: " + state)
         Log.e("checkDeviceConnection", "whichDeviceSelect: " + whichDeviceSelect)
     }
@@ -2833,9 +2835,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        Log.d("TAG", "onActivityResult: bars list activity -- $resultCode, $requestCode")
         if (requestCode == MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
             Handler().postDelayed(Runnable {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
+                Log.d("TAG", "onActivityResult: tab selected $isTabSelected")
                 if (isTabSelected != null && isTabSelected != 0) {
                     setTab(isTabSelected)
                     if (isTabSelected == 2) {
@@ -3023,13 +3027,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             data.getBooleanExtra("fromRecipeDetails", false)
         val isFromSavedRecipe: Boolean =
             data.getBooleanExtra("isFromSavedRecipe", false)
-        if (fromRecipeDetails == true) {
+        if (fromRecipeDetails) {
             val isFromParentChildCheck: Boolean =
                 data.getBooleanExtra("isFromParentChildCheck", false)
             val fragment: CreateFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 1) as CreateFragment
-            if (isFromParentChildCheck == true) {
+            if (isFromParentChildCheck) {
                 val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                 val recipeId: Int = data.getIntExtra("recipeId", 0)
                 val isCustom: Boolean = data.getBooleanExtra("isCustom", false)
@@ -3188,6 +3192,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         if (mBindedService != null && mBindedService!!.btConnect) {
+            HomeActivity.isFromHomeActivity = true
+
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
 
                 if (checkPerishableIngredientsInStationsDialog()) {

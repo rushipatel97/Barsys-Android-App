@@ -17,7 +17,8 @@ import com.app.barsys.models.StationModel
 
 class PerishableIngredientsAvailableDialog(context: Context, stationsList: List<StationModel>?) :
     Dialog(context) {
-        private val mContext = context
+    private val mContext = context
+
     init {
         setContentView(R.layout.dialog_perishable_ingredients_available)
         window?.setBackgroundDrawableResource(R.color.transparant)
@@ -35,13 +36,15 @@ class PerishableIngredientsAvailableDialog(context: Context, stationsList: List<
         for (stationItem in stationsList!!) {
             val perishable = AppDatabase.getDatabase(context)?.buParentIngredientDao()
                 ?.getPerishableById(stationItem.ingredient)
-            stationItem.perishable = perishable
-            if (stationItem.perishable!!) {
-                val timeStamp = stationItem.updated
-                val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
-                val currentTimeMillis = Config.getCurrentMillisForUTC()
-                if (millisUpdated < currentTimeMillis) {
-                    perishableStationList.add(stationItem)
+            if (perishable != null) {
+                stationItem.perishable = perishable
+                if (stationItem.perishable!!) {
+                    val timeStamp = stationItem.updated
+                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                    val currentTimeMillis = Config.getCurrentMillisForUTC()
+                    if (millisUpdated < currentTimeMillis) {
+                        perishableStationList.add(stationItem)
+                    }
                 }
             }
         }
@@ -66,11 +69,13 @@ class PerishableIngredientsAvailableDialog(context: Context, stationsList: List<
                 }
 
                 if (perishableStationList[perishableStationList.size - 2].station_name != item.station_name &&
-                    perishableStationList[perishableStationList.size - 1].station_name != item.station_name) {
+                    perishableStationList[perishableStationList.size - 1].station_name != item.station_name
+                ) {
                     strStationNamesBuild.append(", ")
                 }
                 if (perishableStationList[perishableStationList.size - 2].station_name == item.station_name &&
-                    perishableStationList[perishableStationList.size - 1].station_name != item.station_name) {
+                    perishableStationList[perishableStationList.size - 1].station_name != item.station_name
+                ) {
                     strStationNamesBuild.append(" and ")
                 }
             }

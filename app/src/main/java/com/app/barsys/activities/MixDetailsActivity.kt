@@ -19,9 +19,9 @@ import android.view.ViewOutlineProvider
 import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -54,6 +54,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.CocktailsStarterKitCleanupDialog
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -84,11 +85,11 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     private lateinit var ivBanner: ImageView
     private lateinit var backImg: ImageView
     private lateinit var shareImageView: ImageView
-    private lateinit var bottomOptionLayout: RelativeLayout
     private lateinit var btnBuyWithInstacart: TextView
     private lateinit var servingsSlider: Slider
-
-    //    private lateinit var servingsSlider: SeekBar
+    private lateinit var btnSetupStations: TextView
+    private lateinit var llServings: LinearLayout
+    private lateinit var cocktailsStarterKitCleanupDialog: CocktailsStarterKitCleanupDialog
     private lateinit var tvServingsIndicator: TextView
     private var playListId = 0
     private val recipeModels: ArrayList<RecipeModel> = ArrayList()
@@ -101,18 +102,31 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-    /*private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
+    private var recipeId: Int = 0
+    val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
+    /*private lateinit var servingsSlider: SeekBar
+    private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mix_details)
         activity = this
+        setLocalBroadCast()
         init()
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("craftChipBroadCastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter)
+        }
     }
 
     interface LogicCallback {
@@ -121,7 +135,6 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
     private fun init() {
         registerScreenName(javaClass.simpleName)
-
         tvCocktails = findViewById(R.id.tvCocktails)
         tvIngredients = findViewById(R.id.tvIngredients)
         tvTitle = findViewById(R.id.titleTv)
@@ -129,12 +142,14 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         ivBanner = findViewById(R.id.ivBanner)
         backImg = findViewById(R.id.backImg)
         shareImageView = findViewById(R.id.shareImageView)
-        bottomOptionLayout = findViewById(R.id.bottomOptionLayout)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
         servingsSlider = findViewById(R.id.servingsSlider)
         tvServingsIndicator = findViewById(R.id.tvServingsIndicator)
+        btnSetupStations = findViewById(R.id.btnSetupStations)
+        llServings = findViewById(R.id.llServings)
+        cocktailsStarterKitCleanupDialog = CocktailsStarterKitCleanupDialog(this@MixDetailsActivity)
         recipeModel = RecipeModel()
-        setLocalBroadCast()
+
         getIntentInfo()
         setClickListeners()
         setViewPagerButtons()
@@ -156,9 +171,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             } else {
                 servings = value
             }
+//        val step = 10f
             tvServingsIndicator.text = String.format("%d", servings.toInt())
         }
-//        val step = 10f
 //        val max = 30f
 //        val min = 10f
 //        servingsSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -239,6 +254,46 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             R.id.btnBuyWithInstacart -> {
                 showZipDialog(0)
             }
+
+            R.id.btnSetupStations -> {
+                for (recipe in recipeModels) {
+                    for (mixer in recipe.curatedMixersBaseModels) {
+                        val curatedBaseModel = CuratedIngredientsBaseModel()
+                        curatedBaseModel.name = mixer.name
+                        curatedBaseModel.baseQuantValue = mixer.mixerQuantValue
+                        curatedBaseModel.id = mixer.id
+                        curatedBaseModel.fkIngredientBase = mixer.fkIngredientMixer
+                        recipe.curatedIngredientsBaseModels.add(curatedBaseModel)
+                    }
+
+                    for (ingredient in recipe.curatedIngredientsBaseModels) {
+                        var isAlreadyInList = false
+                        for (ing in ingredientList) {
+                            if (ing.name == ingredient.name) {
+                                ing.baseQuantValue += ingredient.baseQuantValue
+                                ing.recipeName.addAll(ingredient.recipeName)
+                                isAlreadyInList = true
+                                break
+                            }
+                        }
+                        if (!isAlreadyInList) {
+                            ingredientList.add(ingredient)
+                        }
+                    }
+                }
+                val stationList = AppDatabase.getDatabase(this@MixDetailsActivity)?.stationDao()?.all
+                if (stationList.isNullOrEmpty()) {
+                    val bundle = Bundle()
+                    bundle.putParcelableArrayList(Constants.isSerializableExtra, ingredientList)
+                    bundle.putBoolean(Constants.isFromPartyModeMixlistDetails, true)
+                    val intent = Intent(this@MixDetailsActivity, StationSummaryActivity::class.java)
+                    intent.putExtra(Constants.bundleParams, bundle)
+                    ContextCompat.startActivity(this@MixDetailsActivity, intent, null)
+                } else {
+                    cocktailsStarterKitCleanupDialog.setCustomViews(ingredientList)
+                    cocktailsStarterKitCleanupDialog.showDialog()
+                }
+            }
         }
     }
 
@@ -259,12 +314,12 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
     private fun setData() {
         if (!Commons.isSuccessLogin(this) || !LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
-            bottomOptionLayout.visibility = View.VISIBLE
+            llServings.visibility = View.VISIBLE
         } else {
             val userPN = Config.getPrefString(Constants.phoneNumber)
             val userCC = userPN!!.substring(0, userPN.length - 10)
             if (userCC != "+1") {
-                bottomOptionLayout.visibility = View.GONE
+                llServings.visibility = View.GONE
             }
         }
 
@@ -426,6 +481,33 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         })
     }
 
+    private val craftChipBroadCastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+
+            Log.d("TAG", "onReceive: ${recipeModel.id}, $recipeId")
+
+            // Handle the broadcast received from the service
+            if ("craftChipBroadCastReceiver" == intent.action) {
+                val resultIntent = Intent()
+                resultIntent.putExtra("tab", 2)
+                resultIntent.putExtra("recipeId", recipeId)
+                resultIntent.putExtra("fromRecipeDetails", true)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    resultIntent.putExtra("isFromParentChildCheck", true)
+                    resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                }
+                resultIntent.putExtra("isCustom", recipeModel.isCustom == 1)
+                setResult(RESULT_OK, resultIntent)
+                finish()
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        unregisterReceiver(craftChipBroadCastReceiver)
+    }
+
     private fun updateButtonBackgrounds(selectedIndex: Int, buttons: List<TextView>) {
         // Update button backgrounds based on the selected index
         buttons.forEachIndexed { index, button ->
@@ -465,34 +547,11 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             setData()
             setResult(RESULT_OK)
         } else if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                val intent = Intent()
-                intent.putExtra("tab", isTabSelected)
-                if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean =
-                        data.getBooleanExtra("fromRecipeDetails", false)
-
-                    if (fromRecipeDetails == true) {
-                        val recipeId: Int = data.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean =
-                            data.getBooleanExtra("isCustom", false)
-                        intent.putExtra("recipeId", recipeId)
-                        intent.putExtra("fromRecipeDetails", true)
-                        intent.putExtra("isCustom", isCustom)
-
-                        val isFromParentChildCheck: Boolean =
-                            data.getBooleanExtra("isFromParentChildCheck", false)
-                        if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
-                            intent.putExtra("parentChildMapJson", parentChildMapJson)
-                            intent.putExtra("isFromParentChildCheck", true)
-                        }
-                    }
-                }
-                setResult(RESULT_OK, intent)
-                finish()
-            }
+            val a = data?.getIntExtra("recipeId", 0)
+            val b = data?.getStringExtra("parentChildMapJson")
+            Log.d("TAG", "onActivityResult: parentChildMapJson: $a, $b")
+            setResult(RESULT_OK, data)
+            finish()
         }
     }
 
@@ -728,15 +787,17 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 val perishable =
                     AppDatabase.getDatabase(this)?.buParentIngredientDao()
                         ?.getPerishableById(stationItem.ingredient)
-                stationItem.perishable = perishable
-                if (stationItem.perishable!!) {
-                    val timeStamp = stationItem.updated
-                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
-                    val currentTimeMillis = Config.getCurrentMillisForUTC()
-                    if (millisUpdated < currentTimeMillis) {
-                        perishableIngredient = true
+                if (perishable != null) {
+                    stationItem.perishable = perishable
+                    if (stationItem.perishable!!) {
+                        val timeStamp = stationItem.updated
+                        val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                        val currentTimeMillis = Config.getCurrentMillisForUTC()
+                        if (millisUpdated < currentTimeMillis) {
+                            perishableIngredient = true
+                        }
+                        break
                     }
-                    break
                 }
             }
             if (perishableIngredient) {
@@ -746,29 +807,6 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             }
         }
         return false
-    }
-
-    private fun setLocalBroadCast() {
-        val intentFilter = IntentFilter("customRecipeBroadcastReceiver")
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(customRecipeBroadcastReceiver, intentFilter, RECEIVER_EXPORTED)
-        } else {
-            registerReceiver(customRecipeBroadcastReceiver, intentFilter)
-        }
-    }
-
-    private val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) {
-            if ("customRecipeBroadcastReceiver" == intent.action) {
-                val itnt = Intent()
-                itnt.putExtra("tab", 2)
-                itnt.putExtra("recipeId", recipeModel.id)
-                itnt.putExtra("fromRecipeDetails", true)
-                itnt.putExtra("isCustom", recipeModel.isCustom)
-                setResult(RESULT_OK, itnt)
-                finish()
-            }
-        }
     }
 
     override fun onCraftClick(recipeId: Int) {
@@ -782,6 +820,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         }
 
         if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+            this.recipeId = recipeId
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 if (checkPerishableIngredientsInStationsDialog()) {
                     //not-to-do
@@ -797,12 +836,89 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     mixerallIds = java.util.ArrayList()
                     parentChildMap.clear()
 
-                    recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-                    recipeModel.curatedIngredientsGarnishModels =
-                        (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                            ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                    val curatedRecipe =
+                        AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                    if (curatedRecipe != null) {
+                        recipeModel.id = curatedRecipe.id
+                        recipeModel.name = curatedRecipe.name
+                        recipeModel.image = curatedRecipe.image
+                        recipeModel.description = curatedRecipe.description
+                        recipeModel.fkIngredientGlass = curatedRecipe.fkIngredientGlass
+                        recipeModel.mixTechnique = curatedRecipe.mixTechnique
+                        recipeModel.likedByYou = curatedRecipe.likedByYou
+                        recipeModel.isCustom = 0
 
-                    recipeModel = Config.getRecipe(this, recipeModel)
+                        recipeModel.curatedIngredientsGarnishModels =
+                            (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                                ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                        recipeModel = Config.getRecipe(this, recipeModel)
+                    } else {
+                        val userCuratedRecipe =
+                            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+                        val customRecipeModel = RecipeModel()
+                        customRecipeModel.id = userCuratedRecipe.id
+                        customRecipeModel.name = userCuratedRecipe.name
+                        customRecipeModel.image = userCuratedRecipe.image
+                        customRecipeModel.description = userCuratedRecipe.description
+                        customRecipeModel.fkIngredientGlass = userCuratedRecipe.fkIngrediendGlass
+                        customRecipeModel.mixTechnique = userCuratedRecipe.mixTechnique
+                        customRecipeModel.likedByYou = userCuratedRecipe.likedByYou
+                        customRecipeModel.isCustom = 1
+
+                        val userCuratedBase =
+                            AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
+                                ?.getAll(userCuratedRecipe.id)!!
+                        for (userBase in userCuratedBase) {
+                            val curatedIngredientBaseModel = CuratedIngredientsBaseModel()
+                            curatedIngredientBaseModel.id = userBase.id
+                            curatedIngredientBaseModel.name = userBase.name
+                            curatedIngredientBaseModel.fkIngredientBase = userBase.fkIngredientBase
+                            curatedIngredientBaseModel.baseQuantValue =
+                                userBase.baseQuantValue!!.toDouble()
+                            curatedIngredientBaseModel.fkNewIngredientBase =
+                                userBase.fkNewIngredientBase
+                            customRecipeModel.curatedIngredientsBaseModels.add(
+                                curatedIngredientBaseModel
+                            )
+                        }
+
+                        val userCuratedMixer =
+                            AppDatabase.getDatabase(this)?.userCuratedMixerBaseDao()
+                                ?.getAll(userCuratedRecipe.id)!!
+                        for (userMixer in userCuratedMixer) {
+                            val curatedIngredientMixerModel = CuratedMixersBaseModel()
+                            curatedIngredientMixerModel.id = userMixer.id
+                            curatedIngredientMixerModel.name = userMixer.name
+                            curatedIngredientMixerModel.fkIngredientMixer =
+                                userMixer.fkIngredientMixer
+                            curatedIngredientMixerModel.mixerQuantValue = userMixer.mixerQuantValue
+                            curatedIngredientMixerModel.fkNewIngredientMixer =
+                                userMixer.fkNewIngredientMixer
+                            customRecipeModel.curatedMixersBaseModels.add(
+                                curatedIngredientMixerModel
+                            )
+                        }
+
+                        val userCuratedGarnish =
+                            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
+                                ?.getAllById(userCuratedRecipe.id)!!
+                        for (userGarnish in userCuratedGarnish) {
+                            val curatedIngredientGarnishModel = CuratedIngredientsGarnishModel()
+                            curatedIngredientGarnishModel.id = userGarnish.id
+                            curatedIngredientGarnishModel.fkIngredientGarnish =
+                                userGarnish.fkIngredientGarnish
+                            curatedIngredientGarnishModel.garnishQuantMetric =
+                                userGarnish.garnishQuantMetric?.toInt()!!
+                            curatedIngredientGarnishModel.garnishQuantValue =
+                                userGarnish.garnishQuantValue?.toDouble()!!
+                            curatedIngredientGarnishModel.fkNewIngredientGarnish =
+                                userGarnish.fkNewIngredientGarnish
+                            customRecipeModel.curatedIngredientsGarnishModels.add(
+                                curatedIngredientGarnishModel
+                            )
+                        }
+                        recipeModel = customRecipeModel
+                    }
 
                     if (stationModelList.isNotEmpty()) {
                         val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
@@ -944,20 +1060,20 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                             isIngredientsQtyAvailable = true
                         }
 
-                    if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                        for (mixer in recipeModel.curatedMixersBaseModels) {
-                            isMixerQtyAvailable = Constants.isQtyInMixerList(
-                                stationModelList as ArrayList<StationModel>,
-                                mixer,
-                                isMixerQtyAvailable
-                            )
-                            if (!isMixerQtyAvailable) {
-                                break
+                        if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                isMixerQtyAvailable = Constants.isQtyInMixerList(
+                                    stationModelList as ArrayList<StationModel>,
+                                    mixer,
+                                    isMixerQtyAvailable
+                                )
+                                if (!isMixerQtyAvailable) {
+                                    break
+                                }
                             }
+                        } else {
+                            isMixerQtyAvailable = true
                         }
-                    } else {
-                        isMixerQtyAvailable = true
-                    }
 
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -1280,6 +1396,26 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
     }*/
 
+    override fun onResume() {
+        super.onResume()
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            println("this i s;afldsf;lasd flas;dlf::::::: ${Config.getValidStarterKit(this, playListId)}")
+            if (Config.getValidStarterKit(this, playListId)) {
+                btnSetupStations.visibility = View.VISIBLE
+            } else {
+                btnSetupStations.visibility = View.GONE
+            }
+            llServings.visibility = View.GONE
+        } else {
+            btnSetupStations.visibility = View.GONE
+            val userPN = Config.getPrefString(Constants.phoneNumber)
+            val userCC = userPN!!.substring(0, userPN.length - 10)
+            if (userCC == "+1") {
+                llServings.visibility = View.VISIBLE
+            }
+        }
+    }
+
     private fun setLogic(
         callback: LogicCallback,
         allIds: MutableList<Int>,
@@ -1580,6 +1716,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         brand = mixer.brand
                         brandIcon = mixer.brandIcon
                         recipeName.add(recipe.name)
+                        fkIngredientBase = mixer.fkIngredientMixer
                     })
                 }
 
@@ -1594,6 +1731,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             airshipMixList(mixerItemList, liquorItemList)
         }
     }
+
     private fun airshipMixList(
         mixerItemList: List<String>, liquorItemList: List<String>
     ) {

@@ -205,7 +205,6 @@ class LoginFlowDialogs {
                 (context as BaseActivity).startActivity(intent)
             }
 
-
             backBtn?.setOnClickListener {
                 dialog.dismiss()
                 loginDialog(context)
@@ -969,118 +968,123 @@ class LoginFlowDialogs {
                     return@setOnClickListener
                 }
 
-                var preferenceQuestionModel: PreferenceQuestionsModel =
-                    preferenceQuestionList[currentQuestionPosition]
+              try {
+                  var preferenceQuestionModel: PreferenceQuestionsModel =
+                      preferenceQuestionList[currentQuestionPosition]
 
-                var addPreferenceQuestionsModel = AddPreferenceQuestionsModel()
+                  var addPreferenceQuestionsModel = AddPreferenceQuestionsModel()
 
-                addPreferenceQuestionsModel.fk_preferences_questions_id =
-                    preferenceQuestionModel.id
-                addPreferenceQuestionsModel.fk_user_id = Config.getPrefInt(Constants.userId)
-                addPreferenceQuestionsModel.title = preferenceQuestionModel.title
-                addPreferenceQuestionsModel.descriptions = preferenceQuestionModel.descriptions
-                addPreferenceQuestionsModel.fk_preferences_questions_answer_options_id =
-                    selectedAnswerOptionList!!.map { it.id }.joinToString(",")
-                for (option in selectedAnswerOptionList) {
-                    option.title?.let {
-                        answerOptionList.add(it)  // Add the title if it's not null
-                    }
-                }
-                println("selectedAnswerOptionList $answerOptionList")
-                if(answerOptionList.isNotEmpty()) {
-                    (context as HomeActivity).preferencesCustomEvent(answerOptionList)
-                }
-                (context as BaseActivity).addPreferenceQuestions(
-                    context, addPreferenceQuestionsModel,
-                    Constants.AddLastPreferenceQuestion
-                )
+                  addPreferenceQuestionsModel.fk_preferences_questions_id =
+                      preferenceQuestionModel.id
+                  addPreferenceQuestionsModel.fk_user_id = Config.getPrefInt(Constants.userId)
+                  addPreferenceQuestionsModel.title = preferenceQuestionModel.title
+                  addPreferenceQuestionsModel.descriptions = preferenceQuestionModel.descriptions
+                  addPreferenceQuestionsModel.fk_preferences_questions_answer_options_id =
+                      selectedAnswerOptionList!!.map { it.id }.joinToString(",")
+                  for (option in selectedAnswerOptionList) {
+                      option.title?.let {
+                          answerOptionList.add(it)  // Add the title if it's not null
+                      }
+                  }
+                  println("selectedAnswerOptionList $answerOptionList")
+                  if(answerOptionList.isNotEmpty()) {
+                      (context as HomeActivity).preferencesCustomEvent(answerOptionList)
+                  }
+                  (context as BaseActivity).addPreferenceQuestions(
+                      context, addPreferenceQuestionsModel,
+                      Constants.AddLastPreferenceQuestion
+                  )
 
-                if (preferenceQuestionList.size - 1 > currentQuestionPosition) {
-                    currentQuestionPosition++
-                    selectedCategories = 0
-                    selectedAnswerOptionList!!.clear()
+                  if (preferenceQuestionList.size - 1 > currentQuestionPosition) {
+                      currentQuestionPosition++
+                      selectedCategories = 0
+                      selectedAnswerOptionList!!.clear()
 
-                    //////////// Set Answer Data  //////////////////
-                    for (i in preferenceQuestionList[currentQuestionPosition].optionAnswerModelList.indices) {
-                        var isItemClick = false
-                        val textView = TextView(context)
-                        textView.text =
-                            preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i].title
-                        val layoutParams = FlexboxLayout.LayoutParams(
-                            FlexboxLayout.LayoutParams.WRAP_CONTENT,
-                            Commons().dpToPx2(38, context).toInt()
-                        )
-                        layoutParams.setMargins(
-                            0,
-                            Commons().dpToPx2(5, context).toInt(),
-                            Commons().dpToPx2(5, context).toInt(),
-                            0
-                        )
-                        textView.layoutParams = layoutParams
-                        textView.gravity = Gravity.CENTER
-                        textView.background =
-                            AppCompatResources.getDrawable(
-                                context,
-                                R.drawable.capsule_shape_round_corner
-                            )
-                        textView.setPadding(
-                            Commons().dpToPx2(17, context).toInt(),
-                            Commons().dpToPx2(5, context).toInt(),
-                            Commons().dpToPx2(17, context).toInt(),
-                            Commons().dpToPx2(5, context).toInt()
-                        )
-                        textView.textSize = Commons()
-                            .dpToPx2(4, context)
-                        var typeface: Typeface? = null
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                            typeface = context.resources.getFont(R.font.inter_medium)
-                        }
-                        if (typeface != null) {
-                            textView.typeface = typeface
-                        }
-                        textView.setTextColor(context.resources.getColor(R.color.white))
+                      //////////// Set Answer Data  //////////////////
+                      for (i in preferenceQuestionList[currentQuestionPosition].optionAnswerModelList.indices) {
+                          var isItemClick = false
+                          val textView = TextView(context)
+                          textView.text =
+                              preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i].title
+                          val layoutParams = FlexboxLayout.LayoutParams(
+                              FlexboxLayout.LayoutParams.WRAP_CONTENT,
+                              Commons().dpToPx2(38, context).toInt()
+                          )
+                          layoutParams.setMargins(
+                              0,
+                              Commons().dpToPx2(5, context).toInt(),
+                              Commons().dpToPx2(5, context).toInt(),
+                              0
+                          )
+                          textView.layoutParams = layoutParams
+                          textView.gravity = Gravity.CENTER
+                          textView.background =
+                              AppCompatResources.getDrawable(
+                                  context,
+                                  R.drawable.capsule_shape_round_corner
+                              )
+                          textView.setPadding(
+                              Commons().dpToPx2(17, context).toInt(),
+                              Commons().dpToPx2(5, context).toInt(),
+                              Commons().dpToPx2(17, context).toInt(),
+                              Commons().dpToPx2(5, context).toInt()
+                          )
+                          textView.textSize = Commons()
+                              .dpToPx2(4, context)
+                          var typeface: Typeface? = null
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                              typeface = context.resources.getFont(R.font.inter_medium)
+                          }
+                          if (typeface != null) {
+                              textView.typeface = typeface
+                          }
+                          textView.setTextColor(context.resources.getColor(R.color.white))
 
-                        textView.setOnClickListener {
-                            isItemClick = !isItemClick
-                            if (isItemClick) {
-                                selectedCategories++
-                                textView.setTextColor(context.resources.getColor(R.color.black))
-                                textView.background =
-                                    AppCompatResources.getDrawable(
-                                        context,
-                                        R.drawable.capsule_shape_fill_round_corner
-                                    )
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                    typeface = context.resources.getFont(R.font.inter_semibold)
-                                }
-                                if (typeface != null) {
-                                    textView.typeface = typeface
-                                }
-                                selectedAnswerOptionList!!.add(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
-                            } else {
-                                selectedCategories--
-                                textView.setTextColor(context.resources.getColor(R.color.white))
-                                textView.background =
-                                    AppCompatResources.getDrawable(
-                                        context,
-                                        R.drawable.capsule_shape_round_corner
-                                    )
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                    typeface = context.resources.getFont(R.font.inter_medium)
-                                }
-                                if (typeface != null) {
-                                    textView.typeface = typeface
-                                }
-                                selectedAnswerOptionList!!.remove(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
-                            }
-                        }
-                        flexboxLayout.addView(textView)
-                    }
-                    ////////////////////////////////////////////////////////////////////////////////////////////
-                } else {
-                    Config.setPrefBoolean(Constants.preferenceTwo, true)
-                    preferenceTwoDialog!!.dismiss()
-                }
+                          textView.setOnClickListener {
+                              isItemClick = !isItemClick
+                              if (isItemClick) {
+                                  selectedCategories++
+                                  textView.setTextColor(context.resources.getColor(R.color.black))
+                                  textView.background =
+                                      AppCompatResources.getDrawable(
+                                          context,
+                                          R.drawable.capsule_shape_fill_round_corner
+                                      )
+                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                      typeface = context.resources.getFont(R.font.inter_semibold)
+                                  }
+                                  if (typeface != null) {
+                                      textView.typeface = typeface
+                                  }
+                                  selectedAnswerOptionList!!.add(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
+                              } else {
+                                  selectedCategories--
+                                  textView.setTextColor(context.resources.getColor(R.color.white))
+                                  textView.background =
+                                      AppCompatResources.getDrawable(
+                                          context,
+                                          R.drawable.capsule_shape_round_corner
+                                      )
+                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                      typeface = context.resources.getFont(R.font.inter_medium)
+                                  }
+                                  if (typeface != null) {
+                                      textView.typeface = typeface
+                                  }
+                                  selectedAnswerOptionList!!.remove(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
+                              }
+                          }
+                          flexboxLayout.addView(textView)
+                      }
+                      ////////////////////////////////////////////////////////////////////////////////////////////
+                  } else {
+                      Config.setPrefBoolean(Constants.preferenceTwo, true)
+                      preferenceTwoDialog!!.dismiss()
+                  }
+              }catch (e: Exception) {
+                  e.printStackTrace()
+                  println("Selectcategories==> ${e.message}")
+              }
             }
 
 
@@ -1167,6 +1171,7 @@ class LoginFlowDialogs {
 
             }
             if (!drinking_age.isNullOrEmpty() && drinking_age.isDigitsOnly()) {
+                Log.d("TAG", "isMoreThan25YearsApart: I am here for canada_1")
                 return if (yearDifference > drinking_age.toInt()) {
                     true
                 } else if (yearDifference == drinking_age.toInt()) {
@@ -1176,6 +1181,7 @@ class LoginFlowDialogs {
                     false
                 }
             } else {
+                Log.d("TAG", "isMoreThan25YearsApart: I am here for canada_2")
                 return if (yearDifference > 25) {
                     true
                 } else if (yearDifference == 25) {

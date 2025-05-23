@@ -8,7 +8,6 @@ import android.content.IntentFilter
 import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -973,7 +972,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         this.recipeId = recipeId
         this.isCustom = isCustom
         if (isCustom) {
-            var recipeModel = RecipeModel()
+            val recipeModel = RecipeModel()
 
             val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
@@ -1069,7 +1068,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
         this.isCustom = isCustom!!
 
         if (isCustom) {
-            var recipeModel = RecipeModel()
+            val recipeModel = RecipeModel()
 
             val mixers: ArrayList<CuratedMixersBaseModel> = ArrayList()
 
@@ -1180,7 +1179,7 @@ class CreateFragment : Fragment(), SelectedLiquorAndMixerAdapter.UpdateQuantity,
     }
 
     override fun setQuantity(position: Int, qty: Double) {
-        var isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+        val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         bothSelectedStationItemList[position].qty = qty
         liquorStationItemList.filter {
             it.id == bothSelectedStationItemList[position].id && it.title.equals(

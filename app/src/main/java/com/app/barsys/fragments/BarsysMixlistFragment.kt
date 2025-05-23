@@ -15,7 +15,9 @@ import com.app.barsys.R
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
+import com.app.barsys.utils.Config
 
 
 class BarsysMixlistFragment(val isFromStarterKit: Boolean) : Fragment() {
@@ -37,9 +39,11 @@ class BarsysMixlistFragment(val isFromStarterKit: Boolean) : Fragment() {
 
     private fun setData() {
         if (isFromStarterKit) {
-            val playListCategoryModels: List<PlayListsTable> =
-                AppDatabase.getDatabase(requireActivity())?.playlistDao()?.allStarterKit!!
-            showData(playListCategoryModels)
+            val playListCategoryModels: List<PlayListsTable>? =
+                AppDatabase.getDatabase(requireActivity())?.playlistDao()?.allStarterKit
+            if (!playListCategoryModels.isNullOrEmpty()) {
+                showData(playListCategoryModels)
+            }
         } else {
             val playListCategoryModels: List<PlayListsTable> =
                 AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all!!

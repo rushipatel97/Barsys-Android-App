@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -321,6 +322,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
             }, 50)
         }
     }
+
     override fun error(error: String?, tag: String?) {
         if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
@@ -331,71 +333,15 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
                 verifyphonenumberv1(this, LoginFlowDialogs.phoneString, "verifyPhone")
             }
         }
-
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == 222 && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                val intent = Intent()
-                intent.putExtra("tab", isTabSelected)
-                if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
-
-                    if (fromRecipeDetails == true) {
-                        val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
-                        if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
-                            intent.putExtra("parentChildMapJson", parentChildMapJson)
-                            intent.putExtra("isFromParentChildCheck", true)
-                        }
-
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
-                        intent.putExtra("recipeId", recipeId)
-                        intent.putExtra("fromRecipeDetails", true)
-                        intent.putExtra("isCustom", isCustom)
-                    }
-                }
-                setResult(RESULT_OK, intent)
-                finish()
-                return
-            }
             (fragmentAdapter.getItem(1) as MyMixListFragment).updateAdapter()
         } else if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                val intent = Intent()
-                intent.putExtra("tab", isTabSelected)
-                if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
-
-                    if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
-                        intent.putExtra("recipeId", recipeId)
-                        intent.putExtra("fromRecipeDetails", true)
-                        intent.putExtra("isCustom", isCustom)
-
-                        val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
-                        if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
-                            intent.putExtra("parentChildMapJson", parentChildMapJson)
-                            intent.putExtra("isFromParentChildCheck", true)
-                        }
-                    }
-                }
-                setResult(RESULT_OK, intent)
-                finish()
-            }
+            setResult(RESULT_OK, data)
+            finish()
         }
     }
 }

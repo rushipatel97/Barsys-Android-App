@@ -68,6 +68,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.checkPerishableIngredientsInStationsDialog
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
@@ -82,7 +83,6 @@ import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
-import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.bumptech.glide.Glide
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -105,6 +105,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var titleTv: TextView
     private lateinit var recipeViewPager: ViewPager
     private lateinit var party_mode_bottomOptionLayout: RelativeLayout
+    private lateinit var bottomOptionLayout: RelativeLayout
     private lateinit var recipeModel: RecipeModel
     private var isCustom = false
     var recipeId = 0
@@ -129,6 +130,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private var isFromMixologist: Boolean = false
     private var fromPartyModeMixlists: Boolean = false
 
+    companion object {
+        var isFromRecipeActivity = false
+    }
+
     interface LogicCallback {
         fun onLogicCompleted()
     }
@@ -147,34 +152,35 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         isCustom = intent.getBooleanExtra("isCustom", false)
         isFromMixologist = intent.getBooleanExtra(Constants.isFromMixologist, false)
 
-
         if (isCustom) {
-            setCustomRecipeData()
-            init()
+            if (isFromMixologist) {
+                recipeModel = Config.getMixologistRecipe(this, recipeId)
+            } else {
+                setCustomRecipeData()
+            }
             setLocalBroadCast()
-
+            init()
             if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {
                 statsEventApiCall(0, recipeModel.id, 2)
             }
-
             return
         } else {
-            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-            recipeModel.curatedIngredientsGarnishModels =
-                (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                    ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
-
-            if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {
-                statsEventApiCall(recipeModel.id, 0, 2)
+            if (!isFromMixologist) {
+                recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
+                recipeModel.curatedIngredientsGarnishModels =
+                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                        ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+                if (getPrefString(Constants.authToken)?.isNotEmpty() == true) {
+                    statsEventApiCall(recipeModel.id, 0, 2)
+                }
             }
-
         }
 
         recipeModel = Config.getRecipe(this, recipeModel)
 
+        setLocalBroadCast()
         init()
         storeIngredients()
-        setLocalBroadCast()
     }
 
     private fun setLocalBroadCast() {
@@ -184,7 +190,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         } else {
             registerReceiver(customRecipeBroadcastReceiver, intentFilter)
         }
-
     }
 
     val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
@@ -192,12 +197,16 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             // Handle the broadcast received from the service
             if ("customRecipeBroadcastReceiver" == intent.action) {
-                val intent = Intent()
-                intent.putExtra("tab", 2)
-                intent.putExtra("recipeId", recipeModel.id)
-                intent.putExtra("fromRecipeDetails", true)
-                intent.putExtra("isCustom", isCustom)
-                setResult(RESULT_OK, intent)
+                val resultIntent = Intent()
+                resultIntent.putExtra("tab", 2)
+                resultIntent.putExtra("recipeId", recipeModel.id)
+                resultIntent.putExtra("fromRecipeDetails", true)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    resultIntent.putExtra("isFromParentChildCheck", true)
+                    resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                }
+                resultIntent.putExtra("isCustom", isCustom)
+                setResult(RESULT_OK, resultIntent)
                 finish()
             }
         }
@@ -346,6 +355,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         recipeViewPager = findViewById(R.id.recipeViewPager)
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
+        bottomOptionLayout = findViewById(R.id.bottomOptionLayout)
 
         if (fromPartyModeMixlists) {
             party_mode_bottomOptionLayout = findViewById(R.id.party_mode_bottomOptionLayout)
@@ -366,12 +376,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             val userCC = userPN!!.substring(0, userPN.length - 10)
             if (userCC != "+1") {
                 btnBuyWithInstacart.visibility = View.GONE
-            } else {
-                val userPN = getPrefString(phoneNumber)
-                val userCC = userPN!!.substring(0, userPN.length - 10)
-                if (userCC != "+1") {
-                    btnBuyWithInstacart.visibility = View.GONE
-                }
             }
         }
 
@@ -505,9 +509,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }
 
             if (mBindedService != null && mBindedService!!.btConnect) {
+                isFromRecipeActivity = true
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
 
-                    if (checkPerishableIngredientsInStationsDialog()) {
+                    if (checkPerishableIngredientsInStationsDialog(this@RecipeActivity)) {
                         return@setOnClickListener
                     }
 
@@ -617,6 +622,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                             )
                                             intent.putExtra("recipeId", recipeModel.id)
                                             intent.putExtra("isFromParentChildCheck", true)
+                                            intent.putExtra("from_mixologist", isFromMixologist)
                                             intent.putExtra(
                                                 "parentChildMapJson",
                                                 parentChildMapJson
@@ -675,6 +681,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                             if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                 val intent = Intent(this, PouringActivity::class.java)
                                 intent.putExtra("recipeId", recipeModel.id)
+                                intent.putExtra("from_mixologist", isFromMixologist)
                                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                             } else {
                                 if (!isItemAvailable) {
@@ -692,6 +699,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 } else {
                     val intent = Intent(this, PouringActivity::class.java)
                     intent.putExtra("recipeId", recipeModel.id)
+                    intent.putExtra("from_mixologist", isFromMixologist)
                     startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 }
             } else {
@@ -773,34 +781,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             clickOnBluetooth()
 
         }
-    }
-
-    private fun checkPerishableIngredientsInStationsDialog(): Boolean {
-        val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
-        if (stationsList!!.isNotEmpty()) {
-            var perishableIngredient = false
-            for (stationItem in stationsList) {
-                val perishable =
-                    AppDatabase.getDatabase(this)?.buParentIngredientDao()
-                        ?.getPerishableById(stationItem.ingredient)
-                stationItem.perishable = perishable
-                if (stationItem.perishable!!) {
-                    val timeStamp = stationItem.updated
-                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
-                    val currentTimeMillis = Config.getCurrentMillisForUTC()
-                    if (millisUpdated < currentTimeMillis) {
-                        perishableIngredient = true
-                    }
-                    break
-                }
-            }
-            if (perishableIngredient) {
-                PerishableIngredientsAvailableDialog(this, stationsList)
-                perishableIngredient = false
-                return true
-            }
-        }
-        return false
     }
 
     private fun openMyMixListDialog() {
@@ -916,11 +896,13 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             )
         }
     }
-    private fun airshipRecipeSearch(recipeName:String) {
+
+    private fun airshipRecipeSearch(recipeName: String) {
         thread(start = true) {
             //custom event track
-            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
-            builder.addProperty("recipeName",recipeName)
+            val builder =
+                CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName", recipeName)
             val customEvent = builder.build()
             customEvent.track()
         }
@@ -1041,11 +1023,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.disconnectble(this)
                 setBluetoothIcon()
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360 ||
+                /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360 ||
                     BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER
                 ) {
                     BarsysApplication.whichDeviceSelect = -1
-                }
+                }*/
             }
         }
 
@@ -1308,12 +1290,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             }*/
 
             activity = this
-
             ProgressReceiver.bindListener(this)
             ConnectionReceiver.bindListener(this)
-
             BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
-
             setOnResume()
             bluetoothClick()
             BarsysApplication.isSearchDialogCancel = false
@@ -1367,6 +1346,18 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             Config.bluetoothOff(this, HomeActivity::class.java)
         } else if (fromPartyModeMixlists) {
             ConnectionReceiver.bindListener(this)
+        }
+
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            btnBuyWithInstacart.visibility = View.GONE
+            craftTv.visibility = View.GONE
+        } else {
+            craftTv.visibility = View.VISIBLE
+            val userPN = getPrefString(phoneNumber)
+            val userCC = userPN!!.substring(0, userPN.length - 10)
+            if (userCC == "+1") {
+                btnBuyWithInstacart.visibility = View.VISIBLE
+            }
         }
     }
 
@@ -1497,7 +1488,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             if (parentChain.isNotEmpty()) {
                 for (id in allIds) {
-                    var ingredient =
+                    val ingredient =
                         AppDatabase.getDatabase(this)?.ingredientsDao()?.getIngredientById(id)
                     //outer@ while (true) {
                     if (ingredient != null) {
@@ -1832,6 +1823,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     override fun onConnectionChanged(state: Boolean) {
         if (!state) {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                craftTv.visibility = View.GONE
                 Toast.makeText(
                     activity,
                     Html.fromHtml(
@@ -1849,9 +1841,29 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 ).show()
             }
             mBindedService = null
+            BarsysApplication.bleManager = null
             BarsysApplication.whichDeviceSelect = -1
+            val userPN = getPrefString(phoneNumber)
+            val userCC = userPN!!.substring(0, userPN.length - 10)
+            if (userCC == "+1") {
+                bottomOptionLayout.visibility = View.VISIBLE
+                btnBuyWithInstacart.visibility = View.VISIBLE
+            }
             if (fromPartyModeMixlists) {
                 Config.bluetoothOff(this, HomeActivity::class.java)
+            }
+            party_mode_bottomOptionLayout.visibility = View.VISIBLE
+        } else {
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                btnBuyWithInstacart.visibility = View.GONE
+                bottomOptionLayout.visibility = View.GONE
+            } else {
+                bottomOptionLayout.visibility = View.VISIBLE
+                val userPN = getPrefString(phoneNumber)
+                val userCC = userPN!!.substring(0, userPN.length - 10)
+                if (userCC == "+1") {
+                    btnBuyWithInstacart.visibility = View.VISIBLE
+                }
             }
         }
         setBluetoothIcon()
@@ -1886,9 +1898,8 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             val abc = data?.getBooleanExtra("ABC", false)
             if (abc != null) {
                 if (abc) {
-                    Log.d("TAG", "init: inside start TVVVVVVVV ---- 2")
                     val intent = Intent()
-                    intent.putExtra("ABC",true)
+                    intent.putExtra("ABC", true)
                     setResult(Constants.RESULT_CLOSE_ALL, intent)
                     finish()
                 }
@@ -1899,6 +1910,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     override fun onDestroy() {
         super.onDestroy()
         // Unregister the BroadcastReceiver
+        isFromRecipeActivity = false
         unregisterReceiver(customRecipeBroadcastReceiver)
         if (countDownTimer != null) {
             countDownTimer!!.cancel()
@@ -2085,6 +2097,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
     }
+
     private fun storeIngredients() {
         val ingredientNamesList = mutableListOf<String>()
         if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
@@ -2109,21 +2122,22 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             airshipRecipe(mixerItemList, liquorItemList)
         }
     }
+
     private fun airshipRecipe(
-          mixerItemList: List<String>, liquorItemList: List<String>
-      ) {
-          thread(start = true) {
-              //custom event track
-              val builder =
-                  CustomEvent.newBuilder("recipe_or_mixlist_viewed_by_user")
-              builder.addProperty("type", "recipe")
-              builder.addProperty("name", titleTv.text.toString())
-              builder.addProperty("mixers", JsonValue.wrapOpt(mixerItemList))
-              builder.addProperty("viewed_on", System.currentTimeMillis())
-              builder.addProperty("id", recipeId)
-              builder.addProperty("base_spirits", JsonValue.wrapOpt(liquorItemList))
-              val customEvent = builder.build()
-              customEvent.track()
-          }
-      }
+        mixerItemList: List<String>, liquorItemList: List<String>
+    ) {
+        thread(start = true) {
+            //custom event track
+            val builder =
+                CustomEvent.newBuilder("recipe_or_mixlist_viewed_by_user")
+            builder.addProperty("type", "recipe")
+            builder.addProperty("name", titleTv.text.toString())
+            builder.addProperty("mixers", JsonValue.wrapOpt(mixerItemList))
+            builder.addProperty("viewed_on", System.currentTimeMillis())
+            builder.addProperty("id", recipeId)
+            builder.addProperty("base_spirits", JsonValue.wrapOpt(liquorItemList))
+            val customEvent = builder.build()
+            customEvent.track()
+        }
+    }
 }

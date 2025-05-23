@@ -48,7 +48,6 @@ import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.google.gson.Gson
 import com.urbanairship.UAirship
 import com.urbanairship.analytics.CustomEvent
-import java.util.Date
 import kotlin.concurrent.thread
 
 class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
@@ -115,10 +114,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
         }
 
         searchEditText.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
-
-            }
-
+            override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
             override fun onTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {
                 if (p0.toString().length > 0) {
                     searchIcon.setImageResource(R.drawable.close_img)
@@ -127,7 +123,6 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 }
                 filterRecipes.clear()
                 recipes.clear()
-
                 if (p0.toString().trim().isNotEmpty()) {
                     (requireActivity() as BaseActivity).addSearchEvent(p0.toString().trim())
                 }
@@ -135,10 +130,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 Log.e("TAG", "onTextChanged: " + which)
                 searchFilter(which, p0.toString(), 0)
             }
-
-            override fun afterTextChanged(p0: Editable?) {
-            }
-
+            override fun afterTextChanged(p0: Editable?) {}
         })
 
         textView1.setOnClickListener {
@@ -160,24 +152,18 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
         recyclerView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
                 super.onScrolled(recyclerView, dx, dy)
-
-                val layoutManager = recyclerView.layoutManager as LinearLayoutManager
-                val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
-                val totalItemCount = layoutManager.itemCount
-
                 noDataFoundTv.visibility = View.GONE
-
-                // Check if the last visible item is the last item in the list
-                if (lastVisibleItemPosition == totalItemCount - 1) {
-
-                    totalItems = totalItemCount
-                    loading = false
-
-                    offset += 50
-
-                    searchFilter(which, searchEditText.text.toString().trim(), offset)
-
+                if (BarsysApplication.whichDeviceSelect != Constants.IS_BARSYS_360) {
+                    val layoutManager = recyclerView.layoutManager as LinearLayoutManager
+                    val lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition()
+                    val totalItemCount = layoutManager.itemCount
+                    if (lastVisibleItemPosition == totalItemCount - 1) {
+                        totalItems = totalItemCount
+                        loading = false
+                        offset += 50
+                    }
                 }
+                searchFilter(which, searchEditText.text.toString().trim(), offset)
             }
         })
 
@@ -187,8 +173,9 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
         totalItems = 0
         offset = 0
         loading = false
+        /*playListCategoryModels.clear()
+        filterPlayListCategoryModels.clear()*/
     }
-
 
     private fun setViews(whichActionType: Int) {
         view1.visibility = View.INVISIBLE
@@ -235,6 +222,8 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
             }
 
             2 -> {
+                filterPlayListCategoryModels.clear()
+                playListCategoryModels.clear()
                 searchEditText.setText("")
                 view2.visibility = View.VISIBLE
                 /*textView2.setTextColor(resources.getColor(R.color.like_color))*/
@@ -243,11 +232,20 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 textView1.setBackgroundColor(Color.TRANSPARENT)
                 textView1.setTextColor(Color.WHITE)
 
-                playListCategoryModels =
-                    (AppDatabase.getDatabase(requireActivity())
-                        ?.playlistDao()?.all as ArrayList<PlayListsTable>?)!!
-
-                filterPlayListCategoryModels.addAll(playListCategoryModels)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    val starterKits = AppDatabase.getDatabase(requireContext())?.playlistDao()?.allStarterKit
+                    if (!starterKits.isNullOrEmpty()) {
+                        /*val filteredMixlistsFor360 = Config.get360FilteredMixlist(requireContext(), starterKits)*/
+                        playListCategoryModels.addAll(starterKits)
+                        filterPlayListCategoryModels.addAll(playListCategoryModels)
+                    }
+                } else {
+                    val mixlists = AppDatabase.getDatabase(requireActivity())?.playlistDao()?.all
+                    if (!mixlists.isNullOrEmpty()) {
+                        playListCategoryModels.addAll(mixlists)
+                        filterPlayListCategoryModels.addAll(playListCategoryModels)
+                    }
+                }
 
                 mixlistAdapter = AllMixListAdapter(filterPlayListCategoryModels, requireContext())
                 recyclerView.layoutManager =
@@ -301,6 +299,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
 
     override fun onResume() {
         super.onResume()
+        setViews(1)
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainBGLayout.setBackgroundDrawable(requireContext().resources.getDrawable(R.drawable.barsys_360_main_bg))
         } else {
@@ -310,11 +309,11 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
 
     fun searchFilter(which: Int, searchTerm: String, offset: Int) {
         if (which == 1) {
-            if (searchTerm.isEmpty()) {
-                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+            recipes = if (searchTerm.isEmpty()) {
+                AppDatabase.getDatabase(requireActivity())?.recipeDao()
                     ?.getAllSearchWithIngredient("", offset) as ArrayList<RecipeModel>
             } else {
-                recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                AppDatabase.getDatabase(requireActivity())?.recipeDao()
                     ?.getAllSearchWithIngredient("%$searchTerm%", offset) as ArrayList<RecipeModel>
             }
             if (searchTerm.trim().length >= 3) {
@@ -369,11 +368,11 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 filterRecipes.clear()
                 resetData()
                 val searchTerm = searchEditText.text.toString().trim()
-                if (searchTerm.isEmpty()) {
-                    recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                recipes = if (searchTerm.isEmpty()) {
+                    AppDatabase.getDatabase(requireActivity())?.recipeDao()
                         ?.getAllSearchWithIngredient("", 0) as ArrayList<RecipeModel>
                 } else {
-                    recipes = AppDatabase.getDatabase(requireActivity())?.recipeDao()
+                    AppDatabase.getDatabase(requireActivity())?.recipeDao()
                         ?.getAllSearchWithIngredient("%$searchTerm%", 0) as ArrayList<RecipeModel>
                 }
                 filterRecipes.addAll(recipes)
@@ -387,23 +386,25 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 recyclerView.onFlingListener = null
             }
         }
-
     }
-    private fun airshipMixListSearch(mixlistName:String) {
+
+    private fun airshipMixListSearch(mixlistName: String) {
         thread(start = true) {
             //custom event track
-            val builder = CustomEvent.newBuilder("searched_mixlist_by_user") //"device_connection_seen"
-            builder.addProperty("recipeName",mixlistName)
+            val builder =
+                CustomEvent.newBuilder("searched_mixlist_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName", mixlistName)
             val customEvent = builder.build()
             customEvent.track()
         }
     }
 
-    private fun airshipRecipeSearch(recipeName:String) {
+    private fun airshipRecipeSearch(recipeName: String) {
         thread(start = true) {
             //custom event track
-            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
-            builder.addProperty("recipeName",recipeName)
+            val builder =
+                CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName", recipeName)
             val customEvent = builder.build()
             customEvent.track()
         }
@@ -442,6 +443,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
+
     /*private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null

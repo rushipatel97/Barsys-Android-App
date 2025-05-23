@@ -93,6 +93,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var statEventIngredients: ArrayList<StatEventIngredients> = ArrayList()
     private var deviceName = ""
     private lateinit var repository: FrequentlyUsedIngredientsRepository
+    private var isFromMixologist: Boolean = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_pouring)
@@ -103,6 +105,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
         isFromMakeAgain = intent.getBooleanExtra("isFromMakeAgain", false)
         isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
+
         //activity = this
         if (isFromMakeAgain) {
             setOnResume()
@@ -125,7 +128,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
 
 
     private fun init() {
-        deviceName =  if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+        deviceName = if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             "360"
         } else {
             "coaster"
@@ -157,25 +160,30 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         context = this
 
         val recipeId = intent.getIntExtra("recipeId", 0)
+        isFromMixologist = intent.getBooleanExtra("from_mixologist", false)
         if (recipeId != 0) {
-            recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
-            if (recipeModel != null) {
-                recipeModel!!.curatedIngredientsGarnishModels =
-                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                        ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
-
-                if (recipeModel!!.id != 0) {
-                    recipeModel!!.curatedIngredientsBaseModels =
-                        AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()
-                            ?.getAll(recipeModel!!.id) as ArrayList<CuratedIngredientsBaseModel>
-                    recipeModel!!.curatedMixersBaseModels =
-                        AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()
-                            ?.getAll(recipeModel!!.id) as ArrayList<CuratedMixersBaseModel>
-                }
-                statsEventApiCall(recipeId, 0, 3)
+            if (isFromMixologist) {
+                recipeModel = Config.getMixologistRecipe(this, recipeId)
             } else {
-                recipeModel = Constants.setCustomRecipeData(this, recipeId)
-                statsEventApiCall(0, recipeId, 3)
+                recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)
+                if (recipeModel != null) {
+                    recipeModel!!.curatedIngredientsGarnishModels =
+                        (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
+                            ?.getAllRequired(recipeModel!!.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
+
+                    if (recipeModel!!.id != 0) {
+                        recipeModel!!.curatedIngredientsBaseModels =
+                            AppDatabase.getDatabase(this)?.curatedIngredientsBaseDao()
+                                ?.getAll(recipeModel!!.id) as ArrayList<CuratedIngredientsBaseModel>
+                        recipeModel!!.curatedMixersBaseModels =
+                            AppDatabase.getDatabase(this)?.curatedIngredientsMixerDao()
+                                ?.getAll(recipeModel!!.id) as ArrayList<CuratedMixersBaseModel>
+                    }
+                    statsEventApiCall(recipeId, 0, 3)
+                } else {
+                    recipeModel = Constants.setCustomRecipeData(this, recipeId)
+                    statsEventApiCall(0, recipeId, 3)
+                }
             }
         } else {
             mixerItemList =
@@ -185,7 +193,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             val liquors = liquorItemList.mapNotNull { it.title }
             airshipCustomMakeEvent()
             val repository = FrequentlyUsedIngredientsRepository(this) // or get from DI / singleton
-            addIngredient(repository,liquors)
+            addIngredient(repository, liquors)
 
             recipeModel = createCustomRecipeModel(mixerItemList, liquorItemList)
             statsCustomMakeEventApiCall(liquorItemList, mixerItemList)
@@ -448,6 +456,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     val intent = Intent(this, PouringCompleteActivity::class.java)
                     intent.putExtra("recipeId", recipeModel!!.id)
                     intent.putExtra("statEventIngredients", statEventIngredients)
+                    intent.putExtra("from_mixologist", isFromMixologist)
                     if (recipeModel!!.id == 0) {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
@@ -462,6 +471,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
                     intent.putExtra("recipeId", recipeModel!!.id)
                     intent.putExtra("statEventIngredients", statEventIngredients)
+                    intent.putExtra("from_mixologist", isFromMixologist)
                     if (recipeModel!!.id == 0) {
                         intent.putExtra("liquorItemList", liquorItemList)
                         intent.putExtra("mixerItemList", mixerItemList)
@@ -823,33 +833,35 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 Log.e("checkMsgForCoaster", "quantity: " + quantity)
 
                 val stationModel =
-                    AppDatabase.getDatabase(this)?.stationDao()!!.getAll(stationName.toString())
-                if (stationModel.quentity >= quantity) {
-                    stationModel.quentity = stationModel.quentity - quantity
-                    if (stationModel.quentity <= 0) {
+                    AppDatabase.getDatabase(this)?.stationDao()?.getAll(stationName.toString())
+                if (stationModel != null) {
+                    if (stationModel.quentity >= quantity) {
+                        stationModel.quentity = stationModel.quentity - quantity
+                        if (stationModel.quentity <= 0) {
+                            stationModel.quentity = 0.0
+                        }
+                    } else {
                         stationModel.quentity = 0.0
                     }
-                } else {
-                    stationModel.quentity = 0.0
-                }
 
-                AppDatabase.getDatabase(this)?.stationDao()!!.update(
-                    stationName.toString(), stationModel.quentity
-                )
-                /*val stationModel1 =
-                    AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
-                if (stationModel1 != null) {
-                    updateStations(
+                    AppDatabase.getDatabase(this)?.stationDao()!!.update(
+                        stationName.toString(), stationModel.quentity
+                    )
+                    /*val stationModel1 =
+                   AppDatabase.getDatabase(this)!!.stationDao().getAll(stationName.toString())
+               if (stationModel1 != null) {
+                   updateStations(
+                       this,
+                       stationModel1,
+                       Constants.PutStations
+                   )
+               }*/
+                    (activity as BaseActivity).updateStations(
                         this,
-                        stationModel1,
+                        stationModel,
                         Constants.PutStations
                     )
-                }*/
-                (activity as BaseActivity).updateStations(
-                    this,
-                    stationModel,
-                    Constants.PutStations
-                )
+                }
             }
 
         } catch (e: IllegalArgumentException) {
@@ -874,45 +886,45 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     }
 
     fun airshipCustomMakeEvent() {
-       kotlin.runCatching {
-           thread(start = true) {
-               // Get user data (Replace with actual method to fetch user data)
-               val userID = Config.getPrefInt(Constants.userId).toString()
-               val userName = Config.getPrefString(Constants.userName)
-               mixerItemList =
-                   (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
-               liquorItemList =
-                   (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
-               // Filter the drinks list based on type
-               val mixers = mixerItemList.map { it.title }
-               val liquors = liquorItemList.map { it.title }
+        kotlin.runCatching {
+            thread(start = true) {
+                // Get user data (Replace with actual method to fetch user data)
+                val userID = Config.getPrefInt(Constants.userId).toString()
+                val userName = Config.getPrefString(Constants.userName)
+                mixerItemList =
+                    (intent.getSerializableExtra("mixerItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+                liquorItemList =
+                    (intent.getSerializableExtra("liquorItemList") as? ArrayList<LiquorAndMixerItemModel>)!!
+                // Filter the drinks list based on type
+                val mixers = mixerItemList.map { it.title }
+                val liquors = liquorItemList.map { it.title }
 
-               // Create the event object
-               val  properties = mapOf(
-                   "user_id" to (userID ?: "0"),
-                   "user_name" to (userName ?: ""),
-                   // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
-                   "recipe_name" to (recipeModel?.name ?: ""),
-                   "base_spirits" to liquors,
-                   "mixers" to mixers,
-                   "complete_on_date" to Date()
-               )
-               println("properties==> $properties")
-               //custom event track
-               val builder = CustomEvent.newBuilder("drink_crafted") //"device_connection_seen"
-               val customEvent = builder.build()
-               customEvent.properties[mapOf(
-                   "user_id" to (userID ?: "0"),
-                   "user_name" to (userName ?: ""),
-                   // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
-                   "recipe_name" to (recipeModel?.name ?: ""),
-                   "base_spirits" to liquors,
-                   "mixers" to mixers,
-                   "complete_on_date" to Date()
-               ).toString()]
-               customEvent.track()
-           }
-       }
+                // Create the event object
+                val properties = mapOf(
+                    "user_id" to userID,
+                    "user_name" to (userName ?: ""),
+                    // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
+                    "recipe_name" to (recipeModel?.name ?: ""),
+                    "base_spirits" to liquors,
+                    "mixers" to mixers,
+                    "complete_on_date" to Date()
+                )
+                println("properties==> $properties")
+                //custom event track
+                val builder = CustomEvent.newBuilder("drink_crafted") //"device_connection_seen"
+                val customEvent = builder.build()
+                customEvent.properties[mapOf(
+                    "user_id" to userID,
+                    "user_name" to (userName ?: ""),
+                    // "device_name" to (BluetoothManager.shared.connectedPeripheral?.name ?: ""),
+                    "recipe_name" to (recipeModel?.name ?: ""),
+                    "base_spirits" to liquors,
+                    "mixers" to mixers,
+                    "complete_on_date" to Date()
+                ).toString()]
+                customEvent.track()
+            }
+        }
     }
 
     //call on cancle
@@ -939,8 +951,12 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         val customEvent = builder.build()
         customEvent.track()
     }
+
     @OptIn(DelicateCoroutinesApi::class)
-    fun addIngredient(repository: FrequentlyUsedIngredientsRepository, ingredientNames: List<String>) {
+    fun addIngredient(
+        repository: FrequentlyUsedIngredientsRepository,
+        ingredientNames: List<String>
+    ) {
         kotlin.runCatching {
             ingredientNames.forEach { name ->
                 GlobalScope.launch {
@@ -980,6 +996,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         calendar.add(Calendar.MONTH, months)
         return (calendar.timeInMillis / 1000).toInt()
     }
+
     private fun addIngridientToAirship(tag: String) {
         UAirship.shared().channel.editTagGroups().addTag("tag", tag).apply()
     }

@@ -25,12 +25,10 @@ import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
-import com.google.android.exoplayer2.C
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
 import com.google.android.exoplayer2.ui.AspectRatioFrameLayout
-import com.google.android.exoplayer2.ui.PlayerView
 import com.makeramen.roundedimageview.RoundedImageView
 
 class VideoCarouselAdapter(
@@ -87,8 +85,8 @@ class VideoCarouselAdapter(
         viewHolderMap[position] = holder
         holder.playerView.player = holder.player
         holder.playerView.useController = false
-        // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
-        // holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT)
+        //holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FILL)
+        //holder.playerView.setResizeMode(AspectRatioFrameLayout.RESIZE_MODE_FIT)
         Glide.with(mContext)
             .load(videoUrl.thumbimage) // Replace with your placeholder image resource
             .into(object : CustomTarget<Drawable>() {
@@ -96,7 +94,7 @@ class VideoCarouselAdapter(
                     resource: Drawable,
                     transition: Transition<in Drawable>?
                 ) {
-                    holder.playerView.setDefaultArtwork(resource)
+                    holder.playerView.defaultArtwork = resource
                 }
 
                 override fun onLoadCleared(placeholder: Drawable?) {
@@ -106,72 +104,77 @@ class VideoCarouselAdapter(
         val mediaItem = MediaItem.fromUri(videoUri)
         holder.player.setMediaItem(mediaItem)
 
-        holder.playerView.setOnClickListener {
-            pauseVideo(position)
-            if (videoUrl.type.equals("0")) {
-                //Product
-                val intent = Intent(mContext, TermsConditionsScreen::class.java)
-                intent.putExtra("javaScript", true)
-                intent.putExtra("url", videoUrl.productLink)
-                intent.putExtra("terms", videoUrl.name)
-                mContext.startActivity(intent)
-            } else if (videoUrl.type.equals("1")) {
-                //Blog
-                val intent = Intent(mContext, BlogDetailsActivity::class.java)
-                intent.putExtra("blogPostId", videoUrl.fkPostId)
-                (mContext as BaseActivity).startActivityForResult(
-                    intent,
-                    Constants.MoreOptionRequestCode
-                )
-            } else if (videoUrl.type.equals("2")) {
-                //Recipe
-                var recipeModel =
-                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromName(videoUrl.name!!)
-                if (recipeModel == null) {
-                    recipeModel =
+        if (videoUrls.size > 1) {
+            holder.playerView.setOnClickListener {
+                pauseVideo(position)
+                if (videoUrl.type.equals("0")) {
+                    //Product
+                    val intent = Intent(mContext, TermsConditionsScreen::class.java)
+                    intent.putExtra("javaScript", true)
+                    intent.putExtra("url", videoUrl.productLink)
+                    intent.putExtra("terms", videoUrl.name)
+                    mContext.startActivity(intent)
+                } else if (videoUrl.type.equals("1")) {
+                    //Blog
+                    val intent = Intent(mContext, BlogDetailsActivity::class.java)
+                    intent.putExtra("blogPostId", videoUrl.fkPostId)
+                    (mContext as BaseActivity).startActivityForResult(
+                        intent,
+                        Constants.MoreOptionRequestCode
+                    )
+                } else if (videoUrl.type.equals("2")) {
+                    //Recipe
+                    var recipeModel =
                         AppDatabase.getDatabase(mContext)!!.recipeDao()!!
-                            .getFromId(videoUrl.fkPostId!!)
-                }
-                if (recipeModel != null) {
-                    val intent = Intent(mContext, RecipeActivity::class.java)
-                    if (recipeModel.isCustom == 1) {
-                        intent.putExtra("isCustom", true)
-                        intent.putExtra("recipeId", recipeModel.id)
-                    } else if (recipeModel.isCustom == 2) {
-                        intent.putExtra("isCustom", true)
-                        intent.putExtra("isMixoLogist", true)
-                        intent.putExtra("recipeId", recipeModel.id)
-                    } else {
-                        intent.putExtra("recipeId", recipeModel.id)
+                            .getFromName(videoUrl.name!!)
+                    if (recipeModel == null) {
+                        recipeModel =
+                            AppDatabase.getDatabase(mContext)!!.recipeDao()!!
+                                .getFromId(videoUrl.fkPostId)
                     }
-                    (mContext as BaseActivity).startActivityForResult(
-                        intent,
-                        Constants.MoreOptionRequestCode
-                    )
-                }
-            } else {
-                //Recipe
-                val recipeModel =
-                    AppDatabase.getDatabase(mContext)!!.recipeDao()!!.getFromName(videoUrl.name!!)
-                if (recipeModel != null) {
-                    val intent = Intent(mContext, RecipeActivity::class.java)
-                    if (recipeModel.isCustom == 1) {
-                        intent.putExtra("isCustom", true)
-                        intent.putExtra("recipeId", recipeModel.id)
-                    } else if (recipeModel.isCustom == 2) {
-                        intent.putExtra("isCustom", true)
-                        intent.putExtra("isMixoLogist", true)
-                        intent.putExtra("recipeId", recipeModel.id)
-                    } else {
-                        intent.putExtra("recipeId", recipeModel.id)
+                    if (recipeModel != null) {
+                        val intent = Intent(mContext, RecipeActivity::class.java)
+                        if (recipeModel.isCustom == 1) {
+                            intent.putExtra("isCustom", true)
+                            intent.putExtra("recipeId", recipeModel.id)
+                        } else if (recipeModel.isCustom == 2) {
+                            intent.putExtra("isCustom", true)
+                            intent.putExtra("isMixoLogist", true)
+                            intent.putExtra("recipeId", recipeModel.id)
+                        } else {
+                            intent.putExtra("recipeId", recipeModel.id)
+                        }
+                        (mContext as BaseActivity).startActivityForResult(
+                            intent,
+                            Constants.MoreOptionRequestCode
+                        )
                     }
-                    (mContext as BaseActivity).startActivityForResult(
-                        intent,
-                        Constants.MoreOptionRequestCode
-                    )
+                } else {
+                    //Recipe
+                    val recipeModel =
+                        AppDatabase.getDatabase(mContext)!!.recipeDao()!!
+                            .getFromName(videoUrl.name!!)
+                    if (recipeModel != null) {
+                        val intent = Intent(mContext, RecipeActivity::class.java)
+                        if (recipeModel.isCustom == 1) {
+                            intent.putExtra("isCustom", true)
+                            intent.putExtra("recipeId", recipeModel.id)
+                        } else if (recipeModel.isCustom == 2) {
+                            intent.putExtra("isCustom", true)
+                            intent.putExtra("isMixoLogist", true)
+                            intent.putExtra("recipeId", recipeModel.id)
+                        } else {
+                            intent.putExtra("recipeId", recipeModel.id)
+                        }
+                        (mContext as BaseActivity).startActivityForResult(
+                            intent,
+                            Constants.MoreOptionRequestCode
+                        )
+                    }
                 }
             }
         }
+
 
     }
 
@@ -197,7 +200,7 @@ class VideoCarouselAdapter(
 
     fun playAgainVideo(position: Int) {
         val viewHolder = getViewHolderForPosition(position)
-        Log.e("getVideoPosition", ": " + position)
+        Log.e("getVideoPosition", ": $position")
         if (viewHolder != null && !viewHolder.player.isPlaying) {
             if (viewHolder.player.playbackState != Player.STATE_READY) {
                 playVideo(position)
@@ -260,7 +263,6 @@ class VideoCarouselAdapter(
         if (videoViewHolder != null) {
             if (isSoundOn) {
                 videoViewHolder!!.player.volume = 1f
-
             } else {
                 videoViewHolder!!.player.volume = 0f
             }

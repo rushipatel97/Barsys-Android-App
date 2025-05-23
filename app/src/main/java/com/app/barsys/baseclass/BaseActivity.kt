@@ -1771,20 +1771,20 @@ open class BaseActivity : AppCompatActivity() {
                         dismissProgressBar(context)
                     }
 
-                    when (tag) {
-                        Session -> {
-                            val sessionModel = SessionModel.getSession(response.body()!!)
-                            setPrefInt(userSessionId, sessionModel.id)
-                            return
+                    if (response.isSuccessful) {
+                        when (tag) {
+                            Session -> {
+                                val sessionModel = SessionModel.getSession(response.body()!!)
+                                setPrefInt(userSessionId, sessionModel.id)
+                                return
+                            }
+
+                            "feedback", "pushNotification", "blogsReadModel" -> return
                         }
 
-                        "feedback", "pushNotification", "blogsReadModel" -> return
-                    }
-
-                    if (response.isSuccessful) {
                         val responseString = response.body()?.toString()
                         val jsonElement = JsonParser.parseString(responseString)
-                        Log.e("jsonElement", "onResponse: $jsonElement")
+                        Log.e("jsonElement", "onResponse: $jsonElement  $tag")
                         /*if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
                             return
                         }*/
@@ -1868,7 +1868,7 @@ open class BaseActivity : AppCompatActivity() {
 
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)
-                        Log.e("TAG", "onResponse: here is my response")
+                        Log.e("TAG", "onResponse: here is my response   $tag")
                     } else {
                         val responseBody = response.errorBody()
                         try {
@@ -1878,7 +1878,7 @@ open class BaseActivity : AppCompatActivity() {
                                     val responseInterface = context as? ResponseInterface
                                     responseInterface?.error(jObjError.getString("msg"), tag)
                                 } else if (tag.equals(Constants.FreeMixOrderCall)) {
-                                    Log.d("TAG", "onResponse: ${jObjError.getString("msg")}")
+                                    Log.d("TAG", "onResponse: ${jObjError.getString("msg")} $tag")
                                 } else {
                                     //   if (tag != "loginApiCall") {
                                     when {

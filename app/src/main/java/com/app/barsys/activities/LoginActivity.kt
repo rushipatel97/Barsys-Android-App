@@ -59,7 +59,6 @@ class LoginActivity : BaseActivity(), ResponseInterface {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_login)
-
         registerScreenName(javaClass.simpleName)
 
         isFromLogin = intent.getBooleanExtra("isFromLogin", false)

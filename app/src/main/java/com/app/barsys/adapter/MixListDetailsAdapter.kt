@@ -2,6 +2,7 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,9 +11,14 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MedyoRecipeActivity
+import com.app.barsys.activities.MixDetailsActivity
+import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
+import com.app.barsys.baseclass.BaseActivity.Companion.activity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LikeUnlikeModel
@@ -60,7 +66,6 @@ class MixListDetailsAdapter(
 //                .inflate(R.layout.item_mixlist_details_layout, parent, false)
 //            return MixListDetailsViewHolder(view)
 //        }
-
     }
 
     override fun onBindViewHolder(holder: MixListDetailsViewHolder, position: Int) {
@@ -85,17 +90,17 @@ class MixListDetailsAdapter(
             val likeUnlikeModel: LikeUnlikeModel
             if (allMixList.likedByYou == 1) {
                 allMixList.likedByYou = 0
-                if (allMixList.isCustom == 1) {
-                    likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+                likeUnlikeModel = if (allMixList.isCustom == 1) {
+                    LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
                 } else {
-                    likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                    LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
                 }
             } else {
                 allMixList.likedByYou = 1
-                if (allMixList.isCustom == 1) {
-                    likeUnlikeModel = LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
+                likeUnlikeModel = if (allMixList.isCustom == 1) {
+                    LikeUnlikeModel(0, allMixList.id, allMixList.likedByYou)
                 } else {
-                    likeUnlikeModel = LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
+                    LikeUnlikeModel(allMixList.id, 0, allMixList.likedByYou)
                 }
             }
 
@@ -111,14 +116,20 @@ class MixListDetailsAdapter(
         holder.rlCocktailItemLayout.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", allMixList.id)
-            if (allMixList.isCustom == 1) {
-                intent.putExtra("isCustom", true)
+            intent.putExtra("isCustom", allMixList.isCustom == 1)
+            if (mContext is MedyoRecipeActivity) {
+                (mContext as MedyoRecipeActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
+            } else {
+                (mContext as MixDetailsActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
             }
-            (mContext as BaseActivity).startActivityForResult(
-                intent,
-                Constants.MoreOptionRequestCode
-            )
         }
+
         holder.tvCraft.setOnClickListener {
             craftCall.onCraftClick(allMixList.id)
         }

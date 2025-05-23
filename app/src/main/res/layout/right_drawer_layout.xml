@@ -708,7 +708,7 @@
                         android:layout_height="wrap_content"
                         android:layout_below="@+id/aboutBarsysTv"
                         android:layout_toRightOf="@id/barsysImg"
-                        android:visibility="gone">
+                        android:visibility="visible">
 
                         <TextView
                             android:id="@+id/about_us_Tv"

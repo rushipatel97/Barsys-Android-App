@@ -185,7 +185,7 @@
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/white"
-                            android:textSize="16dp" />
+                            android:textSize="14dp" />
                     </RelativeLayout>
 
 
@@ -248,7 +248,7 @@
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/white"
-                            android:textSize="16dp" />
+                            android:textSize="14dp" />
                     </RelativeLayout>
 
                     <TextView
@@ -311,7 +311,7 @@
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/white"
-                            android:textSize="16dp" />
+                            android:textSize="14dp" />
                     </RelativeLayout>
 
                     <TextView
@@ -388,7 +388,7 @@
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/white"
-                            android:textSize="16dp" />
+                            android:textSize="14dp" />
                     </RelativeLayout>
 
                     <TextView
@@ -451,7 +451,7 @@
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/white"
-                            android:textSize="16dp" />
+                            android:textSize="14dp" />
                     </RelativeLayout>
 
                     <TextView
@@ -514,7 +514,7 @@
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/white"
-                            android:textSize="16dp" />
+                            android:textSize="14dp" />
                     </RelativeLayout>
 
                     <TextView

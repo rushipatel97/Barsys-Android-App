@@ -10,7 +10,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.core.app.ActivityCompat
@@ -348,15 +347,11 @@ object Constants {
     }
 
     enum class Type(var i: Int, var typeName: String) {
-        Vodka(0, "Vodka"),
-        Gin(1, "Gin"),
-        Tequila(2, "Tequila"),
-        Rum(3, "Rum"),
-        Whiskey(4, "Whiskey"),
-        Vermouth(5, "Vermouth"),
-        Brandy(6, "Brandy"),
-        Other(7, "Other"),
-        Mixer(8, "Mixer")
+        Vodka(0, "Vodka"), Gin(1, "Gin"), Tequila(2, "Tequila"), Rum(3, "Rum"), Whiskey(
+            4,
+            "Whiskey"
+        ),
+        Vermouth(5, "Vermouth"), Brandy(6, "Brandy"), Other(7, "Other"), Mixer(8, "Mixer")
     }
 
     fun getFinalMixers(context: Context): List<MixersTable> {
@@ -386,13 +381,7 @@ object Constants {
     fun getFinalLiquors(context: Context): List<IngredientsTable> {
         val ingredientsTables: MutableList<IngredientsTable> = ArrayList()
         val topLiquors = listOf(
-            "Vodka",
-            "Whiskey",
-            "Bourbon Whiskey",
-            "Tequila",
-            "Gin",
-            "White Rum",
-            "Black Rum"
+            "Vodka", "Whiskey", "Bourbon Whiskey", "Tequila", "Gin", "White Rum", "Black Rum"
         )
 
         for (liquor in topLiquors) {
@@ -413,8 +402,7 @@ object Constants {
             return true
         } else {
             return ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.READ_EXTERNAL_STORAGE
+                context, Manifest.permission.READ_EXTERNAL_STORAGE
             ) == PackageManager.PERMISSION_GRANTED
         }
 
@@ -422,17 +410,14 @@ object Constants {
 
     fun isCameraPermissionGranted(context: Context): Boolean {
         return ContextCompat.checkSelfPermission(
-            context,
-            Manifest.permission.CAMERA
+            context, Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
 
     }
 
     fun requestCameraPermission(context: Activity) {
         ActivityCompat.requestPermissions(
-            context,
-            arrayOf(Manifest.permission.CAMERA),
-            REQUEST_CAMERA_PERMISSION
+            context, arrayOf(Manifest.permission.CAMERA), REQUEST_CAMERA_PERMISSION
         )
     }
 
@@ -441,12 +426,10 @@ object Constants {
 
         } else {
             ActivityCompat.requestPermissions(
-                context as Activity,
-                arrayOf(
+                context as Activity, arrayOf(
                     Manifest.permission.READ_EXTERNAL_STORAGE,
                     Manifest.permission.WRITE_EXTERNAL_STORAGE
-                ),
-                STORAGE_PERMISSION_CODE
+                ), STORAGE_PERMISSION_CODE
             )
         }
 
@@ -551,8 +534,7 @@ object Constants {
     }
 
     fun getCountryFromTimezone(context: Context): String? {
-        val timezoneId = TimeZone.getDefault().id
-        /*val country = TimeZone.getAvailableIDs()
+        val timezoneId = TimeZone.getDefault().id/*val country = TimeZone.getAvailableIDs()
             .map { id -> TimeZone.getTimeZone(id) }
             .firstOrNull { tz -> tz.id == timezoneId }
             ?.toZoneId()
@@ -688,8 +670,7 @@ object Constants {
     }*/
 
     fun setCustomRecipeData(context: Context, recipeId: Int): RecipeModel? {
-        val userRecipeModel =
-            AppDatabase.getDatabase(context)?.userRecipeDao()?.getById(recipeId)
+        val userRecipeModel = AppDatabase.getDatabase(context)?.userRecipeDao()?.getById(recipeId)
 
         if (userRecipeModel != null) {
             val recipeModel = RecipeModel()
@@ -715,11 +696,20 @@ object Constants {
                 curatedMixer.id = mixer.id
                 curatedMixer.mixerQuantValue = mixer.mixerQuantValue
                 curatedMixer.mixerQuantMetric = mixer.mixerQuantMetric
-                curatedMixer.name = mixer.name
+                curatedMixer.name =
+                    mixer.name/*curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer*/
+
                 val parentId = AppDatabase.getDatabase(context)?.mixersDao()
                     ?.getParentIngredientIdByName(curatedMixer.name)
-                /*curatedMixer.fkIngredientMixer = mixer.fkIngredientMixer*/
-                curatedMixer.fkIngredientMixer = parentId!!
+                if (parentId == null) {
+                    val pId = AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getIngredientIdByName(curatedMixer.name)
+                    if (pId != null) {
+                        curatedMixer.fkIngredientMixer = pId
+                    }
+                } else {
+                    curatedMixer.fkIngredientMixer = parentId
+                }
                 mixers.add(curatedMixer)
             }
             recipeModel.curatedMixersBaseModels = mixers
@@ -733,11 +723,19 @@ object Constants {
                 val curatedMixer = CuratedIngredientsBaseModel()
                 curatedMixer.id = mixer.id
                 curatedMixer.baseQuantValue = mixer.baseQuantValue!!.toDouble()
-                curatedMixer.name = mixer.name
+                curatedMixer.name =
+                    mixer.name/*curatedMixer.fkIngredientBase = mixer.fkIngredientBase*/
                 val parentId = AppDatabase.getDatabase(context)?.ingredientsDao()
                     ?.getParentIngredientIdByName(curatedMixer.name)
-                /*curatedMixer.fkIngredientBase = mixer.fkIngredientBase*/
-                curatedMixer.fkIngredientBase = parentId!!
+                if (parentId == null) {
+                    val pId = AppDatabase.getDatabase(context)?.buParentIngredientDao()
+                        ?.getIngredientIdByName(curatedMixer.name)
+                    if (pId != null) {
+                        curatedMixer.fkIngredientBase = pId
+                    }
+                } else {
+                    curatedMixer.fkIngredientBase = parentId
+                }
                 bases.add(curatedMixer)
             }
             recipeModel.curatedIngredientsBaseModels = bases
@@ -786,22 +784,19 @@ object Constants {
     }
 
     fun isLiquorOrMixerItemInList(
-        liquorItemList: ArrayList<LiquorAndMixerItemModel>,
-        item: LiquorAndMixerItemModel
+        liquorItemList: ArrayList<LiquorAndMixerItemModel>, item: LiquorAndMixerItemModel
     ): Boolean {
         return liquorItemList.any { it.id == item.id }
     }
 
     fun isStationInList(
-        liquorItemList: ArrayList<StationModel>,
-        item: StationModel
+        liquorItemList: ArrayList<StationModel>, item: StationModel
     ): Boolean {
         return liquorItemList.any { it.ingredient == item.ingredient && it.station_name != item.station_name && it.type == item.type }
     }
 
     fun isStationInIngredientsList(
-        liquorItemList: ArrayList<StationModel>,
-        item: CuratedIngredientsBaseModel
+        liquorItemList: ArrayList<StationModel>, item: CuratedIngredientsBaseModel
     ): Boolean {
         return liquorItemList.any { it.ingredient == item.fkIngredientBase && it.type.equals("0") }
     }
@@ -864,9 +859,7 @@ object Constants {
     }
 
     fun isQtyInParentChildList(
-        liquorItemList: ArrayList<StationModel>,
-        item: Int,
-        qty: Double
+        liquorItemList: ArrayList<StationModel>, item: Int, qty: Double
     ): Boolean {
         val isIngredientBaseMatchedAndQuantitySufficient = liquorItemList.any {
             it.ingredient == item && it.quentity >= qty
@@ -877,8 +870,7 @@ object Constants {
     }
 
     fun isStationInMixerList(
-        liquorItemList: ArrayList<StationModel>,
-        item: CuratedMixersBaseModel
+        liquorItemList: ArrayList<StationModel>, item: CuratedMixersBaseModel
     ): Boolean {
         return liquorItemList.any { it.ingredient == item.fkIngredientMixer && it.type.equals("1") }
     }
@@ -988,9 +980,7 @@ object Constants {
     }
 
     private fun getParentChainRecursive(
-        context: Context,
-        id: Int,
-        result: MutableList<IngredientsTable>
+        context: Context, id: Int, result: MutableList<IngredientsTable>
     ) {
         val ingredient = AppDatabase.getDatabase(context)?.ingredientsDao()?.getIngredientById(id)
         if (ingredient != null && !result.contains(ingredient)) {
@@ -1000,8 +990,7 @@ object Constants {
 
             if (parentIngredient != null && !result.contains(parentIngredient)) {
                 result.add(parentIngredient)
-            }
-            /* if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+            }/* if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
                      "flavored",
                      true
                  ) && !ingredient.name.contains(
@@ -1022,9 +1011,7 @@ object Constants {
     }
 
     private fun getParentChainRecursiveMixer(
-        context: Context,
-        id: Int,
-        result: MutableList<MixersTable>
+        context: Context, id: Int, result: MutableList<MixersTable>
     ) {
         val ingredient = AppDatabase.getDatabase(context)?.mixersDao()?.getIngredientsById(id)
 
@@ -1035,8 +1022,7 @@ object Constants {
 
             if (parentIngredient != null && !result.contains(parentIngredient)) {
                 result.add(parentIngredient)
-            }
-            /* if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
+            }/* if (ingredient.parent_ingredient_id != 0 && !ingredient.name.contains(
                      "flavored",
                      true
                  ) && !ingredient.name.contains(
@@ -1057,17 +1043,14 @@ object Constants {
     }
 
     private fun getChildChainRecursive(
-        context: Context,
-        id: Int,
-        result: MutableList<IngredientsTable>
+        context: Context, id: Int, result: MutableList<IngredientsTable>
     ) {
         val children =
             AppDatabase.getDatabase(context)?.ingredientsDao()?.getIngredientsByParentId(id)
         if (children != null) {
             for (child in children) {
                 if (!result.contains(child)) {
-                    result.add(child)
-                    /* if (!child.name.contains("flavored", true) && !child.name.contains(
+                    result.add(child)/* if (!child.name.contains("flavored", true) && !child.name.contains(
                              "infused",
                              true
                          )
@@ -1085,20 +1068,16 @@ object Constants {
             getChildChainMixerRecursive(context, id, result)
         }
         return result
-    }
+    };
 
     private fun getChildChainMixerRecursive(
-        context: Context,
-        id: Int,
-        result: MutableList<MixersTable>
+        context: Context, id: Int, result: MutableList<MixersTable>
     ) {
-        val children =
-            AppDatabase.getDatabase(context)?.mixersDao()?.getIngredientsByParentId(id)
+        val children = AppDatabase.getDatabase(context)?.mixersDao()?.getIngredientsByParentId(id)
         if (children != null) {
             for (child in children) {
                 if (!result.contains(child)) {
-                    result.add(child)
-                    /* if (!child.name.contains("flavored", true) && !child.name.contains(
+                    result.add(child)/* if (!child.name.contains("flavored", true) && !child.name.contains(
                              "infused",
                              true
                          )
@@ -1110,8 +1089,7 @@ object Constants {
         }
     }
 
-    fun openFlutterCode(path: String, activity: Activity) {
-        /*val intent = FlutterActivity
+    fun openFlutterCode(path: String, activity: Activity) {/*val intent = FlutterActivity
             .withCachedEngine("my_engine_id")
             .build(activity)
         activity.startActivity(intent)*/
@@ -1161,15 +1139,27 @@ object Constants {
         val twoDecimals = DecimalFormat("0.00")
         return java.lang.Double.valueOf(twoDecimals.format(d))
     }
+
     fun isLiquor(ingredientName: String): Boolean {
         // Define common patterns that might identify a liquor (this can be dynamic)
         val liquorPatterns = listOf(
-            "Rum", "Vodka", "Whiskey", "Gin", "Tequila", "Brandy", "Cognac", "Scotch", "Absinthe", "Liqueur", "Bourbon"
+            "Rum",
+            "Vodka",
+            "Whiskey",
+            "Gin",
+            "Tequila",
+            "Brandy",
+            "Cognac",
+            "Scotch",
+            "Absinthe",
+            "Liqueur",
+            "Bourbon"
         )
 
         // Check if the ingredient name contains any of the patterns
         return liquorPatterns.any { ingredientName.contains(it, ignoreCase = true) }
     }
+
     fun segregateLiquorsAndMixers(ingredientNamesList: List<String>): Pair<List<String>, List<String>> {
         return ingredientNamesList.partition { isLiquor(it) }
     }

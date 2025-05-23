@@ -6,7 +6,11 @@ import android.animation.PropertyValuesHolder
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -97,8 +101,36 @@ class BarsActivity : BaseActivity(), ProgressListener,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bars)
-
+        setLocalBroadCast()
         init()
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("craftChipBroadCastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter)
+        }
+    }
+
+    private val craftChipBroadCastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            // Handle the broadcast received from the service
+            if ("craftChipBroadCastReceiver" == intent.action) {
+                val resultIntent = Intent()
+                resultIntent.putExtra("tab", 2)
+                resultIntent.putExtra("recipeId", recipeModel.id)
+                resultIntent.putExtra("fromRecipeDetails", true)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    resultIntent.putExtra("isFromParentChildCheck", true)
+                    resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                }
+                resultIntent.putExtra("isCustom", recipeModel.isCustom == 1)
+                setResult(RESULT_OK, resultIntent)
+                finish()
+            }
+        }
     }
 
     private fun init() {
@@ -369,6 +401,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
             }, 50)
         }
     }
+
     override fun error(error: String?, tag: String?) {
         if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
@@ -452,7 +485,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         if (player != null) {
             player!!.stop()
         }
-
+        unregisterReceiver(craftChipBroadCastReceiver)
     }
 
     @Deprecated("Deprecated in Java")

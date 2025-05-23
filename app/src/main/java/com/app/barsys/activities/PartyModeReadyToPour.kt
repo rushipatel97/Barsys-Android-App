@@ -510,15 +510,17 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
                 val perishable =
                     AppDatabase.getDatabase(this)?.buParentIngredientDao()
                         ?.getPerishableById(stationItem.ingredient)
-                stationItem.perishable = perishable
-                if (stationItem.perishable!!) {
-                    val timeStamp = stationItem.updated
-                    val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
-                    val currentTimeMillis = Config.getCurrentMillisForUTC()
-                    if (millisUpdated < currentTimeMillis) {
-                        perishableIngredient = true
+                if (perishable != null) {
+                    stationItem.perishable = perishable
+                    if (stationItem.perishable!!) {
+                        val timeStamp = stationItem.updated
+                        val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                        val currentTimeMillis = Config.getCurrentMillisForUTC()
+                        if (millisUpdated < currentTimeMillis) {
+                            perishableIngredient = true
+                        }
+                        break
                     }
-                    break
                 }
             }
             if (perishableIngredient) {

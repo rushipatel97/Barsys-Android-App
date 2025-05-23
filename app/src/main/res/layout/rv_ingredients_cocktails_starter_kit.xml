@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="6dp"
+    android:layout_marginEnd="6dp"
+    android:background="@drawable/rv_cocktails_starter_kit_ingredients"
+    android:fontFamily="@font/sf_pro_display_medium"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="2dp"
+    android:text="Hello"
+    android:textColor="@color/cocktails_starter_kit_chip_ingredient"
+    android:textSize="11sp" />

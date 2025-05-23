@@ -25,14 +25,9 @@ class OpenWarningDialog(private val context: Context, text: String, btn_text: St
         val tvPartyModeWarningInfo = dialog.findViewById<TextView>(R.id.tvPartyModeWarningInfo)
         tvPartyModeWarningInfo.text = String.format(text)
         btnNext.text = String.format(btn_text)
-        val currentTimeMillis = System.currentTimeMillis()
         btnNext.setOnClickListener {
             if (btn_text == "Continue") {
-                if (currentTimeMillis + 5000 < System.currentTimeMillis()) {
-                    dialog.dismiss()
-                } else {
-                    (mContext as BaseActivity).showToast(context.getString(R.string.str_screen_is_loading))
-                }
+                dialog.dismiss()
             } else {
                 hideDialog()
             }

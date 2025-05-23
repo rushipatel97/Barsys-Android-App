@@ -71,7 +71,7 @@ import kotlin.concurrent.Volatile
         UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class,
         IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class
                ,FrequentlyUsedIngredientsModel::class],
-    version = 10
+    version = 11
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun exploreVideosDao(): ExploreVideosDao?

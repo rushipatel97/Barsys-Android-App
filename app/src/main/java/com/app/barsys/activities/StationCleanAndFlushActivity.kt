@@ -29,7 +29,8 @@ import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.urbanairship.analytics.CustomEvent
 
-class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, ConnectionListener, ResponseInterface {
+class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, ConnectionListener,
+    ResponseInterface {
     private var isFromStationCleanUp = false
     private var whichStationSelected = 0
     private lateinit var stationProcessTv: TextView
@@ -56,6 +57,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     private var perishableStationsList = ArrayList<String>()
     private val stationNames = arrayOf("A", "B", "C", "D", "E", "F")
     private var isFromContinueCleanUp = false
+    private lateinit var unMatchedIngredients: ArrayList<StationModel>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +71,10 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         isFromStationCleanUp = intent.getBooleanExtra("isFromStationCleanUp", false)
         whichStationSelected = intent.getIntExtra("whichStationSelected", 0)
+        unMatchedIngredients =
+            intent.getSerializableExtra("unMatchedIngredientsList") as? ArrayList<StationModel>
+                ?: arrayListOf()
+
         isFromPerishableDialog = intent.getBooleanExtra(Constants.isFromPerishableDialog, false)
         stationProcessTv = findViewById(R.id.stationProcessTv)
         stationNameTv = findViewById(R.id.stationNameTv)
@@ -423,10 +429,16 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
     private fun showProcessCompletedFlushScreen() {
         Config.updateStations(this, stationNameTv.text.toString())
-        (BaseActivity.activity as BaseActivity).getStationsWithDeviceName(
+        (activity as BaseActivity).getStationsWithDeviceName(
             this,
             Constants.GetStations
         )
+        val station = AppDatabase.getDatabase(this)?.stationDao()?.all
+        if (!station.isNullOrEmpty()) {
+            val stationIngredients = station.map { it.ingredient }.toSet()
+            unMatchedIngredients.removeAll { it.ingredient !in stationIngredients }
+        }
+
         stationProcessTv.text = "Flushing Completed"
         stationProcessTv.setTextColor(ContextCompat.getColor(this, R.color.progress_green))
         itemNameTv.visibility = View.VISIBLE
@@ -446,7 +458,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     private fun showProcessCompletedScreen() {
         Config.deleteStations(this, stationNameTv.text.toString())
         Handler(Looper.getMainLooper()).postDelayed({
-            (BaseActivity.activity as BaseActivity).getStationsWithDeviceName(
+            (activity as BaseActivity).getStationsWithDeviceName(
                 this,
                 Constants.GetStations
             )
@@ -494,11 +506,11 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
     }
 
     private fun checkPerishableIngredientsInStationsDialog(): Boolean {
-
         perishableStationsList.clear()
         val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
         if (stationsList!!.isNotEmpty()) {
             var perishableIngredient = false
+            var isUnMatchedElement = false
             for (stationItem in stationsList) {
                 val perishable =
                     AppDatabase.getDatabase(this)?.buParentIngredientDao()
@@ -521,6 +533,20 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             }
             if (perishableIngredient) {
                 perishableIngredient = false
+                return true
+            }
+            if (unMatchedIngredients.isNotEmpty()) {
+                isUnMatchedElement = true
+                for (item in unMatchedIngredients) {
+                    if (stationNames.contains(stationNames[item.station_name!!.toInt() - 1])) {
+                        perishableStationsList.add("Station ${stationNames[item.station_name!!.toInt() - 1]}")
+                        whichStationSelected = item.station_name!!.toInt()
+                    }
+                    break
+                }
+            }
+            if (isUnMatchedElement) {
+                isUnMatchedElement = false
                 return true
             }
         }
@@ -559,6 +585,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                         AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
                         AppDatabase.getDatabase(this)?.stationDao()!!.insertAll(convertedList)
                     }
+
+
                 }
             } else {
                 AppDatabase.getDatabase(this)?.stationDao()!!.deleteAll()
@@ -600,6 +628,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         val customEvent = builder.build()
         customEvent.track()
     }
+
     fun stationFlushCancelledCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
         val builder = CustomEvent.newBuilder("360_flush_station_without_complition")
@@ -610,6 +639,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         val customEvent = builder.build()
         customEvent.track()
     }
+
     fun monitorStationCleaningCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
         val builder = CustomEvent.newBuilder("360_cleaning_station")
@@ -620,6 +650,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         val customEvent = builder.build()
         customEvent.track()
     }
+
     fun monitorStationFlushCustomEvent() {
         val userID = Config.getPrefInt(Constants.userId).toString()
         val builder = CustomEvent.newBuilder("360_flush_station")
@@ -631,10 +662,6 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         customEvent.track()
     }
 }
-
-
-
-
 
 
 /*

@@ -3,7 +3,11 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -59,6 +63,7 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
+
     /*private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
@@ -68,31 +73,68 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_medyo_recipe)
+        setLocalBroadCast()
         init()
         setData()
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("craftChipBroadCastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter)
+        }
+    }
+
+    private val craftChipBroadCastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            // Handle the broadcast received from the service
+            if ("craftChipBroadCastReceiver" == intent.action) {
+                val resultIntent = Intent()
+                resultIntent.putExtra("tab", 2)
+                resultIntent.putExtra("recipeId", recipeModel.id)
+                resultIntent.putExtra("fromRecipeDetails", true)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    resultIntent.putExtra("isFromParentChildCheck", true)
+                    resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                }
+                resultIntent.putExtra("isCustom", recipeModel.isCustom == 1)
+                setResult(RESULT_OK, resultIntent)
+                finish()
+            }
+        }
     }
 
     private fun setData() {
         val position = intent.getIntExtra("position", 0)
         val fkUserId = Config.getPrefInt(Constants.userId)
 
-        if (position == 0) {
-            getCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
-        } else if (position == 1) {
-            getPopularCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
-        } else if (position == 2) {
-            getWeeklyCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+        when (position) {
+            0 -> {
+                getCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+            }
+
+            1 -> {
+                getPopularCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+            }
+
+            2 -> {
+                getWeeklyCocktailMedyo(this, fkUserId.toString(), "getCocktailMedyo")
+            }
         }
     }
 
     private fun init() {
         registerScreenName(javaClass.simpleName)
-
+        activity = this
         backImg = findViewById(R.id.backImg)
         titleTv = findViewById(R.id.titleTv)
         moreIv = findViewById(R.id.moreIv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)
         medyoDetailsRv = findViewById(R.id.medyoDetailsRv)
+        recipeModel = RecipeModel()
+
         backImg.setOnClickListener { finish() }
 
         val title = intent.getStringExtra("title")
@@ -103,8 +145,6 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
         }
-
-
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
@@ -127,7 +167,11 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
 
             if (!recipeModels.isNullOrEmpty()) {
                 val readyAdapter =
-                    MixListDetailsAdapter(Config.getRecipes(this, recipeModels), this, this)
+                    MixListDetailsAdapter(
+                        Config.getRecipes(this, recipeModels),
+                        activity as MedyoRecipeActivity,
+                        this
+                    )
                 val layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
                 medyoDetailsRv.layoutManager = layoutManager
                 medyoDetailsRv.adapter = readyAdapter
@@ -155,36 +199,8 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                val intent = Intent()
-                intent.putExtra("tab", isTabSelected)
-                if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
-
-                    if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
-                        intent.putExtra("recipeId", recipeId)
-                        intent.putExtra("fromRecipeDetails", true)
-                        intent.putExtra("isCustom", isCustom)
-                        val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
-                        if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
-                            intent.putExtra("parentChildMapJson", parentChildMapJson)
-                            intent.putExtra("isFromParentChildCheck", true)
-                        }
-
-                    }
-                }
-                setResult(RESULT_OK, intent)
-                finish()
-            } else {
-                setData()
-            }
+            setResult(RESULT_OK, data)
+            finish()
         }
     }
 
@@ -302,7 +318,10 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
                                             }
                                         }
                                     }
-                                    Log.d("TAG", "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable")
+                                    Log.d(
+                                        "TAG",
+                                        "onCraftClick: $isItemAvailable, $isMixerQtyAvailable, $isIngredientsQtyAvailable"
+                                    )
                                     if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                         val gson = Gson()
                                         val parentChildMapJson = gson.toJson(parentChildMap)
@@ -391,7 +410,7 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-              //  intent.putExtra("recipeId", recipeModel.id)
+                //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
@@ -581,7 +600,8 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
             for (key in hashMap2.keys) {
                 list.add(hashMap2[key]!!)
             }
-            val adapter = AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+            val adapter =
+                AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
             adapter.dialog = searchableDeviceDialog
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter

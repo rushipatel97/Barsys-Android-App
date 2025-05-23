@@ -3,9 +3,6 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
-import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -14,7 +11,9 @@ import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.database.BuParentIngredientsModel
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -25,7 +24,6 @@ import com.app.barsys.utils.Constants
 import com.example.circularprogressbar.CircularProgressBar
 import com.google.gson.JsonElement
 import kotlin.math.round
-
 
 class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionListener {
     private lateinit var backImg: ImageView
@@ -72,12 +70,56 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
     private var isFromStationCleanUp = false
     private var isFromPerishableDialog = false
     private var whichStationSelected = 0
+    private val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
+    private val ingredientsList by lazy { ArrayList<BuParentIngredientsModel>() }
+    private val unMatchedIngredients by lazy { ArrayList<StationModel>() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_station_selection)
         ConnectionReceiver.bindListener(this)
+        getIntentInfo()
         init()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        (activity as BaseActivity).getStationsWithDeviceName(
+            this,
+            Constants.GetStations
+        )
+    }
+
+    private fun getIntentInfo() {
+        if (intent.extras != null) {
+            if (intent?.extras!!.containsKey(Constants.bundleParams)) {
+                val bundle = intent?.extras!!.getBundle(Constants.bundleParams)
+                if (bundle != null) {
+                    if (bundle.containsKey(Constants.isSerializableExtra)) {
+                        val serializableData =
+                            bundle.getParcelableArrayList<CuratedIngredientsBaseModel>(Constants.isSerializableExtra)
+                        if (!serializableData.isNullOrEmpty()) {
+                            val parentsList = Config.getParentIngredientsList(
+                                this@StationSelectionActivity,
+                                serializableData
+                            )
+                            ingredientsList.addAll(parentsList)
+                            stationsList?.forEach { station ->
+                                val stationIngredientName =
+                                    AppDatabase.getDatabase(this@StationSelectionActivity)
+                                        ?.buParentIngredientDao()
+                                        ?.getName(station.ingredient)
+                                val isMatched = stationIngredientName != null &&
+                                        ingredientsList.any { it.name == stationIngredientName }
+                                if (!isMatched) {
+                                    unMatchedIngredients.add(station)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun init() {
@@ -134,7 +176,7 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
             titleTv.text = "Station Flush"
             subTitleTv.text = "Please select the station you would like to flush"
             instructionTv.text =
-                "*Please make sure there no items placed on the glass tray before starting the flushing process"
+                "Please make sure there no items placed on the glass tray before starting the flushing process"
             oneStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
             twoStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
             threeStationIv.setImageDrawable(resources.getDrawable(R.drawable.station_flush_icon))
@@ -183,6 +225,9 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
                     if (isFromPerishableDialog) {
                         intent.putExtra(Constants.isFromPerishableDialog, isFromPerishableDialog)
                     }
+                    if (unMatchedIngredients.isNotEmpty()) {
+                        intent.putExtra("unMatchedIngredientsList", unMatchedIngredients)
+                    }
                     startActivity(intent)
 
                     if (HomeActivity.isFromPartyMode) {
@@ -202,16 +247,7 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
         }
     }
 
-    override fun onResume() {
-        super.onResume()
-        (activity as BaseActivity).getStationsWithDeviceName(
-            this,
-            Constants.GetStations
-        )
-    }
-
     private fun setupStations() {
-        val stationsList = AppDatabase.getDatabase(this)?.stationDao()?.all
         if (stationsList!!.isNotEmpty()) {
             for (station in stationsList) {
                 if (station.quentity <= 750) {
@@ -312,14 +348,16 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
         if (!itemModel.updated.isNullOrEmpty()) {
             val perishable = AppDatabase.getDatabase(this)?.buParentIngredientDao()
                 ?.getPerishableById(itemModel.ingredient)
-            itemModel.perishable = perishable
-            val timeStamp = itemModel.updated
-            val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
-            val currentTimeMillis = Config.getCurrentMillisForUTC()
+            if (perishable != null) {
+                itemModel.perishable = perishable
+                val timeStamp = itemModel.updated
+                val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+                val currentTimeMillis = Config.getCurrentMillisForUTC()
 
-            if (itemModel.perishable!!) {
-                if (millisUpdated < currentTimeMillis) {
-                    nameTextView.setTextColor(resources.getColor(R.color.progress_red))
+                if (itemModel.perishable!!) {
+                    if (millisUpdated < currentTimeMillis) {
+                        nameTextView.setTextColor(resources.getColor(R.color.progress_red))
+                    }
                 }
             }
         }
@@ -692,37 +730,60 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
         if (!itemModel.updated.isNullOrEmpty()) {
             val perishable = AppDatabase.getDatabase(this)?.buParentIngredientDao()
                 ?.getPerishableById(itemModel.ingredient)
-            itemModel.perishable = perishable
-            val timeStamp = itemModel.updated
-            val currentTimeMillis = Config.getCurrentMillisForUTC()
-            val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
+            if (perishable != null) {
+                itemModel.perishable = perishable
+                val timeStamp = itemModel.updated
+                val currentTimeMillis = Config.getCurrentMillisForUTC()
+                val millisUpdated = Config.getMillisFromTimeStamp(timeStamp)
 
-            if (!itemModel.perishable!!) {
-                setCircularProgressBarProgressColour(
-                    this,
-                    progressBar,
-                    R.color.progress_green
-                )
-            }
-
-            if (itemModel.perishable!!) {
-                if (millisUpdated > currentTimeMillis) {
+                if (!itemModel.perishable!!) {
                     setCircularProgressBarProgressColour(
                         this,
                         progressBar,
                         R.color.progress_green
                     )
                 }
-                if (millisUpdated < currentTimeMillis) {
-                    setCircularProgressBarProgressColour(
-                        this,
-                        progressBar,
-                        R.color.progress_red
-                    )
-                    nameTextView.setTextColor(resources.getColor(R.color.progress_red))
+
+                if (itemModel.perishable!!) {
+                    if (millisUpdated > currentTimeMillis) {
+                        setCircularProgressBarProgressColour(
+                            this,
+                            progressBar,
+                            R.color.progress_green
+                        )
+                    }
+                    if (millisUpdated < currentTimeMillis) {
+                        setCircularProgressBarProgressColour(
+                            this,
+                            progressBar,
+                            R.color.progress_red
+                        )
+                        nameTextView.setTextColor(resources.getColor(R.color.progress_red))
+                    }
+                } else {
+                    nameTextView.setTextColor(resources.getColor(R.color.white))
                 }
-            } else {
-                nameTextView.setTextColor(resources.getColor(R.color.white))
+            }
+            if (unMatchedIngredients.isNotEmpty()) {
+                val ingredientName = AppDatabase.getDatabase(this)?.buParentIngredientDao()
+                    ?.getName(itemModel.ingredient)
+                if (ingredientName != null) {
+                    val unMatchedStationIngredient =
+                        unMatchedIngredients.find { it.ingredient == itemModel.ingredient }
+                    if (unMatchedStationIngredient != null) {
+                        val unMatchedStationIngredientName =
+                            AppDatabase.getDatabase(this)?.buParentIngredientDao()
+                                ?.getName(unMatchedStationIngredient.ingredient)
+                        if (ingredientName == unMatchedStationIngredientName) {
+                            setCircularProgressBarProgressColour(
+                                this,
+                                progressBar,
+                                R.color.progress_red
+                            )
+                            nameTextView.setTextColor(resources.getColor(R.color.progress_red))
+                        }
+                    }
+                }
             }
         }
     }
@@ -779,18 +840,6 @@ class StationSelectionActivity : BaseActivity(), ResponseInterface, ConnectionLi
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /*

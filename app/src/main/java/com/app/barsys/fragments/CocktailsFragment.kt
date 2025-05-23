@@ -55,7 +55,7 @@ class CocktailsFragment(
         val readyAdapter = MixListDetailsAdapter(
             recipeModels,
             requireContext(),
-            requireContext() as MixDetailsActivity
+            activity as MixDetailsActivity
         )
         val layoutManager =
             LinearLayoutManager(requireActivity(), LinearLayoutManager.VERTICAL, false)

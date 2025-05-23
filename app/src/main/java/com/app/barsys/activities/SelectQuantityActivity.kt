@@ -234,14 +234,17 @@ class SelectQuantityActivity : BaseActivity() {
         }
 
         enterQtyEdt.onDone {
-            val quantity = enterQtyEdt.text.toString().trim().toDouble()
-            if (quantity > 50) {
-                enterQtyEdt.text = SpannableStringBuilder("50")
-            } else if (quantity < 0) {
-                enterQtyEdt.text = SpannableStringBuilder("1")
-            }
-            enterQtyEdt.setSelection(enterQtyEdt.text.length)
-            enterQtyEdt.hideKeyboard()
+            val qtyStr = enterQtyEdt.text.toString().trim()
+          if (qtyStr.isNotEmpty()){
+              val quantity = qtyStr.toDouble()
+              if (quantity > 50) {
+                  enterQtyEdt.text = SpannableStringBuilder("50")
+              } else if (quantity < 0) {
+                  enterQtyEdt.text = SpannableStringBuilder("1")
+              }
+              enterQtyEdt.setSelection(enterQtyEdt.text.length)
+              enterQtyEdt.hideKeyboard()
+          }
         }
 
         /*addQtyIv.setOnClickListener {

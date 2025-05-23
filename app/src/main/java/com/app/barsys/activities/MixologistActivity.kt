@@ -3,7 +3,11 @@ package com.app.barsys.activities
 import android.app.Activity
 import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
+import android.content.BroadcastReceiver
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.os.Handler
@@ -91,8 +95,36 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mixologist)
-
+        setLocalBroadCast()
         init()
+    }
+
+    private fun setLocalBroadCast() {
+        val intentFilter = IntentFilter("craftChipBroadCastReceiver")
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter, RECEIVER_EXPORTED)
+        } else {
+            registerReceiver(craftChipBroadCastReceiver, intentFilter)
+        }
+    }
+
+    private val craftChipBroadCastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            // Handle the broadcast received from the service
+            if ("craftChipBroadCastReceiver" == intent.action) {
+                val resultIntent = Intent()
+                resultIntent.putExtra("tab", 2)
+                resultIntent.putExtra("recipeId", recipeModel.id)
+                resultIntent.putExtra("fromRecipeDetails", true)
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    resultIntent.putExtra("isFromParentChildCheck", true)
+                    resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                }
+                resultIntent.putExtra("isCustom", recipeModel.isCustom == 1)
+                setResult(RESULT_OK, resultIntent)
+                finish()
+            }
+        }
     }
 
     private fun init() {
@@ -106,6 +138,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
         mixologistViewPager = findViewById(R.id.mixologistViewPager)
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
+        recipeModel = RecipeModel()
 
         backImg.setOnClickListener { finish() }
 
@@ -501,12 +534,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                 mixerallIds = java.util.ArrayList()
                 parentChildMap.clear()
 
-                recipeModel = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipeId)!!
-                recipeModel.curatedIngredientsGarnishModels =
-                    (AppDatabase.getDatabase(this)?.curatedIngredientsGarnishDao()
-                        ?.getAllRequired(recipeModel.id) as ArrayList<CuratedIngredientsGarnishModel>?)!!
-
-                recipeModel = Config.getRecipe(this, recipeModel)
+                recipeModel = Config.getMixologistRecipe(this, recipeId)
 
                 if (stationModelList.isNotEmpty()) {
                     val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
@@ -605,6 +633,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                                             PouringActivity::class.java
                                         )
                                         intent.putExtra("recipeId", recipeModel.id)
+                                        intent.putExtra("from_mixologist", true)
                                         intent.putExtra("isFromParentChildCheck", true)
                                         intent.putExtra(
                                             "parentChildMapJson",
@@ -668,6 +697,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                         if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                             val intent = Intent(this, PouringActivity::class.java)
                             intent.putExtra("recipeId", recipeModel.id)
+                            intent.putExtra("from_mixologist", true)
                             startActivityForResult(intent, Constants.MoreOptionRequestCode)
                         } else {
                             Log.d("TAG", "onLogicCompleted: hello - 2 - err")
@@ -686,6 +716,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                 val intent = Intent(this, PouringActivity::class.java)
              //   intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
+                intent.putExtra("from_mixologist", true)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
 

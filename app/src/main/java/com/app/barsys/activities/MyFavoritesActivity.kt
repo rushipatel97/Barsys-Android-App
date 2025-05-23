@@ -39,9 +39,6 @@ import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
-import com.app.barsys.models.UserCuratedIngredientsBaseModel
-import com.app.barsys.models.UserCuratedIngredientsGarnishModel
-import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
@@ -89,28 +86,30 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     }
 
     private fun setLocalBroadCast() {
-        val intentFilter = IntentFilter("customRecipeBroadcastReceiver")
+        val intentFilter = IntentFilter("craftChipBroadCastReceiver")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            registerReceiver(customRecipeBroadcastReceiver, intentFilter, RECEIVER_EXPORTED)
+            registerReceiver(craftChipBroadCastReceiver, intentFilter, RECEIVER_EXPORTED)
         } else {
-            registerReceiver(customRecipeBroadcastReceiver, intentFilter)
+            registerReceiver(craftChipBroadCastReceiver, intentFilter)
         }
+
     }
 
-    val customRecipeBroadcastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
+    private val craftChipBroadCastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if ("customRecipeBroadcastReceiver" == intent.action) {
 
-                val intent = Intent()
-                intent.putExtra("tab", 2)
-                intent.putExtra("recipeId", recipeModel.id)
-                intent.putExtra("fromRecipeDetails", true)
+            // Handle the broadcast received from the service
+            if ("craftChipBroadCastReceiver" == intent.action) {
+                val resultIntent = Intent()
+                resultIntent.putExtra("tab", 2)
+                resultIntent.putExtra("recipeId", recipeModel.id)
+                resultIntent.putExtra("fromRecipeDetails", true)
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    intent.putExtra("isFromParentChildCheck", true)
-                    intent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                    resultIntent.putExtra("isFromParentChildCheck", true)
+                    resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
                 }
-                intent.putExtra("isCustom", recipeModel.isCustom != 0)
-                setResult(RESULT_OK, intent)
+                resultIntent.putExtra("isCustom", recipeModel.isCustom == 1)
+                setResult(RESULT_OK, resultIntent)
                 finish()
             }
         }
@@ -213,45 +212,22 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         if (requestCode == Constants.MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
-            val isTabSelected: Int? = data?.getIntExtra("tab", 0)
-            if (isTabSelected != null && isTabSelected != 0) {
-                val intent = Intent()
-                intent.putExtra("tab", isTabSelected)
-
-                if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean =
-                        data.getBooleanExtra("fromRecipeDetails", false)
-                    if (fromRecipeDetails == true) {
-                        val recipeId: Int = data.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean =
-                            data.getBooleanExtra("isCustom", false)
-                        intent.putExtra("recipeId", recipeId)
-                        intent.putExtra("fromRecipeDetails", true)
-                        intent.putExtra("isCustom", isCustom)
-
-                        val isFromParentChildCheck: Boolean =
-                            data.getBooleanExtra("isFromParentChildCheck", false)
-                        if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
-                            intent.putExtra("parentChildMapJson", parentChildMapJson)
-                            intent.putExtra("isFromParentChildCheck", true)
-                        }
-                    }
-                }
-
-                setResult(RESULT_OK, intent)
+            val fromRecipeDetails: Boolean? = data?.getBooleanExtra("fromRecipeDetails", false)
+            if (fromRecipeDetails != null && fromRecipeDetails) {
+                setResult(RESULT_OK, data)
                 finish()
-                return
-            }
-            val id1: Int? = data?.getIntExtra("id", 0)
-            if (id1 != 0) {
-                recipeModels.removeIf { it.id == id1 }
-                myFavoritesRv.adapter?.notifyDataSetChanged()
+            } else {
+                val id1: Int? = data?.getIntExtra("id", 0)
+                if (id1 != 0) {
+                    recipeModels.removeIf { it.id == id1 }
+                    myFavoritesRv.adapter?.notifyDataSetChanged()
 
-                val returnIntent = Intent()
-                returnIntent.putExtra("isLike", false)
-                returnIntent.putExtra("id", id1)
-                setResult(Activity.RESULT_OK, returnIntent)
+                    /*val returnIntent = Intent()
+                    returnIntent.putExtra("isLike", false)
+                    returnIntent.putExtra("id", id1)
+                    setResult(Activity.RESULT_OK, returnIntent)
+                    finish()*/
+                }
             }
         }
     }
