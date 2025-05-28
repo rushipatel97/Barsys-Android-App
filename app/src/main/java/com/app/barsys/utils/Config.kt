@@ -639,7 +639,7 @@ class Config {
                         ?.getQuantValue(recipeId, garnishModels[i].fkIngredientGarnish)!!
                 val metric: String = Constants.getMetricName(
                     AppDatabase.getDatabase(context)?.curatedIngredientsGarnishDao()
-                        ?.garnishQuantMetric(recipeId, garnishModels[i].fkIngredientGarnish) as Int
+                        ?.garnishQuantMetric(recipeId, garnishModels[i].fkIngredientGarnish) ?: 0
                 )
                 if (i + 1 == garnishModels.size) {
                     stringBuilder.append(name)

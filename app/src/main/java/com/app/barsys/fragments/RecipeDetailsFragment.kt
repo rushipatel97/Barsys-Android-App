@@ -94,8 +94,7 @@ class RecipeDetailsFragment : Fragment {
     }
 
     fun setData() {
-        glassInfoTv.text = AppDatabase.getDatabase(requireActivity())?.glassDao()
-            ?.getById(recipeModel.fkIngredientGlass)
+        glassInfoTv.text = AppDatabase.getDatabase(requireActivity())?.glassDao()?.getById(recipeModel.fkIngredientGlass) ?: "Wine/ Old Fashioned Glass"
         if (recipeModel.isCustom == 1) {
             val garnishModels: List<UserCuratedIngredientsGarnishModel> =
                 AppDatabase.getDatabase(requireActivity())!!.userCuratedIngredientsGarnishDao()

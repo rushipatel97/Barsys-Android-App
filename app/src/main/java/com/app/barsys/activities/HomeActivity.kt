@@ -185,7 +185,7 @@ import java.util.concurrent.TimeUnit
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
     ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
     RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack,
-    PartyModeDialog.OpenPartyModeCleanDialog {
+    PartyModeDialog.OpenPartyModeCleanDialog, BaseActivity.InternetDisconnected {
     lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -252,6 +252,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         "Find what you need! Search for any cocktail, ingredient, mixlist, and more with our intuitive search function."
     )
     private var scheduledExecutor: ScheduledExecutorService? = null
+    private var fromLoginFlow: Boolean = false
 
     /*private lateinit var channel: MethodChannel
     private lateinit var flutterEngine: FlutterEngine*/
@@ -262,10 +263,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private lateinit var partyModeDialog: PartyModeDialog
     private lateinit var partyModeConnectionAlert: PartyModeConnectionAlert
     private lateinit var partyModeCleanDialog: PartyModeCleanDialog
+    private var oldCount: Int = 0
 
     companion object {
         var isFromPartyMode: Boolean = false
         var isFromHomeActivity: Boolean = false
+        var isApiFailed: Boolean = false
     }
 
     private lateinit var errorDialog: ErrorDialog
@@ -302,17 +305,30 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_home)
-        Log.d("TAG", "onCreate: accessToken: ${Config.getPrefString(authToken)}")
-        setLocalBroadCast()
         activity = this
-
-        onboardingHome()
-
         init()
+        homeCalling()
+    }
+
+    private fun resetVariables() {
+        oldCount = 0
+        isApiFailed = false
+        isFromOpen = false
+        versionCount = 0
+        apiCount = 0
+        overQtyStationUpdated = false
+        countDownTimer = null
+        currentIndex = 0
+    }
+
+    private fun homeCalling() {
+        Log.d("TAG", "onCreate: accessToken: ${Config.getPrefString(authToken)}")
+        resetVariables()
+        setLocalBroadCast()
+        onboardingHome()
         if (!isNetworkConnected(this)) {
             if (!isDestroyed) {
                 setViewPager()
-
                 // comment for lock screen
                 /*if (Commons.isHostModeEnable()) {
                     setTab(1)
@@ -320,13 +336,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
                 setTab(3)
-
                 getFirebaseResult()
                 setDeepLinks()
             }
         } else {
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size != 0) {
-                val fromLoginFlow = intent.getBooleanExtra("fromLoginFlow", false)
+                fromLoginFlow = intent.getBooleanExtra("fromLoginFlow", false)
                 if (fromLoginFlow) {
                     callWithLoginApis()
                 } else {
@@ -357,10 +372,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             override fun onSkipClicked() {
                                 callingCommonApis()
                             }
-                        })
-
+                        }
+                    )
                 }
-
             }
             if (Config.getPrefString(authToken) != "") {
                 callSessionApi()
@@ -430,7 +444,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             viewPager.visibility = View.GONE
         }
         startTimer()
-
+        getBuParentIngredients(this, Constants.GetBuParentIngredients)
         getExploreVideos(this, GetExploreVideos)
         getBlogs(this, GetBlogs)
         getRecipeApicall(this, RecipeApiCall)
@@ -453,10 +467,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             this,
             Constants.UserRecipeGetApiCall2
         )
-        getBuParentIngredients(this, Constants.GetBuParentIngredients)
         getVersion(this, Constants.FirstVersionApiCall)
         setTab(3)
         getFirebaseResult()
+    }
+
+    override fun onDisconnection() {
+        if (!isNetworkConnected(this)) {
+            println("Barsys :::: I am here on disconnection::")
+            showConnectDialog(this, 1)
+        } else {
+            /*finishAffinity()
+            val intent = Intent(this, HomeActivity::class.java)
+            intent.putExtra("fromLoginFlow", true)
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            startActivity(intent)*/
+            homeCalling()
+        }
     }
 
     private fun setDeepLinks() {
@@ -527,10 +554,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     private fun init() {
         registerScreenName(javaClass.simpleName)
-
         initDrawer()
         viewPager = findViewById(R.id.viewPager)
-
         val homeView: View = findViewById(R.id.homeView)
         val createView: View = findViewById(R.id.createView)
         val exploreView: View = findViewById(R.id.exploreView)
@@ -689,8 +714,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val storeLayout = findViewById<LinearLayout>(R.id.store_layout)
         val logoutTv = findViewById<TextView>(R.id.logoutTv)
         val versionTv = findViewById<TextView>(R.id.version_tv)
-        userNameTv = findViewById<TextView>(R.id.userNameTv)
-        profileImg = findViewById<RoundedImageView>(R.id.profileImg)
+        userNameTv = findViewById(R.id.userNameTv)
+        profileImg = findViewById(R.id.profileImg)
         closeImg = findViewById(R.id.close_img)
         deviceIcon = findViewById(R.id.deviceIcon)
         bluetoothIv = findViewById(R.id.bluetoothIv)
@@ -1109,7 +1134,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
              }*/
 
             val intent = Intent(this, AllMixListActivity::class.java)
-            (activity as HomeActivity).startActivityForResult(intent, MoreOptionRequestCode)
+            startActivityForResult(intent, MoreOptionRequestCode)
         }
 
         favoriteLayout.setOnClickListener {
@@ -2442,11 +2467,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-
     private fun incrementApiCall() {
         apiCount += 1
-        val progress = (apiCount.toDouble() / versionCount.toDouble() * 100).toInt()
-
+        if (!isApiFailed) {
+            oldCount = (apiCount.toDouble() / versionCount.toDouble() * 100).toInt()
+        }
+        println("Barsys::::::: checking api failed::::: $isApiFailed, $apiCount, ${progressBar.progress}")
+        val progress = if (!isApiFailed) (apiCount.toDouble() / versionCount.toDouble() * 100).toInt() else oldCount
         Handler(Looper.getMainLooper()).post {
             progressBar.progress = progress
         }
@@ -2470,10 +2497,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                  Handler(Looper.getMainLooper()).postDelayed({
                      fileProgressDialog = null
                  }, 100)*/
-                progressLayout.visibility = View.GONE
-                bottomView.visibility = View.VISIBLE
-                viewPager.visibility = View.VISIBLE
-                stopTimer()
+                if (!isApiFailed) {
+                    progressLayout.visibility = View.GONE
+                    bottomView.visibility = View.VISIBLE
+                    viewPager.visibility = View.VISIBLE
+                    stopTimer()
+                }
 
                 /*val intent = Intent(this, BarsysGuideActivity::class.java)
                 startActivity(intent)*/

@@ -767,23 +767,23 @@ class ExploreFragment : Fragment() {
     }
 
     fun onlyStarterKitAndProductsVisible() {
-        layout1.visibility = View.GONE
-        layout2.visibility = View.GONE
-        layout3.visibility = View.GONE
-        layout4.visibility = View.GONE
-        layout6.visibility = View.GONE
-        layout7.visibility = View.GONE
-        layout8.visibility = View.GONE
+        if (::layout1.isInitialized) layout1.visibility = View.GONE
+        if (::layout2.isInitialized) layout2.visibility = View.GONE
+        if (::layout3.isInitialized) layout3.visibility = View.GONE
+        if (::layout4.isInitialized) layout4.visibility = View.GONE
+        if (::layout6.isInitialized) layout6.visibility = View.GONE
+        if (::layout7.isInitialized) layout7.visibility = View.GONE
+        if (::layout8.isInitialized) layout8.visibility = View.GONE
     }
 
     fun showAll() {
-        layout1.visibility = View.VISIBLE
-        layout2.visibility = View.VISIBLE
-        layout3.visibility = View.VISIBLE
-        layout4.visibility = View.VISIBLE
-        layout6.visibility = View.VISIBLE
-        layout7.visibility = View.VISIBLE
-        layout8.visibility = View.VISIBLE
+        if (::layout1.isInitialized) layout1.visibility = View.VISIBLE
+        if (::layout2.isInitialized) layout2.visibility = View.VISIBLE
+        if (::layout3.isInitialized) layout3.visibility = View.VISIBLE
+        if (::layout4.isInitialized) layout4.visibility = View.VISIBLE
+        if (::layout6.isInitialized) layout6.visibility = View.VISIBLE
+        if (::layout7.isInitialized) layout7.visibility = View.VISIBLE
+        if (::layout8.isInitialized) layout8.visibility = View.VISIBLE
     }
 
 }

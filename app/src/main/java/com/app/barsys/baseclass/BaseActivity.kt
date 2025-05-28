@@ -1,9 +1,9 @@
 package com.app.barsys.baseclass
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
+import android.app.Dialog
 import android.bluetooth.BluetoothAdapter
 import android.content.BroadcastReceiver
 import android.content.ContentResolver
@@ -32,6 +32,9 @@ import android.provider.MediaStore
 import android.provider.Settings
 import android.text.Html
 import android.util.Log
+import android.view.LayoutInflater
+import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
@@ -232,7 +235,6 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 open class BaseActivity : AppCompatActivity() {
-
     open fun getRoundedCornerBitmap(bitmap: Bitmap, radius: Float): Bitmap? {
         val output = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
@@ -318,7 +320,6 @@ open class BaseActivity : AppCompatActivity() {
 
     open fun checkMachineExistence(context: Context?, machineCode: String?, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
-
         Log.d("TAG", "checkMachineExistence: $machineCode")
         val apiService: BarsysInterfaces =
             ApiClient.client?.create(BarsysInterfaces::class.java)!!
@@ -1736,6 +1737,7 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context!!)
     }
 
+    private var isDialogShowing: Boolean = false
     private fun callService(call: Call<JsonElement>, tag: String, context: Context) {
         if (!isNetworkConnected(context)) {
             if (context is Activity && !context.isDestroyed) {
@@ -1872,6 +1874,7 @@ open class BaseActivity : AppCompatActivity() {
                     } else {
                         val responseBody = response.errorBody()
                         try {
+                            Log.w("Barsys::::", "onResponse: I am in try block hHEHHAL:LJFd;sjad;lf")
                             if (responseBody != null) {
                                 val jObjError = JSONObject(responseBody.string())
                                 if (tag.equals("loginV1")) {
@@ -1881,7 +1884,7 @@ open class BaseActivity : AppCompatActivity() {
                                     Log.d("TAG", "onResponse: ${jObjError.getString("msg")} $tag")
                                 } else {
                                     //   if (tag != "loginApiCall") {
-                                    when {
+                                    /*when {
                                         //  jObjError.has("error") && jObjError.getString("error") == "Accesstoken Invalid" -> logout()
                                         jObjError.has("msg") -> showMessage(
                                             context, jObjError.getString("msg")
@@ -1890,13 +1893,15 @@ open class BaseActivity : AppCompatActivity() {
                                         jObjError.has("message") -> showMessage(
                                             context, jObjError.getString("message")
                                         )
-                                    }
+                                    }*/
                                     //  }
                                 }
 
 
                             }
                         } catch (e: Exception) {
+                            Log.w("Barsys::::", "onResponse: I am in catch block hHEHHAL:LJFd;sjad;lf")
+                            showConnectDialog(context, 2)
                             e.printStackTrace()
                         }
                     }
@@ -1904,12 +1909,58 @@ open class BaseActivity : AppCompatActivity() {
             }
 
             override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                if (context is Activity && !context.isDestroyed) {
+                    if (!showConnectionDialog(context, 1)) {
+                        return
+                    }
+                }
                 Log.d("Progreesss", "REACHED FAILED TAG $tag")
                 if (loginStrings.contains(tag) || context !is HomeActivity) {
                     dismissProgressBar(context)
                 }
             }
         })
+    }
+
+    interface InternetDisconnected {
+        fun onDisconnection()
+    }
+    fun showConnectionDialog(context: Context, showForWhich: Int) : Boolean {
+        println("Barsys:::::: isNetworkConnected:::::: ${isNetworkConnected(this)}")
+        return if (!isNetworkConnected(context)) {
+            showConnectDialog(context, showForWhich)
+            false
+        } else {
+            true
+        }
+    }
+
+    fun showConnectDialog(context: Context, showForWhich: Int) {
+        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_internet_connnectivity, null,  false)
+        val dialog = Dialog(context)
+        dialog.window?.setBackgroundDrawableResource(R.color.transparant)
+        dialog.setContentView(dialogView)
+        dialog.setCancelable(false)
+        val retryButton = dialogView.findViewById<Button>(R.id.btnRetry)
+        val tvMessage = dialogView.findViewById<TextView>(R.id.tvMessage)
+        HomeActivity.isApiFailed = true
+        if (showForWhich == 1) {
+            tvMessage.text = context.getString(R.string.something_went_wrong)
+        } else if (showForWhich == 2) {
+            tvMessage.text = context.getString(R.string.something_went_wrong)
+        }
+        retryButton.setOnClickListener {
+            isDialogShowing = false
+            if (context is InternetDisconnected) {
+                context.onDisconnection()
+            }
+            dialog.dismiss()
+        }
+        dialog.dismiss()
+        if (!isDialogShowing) {
+            isDialogShowing = true
+            dialog.show()
+        }
     }
 
     fun isNetworkConnected(context: Context): Boolean {
@@ -2010,6 +2061,7 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     fun dismissProgressBar(context: Context) {
+        Log.e("Barsys_Logs::::", "Dialog Dismissing.")
         try {
             if (::context.isInitialized && !(context as Activity).isDestroyed && !context.isFinishing && myProgressDialog != null && myProgressDialog!!.isShowing) {
                 myProgressDialog!!.dismiss()

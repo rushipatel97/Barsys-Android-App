@@ -168,7 +168,6 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
                 curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
             }
-
         }
         recipeModel.curatedIngredientsGarnishModels = garnishes
         return recipeModel

@@ -372,4 +372,5 @@
     <string name="configure_your_barsys_360">Configure your Barsys 360 with the right ingredients in each slot.</string>
     <string name="set_up_my_station">Set Up My Station</string>
     <string name="proceed_to_fill_stations">Proceed to Fill Stations</string>
+    <string name="something_went_wrong">Something went wrong. Please check your internet connection and try again.</string>
 </resources>

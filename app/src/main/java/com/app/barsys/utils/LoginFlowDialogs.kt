@@ -32,6 +32,7 @@ import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -101,7 +102,7 @@ class LoginFlowDialogs {
                                 if (AppDatabase.getDatabase(context)?.recipeDao()
                                         ?.getAllLimit(10)?.size == 0
                                 ) {
-                                    (context as HomeActivity).callingCommonApis()
+                                    context.callingCommonApis()
                                 }
 
                             }
@@ -341,7 +342,7 @@ class LoginFlowDialogs {
                 val editText4Str = editText4.text.toString().trim()
                 val finalStr = editText1Str + editText2Str + editText3Str + editText4Str
                 if (finalStr.length >= 4) {
-                    if (phoneNumber!!.contains("9173616211")) {
+                    if (phoneNumber.contains("9173616211")) {
                         if (finalStr.equals("1111")) {
                             if (checkAllDataUpdated(context)) {
                                 Config.setPrefBoolean(Constants.codeVerified, true)
@@ -362,7 +363,7 @@ class LoginFlowDialogs {
                     } else {
                         (context as BaseActivity).verifyphonenumberOTP(
                             context,
-                            phoneNumber!!,
+                            phoneNumber,
                             finalStr,
                             "signupOtp"
                         )
@@ -377,7 +378,7 @@ class LoginFlowDialogs {
             }
             resendCodeTv.setOnClickListener {
 
-                (context as BaseActivity).verifyphonenumberv1(context, phoneNumber!!, "verifyPhone")
+                (context as BaseActivity).verifyphonenumberv1(context, phoneNumber, "verifyPhone")
 
                 timerTv.visibility = View.VISIBLE
                 resendCodeTv.setTextColor(context.resources.getColor(R.color.text_color_dark_grey2))
@@ -485,16 +486,16 @@ class LoginFlowDialogs {
             }
 
             val dobDialog = Dialog(context, R.style.CustomDialogStyle)
-            dobDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            dobDialog!!.setCancelable(false)
-            dobDialog!!.setContentView(R.layout.dialog_dob)
+            dobDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            dobDialog.setCancelable(false)
+            dobDialog.setContentView(R.layout.dialog_dob)
 
-            val backBtn = dobDialog!!.findViewById<ImageView>(R.id.backBtn)
-            val nextTv = dobDialog!!.findViewById<TextView>(R.id.nextTv)
-            val monthEdt = dobDialog!!.findViewById<EditTextBackEvent>(R.id.monthEdt)
-            val dayEdt = dobDialog!!.findViewById<EditTextBackEvent>(R.id.dayEdt)
-            val yearEdt = dobDialog!!.findViewById<EditTextBackEvent>(R.id.yearEdt)
-            val errorTv = dobDialog!!.findViewById<TextView>(R.id.errorTv)
+            val backBtn = dobDialog.findViewById<ImageView>(R.id.backBtn)
+            val nextTv = dobDialog.findViewById<TextView>(R.id.nextTv)
+            val monthEdt = dobDialog.findViewById<EditTextBackEvent>(R.id.monthEdt)
+            val dayEdt = dobDialog.findViewById<EditTextBackEvent>(R.id.dayEdt)
+            val yearEdt = dobDialog.findViewById<EditTextBackEvent>(R.id.yearEdt)
+            val errorTv = dobDialog.findViewById<TextView>(R.id.errorTv)
 
             monthEdt.addTextChangedListener(createTextWatcher(monthEdt, dayEdt, 2))
 
@@ -519,7 +520,7 @@ class LoginFlowDialogs {
 
 
             backBtn?.setOnClickListener {
-                dobDialog!!.dismiss()
+                dobDialog.dismiss()
                 if (isFromLogin) {
                     loginDialog(context)
                 } else {
@@ -578,10 +579,10 @@ class LoginFlowDialogs {
                     if (!drinking_age.isNullOrEmpty() && drinking_age.isDigitsOnly()) {
                         val warningMessage =
                             context.resources.getString(R.string.age_warning, drinking_age)
-                        errorTv.setText(warningMessage)
+                        errorTv.text = warningMessage
                     } else {
                         val warningMessage = context.resources.getString(R.string.age_warning, "25")
-                        errorTv.setText(warningMessage)
+                        errorTv.text = warningMessage
                     }
                     return@setOnClickListener
                 }
@@ -590,12 +591,12 @@ class LoginFlowDialogs {
                 val date1: Date = dateFormat.parse(finalStr) ?: Date()
                 val timeInMillis: Long = date1.time
                 val userUpdateModel = UserModelUpdate(phoneString, timeInMillis, "1")
-                (context as BaseActivity).updateUser(context, userUpdateModel, "updateUser")
+                context.updateUser(context, userUpdateModel, "updateUser")
                 dobDialog.dismiss()
 
             }
 
-            dobDialog!!.show()
+            dobDialog.show()
         }
 
         fun enterNameDialog(context: Context) {
@@ -604,17 +605,17 @@ class LoginFlowDialogs {
             }
 
             val nameDialog = Dialog(context, R.style.CustomDialogStyle)
-            nameDialog!!.requestWindowFeature(Window.FEATURE_NO_TITLE)
-            nameDialog!!.setCancelable(false)
-            nameDialog!!.setContentView(R.layout.dialog_enter_name)
+            nameDialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+            nameDialog.setCancelable(false)
+            nameDialog.setContentView(R.layout.dialog_enter_name)
 
-            val backBtn = nameDialog!!.findViewById<ImageView>(R.id.backBtn)
-            val nextTv = nameDialog!!.findViewById<TextView>(R.id.nextTv)
-            val firstNameEt = nameDialog!!.findViewById<EditTextBackEvent>(R.id.firstNameEt)
+            val backBtn = nameDialog.findViewById<ImageView>(R.id.backBtn)
+            val nextTv = nameDialog.findViewById<TextView>(R.id.nextTv)
+            val firstNameEt = nameDialog.findViewById<EditTextBackEvent>(R.id.firstNameEt)
 
 
             backBtn?.setOnClickListener {
-                nameDialog!!.dismiss()
+                nameDialog.dismiss()
                 if (isFromLogin) {
                     loginDialog(context)
                 } else {
@@ -632,8 +633,8 @@ class LoginFlowDialogs {
                 if (fullName.isNotEmpty()) {
                     nameDialog.dismiss()
                     val dateOfBirth = Config.getPrefLong(Constants.userDob)
-                    val userUpdateModel = UserModelUpdate(fullName, dateOfBirth!!, "1", "")
-                    (context as BaseActivity).updateUser(
+                    val userUpdateModel = UserModelUpdate(fullName, dateOfBirth, "1", "")
+                    context.updateUser(
                         context,
                         userUpdateModel,
                         "updateUserForName"
@@ -646,7 +647,7 @@ class LoginFlowDialogs {
                 }
             }
 
-            nameDialog!!.show()
+            nameDialog.show()
         }
 
         fun enterPreferenceOneDialog(
@@ -968,123 +969,125 @@ class LoginFlowDialogs {
                     return@setOnClickListener
                 }
 
-              try {
-                  var preferenceQuestionModel: PreferenceQuestionsModel =
-                      preferenceQuestionList[currentQuestionPosition]
+                try {
+                    var preferenceQuestionModel: PreferenceQuestionsModel =
+                        preferenceQuestionList[currentQuestionPosition]
 
-                  var addPreferenceQuestionsModel = AddPreferenceQuestionsModel()
+                    var addPreferenceQuestionsModel = AddPreferenceQuestionsModel()
 
-                  addPreferenceQuestionsModel.fk_preferences_questions_id =
-                      preferenceQuestionModel.id
-                  addPreferenceQuestionsModel.fk_user_id = Config.getPrefInt(Constants.userId)
-                  addPreferenceQuestionsModel.title = preferenceQuestionModel.title
-                  addPreferenceQuestionsModel.descriptions = preferenceQuestionModel.descriptions
-                  addPreferenceQuestionsModel.fk_preferences_questions_answer_options_id =
-                      selectedAnswerOptionList!!.map { it.id }.joinToString(",")
-                  for (option in selectedAnswerOptionList) {
-                      option.title?.let {
-                          answerOptionList.add(it)  // Add the title if it's not null
-                      }
-                  }
-                  println("selectedAnswerOptionList $answerOptionList")
-                  if(answerOptionList.isNotEmpty()) {
-                      (context as HomeActivity).preferencesCustomEvent(answerOptionList)
-                  }
-                  (context as BaseActivity).addPreferenceQuestions(
-                      context, addPreferenceQuestionsModel,
-                      Constants.AddLastPreferenceQuestion
-                  )
+                    addPreferenceQuestionsModel.fk_preferences_questions_id =
+                        preferenceQuestionModel.id
+                    addPreferenceQuestionsModel.fk_user_id = Config.getPrefInt(Constants.userId)
+                    addPreferenceQuestionsModel.title = preferenceQuestionModel.title
+                    addPreferenceQuestionsModel.descriptions = preferenceQuestionModel.descriptions
+                    addPreferenceQuestionsModel.fk_preferences_questions_answer_options_id =
+                        selectedAnswerOptionList!!.map { it.id }.joinToString(",")
+                    for (option in selectedAnswerOptionList) {
+                        option.title?.let {
+                            answerOptionList.add(it)  // Add the title if it's not null
+                        }
+                    }
+                    println("selectedAnswerOptionList $answerOptionList")
+                    if (answerOptionList.isNotEmpty()) {
+                        if (context is HomeActivity) {
+                            context.preferencesCustomEvent(answerOptionList)
+                        }
+                    }
+                    (context as BaseActivity).addPreferenceQuestions(
+                        context, addPreferenceQuestionsModel,
+                        Constants.AddLastPreferenceQuestion
+                    )
 
-                  if (preferenceQuestionList.size - 1 > currentQuestionPosition) {
-                      currentQuestionPosition++
-                      selectedCategories = 0
-                      selectedAnswerOptionList!!.clear()
+                    if (preferenceQuestionList.size - 1 > currentQuestionPosition) {
+                        currentQuestionPosition++
+                        selectedCategories = 0
+                        selectedAnswerOptionList.clear()
 
-                      //////////// Set Answer Data  //////////////////
-                      for (i in preferenceQuestionList[currentQuestionPosition].optionAnswerModelList.indices) {
-                          var isItemClick = false
-                          val textView = TextView(context)
-                          textView.text =
-                              preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i].title
-                          val layoutParams = FlexboxLayout.LayoutParams(
-                              FlexboxLayout.LayoutParams.WRAP_CONTENT,
-                              Commons().dpToPx2(38, context).toInt()
-                          )
-                          layoutParams.setMargins(
-                              0,
-                              Commons().dpToPx2(5, context).toInt(),
-                              Commons().dpToPx2(5, context).toInt(),
-                              0
-                          )
-                          textView.layoutParams = layoutParams
-                          textView.gravity = Gravity.CENTER
-                          textView.background =
-                              AppCompatResources.getDrawable(
-                                  context,
-                                  R.drawable.capsule_shape_round_corner
-                              )
-                          textView.setPadding(
-                              Commons().dpToPx2(17, context).toInt(),
-                              Commons().dpToPx2(5, context).toInt(),
-                              Commons().dpToPx2(17, context).toInt(),
-                              Commons().dpToPx2(5, context).toInt()
-                          )
-                          textView.textSize = Commons()
-                              .dpToPx2(4, context)
-                          var typeface: Typeface? = null
-                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                              typeface = context.resources.getFont(R.font.inter_medium)
-                          }
-                          if (typeface != null) {
-                              textView.typeface = typeface
-                          }
-                          textView.setTextColor(context.resources.getColor(R.color.white))
+                        //////////// Set Answer Data  //////////////////
+                        for (i in preferenceQuestionList[currentQuestionPosition].optionAnswerModelList.indices) {
+                            var isItemClick = false
+                            val textView = TextView(context)
+                            textView.text =
+                                preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i].title
+                            val layoutParams = FlexboxLayout.LayoutParams(
+                                FlexboxLayout.LayoutParams.WRAP_CONTENT,
+                                Commons().dpToPx2(38, context).toInt()
+                            )
+                            layoutParams.setMargins(
+                                0,
+                                Commons().dpToPx2(5, context).toInt(),
+                                Commons().dpToPx2(5, context).toInt(),
+                                0
+                            )
+                            textView.layoutParams = layoutParams
+                            textView.gravity = Gravity.CENTER
+                            textView.background =
+                                AppCompatResources.getDrawable(
+                                    context,
+                                    R.drawable.capsule_shape_round_corner
+                                )
+                            textView.setPadding(
+                                Commons().dpToPx2(17, context).toInt(),
+                                Commons().dpToPx2(5, context).toInt(),
+                                Commons().dpToPx2(17, context).toInt(),
+                                Commons().dpToPx2(5, context).toInt()
+                            )
+                            textView.textSize = Commons()
+                                .dpToPx2(4, context)
+                            var typeface: Typeface? = null
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                typeface = context.resources.getFont(R.font.inter_medium)
+                            }
+                            if (typeface != null) {
+                                textView.typeface = typeface
+                            }
+                            textView.setTextColor(context.resources.getColor(R.color.white))
 
-                          textView.setOnClickListener {
-                              isItemClick = !isItemClick
-                              if (isItemClick) {
-                                  selectedCategories++
-                                  textView.setTextColor(context.resources.getColor(R.color.black))
-                                  textView.background =
-                                      AppCompatResources.getDrawable(
-                                          context,
-                                          R.drawable.capsule_shape_fill_round_corner
-                                      )
-                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                      typeface = context.resources.getFont(R.font.inter_semibold)
-                                  }
-                                  if (typeface != null) {
-                                      textView.typeface = typeface
-                                  }
-                                  selectedAnswerOptionList!!.add(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
-                              } else {
-                                  selectedCategories--
-                                  textView.setTextColor(context.resources.getColor(R.color.white))
-                                  textView.background =
-                                      AppCompatResources.getDrawable(
-                                          context,
-                                          R.drawable.capsule_shape_round_corner
-                                      )
-                                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                                      typeface = context.resources.getFont(R.font.inter_medium)
-                                  }
-                                  if (typeface != null) {
-                                      textView.typeface = typeface
-                                  }
-                                  selectedAnswerOptionList!!.remove(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
-                              }
-                          }
-                          flexboxLayout.addView(textView)
-                      }
-                      ////////////////////////////////////////////////////////////////////////////////////////////
-                  } else {
-                      Config.setPrefBoolean(Constants.preferenceTwo, true)
-                      preferenceTwoDialog!!.dismiss()
-                  }
-              }catch (e: Exception) {
-                  e.printStackTrace()
-                  println("Selectcategories==> ${e.message}")
-              }
+                            textView.setOnClickListener {
+                                isItemClick = !isItemClick
+                                if (isItemClick) {
+                                    selectedCategories++
+                                    textView.setTextColor(context.resources.getColor(R.color.black))
+                                    textView.background =
+                                        AppCompatResources.getDrawable(
+                                            context,
+                                            R.drawable.capsule_shape_fill_round_corner
+                                        )
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                        typeface = context.resources.getFont(R.font.inter_semibold)
+                                    }
+                                    if (typeface != null) {
+                                        textView.typeface = typeface
+                                    }
+                                    selectedAnswerOptionList.add(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
+                                } else {
+                                    selectedCategories--
+                                    textView.setTextColor(context.resources.getColor(R.color.white))
+                                    textView.background =
+                                        AppCompatResources.getDrawable(
+                                            context,
+                                            R.drawable.capsule_shape_round_corner
+                                        )
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                                        typeface = context.resources.getFont(R.font.inter_medium)
+                                    }
+                                    if (typeface != null) {
+                                        textView.typeface = typeface
+                                    }
+                                    selectedAnswerOptionList.remove(preferenceQuestionList[currentQuestionPosition].optionAnswerModelList[i])
+                                }
+                            }
+                            flexboxLayout.addView(textView)
+                        }
+                        ////////////////////////////////////////////////////////////////////////////////////////////
+                    } else {
+                        Config.setPrefBoolean(Constants.preferenceTwo, true)
+                        preferenceTwoDialog!!.dismiss()
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    println("Selectcategories==> ${e.message}")
+                }
             }
 
 
@@ -1323,7 +1326,7 @@ class LoginFlowDialogs {
                 flagImageView.setImageResource(flagDrawableResID)
                 picker.dismiss()
             }
-            picker.show((context as BaseActivity).supportFragmentManager, "COUNTRY_PICKER")
+            picker.show(context.supportFragmentManager, "COUNTRY_PICKER")
         }
 
         fun setCountryBaseOnTimeZone(
@@ -1369,7 +1372,7 @@ class LoginFlowDialogs {
             } else {
                 Handler().postDelayed(Runnable {
                     if (!countyFlag.isNullOrEmpty()) {
-                        flagImageView.loadUrl(countyFlag!!)
+                        flagImageView.loadUrl(countyFlag)
                     }
 
                 }, 100)

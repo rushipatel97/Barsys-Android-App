@@ -103,6 +103,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     private lateinit var aboutTv: TextView
     private lateinit var recipeTv: TextView
     private lateinit var titleTv: TextView
+    private lateinit var party_mode_craftTv: TextView
     private lateinit var recipeViewPager: ViewPager
     private lateinit var party_mode_bottomOptionLayout: RelativeLayout
     private lateinit var bottomOptionLayout: RelativeLayout
@@ -359,10 +360,28 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
         if (fromPartyModeMixlists) {
             party_mode_bottomOptionLayout = findViewById(R.id.party_mode_bottomOptionLayout)
+            party_mode_craftTv = findViewById(R.id.party_mode_craftTv)
             party_mode_bottomOptionLayout.visibility = View.VISIBLE
             likeImg.visibility = View.GONE
             addMixListImg.visibility = View.GONE
             shareImageView.visibility = View.GONE
+            party_mode_craftTv.setOnClickListener {
+                if (!Commons.isSuccessLogin(this)) {
+                    Commons.showLoginAskingDialog(this)
+                    return@setOnClickListener
+                } else {
+                    if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                        return@setOnClickListener
+                    }
+                }
+
+                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (checkPerishableIngredientsInStationsDialog(this@RecipeActivity)) {
+                        return@setOnClickListener
+                    }
+                }
+                createRecipe()
+            }
         }
 
         if (isFromMixologist) {
@@ -508,204 +527,14 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 }
             }
 
-            if (mBindedService != null && mBindedService!!.btConnect) {
-                isFromRecipeActivity = true
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
 
-                    if (checkPerishableIngredientsInStationsDialog(this@RecipeActivity)) {
-                        return@setOnClickListener
-                    }
-
-                    val stationModelList =
-                        AppDatabase.getDatabase(this)!!.stationDao().all
-                    var isIngredientsQtyAvailable = false
-                    var isMixerQtyAvailable = false
-                    var isCheckParentChild = false
-                    isItemAvailable = false
-                    val allIds: MutableList<Int> = java.util.ArrayList()
-                    mixerallIds.clear()
-                    mixerallIds = java.util.ArrayList()
-                    parentChildMap.clear()
-
-                    if (stationModelList.isNotEmpty()) {
-                        val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
-                            it.fkIngredientBase != 0
-                        }
-
-                        if (filteredIngredients.isNotEmpty()) {
-                            for (liquor in filteredIngredients) {
-                                allIds.add(liquor.fkIngredientBase)
-                            }
-                            /* for (liquor in filteredIngredients) {
-                                 isItemAvailable = Constants.isStationInIngredientsList(
-                                     stationModelList as ArrayList<StationModel>,
-                                     liquor
-                                 )
-                                 if (!isItemAvailable) {
-                                     break
-                                 }
-                             }*/
-                        }
-                        mixerallIds.clear()
-
-                        if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                            for (mixer in recipeModel.curatedMixersBaseModels) {
-                                mixerallIds.add(mixer.fkIngredientMixer)
-                            }
-
-                            for (mixer in recipeModel.curatedMixersBaseModels) {
-                                isItemAvailable = Constants.isStationInMixerList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    mixer
-                                )
-                                if (!isItemAvailable) {
-                                    break
-                                }
-                            }
-                        } else {
-                            for (mixer in recipeModel.curatedMixersBaseModels) {
-                                mixerallIds.add(mixer.fkIngredientMixer)
-                            }
-                        }
-
-                        if (!isItemAvailable) {
-                            isCheckParentChild = true
-                            myProgressDialog = MyProgressDialog.show(this, "", "")
-                            setLogic(object : LogicCallback {
-                                override fun onLogicCompleted() {
-                                    // UI thread par ProgressDialog ko dismiss karna
-                                    Handler(Looper.getMainLooper()).post {
-                                        isCheckParentChild = false
-                                        if (allIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
-                                            outer@ for ((originalId, stationId) in parentChildMap) {
-                                                for (itemIngredients in filteredIngredients) {
-                                                    if (itemIngredients.fkIngredientBase == originalId) {
-                                                        isIngredientsQtyAvailable =
-                                                            Constants.isQtyInParentChildList(
-                                                                stationModelList as ArrayList<StationModel>,
-                                                                stationId,
-                                                                itemIngredients.baseQuantValue
-                                                            )
-                                                        if (!isIngredientsQtyAvailable) {
-                                                            break@outer
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-
-                                        if (mixerallIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
-                                            outer@ for ((originalId, stationId) in parentChildMap) {
-                                                for (mixer in recipeModel.curatedMixersBaseModels) {
-                                                    if (mixer.fkIngredientMixer == originalId) {
-                                                        isMixerQtyAvailable =
-                                                            Constants.isQtyInParentChildList(
-                                                                stationModelList as ArrayList<StationModel>,
-                                                                stationId,
-                                                                mixer.mixerQuantValue
-                                                            )
-                                                        if (!isMixerQtyAvailable) {
-                                                            break@outer
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                        }
-
-                                        if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
-                                            val gson = Gson()
-                                            val parentChildMapJson = gson.toJson(parentChildMap)
-
-                                            val intent = Intent(
-                                                applicationContext,
-                                                PouringActivity::class.java
-                                            )
-                                            intent.putExtra("recipeId", recipeModel.id)
-                                            intent.putExtra("isFromParentChildCheck", true)
-                                            intent.putExtra("from_mixologist", isFromMixologist)
-                                            intent.putExtra(
-                                                "parentChildMapJson",
-                                                parentChildMapJson
-                                            )
-                                            startActivityForResult(
-                                                intent,
-                                                Constants.MoreOptionRequestCode
-                                            )
-                                        } else {
-                                            if (!isItemAvailable) {
-                                                showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
-                                            } else {
-                                                showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
-                                            }
-                                        }
-
-                                        if (myProgressDialog != null && myProgressDialog!!.isShowing) {
-                                            myProgressDialog!!.dismiss()
-                                        }
-                                    }
-                                }
-                            }, allIds, stationModelList)
-                        }
-
-                        if (filteredIngredients.isNotEmpty()) {
-                            for (liquor in filteredIngredients) {
-                                isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    liquor,
-                                    isIngredientsQtyAvailable
-                                )
-                                if (!isIngredientsQtyAvailable) {
-                                    break
-                                }
-                            }
-                        } else {
-                            isIngredientsQtyAvailable = true
-                        }
-
-                        if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
-                            for (mixer in recipeModel.curatedMixersBaseModels) {
-                                isMixerQtyAvailable = Constants.isQtyInMixerList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    mixer,
-                                    isMixerQtyAvailable
-                                )
-                                if (!isMixerQtyAvailable) {
-                                    break
-                                }
-                            }
-                        } else {
-                            isMixerQtyAvailable = true
-                        }
-
-                        if (!isCheckParentChild) {
-                            if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
-                                val intent = Intent(this, PouringActivity::class.java)
-                                intent.putExtra("recipeId", recipeModel.id)
-                                intent.putExtra("from_mixologist", isFromMixologist)
-                                startActivityForResult(intent, Constants.MoreOptionRequestCode)
-                            } else {
-                                if (!isItemAvailable) {
-                                    showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
-                                } else {
-                                    showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
-                                }
-
-                            }
-                        }
-
-                    } else {
-                        showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
-                    }
-                } else {
-                    val intent = Intent(this, PouringActivity::class.java)
-                    intent.putExtra("recipeId", recipeModel.id)
-                    intent.putExtra("from_mixologist", isFromMixologist)
-                    startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                if (checkPerishableIngredientsInStationsDialog(this@RecipeActivity)) {
+                    return@setOnClickListener
                 }
-            } else {
-                //showToast(resources.getString(R.string.str_device_not_connected))
-                openDeviceConnectPopup()
             }
+
+            createRecipe()
         }
 
         val buttons = listOf<TextView>(aboutTv, recipeTv)
@@ -780,6 +609,202 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             clickOnBluetooth()
 
+        }
+    }
+
+    private fun createRecipe() {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            isFromRecipeActivity = true
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                val stationModelList =
+                    AppDatabase.getDatabase(this)!!.stationDao().all
+                var isIngredientsQtyAvailable = false
+                var isMixerQtyAvailable = false
+                var isCheckParentChild = false
+                isItemAvailable = false
+                val allIds: MutableList<Int> = java.util.ArrayList()
+                mixerallIds.clear()
+                mixerallIds = java.util.ArrayList()
+                parentChildMap.clear()
+
+                if (stationModelList.isNotEmpty()) {
+                    val filteredIngredients = recipeModel.curatedIngredientsBaseModels.filter {
+                        it.fkIngredientBase != 0
+                    }
+
+                    if (filteredIngredients.isNotEmpty()) {
+                        for (liquor in filteredIngredients) {
+                            allIds.add(liquor.fkIngredientBase)
+                        }
+                        /* for (liquor in filteredIngredients) {
+                             isItemAvailable = Constants.isStationInIngredientsList(
+                                 stationModelList as ArrayList<StationModel>,
+                                 liquor
+                             )
+                             if (!isItemAvailable) {
+                                 break
+                             }
+                         }*/
+                    }
+                    mixerallIds.clear()
+
+                    if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                        for (mixer in recipeModel.curatedMixersBaseModels) {
+                            mixerallIds.add(mixer.fkIngredientMixer)
+                        }
+
+                        for (mixer in recipeModel.curatedMixersBaseModels) {
+                            isItemAvailable = Constants.isStationInMixerList(
+                                stationModelList as ArrayList<StationModel>,
+                                mixer
+                            )
+                            if (!isItemAvailable) {
+                                break
+                            }
+                        }
+                    } else {
+                        for (mixer in recipeModel.curatedMixersBaseModels) {
+                            mixerallIds.add(mixer.fkIngredientMixer)
+                        }
+                    }
+
+                    if (!isItemAvailable) {
+                        isCheckParentChild = true
+                        myProgressDialog = MyProgressDialog.show(this, "", "")
+                        setLogic(object : LogicCallback {
+                            override fun onLogicCompleted() {
+                                // UI thread par ProgressDialog ko dismiss karna
+                                Handler(Looper.getMainLooper()).post {
+                                    isCheckParentChild = false
+                                    if (allIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
+                                        outer@ for ((originalId, stationId) in parentChildMap) {
+                                            for (itemIngredients in filteredIngredients) {
+                                                if (itemIngredients.fkIngredientBase == originalId) {
+                                                    isIngredientsQtyAvailable =
+                                                        Constants.isQtyInParentChildList(
+                                                            stationModelList as ArrayList<StationModel>,
+                                                            stationId,
+                                                            itemIngredients.baseQuantValue
+                                                        )
+                                                    if (!isIngredientsQtyAvailable) {
+                                                        break@outer
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    if (mixerallIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
+                                        outer@ for ((originalId, stationId) in parentChildMap) {
+                                            for (mixer in recipeModel.curatedMixersBaseModels) {
+                                                if (mixer.fkIngredientMixer == originalId) {
+                                                    isMixerQtyAvailable =
+                                                        Constants.isQtyInParentChildList(
+                                                            stationModelList as ArrayList<StationModel>,
+                                                            stationId,
+                                                            mixer.mixerQuantValue
+                                                        )
+                                                    if (!isMixerQtyAvailable) {
+                                                        break@outer
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+
+                                    if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
+                                        val gson = Gson()
+                                        val parentChildMapJson = gson.toJson(parentChildMap)
+
+                                        val intent = Intent(
+                                            applicationContext,
+                                            PouringActivity::class.java
+                                        )
+                                        intent.putExtra("recipeId", recipeModel.id)
+                                        intent.putExtra("isFromParentChildCheck", true)
+                                        intent.putExtra("from_mixologist", isFromMixologist)
+                                        intent.putExtra(
+                                            "parentChildMapJson",
+                                            parentChildMapJson
+                                        )
+                                        startActivityForResult(
+                                            intent,
+                                            Constants.MoreOptionRequestCode
+                                        )
+                                    } else {
+                                        if (!isItemAvailable) {
+                                            showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
+                                        } else {
+                                            showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                                        }
+                                    }
+
+                                    if (myProgressDialog != null && myProgressDialog!!.isShowing) {
+                                        myProgressDialog!!.dismiss()
+                                    }
+                                }
+                            }
+                        }, allIds, stationModelList)
+                    }
+
+                    if (filteredIngredients.isNotEmpty()) {
+                        for (liquor in filteredIngredients) {
+                            isIngredientsQtyAvailable = Constants.isQtyInIngredientsList(
+                                stationModelList as ArrayList<StationModel>,
+                                liquor,
+                                isIngredientsQtyAvailable
+                            )
+                            if (!isIngredientsQtyAvailable) {
+                                break
+                            }
+                        }
+                    } else {
+                        isIngredientsQtyAvailable = true
+                    }
+
+                    if (recipeModel.curatedMixersBaseModels.isNotEmpty()) {
+                        for (mixer in recipeModel.curatedMixersBaseModels) {
+                            isMixerQtyAvailable = Constants.isQtyInMixerList(
+                                stationModelList as ArrayList<StationModel>,
+                                mixer,
+                                isMixerQtyAvailable
+                            )
+                            if (!isMixerQtyAvailable) {
+                                break
+                            }
+                        }
+                    } else {
+                        isMixerQtyAvailable = true
+                    }
+
+                    if (!isCheckParentChild) {
+                        if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
+                            val intent = Intent(this, PouringActivity::class.java)
+                            intent.putExtra("recipeId", recipeModel.id)
+                            intent.putExtra("from_mixologist", isFromMixologist)
+                            startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                        } else {
+                            if (!isItemAvailable) {
+                                showToast(resources.getString(R.string.str_ingredients_not_available_into_station))
+                            } else {
+                                showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
+                            }
+
+                        }
+                    }
+
+                } else {
+                    showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
+                }
+            } else {
+                val intent = Intent(this, PouringActivity::class.java)
+                intent.putExtra("recipeId", recipeModel.id)
+                intent.putExtra("from_mixologist", isFromMixologist)
+                startActivityForResult(intent, Constants.MoreOptionRequestCode)
+            }
+        } else {
+            //showToast(resources.getString(R.string.str_device_not_connected))
+            openDeviceConnectPopup()
         }
     }
 
