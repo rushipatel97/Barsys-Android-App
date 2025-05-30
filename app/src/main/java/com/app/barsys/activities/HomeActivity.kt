@@ -1195,16 +1195,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 openFlutterCode("device_onboarding_only_coaster", this)
                 return@setOnClickListener
             }*/
-
             activity = this
-
             ProgressReceiver.bindListener(this)
             ConnectionReceiver.bindListener(this)
-
+            whichDeviceSelect = Constants.IS_BARSYS_COSTER
             setOnResume()
             bluetoothClick()
             isSearchDialogCancel = false
-            whichDeviceSelect = Constants.IS_BARSYS_COSTER
             //openDialog2(HashMap())
         }
         barsys360Layout.setOnClickListener {
@@ -1398,10 +1395,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
-
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
-
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
         blurView.setBlurRadius(20f)

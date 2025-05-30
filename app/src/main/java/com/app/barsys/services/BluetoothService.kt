@@ -80,22 +80,38 @@ class BluetoothService : Service() {
                 Toast.LENGTH_SHORT
             ).show()*/
 
-            if (activity is HomeActivity) {
-                (activity as HomeActivity).openDialog2(HashMap())
-            } else if (activity is RecipeActivity) {
-                (activity as RecipeActivity).openDialog2(HashMap())
-            } else if (activity is MixDetailsActivity) {
-                (activity as MixDetailsActivity).openDialog2(HashMap())
-            } else if (activity is BarsActivity) {
-                (activity as BarsActivity).openDialog2(HashMap())
-            } else if (activity is CrowdFavoritesListActivity) {
-                (activity as CrowdFavoritesListActivity).openDialog2(HashMap())
-            } else if (activity is MixologistActivity) {
-                (activity as MixologistActivity).openDialog2(HashMap())
-            } else if (activity is MedyoRecipeActivity) {
-                (activity as MedyoRecipeActivity).openDialog2(HashMap())
-            } else if (activity is MyFavoritesActivity) {
-                (activity as MyFavoritesActivity).openDialog2(HashMap())
+            when (activity) {
+                is HomeActivity -> {
+                    (activity as HomeActivity).openDialog2(HashMap())
+                }
+
+                is RecipeActivity -> {
+                    (activity as RecipeActivity).openDialog2(HashMap())
+                }
+
+                is MixDetailsActivity -> {
+                    (activity as MixDetailsActivity).openDialog2(HashMap())
+                }
+
+                is BarsActivity -> {
+                    (activity as BarsActivity).openDialog2(HashMap())
+                }
+
+                is CrowdFavoritesListActivity -> {
+                    (activity as CrowdFavoritesListActivity).openDialog2(HashMap())
+                }
+
+                is MixologistActivity -> {
+                    (activity as MixologistActivity).openDialog2(HashMap())
+                }
+
+                is MedyoRecipeActivity -> {
+                    (activity as MedyoRecipeActivity).openDialog2(HashMap())
+                }
+
+                is MyFavoritesActivity -> {
+                    (activity as MyFavoritesActivity).openDialog2(HashMap())
+                }
             }
 
             if (bleManager != null) {

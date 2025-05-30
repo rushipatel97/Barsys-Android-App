@@ -1879,10 +1879,6 @@ open class BaseActivity : AppCompatActivity() {
                     } else {
                         val responseBody = response.errorBody()
                         try {
-                            Log.w(
-                                "Barsys::::",
-                                "onResponse: I am in try block hHEHHAL:LJFd;sjad;lf"
-                            )
                             if (responseBody != null) {
                                 val jObjError = JSONObject(responseBody.string())
                                 if (tag.equals("loginV1")) {
@@ -1908,10 +1904,6 @@ open class BaseActivity : AppCompatActivity() {
 
                             }
                         } catch (e: Exception) {
-                            Log.w(
-                                "Barsys::::",
-                                "onResponse: I am in catch block hHEHHAL:LJFd;sjad;lf"
-                            )
                             showConnectDialog(context, 2)
                             e.printStackTrace()
                         }
@@ -2162,13 +2154,15 @@ open class BaseActivity : AppCompatActivity() {
                     )
                     return
                 }
-                val serviceIntent = Intent(
-                    this, BluetoothService::class.java
-                )
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    startForegroundService(serviceIntent)
-                } else {
-                    startService(serviceIntent)
+                if (BarsysApplication.whichDeviceSelect != -1) {
+                    val serviceIntent = Intent(
+                        this, BluetoothService::class.java
+                    )
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        startForegroundService(serviceIntent)
+                    } else {
+                        startService(serviceIntent)
+                    }
                 }
             } else {
                 askPermission()
@@ -2185,7 +2179,6 @@ open class BaseActivity : AppCompatActivity() {
             mBindedService!!.btConnect = false
             mBindedService!!.isCancellDrink = false
             //connectedDeviceName = mBindedService!!.getName()
-
         }
         filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
         filter.addAction(BluetoothAdapter.ACTION_CONNECTION_STATE_CHANGED)
