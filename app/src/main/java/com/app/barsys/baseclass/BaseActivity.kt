@@ -79,6 +79,7 @@ import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.ActInfo
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.BarsysInstacartModelForMixlist
 import com.app.barsys.models.BarsysInstacartModelForRecipe
@@ -235,18 +236,6 @@ import java.util.Locale
 import java.util.concurrent.Executors
 
 open class BaseActivity : AppCompatActivity() {
-    open fun getRoundedCornerBitmap(bitmap: Bitmap, radius: Float): Bitmap? {
-        val output = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(output)
-        val paint = Paint()
-        val rect = Rect(0, 0, bitmap.width, bitmap.height)
-        val rectF = RectF(rect)
-        paint.isAntiAlias = true
-        canvas.drawRoundRect(rectF, radius, radius, paint)
-        paint.setXfermode(PorterDuffXfermode(PorterDuff.Mode.SRC_IN))
-        canvas.drawBitmap(bitmap, rect, rect, paint)
-        return output
-    }
 
     companion object {
         var activity: Activity? = null
@@ -317,6 +306,21 @@ open class BaseActivity : AppCompatActivity() {
 
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var context: Context
+
+    fun addActivity(context: Context?, actInfo: ActInfo, tag: String) {
+        val at = getPrefString(authToken)
+        val apiService: BarsysInterfaces? = ApiClient.client?.create(BarsysInterfaces::class.java)
+        apiService?.let {
+            val call: Call<JsonElement> = it.addActivity(
+                "user/addActivity",
+                actInfo.activity_type,
+                actInfo.deviceType,
+                actInfo.deviceId,
+                at!!
+            )
+            callService(call, tag, context!!)
+        }
+    }
 
     open fun checkMachineExistence(context: Context?, machineCode: String?, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
@@ -746,7 +750,7 @@ open class BaseActivity : AppCompatActivity() {
             }
         } else {
             val userFavoritesModel = UserFavoritesModel()
-            userFavoritesModel.fkUserId = Config.getPrefInt(Constants.userId)
+            userFavoritesModel.fkUserId = getPrefInt(userId)
             userFavoritesModel.fkCuratedRecipeDisp = likeUnlikeModel.fkCuratedRecipeDisp
             userFavoritesModel.fkCustomRecipeDisp = likeUnlikeModel.fkCustomRecipeDisp
             userFavoritesModel.isLike = likeUnlikeModel.isLike
@@ -1179,7 +1183,8 @@ open class BaseActivity : AppCompatActivity() {
             integers = if (limit == 0) {
                 AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllIds(fkPlayList)
             } else {
-                AppDatabase.getDatabase(context)!!.playListRecipeDao()!!.getAllRecipesWithLimit(fkPlayList)
+                AppDatabase.getDatabase(context)!!.playListRecipeDao()!!
+                    .getAllRecipesWithLimit(fkPlayList)
             }
             return AppDatabase.getDatabase(context)!!.recipeDao()!!.getAllById(integers)
         }
@@ -1874,7 +1879,10 @@ open class BaseActivity : AppCompatActivity() {
                     } else {
                         val responseBody = response.errorBody()
                         try {
-                            Log.w("Barsys::::", "onResponse: I am in try block hHEHHAL:LJFd;sjad;lf")
+                            Log.w(
+                                "Barsys::::",
+                                "onResponse: I am in try block hHEHHAL:LJFd;sjad;lf"
+                            )
                             if (responseBody != null) {
                                 val jObjError = JSONObject(responseBody.string())
                                 if (tag.equals("loginV1")) {
@@ -1900,7 +1908,10 @@ open class BaseActivity : AppCompatActivity() {
 
                             }
                         } catch (e: Exception) {
-                            Log.w("Barsys::::", "onResponse: I am in catch block hHEHHAL:LJFd;sjad;lf")
+                            Log.w(
+                                "Barsys::::",
+                                "onResponse: I am in catch block hHEHHAL:LJFd;sjad;lf"
+                            )
                             showConnectDialog(context, 2)
                             e.printStackTrace()
                         }
@@ -1925,7 +1936,8 @@ open class BaseActivity : AppCompatActivity() {
     interface InternetDisconnected {
         fun onDisconnection()
     }
-    fun showConnectionDialog(context: Context, showForWhich: Int) : Boolean {
+
+    fun showConnectionDialog(context: Context, showForWhich: Int): Boolean {
         println("Barsys:::::: isNetworkConnected:::::: ${isNetworkConnected(this)}")
         return if (!isNetworkConnected(context)) {
             showConnectDialog(context, showForWhich)
@@ -1936,7 +1948,8 @@ open class BaseActivity : AppCompatActivity() {
     }
 
     fun showConnectDialog(context: Context, showForWhich: Int) {
-        val dialogView = LayoutInflater.from(context).inflate(R.layout.dialog_internet_connnectivity, null,  false)
+        val dialogView = LayoutInflater.from(context)
+            .inflate(R.layout.dialog_internet_connnectivity, null, false)
         val dialog = Dialog(context)
         dialog.window?.setBackgroundDrawableResource(R.color.transparant)
         dialog.setContentView(dialogView)
@@ -2171,7 +2184,7 @@ open class BaseActivity : AppCompatActivity() {
             mBindedService!!.activity = this
             mBindedService!!.btConnect = false
             mBindedService!!.isCancellDrink = false
-           //connectedDeviceName = mBindedService!!.getName()
+            //connectedDeviceName = mBindedService!!.getName()
 
         }
         filter.addAction(BluetoothAdapter.ACTION_STATE_CHANGED)
@@ -2680,7 +2693,8 @@ open class BaseActivity : AppCompatActivity() {
                     val is_user_migration_user_name_updated =
                         getJsonString(user, "is_user_migration_user_name_updated")
                     val isPreferenceQuestionDone = getJsonInt(user, "isPreferenceQuestionDone")
-                    val isPreferenceQuestionAnswerArray = getJsonArray(user, "isPreferenceQuestionAnswer")
+                    val isPreferenceQuestionAnswerArray =
+                        getJsonArray(user, "isPreferenceQuestionAnswer")
 
                     setPrefInt(userId, id)
                     setPrefString(userDisplayImage, userImage)
@@ -3378,26 +3392,31 @@ open class BaseActivity : AppCompatActivity() {
         isFromDeepLinks = true
         return false
     }
+
     fun assignChannelTagUser(tag: String) {
         UAirship.shared().channel.editTags()
             .addTag(tag)
             .apply()
     }
+
     fun assignChannelTagGroup(tag: String) {
         UAirship.shared().channel.editTagGroups()
             .addTag("has360Machine", tag)
             .apply()
     }
+
     fun assignChannelSetTagGroup(category: Array<String>) {
         UAirship.shared().channel.editTagGroups()
-            .setTags("preferences",category.toSet())
+            .setTags("preferences", category.toSet())
             .apply()
     }
-     fun assignChannelRemoveTagUser(tag: String) {
+
+    fun assignChannelRemoveTagUser(tag: String) {
         UAirship.shared().channel.editTags()
             .removeTag(tag)
             .apply()
     }
+
     fun assignChannelRemoveTagGroup(tag: String) {
         UAirship.shared().channel.editTagGroups()
             .removeTag("has360Machine", tag)

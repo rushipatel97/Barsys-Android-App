@@ -55,6 +55,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.CenterCropPlayerView
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -661,6 +662,11 @@ class BarsActivity : BaseActivity(), ProgressListener,
                                             intent,
                                             Constants.MoreOptionRequestCode
                                         )
+                                        Config.callAddActivity(
+                                            this@BarsActivity,
+                                            Act.craft360.value,
+                                            Config.getPrefString(Constants.deviceName360)
+                                        )
                                     } else {
                                         Log.d("TAG", "onLogicCompleted: hello - 1 - err")
                                         if (!isItemAvailable) {
@@ -716,6 +722,11 @@ class BarsActivity : BaseActivity(), ProgressListener,
                             val intent = Intent(this, PouringActivity::class.java)
                             intent.putExtra("recipeId", recipeModel.id)
                             startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                            Config.callAddActivity(
+                                this@BarsActivity,
+                                Act.craft360.value,
+                                Config.getPrefString(Constants.deviceName360)
+                            )
                         } else {
                             Log.d("TAG", "onLogicCompleted: hello - 2 - err")
                             if (!isItemAvailable) {
@@ -734,6 +745,11 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
+                Config.callAddActivity(
+                    this@BarsActivity,
+                    Act.craftCoaster.value,
+                    Config.getPrefString(Constants.deviceNameCoaster)
+                )
             }
 
         } else {

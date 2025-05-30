@@ -24,7 +24,6 @@ object ApiClient {
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
     private const val BASE_URL_ZIP_CODE = "https://ziptasticapi.com/"
 
-
 //    private var retrofitBuParentIngredients: Retrofit? = null
     private var retrofit: Retrofit? = null
     private var retrofitMedyo: Retrofit? = null

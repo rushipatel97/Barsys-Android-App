@@ -276,7 +276,6 @@ class ExploreFragment : Fragment() {
         // requestNotificationPermission()
     }
 
-
     fun setBluetoothIcon() {
         if (mBindedService != null && mBindedService!!.btConnect && BarsysApplication.whichDeviceSelect != -1) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
@@ -695,7 +694,7 @@ class ExploreFragment : Fragment() {
         }
     }
 
-    fun setVideoViewPager() {
+    private fun setVideoViewPager() {
         exploreVideoModels.clear()
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             val exploreVideoModel = ExploreVideoModel()
@@ -704,7 +703,7 @@ class ExploreFragment : Fragment() {
             exploreVideoModels.add(exploreVideoModel)
             indicatorRelativeLayout.visibility = View.GONE
         } else {
-            exploreVideoModels = AppDatabase.getDatabase(requireContext())!!
+            exploreVideoModels = AppDatabase.getDatabase(requireActivity())!!
                 .exploreVideosDao()!!.getAll as ArrayList<ExploreVideoModel>
             indicatorRelativeLayout.visibility = View.VISIBLE
         }

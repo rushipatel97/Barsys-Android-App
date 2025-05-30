@@ -224,6 +224,7 @@
                 android:textSize="16sp" />
 
             <TextView
+                android:visibility="gone"
                 android:id="@+id/btnBuyWithInstacart"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

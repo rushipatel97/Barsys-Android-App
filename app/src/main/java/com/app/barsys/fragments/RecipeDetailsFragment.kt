@@ -26,7 +26,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.addNewLinesIfMissing
 import com.app.barsys.utils.Constants.addNumericPrefixIfMissing
 
-class RecipeDetailsFragment : Fragment {
+class RecipeDetailsFragment(mRecipeModel: RecipeModel) : Fragment() {
 
     private lateinit var ingredientRv: RecyclerView
     private lateinit var additionalIngredientsRecyclerView: RecyclerView
@@ -48,14 +48,12 @@ class RecipeDetailsFragment : Fragment {
     private lateinit var view2: View
     private lateinit var view5: View
     private lateinit var view3: View
-    private lateinit var recipeModel: RecipeModel
+    private var recipeModel: RecipeModel
     private var isMlSelect = true
     private var qtyMeasurementText = "ml"
 
-    constructor()
-
-    constructor(recipeModel: RecipeModel) {
-        this.recipeModel = recipeModel
+    init {
+        recipeModel = mRecipeModel
     }
 
     override fun onCreateView(

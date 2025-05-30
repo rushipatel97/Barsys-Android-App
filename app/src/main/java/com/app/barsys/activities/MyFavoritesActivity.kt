@@ -45,6 +45,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -59,7 +60,8 @@ import eightbitlab.com.blurview.RenderScriptBlur
 
 class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.DeleteCount,
     ProgressListener, ConnectionListener, FavoritesAdapter.CraftCallback {
-
+    /*private lateinit var flutterEngine: FlutterEngine
+    private lateinit var channel: MethodChannel*/
     private lateinit var backImg: ImageView
     private lateinit var mainBGLayout: View
     private lateinit var myFavoritesRv: RecyclerView
@@ -70,9 +72,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
-
-    /*private lateinit var flutterEngine: FlutterEngine
-    private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
@@ -92,7 +91,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
         } else {
             registerReceiver(craftChipBroadCastReceiver, intentFilter)
         }
-
     }
 
     private val craftChipBroadCastReceiver: BroadcastReceiver = object : BroadcastReceiver() {
@@ -185,25 +183,20 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
             noDataFoundTv.visibility = View.VISIBLE
             myFavoritesRv.visibility = View.GONE
         }
-
     }
 
     private fun init() {
         registerScreenName(javaClass.simpleName)
-
         backImg = findViewById(R.id.back_img)
         myFavoritesRv = findViewById(R.id.myFavoritesRv)
         noDataFoundTv = findViewById(R.id.noDataFoundTv)
         mainBGLayout = findViewById(R.id.mainBGLayout)
         recipeModel = RecipeModel()
-
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_360_main_bg))
         } else {
             mainBGLayout.setBackgroundDrawable(resources.getDrawable(R.drawable.barsys_coaster_main_bg))
         }
-
-
         backImg.setOnClickListener { finish() }
     }
 
@@ -451,7 +444,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                             setLogic(object : MixDetailsActivity.LogicCallback {
                                 override fun onLogicCompleted() {
                                     // UI thread par ProgressDialog ko dismiss karna
-
                                     Handler(Looper.getMainLooper()).post {
                                         isCheckParentChild = false
                                         if (allIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
@@ -513,12 +505,10 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                             } else {
                                                 showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                             }
-
                                         }
                                     }
                                 }
                             }, allIds, stationModelList)
-
                         }
 
                         if (filteredIngredients.isNotEmpty()) {
@@ -564,7 +554,6 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
                                 } else {
                                     showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                 }
-
                             }
                         }
                     } else {
@@ -584,7 +573,7 @@ class MyFavoritesActivity : BaseActivity(), ResponseInterface, FavoritesAdapter.
     }
 
     private fun inspectProgressDialog() {
-        myProgressDialog = if (myProgressDialog != null && myProgressDialog!!.isShowing) {
+        myProgressDialog = if (myProgressDialog != null && myProgressDialog!!.isShowing && !this@MyFavoritesActivity.isDestroyed) {
             myProgressDialog!!.dismiss()
             null
         } else {

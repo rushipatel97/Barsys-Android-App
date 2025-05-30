@@ -38,6 +38,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.BuParentIngredientsModel
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.models.ActInfo
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -1624,5 +1625,128 @@ class Config {
             return isContainsPlaylist
         }
 
+        fun callAddActivity(context: Context, activityType: Int, deviceType: String?) {
+            val actInfo = ActInfo(
+                activityType,
+                Constants.deviceType,
+                deviceType ?: "Barsys"
+            )
+            (context as BaseActivity).addActivity(context, actInfo, Constants.addActivity)
+        }
+
+        fun flushActivity(context: Context, stationName: String) {
+            when (stationName){
+                "Station A" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationAFlushingCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station B" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationBFlushingCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station C" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationCFlushingCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station D" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationDFlushingCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station E" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationEFlushingCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station F" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationFFlushingCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+            }
+        }
+
+        fun cleanActivity(context: Context, stationName: String) {
+            when (stationName){
+                "Station A" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationACleaningCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station B" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationBCleaningCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station C" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationCCleaningCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station D" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationDCleaningCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station E" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationECleaningCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+                "Station F" -> {
+                    Config.callAddActivity(
+                        context,
+                        Act.stationFCleaningCompleted.value,
+                        Config.getPrefString(Constants.deviceName360)
+                    )
+                }
+            }
+        }
     }
+}
+
+enum class Act(val value: Int) {
+    craft360(1),
+    craftCoaster(2),
+    connected360(3),
+    connectedCoaster(4),
+    disconnect360(5),
+    disconnectCoaster(6),
+    stationACleaningCompleted(7),
+    stationBCleaningCompleted(8),
+    stationCCleaningCompleted(9),
+    stationDCleaningCompleted(10),
+    stationECleaningCompleted(11),
+    stationFCleaningCompleted(12),
+    stationAFlushingCompleted(13),
+    stationBFlushingCompleted(14),
+    stationCFlushingCompleted(15),
+    stationDFlushingCompleted(16),
+    stationEFlushingCompleted(17),
+    stationFFlushingCompleted(18)
 }

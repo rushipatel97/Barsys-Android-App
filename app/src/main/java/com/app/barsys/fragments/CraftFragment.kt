@@ -639,8 +639,8 @@ class CraftFragment : Fragment() {
                 override fun onLogicCompleted() {
                     // UI thread par ProgressDialog ko dismiss karna
                     Handler(Looper.getMainLooper()).post {
-                        if (myProgressDialog != null && myProgressDialog!!.isShowing) {
-                            myProgressDialog!!.dismiss()
+                        if (myProgressDialog != null && myProgressDialog!!.isShowing && !requireActivity().isDestroyed) {
+                            myProgressDialog?.dismiss()
                         }
                     }
                 }

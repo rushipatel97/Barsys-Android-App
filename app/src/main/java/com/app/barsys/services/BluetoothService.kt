@@ -127,7 +127,6 @@ class BluetoothService : Service() {
                 startForeground(2, builder.build())
             }
             startScanDeviceProcess()
-
         }
     }
 

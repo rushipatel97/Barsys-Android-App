@@ -35,11 +35,8 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_mix_list_details)
-
         init()
         setData()
-
-
     }
 
     private fun setData() {
@@ -72,10 +69,7 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
         } else {
             editIv.visibility = View.GONE
             val recipeIds = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId)
-
             titleTv.text = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId)
-
-
             if (recipeIds != null) {
                 for (rIds in recipeIds) {
                     AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(rIds.fkRecipeDisp)?.let {
@@ -180,7 +174,7 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
         titleTv = findViewById(R.id.titleTv)
         mixListDetailsRv = findViewById(R.id.mixListDetailsRv)
         editIv = findViewById(R.id.editIv)
-       // moreIv = findViewById(R.id.moreIv)
+        // moreIv = findViewById(R.id.moreIv)
 
         backImg.setOnClickListener {
             finish()
@@ -208,10 +202,10 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
             startActivityForResult(intent, 222)
         }
 
-       /* moreIv.setOnClickListener {
-            val customDialog = MoreOptionCustomDialog(this, moreIv)
-            customDialog.show()
-        }*/
+        /* moreIv.setOnClickListener {
+             val customDialog = MoreOptionCustomDialog(this, moreIv)
+             customDialog.show()
+         }*/
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
@@ -225,21 +219,21 @@ class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBa
                 val intent = Intent()
                 intent.putExtra("tab", isTabSelected)
                 if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
+                    val fromRecipeDetails: Boolean =
+                        data.getBooleanExtra("fromRecipeDetails", false)
 
                     if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
+                        val recipeId: Int = data.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean =
+                            data.getBooleanExtra("isCustom", false)
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
 
-                        val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                        val isFromParentChildCheck: Boolean =
+                            data.getBooleanExtra("isFromParentChildCheck", false)
                         if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                             intent.putExtra("parentChildMapJson", parentChildMapJson)
                             intent.putExtra("isFromParentChildCheck", true)
                         }

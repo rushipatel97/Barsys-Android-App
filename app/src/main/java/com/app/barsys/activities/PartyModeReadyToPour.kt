@@ -44,6 +44,7 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -234,9 +235,7 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
     private fun checkCustomRecipes(allIds: MutableList<Int>, mixerallIds: MutableList<Int>) {
         val chunkSize = 100
         val recipeIds1: MutableList<Int> = mutableListOf()
-
         val chunks = allIds.chunked(chunkSize)
-
         for (chunk in chunks) {
             val recipeIdsChunk =
                 AppDatabase.getDatabase(this)?.userCuratedIngredientsBaseDao()
@@ -801,7 +800,6 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
                                 } else {
                                     showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                 }
-
                             }
                         }
                     } else {
@@ -1089,6 +1087,11 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
             BluetoothService.mBindedService = null
             BarsysApplication.whichDeviceSelect = -1
             Config.setPrefString(Constants.hostModePassCode, "")
+            Config.callAddActivity(
+                this@PartyModeReadyToPour,
+                Act.disconnect360.value,
+                Config.getPrefString(Constants.deviceName360)
+            )
             Config.bluetoothOff(this, HomeActivity::class.java)
         }
     }

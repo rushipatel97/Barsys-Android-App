@@ -54,6 +54,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.CocktailsStarterKitCleanupDialog
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -1100,7 +1101,6 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
             }
-
         } else {
             //showToast(resources.getString(R.string.str_device_not_connected))
             openDeviceConnectPopup()

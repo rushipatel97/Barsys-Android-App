@@ -49,6 +49,7 @@ import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.interfaces.ResponseInterface
+import com.app.barsys.models.ActInfo
 import com.app.barsys.models.BarsysInstacartModelForRecipe
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -65,6 +66,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -137,6 +139,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
     interface LogicCallback {
         fun onLogicCompleted()
+    }
+
+    fun saveDeviceNameCoaster(machineName: String) {
+        Config.setPrefString(Constants.deviceNameCoaster, machineName)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -357,10 +363,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         val customizeImageView = findViewById<ImageView>(R.id.customizeImageView)
         btnBuyWithInstacart = findViewById(R.id.btnBuyWithInstacart)
         bottomOptionLayout = findViewById(R.id.bottomOptionLayout)
+        party_mode_bottomOptionLayout = findViewById(R.id.party_mode_bottomOptionLayout)
+        party_mode_craftTv = findViewById(R.id.party_mode_craftTv)
 
         if (fromPartyModeMixlists) {
-            party_mode_bottomOptionLayout = findViewById(R.id.party_mode_bottomOptionLayout)
-            party_mode_craftTv = findViewById(R.id.party_mode_craftTv)
             party_mode_bottomOptionLayout.visibility = View.VISIBLE
             likeImg.visibility = View.GONE
             addMixListImg.visibility = View.GONE
@@ -693,7 +699,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                             }
                                         }
                                     }
-
                                     if (mixerallIds.isNotEmpty() && parentChildMap.isNotEmpty()) {
                                         outer@ for ((originalId, stationId) in parentChildMap) {
                                             for (mixer in recipeModel.curatedMixersBaseModels) {
@@ -711,11 +716,9 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                             }
                                         }
                                     }
-
                                     if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
                                         val gson = Gson()
                                         val parentChildMapJson = gson.toJson(parentChildMap)
-
                                         val intent = Intent(
                                             applicationContext,
                                             PouringActivity::class.java
@@ -738,7 +741,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                                             showToast(resources.getString(R.string.str_ingredients_quantity_not_much_available_into_station))
                                         }
                                     }
-
                                     if (myProgressDialog != null && myProgressDialog!!.isShowing) {
                                         myProgressDialog!!.dismiss()
                                     }
@@ -792,7 +794,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
                         }
                     }
-
                 } else {
                     showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                 }
@@ -1380,7 +1381,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             craftTv.visibility = View.VISIBLE
             val userPN = getPrefString(phoneNumber)
             if (!userPN.isNullOrEmpty()) {
-                val userCC = userPN!!.substring(0, userPN.length - 10)
+                val userCC = userPN.substring(0, userPN.length - 10)
                 if (userCC == "+1") {
                     btnBuyWithInstacart.visibility = View.VISIBLE
                 }
@@ -1852,6 +1853,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     override fun onConnectionChanged(state: Boolean) {
         if (!state) {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Config.callAddActivity(
+                    this@RecipeActivity,
+                    Act.disconnect360.value,
+                    getPrefString(Constants.deviceName360)
+                )
                 craftTv.visibility = View.GONE
                 Toast.makeText(
                     activity,
@@ -1863,6 +1869,11 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                     Toast.LENGTH_SHORT
                 ).show()
             } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                Config.callAddActivity(
+                    this@RecipeActivity,
+                    Act.disconnectCoaster.value,
+                    getPrefString(Constants.deviceNameCoaster)
+                )
                 Toast.makeText(
                     activity,
                     Html.fromHtml("<font color='#FF8F7B'><b>" + activity!!.resources.getString(R.string.str_disconnected_from_coaster) + "</b></font>"),
@@ -1881,11 +1892,22 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             if (fromPartyModeMixlists) {
                 Config.bluetoothOff(this, HomeActivity::class.java)
             }
-            party_mode_bottomOptionLayout.visibility = View.VISIBLE
+            craftTv.visibility = View.VISIBLE
         } else {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Config.callAddActivity(
+                    this@RecipeActivity,
+                    Act.connected360.value,
+                    getPrefString(Constants.deviceName360)
+                )
                 btnBuyWithInstacart.visibility = View.GONE
                 bottomOptionLayout.visibility = View.GONE
+            } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                Config.callAddActivity(
+                    this@RecipeActivity,
+                    Act.connectedCoaster.value,
+                    getPrefString(Constants.deviceNameCoaster)
+                )
             } else {
                 bottomOptionLayout.visibility = View.VISIBLE
                 val userPN = getPrefString(phoneNumber)

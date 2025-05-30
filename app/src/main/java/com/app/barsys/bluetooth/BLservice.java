@@ -329,16 +329,22 @@ public class BLservice implements DataListener {
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                            if (activity instanceof HomeActivity) {
-                                ((HomeActivity) activity).updateViewPagerForControlCenter();
-                                ((HomeActivity) activity).onboardingCoaster();
+                            String machineName = gatt.getDevice().getName();
+                            if (machineName.toUpperCase().contains("barsys_C".toUpperCase())) {
+                                if (activity instanceof HomeActivity) {
+                                    ((HomeActivity) activity).saveDeviceNameCoaster(machineName.trim());
+                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
+                                    ((HomeActivity) activity).onboardingCoaster();
+                                } else if (activity instanceof RecipeActivity) {
+                                    ((RecipeActivity) activity).saveDeviceNameCoaster(machineName.trim());
+                                }
+                                Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
                             }
-                            Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             String machineName = gatt.getDevice().getName();
-                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) || machineName.toUpperCase().contains("basys_360".toUpperCase())) {
+                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceName360(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForStation();
