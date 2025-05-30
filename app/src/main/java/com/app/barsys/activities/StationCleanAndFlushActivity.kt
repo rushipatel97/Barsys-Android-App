@@ -456,6 +456,10 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         buttonOneTv.visibility = View.GONE
         buttonTwoTv.visibility = View.GONE
 
+        Config.flushActivity(
+            this@StationCleanAndFlushActivity,
+            getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+
         monitorStationFlushCustomEvent()
         itemNameTv.text = "Process Completed"
         /*infoTv.text = "Would you like to continue to cleaning process ?"*/
@@ -471,6 +475,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 Constants.GetStations
             )
         }, 1000)
+
         Handler(Looper.getMainLooper()).postDelayed({
             stationProcessTv.text = "Cleaning Completed"
             stationProcessTv.setTextColor(ContextCompat.getColor(this, R.color.progress_green))
@@ -514,6 +519,9 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             } else {
                 buttonTwoTv.text = "Finish"
             }
+            Config.cleanActivity(
+                this@StationCleanAndFlushActivity,
+                getWhichDeviceSelectFromStationId(whichStationSelected)!!)
         }, 3000)
     }
 
