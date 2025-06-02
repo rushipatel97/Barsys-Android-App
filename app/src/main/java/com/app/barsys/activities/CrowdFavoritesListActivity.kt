@@ -47,6 +47,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config

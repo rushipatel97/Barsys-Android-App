@@ -42,6 +42,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.google.common.reflect.TypeToken
@@ -134,6 +135,20 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             "coaster"
         }
         registerScreenName(javaClass.simpleName)
+
+        if (deviceName == "360") {
+            Config.callAddActivity(
+                this@PouringActivity,
+                Act.craft360.value,
+                Config.getPrefString(Constants.deviceName360)
+            )
+        } else {
+            Config.callAddActivity(
+                this@PouringActivity,
+                Act.craftCoaster.value,
+                Config.getPrefString(Constants.deviceNameCoaster)
+            )
+        }
 
         closeImg = findViewById(R.id.close_img)
         lockIv = findViewById(R.id.lockIv)

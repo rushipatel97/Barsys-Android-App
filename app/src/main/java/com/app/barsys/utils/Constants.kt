@@ -39,6 +39,7 @@ object Constants {
     var isChangeTab = false
     var positionTab = 0
     var isCustomRecipeAdded = false
+    const val deviceType = 0
 
     //public final static String clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com";
     //const val clientId = "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com"
@@ -105,6 +106,7 @@ object Constants {
     const val userType = "userType"
     const val userDob = "userDob"
     const val deviceName360 = "deviceName360"
+    const val deviceNameCoaster = "deviceNameCoaster"
     const val userHardware = "userHardware"
     const val usermagentoStoreUserId = "usermagentoStoreUserId"
     const val ingredientBaseVersion = "ingredientBaseVersion"
@@ -247,6 +249,7 @@ object Constants {
     const val DeleteUserAccount = "deleteUserAccount"
     const val IsTermAccepted = "isTermAccepted"
     const val TermAccepted = "TermAccepted"
+    const val addActivity = "addActivity"
     const val UserRecipeGetApiCall = "userRecipeGetApiCall"
     const val UserRecipeGetApiCall2 = "userRecipeGetApiCall2"
     const val UserRecipePostApiCall = "userRecipePostApiCall"

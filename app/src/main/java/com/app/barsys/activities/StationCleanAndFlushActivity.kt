@@ -22,7 +22,9 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getWhichDeviceSelectFromStationId
 import com.app.barsys.utils.Config.Companion.getWhichDeviceSelectFromStationName
 import com.app.barsys.utils.Constants
 import com.google.gson.Gson
@@ -255,6 +257,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             // waiting for glass
             runOnUiThread { showPlaceGlassScreen() }
         } else if (message.equals("218,$whichStationSelected,405", ignoreCase = true)) {
+
             runOnUiThread { showDispensingScreen() }
         } else if (message.equals("202,401", ignoreCase = true)) {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
@@ -425,6 +428,11 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         buttonOneTv.text = "Pause"
         /*buttonTwoTv.text = "Stop"*/
         buttonTwoTv.text = "Stop"
+        if (isTimeLayoutVisible || isFromStationCleanUp) {
+            Config.cleanActivity(this@StationCleanAndFlushActivity, getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+        } else {
+            Config.flushActivity(this@StationCleanAndFlushActivity, getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+        }
     }
 
     private fun showProcessCompletedFlushScreen() {
@@ -448,6 +456,10 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         buttonOneTv.visibility = View.GONE
         buttonTwoTv.visibility = View.GONE
 
+        Config.flushActivity(
+            this@StationCleanAndFlushActivity,
+            getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+
         monitorStationFlushCustomEvent()
         itemNameTv.text = "Process Completed"
         /*infoTv.text = "Would you like to continue to cleaning process ?"*/
@@ -463,6 +475,7 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
                 Constants.GetStations
             )
         }, 1000)
+
         Handler(Looper.getMainLooper()).postDelayed({
             stationProcessTv.text = "Cleaning Completed"
             stationProcessTv.setTextColor(ContextCompat.getColor(this, R.color.progress_green))
@@ -476,6 +489,10 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             itemNameTv.text = "Process Completed"
             monitorStationCleaningCustomEvent()
             if (!isFromStationCleanUp) {
+                if (perishableStationsList.isNotEmpty() && perishableStationsList.size > 1 &&
+                    perishableStationsList[perishableStationsList.lastIndex] == stationNameTv.text.toString()) {
+                    perishableStationsList.remove(stationNameTv.text.toString())
+                }
                 if (checkPerishableIngredientsInStationsDialog() &&
                     (perishableStationsList[perishableStationsList.lastIndex] != stationNameTv.text.toString())
                 ) {
@@ -502,6 +519,9 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             } else {
                 buttonTwoTv.text = "Finish"
             }
+            Config.cleanActivity(
+                this@StationCleanAndFlushActivity,
+                getWhichDeviceSelectFromStationId(whichStationSelected)!!)
         }, 3000)
     }
 

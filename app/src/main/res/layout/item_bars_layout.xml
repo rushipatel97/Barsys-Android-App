@@ -12,12 +12,25 @@
         android:gravity="center"
         android:orientation="vertical">
 
-        <com.makeramen.roundedimageview.RoundedImageView
+        <!--<com.makeramen.roundedimageview.RoundedImageView
             android:id="@+id/bars_iv"
             android:layout_width="152dp"
             android:layout_height="152dp"
             android:src="@drawable/bars_img_1"
-            app:riv_corner_radius="16dp" />
+            app:riv_corner_radius="16dp" />-->
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="152dp"
+            android:layout_height="152dp"
+            app:cardCornerRadius="16dp">
+
+            <ImageView
+                android:id="@+id/bars_iv"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:src="@drawable/bars_img_1" />
+        </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/titleTv"

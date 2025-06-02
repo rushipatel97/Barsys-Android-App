@@ -37,6 +37,16 @@ import retrofit2.http.Url
 
 interface BarsysInterfaces {
 
+    @FormUrlEncoded
+    @POST
+    fun addActivity(
+        @Url url: String?,
+        @Field("activity_type") activity_type: Int,
+        @Field("deviceType") deviceType: Int,
+        @Field("deviceId") deviceId: String,
+        @Header("accessToken") header: String
+    ): Call<JsonElement>
+
     @GET
     fun getBuParentIngredient(
         @Url url: String?,

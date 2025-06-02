@@ -160,7 +160,6 @@ class Commons {
                 } else {
                     return false
                 }
-
             } else {
                 return false
             }

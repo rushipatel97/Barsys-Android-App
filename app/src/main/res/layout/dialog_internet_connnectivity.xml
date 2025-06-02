@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:padding="24dp"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/black"
+    app:cardCornerRadius="16dp">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_margin="30dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/tvMessage"
+            android:textColor="@color/white"
+            android:fontFamily="@font/sf_pro_display_regular"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:layout_marginBottom="30dp"/>
+
+        <Button
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:id="@+id/btnRetry"
+            android:background="@drawable/capsule_shape_red_fill_round_corner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ua_retry_button" />
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>

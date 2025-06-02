@@ -118,7 +118,7 @@ class MixListDetailsAdapter(
             intent.putExtra("recipeId", allMixList.id)
             intent.putExtra("isCustom", allMixList.isCustom == 1)
             if (mContext is MedyoRecipeActivity) {
-                (mContext as MedyoRecipeActivity).startActivityForResult(
+                mContext.startActivityForResult(
                     intent,
                     Constants.MoreOptionRequestCode
                 )

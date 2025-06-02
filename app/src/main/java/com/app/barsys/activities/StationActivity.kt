@@ -31,6 +31,7 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.checkPerishableIngredientsInStationsDialog
@@ -327,8 +328,35 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
         if (!state) {
             BarsysApplication.bleManager = null
             BluetoothService.mBindedService = null
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Config.callAddActivity(
+                    this@StationActivity,
+                    Act.disconnect360.value,
+                    Config.getPrefString(Constants.deviceName360)
+                )
+            } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                Config.callAddActivity(
+                    this@StationActivity,
+                    Act.disconnectCoaster.value,
+                    Config.getPrefString(Constants.deviceNameCoaster)
+                )
+            }
             BarsysApplication.whichDeviceSelect = -1
             Config.bluetoothOff(this, HomeActivity::class.java)
+        } else {
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                Config.callAddActivity(
+                    this@StationActivity,
+                    Act.connected360.value,
+                    Config.getPrefString(Constants.deviceName360)
+                )
+            } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                Config.callAddActivity(
+                    this@StationActivity,
+                    Act.connectedCoaster.value,
+                    Config.getPrefString(Constants.deviceNameCoaster)
+                )
+            }
         }
     }
 
