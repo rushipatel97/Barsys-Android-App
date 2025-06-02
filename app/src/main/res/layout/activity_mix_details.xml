@@ -152,128 +152,154 @@
             app:tint="@color/white" />
     </RelativeLayout>
 
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/bottomOptionLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:background="@drawable/bottom_option_bg"
-        android:baselineAligned="false"
         android:gravity="center_vertical"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
+        android:layout_alignParentBottom="true"
+        android:baselineAligned="false"
+        android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/btnSetupStations"
+        <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:background="@drawable/round_rectangle_white_32"
-            android:fontFamily="@font/sf_pro_display_medium"
-            android:gravity="center"
-            android:letterSpacing="0.03"
-            android:onClick="onClick"
-            android:paddingStart="34dp"
+            android:background="@drawable/bottom_option_bg"
+            android:baselineAligned="false"
+            android:gravity="center_vertical"
             android:paddingTop="10dp"
-            android:paddingEnd="34dp"
-            android:paddingBottom="12dp"
-            android:text="@string/str_setupStations"
-            android:textColor="@color/black"
-            android:textSize="16sp"
-            android:visibility="gone" />
-
-        <LinearLayout
-            android:id="@+id/llServings"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_centerInParent="true"
-            android:gravity="center"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="0.4"
-                android:gravity="start"
-                android:orientation="vertical">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="30dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/total_servings"
-                        android:textColor="@color/total_servings_slider_text_info"
-                        android:textSize="13sp" />
-
-                    <TextView
-                        android:id="@+id/tvServingsIndicator"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
-                        android:fontFamily="@font/sf_pro_display_semibold"
-                        android:text="@string/initialSliderValue"
-                        android:textColor="@color/like_color"
-                        android:textSize="13sp" />
-                </LinearLayout>
-
-                <!--            <SeekBar-->
-                <!--                android:id="@+id/servingsSlider"-->
-                <!--                android:layout_width="130dp"-->
-                <!--                android:layout_height="wrap_content"-->
-                <!--                android:layout_marginStart="15dp"-->
-                <!--                android:layout_marginTop="5dp"-->
-                <!--                android:maxHeight="5dp"-->
-                <!--                android:minHeight="5dp"-->
-                <!--                android:progress="15"-->
-                <!--                android:progressTintMode="add"-->
-                <!--                android:progressDrawable="@drawable/seekbar_servings_progress_drawable"-->
-                <!--                android:thumbOffset="10dp"-->
-                <!--                android:thumbTint="@color/white" />-->
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/servingsSlider"
-                    android:layout_width="120dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="20dp"
-                    android:stepSize="10"
-                    android:theme="@style/MySliderTheme"
-                    android:value="10"
-                    android:valueFrom="0"
-                    android:valueTo="30"
-                    app:haloColor="@color/transparant"
-                    app:labelBehavior="gone"
-                    app:thumbColor="@color/white"
-                    app:thumbRadius="12dp"
-                    app:tickColor="@color/transparant"
-                    app:trackColorActive="@color/like_color"
-                    app:trackColorInactive="@color/loginbuttoncolor"
-                    app:trackHeight="10dp"
-                    app:trackInsideCornerSize="100dp" />
-            </LinearLayout>
+            android:paddingBottom="10dp">
 
             <TextView
-                android:id="@+id/btnBuyWithInstacart"
-                android:layout_width="0dp"
+                android:id="@+id/btnSetupStations"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:layout_weight="0.6"
-                android:background="@drawable/capsule_shape_red_fill_round_corner_mixlist"
+                android:layout_marginHorizontal="20dp"
+                android:background="@drawable/round_rectangle_white_32"
                 android:fontFamily="@font/sf_pro_display_medium"
                 android:gravity="center"
                 android:letterSpacing="0.03"
+                android:onClick="onClick"
                 android:paddingStart="34dp"
                 android:paddingTop="10dp"
                 android:paddingEnd="34dp"
                 android:paddingBottom="12dp"
-                android:text="@string/buyWithInstacart"
+                android:text="@string/str_setupStations"
                 android:textColor="@color/black"
-                android:textSize="16sp" />
-        </LinearLayout>
-    </RelativeLayout>
+                android:textSize="16sp"
+                android:visibility="gone" />
 
+            <LinearLayout
+                android:id="@+id/llServings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerInParent="true"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="0.4"
+                    android:gravity="start"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="30dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/total_servings"
+                            android:textColor="@color/total_servings_slider_text_info"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvServingsIndicator"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:fontFamily="@font/sf_pro_display_semibold"
+                            android:text="@string/initialSliderValue"
+                            android:textColor="@color/like_color"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <!--            <SeekBar-->
+                    <!--                android:id="@+id/servingsSlider"-->
+                    <!--                android:layout_width="130dp"-->
+                    <!--                android:layout_height="wrap_content"-->
+                    <!--                android:layout_marginStart="15dp"-->
+                    <!--                android:layout_marginTop="5dp"-->
+                    <!--                android:maxHeight="5dp"-->
+                    <!--                android:minHeight="5dp"-->
+                    <!--                android:progress="15"-->
+                    <!--                android:progressTintMode="add"-->
+                    <!--                android:progressDrawable="@drawable/seekbar_servings_progress_drawable"-->
+                    <!--                android:thumbOffset="10dp"-->
+                    <!--                android:thumbTint="@color/white" />-->
+
+                    <com.google.android.material.slider.Slider
+                        android:id="@+id/servingsSlider"
+                        android:layout_width="120dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="20dp"
+                        android:stepSize="10"
+                        android:theme="@style/MySliderTheme"
+                        android:value="10"
+                        android:valueFrom="0"
+                        android:valueTo="30"
+                        app:haloColor="@color/transparant"
+                        app:labelBehavior="gone"
+                        app:thumbColor="@color/white"
+                        app:thumbRadius="12dp"
+                        app:tickColor="@color/transparant"
+                        app:trackColorActive="@color/like_color"
+                        app:trackColorInactive="@color/loginbuttoncolor"
+                        app:trackHeight="10dp"
+                        app:trackInsideCornerSize="100dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btnBuyWithInstacart"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="20dp"
+                    android:layout_weight="0.6"
+                    android:background="@drawable/capsule_shape_red_fill_round_corner_mixlist"
+                    android:fontFamily="@font/sf_pro_display_medium"
+                    android:gravity="center"
+                    android:letterSpacing="0.03"
+                    android:paddingStart="34dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="34dp"
+                    android:paddingBottom="12dp"
+                    android:text="@string/buyWithInstacart"
+                    android:textColor="@color/black"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/btnSetupmyBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:background="@drawable/round_rectangle_white_32"
+            android:fontFamily="@font/sf_pro_display_medium"
+            android:gravity="center"
+            android:letterSpacing="0.03"
+            android:paddingStart="34dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="34dp"
+            android:paddingBottom="12dp"
+            android:text="@string/setup_my_bar"
+            android:textColor="@color/black"
+            android:textSize="16sp" />
+    </LinearLayout>
 </RelativeLayout>

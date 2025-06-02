@@ -1,7 +1,6 @@
 package com.app.barsys.baseclass
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.bluetooth.BluetoothAdapter
@@ -995,6 +994,21 @@ open class BaseActivity : AppCompatActivity() {
         val accessToken: String = getPrefString(authToken)!!
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call: Call<JsonElement> = apiService.allGetServiceCall("web/getvideoslink", accessToken)
+        callService(call, tag!!, context)
+    }
+    fun getExploreCoasterVideos(context: Context, tag: String?) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allGetServiceCall("web/getvideoslink?deviceType=Coaster", accessToken)
+        callService(call, tag!!, context)
+    }
+
+    fun getcheckCoasterConnection(context: Context, deviceName : String?,tag: String?) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allGetServiceCall("checkCoasterConnection?deviceId=$deviceName", accessToken)
         callService(call, tag!!, context)
     }
 

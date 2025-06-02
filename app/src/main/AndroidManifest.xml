@@ -25,7 +25,6 @@
     <uses-feature android:name="android.hardware.camera.autofocus" />
 
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-
     <uses-permission
         android:name="com.google.android.gms.permission.AD_ID"
         tools:node="remove" />
@@ -46,12 +45,17 @@
         tools:replace="android:fullBackupContent"
         tools:targetApi="31">
         <activity
-            android:name=".activities.StationSummaryActivity"
+            android:name=".activities.IngredientsActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme"
             android:windowSoftInputMode="adjustResize"/>
-
+        <activity
+            android:name=".activities.StationSummaryActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.AIChatbotActivity"
             android:exported="false"
@@ -284,7 +288,6 @@
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme">
-
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
 
@@ -454,7 +457,6 @@
         <meta-data
             android:name="com.urbanairship.autopilot"
             android:value="com.app.barsys.utils.NotificationAutopilot" />
-
     </application>
 
 </manifest>

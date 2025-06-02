@@ -188,6 +188,8 @@ object Constants {
     const val VersionApiCall = "versionApiCall"
     const val FirstVersionApiCall = "FirstVersionApiCall"
     const val GetExploreVideos = "getExploreVideos"
+    const val GetExploreCoasterVideos = "getExploreCoasterVideos"
+    const val CheckCoasterConnection = "checkCoasterConnection"
     const val GetCocktailOfTheMonth = "getCocktailOfTheMonth"
     const val ViewListForRecipe = "viewListForRecipe"
     const val IngredientViewList = "ingredientViewList"
@@ -298,6 +300,7 @@ object Constants {
     const val IS_BARSYS_2_0 = 2
     const val RESULT_CLOSE_ALL = 0
     var BarsysWebAPP = "BarsysWebAPP"
+    const val COASTER_CONNECT = "CoasterConnect"
 
     /*Alert Messages*/
     const val enterUserName = "Please enter username"

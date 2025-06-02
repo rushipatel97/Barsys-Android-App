@@ -116,7 +116,7 @@ public class BLservice implements DataListener {
                 if (device != null && device.getName() != null) {
                     deviceName = device.getName();
 
-                   String bt_target_name = "Barsys_360abcde  ";
+                   String bt_target_name = "BARSYS_CATEST";
                     String bt_target_name1 = "barsys_c";
                     String bt_target_name2 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {

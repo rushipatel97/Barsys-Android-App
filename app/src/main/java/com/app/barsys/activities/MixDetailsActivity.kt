@@ -81,6 +81,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     private lateinit var tvCocktails: TextView
     private lateinit var tvIngredients: TextView
     private lateinit var tvTitle: TextView
+    private lateinit var btnSetupmyBar: TextView
     private lateinit var mixDetailsViewPager: ViewPager
     private lateinit var ivBanner: ImageView
     private lateinit var backImg: ImageView
@@ -108,6 +109,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     private var countDownTimer: CountDownTimer? = null
     private var recipeId: Int = 0
     val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
+    private var liquorMixerItemList: List<String> = listOf()
     /*private lateinit var servingsSlider: SeekBar
     private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
@@ -147,6 +149,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         tvServingsIndicator = findViewById(R.id.tvServingsIndicator)
         btnSetupStations = findViewById(R.id.btnSetupStations)
         llServings = findViewById(R.id.llServings)
+        btnSetupmyBar = findViewById(R.id.btnSetupmyBar)
         cocktailsStarterKitCleanupDialog = CocktailsStarterKitCleanupDialog(this@MixDetailsActivity)
         recipeModel = RecipeModel()
 
@@ -154,6 +157,12 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         setClickListeners()
         setViewPagerButtons()
         setData()
+        btnSetupmyBar.setOnClickListener {
+            println("mixerItemListforsetmybar $liquorMixerItemList")
+            val intent = Intent(this, IngredientsActivity::class.java)
+            intent.putStringArrayListExtra("ingredients_list", ArrayList(liquorMixerItemList))
+            startActivity(intent)
+        }
     }
 
     private fun getIntentInfo() {
@@ -1728,9 +1737,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 ingredientNamesList.addAll(recipe.curatedIngredientsBaseModels.map { it.name.toString() })
             }
 
+            liquorMixerItemList = ingredientNamesList
             // Segregate ingredients into liquor and mixer lists
             val (liquorItemList, mixerItemList) = segregateLiquorsAndMixers(ingredientNamesList)
-
             // Call the airshipMixList with the segregated lists
             airshipMixList(mixerItemList, liquorItemList)
         }

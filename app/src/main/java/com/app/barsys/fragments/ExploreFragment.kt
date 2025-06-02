@@ -42,6 +42,8 @@ import com.app.barsys.adapter.VideoCarouselAdapter
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
@@ -54,6 +56,7 @@ import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.GetExploreVideos
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 import com.app.barsys.utils.LoginFlowDialogs
@@ -63,6 +66,8 @@ import com.urbanairship.analytics.CustomEvent
 class ExploreFragment : Fragment() {
     private lateinit var videoViewPager: ViewPager2
     private lateinit var titleTextView: TextView
+    private lateinit var txtSetmybar: TextView
+    private lateinit var setupMyBarBtn: LinearLayout
     private lateinit var dotsIndicatorLayout: LinearLayout
     private lateinit var optionlayoutOne: RelativeLayout
     private lateinit var optionLayoutTwo: RelativeLayout
@@ -73,6 +78,7 @@ class ExploreFragment : Fragment() {
     private lateinit var optionLayoutSeven: RelativeLayout
     private lateinit var optionLayoutEight: RelativeLayout
     private lateinit var optionLayoutNine: RelativeLayout
+    private lateinit var optionLayoutExplorCocktails: RelativeLayout
     private lateinit var recyclerViewOne: RecyclerView
     private lateinit var recyclerViewTwo: RecyclerView
     private lateinit var recyclerViewThree: RecyclerView
@@ -82,6 +88,7 @@ class ExploreFragment : Fragment() {
     private lateinit var recyclerViewSeven: RecyclerView
     private lateinit var recyclerViewEight: RecyclerView
     private lateinit var recyclerViewNine: RecyclerView
+    private lateinit var recyclerViewExplorCocktails: RecyclerView
     private lateinit var layout1: View
     private lateinit var layout2: View
     private lateinit var layout3: View
@@ -89,6 +96,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layout5: View
     private lateinit var layout6: View
     private lateinit var layout7: View
+    private lateinit var layoutExplorCocktails: View
     private lateinit var layout8: View
     private lateinit var layout9: View
     private lateinit var layoutTitleTextOne: TextView
@@ -96,6 +104,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextThree: TextView
     private lateinit var layoutTitleTextEight: TextView
     private lateinit var layoutTitleTextNine: TextView
+    private lateinit var layoutTitleTextExplorCocktails: TextView
     private lateinit var seeAllLayout: RelativeLayout
     private lateinit var headerLayout: RelativeLayout
     private lateinit var seeAllLayoutMixologist: RelativeLayout
@@ -103,6 +112,7 @@ class ExploreFragment : Fragment() {
     private lateinit var seeAllLayoutCrowd: RelativeLayout
     private lateinit var seeAllLayoutBlogPost: RelativeLayout
     private lateinit var seeAllLayoutMedyo: RelativeLayout
+    private lateinit var seeAllLayoutMedyoExplorCocktails: RelativeLayout
     private lateinit var seeAllLayoutCocktailsStarterKit: RelativeLayout
     private lateinit var layoutTitleTextFour: TextView
     private lateinit var layoutTitleTextFive: TextView
@@ -144,7 +154,6 @@ class ExploreFragment : Fragment() {
         setMixlists()
         setBarsysMixologist()
         setBrandRecipe()
-        setMedyoData()
         playAndPauseVideoByScroll()
     }
 
@@ -153,6 +162,8 @@ class ExploreFragment : Fragment() {
 
         videoViewPager = view.findViewById(R.id.imageViewPager)
         titleTextView = view.findViewById(R.id.titleTextView)
+        txtSetmybar = view.findViewById(R.id.txtSetmybar)
+        setupMyBarBtn = view.findViewById(R.id.setupmybar_btn)
         dotsIndicatorLayout = view.findViewById(R.id.dots_indicator_layout)
         mainScrollView = view.findViewById(R.id.mainScrollView)
         soundImg = view.findViewById(R.id.sound_img)
@@ -165,6 +176,7 @@ class ExploreFragment : Fragment() {
         layout5 = view.findViewById(R.id.layout5) // Products
         layout6 = view.findViewById(R.id.layout6) // Bars Brands and Mixologists
         layout7 = view.findViewById(R.id.layout7) // Medyo(Explore Recipes)
+        layoutExplorCocktails = view.findViewById(R.id.layoutexplor) // Medyo(Explore Recipes)
         layout8 = view.findViewById(R.id.layout8) // Bars
         layout9 = view.findViewById(R.id.layout9) // Cocktails Starter Kit
         likeImg = view.findViewById(R.id.like_img)
@@ -179,6 +191,7 @@ class ExploreFragment : Fragment() {
         optionLayoutSeven = layout7.findViewById(R.id.optionlayout)
         optionLayoutEight = layout8.findViewById(R.id.optionlayout)
         optionLayoutNine = layout8.findViewById(R.id.optionlayout)
+        optionLayoutExplorCocktails = layoutExplorCocktails.findViewById(R.id.optionlayout)
         layoutTitleTextOne = layout1.findViewById(R.id.layoutTitleText)
         layoutTitleTextTwo = layout2.findViewById(R.id.layoutTitleText)
         layoutTitleTextThree = layout3.findViewById(R.id.layoutTitleText)
@@ -189,11 +202,13 @@ class ExploreFragment : Fragment() {
         seeAllLayoutBars = layout8.findViewById(R.id.seeAllLayout)
         seeAllLayoutMedyo = layout7.findViewById(R.id.seeAllLayout)
         seeAllLayoutCocktailsStarterKit = layout9.findViewById(R.id.seeAllLayout)
+        seeAllLayoutMedyoExplorCocktails = layoutExplorCocktails.findViewById(R.id.seeAllLayout)
         layoutTitleTextFour = layout4.findViewById(R.id.layoutTitleText)
         layoutTitleTextFive = layout5.findViewById(R.id.layoutTitleText)
         layoutTitleTextSix = layout6.findViewById(R.id.layoutTitleText)
         layoutTitleTextSeven = layout7.findViewById(R.id.layoutTitleText)
         layoutTitleTextNine = layout9.findViewById(R.id.layoutTitleText)
+        layoutTitleTextExplorCocktails = layoutExplorCocktails.findViewById(R.id.layoutTitleText)
         recyclerViewOne = layout1.findViewById(R.id.recyclerViewOne)
         seeAllLayoutBlogPost = layout1.findViewById(R.id.seeAllLayout)
         seeAllLayoutCrowd = layout2.findViewById(R.id.seeAllLayout)
@@ -206,6 +221,7 @@ class ExploreFragment : Fragment() {
         recyclerViewSeven = layout7.findViewById(R.id.recyclerViewOne)
         recyclerViewEight = layout8.findViewById(R.id.recyclerViewOne)
         recyclerViewNine = layout9.findViewById(R.id.recyclerViewOne)
+        recyclerViewExplorCocktails = layoutExplorCocktails.findViewById(R.id.recyclerViewOne)
         indicatorRelativeLayout = view.findViewById(R.id.indicatorRelativeLayout)
 
         layout6.visibility = View.GONE
@@ -364,6 +380,7 @@ class ExploreFragment : Fragment() {
 
     private fun setMedyoData() {
         layoutTitleTextSeven.text = "Explore Cocktails"
+        layoutTitleTextExplorCocktails.text = "Explore Cocktails"
 
         val productsList: ArrayList<BlogPostModel> = ArrayList()
         productsList.add(
@@ -413,8 +430,11 @@ class ExploreFragment : Fragment() {
         )
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
+        val layoutManagerExplorCocktails =
+            LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
 
         val readyAdapter = MedyoOptionAdapter(productsList, requireContext())
+
         recyclerViewSeven.layoutManager = layoutManager
         recyclerViewSeven.adapter = readyAdapter
         recyclerViewSeven.onFlingListener = null
@@ -424,6 +444,17 @@ class ExploreFragment : Fragment() {
             (activity as HomeActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode
+            )
+        }
+
+        recyclerViewExplorCocktails.layoutManager = layoutManagerExplorCocktails
+        recyclerViewExplorCocktails.adapter = readyAdapter
+        recyclerViewExplorCocktails.onFlingListener = null
+
+        seeAllLayoutMedyoExplorCocktails.setOnClickListener {
+            val intent = Intent(context, MedyoOptionListActivity::class.java)
+            (activity as HomeActivity).startActivityForResult(
+                intent, Constants.MoreOptionRequestCode
             )
         }
     }
@@ -574,6 +605,8 @@ class ExploreFragment : Fragment() {
         } else {
             showAll()
         }
+        connectCoaster()
+        setMedyoData()
     }
 
     private fun setCrowdFavorites() {
@@ -784,6 +817,40 @@ class ExploreFragment : Fragment() {
         layout6.visibility = View.VISIBLE
         layout7.visibility = View.VISIBLE
         layout8.visibility = View.VISIBLE
+    }
+
+    fun connectCoaster() {
+        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            if (Config.getPrefString(Constants.COASTER_CONNECT).equals("COASTER")) {
+                (activity as? HomeActivity)?.getExploreVideos(requireActivity(), GetExploreVideos)
+                val userInventoryBaseModels: MutableList<UserInventoryBaseModel> =
+                    AppDatabase.getDatabase(
+                        requireActivity()
+                    )?.userInventoryBaseDao()?.allCurated!!
+                val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
+                    AppDatabase.getDatabase(
+                        requireActivity()
+                    )?.userInventoryMixerDao()?.allCurated!!
+
+                if (userInventoryBaseModels.isNotEmpty() || userInventoryMixerModels.isNotEmpty()) {
+                    txtSetmybar.text = "Add Ingredients to My Bar"
+
+                } else {
+                    txtSetmybar.text = "Setup My Bar"
+                }
+                layout7.visibility = View.GONE
+                setupMyBarBtn.visibility = View.VISIBLE
+                layoutExplorCocktails.visibility = View.VISIBLE
+            }
+        } else {
+            setupMyBarBtn.visibility = View.GONE
+            layoutExplorCocktails.visibility = View.GONE
+            layout7.visibility = View.VISIBLE
+        }
+
+        setupMyBarBtn.setOnClickListener {
+         //   (activity as? HomeActivity)?.navigateToCraftParent()
+        }
     }
 
 }
