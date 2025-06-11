@@ -16,6 +16,7 @@ import com.app.barsys.activities.MedyoRecipeActivity
 import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.activities.RecipeActivity
+import com.app.barsys.activities.ShowMixlistActivity
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.baseclass.BaseActivity.Companion.activity
@@ -123,10 +124,18 @@ class MixListDetailsAdapter(
                     Constants.MoreOptionRequestCode
                 )
             } else {
-                (mContext as MixDetailsActivity).startActivityForResult(
-                    intent,
-                    Constants.MoreOptionRequestCode
-                )
+                if (mContext is MixDetailsActivity) {
+                    (mContext as MixDetailsActivity).startActivityForResult(
+                        intent,
+                        Constants.MoreOptionRequestCode
+                    )
+                }else{
+                    (mContext as ShowMixlistActivity).startActivityForResult(
+                        intent,
+                        Constants.MoreOptionRequestCode
+                    )
+                }
+
             }
         }
 

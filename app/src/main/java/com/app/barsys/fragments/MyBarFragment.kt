@@ -184,6 +184,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     override fun onResume() {
         super.onResume()
         setBluetoothIcon()
+        setAdapters()
     }
 
     @Deprecated("Deprecated in Java")

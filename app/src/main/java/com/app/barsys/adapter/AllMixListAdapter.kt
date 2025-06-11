@@ -10,6 +10,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixDetailsActivity
+import com.app.barsys.activities.ShowMixlistActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.Constants
@@ -22,7 +23,7 @@ class AllMixListAdapter(
     private val mContext: Context,
 ) :
     RecyclerView.Adapter<AllMixListAdapter.AllMixListViewHolder>() {
-
+    var checkScreen = ""
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
@@ -59,14 +60,25 @@ class AllMixListAdapter(
 //        }
 
         holder.mixListMainLayout.setOnClickListener {
-//            val intent = Intent(mContext, MixListDetailsActivity::class.java)
-            val intent = Intent(mContext, MixDetailsActivity::class.java)
-            intent.putExtra("playListId", allMixList.playListId)
-            intent.putExtra("isFromMyMixList", false)
-            (mContext as BaseActivity).startActivityForResult(
-                intent,
-                Constants.MoreOptionRequestCode
-            )
+            if (checkScreen == "MultiMixList") {
+                val intent = Intent(mContext, ShowMixlistActivity::class.java)
+                intent.putExtra("playListId", allMixList.playListId)
+                intent.putExtra("isFromMyMixList", false)
+                (mContext as BaseActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
+            }else{
+                //            val intent = Intent(mContext, MixListDetailsActivity::class.java)
+                val intent = Intent(mContext, MixDetailsActivity::class.java)
+                intent.putExtra("playListId", allMixList.playListId)
+                intent.putExtra("isFromMyMixList", false)
+                (mContext as BaseActivity).startActivityForResult(
+                    intent,
+                    Constants.MoreOptionRequestCode
+                )
+            }
+
         }
     }
 

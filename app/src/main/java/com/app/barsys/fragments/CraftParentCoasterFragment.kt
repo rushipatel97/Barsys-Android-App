@@ -1,0 +1,331 @@
+package com.app.barsys.fragments
+
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.Fragment
+import com.app.barsys.R
+import com.app.barsys.activities.HomeActivity
+import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
+import com.app.barsys.database.AppDatabase
+import com.app.barsys.databinding.FragmentCraftParentCoasterBinding
+import com.app.barsys.models.RecipeModel
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Commons
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
+import com.app.barsys.utils.MoreOptionForCraftDialog
+import com.urbanairship.UAirship
+
+class CraftParentCoasterFragment : Fragment() {
+
+    private lateinit var binding: FragmentCraftParentCoasterBinding
+    var totalMixlistCount: Int = 0
+    private val readyToPourFragment = CraftFragment()
+    private val myBarFragment = MyBarFragment()
+    private val mixListFragment = MultiMixListFragment()
+
+
+    companion object {
+        var isCraftScreenVisible = false
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        binding = FragmentCraftParentCoasterBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        replaceFragment(readyToPourFragment)
+        init()
+      }
+    private fun init() {
+        UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+        binding.readyToPourTv.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect){
+                if (totalMixlistCount!=0){
+                    if (binding.readyToPourTv.text == "Ready to Pour") {
+                        replaceFragment(readyToPourFragment)
+                        updateTabNames("My Bar", "MixList")
+                    } else {
+                        replaceFragment(myBarFragment)
+                        updateTabNames("Ready to Pour", "MixList")
+                    }
+                }else{
+                    if (binding.readyToPourTv.text == "Ready to Pour") {
+                        replaceFragment(readyToPourFragment)
+                        updateTabNames("My Bar", "Explore")
+                    }else {
+                        replaceFragment(myBarFragment)
+                        updateTabNames("Ready to Pour", "Explore")
+                    }
+                }
+            }else{
+                replaceFragment(readyToPourFragment)
+                updateTabNames("Ready to Pour", "My Bar")
+            }
+        }
+        binding.myBarOrStationTv.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect){
+                if (totalMixlistCount!=0){
+                    if (binding.myBarOrStationTv.text == "MixList") {
+                        replaceFragment(mixListFragment)
+                        updateTabNames("Ready to Pour", "My Bar")
+                    } else {
+                        replaceFragment(myBarFragment)
+                        updateTabNames("Ready to Pour", "MixList")
+                    }
+                }else{
+                    (activity as? HomeActivity)?.navigateToExplore()
+                    updateTabNames("Ready to Pour", "My Bar")
+
+                }
+            }else{
+                replaceFragment(myBarFragment)
+                updateTabNames("Ready to Pour", "My Bar")
+            }
+
+        }
+        binding.likeImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(requireContext())
+                return@setOnClickListener
+            }
+
+            val intent = Intent(requireActivity(), MyFavoritesActivity::class.java)
+            requireActivity().startActivityForResult(intent, Constants.MoreOptionRequestCode)
+        }
+        binding.userImg.setOnClickListener {
+            if (Commons.isHostModeEnable()) {
+                Config.openExitHostModeConfirmationDialog(requireContext())
+                return@setOnClickListener
+            }
+
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).callDrawerMethod()
+            }
+        }
+        binding.bluetoothImg.setOnClickListener {
+            if (activity is HomeActivity) {
+                (activity as HomeActivity).clickOnBluetooth()
+            }
+        }
+        binding.moreIv.setOnClickListener {
+            val customDialog = MoreOptionForCraftDialog(requireActivity(), binding.moreIv)
+            customDialog.show()
+        }
+        binding.barsysImg.setOnClickListener {
+            (activity as HomeActivity).setTab(3)
+        }
+
+    }
+    private fun replaceFragment(fragment: Fragment) {
+        childFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit()
+    }
+    private fun updateTabNames(firstTab: String, secondTab: String) {
+        binding.readyToPourTv.text = firstTab
+        binding.myBarOrStationTv.text = secondTab
+    }
+    override fun onDestroyView() {
+        super.onDestroyView()
+        Config.hideKeyboard(requireActivity())
+    }
+    override fun onResume() {
+        super.onResume()
+
+        getMatchedMixlistsFromInventory()
+        Handler(Looper.getMainLooper()).postDelayed({
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    if (binding.myBarOrStationTv.text.toString() == resources.getString(R.string.my_bar)
+                    ) {
+                        updateFragments()
+                    }
+                }
+                else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+                    if (totalMixlistCount!=0){
+                        println("connected Coaster")
+                        updateTabNames("My Bar", "MixList")
+                    }else{
+                        updateTabNames("My Bar", "Explore")
+
+                    }
+                }else {
+                    if (binding.myBarOrStationTv.text.toString() == resources.getString(R.string.station)
+                    ) {
+                        updateFragments()
+                    }
+
+                }
+            } else {
+                if (binding.myBarOrStationTv.text.toString() == resources.getString(R.string.station)
+                ) {
+                    Handler(Looper.getMainLooper()).postDelayed({
+                        updateFragments()
+                    }, 500)
+                } else {
+                    val currentFragment = childFragmentManager.findFragmentById(R.id.fragment_container)
+                    if (currentFragment is StationFragment) {
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            updateFragments()
+                        }, 500)
+                    }
+                }
+
+            }
+        }, 100)
+        setBluetoothIcon()
+    }
+    fun updateFragments() {
+        isCraftScreenVisible = true
+
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                binding.myBarOrStationTv.text = resources.getString(R.string.station)
+                replaceFragment(StationFragment())
+            } else {
+                replaceFragment(MyBarFragment())
+                binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
+            }
+        } else {
+            replaceFragment(MyBarFragment())
+            binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
+        }
+    }
+    fun updateStationScreenData() {
+        val currentFragment = childFragmentManager.findFragmentById(R.id.fragment_container)
+        if (currentFragment is StationFragment) {
+            currentFragment.updateStationData()
+        }
+
+        isCraftScreenVisible = true
+        val currentFragment2 = childFragmentManager.findFragmentById(R.id.fragment_container)
+        if (currentFragment2 is CraftFragment) {
+            currentFragment2.updateAdapter()
+        }
+    }
+    fun setBluetoothIcon() {
+        if (mBindedService != null && mBindedService!!.btConnect && whichDeviceSelect != -1) {
+            binding.bluetoothImg.setImageDrawable(ContextCompat.getDrawable(requireContext(),R.drawable.bluetooth_enable))
+        } else {
+            binding.bluetoothImg.setImageDrawable(ContextCompat.getDrawable(requireContext(), R.drawable.bluetooth_disable))
+        }
+    }
+    fun updateCraftScreen(recipeId: Int, isLikeByYou: Int?) {
+        val currentFragment =childFragmentManager.findFragmentById(R.id.fragment_container)
+        if (currentFragment is CraftFragment) {
+            if (isLikeByYou != null) {
+                currentFragment.updateList(recipeId, isLikeByYou)
+            } else if (recipeId == -1) {
+                currentFragment.updateAdapter()
+            }
+        }
+    }
+    fun updateMyBarScreen() {
+        val currentFragment = childFragmentManager.findFragmentById(R.id.fragment_container)
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect != Constants.IS_BARSYS_360) {
+                if (currentFragment is MyBarFragment) {
+                    currentFragment.updateAdapter()
+                }
+            }
+        } else {
+            if (currentFragment is MyBarFragment) {
+                currentFragment.updateAdapter()
+            }
+        }
+    }
+
+    private fun getMatchedMixlistsFromInventory() {
+        val db = AppDatabase.getDatabase(requireActivity())!!
+
+        // Step 1: Get curated inventory (base + mixer)
+        val baseIds = db.userInventoryBaseDao().allCurated.map { it.fkIngredientBase }.toMutableList()
+        val mixerIds = db.userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }.toMutableList()
+
+        // Step 2: Include children
+        val baseChildIds = Constants.getChildChain(requireContext(), baseIds).map { it.id }
+        val mixerChildIds = Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
+        baseIds.addAll(baseChildIds)
+        mixerIds.addAll(mixerChildIds)
+
+        val uniqueBaseIds = baseIds.toSet().toList()
+        val uniqueMixerIds = mixerIds.toSet().toList()
+
+        // Step 3: Get candidate recipe IDs
+        val chunkSize = 100
+        val recipeIds = uniqueBaseIds.chunked(chunkSize).flatMap { chunk ->
+            db.curatedIngredientsBaseDao()?.getRecipesids(chunk) ?: emptyList()
+        }.toMutableSet()
+
+        recipeIds.addAll(
+            db.curatedIngredientsMixerDao()?.getRecipesids(uniqueMixerIds) ?: emptyList()
+        )
+
+        // Step 4: Filter only valid recipes (all ingredients present)
+        val validRecipeIds = recipeIds.filter { recipeId ->
+            val baseIngredients = db.curatedIngredientsBaseDao()?.getAllids(recipeId)
+            val mixerIngredients = db.curatedIngredientsMixerDao()?.getAllids(recipeId)
+            baseIngredients?.all { it in uniqueBaseIds } == true &&
+                    mixerIngredients?.all { it in uniqueMixerIds } == true
+        }
+
+        val recipeModels = db.recipeDao()?.getAllById(validRecipeIds) ?: emptyList()
+        val recipeModelIds = recipeModels.map { it.id }.toSet()
+
+        println("Total Matched Recipes from Inventory: ${recipeModels.size}")
+
+        val starterKitMixlists = mutableMapOf<String, List<RecipeModel>>()
+        val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
+
+        // Step 5: Go through all mixlists and check if all recipes are in valid list
+        val mixListArray = db.playlistDao()?.all ?: emptyList()
+        if (recipeModelIds.isNotEmpty()){
+            mixListArray.forEach { playlist ->
+                val mixListRecipes = db.playListRecipeDao()?.getAll(playlist.playListId) ?: emptyList()
+
+                val allMatch = mixListRecipes.all { link ->
+                    recipeModelIds.contains(link.fkRecipeDisp)
+                }
+
+                if (allMatch && mixListRecipes.isNotEmpty()) {
+                    val matchedRecipes = mixListRecipes.mapNotNull { link ->
+                        db.recipeDao()?.getFromId(link.fkRecipeDisp)
+                    }
+
+                    println("Matched MixList: ${playlist.name} -> ${matchedRecipes.map { it.name }}")
+
+                    if (playlist.starterKit == 1) {
+                        starterKitMixlists[playlist.name!!] = matchedRecipes
+                    } else {
+                        normalMixlists[playlist.name!!] = matchedRecipes
+                    }
+                }
+            }
+
+            // Final Output
+            starterKitMixlists.forEach { (name, recipes) ->
+                println("StarterKit: $name -> ${recipes.map { it.name }}")
+            }
+            normalMixlists.forEach { (name, recipes) ->
+                println("Normal Mixlist: $name -> ${recipes.map { it.name }}")
+            }
+        }
+
+        totalMixlistCount = starterKitMixlists.size + normalMixlists.size
+        println("TotalMixlistCount: $totalMixlistCount")
+    }
+
+}

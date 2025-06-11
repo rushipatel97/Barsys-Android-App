@@ -339,6 +339,11 @@ public class BLservice implements DataListener {
                                     ((RecipeActivity) activity).saveDeviceNameCoaster(machineName.trim());
                                 }
                                 Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
+                                if (!(activity instanceof HomeActivity)) {
+                                    Intent intent = new Intent(activity, HomeActivity.class);
+                                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                    activity.startActivity(intent);
+                                }
                             }
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);

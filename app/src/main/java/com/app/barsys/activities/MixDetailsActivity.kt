@@ -21,6 +21,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -31,6 +32,7 @@ import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
@@ -54,6 +56,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.CocktailsStarterKitCleanupDialog
 import com.app.barsys.utils.Commons
@@ -110,8 +113,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     private var countDownTimer: CountDownTimer? = null
     private var recipeId: Int = 0
     val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
-    private var liquorMixerItemList: List<String> = listOf()
-    /*private lateinit var servingsSlider: SeekBar
+    private var liquorMixerItemList: List<String> = listOf()/*private lateinit var servingsSlider: SeekBar
     private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
 
@@ -158,16 +160,26 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         setClickListeners()
         setViewPagerButtons()
         setData()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+                btnSetupmyBar.visibility = View.VISIBLE
+            }
+        }
         btnSetupmyBar.setOnClickListener {
             println("mixerItemListforsetmybar $liquorMixerItemList")
             val intent = Intent(this, IngredientsActivity::class.java)
             intent.putStringArrayListExtra("ingredients_list", ArrayList(liquorMixerItemList))
-            startActivity(intent)
+            launcher.launch(intent)
         }
     }
-
+    private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+           finish()
+        }
+    }
     private fun getIntentInfo() {
         playListId = intent.getIntExtra("playListId", 0)
+        println("playListId $playListId")
         isFromMyMixList = intent.getBooleanExtra("isFromMyMixList", false)
     }
 
@@ -291,7 +303,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         }
                     }
                 }
-                val stationList = AppDatabase.getDatabase(this@MixDetailsActivity)?.stationDao()?.all
+                val stationList =
+                    AppDatabase.getDatabase(this@MixDetailsActivity)?.stationDao()?.all
                 if (stationList.isNullOrEmpty()) {
                     val bundle = Bundle()
                     bundle.putParcelableArrayList(Constants.isSerializableExtra, ingredientList)
@@ -378,8 +391,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     }
 
     private fun setCustomRecipeData(recipeId: Int): RecipeModel? {
-        val userRecipeModel =
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
+        val userRecipeModel = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)
         if (userRecipeModel == null) {
             return null
         } else {
@@ -473,9 +485,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         viewPager.offscreenPageLimit = 2
         mixDetailsViewPager.addOnPageChangeListener(object : ViewPager.OnPageChangeListener {
             override fun onPageScrolled(
-                position: Int,
-                positionOffset: Float,
-                positionOffsetPixels: Int
+                position: Int, positionOffset: Float, positionOffsetPixels: Int
             ) {
                 // Not needed for this example
             }
@@ -577,15 +587,12 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     showZipDialog(1)
                 } else {
                     barsysInstacartRequest(
-                        this,
-                        BarsysInstacartModelForMixlist(
+                        this, BarsysInstacartModelForMixlist(
                             servings.toInt(),
                             this.getString(R.string.goBack),
                             playListId,
                             isFromMyMixList!!
-                        ),
-                        null,
-                        BarsysInstacartCall
+                        ), null, BarsysInstacartCall
                     )
                 }
             } else if (jsonObject.has("error")) {
@@ -603,9 +610,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         } else if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
                 parseLoginSignup(
-                    jsonElement,
-                    LoginFlowDialogs.isFromLogin,
-                    LoginFlowDialogs.phoneString
+                    jsonElement, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             } else {
                 Toast.makeText(
@@ -618,17 +623,13 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         } else if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 LoginFlowDialogs.confirmCodeDialog(
-                    this,
-                    LoginFlowDialogs.isFromLogin,
-                    LoginFlowDialogs.phoneString
+                    this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             }
         } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
             if (jsonElement is JsonObject) {
                 LoginFlowDialogs.confirmCodeDialog(
-                    this,
-                    LoginFlowDialogs.isFromLogin,
-                    LoginFlowDialogs.phoneString
+                    this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             }
         } else if (tag.equals("signupOtp", ignoreCase = true)) {
@@ -685,9 +686,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 // showToast("No Data Found")
                 Handler().postDelayed(kotlinx.coroutines.Runnable {
                     getPreferenceQuestions(
-                        this,
-                        "1",
-                        Constants.GetLastPreferenceQuestion
+                        this, "1", Constants.GetLastPreferenceQuestion
                     )
                 }, 50)
             }
@@ -696,9 +695,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             Handler().postDelayed(kotlinx.coroutines.Runnable {
                 if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
                     getPreferenceQuestions(
-                        this,
-                        "1",
-                        Constants.GetLastPreferenceQuestion
+                        this, "1", Constants.GetLastPreferenceQuestion
                     )
                 }
             }, 50)
@@ -773,15 +770,12 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 tvZipInfo.text = this.getString(R.string.regulatory_restrictions_on_states)
                 btnContinueWithInstacart.setOnClickListener {
                     barsysInstacartRequest(
-                        this,
-                        BarsysInstacartModelForMixlist(
+                        this, BarsysInstacartModelForMixlist(
                             servings.toInt(),
                             this.getString(R.string.goBack),
                             playListId,
                             isFromMyMixList!!
-                        ),
-                        null,
-                        BarsysInstacartCall
+                        ), null, BarsysInstacartCall
                     )
                 }
             }
@@ -794,9 +788,8 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         if (stationsList!!.isNotEmpty()) {
             var perishableIngredient = false
             for (stationItem in stationsList) {
-                val perishable =
-                    AppDatabase.getDatabase(this)?.buParentIngredientDao()
-                        ?.getPerishableById(stationItem.ingredient)
+                val perishable = AppDatabase.getDatabase(this)?.buParentIngredientDao()
+                    ?.getPerishableById(stationItem.ingredient)
                 if (perishable != null) {
                     stationItem.perishable = perishable
                     if (stationItem.perishable!!) {
@@ -835,8 +828,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 if (checkPerishableIngredientsInStationsDialog()) {
                     //not-to-do
                 } else {
-                    val stationModelList =
-                        AppDatabase.getDatabase(this)!!.stationDao().all
+                    val stationModelList = AppDatabase.getDatabase(this)!!.stationDao().all
                     var isIngredientsQtyAvailable = false
                     var isMixerQtyAvailable = false
                     var isCheckParentChild = false
@@ -938,8 +930,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         if (filteredIngredients.isNotEmpty()) {
                             for (liquor in filteredIngredients) {
                                 allIds.add(liquor.fkIngredientBase)
-                            }
-                            /* for (liquor in filteredIngredients) {
+                            }/* for (liquor in filteredIngredients) {
                                  isItemAvailable = Constants.isStationInIngredientsList(
                                      stationModelList as ArrayList<StationModel>,
                                      liquor
@@ -958,8 +949,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
                             for (mixer in recipeModel.curatedMixersBaseModels) {
                                 isItemAvailable = Constants.isStationInMixerList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    mixer
+                                    stationModelList as ArrayList<StationModel>, mixer
                                 )
                                 if (!isItemAvailable) {
                                     break
@@ -1023,18 +1013,15 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                                             val parentChildMapJson = gson.toJson(parentChildMap)
                                             Log.d("TAG", "onLogicCompleted: hello - 1")
                                             val intent = Intent(
-                                                applicationContext,
-                                                PouringActivity::class.java
+                                                applicationContext, PouringActivity::class.java
                                             )
                                             intent.putExtra("recipeId", recipeModel.id)
                                             intent.putExtra("isFromParentChildCheck", true)
                                             intent.putExtra(
-                                                "parentChildMapJson",
-                                                parentChildMapJson
+                                                "parentChildMapJson", parentChildMapJson
                                             )
                                             startActivityForResult(
-                                                intent,
-                                                Constants.MoreOptionRequestCode
+                                                intent, Constants.MoreOptionRequestCode
                                             )
                                         } else {
                                             Log.d("TAG", "onLogicCompleted: hello - 1 - err")
@@ -1144,8 +1131,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             }
 
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/collections")
             intent.putExtra("terms", "Products")
@@ -1157,8 +1143,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         // ViewGroup you want to start blur from. Choose root as close to BlurView in hierarchy as possible.
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
 
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
@@ -1182,8 +1167,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
 
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
@@ -1194,8 +1178,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         }
 
         barsysCoasterLayout.setOnClickListener {
-            dialog.dismiss()
-            /*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            dialog.dismiss()/*val isCoasterOnBoardOpen1 = Config.getPrefBoolean(Constants.isCoasterOnBoardOpen)
             if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -1219,8 +1202,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             //openDialog2(HashMap())
         }
         barsys360Layout.setOnClickListener {
-            dialog.dismiss()
-            /*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
+            dialog.dismiss()/*val is360OnBoardOpen1 = Config.getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -1270,8 +1252,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
 
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
@@ -1348,10 +1329,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                             Log.e("bluetoothCheck", "onTick: ")
                             val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                             BluetoothService.mBindedService!!.scanLeDeviceNew(
-                                true,
-                                bluetoothAdapter,
-                                activity,
-                                100
+                                true, bluetoothAdapter, activity, 100
                             )
                         }
                     }
@@ -1408,7 +1386,14 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     override fun onResume() {
         super.onResume()
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-            println("this i s;afldsf;lasd flas;dlf::::::: ${Config.getValidStarterKit(this, playListId)}")
+            println(
+                "this i s;afldsf;lasd flas;dlf::::::: ${
+                    Config.getValidStarterKit(
+                        this,
+                        playListId
+                    )
+                }"
+            )
             if (Config.getValidStarterKit(this, playListId)) {
                 btnSetupStations.visibility = View.VISIBLE
             } else {
@@ -1430,14 +1415,10 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     }
 
     private fun setLogic(
-        callback: LogicCallback,
-        allIds: MutableList<Int>,
-        stationModelList: List<StationModel>
+        callback: LogicCallback, allIds: MutableList<Int>, stationModelList: List<StationModel>
     ) {
         Handler(Looper.getMainLooper()).postDelayed({
-            val parentChain: List<IngredientsTable> =
-                Constants.getParentChain(this, allIds)
-            /* val childChain: List<IngredientsTable> =
+            val parentChain: List<IngredientsTable> = Constants.getParentChain(this, allIds)/* val childChain: List<IngredientsTable> =
                  Constants.getChildChain(this, allIds)*/
             if (parentChain.isNotEmpty()) {
                 for (id in allIds) {
@@ -1451,16 +1432,14 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                                     parentChildMap[id] = stationItem.ingredient
                                     break@outer
                                 }
-                            }
-                            /*ingredient =
+                            }/*ingredient =
                                 AppDatabase.getDatabase(this)?.ingredientsDao()
                                     ?.getIngredientById(ingredient.parent_ingredient_id)*/
                         }
                     }
                     //   }
                 }
-            }
-            /*if (childChain.isNotEmpty()) {
+            }/*if (childChain.isNotEmpty()) {
                 for (id in allIds) {
                     val children =
                         AppDatabase.getDatabase(this)?.ingredientsDao()
@@ -1544,8 +1523,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         mixerallIdsTemp.addAll(mixerallIds)
                     }
                     isItemAvailable = Constants.isStationInParentIngredientsList2(
-                        mixerallIdsTemp,
-                        stationModelList as ArrayList<StationModel>
+                        mixerallIdsTemp, stationModelList as ArrayList<StationModel>
                     )
                 }
 
@@ -1556,17 +1534,13 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     }
 
     private fun getParentChildMixListData(
-        mixerallIds: MutableList<Int>,
-        stationModelList: List<StationModel>
+        mixerallIds: MutableList<Int>, stationModelList: List<StationModel>
     ): MutableList<Int> {
-        val parentChainMixer: List<MixersTable> =
-            Constants.getParentMixerChain(this, mixerallIds)
-        /* val childChainMixer: List<MixersTable> =
+        val parentChainMixer: List<MixersTable> = Constants.getParentMixerChain(this, mixerallIds)/* val childChainMixer: List<MixersTable> =
              Constants.getChildChainMixer(this, mixerallIds)*/
         var mixerallIdsToAdd: MutableList<Int> = java.util.ArrayList()
 
-        if (parentChainMixer.isNotEmpty()) {
-            /* for (id in mixerallIds) {
+        if (parentChainMixer.isNotEmpty()) {/* for (id in mixerallIds) {
                  var ingredient =
                      AppDatabase.getDatabase(this)?.mixersDao()?.getIngredientsById(id)
                  outer@ while (true) {
@@ -1619,8 +1593,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                                 }
                                 break@outer
                             }
-                        }
-                        /*ingredient = AppDatabase.getDatabase(this)?.mixersDao()
+                        }/*ingredient = AppDatabase.getDatabase(this)?.mixersDao()
                             ?.getIngredientsById(ingredient.parent_ingredient_id)*/
                     }
                 }
@@ -1657,8 +1630,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                      }
                  }
              }
-         }*/
-        /* if (childChainMixer.isNotEmpty()) {
+         }*//* if (childChainMixer.isNotEmpty()) {
              val iterator = mixerallIds.iterator()
              val mixerallIdsToAdd2 = mutableListOf<Int>() // Collect items to add later
 
@@ -1697,6 +1669,11 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
     override fun onConnectionChanged(state: Boolean) {
         Log.d("TAG", "onConnectionChanged: $state")
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+                btnSetupmyBar.visibility = View.VISIBLE
+            }
+        }
     }
 
     override fun onProgress(progress: Int, text: String) {}
@@ -1705,8 +1682,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         val ingredientNamesList = mutableListOf<String>()
         if (recipeModels.isNotEmpty()) {
             // Process each recipe and assign necessary data
-            recipeModels.filter { it.isCustom == 0 }
-                .forEach { item ->
+            recipeModels.filter { it.isCustom == 0 }.forEach { item ->
                     val recipeTempModel = Config.getRecipe(this, item)
                     item.apply {
                         curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
@@ -1750,8 +1726,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     ) {
         thread(start = true) {
             //custom event track
-            val builder =
-                CustomEvent.newBuilder("recipe_or_mixlist_viewed_by_user")
+            val builder = CustomEvent.newBuilder("recipe_or_mixlist_viewed_by_user")
             builder.addProperty("type", "mixlist")
             builder.addProperty("name", tvTitle.text.toString())
             builder.addProperty("mixers", JsonValue.wrapOpt(mixerItemList))

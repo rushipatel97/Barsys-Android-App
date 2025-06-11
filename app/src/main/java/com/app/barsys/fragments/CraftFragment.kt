@@ -639,8 +639,18 @@ class CraftFragment : Fragment() {
                 override fun onLogicCompleted() {
                     // UI thread par ProgressDialog ko dismiss karna
                     Handler(Looper.getMainLooper()).post {
-                        if (myProgressDialog != null && myProgressDialog!!.isShowing && !requireActivity().isDestroyed) {
+                        try {
+                            if (myProgressDialog != null && myProgressDialog!!.isShowing && !requireActivity().isDestroyed) {
                             myProgressDialog?.dismiss()
+                        }
+                        }catch (e: IllegalArgumentException) {
+                            // Dialog not attached to window, safely ignore or log it
+                            println("CraftScreen IllegalArgumentException ${e.message}")
+                            e.printStackTrace()
+                        } catch (e: Exception) {
+                            // Any other unexpected exception
+                            println("CraftScreen Exception ${e.message}")
+                            e.printStackTrace()
                         }
                     }
                 }

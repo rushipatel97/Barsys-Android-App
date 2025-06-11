@@ -303,7 +303,6 @@ object Constants {
     const val IS_BARSYS_2_0 = 2
     const val RESULT_CLOSE_ALL = 0
     var BarsysWebAPP = "BarsysWebAPP"
-    const val COASTER_CONNECT = "CoasterConnect"
 
     /*Alert Messages*/
     const val enterUserName = "Please enter username"

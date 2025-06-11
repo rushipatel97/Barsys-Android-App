@@ -45,11 +45,17 @@
         tools:replace="android:fullBackupContent"
         tools:targetApi="31">
         <activity
-            android:name=".activities.IngredientsActivity"
+            android:name=".activities.ShowMixlistActivity"
             android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/HomePageTheme"
             android:windowSoftInputMode="adjustResize"/>
+        <activity
+            android:name=".activities.IngredientsActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/HomePageTheme"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.StationSummaryActivity"
             android:exported="false"

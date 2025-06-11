@@ -30,6 +30,7 @@ import com.app.barsys.activities.BlogListActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoOptionListActivity
+import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
@@ -47,6 +48,7 @@ import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.BlogsModel
+import com.app.barsys.models.ExploreVideoCoaster
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.RecipeModel
@@ -56,7 +58,6 @@ import com.app.barsys.utils.AudioFocusManager
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.Constants.GetExploreVideos
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 import com.app.barsys.utils.LoginFlowDialogs
@@ -67,6 +68,7 @@ class ExploreFragment : Fragment() {
     private lateinit var videoViewPager: ViewPager2
     private lateinit var titleTextView: TextView
     private lateinit var txtSetmybar: TextView
+    private lateinit var lblAddIngredients: TextView
     private lateinit var setupMyBarBtn: LinearLayout
     private lateinit var dotsIndicatorLayout: LinearLayout
     private lateinit var optionlayoutOne: RelativeLayout
@@ -120,6 +122,7 @@ class ExploreFragment : Fragment() {
     private lateinit var layoutTitleTextSeven: TextView
     private lateinit var mainScrollView: ScrollView
     private var exploreVideoModels = ArrayList<ExploreVideoModel>()
+    var exploreVideoCoaster = ArrayList<ExploreVideoCoaster>()
     private lateinit var soundImg: ImageView
     private var isSoundOn = false
     private lateinit var likeImg: ImageView
@@ -164,6 +167,7 @@ class ExploreFragment : Fragment() {
         titleTextView = view.findViewById(R.id.titleTextView)
         txtSetmybar = view.findViewById(R.id.txtSetmybar)
         setupMyBarBtn = view.findViewById(R.id.setupmybar_btn)
+        lblAddIngredients = view.findViewById(R.id.lbl_addIngredients)
         dotsIndicatorLayout = view.findViewById(R.id.dots_indicator_layout)
         mainScrollView = view.findViewById(R.id.mainScrollView)
         soundImg = view.findViewById(R.id.sound_img)
@@ -727,7 +731,7 @@ class ExploreFragment : Fragment() {
         }
     }
 
-    private fun setVideoViewPager() {
+    fun setVideoViewPager() {
         exploreVideoModels.clear()
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
             val exploreVideoModel = ExploreVideoModel()
@@ -735,6 +739,18 @@ class ExploreFragment : Fragment() {
                 "https://storage.googleapis.com/barsys-images-production/videos/Copy%20of%20Barsys%20360%20Instruction%20Video%20Vertical.mp4"
             exploreVideoModels.add(exploreVideoModel)
             indicatorRelativeLayout.visibility = View.GONE
+        } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+            // If you want to convert ExploreVideoCoaster to ExploreVideoModel:
+            val exploreVideoCoaster: ArrayList<ExploreVideoCoaster> = exploreVideoCoaster
+            for (coaster in exploreVideoCoaster) {
+                println("ExploreDebug${coaster.link}")
+                val exploreVideoModel = ExploreVideoModel()
+                exploreVideoModel.name = coaster.title
+                exploreVideoModel.url = coaster.link
+                exploreVideoModels.add(exploreVideoModel)
+                indicatorRelativeLayout.visibility = View.VISIBLE
+            }
+            println("GetExploreCoasterVideos ${exploreVideoModels.size}")
         } else {
             exploreVideoModels = AppDatabase.getDatabase(requireActivity())!!
                 .exploreVideosDao()!!.getAll as ArrayList<ExploreVideoModel>
@@ -820,36 +836,36 @@ class ExploreFragment : Fragment() {
 
     fun connectCoaster() {
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            if (Config.getPrefString(Constants.COASTER_CONNECT).equals("COASTER")) {
-                (activity as? HomeActivity)?.getExploreVideos(requireActivity(), GetExploreVideos)
-                val userInventoryBaseModels: MutableList<UserInventoryBaseModel> =
-                    AppDatabase.getDatabase(
-                        requireActivity()
-                    )?.userInventoryBaseDao()?.allCurated!!
-                val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
-                    AppDatabase.getDatabase(
-                        requireActivity()
-                    )?.userInventoryMixerDao()?.allCurated!!
+            val userInventoryBaseModels: MutableList<UserInventoryBaseModel> =
+                AppDatabase.getDatabase(
+                    requireActivity()
+                )?.userInventoryBaseDao()?.allCurated!!
+            val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
+                AppDatabase.getDatabase(
+                    requireActivity()
+                )?.userInventoryMixerDao()?.allCurated!!
 
-                if (userInventoryBaseModels.isNotEmpty() || userInventoryMixerModels.isNotEmpty()) {
-                    txtSetmybar.text = "Add Ingredients to My Bar"
+            if (userInventoryBaseModels.isNotEmpty() || userInventoryMixerModels.isNotEmpty()) {
+                lblAddIngredients.visibility =View.GONE
+                txtSetmybar.text = "Add Ingredients to My Bar"
 
-                } else {
-                    txtSetmybar.text = "Setup My Bar"
-                }
-                layout7.visibility = View.GONE
-                setupMyBarBtn.visibility = View.VISIBLE
-                layoutExplorCocktails.visibility = View.VISIBLE
+            } else {
+                lblAddIngredients.visibility =View.VISIBLE
+                txtSetmybar.text = "Setup My Bar"
             }
+            layout7.visibility = View.GONE
+            setupMyBarBtn.visibility = View.VISIBLE
+            layoutExplorCocktails.visibility = View.VISIBLE
         } else {
             setupMyBarBtn.visibility = View.GONE
             layoutExplorCocktails.visibility = View.GONE
             layout7.visibility = View.VISIBLE
         }
-
         setupMyBarBtn.setOnClickListener {
-         //   (activity as? HomeActivity)?.navigateToCraftParent()
+            val intent = Intent(requireActivity(), MyBarActivity::class.java)
+            intent.putExtra(Constants.isFromControlCenter, true)
+            requireActivity().startActivity(intent)
+       //     (activity as? HomeActivity)?.navigateToCraftParent()
         }
     }
-
 }

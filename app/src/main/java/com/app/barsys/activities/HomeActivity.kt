@@ -72,19 +72,19 @@ import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.fragments.ControlCenterFragment
-import com.app.barsys.fragments.CraftParentFragment
+import com.app.barsys.fragments.CraftParentCoasterFragment
 import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.SearchFragment
 import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.ActInfo
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
+import com.app.barsys.models.ExploreVideoCoaster
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.models.IngredientsBrand
 import com.app.barsys.models.IngredientsBrand.Companion.getIngredientsBrand
@@ -110,9 +110,11 @@ import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.CheckCoasterConnection
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.GarnishApiCall
 import com.app.barsys.utils.Constants.GetBlogs
+import com.app.barsys.utils.Constants.GetExploreCoasterVideos
 import com.app.barsys.utils.Constants.GetExploreVideos
 import com.app.barsys.utils.Constants.GetUserFavoritesApiCall
 import com.app.barsys.utils.Constants.GetUserPlaylist
@@ -189,6 +191,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
     RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack,
     PartyModeDialog.OpenPartyModeCleanDialog, BaseActivity.InternetDisconnected {
+    private var deviceConnected: String= ""
     lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -275,13 +278,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     private lateinit var errorDialog: ErrorDialog
 
-    private val craftParentFragment = CraftParentFragment()
+    private val craftParentFragment = CraftParentCoasterFragment()
     private val createFragment = CreateFragment()
     private val exploreFragment = ExploreFragment()
     private val searchFragment = SearchFragment()
     private val controlCenterFragment = ControlCenterFragment()
     val answerOptionList: ArrayList<String> = ArrayList()
     private val afDevKey = "zBmx3FGzR8AyA3g4vFY5SV"
+    var recipeModels: ArrayList<RecipeModel> = ArrayList()
 
     private val homeScreenCustomizeBroadCastReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
@@ -1726,7 +1730,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             1 -> {
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                if (currentFragment is CraftParentFragment) {
+                if (currentFragment is CraftParentCoasterFragment) {
                     isCraftScreenVisible = true
                 }
 
@@ -1791,7 +1795,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             try {
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                if (currentFragment is CraftParentFragment) {
+                if (currentFragment is CraftParentCoasterFragment) {
                     currentFragment.updateFragments()
                 }
                 //setTab(3)
@@ -1817,7 +1821,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             try {
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                if (currentFragment is CraftParentFragment) {
+                if (currentFragment is CraftParentCoasterFragment) {
                     currentFragment.updateFragments()
                 }
                 val currentFragment2 = viewPagerFragmentAdapter.getCurrentFragment(1)
@@ -1915,7 +1919,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
-        println("$jsonElement")
+        println("HomeActivity=> $tag $jsonElement")
         if (tag.equals(Constants.GetBuParentIngredients, ignoreCase = true)) {
 //            val jsonObject = jsonElement?.asJsonObject
             val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
@@ -1930,6 +1934,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val message = Config.getJsonString(jsonObject, "msg")
             FreeMixerDialog(this).showdialog()
         } else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
+            println("GetExplore $jsonElement")
             val exploreVideoModels: ArrayList<ExploreVideoModel> =
                 ExploreVideoModel.getAllExploreVideos(jsonElement!!)
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()
@@ -2384,6 +2389,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     finishAffinity()
                 }
             }, 50)
+        } else if (tag.equals(CheckCoasterConnection, true)) {
+            println("CheckCoasterConnection $jsonElement")
+            deviceConnected = jsonElement.toString()
+            getExploreCoasterVideos(this, GetExploreCoasterVideos)
+
+        } else if (tag.equals(GetExploreCoasterVideos, true)) {
+            println("GetExploreCoasterVideos $jsonElement")
+            val exploreVideoModels: ArrayList<ExploreVideoCoaster> =
+                ExploreVideoCoaster.getAllExploreVideos(jsonElement!!)
+            exploreFragment.exploreVideoCoaster = exploreVideoModels
+            setLogic(deviceConnected)
+
         }
     }
 
@@ -2629,6 +2646,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 )
                 exploreFragment.onlyStarterKitAndProductsVisible()
             } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                checkDeviceConnected(bleManager?.bluetoothDevice?.name.toString())
                 Config.callAddActivity(
                     this@HomeActivity,
                     Act.connectedCoaster.value,
@@ -2917,7 +2935,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                     val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                    if (currentFragment is CraftParentFragment) {
+                    if (currentFragment is CraftParentCoasterFragment) {
                         try {
                             currentFragment.updateCraftScreen(recipeId!!, isLikeByYou!!)
 
@@ -2938,7 +2956,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
             val stationFragment =
-                if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
+                if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
             if (stationFragment == null) {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
@@ -2952,7 +2970,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     if (isNeedToRefreshMyBar == true) {
                         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
-                        if (currentFragment is CraftParentFragment) {
+                        if (currentFragment is CraftParentCoasterFragment) {
                             currentFragment.updateMyBarScreen()
                         }
                     }
@@ -3922,4 +3940,125 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         AppsFlyerLib.getInstance().init(afDevKey, null, this)
         AppsFlyerLib.getInstance().start(this)
     }
+
+    fun navigateToCraftParent() {
+        val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
+
+        if (currentFragment is CraftParentCoasterFragment) {
+            isCraftScreenVisible = true
+        }
+
+        viewPager.setCurrentItem(0, false)
+        imageView1.setImageDrawable(
+            ResourcesCompat.getDrawable(
+                resources, R.drawable.home_img, null
+            )
+        )
+        imageView1.imageTintList =
+            ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
+        tabTextView1.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+
+
+        imageView3.imageTintList =
+            ColorStateList.valueOf(resources.getColor(R.color.white))
+        tabTextView3.setTextColor(resources.getColor(R.color.white))
+    }
+    fun navigateToExplore() {
+        setTab(3)
+    }
+
+    fun checkDeviceConnected(deviceName: String) {
+        println("checkCoasterConnection $deviceName")
+        getcheckCoasterConnection(this, deviceName, CheckCoasterConnection)
+    }
+
+    private fun setLogic(deviceConnected: String) {
+        val db = AppDatabase.getDatabase(this)!!
+
+        val userInventoryBaseModels = db.userInventoryBaseDao().allCurated ?: mutableListOf()
+        val userInventoryMixerModels = db.userInventoryMixerDao().allCurated ?: mutableListOf()
+
+        Handler(Looper.getMainLooper()).postDelayed({
+            val baseIds = ArrayList(userInventoryBaseModels)
+            val mixerIds = ArrayList(userInventoryMixerModels)
+
+            val baseIngredientIds = mutableListOf<Int>()
+            val mixerIngredientIds = mutableListOf<Int>()
+
+            baseIds.forEach { base ->
+                val name = db.ingredientsDao()?.getName(base.fkIngredientBase) ?: ""
+                baseIngredientIds.add(base.fkIngredientBase)
+            }
+
+            val baseChildChain = Constants.getChildChain(this, baseIngredientIds)
+            baseIngredientIds.addAll(baseChildChain.map { it.id })
+
+            mixerIds.forEach { mixer ->
+                mixerIngredientIds.add(mixer.fkIngredientMixer)
+            }
+
+            val mixerChildChain = Constants.getChildChainMixer(this, mixerIngredientIds)
+            mixerIngredientIds.addAll(mixerChildChain.map { it.id })
+
+            val uniqueBaseIds = baseIngredientIds.toHashSet().toList()
+            val uniqueMixerIds = mixerIngredientIds.toHashSet().toList()
+
+            val recipeIds1 = mutableListOf<Int>()
+            val chunkSize = 100
+
+            uniqueBaseIds.chunked(chunkSize).forEach { chunk ->
+                val ids = db.curatedIngredientsBaseDao()?.getRecipesids(chunk) ?: emptyList()
+                recipeIds1.addAll(ids)
+            }
+
+            val recipeIds2 =
+                db.curatedIngredientsMixerDao()?.getRecipesids(uniqueMixerIds) ?: emptyList()
+            recipeIds1.addAll(recipeIds2)
+
+            val finalRecipeIds = recipeIds1.toHashSet().toList()
+            val validRecipeIds = mutableListOf<Int>()
+
+            finalRecipeIds.forEach { recipeId ->
+                val baseReq = db.curatedIngredientsBaseDao()?.getAllids(recipeId) ?: emptyList()
+                val mixerReq = db.curatedIngredientsMixerDao()?.getAllids(recipeId) ?: emptyList()
+
+                val isValid =
+                    baseReq.all { it in uniqueBaseIds } && mixerReq.all { it in uniqueMixerIds }
+
+                if (isValid) {
+                    validRecipeIds.add(recipeId)
+                }
+            }
+
+            recipeModels = (db.recipeDao()?.getAllById(validRecipeIds)
+                ?: emptyList()) as ArrayList<RecipeModel>
+
+            recipeModels.forEach { item ->
+                val tempModel = Config.getRecipe(this, item)
+                item.curatedMixersBaseModels = tempModel.curatedMixersBaseModels
+                item.curatedIngredientsBaseModels = tempModel.curatedIngredientsBaseModels
+                item.curatedIngredientsGarnishModels =
+                    (db.curatedIngredientsGarnishDao()?.getAllRequired(item.id)
+                        ?: emptyList()) as ArrayList<CuratedIngredientsGarnishModel>
+            }
+
+            println("Check Drink  ${userInventoryMixerModels.size}  ${userInventoryBaseModels.size} ${recipeModels.size}")
+
+            val isDeviceConnected = deviceConnected.toBooleanStrictOrNull() ?: false
+            val stayOnExplore = !isDeviceConnected && (
+                    (userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0 && recipeModels.size == 0) ||
+                            ((userInventoryMixerModels.size > 0 || userInventoryBaseModels.size > 0) && recipeModels.size == 0)
+                    )
+
+            if (stayOnExplore) {
+                Log.d("Redirect", "Stay on Explore screen")
+                exploreFragment.onResume()
+            } else {
+                Log.d("Redirect", "Navigate to next screen")
+                navigateToCraftParent()
+            }
+
+        }, 10)
+    }
+
 }
