@@ -24,6 +24,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.fragment.app.FragmentPagerAdapter
@@ -33,6 +34,7 @@ import androidx.viewpager.widget.ViewPager
 import com.app.barsys.R
 import com.app.barsys.adapter.CocktailBarsAdapter
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.AvailableMachineAdapter
 import com.app.barsys.bluetooth.BLEdevice
@@ -44,6 +46,7 @@ import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsDetailsModel
 import com.app.barsys.models.BarsModel
+import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.RecipeModel
@@ -55,6 +58,7 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.CenterCropPlayerView
 import com.app.barsys.utils.Commons
@@ -80,6 +84,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
     private lateinit var moreIv: ImageView
     private lateinit var shareImg: ImageView
     private lateinit var aboutTv: TextView
+    private lateinit var btnSetupmyBar: TextView
     private lateinit var cocktailsTv: TextView
     private lateinit var barsViewPager: ViewPager
     private lateinit var imageViewPager: RoundedImageView
@@ -98,7 +103,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
     private lateinit var recipeModel: RecipeModel
     var searchableDeviceDialog: Dialog? = null
     private var countDownTimer: CountDownTimer? = null
-
+    private var liquorMixerItemList: List<String> = listOf()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_bars)
@@ -146,6 +151,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         imageViewPager = findViewById(R.id.imageViewPager)
         titleTv = findViewById(R.id.titleTv)
         playerView = findViewById(R.id.playerView)
+        btnSetupmyBar = findViewById(R.id.btnSetupmyBar)
         recipeModel = RecipeModel()
 
         backImg.setOnClickListener { finish() }
@@ -189,13 +195,27 @@ class BarsActivity : BaseActivity(), ProgressListener,
         setViewPager(barsViewPager, buttons)
         getBarBySlug(this, mixologist?.slug!!, "getBarBySlug")
 
-
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+                btnSetupmyBar.visibility = View.VISIBLE
+            }
+        }
         moreIv.setOnClickListener {
             val customDialog = MoreOptionCustomDialog(this, moreIv)
             customDialog.show()
         }
+        btnSetupmyBar.setOnClickListener {
+            println("mixerItemListforsetmybar $liquorMixerItemList")
+            val intent = Intent(this, IngredientsActivity::class.java)
+            intent.putStringArrayListExtra("ingredients_list", ArrayList(liquorMixerItemList))
+            launcher.launch(intent)
+        }
     }
-
+    private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            finish()
+        }
+    }
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
 
@@ -270,6 +290,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                     }
                 }
                 cocktailFragment.setAdapter(tempRecipeList)
+                storeIngredients(tempRecipeList)
             }
             if (aboutBarsFragment.isAdded && !barsDetailsModel!!.location.isNullOrEmpty()) {
                 aboutBarsFragment.updateName(barsDetailsModel?.location!!)
@@ -1320,4 +1341,45 @@ class BarsActivity : BaseActivity(), ProgressListener,
     override fun onProgress(progress: Int, text: String) {
 
     }
+
+    private fun storeIngredients(recipeModels: ArrayList<RecipeModel>) {
+        val ingredientNamesList = mutableListOf<String>()
+        if (recipeModels.isNotEmpty()) {
+            // Process each recipe and assign necessary data
+            recipeModels.filter { it.isCustom == 0 }.forEach { item ->
+                val recipeTempModel = Config.getRecipe(this, item)
+                item.apply {
+                    curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+                    curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+                    curatedIngredientsGarnishModels =
+                        AppDatabase.getDatabase(this@BarsActivity)
+                            ?.curatedIngredientsGarnishDao()
+                            ?.getAllGarnish(id) as? ArrayList<CuratedIngredientsGarnishModel>
+                            ?: arrayListOf()
+                }
+            }
+
+            // Process the recipes to add the base models and ingredient names
+            recipeModels.forEach { recipe ->
+                recipe.curatedMixersBaseModels.forEach { mixer ->
+                    recipe.curatedIngredientsBaseModels.add(CuratedIngredientsBaseModel().apply {
+                        name = mixer.name
+                        baseQuantValue = mixer.mixerQuantValue
+                        id = mixer.id
+                        brand = mixer.brand
+                        brandIcon = mixer.brandIcon
+                        recipeName.add(recipe.name)
+                        fkIngredientBase = mixer.fkIngredientMixer
+                    })
+                }
+
+                // Collect all ingredient names
+                ingredientNamesList.addAll(recipe.curatedIngredientsBaseModels.map { it.name.toString() })
+            }
+
+            liquorMixerItemList = ingredientNamesList
+
+        }
+    }
+
 }

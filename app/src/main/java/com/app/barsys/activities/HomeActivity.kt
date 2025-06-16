@@ -4060,5 +4060,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         }, 10)
     }
-
+    fun refreshCraft(){
+      craftParentFragment.onResume()
+    }
 }

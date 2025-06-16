@@ -4,10 +4,17 @@ import android.os.Parcel
 import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Ignore
 import androidx.room.PrimaryKey
+import androidx.room.TypeConverter
+import androidx.room.TypeConverters
 import com.app.barsys.utils.Config
+import com.google.gson.Gson
+import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.reflect.TypeToken
+
 @Entity(tableName = "bars")
 class BarsModel : Parcelable {
 
@@ -32,6 +39,10 @@ class BarsModel : Parcelable {
     @ColumnInfo(name = "recipe_count")
     var recipeCount: Int = 0
 
+    @ColumnInfo(name = "recipes")
+    @TypeConverters(RecipeTypeConverter::class)
+    var recipes: List<RecipeIDNameModel> = emptyList()
+
     private fun decodeJson(jsonObject: JsonObject) {
         id = Config.getJsonInt(jsonObject, "id")
         name = Config.getJsonString(jsonObject, "name")
@@ -39,9 +50,18 @@ class BarsModel : Parcelable {
         description = Config.getJsonString(jsonObject, "description")
         imageUrl = Config.getJsonString(jsonObject, "image_url")
         location = Config.getJsonString(jsonObject, "location")
+        recipes = parseRecipes(jsonObject.getAsJsonArray("recipes"))
         recipeCount = Config.getJsonInt(jsonObject, "recipe_count")
     }
-
+    private fun parseRecipes(jsonArray: JsonArray): List<RecipeIDNameModel> {
+        return jsonArray.map {
+            val recipeObj = it.asJsonObject
+            RecipeIDNameModel(
+                id = Config.getJsonInt(recipeObj, "id"),
+                name = Config.getJsonString(recipeObj, "name")
+            )
+        }
+    }
     override fun describeContents(): Int {
         return 0
     }
@@ -88,5 +108,17 @@ class BarsModel : Parcelable {
             }
             return barModels
         }
+    }
+}
+class RecipeTypeConverter {
+    @TypeConverter
+    fun fromRecipeList(recipes: List<RecipeIDNameModel>): String {
+        return Gson().toJson(recipes)
+    }
+
+    @TypeConverter
+    fun toRecipeList(data: String): List<RecipeIDNameModel> {
+        val listType = object : TypeToken<List<RecipeIDNameModel>>() {}.type
+        return Gson().fromJson(data, listType)
     }
 }

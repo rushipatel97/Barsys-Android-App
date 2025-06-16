@@ -60,6 +60,9 @@ class IngredientsActivity : BaseActivity(), ResponseInterface {
         binding.btnProceed.setOnClickListener {
             callAPIForStoreIngredient(newIngredientList)
         }
+        binding.backImg.setOnClickListener {
+            finish()
+        }
     }
 
     private fun callAPIForStoreIngredient(newIngredientList: List<String>) {

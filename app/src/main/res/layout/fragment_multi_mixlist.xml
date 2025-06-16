@@ -16,17 +16,30 @@
         android:text="@string/palomaSeries"
         android:textColor="@color/white"
         android:textSize="24sp" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/mixListRv"
-        android:layout_marginTop="@dimen/_12sdp"
-        android:layout_marginStart="20dp"
-        android:layout_marginEnd="20dp"
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:overScrollMode="never"
-        android:nestedScrollingEnabled="true"
-        android:orientation="vertical"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        />
+        android:layout_marginTop="@dimen/_12sdp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp">
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/mixListRv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:nestedScrollingEnabled="true"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            />
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/barsBrandsRv"
+            android:layout_below="@+id/mixListRv"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:overScrollMode="never"
+            android:nestedScrollingEnabled="true"
+            android:orientation="vertical"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            />
+    </RelativeLayout>
 </LinearLayout>

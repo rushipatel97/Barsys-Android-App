@@ -116,8 +116,8 @@ public class BLservice implements DataListener {
                 if (device != null && device.getName() != null) {
                     deviceName = device.getName();
 
-                   String bt_target_name = "BARSYS_CATEST";
-                    String bt_target_name1 = "barsys_c";
+                   String bt_target_name1 = "BARSYS_CATEST";
+                    String bt_target_name = "barsys_c";
                     String bt_target_name2 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                         bt_target_name = "barsys_360";
@@ -343,6 +343,8 @@ public class BLservice implements DataListener {
                                     Intent intent = new Intent(activity, HomeActivity.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                     activity.startActivity(intent);
+                                }else {
+                                    ((HomeActivity) activity).refreshCraft();
                                 }
                             }
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_coaster), Toast.LENGTH_SHORT).show();
