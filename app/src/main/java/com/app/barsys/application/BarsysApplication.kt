@@ -18,40 +18,40 @@ import java.util.UUID
 
 class BarsysApplication : Application() {
     companion object {
-        @kotlin.jvm.JvmField
+        @JvmField
         var isSendMessage: Boolean = false
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var isFromDeepLinks: Boolean = false
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var deepLinkStr: String = ""
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var message: String = ""
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var makeId: Int = 0
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var hashMap: HashMap<String, BLEdevice> = HashMap()
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var isSearchWorking: Boolean = false
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var isSearchDialogCancel: Boolean = false
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var bleManager: BleManager<LeManagerCallbacks>? = null
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var showNotif: Boolean = false
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var drinkStarted: Boolean = false
 
-        @kotlin.jvm.JvmField
+        @JvmField
         var whichDeviceSelect: Int = -1
 
         var appContext: Context? = null
@@ -78,6 +78,7 @@ class BarsysApplication : Application() {
         Tracker.getInstance().startWithAppGuid(applicationContext, "kobarsys-android-d6x7")
         //Tracker.getInstance().setIntelligentConsentGranted(false)
         // FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
+        AppsFlyerLib.getInstance().setDebugLog(true)
     }
 
     override fun onLowMemory() {

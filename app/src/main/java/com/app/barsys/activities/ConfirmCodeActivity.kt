@@ -139,7 +139,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                         showToast(resources.getString(R.string.str_please_enter_valid_otp))
                     }
                 } else {
-                    verifyphonenumberOTP(this, phoneNumber!!, finalStr, "signupOtp")
+                    verifyphonenumberOTP(this, phoneNumber, finalStr, "signupOtp")
                 }
 
             } else {
@@ -343,7 +343,7 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
                     //finishAffinity()
                 }
             } else {
-                showToast(resources.getString(R.string.str_please_enter_valid_otp));
+                showToast(resources.getString(R.string.str_please_enter_valid_otp))
             }
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")

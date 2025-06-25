@@ -1638,7 +1638,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     override fun onDestroy() {
         super.onDestroy()
-        HomeActivity.isFromHomeActivity = false
+        isFromHomeActivity = false
         if (countDownTimer != null) {
             countDownTimer!!.cancel()
         }
@@ -3261,7 +3261,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         if (mBindedService != null && mBindedService!!.btConnect) {
-            HomeActivity.isFromHomeActivity = true
+            isFromHomeActivity = true
 
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
 
@@ -4063,4 +4063,17 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     fun refreshCraft(){
       craftParentFragment.onResume()
     }
+
+    /*fun appsFlyerEventTriggered(
+        eventName: AppsFlyerEventName,
+        properties: Map<String, String>? = null
+    ) {
+        val event = eventName.rawValue
+        if (properties != null && properties.isNotEmpty()) {
+            AppsFlyerLib.getInstance().logEvent(event, properties)
+        } else {
+            // You can choose to pass an empty map if AppsFlyer accepts it
+            AppsFlyerLib.getInstance().logEvent(event, null)
+        }
+    }*/
 }

@@ -35,6 +35,7 @@ class CraftParentCoasterFragment : Fragment() {
     var totalMixlistCount: Int = 0
     private val readyToPourFragment = CraftFragment()
     private val myBarFragment = MyBarFragment()
+    private val stationFragment = StationFragment()
     private val mixListFragment = MultiMixListFragment()
 
 
@@ -52,7 +53,7 @@ class CraftParentCoasterFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        replaceFragment(readyToPourFragment)
+        showFragment(readyToPourFragment, "Ready to Pour")
         init()
       }
     private fun init() {
@@ -61,23 +62,23 @@ class CraftParentCoasterFragment : Fragment() {
             if (mBindedService != null && mBindedService!!.btConnect){
                 if (totalMixlistCount!=0){
                     if (binding.readyToPourTv.text == "Ready to Pour") {
-                        replaceFragment(readyToPourFragment)
+                        showFragment(readyToPourFragment, "Ready to Pour")
                         updateTabNames("My Bar", "MixList")
                     } else {
-                        replaceFragment(myBarFragment)
+                        showFragment(myBarFragment, "MyBar")
                         updateTabNames("Ready to Pour", "MixList")
                     }
                 }else{
                     if (binding.readyToPourTv.text == "Ready to Pour") {
-                        replaceFragment(readyToPourFragment)
+                        showFragment(readyToPourFragment, "Ready to Pour")
                         updateTabNames("My Bar", "Explore")
                     }else {
-                        replaceFragment(myBarFragment)
+                        showFragment(myBarFragment, "MyBar")
                         updateTabNames("Ready to Pour", "Explore")
                     }
                 }
             }else{
-                replaceFragment(readyToPourFragment)
+                showFragment(readyToPourFragment, "Ready to Pour")
                 updateTabNames("Ready to Pour", "My Bar")
             }
         }
@@ -85,10 +86,10 @@ class CraftParentCoasterFragment : Fragment() {
             if (mBindedService != null && mBindedService!!.btConnect){
                 if (totalMixlistCount!=0){
                     if (binding.myBarOrStationTv.text == "MixList") {
-                        replaceFragment(mixListFragment)
+                        showFragment(mixListFragment, "MixList")
                         updateTabNames("Ready to Pour", "My Bar")
                     } else {
-                        replaceFragment(myBarFragment)
+                        showFragment(myBarFragment, "MyBar")
                         updateTabNames("Ready to Pour", "MixList")
                     }
                 }else{
@@ -97,7 +98,7 @@ class CraftParentCoasterFragment : Fragment() {
 
                 }
             }else{
-                replaceFragment(myBarFragment)
+                showFragment(myBarFragment, "MyBar")
                 updateTabNames("Ready to Pour", "My Bar")
             }
 
@@ -135,7 +136,14 @@ class CraftParentCoasterFragment : Fragment() {
         }
 
     }
-    private fun replaceFragment(fragment: Fragment) {
+    private fun showFragment(fragment: Fragment, tag: String) {
+        val ft = childFragmentManager.beginTransaction()
+        childFragmentManager.fragments.forEach { if (it.isAdded && it.tag != tag) ft.hide(it) }
+        if (!fragment.isAdded) ft.add(R.id.fragment_container, fragment, tag)
+        else ft.show(fragment)
+        ft.setReorderingAllowed(true).commit()
+    }
+    private fun replaceFragment1(fragment: Fragment) {
         childFragmentManager.beginTransaction()
             .replace(R.id.fragment_container, fragment)
             .commit()
@@ -163,10 +171,11 @@ class CraftParentCoasterFragment : Fragment() {
                 else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
                     if (totalMixlistCount!=0){
                         println("connected Coaster")
+                        showFragment(readyToPourFragment, "Ready to Pour")
                         updateTabNames("My Bar", "MixList")
                     }else{
+                        showFragment(readyToPourFragment, "Ready to Pour")
                         updateTabNames("My Bar", "Explore")
-
                     }
                 }else {
                     if (binding.myBarOrStationTv.text.toString() == resources.getString(R.string.station)
@@ -200,13 +209,13 @@ class CraftParentCoasterFragment : Fragment() {
         if (mBindedService != null && mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 binding.myBarOrStationTv.text = resources.getString(R.string.station)
-                replaceFragment(StationFragment())
+                showFragment(stationFragment, "Station")
             } else {
-                replaceFragment(MyBarFragment())
+                showFragment(myBarFragment, "My Bar")
                 binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
             }
         } else {
-            replaceFragment(MyBarFragment())
+            showFragment(myBarFragment, "My Bar")
             binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
         }
     }

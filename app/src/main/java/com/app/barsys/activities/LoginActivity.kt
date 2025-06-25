@@ -241,7 +241,7 @@ class LoginActivity : BaseActivity(), ResponseInterface {
         } else {
             Handler().postDelayed(Runnable {
                 if (!countyFlag.isNullOrEmpty()) {
-                    flagImageView.loadUrl(countyFlag!!)
+                    flagImageView.loadUrl(countyFlag)
                 }
 
             }, 100)

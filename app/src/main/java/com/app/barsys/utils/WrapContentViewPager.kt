@@ -10,9 +10,9 @@ class WrapContentViewPager(context: Context, attrs: AttributeSet?) : ViewPager(c
         var heightSpec = heightMeasureSpec
         val child = getChildAt(currentItem)
         if (child != null) {
-            child.measure(widthMeasureSpec, View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+            child.measure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED))
             val childHeight = child.measuredHeight
-            heightSpec = View.MeasureSpec.makeMeasureSpec(childHeight, View.MeasureSpec.EXACTLY)
+            heightSpec = MeasureSpec.makeMeasureSpec(childHeight, MeasureSpec.EXACTLY)
         }
         super.onMeasure(widthMeasureSpec, heightSpec)
     }

@@ -45,7 +45,7 @@ class CocktailsFragment(
     private fun setData() {
         recipeModels.forEach { item ->
             if (item.isCustom == 0) {
-                val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+                val recipeTempModel = Config.getRecipe(requireContext(), item)
                 item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
                 item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
             }

@@ -13,7 +13,7 @@ import com.urbanairship.push.notifications.NotificationProvider
 
 
 class NotificationAutopilot : Autopilot() {
-    override fun createAirshipConfigOptions(context: Context): AirshipConfigOptions? {
+    override fun createAirshipConfigOptions(context: Context): AirshipConfigOptions {
         val builder = AirshipConfigOptions.newBuilder()
 
         // Set default credentials. Alternatively you can set production and development separately

@@ -84,7 +84,7 @@ class AddLiquorMixerAdapter(
                     AppCompatActivity.RESULT_OK,
                     intent
                 )
-                (mContext as AddLiquorAndMixerActivity).finish()
+                mContext.finish()
             }
 
         }

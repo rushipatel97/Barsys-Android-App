@@ -90,8 +90,8 @@ class CuratedMixersBaseModel : Parcelable {
         name = getJsonString(jsonObject, "name")
         created = getJsonString(jsonObject, "created")
         updated = getJsonString(jsonObject, "updated")
-        brand = Config.getJsonString(jsonObject, "brand")
-        brandIcon = Config.getJsonString(jsonObject, "brandIcon")
+        brand = getJsonString(jsonObject, "brand")
+        brandIcon = getJsonString(jsonObject, "brandIcon")
     }
 
     override fun describeContents(): Int {

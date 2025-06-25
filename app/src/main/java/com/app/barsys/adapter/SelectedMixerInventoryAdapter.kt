@@ -51,14 +51,14 @@ class SelectedMixerInventoryAdapter(
     }
 
     private fun deleteInventory(shoppingId: Int, pos: Int, baseId: Int) {
-        if (mContext != null && !(mContext as? BaseActivity)?.isDestroyed!! ?: false) {
+        if (mContext != null && !(mContext as? BaseActivity)?.isDestroyed!!) {
             val builder = AlertDialog.Builder(mContext,R.style.CustomAlertDialogStyle)
             builder.setMessage("Are you sure you want to delete?")
                 .setCancelable(false)
                 .setPositiveButton("Yes") { dialog, id ->
                     dialog.cancel()
                     AppDatabase.getDatabase(mContext)?.userInventoryMixerDao()?.delete(shoppingId)
-                    (mContext as BaseActivity).deleteUserInventoryMixer(
+                    mContext.deleteUserInventoryMixer(
                         mContext,
                         shoppingId,
                         baseId,

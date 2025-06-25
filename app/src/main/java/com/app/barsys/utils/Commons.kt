@@ -57,11 +57,7 @@ class Commons {
 
         fun isHostModeEnable(): Boolean {
             val hostModePassCode = Config.getPrefString(Constants.hostModePassCode)
-            if (hostModePassCode!!.isEmpty()) {
-                return false
-            } else {
-                return true
-            }
+            return hostModePassCode!!.isNotEmpty()
         }
 
 
@@ -155,11 +151,7 @@ class Commons {
         fun isSuccessLogin(context: Context): Boolean {
             val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
             if (Config.getPrefString(Constants.authToken) != "" && codeVerified) {
-                if (LoginFlowDialogs.checkAllDataUpdatedForNavigation(context)) {
-                    return true
-                } else {
-                    return false
-                }
+                return LoginFlowDialogs.checkAllDataUpdatedForNavigation(context)
             } else {
                 return false
             }

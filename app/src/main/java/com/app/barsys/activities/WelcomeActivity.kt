@@ -271,7 +271,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
     private fun checkAllDataUpdated(): Boolean {
         val dateOfBirth = Config.getPrefLong(Constants.userDob)
-        val userName = Config.getPrefString(Constants.userName)
+        val userName = getPrefString(Constants.userName)
         val preferenceOne = Config.getPrefBoolean(Constants.preferenceOne)
         val preferenceTwo = Config.getPrefBoolean(Constants.preferenceTwo)
 
@@ -303,7 +303,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.insertAll(exploreVideoModels)
 
             if (videosVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.videosVersion, videosVersionName)
+                Config.setPrefString(videosVersion, videosVersionName)
             }
 
             incrementApiCall()
@@ -313,7 +313,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.blogsDao()!!.insertAll(blogsModels)
 
             if (blogsVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.blogsVersion, blogsVersionName)
+                Config.setPrefString(blogsVersion, blogsVersionName)
             }
 
             incrementApiCall()
@@ -325,7 +325,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
             if (mixologistVersionName.isNotEmpty()) {
                 Config.setPrefString(
-                    Constants.mixologistVersion,
+                    mixologistVersion,
                     mixologistVersionName
                 )
             }
@@ -340,7 +340,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
             if (parentIngredientVersionName.isNotEmpty()) {
                 Config.setPrefString(
-                    Constants.parentIngredientVersion,
+                    parentIngredientVersion,
                     parentIngredientVersionName
                 )
             }
@@ -387,7 +387,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
             if (curatedRecipeVersionName.isNotEmpty()) {
                 Config.setPrefString(
-                    Constants.curatedRecipeVersion,
+                    curatedRecipeVersion,
                     curatedRecipeVersionName
                 )
             }
@@ -399,7 +399,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)?.glassDao()?.insertAll(ingredients)
 
             if (glassVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.glassVersion, glassVersionName)
+                Config.setPrefString(glassVersion, glassVersionName)
             }
 
             incrementApiCall()
@@ -410,7 +410,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.garnishDao()!!.insertAll(ingredients)
 
             if (garnishVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.garnishVersion, garnishVersionName)
+                Config.setPrefString(garnishVersion, garnishVersionName)
             }
 
             incrementApiCall()
@@ -422,7 +422,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
             if (brandVersionName.isNotEmpty()) {
                 Config.setPrefString(
-                    Constants.ingredientBrandVersion,
+                    ingredientBrandVersion,
                     brandVersionName
                 )
             }
@@ -436,7 +436,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
             if (ingredientBaseVersionName.isNotEmpty()) {
                 Config.setPrefString(
-                    Constants.ingredientBaseVersion,
+                    ingredientBaseVersion,
                     ingredientBaseVersionName
                 )
             }
@@ -449,7 +449,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
             if (ingredientMixerVersionName.isNotEmpty()) {
                 Config.setPrefString(
-                    Constants.ingredientMixerVersion,
+                    ingredientMixerVersion,
                     ingredientMixerVersionName
                 )
             }
@@ -475,7 +475,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             }
 
             if (mixlistVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.mixlistVersion, mixlistVersionName)
+                Config.setPrefString(mixlistVersion, mixlistVersionName)
             }
 
             incrementApiCall()
@@ -486,7 +486,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)!!.barsDao()!!.insertAll(barsList)
 
             if (barsVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.barsVersion, barsVersionName)
+                Config.setPrefString(barsVersion, barsVersionName)
             }
 
             incrementApiCall()
@@ -496,7 +496,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             AppDatabase.getDatabase(this)?.iceDao()?.insertAll(iceModels)
 
             if (iceVersionName.isNotEmpty()) {
-                Config.setPrefString(Constants.iceVersion, iceVersionName)
+                Config.setPrefString(iceVersion, iceVersionName)
             }
 
             incrementApiCall()

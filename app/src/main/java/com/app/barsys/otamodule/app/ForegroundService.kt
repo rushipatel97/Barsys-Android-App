@@ -358,7 +358,7 @@ class ForegroundService : Service(), DataListener {
         }*/
     }
 
-    private fun convert(data: ByteArray): String? {
+    private fun convert(data: ByteArray): String {
         val sb = java.lang.StringBuilder(data.size)
         for (datum in data) {
             if (datum > 0) sb.append(Char(datum.toUShort()))

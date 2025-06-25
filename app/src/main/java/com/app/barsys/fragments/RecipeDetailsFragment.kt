@@ -111,7 +111,7 @@ class RecipeDetailsFragment(mRecipeModel: RecipeModel) : Fragment() {
 
         } else {
             garnishInfoTv.text =
-                Config.getNonRequiredGarnish(requireContext(), recipeModel.id, true)!![0]
+                Config.getNonRequiredGarnish(requireContext(), recipeModel.id, true)[0]
         }
 
 

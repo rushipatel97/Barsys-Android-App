@@ -269,7 +269,7 @@ class BlogsModel : Parcelable {
         viewcount = source.readString()
         whatToPairModel1 = source.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
         whatToPairModel2 = source.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
-        userModel = source.readParcelable(UserModelUpdate::class.java.getClassLoader())
+        userModel = source.readParcelable(UserModelUpdate::class.java.classLoader)
         thumbimage = source.readString()
         likedByYou = source.readInt()
     }
@@ -310,7 +310,7 @@ class BlogsModel : Parcelable {
         viewcount = `in`.readString()
         whatToPairModel1 = `in`.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
         whatToPairModel2 = `in`.createTypedArrayList<WhatToPairModel>(WhatToPairModel.CREATOR)!!
-        userModel = `in`.readParcelable(UserModelUpdate::class.java.getClassLoader())
+        userModel = `in`.readParcelable(UserModelUpdate::class.java.classLoader)
         thumbimage = `in`.readString()
         likedByYou = `in`.readInt()
     }

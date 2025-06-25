@@ -299,7 +299,7 @@ class CraftFragment : Fragment() {
 
             if (userRecipesModel.isNotEmpty()) {
                 val userRecipeTempModel =
-                    Config.getUserRecipes(requireContext(), userRecipesModel!!)
+                    Config.getUserRecipes(requireContext(), userRecipesModel)
 
                 if (!userRecipeTempModel.isNullOrEmpty()) {
                     placeHolderLayout.visibility = View.GONE
@@ -448,7 +448,7 @@ class CraftFragment : Fragment() {
                     placeHolderLayout.visibility = View.VISIBLE
                     readyToPourRv.visibility = View.GONE
                     readyToPourCustomRv.visibility = View.GONE
-                    Constants.isCustomRecipeAdded = false
+                    isCustomRecipeAdded = false
 
                     if (readyToPourRv.adapter != null) {
                         callback.onLogicCompleted()
@@ -459,8 +459,8 @@ class CraftFragment : Fragment() {
                         return@postDelayed
                     }
                 }
-                if (Constants.isCustomRecipeAdded) {
-                    Constants.isCustomRecipeAdded = false
+                if (isCustomRecipeAdded) {
+                    isCustomRecipeAdded = false
                 } else {
                     if (readyToPourRv.adapter != null) {
                         callback.onLogicCompleted()
@@ -482,13 +482,13 @@ class CraftFragment : Fragment() {
                 tempMixerIds!!.addAll(mixerIds)
 
             }
-            Constants.isCustomRecipeAdded = false
+            isCustomRecipeAdded = false
 
             val allIds: MutableList<Int> = java.util.ArrayList()
             val mixerallIds: MutableList<Int> =
                 java.util.ArrayList()
 
-            for (i in baseIds!!.indices) {
+            for (i in baseIds.indices) {
                 val integers = java.util.ArrayList<Int>()
                 var name: String?
                 name = AppDatabase.getDatabase(requireActivity())?.ingredientsDao()
@@ -504,9 +504,9 @@ class CraftFragment : Fragment() {
                 Constants.getChildChain(requireContext(), allIds)
 
             // parentChain?.let { allIds.addAll(it.map { item -> item.id }) }
-            childChain?.let { allIds.addAll(it.map { item -> item.id }) }
+            childChain.let { allIds.addAll(it.map { item -> item.id }) }
 
-            for (i in mixerIds!!.indices) {
+            for (i in mixerIds.indices) {
                 mixerallIds.add(mixerIds[i].fkIngredientMixer)
             }
 
@@ -516,7 +516,7 @@ class CraftFragment : Fragment() {
                 Constants.getChildChainMixer(requireContext(), mixerallIds)
 
             // parentChainMixer?.let { mixerallIds.addAll(it.map { item -> item.id }) }
-            childChainMixer?.let { mixerallIds.addAll(it.map { item -> item.id }) }
+            childChainMixer.let { mixerallIds.addAll(it.map { item -> item.id }) }
 
             val hashSet = HashSet(allIds)
             allIds.clear()
@@ -727,11 +727,11 @@ class CraftFragment : Fragment() {
         val titleTextView = dialog.findViewById<TextView>(R.id.titleTextView)
         val subTitleTv = dialog.findViewById<TextView>(R.id.subTitleTv)
         val errorTv = dialog.findViewById<TextView>(R.id.errorTv)
-        val backBtn = dialog!!.findViewById<ImageView>(R.id.backBtn)
-        val editText1 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText1)
-        val editText2 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText2)
-        val editText3 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText3)
-        val editText4 = dialog!!.findViewById<EditTextBackEvent>(R.id.editText4)
+        val backBtn = dialog.findViewById<ImageView>(R.id.backBtn)
+        val editText1 = dialog.findViewById<EditTextBackEvent>(R.id.editText1)
+        val editText2 = dialog.findViewById<EditTextBackEvent>(R.id.editText2)
+        val editText3 = dialog.findViewById<EditTextBackEvent>(R.id.editText3)
+        val editText4 = dialog.findViewById<EditTextBackEvent>(R.id.editText4)
 
         editText1.isCursorVisible = false
         editText2.isCursorVisible = false
@@ -945,7 +945,7 @@ class CraftFragment : Fragment() {
         userRecipesModel.clear()
 
         recipeModels.forEach { item ->
-            val recipeTempModel = Config.getRecipe(requireContext(), item!!)
+            val recipeTempModel = Config.getRecipe(requireContext(), item)
             item.curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
             item.curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
             // item.curatedIngredientsGarnishModels = recipeTempModel.curatedIngredientsGarnishModels
@@ -960,7 +960,7 @@ class CraftFragment : Fragment() {
             userRecipesModel = (AppDatabase.getDatabase(requireActivity())?.userRecipeDao()
                 ?.getAllById(finalCustomIntergersForResume) as ArrayList<UserRecipeModel>?)!!
 
-            val userRecipeTempModel = Config.getUserRecipes(requireContext(), userRecipesModel!!)
+            val userRecipeTempModel = Config.getUserRecipes(requireContext(), userRecipesModel)
 
             if (!userRecipeTempModel.isNullOrEmpty()) {
                 placeHolderLayout.visibility = View.GONE
@@ -1028,11 +1028,11 @@ class CraftFragment : Fragment() {
 
     fun updateList(recipeId: Int, isLikeByYou: Int) {
         if (!recipeModels.isNullOrEmpty()) {
-            recipeModels.filter { it!!.id == recipeId }.map { it!!.likedByYou = isLikeByYou }
+            recipeModels.filter { it.id == recipeId }.map { it.likedByYou = isLikeByYou }
             readyToPourRv.adapter!!.notifyDataSetChanged()
         }
         if (!userRecipesModel.isNullOrEmpty()) {
-            userRecipesModel.filter { it!!.id == recipeId }.map { it!!.likedByYou = isLikeByYou }
+            userRecipesModel.filter { it.id == recipeId }.map { it.likedByYou = isLikeByYou }
             readyToPourCustomRv.adapter!!.notifyDataSetChanged()
         }
 
@@ -1049,7 +1049,7 @@ class CraftFragment : Fragment() {
         if (!userRecipesModel.isNullOrEmpty()) {
             for (recipe in userRecipesModel) {
                 recipe.likedByYou =
-                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()!!
+                    AppDatabase.getDatabase(requireContext())!!.userRecipeDao()
                         .getLikeById(recipe.id)
             }
             readyToPourCustomRv.adapter!!.notifyDataSetChanged()

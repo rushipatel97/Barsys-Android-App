@@ -33,7 +33,7 @@ class PartyModeConnectionAlert(context: Context) : Dialog(context) {
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                     (context as HomeActivity).disconnectCoasterForPartyMode()
                     android.os.Handler(Looper.getMainLooper()).postDelayed({
-                        (context as HomeActivity).openBtScanDialogFor360(isFromPartyMode = true)
+                        context.openBtScanDialogFor360(isFromPartyMode = true)
                     }, 1000)
                 }
             } else {

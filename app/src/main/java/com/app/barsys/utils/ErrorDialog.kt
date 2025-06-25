@@ -26,7 +26,7 @@ class ErrorDialog (context: Context) : Dialog(context) {
         }
     }
     fun showerror(validationMessage: String) {
-        message.setText(validationMessage)
+        message.text = validationMessage
         dialog.show()
     }
     fun hideerror() {

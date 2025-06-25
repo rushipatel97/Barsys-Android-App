@@ -48,6 +48,6 @@ class SavedAddressActivity : AppCompatActivity() {
         val readyAdapter = SavedAddressAdapter(addressList, this)
         addressRv.setLayoutManager(layoutManager)
         addressRv.setAdapter(readyAdapter)
-        addressRv.setOnFlingListener(null)
+        addressRv.onFlingListener = null
     }
 }

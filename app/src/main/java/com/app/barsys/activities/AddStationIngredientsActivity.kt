@@ -83,10 +83,10 @@ class AddStationIngredientsActivity : BaseActivity() {
 
     private fun setData(searchTerm: String) {
         if (searchTerm.isEmpty() && tempAllIngredientsList.isNotEmpty()) {
-            tempAllIngredientsList!!.sortBy { it.title }
+            tempAllIngredientsList.sortBy { it.title }
             var currentHeaderChar = '0'
 
-            for (model in tempAllIngredientsList!!) {
+            for (model in tempAllIngredientsList) {
                 val titleFirstChar = model.title!!.firstOrNull()?.uppercaseChar()
 
                 if (titleFirstChar != null) {
@@ -158,7 +158,7 @@ class AddStationIngredientsActivity : BaseActivity() {
             }
         }
 
-        override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel>? {
+        override fun doInBackground(vararg voids: Void): ArrayList<LiquorAndMixerItemModel> {
             val ingredientsModels: ArrayList<IngredientsTable> = ArrayList()
             val mixersModels: ArrayList<MixersTable> = ArrayList()
             val filterItemList: ArrayList<LiquorAndMixerItemModel> = ArrayList()
@@ -362,12 +362,12 @@ class AddStationIngredientsActivity : BaseActivity() {
         override fun onPostExecute(filterItemList: ArrayList<LiquorAndMixerItemModel>?) {
             super.onPostExecute(filterItemList)
 
-            if (myProgressDialog != null && myProgressDialog!!.isShowing()) {
+            if (myProgressDialog != null && myProgressDialog!!.isShowing) {
                 myProgressDialog!!.dismiss()
             }
             if (search.isEmpty()) {
                 tempAllIngredientsList.addAll(filterItemList!!)
-                filterItemList!!.sortBy { it.title }
+                filterItemList.sortBy { it.title }
             } else {
                 filterItemList!!.sortBy {
                     when {
@@ -385,7 +385,7 @@ class AddStationIngredientsActivity : BaseActivity() {
             }
             var currentHeaderChar = '0'
 
-            for (model in filterItemList!!) {
+            for (model in filterItemList) {
                 val titleFirstChar = model.title!!.firstOrNull()?.uppercaseChar()
 
                 if (titleFirstChar != null) {
@@ -431,7 +431,7 @@ class AddStationIngredientsActivity : BaseActivity() {
             val removeStation = data?.getBooleanExtra("removeStation", false)
             val intent = Intent()
             if (removeStation == true) {
-                val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
                 intent.putExtra("removeStation", removeStation)
                 intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                 setResult(RESULT_OK, intent)
@@ -440,13 +440,13 @@ class AddStationIngredientsActivity : BaseActivity() {
                 val isFromChangeItem = data?.getBooleanExtra("isFromChangeItem", false)
                 Log.d("TAG", "onActivityResult: add_station_ingredients_activity -- 1 -- $isFromChangeItem")
                 if (isFromChangeItem!!) {
-                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
                     isSelectedPosition = isSelectedPositionTemp!!
                 } else {
                     val item: LiquorAndMixerItemModel =
-                        data?.getSerializableExtra("item") as LiquorAndMixerItemModel
+                        data.getSerializableExtra("item") as LiquorAndMixerItemModel
                     intent.putExtra("item", item)
-                    val isSelectedPositionTemp = data?.getIntExtra("isSelectedPosition", 0)
+                    val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
                     intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                     setResult(RESULT_OK, intent)
                     finish()

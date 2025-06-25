@@ -128,7 +128,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 resultIntent.putExtra("tab", 2)
                 resultIntent.putExtra("recipeId", recipeModel.id)
                 resultIntent.putExtra("fromRecipeDetails", true)
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     resultIntent.putExtra("isFromParentChildCheck", true)
                     resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
                 }
@@ -246,7 +246,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         })
     }
 
-    private class ViewPagerAdapter constructor(manager: FragmentManager) :
+    private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
         override fun getItem(position: Int): Fragment {
@@ -282,7 +282,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
             val barsDetailsModel = BarsDetailsModel.getBarsBySlug(jsonElement!!)
             if (cocktailFragment.isAdded && !barsDetailsModel!!.recipeModel.isNullOrEmpty()) {
                 val tempRecipeList = ArrayList<RecipeModel>()
-                for (recipe in barsDetailsModel!!.recipeModel) {
+                for (recipe in barsDetailsModel.recipeModel) {
                     val recipeTemp =
                         AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(recipe.id)
                     if (recipeTemp != null) {
@@ -293,7 +293,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 storeIngredients(tempRecipeList)
             }
             if (aboutBarsFragment.isAdded && !barsDetailsModel!!.location.isNullOrEmpty()) {
-                aboutBarsFragment.updateName(barsDetailsModel?.location!!)
+                aboutBarsFragment.updateName(barsDetailsModel.location!!)
             }
             setVideoView(barsDetailsModel)
         }else if (tag.equals("loginV1", ignoreCase = true)) {
@@ -347,7 +347,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                     signUpCallv1(this, userModel, "signupApiCall")
                 }
             } else {
-                showToast(resources.getString(R.string.str_please_enter_valid_otp));
+                showToast(resources.getString(R.string.str_please_enter_valid_otp))
             }
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
@@ -521,20 +521,20 @@ class BarsActivity : BaseActivity(), ProgressListener,
 
                 if (isTabSelected == 2) {
                     val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
+                        data.getBooleanExtra("fromRecipeDetails", false)
 
                     if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val recipeId: Int? = data.getIntExtra("recipeId", 0)
                         val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
+                            data.getBooleanExtra("isCustom", false)
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
 
                         val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                            data.getBooleanExtra("isFromParentChildCheck", false)
                         if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                             intent.putExtra("parentChildMapJson", parentChildMapJson)
                             intent.putExtra("isFromParentChildCheck", true)
                         }
@@ -557,8 +557,8 @@ class BarsActivity : BaseActivity(), ProgressListener,
             }
         }
 
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
-            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 val stationModelList =
                     AppDatabase.getDatabase(this)!!.stationDao().all
                 var isIngredientsQtyAvailable = false
@@ -878,7 +878,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
             setOnResume()
             bluetoothClick()
             BarsysApplication.isSearchDialogCancel = false
-            BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_COSTER
+            whichDeviceSelect = Constants.IS_BARSYS_COSTER
             //openDialog2(HashMap())
         }
         barsys360Layout.setOnClickListener {
@@ -900,7 +900,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
             ProgressReceiver.bindListener(this)
             ConnectionReceiver.bindListener(this)
 
-            BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
+            whichDeviceSelect = Constants.IS_BARSYS_360
 
             setOnResume()
             bluetoothClick()
@@ -940,7 +940,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         blurView.clipToOutline = true
         blurView.setBlurRadius(20f)
 
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             deviceTypeName.text = "Barsys 360"
             deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
         }
@@ -959,7 +959,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 list.add(hashMap2[key]!!)
             }
             val adapter =
-                AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+                AvailableMachineAdapter(list, mBindedService, activity, null)
             adapter.dialog = searchableDeviceDialog
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter
@@ -1003,14 +1003,14 @@ class BarsActivity : BaseActivity(), ProgressListener,
         countDownTimer = object : CountDownTimer(60000, 5000) {
 
             override fun onTick(millisUntilFinished: Long) {
-                if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
                     countDownTimer!!.cancel()
                 } else {
-                    if (BluetoothService.mBindedService != null) {
+                    if (mBindedService != null) {
                         if (!BarsysApplication.isSearchWorking) {
                             Log.e("bluetoothCheck", "onTick: ")
                             val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
-                            BluetoothService.mBindedService!!.scanLeDeviceNew(
+                            mBindedService!!.scanLeDeviceNew(
                                 true,
                                 bluetoothAdapter,
                                 activity,
@@ -1022,7 +1022,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
             }
 
             override fun onFinish() {
-                if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
                     countDownTimer!!.cancel()
                     countDownTimer = null
                 } else {

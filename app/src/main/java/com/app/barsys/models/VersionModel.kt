@@ -14,7 +14,7 @@ class VersionModel {
     var created: String? = null
     var updated: String? = null
 
-    fun getVersionList(jsonElement: JsonElement): ArrayList<VersionModel>? {
+    fun getVersionList(jsonElement: JsonElement): ArrayList<VersionModel> {
         val versionModels = ArrayList<VersionModel>()
         if (jsonElement is JsonArray) {
             val jsonArray: JsonArray = jsonElement.getAsJsonArray()

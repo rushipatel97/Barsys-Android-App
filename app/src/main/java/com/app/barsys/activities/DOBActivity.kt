@@ -329,7 +329,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
 
             val intent = Intent(this, EnterNameActivity::class.java)
             intent.putExtra("isFromLogin", false)
-            intent.putExtra("dateOfBirth", userModelUpdate!!.dateOfBirth)
+            intent.putExtra("dateOfBirth", userModelUpdate.dateOfBirth)
             startActivity(intent)
 
         }

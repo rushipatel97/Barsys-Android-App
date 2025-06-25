@@ -166,7 +166,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
         }
     }
 
-    private class ViewPagerAdapter constructor(manager: FragmentManager) :
+    private class ViewPagerAdapter(manager: FragmentManager) :
         FragmentPagerAdapter(manager, BEHAVIOR_RESUME_ONLY_CURRENT_FRAGMENT) {
         private val mFragmentList: MutableList<Fragment> = ArrayList()
         override fun getItem(position: Int): Fragment {
@@ -246,7 +246,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
                     signUpCallv1(this, userModel, "signupApiCall")
                 }
             } else {
-                showToast(resources.getString(R.string.str_please_enter_valid_otp));
+                showToast(resources.getString(R.string.str_please_enter_valid_otp))
             }
         } else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")

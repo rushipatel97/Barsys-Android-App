@@ -39,11 +39,4 @@ class AdapterWhattoPair(private val context: Context, private val whatToPairMode
         return whatToPairModel1.size
     }
 
-    override fun getItemId(position: Int): Long {
-        return super.getItemId(position)
-    }
-
-    override fun getItemViewType(position: Int): Int {
-        return super.getItemViewType(position)
-    }
 }

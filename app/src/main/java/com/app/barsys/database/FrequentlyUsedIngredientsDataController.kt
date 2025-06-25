@@ -17,19 +17,19 @@ class FrequentlyUsedIngredientsRepository(context: Context) {
     suspend fun saveIngredientArray(ingredientArray: List<FrequentlyUsedIngredientsModel>) {
         withContext(Dispatchers.IO) {
             ingredientArray.forEach { ingredient ->
-                val existingIngredient = getIngredientFromName(ingredient.name ?: "")
+                val existingIngredient = getIngredientFromName(ingredient.name)
                 if (existingIngredient != null) {
                     val updatedIngredient = existingIngredient.copy(
-                        count = existingIngredient.count + (ingredient.count ?: 0),
-                        dateAfterTwoMonths = ingredient.dateAfterTwoMonths ?: existingIngredient.dateAfterTwoMonths
+                        count = existingIngredient.count + ingredient.count,
+                        dateAfterTwoMonths = ingredient.dateAfterTwoMonths
                     )
                     dao.insertIngredients(updatedIngredient)
                 } else {
                     val newIngredient = FrequentlyUsedIngredientsModel(
-                        name = ingredient.name ?: "",
-                        count = ingredient.count ?: 0,
-                        createdAt = ingredient.createdAt ?: 0,
-                        dateAfterTwoMonths = ingredient.dateAfterTwoMonths ?: 0
+                        name = ingredient.name,
+                        count = ingredient.count,
+                        createdAt = ingredient.createdAt,
+                        dateAfterTwoMonths = ingredient.dateAfterTwoMonths
                     )
                     dao.insertIngredients(newIngredient)
                 }

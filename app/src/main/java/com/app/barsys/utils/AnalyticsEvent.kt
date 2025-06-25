@@ -447,7 +447,7 @@ class AnalyticsEvent {
                                     id = baseList[currentDisplayedItemPosition].id
 
                                     var itemName =
-                                        AppDatabase.getDatabase(context)!!.ingredientsDao()!!
+                                        getDatabase(context)!!.ingredientsDao()!!
                                             .getName(id)
                                     if (itemName.isNullOrEmpty() || !itemName.equals(name, true)) {
                                         whichType = 1
@@ -808,15 +808,15 @@ class AnalyticsEvent {
         var recipeCountModel: RecipeCountModel
 
         if (isCustom) {
-            recipeCountModel = AppDatabase.getDatabase(context)!!.recipeCountDao()!!.getCustom(id)
+            recipeCountModel = getDatabase(context)!!.recipeCountDao()!!.getCustom(id)
         } else {
-            recipeCountModel = AppDatabase.getDatabase(context)!!.recipeCountDao()!!.get(id)
+            recipeCountModel = getDatabase(context)!!.recipeCountDao()!!.get(id)
         }
 
         if (recipeCountModel != null) {
             recipeCountModel.count = recipeCountModel.count + 1
             Log.e("viewCount", "update: ${recipeCountModel.count}")
-            AppDatabase.getDatabase(context)!!.recipeCountDao()!!.update(recipeCountModel)
+            getDatabase(context)!!.recipeCountDao()!!.update(recipeCountModel)
         } else {
             val fkUserId = getPrefInt(userId)  // Assuming getPrefInt is a function to get userId
             if (isCustom) {
@@ -826,9 +826,9 @@ class AnalyticsEvent {
             }
 
             Log.e("viewCount", "insert: 1")
-            AppDatabase.getDatabase(context)!!.recipeCountDao()!!.insert(recipeCountModel)
+            getDatabase(context)!!.recipeCountDao()!!.insert(recipeCountModel)
         }
-        val recipeCountModelList = AppDatabase.getDatabase(context)!!.recipeCountDao()!!.getAll()
+        val recipeCountModelList = getDatabase(context)!!.recipeCountDao()!!.getAll()
         if (recipeCountModelList.size >= maxCountRecipe && isCountRecipeApiCall) {
             val viewListModel = ViewListModel(recipeCountModelList)
             isCountRecipeApiCall = false
@@ -847,16 +847,16 @@ class AnalyticsEvent {
         var ingredientCountModel: IngredientCountModel? = null
 
         ingredientCountModel = when (whichType) {
-            0 -> AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getBase(id)
-            1 -> AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getMixer(id)
-            2 -> AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getGarnish(id)
+            0 -> getDatabase(context)!!.ingredientCountDao()!!.getBase(id)
+            1 -> getDatabase(context)!!.ingredientCountDao()!!.getMixer(id)
+            2 -> getDatabase(context)!!.ingredientCountDao()!!.getGarnish(id)
             else -> null
         }
 
         if (ingredientCountModel != null) {
             ingredientCountModel.count = ingredientCountModel.count + 1
             Log.e("ingredientCount", "update: ${ingredientCountModel.count}")
-            AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.update(ingredientCountModel)
+            getDatabase(context)!!.ingredientCountDao()!!.update(ingredientCountModel)
         } else {
             val fkUserId = getPrefInt(userId)
             ingredientCountModel = when (whichType) {
@@ -868,13 +868,13 @@ class AnalyticsEvent {
 
             Log.e("ingredientCount", "insert: 1")
             if (ingredientCountModel != null) {
-                AppDatabase.getDatabase(context)!!.ingredientCountDao()!!
+                getDatabase(context)!!.ingredientCountDao()!!
                     .insert(ingredientCountModel)
             }
         }
 
         val ingredientCountModelList =
-            AppDatabase.getDatabase(context)!!.ingredientCountDao()!!.getAll()
+            getDatabase(context)!!.ingredientCountDao()!!.getAll()
         if (ingredientCountModelList.size >= maxCountIngredient && isCountIngredientApiCall) {
             isCountIngredientApiCall = false
             val ingredientViewListModel = IngredientViewListModel(ingredientCountModelList)
@@ -891,20 +891,20 @@ class AnalyticsEvent {
         // whichType 0-> Blog, 1-> MixList/PlayList.
 
         var postCountModel =
-            AppDatabase.getDatabase(context)!!.postCountDao()!!.getPost(id, whichType)
+            getDatabase(context)!!.postCountDao()!!.getPost(id, whichType)
 
         if (postCountModel != null) {
             postCountModel.count = postCountModel.count + 1
             Log.e("newsCount", "update: ${postCountModel.count}")
-            AppDatabase.getDatabase(context)!!.postCountDao()!!.update(postCountModel)
+            getDatabase(context)!!.postCountDao()!!.update(postCountModel)
         } else {
             val fkUserId = getPrefInt(userId)
             postCountModel = PostCountModel(fkUserId, id, "$whichType", 1)
             Log.e("newsCount", "insert: 1")
-            AppDatabase.getDatabase(context)!!.postCountDao()!!.insert(postCountModel)
+            getDatabase(context)!!.postCountDao()!!.insert(postCountModel)
         }
 
-        val postCountModelList = AppDatabase.getDatabase(context)!!.postCountDao()!!.getAll()
+        val postCountModelList = getDatabase(context)!!.postCountDao()!!.getAll()
         if (postCountModelList.size >= maxCountPost && isCountPostApiCall) {
             isCountPostApiCall = false
             val postCountListModel = PostCountListModel(postCountModelList)

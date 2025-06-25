@@ -26,7 +26,7 @@ class BuParentIngredientsModel {
     var perishable: Boolean? = null
 
     companion object {
-        fun getAllBuParentIngredients(jsonElement: JsonElement): ArrayList<BuParentIngredientsModel>? {
+        fun getAllBuParentIngredients(jsonElement: JsonElement): ArrayList<BuParentIngredientsModel> {
             val getAllBuParentIngredients = ArrayList<BuParentIngredientsModel>()
             if (jsonElement is JsonArray) {
                 val jsonArray = jsonElement.getAsJsonArray()

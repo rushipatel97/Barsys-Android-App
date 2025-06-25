@@ -126,7 +126,7 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
                 googleCallV1(
                     this,
                     account.email!!,
-                    account.givenName!!, token, Constants.GoogleApiCall
+                    account.givenName!!, token, GoogleApiCall
                 )
             }
         } catch (e: ApiException) {

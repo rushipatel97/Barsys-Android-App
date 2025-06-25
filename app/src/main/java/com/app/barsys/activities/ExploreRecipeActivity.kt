@@ -82,20 +82,20 @@ class ExploreRecipeActivity : BaseActivity() {
 
                 if (isTabSelected == 2) {
                     val fromRecipeDetails: Boolean? =
-                        data?.getBooleanExtra("fromRecipeDetails", false)
+                        data.getBooleanExtra("fromRecipeDetails", false)
 
                     if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data?.getIntExtra("recipeId", 0)
+                        val recipeId: Int? = data.getIntExtra("recipeId", 0)
                         val isCustom: Boolean? =
-                            data?.getBooleanExtra("isCustom", false)
+                            data.getBooleanExtra("isCustom", false)
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
 
                         val isFromParentChildCheck: Boolean? =
-                            data?.getBooleanExtra("isFromParentChildCheck", false)
+                            data.getBooleanExtra("isFromParentChildCheck", false)
                         if (isFromParentChildCheck == true) {
-                            val parentChildMapJson = data?.getStringExtra("parentChildMapJson")
+                            val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                             intent.putExtra("parentChildMapJson", parentChildMapJson)
                             intent.putExtra("isFromParentChildCheck", true)
                         }

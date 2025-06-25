@@ -125,7 +125,7 @@ class MixListDetailsAdapter(
                 )
             } else {
                 if (mContext is MixDetailsActivity) {
-                    (mContext as MixDetailsActivity).startActivityForResult(
+                    mContext.startActivityForResult(
                         intent,
                         Constants.MoreOptionRequestCode
                     )

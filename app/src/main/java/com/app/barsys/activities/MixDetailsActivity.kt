@@ -512,7 +512,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 resultIntent.putExtra("tab", 2)
                 resultIntent.putExtra("recipeId", recipeId)
                 resultIntent.putExtra("fromRecipeDetails", true)
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     resultIntent.putExtra("isFromParentChildCheck", true)
                     resultIntent.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
                 }
@@ -822,9 +822,9 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             }
         }
 
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect) {
             this.recipeId = recipeId
-            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 if (checkPerishableIngredientsInStationsDialog()) {
                     //not-to-do
                 } else {
@@ -1198,7 +1198,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             setOnResume()
             bluetoothClick()
             BarsysApplication.isSearchDialogCancel = false
-            BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_COSTER
+            whichDeviceSelect = Constants.IS_BARSYS_COSTER
             //openDialog2(HashMap())
         }
         barsys360Layout.setOnClickListener {
@@ -1219,7 +1219,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             ProgressReceiver.bindListener(this)
             ConnectionReceiver.bindListener(this)
 
-            BarsysApplication.whichDeviceSelect = Constants.IS_BARSYS_360
+            whichDeviceSelect = Constants.IS_BARSYS_360
 
             setOnResume()
             bluetoothClick()
@@ -1258,7 +1258,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         blurView.clipToOutline = true
         blurView.setBlurRadius(20f)
 
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             deviceTypeName.text = "Barsys 360"
             deviceDemoImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
         }
@@ -1277,7 +1277,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 list.add(hashMap2[key]!!)
             }
             val adapter =
-                AvailableMachineAdapter(list, BluetoothService.mBindedService, activity, null)
+                AvailableMachineAdapter(list, mBindedService, activity, null)
             adapter.dialog = searchableDeviceDialog
             recyclerView.layoutManager = LinearLayoutManager(this)
             recyclerView.adapter = adapter
@@ -1321,14 +1321,14 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         countDownTimer = object : CountDownTimer(60000, 5000) {
 
             override fun onTick(millisUntilFinished: Long) {
-                if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
                     countDownTimer!!.cancel()
                 } else {
-                    if (BluetoothService.mBindedService != null) {
+                    if (mBindedService != null) {
                         if (!BarsysApplication.isSearchWorking) {
                             Log.e("bluetoothCheck", "onTick: ")
                             val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
-                            BluetoothService.mBindedService!!.scanLeDeviceNew(
+                            mBindedService!!.scanLeDeviceNew(
                                 true, bluetoothAdapter, activity, 100
                             )
                         }
@@ -1337,7 +1337,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             }
 
             override fun onFinish() {
-                if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+                if (mBindedService != null && mBindedService!!.btConnect) {
                     countDownTimer!!.cancel()
                     countDownTimer = null
                 } else {
@@ -1385,7 +1385,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
     override fun onResume() {
         super.onResume()
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+        if (whichDeviceSelect == Constants.IS_BARSYS_360) {
             println(
                 "this i s;afldsf;lasd flas;dlf::::::: ${
                     Config.getValidStarterKit(
@@ -1404,7 +1404,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             btnSetupStations.visibility = View.GONE
             val userPN = Config.getPrefString(Constants.phoneNumber)
             if (!userPN.isNullOrEmpty()) {
-                val userCC = userPN!!.substring(0, userPN.length - 10)
+                val userCC = userPN.substring(0, userPN.length - 10)
                 if (userCC == "+1") {
                     llServings.visibility = View.VISIBLE
                 }

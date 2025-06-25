@@ -77,7 +77,7 @@ class MedyoOptionAdapter(
                 intent.putExtra("title", crowdFavorite.title)
                 intent.putExtra("position", position)
                 if (mContext is MedyoOptionListActivity) {
-                    (mContext as MedyoOptionListActivity).startActivityForResult(
+                    mContext.startActivityForResult(
                         intent, Constants.MoreOptionRequestCode
                     )
                 } else {
@@ -93,7 +93,7 @@ class MedyoOptionAdapter(
                 intent.putExtra("position", position)
 
                 if (mContext is MedyoOptionListActivity) {
-                    (mContext as MedyoOptionListActivity).startActivityForResult(
+                    mContext.startActivityForResult(
                         intent,
                         Constants.MoreOptionRequestCode
                     )
@@ -109,8 +109,8 @@ class MedyoOptionAdapter(
         }
         val radius = 2f
 
-        val decorView = (mContext as BaseActivity).window.decorView;
-        val rootView = decorView!!.findViewById<ViewGroup>(android.R.id.content);
+        val decorView = (mContext as BaseActivity).window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
         holder.blurView.setupWith(rootView, RenderScriptBlur(mContext))
             .setBlurRadius(radius)

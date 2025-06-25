@@ -112,7 +112,7 @@ class UserCuratedIngredientsGarnishModel : Parcelable {
         fkUserId = `in`.readInt()
         created = `in`.readString()
         updated = `in`.readString()
-        user_new_ingredient_garnish = `in`.readParcelable(UserGarnish::class.java.getClassLoader())
+        user_new_ingredient_garnish = `in`.readParcelable(UserGarnish::class.java.classLoader)
     }
 
     companion object CREATOR : Parcelable.Creator<UserCuratedIngredientsGarnishModel> {

@@ -130,7 +130,7 @@ class UserCuratedMixersBaseModel : Parcelable {
         updated = `in`.readString()
         fkBrand = `in`.readInt()
         fkNewBrand = `in`.readInt()
-        user_new_ingredient_mixer = `in`.readParcelable(UserMixerModel::class.java.getClassLoader())
+        user_new_ingredient_mixer = `in`.readParcelable(UserMixerModel::class.java.classLoader)
         name = `in`.readString()
     }
 

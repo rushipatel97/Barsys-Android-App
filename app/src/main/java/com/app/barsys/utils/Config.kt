@@ -1637,45 +1637,45 @@ class Config {
         fun flushActivity(context: Context, stationName: String) {
             when (stationName){
                 "Station A" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationAFlushingCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station B" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationBFlushingCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station C" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationCFlushingCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station D" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationDFlushingCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station E" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationEFlushingCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station F" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationFFlushingCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
             }
@@ -1684,45 +1684,45 @@ class Config {
         fun cleanActivity(context: Context, stationName: String) {
             when (stationName){
                 "Station A" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationACleaningCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station B" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationBCleaningCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station C" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationCCleaningCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station D" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationDCleaningCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station E" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationECleaningCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
                 "Station F" -> {
-                    Config.callAddActivity(
+                    callAddActivity(
                         context,
                         Act.stationFCleaningCompleted.value,
-                        Config.getPrefString(Constants.deviceName360)
+                        getPrefString(Constants.deviceName360)
                     )
                 }
             }

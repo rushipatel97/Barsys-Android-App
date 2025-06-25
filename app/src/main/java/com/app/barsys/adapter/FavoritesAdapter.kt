@@ -105,7 +105,7 @@ class FavoritesAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", crowdFavorite.id)
-            intent.putExtra("isCustom", if (crowdFavorite.isCustom == 1) true else false)
+            intent.putExtra("isCustom", crowdFavorite.isCustom == 1)
             (mContext as MyFavoritesActivity).startActivityForResult(
                 intent,
                 Constants.MoreOptionRequestCode

@@ -14,7 +14,7 @@ import com.app.barsys.services.BluetoothService
 
 class PartyModeCleanDialog(
     context: Context,
-    private val openPartyModeCleanDialog: PartyModeCleanDialog.OpenPartyModelDialog? = null
+    private val openPartyModeCleanDialog: OpenPartyModelDialog? = null
 ) : Dialog(context) {
     private val dialog = this
     private lateinit var tvNote: TextView

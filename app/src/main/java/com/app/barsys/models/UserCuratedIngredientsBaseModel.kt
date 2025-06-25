@@ -129,7 +129,7 @@ class UserCuratedIngredientsBaseModel : Parcelable {
         fkBrand = `in`.readInt()
         fkNewBrand = `in`.readInt()
         baseQuantMetric = `in`.readString()
-        user_new_ingredient_base = `in`.readParcelable(UserIngredients::class.java.getClassLoader())
+        user_new_ingredient_base = `in`.readParcelable(UserIngredients::class.java.classLoader)
         name = `in`.readString()
     }
 

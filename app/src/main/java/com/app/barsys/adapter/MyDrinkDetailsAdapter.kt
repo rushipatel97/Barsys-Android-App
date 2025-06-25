@@ -81,7 +81,7 @@ class MyDrinkDetailsAdapter(
             returnIntent.putExtra("id", allMixList.id)
             (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
 
-            (mContext as BaseActivity).likeUnlike(
+            mContext.likeUnlike(
                 mContext,
                 likeUnlikeModel,
                 Constants.PostUserFavoritesApiCall
@@ -139,7 +139,7 @@ class MyDrinkDetailsAdapter(
                         val returnIntent = Intent()
                         returnIntent.putExtra("id", -1)
 
-                        (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
+                        mContext.setResult(AppCompatActivity.RESULT_OK,returnIntent)
                         notifyDataSetChanged()
                     }
                     .setNegativeButton("Cancel") { dialog, id -> dialog.cancel() }
@@ -181,7 +181,7 @@ class MyDrinkDetailsAdapter(
             AppDatabase.getDatabase(mContext)?.userCuratedMixerBaseDao()?.getAll(recipeModel.id)
 
         if (userCuratedMixersBaseModels != null) {
-            for (rM in userCuratedMixersBaseModels!!) {
+            for (rM in userCuratedMixersBaseModels) {
                 mixerItemList.add(
                     LiquorAndMixerItemModel(
                         rM.name,

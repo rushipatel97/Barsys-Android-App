@@ -7,7 +7,7 @@ import androidx.room.Query
 import com.app.barsys.database.FrequentlyUsedIngredientsModel
 
 @Dao
-public interface FrequentlyUsedIngredientsDao {
+interface FrequentlyUsedIngredientsDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     fun insertIngredients(ingredient: FrequentlyUsedIngredientsModel)
 

@@ -1073,7 +1073,7 @@ object Constants {
             getChildChainMixerRecursive(context, id, result)
         }
         return result
-    };
+    }
 
     private fun getChildChainMixerRecursive(
         context: Context, id: Int, result: MutableList<MixersTable>
