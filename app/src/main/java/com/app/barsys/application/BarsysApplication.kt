@@ -58,6 +58,7 @@ class BarsysApplication : Application() {
             private set
     }
 
+    private val afDevKey = "zBmx3FGzR8AyA3g4vFY5SV"
 
     @get:Synchronized
     var instance: BarsysApplication? = null
@@ -78,7 +79,13 @@ class BarsysApplication : Application() {
         Tracker.getInstance().startWithAppGuid(applicationContext, "kobarsys-android-d6x7")
         //Tracker.getInstance().setIntelligentConsentGranted(false)
         // FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(!BuildConfig.DEBUG);
-        AppsFlyerLib.getInstance().setDebugLog(true)
+
+        AppsFlyerLib.getInstance().init(afDevKey, null, this)
+        AppsFlyerLib.getInstance().setDebugLog(true) // optional
+        // Delay start until you set customerUserId:
+        AppsFlyerLib.getInstance().waitForCustomerUserId(true)
+        // You can delay start if you need to wait for login
+        AppsFlyerLib.getInstance().start(this)
     }
 
     override fun onLowMemory() {

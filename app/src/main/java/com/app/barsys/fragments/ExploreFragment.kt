@@ -1,6 +1,7 @@
 package com.app.barsys.fragments
 
 import android.Manifest
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Rect
@@ -61,6 +62,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.NOTIFICATION_PERMISSION_REQUEST_CODE
 import com.app.barsys.utils.CustomPageTransformer
 import com.app.barsys.utils.LoginFlowDialogs
+import com.appsflyer.AppsFlyerLib
 import com.urbanairship.UAirship
 import com.urbanairship.analytics.CustomEvent
 
@@ -790,6 +792,7 @@ class ExploreFragment : Fragment() {
                     previousPosition
                 )
                 titleTextView.text = exploreVideoModels[position].name
+                setVideoEvent()
             }
         })
 
@@ -867,5 +870,30 @@ class ExploreFragment : Fragment() {
             requireActivity().startActivity(intent)
        //     (activity as? HomeActivity)?.navigateToCraftParent()
         }
+    }
+    fun setVideoEvent(){
+        val eventValues = mapOf(
+            "user_id" to Config.getPrefInt(Constants.userId).toString(),
+            "video_title" to titleTextView.text.toString(),
+            "date" to System.currentTimeMillis()
+        )
+
+        AppsFlyerLib.getInstance().logEvent(context, "video_seen", eventValues)
+    }
+    fun logEvent(
+        context: Context,
+        eventName: String,
+        properties: Map<String, String>? = null
+    ) {
+        val values: MutableMap<String, Any> = properties
+            ?.mapValues { it.value }
+            ?.toMutableMap()
+            ?: mutableMapOf()
+
+        AppsFlyerLib.getInstance().logEvent(
+            context,
+            eventName,
+            values
+        )
     }
 }

@@ -18,6 +18,7 @@ import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.telephony.TelephonyManager
 import android.text.Html
 import android.util.Log
 import android.view.View
@@ -34,6 +35,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
@@ -183,6 +187,7 @@ import com.urbanairship.analytics.CustomEvent
 import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -284,7 +289,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private val searchFragment = SearchFragment()
     private val controlCenterFragment = ControlCenterFragment()
     val answerOptionList: ArrayList<String> = ArrayList()
-    private val afDevKey = "zBmx3FGzR8AyA3g4vFY5SV"
     var recipeModels: ArrayList<RecipeModel> = ArrayList()
 
     private val homeScreenCustomizeBroadCastReceiver = object : BroadcastReceiver() {
@@ -310,7 +314,16 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         setContentView(R.layout.activity_home)
+        val mainRoot = findViewById<View>(R.id.mainLayout)
+        ViewCompat.setOnApplyWindowInsetsListener(mainRoot) { v, insets ->
+            val sys = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            v.setPadding(sys.left, sys.top, sys.right, sys.bottom)
+            WindowInsetsCompat.CONSUMED
+        }
         activity = this
         init()
         homeCalling()
@@ -3934,12 +3947,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         customEvent.track()
     }
     private fun appsFlyer(){
-        // Set custom user ID
-        AppsFlyerLib.getInstance().setCustomerUserId(Config.getPrefInt(Constants.userId).toString())
-        // Initialize and start AppsFlyer
-        AppsFlyerLib.getInstance().init(afDevKey, null, this)
-        AppsFlyerLib.getInstance().start(this)
+        if (Config.getPrefInt(Constants.userId).toString().isEmpty()){
+            val androidId = getDeviceUuid(this)  // Set custom user ID
+            AppsFlyerLib.getInstance().setCustomerUserId(androidId.toString())
+            AppsFlyerLib.getInstance().setCustomerIdAndLogSession(androidId.toString(), this)
+        }else{
+            // Set custom user ID
+            AppsFlyerLib.getInstance().setCustomerUserId(Config.getPrefInt(Constants.userId).toString())
+            AppsFlyerLib.getInstance().setCustomerIdAndLogSession(Config.getPrefInt(Constants.userId).toString(), this)
+        }
+
     }
+    fun getDeviceUuid(context: Context): String =
+        Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
 
     fun navigateToCraftParent() {
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)

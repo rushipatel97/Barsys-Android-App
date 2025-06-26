@@ -245,7 +245,30 @@
             android:textSize="16sp" />
 
     </LinearLayout>
+    <LinearLayout
+        android:id="@+id/placeHolderCoasterLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/rlTopLayout"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="40dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="visible">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.8"
+            android:fontFamily="@font/sf_pro_display_semibold"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:letterSpacing="-0.01"
+            android:text="Nothing to pour? Add your ingredients in My Bar or find inspiration in Explore with curated recipes and bars."
+            android:textColor="@color/text_color_dark_grey3"
+            android:textSize="16sp" />
 
+    </LinearLayout>
     <TextView
         android:id="@+id/placeHolderTextView3"
         android:layout_width="wrap_content"
