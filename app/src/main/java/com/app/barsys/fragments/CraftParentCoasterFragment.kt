@@ -7,14 +7,12 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
-import com.app.barsys.adapter.AllMixListAdapter
-import com.app.barsys.adapter.BarsBrandsAdapter
-import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
@@ -31,6 +29,7 @@ import com.urbanairship.UAirship
 
 class CraftParentCoasterFragment : Fragment() {
 
+    private var buttons: List<TextView> = listOf()
     private lateinit var binding: FragmentCraftParentCoasterBinding
     var totalMixlistCount: Int = 0
     private val readyToPourFragment = CraftFragment()
@@ -58,33 +57,60 @@ class CraftParentCoasterFragment : Fragment() {
       }
     private fun init() {
         UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
+         buttons = listOf(binding.readyToPourTv, binding.myBarOrStationTv)
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                binding.viewLine.visibility = View.GONE
+            }else {
+                binding.viewLine.visibility = View.VISIBLE
+                updateButtonBackgrounds(-1, buttons)
+            }
+
+        }else{
+            binding.viewLine.visibility = View.GONE
+            updateButtonBackgrounds(0, buttons)
+        }
         binding.readyToPourTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect){
-                if (totalMixlistCount!=0){
-                    if (binding.readyToPourTv.text == "Ready to Pour") {
-                        showFragment(readyToPourFragment, "Ready to Pour")
-                        updateTabNames("My Bar", "MixList")
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    showFragment(readyToPourFragment, "Ready to Pour")
+                    updateButtonBackgrounds(0, buttons)
+
+                } else {
+                    binding.viewLine.visibility = View.VISIBLE
+                    if (totalMixlistCount != 0) {
+                        if (binding.readyToPourTv.text == "Ready to Pour") {
+                            showFragment(readyToPourFragment, "Ready to Pour")
+                            updateTabNames("My Bar", "MixList")
+                        } else {
+                            showFragment(myBarFragment, "MyBar")
+                            updateTabNames("Ready to Pour", "MixList")
+                        }
                     } else {
-                        showFragment(myBarFragment, "MyBar")
-                        updateTabNames("Ready to Pour", "MixList")
-                    }
-                }else{
-                    if (binding.readyToPourTv.text == "Ready to Pour") {
-                        showFragment(readyToPourFragment, "Ready to Pour")
-                        updateTabNames("My Bar", "Explore")
-                    }else {
-                        showFragment(myBarFragment, "MyBar")
-                        updateTabNames("Ready to Pour", "Explore")
+                        if (binding.readyToPourTv.text == "Ready to Pour") {
+                            showFragment(readyToPourFragment, "Ready to Pour")
+                            updateTabNames("My Bar", "Explore")
+                        } else {
+                            showFragment(myBarFragment, "MyBar")
+                            updateTabNames("Ready to Pour", "Explore")
+                        }
                     }
                 }
             }else{
                 showFragment(readyToPourFragment, "Ready to Pour")
                 updateTabNames("Ready to Pour", "My Bar")
+                updateButtonBackgrounds(0, buttons)
             }
         }
         binding.myBarOrStationTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect){
-                if (totalMixlistCount!=0){
+                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                    showFragment(stationFragment, "Station")
+                    updateButtonBackgrounds(1, buttons)
+
+                } else {
+                    binding.viewLine.visibility = View.VISIBLE
+                    if (totalMixlistCount != 0) {
                     if (binding.myBarOrStationTv.text == "MixList") {
                         showFragment(mixListFragment, "MixList")
                         updateTabNames("Ready to Pour", "My Bar")
@@ -97,9 +123,11 @@ class CraftParentCoasterFragment : Fragment() {
                     updateTabNames("Ready to Pour", "My Bar")
 
                 }
+                }
             }else{
                 showFragment(myBarFragment, "MyBar")
                 updateTabNames("Ready to Pour", "My Bar")
+                updateButtonBackgrounds(1, buttons)
             }
 
         }
@@ -210,6 +238,7 @@ class CraftParentCoasterFragment : Fragment() {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 binding.myBarOrStationTv.text = resources.getString(R.string.station)
                 showFragment(stationFragment, "Station")
+                updateButtonBackgrounds(1, buttons)
             } else {
                 showFragment(myBarFragment, "My Bar")
                 binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
@@ -442,5 +471,17 @@ class CraftParentCoasterFragment : Fragment() {
         multipleMixlist.addAll(starterKitPlayListCategoryModels)
         multipleMixlist.addAll(normalPlayListCategoryModels)
     }
+    private fun updateButtonBackgrounds(selectedIndex: Int, buttons: List<TextView>) {
+        binding.viewLine.visibility = View.GONE
+        buttons.forEachIndexed { index, button ->
+            val isSelected = index == selectedIndex
+            val backgroundResource =
+                if (isSelected) R.drawable.capsule_shape_fill_round_corner else R.color.transparant
+            val textColor =
+                if (isSelected) resources.getColor(R.color.black) else resources.getColor(R.color.white)
+            button.setBackgroundResource(backgroundResource)
+            button.setTextColor(textColor)
 
+        }
+    }
 }

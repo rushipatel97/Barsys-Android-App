@@ -792,7 +792,6 @@ class ExploreFragment : Fragment() {
                     previousPosition
                 )
                 titleTextView.text = exploreVideoModels[position].name
-                setVideoEvent()
             }
         })
 
@@ -870,15 +869,6 @@ class ExploreFragment : Fragment() {
             requireActivity().startActivity(intent)
        //     (activity as? HomeActivity)?.navigateToCraftParent()
         }
-    }
-    fun setVideoEvent(){
-        val eventValues = mapOf(
-            "user_id" to Config.getPrefInt(Constants.userId).toString(),
-            "video_title" to titleTextView.text.toString(),
-            "date" to System.currentTimeMillis()
-        )
-
-        AppsFlyerLib.getInstance().logEvent(context, "video_seen", eventValues)
     }
     fun logEvent(
         context: Context,

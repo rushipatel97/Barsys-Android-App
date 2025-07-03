@@ -77,7 +77,7 @@ import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftParentCoasterFragment
-import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
+import com.app.barsys.fragments.CraftParentCoasterFragment.Companion.isCraftScreenVisible
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.SearchFragment
@@ -113,6 +113,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.CheckCoasterConnection
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
@@ -163,6 +164,7 @@ import com.app.barsys.utils.Constants.mixologist
 import com.app.barsys.utils.Constants.mixologistVersion
 import com.app.barsys.utils.Constants.parentIngredient
 import com.app.barsys.utils.Constants.parentIngredientVersion
+import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.playlist
 import com.app.barsys.utils.Constants.videos
 import com.app.barsys.utils.Constants.videosVersion
@@ -174,6 +176,7 @@ import com.app.barsys.utils.PartyModeCleanDialog
 import com.app.barsys.utils.PartyModeConnectionAlert
 import com.app.barsys.utils.PartyModeDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
+import com.app.barsys.utils.SessionHelper
 import com.appsflyer.AppsFlyerLib
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
@@ -1339,6 +1342,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
             }*/
+        }
+        val session = SessionHelper(this)
+        if (session.isExpired()) {
+            val userPN = getPrefString(phoneNumber)
+            if (!userPN.isNullOrEmpty() && userPN.equals("0")) {
+                loginApiCallv1(this, userPN, "loginV1")
+            }
         }
     }
 
@@ -2968,8 +2978,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }, 100)
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
-            val stationFragment =
-                if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
+            val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
+            //val stationFragment =     if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
             if (stationFragment == null) {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
@@ -3947,7 +3957,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         customEvent.track()
     }
     private fun appsFlyer(){
-        if (Config.getPrefInt(Constants.userId).toString().isEmpty()){
+        if (Config.getPrefInt(Constants.userId).toString()== "0"){
             val androidId = getDeviceUuid(this)  // Set custom user ID
             AppsFlyerLib.getInstance().setCustomerUserId(androidId.toString())
             AppsFlyerLib.getInstance().setCustomerIdAndLogSession(androidId.toString(), this)

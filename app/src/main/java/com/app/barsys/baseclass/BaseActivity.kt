@@ -1,6 +1,7 @@
 package com.app.barsys.baseclass
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.Dialog
@@ -12,17 +13,12 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.database.Cursor
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
-import android.graphics.Rect
-import android.graphics.RectF
 import android.location.LocationManager
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.os.StrictMode
@@ -277,6 +273,60 @@ open class BaseActivity : AppCompatActivity() {
     private val ACTION_DEVICE_FOUND = "android-er.ACTION_DEVICE_FOUNT"
     private val ACTION_MACHINE_RESET = "firmwaremachinereset"
     private val RECONNECT_FOR_UPDATE = "android-er.reconnetforupdate"
+
+    private lateinit var cm: ConnectivityManager
+    private lateinit var networkCallback: ConnectivityManager.NetworkCallback
+    private var isConnected = true
+    private var callbackRegistered = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        networkCallback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) {
+                runOnUiThread {
+                    if (!isConnected) {
+                        Toast.makeText(this@BaseActivity, "Internet Connected", Toast.LENGTH_SHORT).show()
+                        isConnected = true
+                    }
+                }
+            }
+            override fun onLost(network: Network) {
+                runOnUiThread {
+                    if (isConnected) {
+                        showMessage(context, context.resources.getString(R.string.no_internet_message))
+
+                        isConnected = false
+                    }
+                }
+            }
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.N)
+    override fun onResume() {
+        super.onResume()
+        if (!callbackRegistered) {
+            cm.registerDefaultNetworkCallback(networkCallback)
+            callbackRegistered = true
+            if (cm.activeNetwork == null) {
+                // trigger lost state if already offline
+                networkCallback.onLost(cm.activeNetwork!!)
+            }
+        }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (callbackRegistered) {
+            try {
+                cm.unregisterNetworkCallback(networkCallback)
+            } catch (_: IllegalArgumentException) { }
+            callbackRegistered = false
+        }
+    }
+
+    fun isNetworkConnected(context: Context) = isConnected
 
     private fun checkPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -1223,6 +1273,7 @@ open class BaseActivity : AppCompatActivity() {
         return filePath
     }
 
+    @SuppressLint("Range")
     fun getRealPathFromUri(context: Context, uri: Uri): String? {
         var filePath: String? = null
 
@@ -1983,7 +2034,7 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
-    fun isNetworkConnected(context: Context): Boolean {
+    fun isNetworkConnected1(context: Context): Boolean {
         val cm = context.getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         return cm.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
     }

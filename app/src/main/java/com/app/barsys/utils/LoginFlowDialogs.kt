@@ -368,6 +368,7 @@ class LoginFlowDialogs {
                             "signupOtp"
                         )
                     }
+                    SessionHelper(context).markLogin()
 
                 } else {
                     Commons.showMessage(

@@ -45,7 +45,7 @@ class AppPreferences private constructor() {
         }
 
     companion object {
-        private const val PREFERENCE_NAME = "barsys"
+        const val PREFERENCE_NAME = "barsys"
         private const val IS_FIRST_TIME = "isFirstTime"
 
         @JvmField

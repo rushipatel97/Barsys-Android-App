@@ -8,6 +8,7 @@ import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.media.MediaPlayer
 import android.net.Uri
+import android.provider.Settings
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
@@ -21,14 +22,15 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.ExploreVideoModel
 import com.app.barsys.utils.CenterCropPlayerView
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.appsflyer.AppsFlyerLib
 import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.google.android.exoplayer2.MediaItem
 import com.google.android.exoplayer2.Player
 import com.google.android.exoplayer2.SimpleExoPlayer
-import com.google.android.exoplayer2.ui.AspectRatioFrameLayout
 import com.makeramen.roundedimageview.RoundedImageView
 
 class VideoCarouselAdapter(
@@ -106,6 +108,9 @@ class VideoCarouselAdapter(
 
         if (videoUrls.size > 1) {
             holder.playerView.setOnClickListener {
+
+                setVideoEvent(videoUrl.name)
+
                 pauseVideo(position)
                 if (videoUrl.type.equals("0")) {
                     //Product
@@ -177,7 +182,30 @@ class VideoCarouselAdapter(
 
 
     }
+    private fun setVideoEvent(videoTitle: String?) {
+        if (Config.getPrefInt(Constants.userId).toString() == "0") {
+            val androidId = Settings.Secure.getString(
+                mContext.contentResolver,
+                Settings.Secure.ANDROID_ID
+            )
 
+            val eventValues = mapOf(
+                "user_id" to androidId,
+                "video_title" to videoTitle,
+                "date" to System.currentTimeMillis()
+            )
+
+            AppsFlyerLib.getInstance().logEvent(mContext, "video_seen", eventValues)
+        }else{
+            val eventValues = mapOf(
+                "user_id" to Config.getPrefInt(Constants.userId).toString(),
+                "video_title" to videoTitle,
+                "date" to System.currentTimeMillis()
+            )
+
+            AppsFlyerLib.getInstance().logEvent(mContext, "video_seen", eventValues)
+        }
+    }
     fun stopVideo(position: Int) {
         if (!isFirstCall) {
             val viewHolder = getViewHolderForPosition(position)
