@@ -269,6 +269,7 @@ class LoginFlowDialogs {
             dialog.show()
         }
 
+        @RequiresApi(Build.VERSION_CODES.O)
         fun confirmCodeDialog(context: Context, isFromLogin: Boolean, phoneNumber: String) {
             if (confirmCodeDialog == null) {
                 confirmCodeDialog = Dialog(context, R.style.CustomDialogStyle)

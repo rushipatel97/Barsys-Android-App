@@ -18,7 +18,6 @@ import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.telephony.TelephonyManager
 import android.text.Html
 import android.util.Log
 import android.view.View
@@ -31,6 +30,8 @@ import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.annotation.RequiresApi
+import androidx.annotation.RequiresPermission
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.res.ResourcesCompat
@@ -190,7 +191,6 @@ import com.urbanairship.analytics.CustomEvent
 import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
-import java.util.UUID
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -344,7 +344,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun homeCalling() {
-        Log.d("TAG", "onCreate: accessToken: ${Config.getPrefString(authToken)}")
+        Log.d("TAG", "onCreate: accessToken: ${getPrefString(authToken)}")
         resetVariables()
         setLocalBroadCast()
         onboardingHome()
@@ -398,13 +398,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     )
                 }
             }
-            if (Config.getPrefString(authToken) != "") {
+            if (getPrefString(authToken) != "") {
                 callSessionApi()
             }
         }
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
-        Log.d("TAG", "checkMachineExistence: ${Config.getPrefString(authToken)}")
+        Log.d("TAG", "checkMachineExistence: ${getPrefString(authToken)}")
         /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
             val parsedData = Constants.parseMessage(message)
@@ -924,8 +924,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             userNameTv.text = "UserName"
             Glide.with(this).load(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         } else {
-            userNameTv.text = Config.getPrefString(Constants.userName)
-            val imageString = Config.getPrefString(Constants.userDisplayImage)
+            userNameTv.text = getPrefString(Constants.userName)
+            val imageString = getPrefString(Constants.userDisplayImage)
             Glide.with(this).load(imageString)
                 .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         }
@@ -1941,12 +1941,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     override fun success(jsonElement: JsonElement?, tag: String?) {
         println("HomeActivity=> $tag $jsonElement")
         if (tag.equals(Constants.GetBuParentIngredients, ignoreCase = true)) {
 //            val jsonObject = jsonElement?.asJsonObject
             val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
-                BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)!!
+                BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)
             AppDatabase.getDatabase(this)!!.buParentIngredientDao().deleteAll()
             AppDatabase.getDatabase(this)!!.buParentIngredientDao()
                 .insertAll(buParentsIngredientList)
@@ -2589,8 +2590,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             userNameTv.text = "UserName"
             Glide.with(this).load(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         } else {
-            userNameTv.text = Config.getPrefString(Constants.userName)
-            val imageString = Config.getPrefString(Constants.userDisplayImage)
+            userNameTv.text = getPrefString(Constants.userName)
+            val imageString = getPrefString(Constants.userDisplayImage)
             Glide.with(this).load(imageString)
                 .placeholder(getDrawable(R.drawable.user_profile_drawer_img)).into(profileImg)
         }
@@ -2654,6 +2655,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
+    @RequiresPermission(Manifest.permission.BLUETOOTH_CONNECT)
     override fun onConnectionChanged(state: Boolean) {
         if (state) {
             (activity as BaseActivity).getStationsWithDeviceName(
@@ -2665,7 +2667,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 Config.callAddActivity(
                     this@HomeActivity,
                     Act.connected360.value,
-                    Config.getPrefString(deviceName360)
+                    getPrefString(deviceName360)
                 )
                 exploreFragment.onlyStarterKitAndProductsVisible()
             } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -2673,7 +2675,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 Config.callAddActivity(
                     this@HomeActivity,
                     Act.connectedCoaster.value,
-                    Config.getPrefString(deviceNameCoaster)
+                    getPrefString(deviceNameCoaster)
                 )
             }
         } else {
@@ -2681,7 +2683,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 Config.callAddActivity(
                     this@HomeActivity,
                     Act.disconnect360.value,
-                    Config.getPrefString(deviceName360)
+                    getPrefString(deviceName360)
                 )
                 Toast.makeText(
                     activity,
@@ -2696,7 +2698,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 Config.callAddActivity(
                     this@HomeActivity,
                     Act.disconnectCoaster.value,
-                    Config.getPrefString(deviceNameCoaster)
+                    getPrefString(deviceNameCoaster)
                 )
                 Toast.makeText(
                     activity,
@@ -2978,8 +2980,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }, 100)
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
-            val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
-            //val stationFragment =     if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
+//            val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
+            val stationFragment =
+                if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
             if (stationFragment == null) {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
@@ -3035,7 +3038,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         val stationModel = StationModel()
                         stationModel.station_name = isSelectedPositionTemp.toString()
 
-                        val deviceName360 = Config.getPrefString(Constants.deviceName360)
+                        val deviceName360 = getPrefString(Constants.deviceName360)
                         if (!deviceName360.isNullOrEmpty()) {
                             stationModel.device_name = deviceName360
                         }
@@ -3565,9 +3568,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (airshipNamedUserId.isNullOrEmpty()) {
             val userId: Int = Config.getPrefInt(Constants.userId)
             if (userId != 0) {
-                var userName = Config.getPrefString(Constants.userName)
-                var phoneNumber = Config.getPrefString(Constants.phoneNumber)
-                var userEmail = Config.getPrefString(Constants.userEmail)
+                var userName = getPrefString(Constants.userName)
+                var phoneNumber = getPrefString(Constants.phoneNumber)
+                var userEmail = getPrefString(Constants.userEmail)
                 UAirship.shared().contact.identify(userId.toString())
                 UAirship.shared().contact.editAttributes()
                     .setAttribute("username", userName!!)

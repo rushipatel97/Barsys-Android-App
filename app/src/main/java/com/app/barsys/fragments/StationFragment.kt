@@ -522,8 +522,11 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                 clearAllData()
                 Handler().postDelayed(Runnable {
                     stationIngredientsList.clear()
-                    stationIngredientsList = AppDatabase.getDatabase(requireContext())
-                        ?.stationDao()!!.all as ArrayList<StationModel>
+                    context?.let { ctx ->
+                        stationIngredientsList = AppDatabase.getDatabase(ctx)
+                            ?.stationDao()!!.all as ArrayList<StationModel>
+                    }
+
                     if (stationIngredientsList.isNotEmpty()) {
                         var resetdata = false
                         for (station in stationIngredientsList) {

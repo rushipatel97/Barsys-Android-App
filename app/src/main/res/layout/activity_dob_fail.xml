@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/dob_fail_bg"
-    tools:context=".activity.DobFailActivity">
+    tools:context=".activities.DobFailActivity">
 
     <RelativeLayout
         android:id="@+id/topLayout"

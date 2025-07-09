@@ -141,18 +141,18 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
                 intent.putExtra("tab", isTabSelected)
 
                 if (isTabSelected == 2) {
-                    val fromRecipeDetails: Boolean? =
+                    val fromRecipeDetails: Boolean =
                         data.getBooleanExtra("fromRecipeDetails", false)
 
                     if (fromRecipeDetails == true) {
-                        val recipeId: Int? = data.getIntExtra("recipeId", 0)
-                        val isCustom: Boolean? =
+                        val recipeId: Int = data.getIntExtra("recipeId", 0)
+                        val isCustom: Boolean =
                             data.getBooleanExtra("isCustom", false)
                         intent.putExtra("recipeId", recipeId)
                         intent.putExtra("fromRecipeDetails", true)
                         intent.putExtra("isCustom", isCustom)
 
-                        val isFromParentChildCheck: Boolean? =
+                        val isFromParentChildCheck: Boolean =
                             data.getBooleanExtra("isFromParentChildCheck", false)
                         if (isFromParentChildCheck == true) {
                             val parentChildMapJson = data.getStringExtra("parentChildMapJson")
@@ -168,7 +168,7 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
             }
             val id: Int? = data?.getIntExtra("id", 0)
             if (id != null && id != 0) {
-                val isLike: Int? = data.getIntExtra("isLike", 0)
+                val isLike: Int = data.getIntExtra("isLike", 0)
                 filterRecipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
                 val returnIntent = Intent()
                 returnIntent.putExtra("id", id)

@@ -344,7 +344,7 @@ class ForegroundService : Service(), DataListener {
         }
 
         val rawValues: ByteArray = data.value!!
-        val message: String = convert(rawValues)!!.replace("([\\r\\n\\t])".toRegex(), "")
+        val message: String = convert(rawValues).replace("([\\r\\n\\t])".toRegex(), "")
 
         val reponsebuilder = StringBuilder()
         for (value in rawValues) {

@@ -3,6 +3,7 @@ package com.app.barsys.adapter
 import android.animation.AnimatorSet
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Drawable
@@ -80,7 +81,7 @@ class VideoCarouselAdapter(
         return VideoViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: VideoViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: VideoViewHolder, @SuppressLint("RecyclerView") position: Int) {
         val videoUrl = videoUrls[position]
         val videoUri = Uri.parse(videoUrl.url)
 

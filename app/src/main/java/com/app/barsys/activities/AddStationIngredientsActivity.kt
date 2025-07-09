@@ -441,7 +441,7 @@ class AddStationIngredientsActivity : BaseActivity() {
                 Log.d("TAG", "onActivityResult: add_station_ingredients_activity -- 1 -- $isFromChangeItem")
                 if (isFromChangeItem!!) {
                     val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
-                    isSelectedPosition = isSelectedPositionTemp!!
+                    isSelectedPosition = isSelectedPositionTemp
                 } else {
                     val item: LiquorAndMixerItemModel =
                         data.getSerializableExtra("item") as LiquorAndMixerItemModel

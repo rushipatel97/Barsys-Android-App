@@ -160,8 +160,4 @@ class BarsysGuideActivity : BaseActivity() {
         imageView3.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
         imageView4.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
     }
-
-    override fun onBackPressed() {
-
-    }
 }

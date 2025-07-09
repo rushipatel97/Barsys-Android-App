@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/barsys_coaster_main_bg"
-    tools:context=".fragments.CraftParentFragment">
+    tools:context=".fragments.CraftParentCoasterFragment">
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -60,8 +60,8 @@
         android:layout_above="@+id/rlBottomLayout"
         android:layout_below="@id/topLayout">
 
-        <FrameLayout
-            android:id="@+id/fragment_container"
+        <com.app.barsys.utils.NonSwipeableViewPager
+            android:id="@+id/craftViewPager"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
     </RelativeLayout>

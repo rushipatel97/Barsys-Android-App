@@ -336,6 +336,7 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
     }
 
     override fun onBackPressed() {
+        super.onBackPressed()
         val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
         builder.setTitle("Alert")
         builder.setMessage("Are you sure you want to Exit?")

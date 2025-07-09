@@ -333,7 +333,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             incrementApiCall()
         } else if (tag.equals(Constants.GetBuParentIngredients, ignoreCase = true)) {
             val buParentsIngredientList: ArrayList<BuParentIngredientsModel> =
-                BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)!!
+                BuParentIngredientsModel.getAllBuParentIngredients(jsonElement!!)
             AppDatabase.getDatabase(this)!!.buParentIngredientDao().deleteAll()
             AppDatabase.getDatabase(this)!!.buParentIngredientDao()
                 .insertAll(buParentsIngredientList)
@@ -348,7 +348,7 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             incrementApiCall()
         } else if (tag.equals(Constants.GetVersion, ignoreCase = true)) {
             val versionList = VersionModel().getVersionList(jsonElement!!)
-            checkForVersions(versionList!!)
+            checkForVersions(versionList)
         } else if (tag.equals(Constants.RecipeApiCall, ignoreCase = true)) {
             val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
             if (!recipeModels.isNullOrEmpty()) {

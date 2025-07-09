@@ -37,11 +37,11 @@ import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
-import com.app.barsys.fragments.CraftParentFragment.Companion.isCraftScreenVisible
+import com.app.barsys.fragments.CraftParentCoasterFragment.Companion.isCraftScreenVisible
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
-import com.app.barsys.services.BluetoothService
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -220,11 +220,8 @@ class CraftFragment : Fragment() {
                         recipe.name.lowercase().contains(search.lowercase().trim())
                     }
                     if (filteredRecipeModels.isNotEmpty()) {
-                        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                            placeHolderCoasterLayout.visibility = View.GONE
-                        } else {
-                            placeHolderLayout.visibility = View.GONE
-                        }
+                        placeHolderCoasterLayout.visibility = View.GONE
+                        placeHolderLayout.visibility = View.GONE
                         readyToPourRv.visibility = View.VISIBLE
                         val stationReadyAdapter =
                             ReadyToPourAdapter(
@@ -250,11 +247,8 @@ class CraftFragment : Fragment() {
                         userRecipe.name.lowercase().contains(search.lowercase().trim())
                     }
                     if (!filteredUserRecipesModels.isNullOrEmpty()) {
-                        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                            placeHolderCoasterLayout.visibility = View.GONE
-                        } else {
-                            placeHolderLayout.visibility = View.GONE
-                        }
+                        placeHolderCoasterLayout.visibility = View.GONE
+                        placeHolderLayout.visibility = View.GONE
                         readyToPourCustomRv.visibility = View.VISIBLE
 
                         val stationReadyAdapter =
@@ -289,11 +283,8 @@ class CraftFragment : Fragment() {
             Log.e("TAG", "setData: 2="+Gson().toJson(userRecipesModel) )
 
             if (recipeModels.isNotEmpty()) {
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    placeHolderCoasterLayout.visibility = View.GONE
-                } else {
-                    placeHolderLayout.visibility = View.GONE
-                }
+                placeHolderCoasterLayout.visibility = View.GONE
+                placeHolderLayout.visibility = View.GONE
                 readyToPourRv.visibility = View.VISIBLE
                 val stationReadyAdapter = ReadyToPourAdapter(
                     recipeModels,
@@ -316,11 +307,8 @@ class CraftFragment : Fragment() {
                     Config.getUserRecipes(requireContext(), userRecipesModel)
 
                 if (!userRecipeTempModel.isNullOrEmpty()) {
-                    if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                        placeHolderCoasterLayout.visibility = View.GONE
-                    } else {
-                        placeHolderLayout.visibility = View.GONE
-                    }
+                    placeHolderCoasterLayout.visibility = View.GONE
+                    placeHolderLayout.visibility = View.GONE
                     readyToPourCustomRv.visibility = View.VISIBLE
 
                     val stationReadyAdapter =
@@ -404,7 +392,7 @@ class CraftFragment : Fragment() {
     }
 
     fun setBluetoothIcon() {
-        if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect) {
+        if (mBindedService != null && mBindedService!!.btConnect) {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_enable))
         } else {
             bluetoothImg.setImageDrawable(requireContext().resources.getDrawable(R.drawable.bluetooth_disable))
@@ -463,9 +451,14 @@ class CraftFragment : Fragment() {
                 Log.e("TAG", "setLogic: 4" )
                 Log.e("checkMatchData", "match: ")
                 if (baseIds.isEmpty() && mixerIds.isEmpty()) {
-                    if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                        placeHolderLayout.visibility = View.GONE
-                        placeHolderCoasterLayout.visibility = View.VISIBLE
+                    if (mBindedService != null && mBindedService!!.btConnect) {
+                        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                            placeHolderLayout.visibility = View.GONE
+                            placeHolderCoasterLayout.visibility = View.VISIBLE
+                        } else {
+                            placeHolderCoasterLayout.visibility = View.GONE
+                            placeHolderLayout.visibility = View.VISIBLE
+                        }
                     } else {
                         placeHolderCoasterLayout.visibility = View.GONE
                         placeHolderLayout.visibility = View.VISIBLE
@@ -987,11 +980,8 @@ class CraftFragment : Fragment() {
             val userRecipeTempModel = Config.getUserRecipes(requireContext(), userRecipesModel)
 
             if (!userRecipeTempModel.isNullOrEmpty()) {
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    placeHolderCoasterLayout.visibility = View.GONE
-                } else {
-                    placeHolderLayout.visibility = View.GONE
-                }
+                placeHolderCoasterLayout.visibility = View.GONE
+                placeHolderLayout.visibility = View.GONE
                 readyToPourCustomRv.visibility = View.VISIBLE
 
                 val stationReadyAdapter =
@@ -1019,11 +1009,8 @@ class CraftFragment : Fragment() {
 
         if (recipeModels.isNotEmpty()) {
             searchLayout.visibility = View.VISIBLE
-            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                placeHolderCoasterLayout.visibility = View.GONE
-            } else {
-                placeHolderLayout.visibility = View.GONE
-            }
+            placeHolderCoasterLayout.visibility = View.GONE
+            placeHolderLayout.visibility = View.GONE
             readyToPourRv.visibility = View.VISIBLE
             val stationReadyAdapter = ReadyToPourAdapter(
                 recipeModels,
@@ -1041,9 +1028,14 @@ class CraftFragment : Fragment() {
             )
         } else {
             if (recipeModels.isEmpty() && userRecipesModel.isEmpty()) {
-                if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    placeHolderLayout.visibility = View.GONE
-                    placeHolderCoasterLayout.visibility = View.VISIBLE
+                if (mBindedService != null && mBindedService!!.btConnect) {
+                    if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                        placeHolderLayout.visibility = View.GONE
+                        placeHolderCoasterLayout.visibility = View.VISIBLE
+                    } else {
+                        placeHolderCoasterLayout.visibility = View.GONE
+                        placeHolderLayout.visibility = View.VISIBLE
+                    }
                 } else {
                     placeHolderCoasterLayout.visibility = View.GONE
                     placeHolderLayout.visibility = View.VISIBLE
