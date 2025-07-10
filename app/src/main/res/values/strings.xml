@@ -24,6 +24,7 @@
     <string name="cancel">Cancel</string>
     <string name="not_connect">Device is not connected</string>
     <string name="no_internet_message">Please check internet connection</string> <!--No Internet Error Message-->
+    <string name="no_internet_offline_message">The Internet connection appears to be offline.</string> <!--No Internet Error Message-->
     <string name="process_cancelled">Process Cancelled</string>
     <string name="remove_glass_str">Remove the glass from the glass tray to continue.</string>
     <!-- TODO: Remove or change this placeholder text -->

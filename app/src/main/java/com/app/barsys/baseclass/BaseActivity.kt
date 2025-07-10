@@ -13,9 +13,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.database.Cursor
+import android.graphics.Color
 import android.location.LocationManager
 import android.net.ConnectivityManager
-import android.net.Network
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -110,7 +110,6 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.showMessage
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonArray
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
@@ -200,8 +199,10 @@ import com.app.barsys.utils.Constants.usermagentoStoreUserId
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.LoginFlowDialogs.Companion.SMS_CODE_RETRIVE
 import com.app.barsys.utils.MyProgressDialog
+import com.app.barsys.utils.NetworkObserver
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
+import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.dynamiclinks.DynamicLink
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
@@ -230,6 +231,12 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
+import android.os.Process
+import androidx.lifecycle.LiveData
+import kotlin.system.exitProcess
 
 open class BaseActivity : AppCompatActivity() {
 
@@ -273,61 +280,40 @@ open class BaseActivity : AppCompatActivity() {
     private val ACTION_DEVICE_FOUND = "android-er.ACTION_DEVICE_FOUNT"
     private val ACTION_MACHINE_RESET = "firmwaremachinereset"
     private val RECONNECT_FOR_UPDATE = "android-er.reconnetforupdate"
-
-    private lateinit var cm: ConnectivityManager
-    private lateinit var networkCallback: ConnectivityManager.NetworkCallback
-    private var isConnected = true
-    private var callbackRegistered = false
+    private lateinit var networkObserver: NetworkObserver
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        networkCallback = object : ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(network: Network) {
-                runOnUiThread {
-                    if (!isConnected) {
-                        Toast.makeText(this@BaseActivity, "Internet Connected", Toast.LENGTH_SHORT).show()
-                        isConnected = true
-                    }
-                }
-            }
-            override fun onLost(network: Network) {
-                runOnUiThread {
-                    if (isConnected) {
-                        showMessage(context, context.resources.getString(R.string.no_internet_message))
 
-                        isConnected = false
-                    }
-                }
+        // Global crash handler: logs and shows toast
+        Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
+            Log.e("GlobalCrashHandler", "Uncaught exception in thread ${thread.name}", throwable)
+            runOnUiThread {
+                Toast.makeText(this, "Unexpected error occurred. Restarting app...", Toast.LENGTH_LONG).show()
             }
+            // Optional: restart or finish
+            Process.killProcess(Process.myPid())
+            exitProcess(2)
         }
-    }
 
-    @RequiresApi(Build.VERSION_CODES.N)
-    override fun onResume() {
-        super.onResume()
-        if (!callbackRegistered) {
-            cm.registerDefaultNetworkCallback(networkCallback)
-            callbackRegistered = true
-            if (cm.activeNetwork == null) {
-                // trigger lost state if already offline
-                networkCallback.onLost(cm.activeNetwork!!)
+        // Observe network
+        networkObserver = NetworkObserver(this)
+        networkObserver.observe(this) { connected ->
+            if (!connected) {
+                showNetworkLost()
+            } else {
+                showNetworkRestored()
             }
         }
     }
 
-    override fun onPause() {
-        super.onPause()
-        if (callbackRegistered) {
-            try {
-                cm.unregisterNetworkCallback(networkCallback)
-            } catch (_: IllegalArgumentException) { }
-            callbackRegistered = false
-        }
+    protected open fun showNetworkLost() {
+        println("Off-online")
     }
 
-    fun isNetworkConnected(context: Context) = isConnected
-
+    protected open fun showNetworkRestored() {
+        println("Back-online")
+    }
     private fun checkPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             ActivityCompat.checkSelfPermission(
@@ -2034,7 +2020,7 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
-    fun isNetworkConnected1(context: Context): Boolean {
+    fun isNetworkConnected(context: Context): Boolean {
         val cm = context.getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
         return cm.activeNetworkInfo != null && cm.activeNetworkInfo!!.isConnected
     }
@@ -2236,6 +2222,7 @@ open class BaseActivity : AppCompatActivity() {
         }
     }
 
+    @SuppressLint("UnspecifiedRegisterReceiverFlag")
     open fun setOnResume() {
         if (mBindedService != null) {
             mBindedService!!.activity = this

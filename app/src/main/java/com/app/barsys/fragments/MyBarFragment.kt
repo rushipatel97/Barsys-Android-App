@@ -297,7 +297,6 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             myLiquorSelectRv.visibility = View.GONE
             myLiquorTextTv.text = "Add Base Spirit"
             liquorCountTv.text = "(0)"
-            (parentFragment as? CraftParentCoasterFragment)?.updateFragment()
         }
 
         if (userInventoryMixerModels.size > 0) {
@@ -325,7 +324,11 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             myMixerTextTv.text = "Add Mixer"
             mixerCountTv.text = "(0)"
             myMixerSelectRv.visibility = View.GONE
+        }
+
+        if(userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0){
             (parentFragment as? CraftParentCoasterFragment)?.updateFragment()
+
         }
     }
 

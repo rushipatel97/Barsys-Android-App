@@ -1,18 +1,23 @@
 package com.app.barsys.activities
 
 
+import android.app.Dialog
 import android.content.Intent
+import android.graphics.drawable.InsetDrawable
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.util.Log
+import android.view.Gravity
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
@@ -24,6 +29,7 @@ import com.app.barsys.database.IceModel
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.databinding.ErrordialogLayoutBinding
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
@@ -50,6 +56,7 @@ import com.app.barsys.utils.Constants.iceVersion
 import com.app.barsys.utils.Constants.ingredientBaseVersion
 import com.app.barsys.utils.Constants.ingredientBrandVersion
 import com.app.barsys.utils.Constants.ingredientMixerVersion
+import com.app.barsys.utils.Constants.isInternetAvailable
 import com.app.barsys.utils.Constants.mixlistVersion
 import com.app.barsys.utils.Constants.mixologistVersion
 import com.app.barsys.utils.Constants.openUrlInBrowser
@@ -236,12 +243,13 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
                 handler.removeCallbacks(this)
 
                 // showUserMigrationOption()
-
+                if (isInternetAvailable(this@WelcomeActivity)) {
                 val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
                 intent.putExtra("contentType", contentType)
                 intent.putExtra("contentId", contentId)
                 startActivity(intent)
                 finish()
+            }
             }
         }
     }
@@ -752,4 +760,89 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
             else -> "Just a few more drops…"
         }
     }
+
+    override fun error(jsonError: String?, tag: String?) {
+        super.error(jsonError, tag)
+        println("WelcomeScreen Error ==> $tag ==> $jsonError")
+        if (jsonError != null) {
+            showErrorCustomDialog()
+        }
+    }
+
+    override fun showNetworkRestored()  {
+           val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
+           Log.e("deviceToken", "onCreate: " + getPrefString(authToken))
+        progressBar.progress = 0
+        if (getPrefString(authToken) != "" && codeVerified) {
+               if (checkAllDataUpdated()) {
+                   downloadingTv.text = "Gathering cocktail information… Please wait"
+                   infoLayout.visibility = View.VISIBLE
+                   startTimer()
+                   getVersion(this, Constants.GetVersion)
+               } else {
+                   handler.postDelayed(runnable, delayMillis)
+               }
+           } else {
+               handler.postDelayed(runnable, delayMillis)
+           }
+
+       }
+
+       override fun showNetworkLost() {
+           showNetworkCustomDialog(getString(R.string.no_internet_offline_message))
+       }
+    private fun showNetworkCustomDialog(
+        message: String) {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        val inset = InsetDrawable(ResourcesCompat.getDrawable(resources, R.drawable.dialogbg, null), 60)
+        dialog.window!!.setBackgroundDrawable(inset)
+        dialog.window?.setGravity(Gravity.CENTER)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.setCancelable(true)
+
+        // Inflate using ViewBinding
+        val binding = ErrordialogLayoutBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
+
+        // Set data and listeners
+        binding.message.text = message
+        binding.okaybtn.text = "Retry"
+        binding.okaybtn.setOnClickListener {
+            if (isInternetAvailable(this)) {
+                dialog.dismiss()
+            } else {
+                val intent = Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY)
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                startActivity(intent)
+                dialog.dismiss()
+            }
+        }
+
+        dialog.show()
+    }
+    private fun showErrorCustomDialog() {
+        val dialog = Dialog(this)
+        dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        val inset = InsetDrawable(ResourcesCompat.getDrawable(resources, R.drawable.dialogbg, null), 60)
+        dialog.window!!.setBackgroundDrawable(inset)
+        dialog.window?.setGravity(Gravity.CENTER)
+        dialog.setCanceledOnTouchOutside(false)
+        dialog.setCancelable(true)
+
+        // Inflate using ViewBinding
+        val binding = ErrordialogLayoutBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
+
+        // Set data and listeners
+        binding.message.text = "An unexpected error occurred!"
+        binding.okaybtn.text = "Restart"
+        binding.okaybtn.setOnClickListener {
+            dialog.dismiss()
+        }
+        dialog.show()
+    }
+
 }
