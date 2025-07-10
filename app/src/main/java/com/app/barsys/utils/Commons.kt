@@ -1,19 +1,14 @@
 package com.app.barsys.utils
 
-import android.app.Activity
 import android.app.Dialog
 import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.DisplayMetrics
-import android.view.ViewGroup
-import android.view.ViewOutlineProvider
 import android.view.Window
 import android.widget.TextView
 import android.widget.Toast
 import com.app.barsys.R
-import eightbitlab.com.blurview.BlurView
-import eightbitlab.com.blurview.RenderScriptBlur
 import java.util.regex.Pattern
 
 class Commons {

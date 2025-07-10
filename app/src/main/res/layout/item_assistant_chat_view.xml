@@ -4,22 +4,23 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:orientation="vertical">
+
     <TextView
         android:id="@+id/tvAssistantMessage"
-        android:visibility="gone"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="start"
         android:layout_alignParentStart="true"
-        android:maxWidth="@dimen/_220sdp"
+        android:layout_gravity="start"
+        android:layout_marginTop="@dimen/_10sdp"
         android:background="@drawable/bubble_user"
         android:backgroundTint="@color/text_color_dark_grey2"
-        android:padding="@dimen/_8sdp"
-        android:layout_marginTop="@dimen/_10sdp"
-        android:textColor="@color/white"
-        tools:text="Hey, Barsys"
-        android:includeFontPadding="false"
         android:fontFamily="@font/sf_pro_display_regular"
-        android:textSize="@dimen/_14ssp" />
+        android:includeFontPadding="false"
+        android:maxWidth="@dimen/_220sdp"
+        android:padding="@dimen/_8sdp"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_14ssp"
+        android:visibility="gone"
+        tools:text="Hey, Barsys" />
 
 </RelativeLayout>

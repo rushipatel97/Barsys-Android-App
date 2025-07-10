@@ -11,12 +11,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.adapter.CocktailMixologistAdapter
-import com.app.barsys.adapter.MixologistAdapter
 import com.app.barsys.models.MixologistModel
-import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.AnalyticsEvent
-import com.app.barsys.utils.Config
 
 class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fragment() {
     private lateinit var cocktailMixologistRv: RecyclerView
@@ -44,7 +41,11 @@ class CocktailsMixoLogistFragment(private var mixologist: MixologistModel?) : Fr
             noDataFoundTv.visibility = View.GONE
         }
 
-        val readyAdapter = CocktailMixologistAdapter(recipeModels, requireContext(), activity as MixologistActivity)
+        val readyAdapter = CocktailMixologistAdapter(
+            recipeModels,
+            requireContext(),
+            activity as MixologistActivity
+        )
         val layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailMixologistRv.layoutManager = layoutManager

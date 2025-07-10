@@ -10,16 +10,16 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.CuratedIngredientsBaseModel
-import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
-import java.util.Locale
 
-class PartyModeIngredientsAdapter(private val context: Context,
-                                   private val recipeList: ArrayList<CuratedIngredientsBaseModel>,
-                                   private val qtyMeasurementText: String):
+class PartyModeIngredientsAdapter(
+    private val context: Context,
+    private val recipeList: ArrayList<CuratedIngredientsBaseModel>,
+    private val qtyMeasurementText: String
+) :
     RecyclerView.Adapter<PartyModeIngredientsAdapter.IngredientHolder>() {
 
-    inner class IngredientHolder(holder: View):RecyclerView.ViewHolder(holder) {
+    inner class IngredientHolder(holder: View) : RecyclerView.ViewHolder(holder) {
         val ingredientItemTv: TextView = itemView.findViewById(R.id.ingredientItemTv)
         val ingredientValueTv: TextView = itemView.findViewById(R.id.ingredientValueTv)
         val llBrandIngredient: LinearLayout = itemView.findViewById(R.id.llBrandIngredient)
@@ -27,9 +27,13 @@ class PartyModeIngredientsAdapter(private val context: Context,
         val tvBrandName: TextView = itemView.findViewById(R.id.tvIngredientBrandName)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PartyModeIngredientsAdapter.IngredientHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): PartyModeIngredientsAdapter.IngredientHolder {
         return IngredientHolder(
-            LayoutInflater.from(context).inflate(R.layout.adapter_recipe_mix_ingredient, parent, false)
+            LayoutInflater.from(context)
+                .inflate(R.layout.adapter_recipe_mix_ingredient, parent, false)
         )
     }
 
@@ -37,7 +41,10 @@ class PartyModeIngredientsAdapter(private val context: Context,
         return recipeList.size
     }
 
-    override fun onBindViewHolder(holder: PartyModeIngredientsAdapter.IngredientHolder, position: Int) {
+    override fun onBindViewHolder(
+        holder: PartyModeIngredientsAdapter.IngredientHolder,
+        position: Int
+    ) {
         val ingredient = recipeList[position]
         holder.ingredientItemTv.text = ingredient.name
         if (ingredient.brand.isNullOrEmpty()) {

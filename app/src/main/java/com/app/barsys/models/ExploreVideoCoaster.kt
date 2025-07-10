@@ -8,31 +8,31 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 
 class ExploreVideoCoaster {
-        @PrimaryKey(autoGenerate = true)
-        var id = 0
+    @PrimaryKey(autoGenerate = true)
+    var id = 0
 
-        @ColumnInfo(name = "title")
-        var title: String? = null
+    @ColumnInfo(name = "title")
+    var title: String? = null
 
-        @ColumnInfo(name = "link")
-        var link: String? = null
+    @ColumnInfo(name = "link")
+    var link: String? = null
 
-        private fun decodeJson(jsonObject: JsonObject) {
-            title = Config.getJsonString(jsonObject, "title")
-            link = Config.getJsonString(jsonObject, "link")
-        }
+    private fun decodeJson(jsonObject: JsonObject) {
+        title = Config.getJsonString(jsonObject, "title")
+        link = Config.getJsonString(jsonObject, "link")
+    }
 
-        companion object {
-            fun getAllExploreVideos(jsonElement: JsonElement): ArrayList<ExploreVideoCoaster> {
-                val videos = ArrayList<ExploreVideoCoaster>()
-                if (jsonElement is JsonArray) {
-                    for (jsonItem in jsonElement) {
-                        val video = ExploreVideoCoaster()
-                        video.decodeJson(jsonItem.asJsonObject)
-                        videos.add(video)
-                    }
+    companion object {
+        fun getAllExploreVideos(jsonElement: JsonElement): ArrayList<ExploreVideoCoaster> {
+            val videos = ArrayList<ExploreVideoCoaster>()
+            if (jsonElement is JsonArray) {
+                for (jsonItem in jsonElement) {
+                    val video = ExploreVideoCoaster()
+                    video.decodeJson(jsonItem.asJsonObject)
+                    videos.add(video)
                 }
-                return videos
             }
+            return videos
         }
     }
+}

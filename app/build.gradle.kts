@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.app.barsys"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 35
         versionCode = 21
         versionName = "2.1.2"
@@ -138,7 +138,7 @@ dependencies {
     implementation("com.urbanairship.android:urbanairship-message-center:$airshipVersion")
 
     //BlurView
-    implementation ("com.github.Dimezis:BlurView:version-2.0.5")
+    implementation("com.github.Dimezis:BlurView:version-2.0.5")
 
     // Flutter Module
     /*debugImplementation("com.barsys.flutter_module:flutter_debug:1.0")
@@ -147,10 +147,10 @@ dependencies {
     // Kochava
     implementation("com.kochava.tracker:tracker:5.6.0")
     //sdp, ssp
-    implementation ("com.intuit.sdp:sdp-android:1.1.1")
-    implementation ("com.intuit.ssp:ssp-android:1.1.1")
+    implementation("com.intuit.sdp:sdp-android:1.1.1")
+    implementation("com.intuit.ssp:ssp-android:1.1.1")
     //appflyer
-    implementation ("com.appsflyer:af-android-sdk:6.12.3")
+    implementation("com.appsflyer:af-android-sdk:6.12.3")
     //flex-box layout
     implementation("com.google.android.flexbox:flexbox:3.0.0")
 }

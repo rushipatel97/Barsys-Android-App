@@ -19,7 +19,8 @@ class PreferenceQuestionsModel : Parcelable {
         title = parcel.readString()
         descriptions = parcel.readString()
         answer_type = parcel.readString()
-        optionAnswerModelList = parcel.createTypedArrayList<OptionAnswerModel>(OptionAnswerModel.CREATOR)!!
+        optionAnswerModelList =
+            parcel.createTypedArrayList<OptionAnswerModel>(OptionAnswerModel.CREATOR)!!
     }
 
     override fun writeToParcel(parcel: Parcel, flags: Int) {

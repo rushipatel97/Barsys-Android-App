@@ -10,7 +10,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
 import com.app.barsys.R
 import com.app.barsys.activities.StationSelectionActivity
 import com.app.barsys.activities.StationSummaryActivity

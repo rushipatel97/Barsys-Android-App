@@ -5,44 +5,46 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="@drawable/recipe_main_bg"
+    android:orientation="vertical"
     tools:context=".activities.ShowMixlistActivity">
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
         android:background="@drawable/header_opaque_mash">
 
-    <ImageView
-        android:id="@+id/backImg"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_centerVertical="true"
-        android:layout_marginStart="10dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/left_arrow" />
+        <ImageView
+            android:id="@+id/backImg"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="10dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/left_arrow" />
+
         <TextView
             android:id="@+id/titleTv"
-            android:layout_toEndOf="@+id/backImg"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:fontFamily="@font/sf_pro_display_semibold"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
-            tools:text="@string/palomaSeries"
+            android:layout_toEndOf="@+id/backImg"
+            android:fontFamily="@font/sf_pro_display_semibold"
             android:textColor="@color/white"
-            android:textSize="@dimen/_20ssp" />
+            android:textSize="@dimen/_20ssp"
+            tools:text="@string/palomaSeries" />
     </RelativeLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/mixListRv"
-        android:layout_marginTop="@dimen/_12sdp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:overScrollMode="never"
+        android:layout_marginTop="@dimen/_12sdp"
+        android:layout_marginBottom="15dp"
         android:nestedScrollingEnabled="true"
         android:orientation="vertical"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        android:layout_marginBottom="15dp"
-        />
+        android:overScrollMode="never"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 </LinearLayout>

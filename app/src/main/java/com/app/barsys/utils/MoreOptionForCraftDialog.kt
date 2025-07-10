@@ -1,9 +1,7 @@
 package com.app.barsys.utils
 
 import android.app.Activity
-import android.app.Activity.RESULT_OK
 import android.app.Dialog
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Gravity
@@ -11,9 +9,7 @@ import android.view.Window
 import android.view.WindowManager
 import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.TextView
 import com.app.barsys.R
-import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyDrinksActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.PreferenceActivity

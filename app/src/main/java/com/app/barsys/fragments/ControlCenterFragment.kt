@@ -23,7 +23,6 @@ import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.activities.StationSelectionActivity
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config

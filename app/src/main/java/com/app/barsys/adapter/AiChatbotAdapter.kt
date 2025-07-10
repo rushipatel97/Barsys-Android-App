@@ -26,10 +26,15 @@ class AiChatbotAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         return if (viewType == VIEW_TYPE_USER) {
-            val binding = ItemUserChatViewBinding.inflate(LayoutInflater.from(context), parent, false)
+            val binding =
+                ItemUserChatViewBinding.inflate(LayoutInflater.from(context), parent, false)
             UserMessageViewHolder(binding)
         } else {
-            val binding = ItemAssistantChatMultiviewBinding.inflate(LayoutInflater.from(context), parent, false)
+            val binding = ItemAssistantChatMultiviewBinding.inflate(
+                LayoutInflater.from(context),
+                parent,
+                false
+            )
             BotMessageViewHolder(binding)
         }
     }
@@ -49,8 +54,8 @@ class AiChatbotAdapter(
         RecyclerView.ViewHolder(binding.root) {
         fun bind(message: AIChatBotResponse) {
             println("Cocktail==> ${message.userMessage}")
-            if (message.userMessage.isNotEmpty()){
-                binding.tvUserMessage.visibility=View.VISIBLE
+            if (message.userMessage.isNotEmpty()) {
+                binding.tvUserMessage.visibility = View.VISIBLE
                 binding.tvUserMessage.text = message.userMessage
             }
             if (message.imageUrl.isNotEmpty()) {
@@ -69,9 +74,9 @@ class AiChatbotAdapter(
         @SuppressLint("SetTextI18n")
         fun bind(message: AIChatBotResponse) {
             binding.tvCocktailIdeasHdr.text = "Cocktail Ideas Based on Available Ingredients"
-          val cocktailAdapter = AIChatBotCocktailAdapter(message.actions){ cocktailName ->
-             println( "You selected: $cocktailName")
-          }
+            val cocktailAdapter = AIChatBotCocktailAdapter(message.actions) { cocktailName ->
+                println("You selected: $cocktailName")
+            }
             binding.rvCocktailList.adapter = cocktailAdapter
         }
     }

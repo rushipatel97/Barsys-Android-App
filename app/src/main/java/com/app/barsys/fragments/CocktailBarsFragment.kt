@@ -1,19 +1,16 @@
 package com.app.barsys.fragments
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
 import com.app.barsys.adapter.CocktailBarsAdapter
-import com.app.barsys.adapter.CocktailMixologistAdapter
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 
 class CocktailBarsFragment : Fragment() {
@@ -34,7 +31,8 @@ class CocktailBarsFragment : Fragment() {
 
     fun setAdapter(recipeModels: ArrayList<RecipeModel>) {
 
-        val readyAdapter = CocktailBarsAdapter(recipeModels, requireContext(), requireContext() as BarsActivity)
+        val readyAdapter =
+            CocktailBarsAdapter(recipeModels, requireContext(), requireContext() as BarsActivity)
         val layoutManager =
             LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL, false)
         cocktailBarsRv.layoutManager = layoutManager

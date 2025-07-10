@@ -34,7 +34,6 @@ import com.app.barsys.utils.Constants.getFinalLiquors
 import com.app.barsys.utils.Constants.getFinalMixers
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
-import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.urbanairship.analytics.CustomEvent
 import kotlin.concurrent.thread
@@ -393,7 +392,16 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                     val garnish = AppDatabase.getDatabase(context)?.garnishDao()?.all
                     for (lq in garnish!!) {
                         val finalItem =
-                            LiquorAndMixerItemModel(lq.name, "", false, "", 0.0, lq.id, 0, zeroProof = lq.zero_proof)
+                            LiquorAndMixerItemModel(
+                                lq.name,
+                                "",
+                                false,
+                                "",
+                                0.0,
+                                lq.id,
+                                0,
+                                zeroProof = lq.zero_proof
+                            )
                         if (!search.isEmpty()) {
                             if (lq.name.contains(search, true)) {
                                 if (isZeroProof == "1") {
@@ -641,15 +649,18 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
             }
         }
     }
-    private fun airshipMixListSearch(recipeName:String) {
+
+    private fun airshipMixListSearch(recipeName: String) {
         thread(start = true) {
             //custom event track
-            val builder = CustomEvent.newBuilder("searched_mixlist_by_user") //"device_connection_seen"
-            builder.addProperty("recipeName",recipeName)
+            val builder =
+                CustomEvent.newBuilder("searched_mixlist_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName", recipeName)
             val customEvent = builder.build()
             customEvent.track()
         }
     }
+
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
 
@@ -721,17 +732,6 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 /*

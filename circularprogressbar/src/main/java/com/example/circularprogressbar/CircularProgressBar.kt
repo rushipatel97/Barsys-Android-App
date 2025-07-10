@@ -3,14 +3,22 @@ package com.example.circularprogressbar
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.*
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.DashPathEffect
+import android.graphics.Paint
+import android.graphics.RectF
 import android.util.AttributeSet
 import android.view.View
 import android.view.animation.AccelerateInterpolator
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
-import com.example.circularprogressbar.CircularProgressOptions
-import kotlin.math.*
+import kotlin.math.abs
+import kotlin.math.cos
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sin
 
 /**
  * Circular Progress Bar with cool dash effect in
@@ -371,7 +379,8 @@ class CircularProgressBar : View {
         canvas.drawCircle(mSize / 2.0f, mSize / 2.0f, mRadius, mBackgroundStrokePaint)
         val pad = mSize / 2 - mRadius
         val outerOval = RectF(pad, pad, mSize.toFloat() - pad, mSize.toFloat() - pad)
-        mForegroundStrokePaint.strokeCap = if (progressCap == ROUND) Paint.Cap.ROUND else Paint.Cap.BUTT
+        mForegroundStrokePaint.strokeCap =
+            if (progressCap == ROUND) Paint.Cap.ROUND else Paint.Cap.BUTT
 
         val angle = (currentAnimatedProgress * 360) / maxProgress
         canvas.drawArc(outerOval, startAngle.toFloat() - 90, angle, false, mForegroundStrokePaint)
@@ -431,7 +440,8 @@ class CircularProgressBar : View {
             options.progressWidth = DEFAULT_PROGRESS_WIDTH * displayMetrics.density
 
             options.progressBackgroundColor = DEFAULT_PROGRESS_BACKGROUND_COLOR
-            options.progressBackgroundWidth = DEFAULT_PROGRESS_BACKGROUND_WIDTH * displayMetrics.density
+            options.progressBackgroundWidth =
+                DEFAULT_PROGRESS_BACKGROUND_WIDTH * displayMetrics.density
 
             options.textColor = DEFAULT_TEXT_COLOR
             options.textSize = DEFAULT_TEXT_SIZE
@@ -447,31 +457,66 @@ class CircularProgressBar : View {
             options.animationDuration = DEFAULT_ANIMATION_DURATION
             options.interpolator = DEFAULT_INTERPOLATOR
         } else {
-            val typedArray = context.theme.obtainStyledAttributes(attrs, R.styleable.CircularProgressBar, 0, 0)
+            val typedArray =
+                context.theme.obtainStyledAttributes(attrs, R.styleable.CircularProgressBar, 0, 0)
 
-            options.progress = typedArray.getInt(R.styleable.CircularProgressBar_progressValue, DEFAULT_PROGRESS)
-            options.maxProgress = typedArray.getInt(R.styleable.CircularProgressBar_maxProgress, DEFAULT_MAX_PROGRESS)
-            options.progressColor = typedArray.getColor(R.styleable.CircularProgressBar_progressColor, DEFAULT_PROGRESS_COLOR)
-            options.progressWidth = typedArray.getDimension(R.styleable.CircularProgressBar_progressWidth, DEFAULT_PROGRESS_WIDTH * displayMetrics.density)
+            options.progress =
+                typedArray.getInt(R.styleable.CircularProgressBar_progressValue, DEFAULT_PROGRESS)
+            options.maxProgress =
+                typedArray.getInt(R.styleable.CircularProgressBar_maxProgress, DEFAULT_MAX_PROGRESS)
+            options.progressColor = typedArray.getColor(
+                R.styleable.CircularProgressBar_progressColor,
+                DEFAULT_PROGRESS_COLOR
+            )
+            options.progressWidth = typedArray.getDimension(
+                R.styleable.CircularProgressBar_progressWidth,
+                DEFAULT_PROGRESS_WIDTH * displayMetrics.density
+            )
 
-            options.progressBackgroundWidth = typedArray.getDimension(R.styleable.CircularProgressBar_progressBackgroundWidth, DEFAULT_PROGRESS_BACKGROUND_WIDTH * displayMetrics.density)
-            options.progressBackgroundColor = typedArray.getInt(R.styleable.CircularProgressBar_progressBackgroundColor, DEFAULT_PROGRESS_BACKGROUND_COLOR)
+            options.progressBackgroundWidth = typedArray.getDimension(
+                R.styleable.CircularProgressBar_progressBackgroundWidth,
+                DEFAULT_PROGRESS_BACKGROUND_WIDTH * displayMetrics.density
+            )
+            options.progressBackgroundColor = typedArray.getInt(
+                R.styleable.CircularProgressBar_progressBackgroundColor,
+                DEFAULT_PROGRESS_BACKGROUND_COLOR
+            )
 
             //textColor = typedArray.getColor(R.styleable.CircularProgressBar_textColor, DEFAULT_TEXT_COLOR)
             //Todo - convert it to sp
             //textSize = typedArray.getDimension(R.styleable.CircularProgressBar_textSize, DEFAULT_TEXT_SIZE)
-            options.startAngle = typedArray.getInteger(R.styleable.CircularProgressBar_startAngle, DEFAULT_START_ANGLE)
+            options.startAngle = typedArray.getInteger(
+                R.styleable.CircularProgressBar_startAngle,
+                DEFAULT_START_ANGLE
+            )
 
-            options.enableBackgroundDashEffect = typedArray.getBoolean(R.styleable.CircularProgressBar_enableBackgroundDashEffect, DEFAULT_ENABLE_BACKGROUND_DASH_EFFECT)
-            options.showDot = typedArray.getBoolean(R.styleable.CircularProgressBar_showDot, DEFAULT_SHOW_DOT)
+            options.enableBackgroundDashEffect = typedArray.getBoolean(
+                R.styleable.CircularProgressBar_enableBackgroundDashEffect,
+                DEFAULT_ENABLE_BACKGROUND_DASH_EFFECT
+            )
+            options.showDot =
+                typedArray.getBoolean(R.styleable.CircularProgressBar_showDot, DEFAULT_SHOW_DOT)
 
-            options.dotWidth = typedArray.getDimension(R.styleable.CircularProgressBar_dotWidth, DEFAULT_DOT_WIDTH * displayMetrics.density)
-            options.dotColor = typedArray.getColor(R.styleable.CircularProgressBar_progressColor, DEFAULT_PROGRESS_COLOR)
+            options.dotWidth = typedArray.getDimension(
+                R.styleable.CircularProgressBar_dotWidth,
+                DEFAULT_DOT_WIDTH * displayMetrics.density
+            )
+            options.dotColor = typedArray.getColor(
+                R.styleable.CircularProgressBar_progressColor,
+                DEFAULT_PROGRESS_COLOR
+            )
 
-            options.animationDuration = typedArray.getInteger(R.styleable.CircularProgressBar_animationDuration, DEFAULT_ANIMATION_DURATION)
+            options.animationDuration = typedArray.getInteger(
+                R.styleable.CircularProgressBar_animationDuration,
+                DEFAULT_ANIMATION_DURATION
+            )
 
-            options.progressCap = typedArray.getInt(R.styleable.CircularProgressBar_progressCap, DEFAULT_PROGRESS_CAP)
-            options.interpolator = typedArray.getInt(R.styleable.CircularProgressBar_interpolator, DEFAULT_INTERPOLATOR)
+            options.progressCap =
+                typedArray.getInt(R.styleable.CircularProgressBar_progressCap, DEFAULT_PROGRESS_CAP)
+            options.interpolator = typedArray.getInt(
+                R.styleable.CircularProgressBar_interpolator,
+                DEFAULT_INTERPOLATOR
+            )
             typedArray.recycle()
         }
 
@@ -481,7 +526,12 @@ class CircularProgressBar : View {
         options.dashLineOffset = DEFAULT_DASH_LINE_OFFSET * displayMetrics.density
 
         if (enableBackgroundDashEffect)
-            mBackgroundStrokePaint.pathEffect = DashPathEffect(arrayOf(dashLineLength * displayMetrics.density, dashLineOffset * displayMetrics.density).toFloatArray(), 1f)
+            mBackgroundStrokePaint.pathEffect = DashPathEffect(
+                arrayOf(
+                    dashLineLength * displayMetrics.density,
+                    dashLineOffset * displayMetrics.density
+                ).toFloatArray(), 1f
+            )
         else mBackgroundStrokePaint.pathEffect = null
 
         options.fadeRepeatCount = DEFAULT_FADE_REPEAT_COUNT
@@ -502,7 +552,9 @@ class CircularProgressBar : View {
         }
 
         mAlphaAnimator.addUpdateListener { animation ->
-            circularProgressBarAlpha = (abs(animation.animatedValue.toString().toFloat() * 2 / animationDuration - 1) * (255 - minFadeAlpha) + minFadeAlpha).toInt()
+            circularProgressBarAlpha = (abs(
+                animation.animatedValue.toString().toFloat() * 2 / animationDuration - 1
+            ) * (255 - minFadeAlpha) + minFadeAlpha).toInt()
             invalidate()
         }
     }
@@ -525,7 +577,12 @@ class CircularProgressBar : View {
 
         val displayMetrics = context.resources.displayMetrics
         if (enableBackgroundDashEffect)
-            this.mBackgroundStrokePaint.pathEffect = DashPathEffect(arrayOf(dashLineLength * displayMetrics.density, dashLineOffset * displayMetrics.density).toFloatArray(), 1f)
+            this.mBackgroundStrokePaint.pathEffect = DashPathEffect(
+                arrayOf(
+                    dashLineLength * displayMetrics.density,
+                    dashLineOffset * displayMetrics.density
+                ).toFloatArray(), 1f
+            )
         else this.mBackgroundStrokePaint.pathEffect = null
         if (progress != currentAnimatedProgress.toInt() && !disableDefaultSweep)
             sweep()

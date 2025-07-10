@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:orientation="vertical"
-    android:gravity="end">
+    android:gravity="end"
+    android:orientation="vertical">
 
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/imgUserUpload"
         android:layout_width="@dimen/_135sdp"
         android:layout_height="wrap_content"
-        android:maxHeight="@dimen/_135sdp"
-        android:adjustViewBounds="true"
         android:layout_alignParentEnd="true"
+        android:adjustViewBounds="true"
         android:contentDescription="@string/app_name"
+        android:maxHeight="@dimen/_135sdp"
         app:shapeAppearanceOverlay="@style/RoundedImage"
         tools:src="@drawable/logo_app" />
 
     <TextView
         android:id="@+id/tvUserMessage"
-        android:visibility="gone"
-        android:layout_below="@+id/imgUserUpload"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="end"
+        android:layout_below="@+id/imgUserUpload"
         android:layout_alignParentEnd="true"
-        android:gravity="end"
-        android:maxWidth="@dimen/_220sdp"
+        android:layout_gravity="end"
         android:layout_marginTop="@dimen/_6sdp"
         android:background="@drawable/bubble_user"
+        android:fontFamily="@font/sf_pro_display_regular"
+        android:gravity="end"
+        android:includeFontPadding="false"
+        android:maxWidth="@dimen/_220sdp"
         android:padding="@dimen/_8sdp"
         android:textColor="@color/white"
-        tools:text="Hey, Barsys"
-        android:includeFontPadding="false"
-        android:fontFamily="@font/sf_pro_display_regular"
-        android:textSize="@dimen/_14ssp" />
+        android:textSize="@dimen/_14ssp"
+        android:visibility="gone"
+        tools:text="Hey, Barsys" />
 
 </RelativeLayout>

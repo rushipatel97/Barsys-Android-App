@@ -49,7 +49,8 @@ class CraftParentCoasterFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         init()
-      }
+    }
+
     private fun init() {
         UAirship.shared().analytics.trackScreen(this.javaClass.simpleName)
 
@@ -266,7 +267,7 @@ class CraftParentCoasterFragment : Fragment() {
                 if (totalMixlistCount == 0) {
                     if (binding.readyToPourTv.text == "Ready to Pour") {
                         updateTabNames("My Bar", "Explore")
-                    }else{
+                    } else {
                         updateTabNames("Ready to Pour", "Explore")
                     }
                 }

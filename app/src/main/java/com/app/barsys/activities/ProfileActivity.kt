@@ -1,10 +1,10 @@
 package com.app.barsys.activities
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.widget.ImageView
 import android.widget.RelativeLayout
+import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 
 class ProfileActivity : AppCompatActivity() {

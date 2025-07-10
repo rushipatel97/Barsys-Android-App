@@ -123,6 +123,7 @@ class CuratedIngredientsBaseModel : Parcelable {
         override fun newArray(size: Int): Array<CuratedIngredientsBaseModel?> {
             return arrayOfNulls(size)
         }
+
         fun getAllIngredientsBase(jsonElement: JsonElement): ArrayList<CuratedIngredientsBaseModel> {
             val curatedIngredientsBaseModels = ArrayList<CuratedIngredientsBaseModel>()
             if (jsonElement is JsonArray) {

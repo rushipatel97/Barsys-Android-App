@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import com.app.barsys.R
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -14,8 +13,6 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StatEventIngredients
 import com.app.barsys.utils.Constants
-import com.google.common.reflect.TypeToken
-import com.google.gson.Gson
 
 class PouringCompleteActivity : BaseActivity() {
 

@@ -199,7 +199,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     ProgressListener, ConnectionListener, CrowdFavoriteAdapter.CraftCallBack,
     RecipeAdapter.CraftCallBack, ReadyToPourAdapter.CraftCallBack,
     PartyModeDialog.OpenPartyModeCleanDialog, BaseActivity.InternetDisconnected {
-    private var deviceConnected: String= ""
+    private var deviceConnected: String = ""
     lateinit var viewPager: NonSwipeableViewPager
     private lateinit var imageView1: ImageView
     private lateinit var imageView2: ImageView
@@ -2514,7 +2514,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             oldCount = (apiCount.toDouble() / versionCount.toDouble() * 100).toInt()
         }
         println("Barsys::::::: checking api failed::::: $isApiFailed, $apiCount, ${progressBar.progress}")
-        val progress = if (!isApiFailed) (apiCount.toDouble() / versionCount.toDouble() * 100).toInt() else oldCount
+        val progress =
+            if (!isApiFailed) (apiCount.toDouble() / versionCount.toDouble() * 100).toInt() else oldCount
         Handler(Looper.getMainLooper()).post {
             progressBar.progress = progress
         }
@@ -3959,18 +3960,22 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val customEvent = builder.build()
         customEvent.track()
     }
-    private fun appsFlyer(){
-        if (Config.getPrefInt(Constants.userId).toString()== "0"){
+
+    private fun appsFlyer() {
+        if (Config.getPrefInt(Constants.userId).toString() == "0") {
             val androidId = getDeviceUuid(this)  // Set custom user ID
             AppsFlyerLib.getInstance().setCustomerUserId(androidId.toString())
             AppsFlyerLib.getInstance().setCustomerIdAndLogSession(androidId.toString(), this)
-        }else{
+        } else {
             // Set custom user ID
-            AppsFlyerLib.getInstance().setCustomerUserId(Config.getPrefInt(Constants.userId).toString())
-            AppsFlyerLib.getInstance().setCustomerIdAndLogSession(Config.getPrefInt(Constants.userId).toString(), this)
+            AppsFlyerLib.getInstance()
+                .setCustomerUserId(Config.getPrefInt(Constants.userId).toString())
+            AppsFlyerLib.getInstance()
+                .setCustomerIdAndLogSession(Config.getPrefInt(Constants.userId).toString(), this)
         }
 
     }
+
     fun getDeviceUuid(context: Context): String =
         Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
 
@@ -3996,6 +4001,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             ColorStateList.valueOf(resources.getColor(R.color.white))
         tabTextView3.setTextColor(resources.getColor(R.color.white))
     }
+
     fun navigateToExplore() {
         setTab(3)
     }
@@ -4093,8 +4099,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         }, 10)
     }
-    fun refreshCraft(){
-      craftParentFragment.onResume()
+
+    fun refreshCraft() {
+        craftParentFragment.onResume()
     }
 
     /*fun appsFlyerEventTriggered(

@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.Window
 import android.view.WindowManager
-import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.cardview.widget.CardView
 import com.app.barsys.R
@@ -51,8 +50,8 @@ class ImagePickerCustomDialog(
         val windowParams = window?.attributes
         windowParams?.width = WindowManager.LayoutParams.WRAP_CONTENT
         windowParams?.gravity = Gravity.CENTER
-      /*  windowParams?.y =
-            anchorY + anchorView.height*/ // Adjust vertical position to below the anchorView
+        /*  windowParams?.y =
+              anchorY + anchorView.height*/ // Adjust vertical position to below the anchorView
         window?.attributes = windowParams
     }
 

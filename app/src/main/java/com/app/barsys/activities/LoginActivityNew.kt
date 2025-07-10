@@ -13,7 +13,6 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config.Companion.hideKeyboard
-import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.GoogleApiCall
 import com.app.barsys.utils.Constants.LoginApiCall
 import com.app.barsys.utils.Constants.clientId
@@ -25,14 +24,6 @@ import com.google.android.gms.auth.api.signin.GoogleSignInOptions
 import com.google.android.gms.common.api.ApiException
 import com.google.android.gms.tasks.Task
 import com.google.gson.JsonElement
-import okhttp3.Call
-import okhttp3.Callback
-import okhttp3.FormBody
-import okhttp3.OkHttpClient
-import okhttp3.Request
-import okhttp3.Response
-import org.json.JSONObject
-import java.io.IOException
 
 class LoginActivityNew : BaseActivity(), ResponseInterface {
 
@@ -73,12 +64,18 @@ class LoginActivityNew : BaseActivity(), ResponseInterface {
             val passwordEditTextStr = passwordEditText.text.toString()
 
             if (phoneString.isEmpty()) {
-                Commons.showMessage(this, resources.getString(R.string.str_please_enter_email_address))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_enter_email_address)
+                )
                 return@setOnClickListener
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(phoneString).matches()) {
-                Commons.showMessage(this, resources.getString(R.string.str_please_enter_valid_email_address))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_enter_valid_email_address)
+                )
                 return@setOnClickListener
             }
 

@@ -54,7 +54,6 @@
                         android:textSize="16sp" />
 
                     <TextView
-                        android:visibility="gone"
                         android:id="@+id/mixListSubTitleTv"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -68,7 +67,8 @@
                         android:maxLines="2"
                         android:text="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod"
                         android:textColor="@color/box_text_color"
-                        android:textSize="10sp" />
+                        android:textSize="10sp"
+                        android:visibility="gone" />
                 </LinearLayout>
 
                 <ImageView

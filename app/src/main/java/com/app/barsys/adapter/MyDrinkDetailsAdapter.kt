@@ -17,7 +17,6 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -79,7 +78,7 @@ class MyDrinkDetailsAdapter(
             }
 
             returnIntent.putExtra("id", allMixList.id)
-            (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK,returnIntent)
+            (mContext as BaseActivity).setResult(AppCompatActivity.RESULT_OK, returnIntent)
 
             mContext.likeUnlike(
                 mContext,
@@ -139,7 +138,7 @@ class MyDrinkDetailsAdapter(
                         val returnIntent = Intent()
                         returnIntent.putExtra("id", -1)
 
-                        mContext.setResult(AppCompatActivity.RESULT_OK,returnIntent)
+                        mContext.setResult(AppCompatActivity.RESULT_OK, returnIntent)
                         notifyDataSetChanged()
                     }
                     .setNegativeButton("Cancel") { dialog, id -> dialog.cancel() }

@@ -12,19 +12,19 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.app.barsys.bluetooth.BLEdevice
-import com.app.barsys.utils.AppPreferences
-import com.bumptech.glide.Glide
 import com.app.barsys.otamodule.ble.LeManagerCallbacks
+import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.NotificationAutopilot
 import com.appsflyer.AppsFlyerLib
+import com.bumptech.glide.Glide
 import com.google.firebase.FirebaseApp
 import com.kochava.tracker.Tracker
 import com.urbanairship.UAirship
 import no.nordicsemi.android.ble.BleManager
 
-class BarsysApplication : Application(), Application.ActivityLifecycleCallbacks{
+class BarsysApplication : Application(), Application.ActivityLifecycleCallbacks {
     companion object {
         @JvmField
         var isSendMessage: Boolean = false
@@ -122,10 +122,11 @@ class BarsysApplication : Application(), Application.ActivityLifecycleCallbacks{
             // App fully went to background
             val sessionEnd = System.currentTimeMillis()
             val sessionDuration = sessionEnd - sessionStart
-            setTimeSpentEvent(sessionStart,sessionEnd)
+            setTimeSpentEvent(sessionStart, sessionEnd)
             logSession(sessionDuration)
         }
     }
+
     private fun logSession(durationMs: Long) {
         println("Session duration: ${durationMs}ms")
     }
@@ -134,6 +135,7 @@ class BarsysApplication : Application(), Application.ActivityLifecycleCallbacks{
     override fun onActivityCreated(activity: Activity, bundle: Bundle?) {
         setupEdgeToEdge(activity)
     }
+
     override fun onActivityResumed(activity: Activity) = Unit
     override fun onActivityPaused(activity: Activity) = Unit
     override fun onActivityDestroyed(activity: Activity) = Unit
@@ -141,7 +143,7 @@ class BarsysApplication : Application(), Application.ActivityLifecycleCallbacks{
 
     @SuppressLint("HardwareIds")
     private fun setTimeSpentEvent(sessionStart: Long, sessionEnd: Long) {
-        if (Config.getPrefInt(Constants.userId).toString()== "0"){
+        if (Config.getPrefInt(Constants.userId).toString() == "0") {
             val androidId = Settings.Secure.getString(
                 appContext!!.contentResolver,
                 Settings.Secure.ANDROID_ID
@@ -153,7 +155,7 @@ class BarsysApplication : Application(), Application.ActivityLifecycleCallbacks{
             )
 
             AppsFlyerLib.getInstance().logEvent(appContext, "time_spent_on_app", eventValues)
-        }else{
+        } else {
             val eventValues = mapOf(
                 "user_id" to Config.getPrefInt(Constants.userId).toString(),
                 "session_start_time" to sessionStart,

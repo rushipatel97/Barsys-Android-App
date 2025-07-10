@@ -114,15 +114,18 @@ class FavoritesAdapter(
 
         holder.tryNowTv.setOnClickListener {
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService?.btConnect!! &&
-                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 var isLiqueurQuantityLow = false
                 var isMixerQuantityLow = false
                 val stationList = AppDatabase.getDatabase(mContext)?.stationDao()?.all
                 if (!stationList.isNullOrEmpty() && (crowdFavorite.curatedIngredientsBaseModels.isNotEmpty() || crowdFavorite.curatedMixersBaseModels.isNotEmpty())) {
                     for (item in stationList) {
                         for (lq in crowdFavorite.curatedIngredientsBaseModels) {
-                            val parentIngredientId = AppDatabase.getDatabase(mContext)?.ingredientsDao()?.getParentIngredientId(lq.fkIngredientBase)
-                            if (item.quentity < lq.baseQuantValue  && item.ingredient == parentIngredientId) {
+                            val parentIngredientId =
+                                AppDatabase.getDatabase(mContext)?.ingredientsDao()
+                                    ?.getParentIngredientId(lq.fkIngredientBase)
+                            if (item.quentity < lq.baseQuantValue && item.ingredient == parentIngredientId) {
                                 isLiqueurQuantityLow = true
                                 break
                             }
@@ -130,8 +133,9 @@ class FavoritesAdapter(
                     }
                     for (item in stationList) {
                         for (lq in crowdFavorite.curatedMixersBaseModels) {
-                            val parentIngredientId = AppDatabase.getDatabase(mContext)?.mixersDao()?.getParentIngredientId(lq.fkIngredientMixer)
-                            if (item.quentity < lq.mixerQuantValue  && item.ingredient == parentIngredientId) {
+                            val parentIngredientId = AppDatabase.getDatabase(mContext)?.mixersDao()
+                                ?.getParentIngredientId(lq.fkIngredientMixer)
+                            if (item.quentity < lq.mixerQuantValue && item.ingredient == parentIngredientId) {
                                 isMixerQuantityLow = true
                                 break
                             }

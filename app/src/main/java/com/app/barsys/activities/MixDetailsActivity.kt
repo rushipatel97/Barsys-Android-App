@@ -55,9 +55,7 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
-import com.app.barsys.utils.Act
 import com.app.barsys.utils.CocktailsStarterKitCleanupDialog
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
@@ -161,7 +159,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         setViewPagerButtons()
         setData()
         if (mBindedService != null && mBindedService!!.btConnect) {
-            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 btnSetupmyBar.visibility = View.VISIBLE
             }
         }
@@ -172,11 +170,14 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
             launcher.launch(intent)
         }
     }
-    private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-           finish()
+
+    private val launcher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                finish()
+            }
         }
-    }
+
     private fun getIntentInfo() {
         playListId = intent.getIntExtra("playListId", 0)
         println("playListId $playListId")
@@ -1670,7 +1671,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
     override fun onConnectionChanged(state: Boolean) {
         Log.d("TAG", "onConnectionChanged: $state")
         if (mBindedService != null && mBindedService!!.btConnect) {
-            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 btnSetupmyBar.visibility = View.VISIBLE
             }
         }
@@ -1683,17 +1684,17 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
         if (recipeModels.isNotEmpty()) {
             // Process each recipe and assign necessary data
             recipeModels.filter { it.isCustom == 0 }.forEach { item ->
-                    val recipeTempModel = Config.getRecipe(this, item)
-                    item.apply {
-                        curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
-                        curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
-                        curatedIngredientsGarnishModels =
-                            AppDatabase.getDatabase(this@MixDetailsActivity)
-                                ?.curatedIngredientsGarnishDao()
-                                ?.getAllGarnish(id) as? ArrayList<CuratedIngredientsGarnishModel>
-                                ?: arrayListOf()
-                    }
+                val recipeTempModel = Config.getRecipe(this, item)
+                item.apply {
+                    curatedMixersBaseModels = recipeTempModel.curatedMixersBaseModels
+                    curatedIngredientsBaseModels = recipeTempModel.curatedIngredientsBaseModels
+                    curatedIngredientsGarnishModels =
+                        AppDatabase.getDatabase(this@MixDetailsActivity)
+                            ?.curatedIngredientsGarnishDao()
+                            ?.getAllGarnish(id) as? ArrayList<CuratedIngredientsGarnishModel>
+                            ?: arrayListOf()
                 }
+            }
 
             // Process the recipes to add the base models and ingredient names
             recipeModels.forEach { recipe ->

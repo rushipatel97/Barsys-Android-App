@@ -3,8 +3,8 @@
     android:height="135dp"
     android:viewportWidth="344"
     android:viewportHeight="135">
-  <path
-      android:pathData="M0,0h344v145h-344z"
-      android:fillColor="#000000"
-      android:fillAlpha="0.35"/>
+    <path
+        android:fillAlpha="0.35"
+        android:fillColor="#000000"
+        android:pathData="M0,0h344v145h-344z" />
 </vector>

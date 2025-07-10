@@ -1568,7 +1568,10 @@ class Config {
             return null
         }
 
-        fun get360FilteredMixlist(context: Context, mixlists: List<PlayListsTable>): List<PlayListsTable> {
+        fun get360FilteredMixlist(
+            context: Context,
+            mixlists: List<PlayListsTable>
+        ): List<PlayListsTable> {
             val recipeModels = ArrayList<RecipeModel>()
             val playlistWith6Ingredients = ArrayList<PlayListsTable>()
             for (item in mixlists) {
@@ -1635,7 +1638,7 @@ class Config {
         }
 
         fun flushActivity(context: Context, stationName: String) {
-            when (stationName){
+            when (stationName) {
                 "Station A" -> {
                     callAddActivity(
                         context,
@@ -1643,6 +1646,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station B" -> {
                     callAddActivity(
                         context,
@@ -1650,6 +1654,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station C" -> {
                     callAddActivity(
                         context,
@@ -1657,6 +1662,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station D" -> {
                     callAddActivity(
                         context,
@@ -1664,6 +1670,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station E" -> {
                     callAddActivity(
                         context,
@@ -1671,6 +1678,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station F" -> {
                     callAddActivity(
                         context,
@@ -1682,7 +1690,7 @@ class Config {
         }
 
         fun cleanActivity(context: Context, stationName: String) {
-            when (stationName){
+            when (stationName) {
                 "Station A" -> {
                     callAddActivity(
                         context,
@@ -1690,6 +1698,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station B" -> {
                     callAddActivity(
                         context,
@@ -1697,6 +1706,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station C" -> {
                     callAddActivity(
                         context,
@@ -1704,6 +1714,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station D" -> {
                     callAddActivity(
                         context,
@@ -1711,6 +1722,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station E" -> {
                     callAddActivity(
                         context,
@@ -1718,6 +1730,7 @@ class Config {
                         getPrefString(Constants.deviceName360)
                     )
                 }
+
                 "Station F" -> {
                     callAddActivity(
                         context,

@@ -46,7 +46,8 @@ class PaymentMethodActivity : AppCompatActivity() {
             )
         )
         val readyAdapter = PaymentMethodAdapter(paymentMethodList, this)
-        paymentMethodRv.layoutManager = LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
+        paymentMethodRv.layoutManager =
+            LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false)
         paymentMethodRv.adapter = readyAdapter
         paymentMethodRv.onFlingListener = null
     }

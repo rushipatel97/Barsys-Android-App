@@ -5,7 +5,6 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.utils.Config
@@ -41,7 +40,7 @@ class PreferenceActivity : BaseActivity() {
         backImg.setOnClickListener { finish() }
 
         mlTv.setOnClickListener {
-            if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)){
+            if (Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
                 return@setOnClickListener
             }
 
@@ -60,7 +59,7 @@ class PreferenceActivity : BaseActivity() {
         }
 
         ozTv.setOnClickListener {
-            if (!Config.getPrefBooleanDefTrue(Constants.isMlSelect)){
+            if (!Config.getPrefBooleanDefTrue(Constants.isMlSelect)) {
                 return@setOnClickListener
             }
 

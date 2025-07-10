@@ -1,110 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
-<merger version="3"><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res"/><source path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/rs/debug"/><source path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/resValues/debug"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res"><file path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res/values/attrs.xml" qualifiers=""><attr format="reference" name="numberPickerStyle"/><declare-styleable name="NumberPicker">
-        <attr format="dimension" name="np_width"/>
-        <attr format="dimension" name="np_height"/>
-        <attr format="boolean" name="np_accessibilityDescriptionEnabled"/>
-        <attr format="reference" name="np_divider"/>
-        <attr format="enum" name="np_dividerType">
-            <enum name="side_lines" value="0"/>
-            <enum name="underline" value="1"/>
-        </attr>
-        <attr format="color" name="np_dividerColor"/>
-        <attr format="dimension" name="np_dividerDistance"/>
-        <attr format="dimension" name="np_dividerLength"/>
-        <attr format="dimension" name="np_dividerThickness"/>
-        <attr format="boolean" name="np_fadingEdgeEnabled"/>
-        <attr format="float" name="np_fadingEdgeStrength"/>
-        <attr format="string" name="np_formatter"/>
-        <attr format="boolean" name="np_hideWheelUntilFocused"/>
-        <attr format="dimension" name="np_itemSpacing"/>
-        <attr format="float" name="np_lineSpacingMultiplier"/>
-        <attr format="integer" name="np_max"/>
-        <attr format="integer" name="np_maxFlingVelocityCoefficient"/>
-        <attr format="integer" name="np_min"/>
-        <attr format="enum" name="np_order">
-            <enum name="ascending" value="0"/>
-            <enum name="descending" value="1"/>
-        </attr>
-        <attr format="enum" name="np_orientation">
-            <enum name="horizontal" value="0"/>
-            <enum name="vertical" value="1"/>
-        </attr>
-        <attr format="boolean" name="np_scrollerEnabled"/>
-        <attr format="enum" name="np_selectedTextAlign">
-            <enum name="selectedTextAlignRight" value="0"/>
-            <enum name="selectedTextAlignCenter" value="1"/>
-            <enum name="selectedTextAlignLeft" value="2"/>
-        </attr>
-        <attr format="color" name="np_selectedTextColor"/>
-        <attr format="dimension" name="np_selectedTextSize"/>
-        <attr format="boolean" name="np_selectedTextStrikeThru"/>
-        <attr format="boolean" name="np_selectedTextUnderline"/>
-        <attr format="string" name="np_selectedTypeface"/>
-        <attr format="enum" name="np_textAlign">
-            <enum name="textAlignRight" value="0"/>
-            <enum name="textAlignCenter" value="1"/>
-            <enum name="textAlignLeft" value="2"/>
-        </attr>
-        <attr format="color" name="np_textColor"/>
-        <attr format="dimension" name="np_textSize"/>
-        <attr format="boolean" name="np_textStrikeThru"/>
-        <attr format="boolean" name="np_textUnderline"/>
-        <attr format="string" name="np_typeface"/>
-        <attr format="integer" name="np_value"/>
-        <attr format="integer" name="np_wheelItemCount"/>
-        <attr format="boolean" name="np_wrapSelectorWheel"/>
-    </declare-styleable></file><file name="number_picker_material" path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res/layout/number_picker_material.xml" qualifiers="" type="layout"/></source><source path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/rs/debug"/><source path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/resValues/debug"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/home/support/Desktop/company_works/NumberPicker-master/library/src/debug/res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="/home/support/Desktop/company_works/NumberPicker-master/library/src/debug/res"/></dataSet><mergedItems><configuration qualifiers=""><declare-styleable name="NumberPicker">
-        <attr format="dimension" name="np_width"/>
-        <attr format="dimension" name="np_height"/>
-        <attr format="boolean" name="np_accessibilityDescriptionEnabled"/>
-        <attr format="reference" name="np_divider"/>
-        <attr format="enum" name="np_dividerType">
-            <enum name="side_lines" value="0"/>
-            <enum name="underline" value="1"/>
-        </attr>
-        <attr format="color" name="np_dividerColor"/>
-        <attr format="dimension" name="np_dividerDistance"/>
-        <attr format="dimension" name="np_dividerLength"/>
-        <attr format="dimension" name="np_dividerThickness"/>
-        <attr format="boolean" name="np_fadingEdgeEnabled"/>
-        <attr format="float" name="np_fadingEdgeStrength"/>
-        <attr format="string" name="np_formatter"/>
-        <attr format="boolean" name="np_hideWheelUntilFocused"/>
-        <attr format="dimension" name="np_itemSpacing"/>
-        <attr format="float" name="np_lineSpacingMultiplier"/>
-        <attr format="integer" name="np_max"/>
-        <attr format="integer" name="np_maxFlingVelocityCoefficient"/>
-        <attr format="integer" name="np_min"/>
-        <attr format="enum" name="np_order">
-            <enum name="ascending" value="0"/>
-            <enum name="descending" value="1"/>
-        </attr>
-        <attr format="enum" name="np_orientation">
-            <enum name="horizontal" value="0"/>
-            <enum name="vertical" value="1"/>
-        </attr>
-        <attr format="boolean" name="np_scrollerEnabled"/>
-        <attr format="enum" name="np_selectedTextAlign">
-            <enum name="selectedTextAlignRight" value="0"/>
-            <enum name="selectedTextAlignCenter" value="1"/>
-            <enum name="selectedTextAlignLeft" value="2"/>
-        </attr>
-        <attr format="color" name="np_selectedTextColor"/>
-        <attr format="dimension" name="np_selectedTextSize"/>
-        <attr format="boolean" name="np_selectedTextStrikeThru"/>
-        <attr format="boolean" name="np_selectedTextUnderline"/>
-        <attr format="string" name="np_selectedTypeface"/>
-        <attr format="enum" name="np_textAlign">
-            <enum name="textAlignRight" value="0"/>
-            <enum name="textAlignCenter" value="1"/>
-            <enum name="textAlignLeft" value="2"/>
-        </attr>
-        <attr format="color" name="np_textColor"/>
-        <attr format="dimension" name="np_textSize"/>
-        <attr format="boolean" name="np_textStrikeThru"/>
-        <attr format="boolean" name="np_textUnderline"/>
-        <attr format="string" name="np_typeface"/>
-        <attr format="integer" name="np_value"/>
-        <attr format="integer" name="np_wheelItemCount"/>
-        <attr format="boolean" name="np_wrapSelectorWheel"/>
-    </declare-styleable></configuration></mergedItems></merger>
+<merger version="3">
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated"
+        generated="true"
+        ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res" />
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/rs/debug" />
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/resValues/debug" />
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main"
+        generated-set="main$Generated"
+        ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res">
+            <file
+                path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res/values/attrs.xml"
+                qualifiers="">
+                <attr name="numberPickerStyle" format="reference" />
+                <declare-styleable name="NumberPicker">
+                    <attr name="np_width" format="dimension" />
+                    <attr name="np_height" format="dimension" />
+                    <attr name="np_accessibilityDescriptionEnabled" format="boolean" />
+                    <attr name="np_divider" format="reference" />
+                    <attr name="np_dividerType" format="enum">
+                        <enum name="side_lines" value="0" />
+                        <enum name="underline" value="1" />
+                    </attr>
+                    <attr name="np_dividerColor" format="color" />
+                    <attr name="np_dividerDistance" format="dimension" />
+                    <attr name="np_dividerLength" format="dimension" />
+                    <attr name="np_dividerThickness" format="dimension" />
+                    <attr name="np_fadingEdgeEnabled" format="boolean" />
+                    <attr name="np_fadingEdgeStrength" format="float" />
+                    <attr name="np_formatter" format="string" />
+                    <attr name="np_hideWheelUntilFocused" format="boolean" />
+                    <attr name="np_itemSpacing" format="dimension" />
+                    <attr name="np_lineSpacingMultiplier" format="float" />
+                    <attr name="np_max" format="integer" />
+                    <attr name="np_maxFlingVelocityCoefficient" format="integer" />
+                    <attr name="np_min" format="integer" />
+                    <attr name="np_order" format="enum">
+                        <enum name="ascending" value="0" />
+                        <enum name="descending" value="1" />
+                    </attr>
+                    <attr name="np_orientation" format="enum">
+                        <enum name="horizontal" value="0" />
+                        <enum name="vertical" value="1" />
+                    </attr>
+                    <attr name="np_scrollerEnabled" format="boolean" />
+                    <attr name="np_selectedTextAlign" format="enum">
+                        <enum name="selectedTextAlignRight" value="0" />
+                        <enum name="selectedTextAlignCenter" value="1" />
+                        <enum name="selectedTextAlignLeft" value="2" />
+                    </attr>
+                    <attr name="np_selectedTextColor" format="color" />
+                    <attr name="np_selectedTextSize" format="dimension" />
+                    <attr name="np_selectedTextStrikeThru" format="boolean" />
+                    <attr name="np_selectedTextUnderline" format="boolean" />
+                    <attr name="np_selectedTypeface" format="string" />
+                    <attr name="np_textAlign" format="enum">
+                        <enum name="textAlignRight" value="0" />
+                        <enum name="textAlignCenter" value="1" />
+                        <enum name="textAlignLeft" value="2" />
+                    </attr>
+                    <attr name="np_textColor" format="color" />
+                    <attr name="np_textSize" format="dimension" />
+                    <attr name="np_textStrikeThru" format="boolean" />
+                    <attr name="np_textUnderline" format="boolean" />
+                    <attr name="np_typeface" format="string" />
+                    <attr name="np_value" format="integer" />
+                    <attr name="np_wheelItemCount" format="integer" />
+                    <attr name="np_wrapSelectorWheel" format="boolean" />
+                </declare-styleable>
+            </file>
+            <file name="number_picker_material"
+                path="/home/support/Desktop/company_works/NumberPicker-master/library/src/main/res/layout/number_picker_material.xml"
+                qualifiers="" type="layout" />
+        </source>
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/rs/debug" />
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/build/generated/res/resValues/debug" />
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated"
+        generated="true"
+        ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/src/debug/res" />
+    </dataSet>
+    <dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug"
+        generated-set="debug$Generated"
+        ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~">
+        <source
+            path="/home/support/Desktop/company_works/NumberPicker-master/library/src/debug/res" />
+    </dataSet>
+    <mergedItems>
+        <configuration qualifiers="">
+            <declare-styleable name="NumberPicker">
+                <attr name="np_width" format="dimension" />
+                <attr name="np_height" format="dimension" />
+                <attr name="np_accessibilityDescriptionEnabled" format="boolean" />
+                <attr name="np_divider" format="reference" />
+                <attr name="np_dividerType" format="enum">
+                    <enum name="side_lines" value="0" />
+                    <enum name="underline" value="1" />
+                </attr>
+                <attr name="np_dividerColor" format="color" />
+                <attr name="np_dividerDistance" format="dimension" />
+                <attr name="np_dividerLength" format="dimension" />
+                <attr name="np_dividerThickness" format="dimension" />
+                <attr name="np_fadingEdgeEnabled" format="boolean" />
+                <attr name="np_fadingEdgeStrength" format="float" />
+                <attr name="np_formatter" format="string" />
+                <attr name="np_hideWheelUntilFocused" format="boolean" />
+                <attr name="np_itemSpacing" format="dimension" />
+                <attr name="np_lineSpacingMultiplier" format="float" />
+                <attr name="np_max" format="integer" />
+                <attr name="np_maxFlingVelocityCoefficient" format="integer" />
+                <attr name="np_min" format="integer" />
+                <attr name="np_order" format="enum">
+                    <enum name="ascending" value="0" />
+                    <enum name="descending" value="1" />
+                </attr>
+                <attr name="np_orientation" format="enum">
+                    <enum name="horizontal" value="0" />
+                    <enum name="vertical" value="1" />
+                </attr>
+                <attr name="np_scrollerEnabled" format="boolean" />
+                <attr name="np_selectedTextAlign" format="enum">
+                    <enum name="selectedTextAlignRight" value="0" />
+                    <enum name="selectedTextAlignCenter" value="1" />
+                    <enum name="selectedTextAlignLeft" value="2" />
+                </attr>
+                <attr name="np_selectedTextColor" format="color" />
+                <attr name="np_selectedTextSize" format="dimension" />
+                <attr name="np_selectedTextStrikeThru" format="boolean" />
+                <attr name="np_selectedTextUnderline" format="boolean" />
+                <attr name="np_selectedTypeface" format="string" />
+                <attr name="np_textAlign" format="enum">
+                    <enum name="textAlignRight" value="0" />
+                    <enum name="textAlignCenter" value="1" />
+                    <enum name="textAlignLeft" value="2" />
+                </attr>
+                <attr name="np_textColor" format="color" />
+                <attr name="np_textSize" format="dimension" />
+                <attr name="np_textStrikeThru" format="boolean" />
+                <attr name="np_textUnderline" format="boolean" />
+                <attr name="np_typeface" format="string" />
+                <attr name="np_value" format="integer" />
+                <attr name="np_wheelItemCount" format="integer" />
+                <attr name="np_wrapSelectorWheel" format="boolean" />
+            </declare-styleable>
+        </configuration>
+    </mergedItems>
+</merger>

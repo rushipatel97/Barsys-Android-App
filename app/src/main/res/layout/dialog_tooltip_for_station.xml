@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
@@ -18,9 +17,9 @@
         tools:ignore="ContentDescription" />
 
     <LinearLayout
-        android:layout_marginStart="24dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
         android:layout_marginTop="10dp"
         android:background="@drawable/bg_tooltip_info"
         android:orientation="vertical"
@@ -43,10 +42,10 @@
             android:id="@+id/tvInstructions"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:lineSpacingMultiplier="0"
-            android:lineSpacingExtra="24sp"
             android:fontFamily="@font/sf_pro_display_regular"
             android:letterSpacing="0.01"
+            android:lineSpacingExtra="24sp"
+            android:lineSpacingMultiplier="0"
             android:text="Garnish with Grapefruit wheel &amp; Mint"
             android:textColor="@color/white"
             android:textSize="14sp" />

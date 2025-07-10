@@ -152,10 +152,10 @@
     </RelativeLayout>
 
     <LinearLayout
-        android:layout_marginTop="60dp"
         android:layout_width="270dp"
         android:layout_height="wrap_content"
         android:layout_gravity="end"
+        android:layout_marginTop="60dp"
         android:orientation="vertical">
 
         <include

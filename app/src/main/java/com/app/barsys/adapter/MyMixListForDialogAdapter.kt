@@ -2,7 +2,6 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -18,7 +17,6 @@ import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
-import com.google.gson.Gson
 import com.makeramen.roundedimageview.RoundedImageView
 
 class MyMixListForDialogAdapter(
@@ -29,7 +27,7 @@ class MyMixListForDialogAdapter(
     private val onItemClick: (String) -> Unit
 ) :
     RecyclerView.Adapter<MyMixListForDialogAdapter.AllMixListViewHolder>() {
-        val errorDialog: ErrorDialog = ErrorDialog(mContext)
+    val errorDialog: ErrorDialog = ErrorDialog(mContext)
 
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
@@ -53,7 +51,8 @@ class MyMixListForDialogAdapter(
 
         holder.mixListMainLayout.setOnClickListener {
             var recipeAlreadyExist = false
-            val userPlaylistRecipes = AppDatabase.getDatabase(mContext)?.userPlaylistRecipeDao()?.getAll(allMixList.playListId)
+            val userPlaylistRecipes = AppDatabase.getDatabase(mContext)?.userPlaylistRecipeDao()
+                ?.getAll(allMixList.playListId)
             if (userPlaylistRecipes != null) {
                 for (item in userPlaylistRecipes) {
                     if (item.fkRecipeDisp == recipeId) {

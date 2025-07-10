@@ -2,21 +2,19 @@ package com.app.barsys.fragments
 
 import android.os.Bundle
 import android.text.Html
-import android.util.Log
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.fragment.app.Fragment
 import com.app.barsys.R
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.utils.Config
 import com.bumptech.glide.Glide
-import com.google.gson.Gson
 import com.makeramen.roundedimageview.RoundedImageView
 
 class AboutRecipeFragment : Fragment {

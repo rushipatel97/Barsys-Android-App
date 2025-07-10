@@ -21,7 +21,6 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.MoreOptionCustomDialog
 
 class MixListDetailsActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBack {
 

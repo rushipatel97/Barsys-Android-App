@@ -61,10 +61,10 @@
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:letterSpacing="0.01"
                         android:lineSpacingExtra="3sp"
-                        android:visibility="gone"
                         android:text="Select at least 3 categories to customize your homepage."
                         android:textColor="@color/white"
-                        android:textSize="14sp" />
+                        android:textSize="14sp"
+                        android:visibility="gone" />
                 </LinearLayout>
             </RelativeLayout>
 
@@ -88,6 +88,7 @@
                     app:flexWrap="wrap"
                     app:justifyContent="center" />
             </LinearLayout>
+
             <TextView
                 android:id="@+id/noDataFoundTv"
                 android:layout_width="wrap_content"
@@ -96,11 +97,12 @@
                 android:layout_marginTop="5dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
-                android:visibility="gone"
                 android:letterSpacing="0.02"
                 android:text="No Question Found."
                 android:textColor="@color/white"
-                android:textSize="20sp" />
+                android:textSize="20sp"
+                android:visibility="gone" />
+
             <TextView
                 android:id="@+id/continueTv"
                 android:layout_width="match_parent"
@@ -111,13 +113,13 @@
                 android:layout_marginBottom="100dp"
                 android:background="@drawable/capsule_shape_round_corner"
                 android:clipToOutline="true"
-                android:visibility="gone"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:gravity="center"
                 android:lineSpacingExtra="6sp"
                 android:text="Continue"
                 android:textColor="@color/white"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:visibility="gone" />
         </RelativeLayout>
     </ScrollView>
 </RelativeLayout>

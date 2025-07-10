@@ -121,20 +121,20 @@
         </LinearLayout>
 
         <LinearLayout
-            android:visibility="gone"
             android:id="@+id/stationsLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="30dp"
             android:layout_marginTop="20dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:visibility="gone">
 
             <ImageView
-                android:tint="@color/white"
                 android:layout_width="16dp"
                 android:layout_height="18dp"
                 android:layout_gravity="center_vertical"
-                android:src="@drawable/station_img" />
+                android:src="@drawable/station_img"
+                android:tint="@color/white" />
 
             <TextView
                 android:layout_width="wrap_content"

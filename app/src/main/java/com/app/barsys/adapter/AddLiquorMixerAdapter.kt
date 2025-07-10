@@ -63,17 +63,17 @@ class AddLiquorMixerAdapter(
 
         holder.itemLayout.setOnClickListener {
             if (!isFromSearch && isIceSelect == -1 && isGarnishSelect != 1) {
-                Log.e("TAG", "onBindViewHolder: 1=" )
+                Log.e("TAG", "onBindViewHolder: 1=")
                 val intent = Intent(mContext, SelectQuantityActivity::class.java)
                 intent.putExtra("item", item)
                 intent.putExtra("isGarnishSelect", isGarnishSelect)
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                 intent.putExtra("isFromStation", true)
-                 intent.putExtra("checkozMlValidation", true)
+                    intent.putExtra("isFromStation", true)
+                    intent.putExtra("checkozMlValidation", true)
                 }
                 (mContext as Activity).startActivityForResult(intent, 111)
             } else if (isIceSelect != -1 || isGarnishSelect == 1) {
-                Log.e("TAG", "onBindViewHolder: 2=" )
+                Log.e("TAG", "onBindViewHolder: 2=")
                 val intent = Intent()
                 intent.putExtra("isLiquorSelect", isLiquorSelect)
                 intent.putExtra("isGarnishSelect", AddLiquorAndMixerActivity.isGarnishSelect)

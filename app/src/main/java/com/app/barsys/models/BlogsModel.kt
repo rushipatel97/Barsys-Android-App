@@ -113,7 +113,7 @@ class BlogsModel : Parcelable {
     var likedByYou = 0
 
     @ColumnInfo(name = "slug")
-    var slug : String? = null
+    var slug: String? = null
 
     @Ignore
     var whatToPairModel1: ArrayList<WhatToPairModel> = ArrayList<WhatToPairModel>()

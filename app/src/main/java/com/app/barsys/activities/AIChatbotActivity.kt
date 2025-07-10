@@ -51,7 +51,7 @@ import java.util.Date
 import java.util.Locale
 
 
-class AIChatbotActivity : BaseActivity(),ResponseInterface {
+class AIChatbotActivity : BaseActivity(), ResponseInterface {
     private lateinit var galleryLauncher: ActivityResultLauncher<Intent>
     private lateinit var cameraLauncher: ActivityResultLauncher<Intent>
     private lateinit var fileLauncher: ActivityResultLauncher<Intent>

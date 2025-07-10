@@ -156,9 +156,9 @@
         android:id="@+id/bottomOptionLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
         android:layout_alignParentBottom="true"
         android:baselineAligned="false"
+        android:gravity="center_vertical"
         android:orientation="vertical">
 
         <RelativeLayout
@@ -300,7 +300,7 @@
             android:paddingBottom="12dp"
             android:text="@string/setup_my_bar"
             android:textColor="@color/black"
-            android:visibility="gone"
-            android:textSize="16sp" />
+            android:textSize="16sp"
+            android:visibility="gone" />
     </LinearLayout>
 </RelativeLayout>

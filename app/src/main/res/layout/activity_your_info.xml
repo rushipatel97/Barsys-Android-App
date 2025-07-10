@@ -201,11 +201,11 @@
                         android:alpha="0.95"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
+                        android:hint="Enter your Name"
                         android:imeOptions="actionNext"
                         android:importantForAutofill="no"
                         android:inputType="textPersonName"
                         android:letterSpacing="0.01"
-                        android:hint="Enter your Name"
                         android:paddingBottom="15dp"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
@@ -296,11 +296,11 @@
                         android:alpha="0.95"
                         android:backgroundTint="@color/white"
                         android:fontFamily="@font/sf_pro_display_regular"
+                        android:hint="Enter your email"
                         android:imeOptions="actionNext"
                         android:importantForAutofill="no"
                         android:inputType="textEmailAddress"
                         android:letterSpacing="0.01"
-                        android:hint="Enter your email"
                         android:paddingBottom="15dp"
                         android:textColor="@color/white4"
                         android:textColorHint="@color/white4"
@@ -335,6 +335,7 @@
         android:text="Save"
         android:textColor="@color/black"
         android:textSize="16dp" />
+
     <TextView
         android:id="@+id/deleteTv"
         android:layout_width="match_parent"

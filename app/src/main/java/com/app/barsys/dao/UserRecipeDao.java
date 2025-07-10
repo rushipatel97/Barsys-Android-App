@@ -7,7 +7,6 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
-
 import com.app.barsys.models.UserRecipeModel;
 
 import java.util.ArrayList;
@@ -44,6 +43,7 @@ public interface UserRecipeDao {
 
     @Query("DELETE FROM user_receipe where id = :id")
     void delete(int id);
+
     @Query("SELECT likedByYou FROM user_receipe where id = :id")
     Integer getLikeById(int id);
 

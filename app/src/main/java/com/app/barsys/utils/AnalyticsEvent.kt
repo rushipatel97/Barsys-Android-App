@@ -10,7 +10,6 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.baseclass.BaseActivity.Companion.isCountIngredientApiCall
 import com.app.barsys.baseclass.BaseActivity.Companion.isCountPostApiCall
 import com.app.barsys.baseclass.BaseActivity.Companion.isCountRecipeApiCall
-import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.AppDatabase.Companion.getDatabase
 import com.app.barsys.database.GarnishTable
 import com.app.barsys.database.IngredientsTable

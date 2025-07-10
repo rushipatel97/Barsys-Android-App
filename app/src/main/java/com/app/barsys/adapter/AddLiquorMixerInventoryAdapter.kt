@@ -100,7 +100,11 @@ class AddLiquorMixerInventoryAdapter(
                     0,
                     ""
                 )
-                (mContext as BaseActivity).addUserInventoryBase(mContext, userInventoryBaseModel, AddUserInventoryBaseGetApiCall)
+                (mContext as BaseActivity).addUserInventoryBase(
+                    mContext,
+                    userInventoryBaseModel,
+                    AddUserInventoryBaseGetApiCall
+                )
             }
         }
     }

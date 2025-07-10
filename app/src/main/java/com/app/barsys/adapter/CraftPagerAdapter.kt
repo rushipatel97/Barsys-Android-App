@@ -7,8 +7,9 @@ import com.app.barsys.fragments.MultiMixListFragment
 import com.app.barsys.fragments.MyBarFragment
 import com.app.barsys.fragments.StationFragment
 
-class CraftPagerAdapter(fragment: Fragment,
-                        private val includeStation: Boolean
+class CraftPagerAdapter(
+    fragment: Fragment,
+    private val includeStation: Boolean
 ) : FragmentStateAdapter(fragment) {
     private val pages = listOf(
         CraftFragment(),           // Fixed: Ready to Pour

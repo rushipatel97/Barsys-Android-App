@@ -186,7 +186,7 @@ class CraftFragment : Fragment() {
                 } else {
                     searchIcon.setImageResource(R.drawable.search_icon)
                 }
-                Log.e("TAG", "onTextChanged: " )
+                Log.e("TAG", "onTextChanged: ")
                 if (p0.toString().trim().length >= 3) {
                     airshipRecipeSearch(searchEditText.text.toString())
                 }
@@ -203,15 +203,18 @@ class CraftFragment : Fragment() {
             }
         }
     }
-    private fun airshipRecipeSearch(recipeName:String) {
+
+    private fun airshipRecipeSearch(recipeName: String) {
         thread(start = true) {
             //custom event track
-            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
-            builder.addProperty("recipeName",recipeName)
+            val builder =
+                CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName", recipeName)
             val customEvent = builder.build()
             customEvent.track()
         }
     }
+
     private fun setData(search: String) {
         if (search.trim().isNotEmpty()) {
             if (recipeModels.isNotEmpty() || userRecipesModel.isNotEmpty()) {
@@ -279,8 +282,8 @@ class CraftFragment : Fragment() {
                 }
             }
         } else {
-            Log.e("TAG", "setData: 1="+Gson().toJson(recipeModels) )
-            Log.e("TAG", "setData: 2="+Gson().toJson(userRecipesModel) )
+            Log.e("TAG", "setData: 1=" + Gson().toJson(recipeModels))
+            Log.e("TAG", "setData: 2=" + Gson().toJson(userRecipesModel))
 
             if (recipeModels.isNotEmpty()) {
                 placeHolderCoasterLayout.visibility = View.GONE
@@ -410,9 +413,9 @@ class CraftFragment : Fragment() {
             orangeIntegers = java.util.ArrayList<Int>()
             var baseIds: ArrayList<UserInventoryBaseModel>? = null
             var mixerIds: ArrayList<UserInventoryMixerModel>? = null
-            Log.e("TAG", "setLogic: 1" )
+            Log.e("TAG", "setLogic: 1")
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                Log.e("TAG", "setLogic: 2" )
+                Log.e("TAG", "setLogic: 2")
                 val stationModelList =
                     AppDatabase.getDatabase(requireContext())!!.stationDao().all
                 if (mixerIds.isNullOrEmpty()) {
@@ -432,7 +435,7 @@ class CraftFragment : Fragment() {
                 }
 
             } else {
-                Log.e("TAG", "setLogic: 3" )
+                Log.e("TAG", "setLogic: 3")
                 baseIds =
                     (AppDatabase.getDatabase(requireActivity())
                         ?.userInventoryBaseDao()?.allCurated as ArrayList<UserInventoryBaseModel>?)!!
@@ -448,7 +451,7 @@ class CraftFragment : Fragment() {
                     tempMixerIds!!
                 )
             ) {
-                Log.e("TAG", "setLogic: 4" )
+                Log.e("TAG", "setLogic: 4")
                 Log.e("checkMatchData", "match: ")
                 if (baseIds.isEmpty() && mixerIds.isEmpty()) {
                     if (mBindedService != null && mBindedService!!.btConnect) {
@@ -490,7 +493,7 @@ class CraftFragment : Fragment() {
                 }
 
             } else {
-                Log.e("TAG", "setLogic: 5" )
+                Log.e("TAG", "setLogic: 5")
                 Log.e("checkMatchData", "not match: ")
                 tempBaseIds!!.clear()
                 tempMixerIds!!.clear()
@@ -561,7 +564,7 @@ class CraftFragment : Fragment() {
             recipeIds1.clear()
             recipeIds1.addAll(hashSet3)
             val integers: MutableList<Int> = java.util.ArrayList()
-            Log.e("TAG", "setLogic: 7" )
+            Log.e("TAG", "setLogic: 7")
             for (i in recipeIds1.indices) {
                 val curatedIngredientsBaseModels: List<Int> =
                     AppDatabase.getDatabase(requireActivity())?.curatedIngredientsBaseDao()
@@ -591,7 +594,7 @@ class CraftFragment : Fragment() {
             checkCustomRecipes(allIds, mixerallIds)
             callback.onLogicCompleted()
             getRecipes()
-            Log.e("TAG", "setLogic: 8" )
+            Log.e("TAG", "setLogic: 8")
         }, 10)
     }
 
@@ -658,9 +661,9 @@ class CraftFragment : Fragment() {
                     Handler(Looper.getMainLooper()).post {
                         try {
                             if (myProgressDialog != null && myProgressDialog!!.isShowing && !requireActivity().isDestroyed) {
-                            myProgressDialog?.dismiss()
-                        }
-                        }catch (e: IllegalArgumentException) {
+                                myProgressDialog?.dismiss()
+                            }
+                        } catch (e: IllegalArgumentException) {
                             // Dialog not attached to window, safely ignore or log it
                             println("CraftScreen IllegalArgumentException ${e.message}")
                             e.printStackTrace()
@@ -679,8 +682,7 @@ class CraftFragment : Fragment() {
                   Config.setPrefBoolean("isCraftScreenOpenFirstTime", false)
                   openOnBoardingDialogsForCraft()
               }*/
-        }
-        else{
+        } else {
             getRecipes()
         }
 

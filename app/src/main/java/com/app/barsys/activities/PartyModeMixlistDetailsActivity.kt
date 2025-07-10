@@ -1,9 +1,7 @@
 package com.app.barsys.activities
 
-import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.viewpager.widget.ViewPager
@@ -26,7 +24,6 @@ import com.app.barsys.utils.Config.Companion.updateButtonBackgrounds
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
 import com.bumptech.glide.Glide
-import com.google.gson.Gson
 
 class PartyModeMixlistDetailsActivity : BaseActivity(), ConnectionListener {
     private lateinit var tvCocktails: TextView
@@ -94,7 +91,10 @@ class PartyModeMixlistDetailsActivity : BaseActivity(), ConnectionListener {
         tvProceedToFillStations.setOnClickListener {
             if (!checkPerishableIngredientsInStationsDialog()) {
                 val bundle = Bundle()
-                bundle.putParcelableArrayList(Constants.isSerializableExtra, partyModeIngredientsFragment.ingredientList)
+                bundle.putParcelableArrayList(
+                    Constants.isSerializableExtra,
+                    partyModeIngredientsFragment.ingredientList
+                )
                 bundle.putBoolean(Constants.isFromPartyModeMixlistDetails, true)
                 val intent = Intent(this, StationActivity::class.java)
                 intent.putExtra(Constants.bundleParams, bundle)
@@ -313,7 +313,7 @@ class PartyModeMixlistDetailsActivity : BaseActivity(), ConnectionListener {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        when(requestCode) {
+        when (requestCode) {
             Constants.RESULT_CLOSE_ALL -> {
                 val finAct = data?.getBooleanExtra("ABC", false)
                 if (finAct != null) {

@@ -124,7 +124,8 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
                     ?.getNameById(mixer.fkIngredientGarnish)
                 curatedMixer.fkIngredientGarnish = mixer.fkIngredientGarnish
                 curatedMixer.garnishQuantValue = mixer.garnishQuantValue!!.toDouble()
-                curatedMixer.garnishQuantMetric = if (mixer.garnishQuantMetric.isNullOrEmpty()) 0  else mixer.garnishQuantMetric!!.toInt()
+                curatedMixer.garnishQuantMetric =
+                    if (mixer.garnishQuantMetric.isNullOrEmpty()) 0 else mixer.garnishQuantMetric!!.toInt()
                 curatedMixer.requiredExtra = mixer.requiredExtra
                 garnishes.add(curatedMixer)
                 stringBuilder.append(curatedMixer.name).append(", ")
@@ -200,11 +201,12 @@ class RecipeListActivity : BaseActivity(), RecipeListAdapter.SelectedRecipe {
         finish()
     }
 
-    private fun airshipRecipeSearch(recipeName:String) {
+    private fun airshipRecipeSearch(recipeName: String) {
         thread(start = true) {
             //custom event track
-            val builder = CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
-            builder.addProperty("recipeName",recipeName)
+            val builder =
+                CustomEvent.newBuilder("searched_recipe_by_user") //"device_connection_seen"
+            builder.addProperty("recipeName", recipeName)
             val customEvent = builder.build()
             customEvent.track()
         }

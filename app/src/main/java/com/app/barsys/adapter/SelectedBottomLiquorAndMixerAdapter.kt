@@ -1,7 +1,6 @@
 package com.app.barsys.adapter
 
 import android.content.Context
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -53,7 +52,7 @@ class SelectedBottomLiquorAndMixerAdapter(
         holder.title.text = item.title
         val isMlSelect = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
         if (!isMlSelect) {
-            holder.qtyTv.text = String.format("%.2f",Constants.ozConverter(item.qty)) + " oz"
+            holder.qtyTv.text = String.format("%.2f", Constants.ozConverter(item.qty)) + " oz"
         } else {
             holder.qtyTv.text = round(item.qty).toInt().toString() + " ml"
         }
@@ -82,15 +81,15 @@ class SelectedBottomLiquorAndMixerAdapter(
                 }
 
                 if (isMlSelect) {
-                    if (selectedQty <= 6.0){
+                    if (selectedQty <= 6.0) {
                         selectedQty = 6.0
                     }
                     holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
                 } else {
-                    if (selectedQty <= 0.20){
+                    if (selectedQty <= 0.20) {
                         selectedQty = 0.20
                     }
-                    holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
+                    holder.qtyTv.text = "%.2f".format(selectedQty) + " $postFix"
                 }
                 updateQuantity.setQuantity(position, selectedQty)
             }
@@ -100,7 +99,8 @@ class SelectedBottomLiquorAndMixerAdapter(
             var selectedQty: Double = qtyList[0].toDouble()
 
             if (BluetoothService.mBindedService != null && BluetoothService.mBindedService!!.btConnect &&
-                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360
+            ) {
                 if (isMlSelect && selectedQty < 750) {
                     selectedQty += if (selectedQty == 0.0) {
                         6.0
@@ -142,7 +142,7 @@ class SelectedBottomLiquorAndMixerAdapter(
             if (isMlSelect) {
                 holder.qtyTv.text = "${selectedQty.toInt()} $postFix"
             } else {
-                holder.qtyTv.text = "%.2f".format(selectedQty)+" $postFix"
+                holder.qtyTv.text = "%.2f".format(selectedQty) + " $postFix"
             }
             updateQuantity.setQuantity(position, selectedQty)
         }

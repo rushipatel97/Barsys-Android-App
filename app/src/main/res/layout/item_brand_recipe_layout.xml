@@ -22,9 +22,9 @@
             android:id="@+id/titleTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
             android:fontFamily="@font/sf_pro_display_regular"
             android:text="Gin"
-            android:layout_marginTop="3dp"
             android:textColor="@color/white"
             android:textSize="14dp" />
     </LinearLayout>

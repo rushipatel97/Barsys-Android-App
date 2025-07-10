@@ -17,10 +17,8 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.models.ViewListModel
-import com.google.android.material.textfield.TextInputLayout.BoxBackgroundMode
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
-import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.DELETE

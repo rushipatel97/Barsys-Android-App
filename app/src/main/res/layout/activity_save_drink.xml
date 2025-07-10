@@ -229,9 +229,9 @@
                     android:layout_toLeftOf="@id/ingredientsItemCountTv"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text="0.75 ml"
-                    android:visibility="gone"
                     android:textColor="@color/text_color_dark_grey"
-                    android:textSize="14dp" />
+                    android:textSize="14dp"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/ingredientsItemCountTv"
@@ -340,9 +340,9 @@
                     android:layout_toLeftOf="@id/mixerItemCountTv"
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text="0.75 ml"
-                    android:visibility="gone"
                     android:textColor="@color/text_color_dark_grey"
-                    android:textSize="14dp" />
+                    android:textSize="14dp"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/mixerItemCountTv"
@@ -442,7 +442,6 @@
                     android:textSize="16dp" />
 
                 <TextView
-                    android:visibility="gone"
                     android:id="@+id/additionalIngredientItemTextTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -452,7 +451,8 @@
                     android:fontFamily="@font/sf_pro_display_regular"
                     android:text="0"
                     android:textColor="@color/text_color_dark_grey"
-                    android:textSize="14dp" />
+                    android:textSize="14dp"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/additionalItemCountTv"
@@ -651,7 +651,6 @@
                 android:layout_marginEnd="10dp">
 
                 <TextView
-                    android:visibility="gone"
                     android:id="@+id/aboutTv"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -660,7 +659,8 @@
                     android:letterSpacing="0.02"
                     android:text="About"
                     android:textColor="@color/box_text_color"
-                    android:textSize="16dp" />
+                    android:textSize="16dp"
+                    android:visibility="gone" />
 
                 <RelativeLayout
                     android:id="@+id/aboutDetailsLayout"
@@ -895,11 +895,11 @@
             </RelativeLayout>
 
             <LinearLayout
-                android:layout_below="@+id/aboutLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_below="@+id/aboutLayout"
                 android:layout_marginStart="30dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginEnd="30dp"
                 android:layout_marginBottom="30dp"
                 android:orientation="horizontal">

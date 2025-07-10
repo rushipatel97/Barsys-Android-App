@@ -1,7 +1,6 @@
 package com.app.barsys.utils
 
 import android.app.Activity
-import android.app.Activity.RESULT_OK
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent

@@ -32,7 +32,7 @@ class ConnectionReceiver {
         }
     }
 
-    fun notifyStatus(state: Boolean){
+    fun notifyStatus(state: Boolean) {
         mListener.onConnectionChanged(state)
     }
 }

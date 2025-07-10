@@ -2,8 +2,8 @@
 name: Build and upload APK on slack
 
 on:
-  push: 
-    branches: [developing_branch]
+  push:
+    branches: [ developing_branch ]
 
 jobs:
   build:
@@ -15,14 +15,14 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
+
       - name: set up JDK 17
         uses: actions/setup-java@v3
         with:
           java-version: '17'
           distribution: 'temurin'
           cache: gradle
-      
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 

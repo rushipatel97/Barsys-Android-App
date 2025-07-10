@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <declare-styleable name="MessageCenter">
-        <attr name="messageCenterStyle" format="reference"/>
-        <attr name="messageCenterItemTitleTextAppearance" format="reference"/>
-        <attr name="messageCenterItemDateTextAppearance" format="reference"/>
-        <attr name="messageCenterDividerColor" format="color"/>
-        <attr name="messageCenterEmptyMessageTextAppearance" format="reference"/>
-        <attr name="messageCenterEmptyMessageText" format="string"/>
+        <attr name="messageCenterStyle" format="reference" />
+        <attr name="messageCenterItemTitleTextAppearance" format="reference" />
+        <attr name="messageCenterItemDateTextAppearance" format="reference" />
+        <attr name="messageCenterDividerColor" format="color" />
+        <attr name="messageCenterEmptyMessageTextAppearance" format="reference" />
+        <attr name="messageCenterEmptyMessageText" format="string" />
     </declare-styleable>
 </resources>

@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import androidx.core.content.ContextCompat
 import com.app.barsys.adapter.StationSummaryAdapter
 import com.app.barsys.baseclass.BaseActivity

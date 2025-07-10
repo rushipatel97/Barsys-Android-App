@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-  <!-- Checked and disabled state -->
-  <item android:drawable="@drawable/ic_checkbox_unchecked"
-      android:state_checked="true"
-      android:state_enabled="false" />
+    <!-- Checked and disabled state -->
+    <item android:drawable="@drawable/ic_checkbox_unchecked" android:state_checked="true" android:state_enabled="false" />
 
-  <!-- Checked and enabled state -->
-  <item android:drawable="@drawable/ic_checkbox_checked"
-      android:state_checked="true"
-      android:state_enabled="true" />
+    <!-- Checked and enabled state -->
+    <item android:drawable="@drawable/ic_checkbox_checked" android:state_checked="true" android:state_enabled="true" />
 
-  <!-- Unchecked state -->
-  <item android:drawable="@drawable/ic_checkbox_unchecked"/>
+    <!-- Unchecked state -->
+    <item android:drawable="@drawable/ic_checkbox_unchecked" />
 </selector>

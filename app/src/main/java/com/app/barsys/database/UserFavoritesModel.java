@@ -10,10 +10,11 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
 import java.util.ArrayList;
+
 @Entity(tableName = "user_fav_receipe")
 public class UserFavoritesModel {
 
-    @PrimaryKey (autoGenerate = true)
+    @PrimaryKey(autoGenerate = true)
     public int id;
 
     @ColumnInfo(name = "fkUserId")

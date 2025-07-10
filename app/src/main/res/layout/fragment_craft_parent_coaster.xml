@@ -106,12 +106,14 @@
                 android:text="Ready to Pour"
                 android:textColor="@color/white"
                 android:textSize="13dp" />
+
             <View
                 android:id="@+id/viewLine"
                 android:layout_width="1dp"
                 android:layout_height="25dp"
                 android:layout_gravity="center_vertical"
-                android:background="@color/white"/>
+                android:background="@color/white" />
+
             <TextView
                 android:id="@+id/myBarOrStationTv"
                 android:layout_width="0dp"

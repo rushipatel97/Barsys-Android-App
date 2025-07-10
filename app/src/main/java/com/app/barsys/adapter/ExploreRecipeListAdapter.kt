@@ -2,18 +2,15 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
-import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.ExploreRecipeActivity
-import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
@@ -21,7 +18,6 @@ import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.bumptech.glide.Glide
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
@@ -66,11 +62,14 @@ class ExploreRecipeListAdapter(
                 }
             }
             val readyAdapter =
-                MixListDetailsAdapter(Config.getRecipes(mContext, recipeModels), mContext, object: MixListDetailsAdapter.CraftCallBack{
-                    override fun onCraftClick(recipeId: Int) {
+                MixListDetailsAdapter(
+                    Config.getRecipes(mContext, recipeModels),
+                    mContext,
+                    object : MixListDetailsAdapter.CraftCallBack {
+                        override fun onCraftClick(recipeId: Int) {
 
-                    }
-                })
+                        }
+                    })
             val layoutManager = LinearLayoutManager(mContext, LinearLayoutManager.HORIZONTAL, false)
             holder.recyclerViewOne.layoutManager = layoutManager
             holder.recyclerViewOne.adapter = readyAdapter

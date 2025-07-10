@@ -79,7 +79,7 @@
                 android:text="Pices"
                 android:textColor="@color/white"
                 android:textSize="14dp"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/qtyTxtTv"
@@ -94,7 +94,7 @@
                 android:text="ml"
                 android:textColor="@color/white"
                 android:textSize="14dp"
-                android:visibility="gone"/>
+                android:visibility="gone" />
 
             <RelativeLayout
                 android:id="@+id/plusSignLayout"

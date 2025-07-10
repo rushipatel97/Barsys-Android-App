@@ -80,6 +80,7 @@
                 android:layout_below="@+id/errorTv"
                 android:layout_marginTop="30dp"
                 android:gravity="center">
+
                 <LinearLayout
                     android:id="@+id/que_1"
                     android:layout_width="match_parent"
@@ -117,12 +118,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="5dp"
+                            android:alpha="0.7"
                             android:fontFamily="@font/sf_pro_display_regular"
                             android:letterSpacing="0.01"
                             android:lineSpacingExtra="2sp"
                             android:text="Don’t worry we got your back"
                             android:textColor="@color/white"
-                            android:alpha="0.7"
                             android:textSize="12dp" />
                     </LinearLayout>
 
@@ -166,12 +167,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="5dp"
+                            android:alpha="0.7"
                             android:fontFamily="@font/sf_pro_display_regular"
                             android:letterSpacing="0.01"
                             android:lineSpacingExtra="2sp"
                             android:text="We would just provide you with some tips."
                             android:textColor="@color/white"
-                            android:alpha="0.7"
                             android:textSize="12dp" />
                     </LinearLayout>
 
@@ -215,12 +216,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="5dp"
+                            android:alpha="0.7"
                             android:fontFamily="@font/sf_pro_display_regular"
                             android:letterSpacing="0.01"
                             android:lineSpacingExtra="2sp"
                             android:text="It’s a free world"
                             android:textColor="@color/white"
-                            android:alpha="0.7"
                             android:textSize="12dp" />
                     </LinearLayout>
                 </LinearLayout>

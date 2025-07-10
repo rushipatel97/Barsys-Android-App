@@ -12,7 +12,6 @@ import android.widget.TextView
 import androidx.core.text.isDigitsOnly
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
@@ -154,17 +153,17 @@ class SelectedIngredientsMixerAndGarnishAdapter(
                 // selectedQty -= 0.5
                 if (isMlSelect) {
                     if (selectedType == 3) {
-                        if (selectedQty <= 1.0){
+                        if (selectedQty <= 1.0) {
                             selectedQty = 1.0
                         }
                     } else {
-                        if (selectedQty <= 6.0){
+                        if (selectedQty <= 6.0) {
                             selectedQty = 6.0
                         }
                     }
                     holder.qtyTv.text = "${selectedQty.toInt()}"
                 } else {
-                    if (selectedQty <= 0.20){
+                    if (selectedQty <= 0.20) {
                         selectedQty = 0.20
                     }
                     holder.qtyTv.text = "%.2f".format(selectedQty)
@@ -246,6 +245,7 @@ class SelectedIngredientsMixerAndGarnishAdapter(
         }
 
     }
+
     override fun getItemCount(): Int {
         return itemList.size
     }

@@ -39,7 +39,6 @@ import com.app.barsys.database.MixersTable
 import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.MixologistModel
 import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.RecipeModel
@@ -55,7 +54,6 @@ import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
@@ -86,6 +84,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
+
     /*private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
@@ -714,7 +713,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
                 }
             } else {
                 val intent = Intent(this, PouringActivity::class.java)
-             //   intent.putExtra("recipeId", recipeModel.id)
+                //   intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
                 intent.putExtra("from_mixologist", true)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
@@ -1115,7 +1114,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
 
             if (isItemAvailable && recipeModel.curatedMixersBaseModels.isNotEmpty()) {
                 //mixerallIds.clear()
-               // mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
+                // mixerallIds.addAll(getParentChildMixListData(mixerallIds, stationModelList))
                 mixerallIds = getParentChildMixListData(mixerallIds, stationModelList)
                 if (mixerallIds.isNotEmpty()) {
                     Log.d("TAG", "setLogic: mixer_all_ids_not_empty")

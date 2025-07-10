@@ -34,7 +34,7 @@ class DataReceiver {
         }
     }
 
-    fun getData(data: Data){
+    fun getData(data: Data) {
         mListener.onDataReceived(data)
     }
 }

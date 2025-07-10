@@ -1,7 +1,5 @@
 package com.app.barsys.models
 
-import android.os.Parcel
-import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Ignore
@@ -17,7 +15,7 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 
 @Entity(tableName = "user_receipe")
-class UserRecipeModel  {
+class UserRecipeModel {
     @PrimaryKey
     var id = 0
 
@@ -143,7 +141,7 @@ class UserRecipeModel  {
             getJsonArray(jsonObject, "custom_recipe_ingredient_base")
         barsys_360_recipe = getJsonString(jsonObject, "is_barsys_360_recipe")
         zero_proof = getJsonString(jsonObject, "is_zero_proof")
-        
+
         if (custom_recipe_ingredient_base != null) {
             userCuratedIngredientsBaseModels =
                 getCuratedUserIngredientsBase(custom_recipe_ingredient_base)

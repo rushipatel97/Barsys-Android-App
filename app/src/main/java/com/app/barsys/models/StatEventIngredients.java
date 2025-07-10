@@ -14,6 +14,17 @@ import java.util.ArrayList;
 
 public class StatEventIngredients implements Parcelable {
 
+    public static final Creator<StatEventIngredients> CREATOR = new Creator<StatEventIngredients>() {
+        @Override
+        public StatEventIngredients createFromParcel(Parcel in) {
+            return new StatEventIngredients(in);
+        }
+
+        @Override
+        public StatEventIngredients[] newArray(int size) {
+            return new StatEventIngredients[size];
+        }
+    };
     public int id;
     public int fkUserEventId;
     public int fkIngredientBase;
@@ -125,18 +136,6 @@ public class StatEventIngredients implements Parcelable {
         garnishQuantMetric = Config.Companion.getJsonString(jsonObject, "garnishQuantMetric");
 
     }
-
-    public static final Creator<StatEventIngredients> CREATOR = new Creator<StatEventIngredients>() {
-        @Override
-        public StatEventIngredients createFromParcel(Parcel in) {
-            return new StatEventIngredients(in);
-        }
-
-        @Override
-        public StatEventIngredients[] newArray(int size) {
-            return new StatEventIngredients[size];
-        }
-    };
 
     @Override
     public int describeContents() {

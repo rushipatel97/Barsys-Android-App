@@ -4,7 +4,6 @@ import android.content.Context
 import android.util.AttributeSet
 import com.google.android.exoplayer2.ui.AspectRatioFrameLayout
 import com.google.android.exoplayer2.ui.PlayerView
-import kotlin.math.max
 
 class CenterCropPlayerView @JvmOverloads constructor(
     context: Context,
@@ -22,11 +21,12 @@ class CenterCropPlayerView @JvmOverloads constructor(
         val height = MeasureSpec.getSize(heightMeasureSpec)
 
         val videoSize = player?.videoSize
-        val videoAspectRatio = if (videoSize != null && videoSize.width != 0 && videoSize.height != 0) {
-            videoSize.width / videoSize.height.toFloat()
-        } else {
-            1f // Default aspect ratio if videoSize is not available
-        }
+        val videoAspectRatio =
+            if (videoSize != null && videoSize.width != 0 && videoSize.height != 0) {
+                videoSize.width / videoSize.height.toFloat()
+            } else {
+                1f // Default aspect ratio if videoSize is not available
+            }
 
         var viewWidth = width
         var viewHeight = (width / videoAspectRatio).toInt()

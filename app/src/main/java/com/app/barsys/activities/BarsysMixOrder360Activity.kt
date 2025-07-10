@@ -1,14 +1,11 @@
 package com.app.barsys.activities
 
 import android.os.Bundle
-import android.util.Log
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatButton
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.baseclass.BaseActivity.Companion.activity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.ShippingInfoModel
 import com.app.barsys.utils.Commons

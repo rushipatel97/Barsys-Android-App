@@ -42,7 +42,7 @@ class MixologistModel : Parcelable {
     var hasHardware = 0
 
     @ColumnInfo(name = "slug")
-    var slug : String? = null
+    var slug: String? = null
 
     @ColumnInfo(name = "usertype")
     var usertype = 0

@@ -5,9 +5,9 @@
     android:id="@+id/stationMainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_marginBottom="?attr/actionBarSize"
     android:background="@drawable/barsys_360_main_bg"
-    tools:context=".fragments.StationFragment"
-    android:layout_marginBottom="?attr/actionBarSize">
+    tools:context=".fragments.StationFragment">
 
     <View
         android:id="@+id/stationBgView"
@@ -84,22 +84,22 @@
                 android:src="@drawable/heart_create" />
 
             <ImageView
-                android:visibility="gone"
                 android:id="@+id/profileImg"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginStart="15dp"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/user_create"
+                android:visibility="gone"
                 app:tint="@color/white" />
         </LinearLayout>
     </RelativeLayout>
 
     <ScrollView
-        android:layout_below="@+id/topLayout"
-        android:layout_above="@+id/ll_start_hosting"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_above="@+id/ll_start_hosting"
+        android:layout_below="@+id/topLayout"
         android:fillViewport="true"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never">
@@ -537,13 +537,13 @@
     </ScrollView>
 
     <LinearLayout
-        android:visibility="gone"
         android:id="@+id/ll_start_hosting"
-        android:layout_alignParentBottom="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
         android:background="@drawable/icon_bottom_back_ground"
-        android:gravity="center">
+        android:gravity="center"
+        android:visibility="gone">
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btnStartHosting"

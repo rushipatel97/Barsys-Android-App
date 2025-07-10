@@ -7,10 +7,8 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.PartyModeReadyToPour
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.RecipeModel
@@ -63,7 +61,11 @@ class PartyModeReadytoPourAdapter(
             intent.putExtra("recipeId", obj.id)
             intent.putExtra("isCustom", obj.isCustom == 1)
             intent.putExtra(Constants.isFromPartyModeMixlistDetails, true)
-            (context as BaseActivity).startActivityForResult(intent, Constants.RESULT_CLOSE_ALL,null)
+            (context as BaseActivity).startActivityForResult(
+                intent,
+                Constants.RESULT_CLOSE_ALL,
+                null
+            )
         }
         holder.itemView.setOnClickListener {
             craftCall.onCraftClick(obj.id)

@@ -18,41 +18,58 @@ import java.util.ArrayList;
 @Entity(tableName = "garnish")
 public class GarnishTable implements Parcelable {
 
+    public static final Creator<GarnishTable> CREATOR = new Creator<GarnishTable>() {
+        @Override
+        public GarnishTable createFromParcel(Parcel source) {
+            return new GarnishTable(source);
+        }
+
+        @Override
+        public GarnishTable[] newArray(int size) {
+            return new GarnishTable[size];
+        }
+    };
     @PrimaryKey
     public int id;
-
     @ColumnInfo(name = "name")
     public String name;
-
     @ColumnInfo(name = "garnishSponsor")
     public String garnishSponsor;
-
     @ColumnInfo(name = "garnishSponsorImage")
     public String garnishSponsorImage;
-
     @ColumnInfo(name = "addedByAdminId")
     public int addedByAdminId;
-
     @ColumnInfo(name = "lastModifiedByAdminId")
     public int lastModifiedByAdminId;
-
     @ColumnInfo(name = "created")
     public String created;
-
     @ColumnInfo(name = "updated")
     public String updated;
-
     @ColumnInfo(name = "quantity")
     public String quantity;
-
     @ColumnInfo(name = "is_zero_proof")
     public String zero_proof = "0";
-
     @Ignore
     public String garnishQuantMetric;
-
     @Ignore
     public String garnishQuantValue;
+
+    public GarnishTable() {
+    }
+
+    protected GarnishTable(Parcel in) {
+        this.id = in.readInt();
+        this.name = in.readString();
+        this.garnishSponsor = in.readString();
+        this.garnishSponsorImage = in.readString();
+        this.addedByAdminId = in.readInt();
+        this.lastModifiedByAdminId = in.readInt();
+        this.created = in.readString();
+        this.updated = in.readString();
+        this.quantity = in.readString();
+        this.garnishQuantMetric = in.readString();
+        this.zero_proof = in.readString();
+    }
 
     public static ArrayList<GarnishTable> getAllGarnish(JsonElement jsonElement) {
         ArrayList<GarnishTable> garnishModels = new ArrayList<>();
@@ -85,8 +102,6 @@ public class GarnishTable implements Parcelable {
         zero_proof = Config.Companion.getJsonString(jsonObject, "is_zero_proof");
     }
 
-    public GarnishTable() {}
-
     @Override
     public int describeContents() {
         return 0;
@@ -106,30 +121,4 @@ public class GarnishTable implements Parcelable {
         dest.writeString(this.garnishQuantMetric);
         dest.writeString(this.zero_proof);
     }
-
-    protected GarnishTable(Parcel in) {
-        this.id = in.readInt();
-        this.name = in.readString();
-        this.garnishSponsor = in.readString();
-        this.garnishSponsorImage = in.readString();
-        this.addedByAdminId = in.readInt();
-        this.lastModifiedByAdminId = in.readInt();
-        this.created = in.readString();
-        this.updated = in.readString();
-        this.quantity = in.readString();
-        this.garnishQuantMetric = in.readString();
-        this.zero_proof = in.readString();
-    }
-
-    public static final Creator<GarnishTable> CREATOR = new Creator<GarnishTable>() {
-        @Override
-        public GarnishTable createFromParcel(Parcel source) {
-            return new GarnishTable(source);
-        }
-
-        @Override
-        public GarnishTable[] newArray(int size) {
-            return new GarnishTable[size];
-        }
-    };
 }

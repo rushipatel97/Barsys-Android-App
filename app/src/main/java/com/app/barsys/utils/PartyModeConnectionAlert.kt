@@ -11,11 +11,11 @@ import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.services.BluetoothService
-import java.util.logging.Handler
 
 class PartyModeConnectionAlert(context: Context) : Dialog(context) {
     private val dialog = this
     private lateinit var tvNote: TextView
+
     init {
         dialog.setContentView(R.layout.dialog_party_mode_connection)
         dialog.window?.setGravity(Gravity.CENTER)
@@ -47,6 +47,7 @@ class PartyModeConnectionAlert(context: Context) : Dialog(context) {
         }
         dialog.setCancelable(false)
     }
+
     fun showDialog() {
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
             tvNote.text = context.getString(R.string.str_connected_to_coaster_instead_to_360)
@@ -55,6 +56,7 @@ class PartyModeConnectionAlert(context: Context) : Dialog(context) {
         }
         dialog.show()
     }
+
     fun hideDialog() {
         dialog.dismiss()
     }

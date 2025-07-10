@@ -3,7 +3,6 @@ package com.app.barsys.fragments
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -33,7 +32,7 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
         val twitterImageView = view.findViewById<ImageView>(R.id.twitterImageView)
 
         facebookImageView.setOnClickListener {
-            if (mixologist == null || mixologist!!.facebook_profile_url == null){
+            if (mixologist == null || mixologist!!.facebook_profile_url == null) {
                 return@setOnClickListener
             }
             var url = mixologist?.facebook_profile_url!!
@@ -45,22 +44,22 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
         }
 
         instagramImageView.setOnClickListener {
-          /*  if (mixologist == null || mixologist!!.instagram_profile_url == null){
-                return@setOnClickListener
-            }
+            /*  if (mixologist == null || mixologist!!.instagram_profile_url == null){
+                  return@setOnClickListener
+              }
 
-            var url = mixologist?.instagram_profile_url!!
-            if (!url.startsWith("http://") && !url.startsWith("https://")) {
-                url = "http://$url"
-            }
-            val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-            startActivity(browserIntent)*/
-            openInstagramProfile(mixologist?.username!!.replace("@",""),requireActivity())
+              var url = mixologist?.instagram_profile_url!!
+              if (!url.startsWith("http://") && !url.startsWith("https://")) {
+                  url = "http://$url"
+              }
+              val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+              startActivity(browserIntent)*/
+            openInstagramProfile(mixologist?.username!!.replace("@", ""), requireActivity())
         }
 
         twitterImageView.setOnClickListener {
 
-            if (mixologist == null || mixologist!!.twitter_profile_url == null){
+            if (mixologist == null || mixologist!!.twitter_profile_url == null) {
                 return@setOnClickListener
             }
             var url = mixologist?.twitter_profile_url!!
@@ -71,7 +70,9 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
             startActivity(browserIntent)
         }
 
-        Glide.with(requireActivity()).load(mixologist?.userDisplayImage).placeholder(requireContext().resources.getDrawable(R.drawable.thumbnail)).into(personImg)
+        Glide.with(requireActivity()).load(mixologist?.userDisplayImage)
+            .placeholder(requireContext().resources.getDrawable(R.drawable.thumbnail))
+            .into(personImg)
         personNameTv.text = mixologist?.username
         descriptionTv.text = mixologist?.aboutMe
         return view

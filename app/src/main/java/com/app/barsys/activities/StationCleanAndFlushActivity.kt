@@ -6,7 +6,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -22,12 +21,10 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.utils.Act
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getWhichDeviceSelectFromStationId
 import com.app.barsys.utils.Config.Companion.getWhichDeviceSelectFromStationName
 import com.app.barsys.utils.Constants
-import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.urbanairship.analytics.CustomEvent
 
@@ -429,9 +426,15 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
         /*buttonTwoTv.text = "Stop"*/
         buttonTwoTv.text = "Stop"
         if (isTimeLayoutVisible || isFromStationCleanUp) {
-            Config.cleanActivity(this@StationCleanAndFlushActivity, getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+            Config.cleanActivity(
+                this@StationCleanAndFlushActivity,
+                getWhichDeviceSelectFromStationId(whichStationSelected)!!
+            )
         } else {
-            Config.flushActivity(this@StationCleanAndFlushActivity, getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+            Config.flushActivity(
+                this@StationCleanAndFlushActivity,
+                getWhichDeviceSelectFromStationId(whichStationSelected)!!
+            )
         }
     }
 
@@ -458,7 +461,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
 
         Config.flushActivity(
             this@StationCleanAndFlushActivity,
-            getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+            getWhichDeviceSelectFromStationId(whichStationSelected)!!
+        )
 
         monitorStationFlushCustomEvent()
         itemNameTv.text = "Process Completed"
@@ -490,7 +494,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             monitorStationCleaningCustomEvent()
             if (!isFromStationCleanUp) {
                 if (perishableStationsList.isNotEmpty() && perishableStationsList.size > 1 &&
-                    perishableStationsList[perishableStationsList.lastIndex] == stationNameTv.text.toString()) {
+                    perishableStationsList[perishableStationsList.lastIndex] == stationNameTv.text.toString()
+                ) {
                     perishableStationsList.remove(stationNameTv.text.toString())
                 }
                 if (checkPerishableIngredientsInStationsDialog() &&
@@ -521,7 +526,8 @@ class StationCleanAndFlushActivity : BaseActivity(), ProgressListener, Connectio
             }
             Config.cleanActivity(
                 this@StationCleanAndFlushActivity,
-                getWhichDeviceSelectFromStationId(whichStationSelected)!!)
+                getWhichDeviceSelectFromStationId(whichStationSelected)!!
+            )
         }, 3000)
     }
 

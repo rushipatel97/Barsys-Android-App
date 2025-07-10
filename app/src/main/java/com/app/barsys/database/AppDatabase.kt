@@ -69,8 +69,7 @@ import kotlin.concurrent.Volatile
         UserInventoryBaseModel::class, UserBaseModel::class, UserRecipeModel::class, UserCuratedIngredientsBaseModel::class,
         UserCuratedIngredientsGarnishModel::class, UserCuratedMixersBaseModel::class, UserPlayListRecipes::class,
         UserPlayListsTable::class, UserFavoritesModel::class, StationModel::class,
-        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class
-               ,FrequentlyUsedIngredientsModel::class],
+        IngredientCountModel::class, RecipeCountModel::class, PostCountModel::class, BarsModel::class, FrequentlyUsedIngredientsModel::class],
     version = 11
 )
 abstract class AppDatabase : RoomDatabase() {

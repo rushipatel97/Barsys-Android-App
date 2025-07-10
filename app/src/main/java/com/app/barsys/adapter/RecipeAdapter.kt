@@ -14,7 +14,6 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.LoginFlowDialogs
 import com.bumptech.glide.Glide
@@ -52,7 +51,9 @@ class RecipeAdapter(
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val allMixList = exploreRecipeDetailsList[position]
-        Glide.with(mContext).load(allMixList.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.exploreRecipeDetailsIv)
+        Glide.with(mContext).load(allMixList.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.exploreRecipeDetailsIv)
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.recipesIngredients
 

@@ -1,8 +1,6 @@
 package com.app.barsys.adapter
 
-import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -10,10 +8,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.PartyModeAddRecipes
-import com.app.barsys.models.MixlistTypeModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 
 class PartyModeAddRecipesAdapter(

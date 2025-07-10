@@ -1,23 +1,18 @@
 package com.app.barsys.fragments
 
-import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
-import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
-import com.app.barsys.utils.Config
 
 
 class BarsysMixlistFragment(val isFromStarterKit: Boolean) : Fragment() {

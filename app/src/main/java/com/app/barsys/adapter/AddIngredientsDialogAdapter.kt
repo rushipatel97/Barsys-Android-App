@@ -10,16 +10,9 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.database.UserInventoryBaseModel
-import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.Constants.AddUserInventoryBaseGetApiCall
-import com.app.barsys.utils.Constants.AddUserInventoryMixerGetApiCall
-import com.app.barsys.utils.Constants.userId
 
 class AddIngredientsDialogAdapter(
     private var itemList: List<LiquorAndMixerItemModel>?,

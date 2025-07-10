@@ -81,7 +81,10 @@ class VideoCarouselAdapter(
         return VideoViewHolder(view)
     }
 
-    override fun onBindViewHolder(holder: VideoViewHolder, @SuppressLint("RecyclerView") position: Int) {
+    override fun onBindViewHolder(
+        holder: VideoViewHolder,
+        @SuppressLint("RecyclerView") position: Int
+    ) {
         val videoUrl = videoUrls[position]
         val videoUri = Uri.parse(videoUrl.url)
 
@@ -183,6 +186,7 @@ class VideoCarouselAdapter(
 
 
     }
+
     private fun setVideoEvent(videoTitle: String?) {
         if (Config.getPrefInt(Constants.userId).toString() == "0") {
             val androidId = Settings.Secure.getString(
@@ -197,7 +201,7 @@ class VideoCarouselAdapter(
             )
 
             AppsFlyerLib.getInstance().logEvent(mContext, "video_seen", eventValues)
-        }else{
+        } else {
             val eventValues = mapOf(
                 "user_id" to Config.getPrefInt(Constants.userId).toString(),
                 "video_title" to videoTitle,
@@ -207,6 +211,7 @@ class VideoCarouselAdapter(
             AppsFlyerLib.getInstance().logEvent(mContext, "video_seen", eventValues)
         }
     }
+
     fun stopVideo(position: Int) {
         if (!isFirstCall) {
             val viewHolder = getViewHolderForPosition(position)

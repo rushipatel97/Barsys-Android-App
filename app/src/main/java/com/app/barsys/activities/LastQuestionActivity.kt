@@ -4,13 +4,11 @@ import android.content.Intent
 import android.graphics.Typeface
 import android.os.Build
 import android.os.Bundle
-import android.util.Log
 import android.view.Gravity
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
@@ -126,7 +124,10 @@ class LastQuestionActivity : BaseActivity(), ResponseInterface {
 
         continueTv.setOnClickListener {
             if (selectedCategories < 3) {
-                Commons.showMessage(this, resources.getString(R.string.str_select_atleast_3_categories))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_select_atleast_3_categories)
+                )
                 return@setOnClickListener
             }
 

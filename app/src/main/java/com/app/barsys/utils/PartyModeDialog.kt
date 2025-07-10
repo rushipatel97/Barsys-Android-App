@@ -17,7 +17,10 @@ import com.app.barsys.activities.StationSelectionActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.services.BluetoothService
 
-class PartyModeDialog(context: Context, private val openPartyModeCleanDialog: OpenPartyModeCleanDialog? = null) : Dialog(context) {
+class PartyModeDialog(
+    context: Context,
+    private val openPartyModeCleanDialog: OpenPartyModeCleanDialog? = null
+) : Dialog(context) {
     private val mContext = context
     private val dialog = this
     private lateinit var btnNext: AppCompatButton

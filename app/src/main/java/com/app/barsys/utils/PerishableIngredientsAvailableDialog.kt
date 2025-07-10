@@ -9,8 +9,6 @@ import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
-import com.app.barsys.activities.PartyModeReadyToPour
-import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.activities.StationSelectionActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.StationModel

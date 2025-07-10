@@ -7,7 +7,6 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
-
 import com.app.barsys.database.SearchMappingModel;
 
 import java.util.ArrayList;

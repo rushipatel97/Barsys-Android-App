@@ -43,6 +43,12 @@ class PartyModeCreateYourMixlistIngredientAdapter(
         val parent_ingredient_name =
             AppDatabase.getDatabase(context)?.buParentIngredientDao()?.getName(obj.ingredient)
         holder.tvPartyModeStationIngredients.text =
-            String.format("${Config.getWhichDeviceSelectFromStationId(obj.station_name!!.trim().toInt())}: $parent_ingredient_name - 750 ml")
+            String.format(
+                "${
+                    Config.getWhichDeviceSelectFromStationId(
+                        obj.station_name!!.trim().toInt()
+                    )
+                }: $parent_ingredient_name - 750 ml"
+            )
     }
 }

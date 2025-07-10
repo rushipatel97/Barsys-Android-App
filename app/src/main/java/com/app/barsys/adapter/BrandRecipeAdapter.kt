@@ -32,7 +32,9 @@ class BrandRecipeAdapter(
 
     override fun onBindViewHolder(holder: BrandRecipeViewHolder, position: Int) {
         val crowdFavorite = brandRecipeList[position]
-        Glide.with(mContext).load(crowdFavorite.brandCoverImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.brand_recipe_iv)
+        Glide.with(mContext).load(crowdFavorite.brandCoverImage)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.brand_recipe_iv)
         holder.titleTv.text = crowdFavorite.brandName
     }
 

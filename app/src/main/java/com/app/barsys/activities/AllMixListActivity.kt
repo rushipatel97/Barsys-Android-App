@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
-import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -195,7 +194,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
         if (tag.equals(Constants.DeleteUserPlaylist, true)) {
             AppDatabase.getDatabase(this)!!.userPlaylistDao().delete(playListId)
             (fragmentAdapter.getItem(1) as MyMixListFragment).updateAdapter()
-        }else if (tag.equals("loginV1", ignoreCase = true)) {
+        } else if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
                 parseLoginSignup(
                     jsonElement,

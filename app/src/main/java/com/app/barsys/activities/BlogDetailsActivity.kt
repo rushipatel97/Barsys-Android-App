@@ -18,8 +18,6 @@ import com.app.barsys.adapter.AdapterWhattoPair
 import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.BarsDetailsModel
-import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.PostCountModel
 import com.app.barsys.utils.AnalyticsEvent

@@ -50,6 +50,7 @@
 
 
             <include layout="@layout/layout_clean_instructions" />
+
             <include layout="@layout/layout_cleaning_timer" />
 
             <TextView
@@ -173,10 +174,10 @@
                     android:layout_marginEnd="30dp"
                     android:background="@drawable/capsule_shape_round_corner_16"
                     android:gravity="center"
+                    android:letterSpacing="0.17"
                     android:text="Continue"
                     android:textColor="@color/white"
                     android:textSize="16sp"
-                    android:letterSpacing="0.17"
                     android:visibility="gone" />
 
                 <LinearLayout

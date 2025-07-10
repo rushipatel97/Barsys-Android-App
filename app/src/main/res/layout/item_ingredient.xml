@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_marginTop="@dimen/_6sdp"
     android:orientation="horizontal">
 
@@ -10,19 +10,19 @@
         android:id="@+id/ingredientName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:layout_gravity="center_vertical"
-        android:gravity="start"
-        android:textColor="@color/white"
-        tools:text="1. Bacardi Carta Blanca (White Rum)"
-        android:includeFontPadding="false"
+        android:layout_weight="1"
         android:fontFamily="@font/sf_pro_display_regular"
-        android:textSize="@dimen/_12ssp" />
+        android:gravity="start"
+        android:includeFontPadding="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12ssp"
+        tools:text="1. Bacardi Carta Blanca (White Rum)" />
 
     <ImageView
         android:id="@+id/addIngredientButton"
         android:layout_width="@dimen/_26sdp"
         android:layout_height="@dimen/_26sdp"
-        android:src="@drawable/iv_plus_circle"
-        android:contentDescription="@string/app_name" />
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/iv_plus_circle" />
 </LinearLayout>

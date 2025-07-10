@@ -5,9 +5,9 @@
     android:layout_height="wrap_content">
 
     <RelativeLayout
+        android:id="@+id/mainRecipeLayout"
         android:layout_width="match_parent"
         android:layout_height="170dp"
-        android:id="@+id/mainRecipeLayout"
         android:layout_marginTop="15dp">
 
         <com.makeramen.roundedimageview.RoundedImageView
@@ -64,12 +64,12 @@
             android:orientation="horizontal">
 
             <TextView
-                android:layout_marginEnd="8dp"
                 android:id="@+id/ingredientsTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
+                android:layout_marginEnd="8dp"
                 android:layout_toLeftOf="@+id/tryNowTv"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:text="20K"

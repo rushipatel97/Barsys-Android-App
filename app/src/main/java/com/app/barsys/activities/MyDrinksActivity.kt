@@ -9,12 +9,10 @@ import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.ExploreRecipeDetailsAdapter
 import com.app.barsys.adapter.MyDrinkDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
@@ -169,11 +167,11 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
             val id: Int? = data?.getIntExtra("id", 0)
             if (id != null && id != 0) {
                 val isLike: Int = data.getIntExtra("isLike", 0)
-                filterRecipeModels.filter { it.id == id }.map { it.likedByYou = isLike!! }
+                filterRecipeModels.filter { it.id == id }.map { it.likedByYou = isLike }
                 val returnIntent = Intent()
                 returnIntent.putExtra("id", id)
                 returnIntent.putExtra("isLike", isLike)
-                setResult(RESULT_OK,returnIntent)
+                setResult(RESULT_OK, returnIntent)
                 myDrinksRv.adapter?.notifyDataSetChanged()
                 return
             }
@@ -184,7 +182,8 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
 
     override fun onDeleteCount(position: Int) {
         if (filterRecipeModels.isNotEmpty()) {
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.delete(filterRecipeModels.get(position).id)
+            AppDatabase.getDatabase(this)?.userRecipeDao()
+                ?.delete(filterRecipeModels.get(position).id)
             Constants.isCustomRecipeAdded = true
             filterRecipeModels.removeAt(position)
             if (filterRecipeModels.isEmpty()) {

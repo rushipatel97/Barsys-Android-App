@@ -24,6 +24,7 @@ class AllMixListAdapter(
 ) :
     RecyclerView.Adapter<AllMixListAdapter.AllMixListViewHolder>() {
     var checkScreen = ""
+
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
@@ -68,7 +69,7 @@ class AllMixListAdapter(
                     intent,
                     Constants.MoreOptionRequestCode
                 )
-            }else{
+            } else {
                 //            val intent = Intent(mContext, MixListDetailsActivity::class.java)
                 val intent = Intent(mContext, MixDetailsActivity::class.java)
                 intent.putExtra("playListId", allMixList.playListId)

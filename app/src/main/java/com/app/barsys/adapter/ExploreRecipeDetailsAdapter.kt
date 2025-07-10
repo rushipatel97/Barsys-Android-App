@@ -34,7 +34,10 @@ class ExploreRecipeDetailsAdapter(
         val heart_tv: ImageView = itemView.findViewById(R.id.heartTv)
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ExploreRecipeDetailsViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ExploreRecipeDetailsViewHolder {
 
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_explore_recipe_details_layout, parent, false)
@@ -44,7 +47,9 @@ class ExploreRecipeDetailsAdapter(
     override fun onBindViewHolder(holder: ExploreRecipeDetailsViewHolder, position: Int) {
         holder.setIsRecyclable(false)
         val allMixList = exploreRecipeDetailsList[position]
-        Glide.with(mContext).load(allMixList.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.exploreRecipeDetailsIv)
+        Glide.with(mContext).load(allMixList.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.exploreRecipeDetailsIv)
         holder.titleTv.text = allMixList.name
         holder.subTitleTv.text = allMixList.description
 

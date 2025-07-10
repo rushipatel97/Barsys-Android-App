@@ -67,7 +67,7 @@ class ExploreRecipeActivity : BaseActivity() {
 
         likeImg.setOnClickListener {
             val intent = Intent(this, MyFavoritesActivity::class.java)
-            startActivityForResult(intent,Constants.MoreOptionRequestCode)
+            startActivityForResult(intent, Constants.MoreOptionRequestCode)
         }
     }
 

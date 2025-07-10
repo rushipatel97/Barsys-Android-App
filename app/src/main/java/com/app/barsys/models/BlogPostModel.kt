@@ -7,7 +7,7 @@ class BlogPostModel {
     var isLike = false
     var readTime = ""
 
-    constructor(imageUrl: Int, title: String,subTitle: String, isLike: Boolean, readTime: String) {
+    constructor(imageUrl: Int, title: String, subTitle: String, isLike: Boolean, readTime: String) {
         this.imageUrl = imageUrl
         this.title = title
         this.isLike = isLike

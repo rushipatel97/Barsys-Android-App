@@ -8,7 +8,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.models.CuratedIngredientsGarnishModel
-import com.app.barsys.utils.Commons
 
 class RecipeMixerAdditionalIngredientsAdapter(
     private val exploreRecipeDetailsList: List<CuratedIngredientsGarnishModel>,

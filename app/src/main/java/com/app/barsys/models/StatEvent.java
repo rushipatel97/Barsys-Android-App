@@ -107,6 +107,7 @@ public class StatEvent {
         recipeModel.decodeJson(jsonObject);
         return recipeModel;
     }
+
     public void decodeJson(JsonObject jsonObject) {
         JsonArray curated_recipe_ingredient_base = Config.Companion.getJsonArray(jsonObject, "stat_user_event_make_ingredient");
         if (curated_recipe_ingredient_base != null) {

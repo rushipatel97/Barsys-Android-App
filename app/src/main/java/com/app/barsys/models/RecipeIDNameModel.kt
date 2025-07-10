@@ -1,10 +1,11 @@
 package com.app.barsys.models
+
 import android.os.Parcel
 import android.os.Parcelable
 
 data class RecipeIDNameModel(
     val id: Int? = 0,
-    val name: String? =""
+    val name: String? = ""
 ) : Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),

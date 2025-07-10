@@ -3,15 +3,14 @@
     android:height="86dp"
     android:viewportWidth="135"
     android:viewportHeight="86">
-  <group>
-    <clip-path
-        android:pathData="M0.5,0h134v86h-134z"/>
-    <path
-        android:pathData="M67.5,0L67.5,0A43,43 0,0 1,110.5 43L110.5,43A43,43 0,0 1,67.5 86L67.5,86A43,43 0,0 1,24.5 43L24.5,43A43,43 0,0 1,67.5 0z"
-        android:fillColor="#ffffff"
-        android:fillAlpha="0.2"/>
-    <path
-        android:pathData="M68.69,44.04V53.38H66.27V44.04H57.71V41.62H66.27V32.54H68.69V41.62H77.25V44.04H68.69Z"
-        android:fillColor="#ffffff"/>
-  </group>
+    <group>
+        <clip-path android:pathData="M0.5,0h134v86h-134z" />
+        <path
+            android:fillAlpha="0.2"
+            android:fillColor="#ffffff"
+            android:pathData="M67.5,0L67.5,0A43,43 0,0 1,110.5 43L110.5,43A43,43 0,0 1,67.5 86L67.5,86A43,43 0,0 1,24.5 43L24.5,43A43,43 0,0 1,67.5 0z" />
+        <path
+            android:fillColor="#ffffff"
+            android:pathData="M68.69,44.04V53.38H66.27V44.04H57.71V41.62H66.27V32.54H68.69V41.62H77.25V44.04H68.69Z" />
+    </group>
 </vector>

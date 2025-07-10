@@ -1,6 +1,11 @@
 package com.app.barsys.dao
 
-import androidx.room.*
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import androidx.room.Update
 import com.app.barsys.models.RecipeCountModel
 
 @Dao
@@ -10,6 +15,7 @@ interface RecipeCountDao {
 
     @Query("SELECT * FROM recipeCountModel WHERE fkRecipeDisp == :id")
     fun get(id: Int): RecipeCountModel
+
     @Query("SELECT * FROM recipeCountModel WHERE fkCustomRecipeDisp == :id")
     fun getCustom(id: Int): RecipeCountModel
 

@@ -3,11 +3,11 @@
     android:height="20dp"
     android:viewportWidth="14"
     android:viewportHeight="20">
-  <path
-      android:pathData="M7.36,6.478V14.382C7.36,17.044 5.203,19.201 2.542,19.201V19.201H11.303M7.36,6.478C4.728,6.478 2.645,4.935 1.24,3.297M7.36,6.478C9.993,6.478 11.962,4.935 13.245,3.297M1.24,3.297V3.297C0.242,2.135 1.202,0.571 2.734,0.571H11.653C13.182,0.571 14.188,2.094 13.245,3.297V3.297M1.24,3.297H13.245"
-      android:strokeLineJoin="round"
-      android:strokeWidth="0.7"
-      android:fillColor="#00000000"
-      android:strokeColor="#ffffff"
-      android:strokeLineCap="round"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M7.36,6.478V14.382C7.36,17.044 5.203,19.201 2.542,19.201V19.201H11.303M7.36,6.478C4.728,6.478 2.645,4.935 1.24,3.297M7.36,6.478C9.993,6.478 11.962,4.935 13.245,3.297M1.24,3.297V3.297C0.242,2.135 1.202,0.571 2.734,0.571H11.653C13.182,0.571 14.188,2.094 13.245,3.297V3.297M1.24,3.297H13.245"
+        android:strokeWidth="0.7"
+        android:strokeColor="#ffffff"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

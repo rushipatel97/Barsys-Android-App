@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.content.IntentFilter
-import android.os.Build
 import android.os.Bundle
 import android.os.CountDownTimer
 import android.text.Editable
@@ -15,7 +14,6 @@ import android.widget.LinearLayout
 import android.widget.RelativeLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.annotation.RequiresApi
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
@@ -268,7 +266,6 @@ class ConfirmCodeActivity : BaseActivity(), EditTextImeBackListener, ResponseInt
 
     }
 
-    @RequiresApi(Build.VERSION_CODES.O)
     private fun registerBroadcastReciver() {
         smsBroadcastReceiver = MySMSBroadcastReceiver()
         smsBroadcastReceiver!!.smsBroadCastReceiverListener =

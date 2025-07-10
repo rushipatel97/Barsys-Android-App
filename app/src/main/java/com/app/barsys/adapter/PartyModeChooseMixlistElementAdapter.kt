@@ -12,7 +12,6 @@ import com.app.barsys.R
 import com.app.barsys.activities.PartyModeMixlistDetailsActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.OpenWarningDialog
 import com.bumptech.glide.Glide

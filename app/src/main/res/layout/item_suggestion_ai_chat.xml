@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="@dimen/_80sdp"
     android:layout_height="@dimen/_70sdp"
     android:layout_marginBottom="@dimen/_12sdp"
-    xmlns:tools="http://schemas.android.com/tools"
     android:background="@drawable/ai_suggestion_bg">
 
     <TextView
@@ -14,7 +14,7 @@
         android:gravity="center_vertical"
         android:includeFontPadding="false"
         android:padding="@dimen/_8sdp"
-        tools:text="Get \nIngredients"
         android:textColor="@color/white"
-        android:textSize="@dimen/_10ssp" />
+        android:textSize="@dimen/_10ssp"
+        tools:text="Get \nIngredients" />
 </RelativeLayout>

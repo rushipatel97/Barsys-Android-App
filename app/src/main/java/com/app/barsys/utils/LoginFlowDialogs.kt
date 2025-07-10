@@ -32,7 +32,6 @@ import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 import com.app.barsys.R
 import com.app.barsys.activities.HomeActivity
-import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase

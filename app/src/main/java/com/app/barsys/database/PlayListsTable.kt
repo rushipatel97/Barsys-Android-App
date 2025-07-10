@@ -54,8 +54,8 @@ class PlayListsTable {
         val recipesArr: JsonArray? = getJsonArray(jsonObject, "recipes")
         if (recipesArr != null) {
             for (i in 0 until recipesArr.size()) {
-                if (recipesArr[i] is JsonObject){
-                }else{
+                if (recipesArr[i] is JsonObject) {
+                } else {
                     recipes.add(recipesArr[i].asInt)
                 }
             }

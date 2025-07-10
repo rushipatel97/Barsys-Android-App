@@ -130,6 +130,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 Log.e("TAG", "onTextChanged: " + which)
                 searchFilter(which, p0.toString(), 0)
             }
+
             override fun afterTextChanged(p0: Editable?) {}
         })
 
@@ -233,7 +234,8 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                 textView1.setTextColor(Color.WHITE)
 
                 if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    val starterKits = AppDatabase.getDatabase(requireContext())?.playlistDao()?.allStarterKit
+                    val starterKits =
+                        AppDatabase.getDatabase(requireContext())?.playlistDao()?.allStarterKit
                     if (!starterKits.isNullOrEmpty()) {
                         /*val filteredMixlistsFor360 = Config.get360FilteredMixlist(requireContext(), starterKits)*/
                         playListCategoryModels.addAll(starterKits)

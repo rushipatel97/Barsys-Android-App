@@ -59,7 +59,7 @@
         android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
         android:nestedScrollingEnabled="false"
-        android:overScrollMode="never"/>
+        android:overScrollMode="never" />
 
     <TextView
         android:id="@+id/noDataFoundTv"
@@ -81,12 +81,12 @@
         android:layout_width="match_parent"
         android:layout_height="46dp"
         android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="10dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="75dp"
         android:background="@drawable/mixlist_swipe_bg"
-        android:layout_marginHorizontal="10dp"
         android:gravity="center"
         android:weightSum="2">
 
@@ -105,10 +105,10 @@
             android:layout_width="0dp"
             android:layout_height="36dp"
             android:layout_weight="1"
+            android:background="@drawable/capsule_shape_fill_round_corner"
             android:fontFamily="@font/sf_pro_display_semibold"
             android:gravity="center"
             android:text="Recipes"
-            android:background="@drawable/capsule_shape_fill_round_corner"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -138,13 +138,13 @@
     </LinearLayout>
 
     <LinearLayout
-        android:visibility="gone"
         android:id="@+id/viewLineLinearLayout"
         android:layout_width="match_parent"
         android:layout_height="4dp"
         android:layout_below="@+id/labelsLinearLayout"
         android:layout_marginHorizontal="10dp"
         android:gravity="center"
+        android:visibility="gone"
         android:weightSum="2">
 
         <View

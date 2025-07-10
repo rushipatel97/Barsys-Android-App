@@ -15,7 +15,8 @@ class DecimalInputFilter : InputFilter {
         val regex = "^\\d{0,4}(\\.\\d{0,2})?$"
 
         // Build the new string by combining the existing content and the new source
-        val newString = dest.toString().substring(0, dstart) + source.toString() + dest.toString().substring(dend)
+        val newString = dest.toString().substring(0, dstart) + source.toString() + dest.toString()
+            .substring(dend)
 
         // If input is a dot, ensure there are digits before it
         if (source.toString() == ".") {

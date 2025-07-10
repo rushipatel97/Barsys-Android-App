@@ -8,19 +8,12 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.PartyModeAddRecipes
 import com.app.barsys.activities.PartyModeCreateYourMixlist
-import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.adapter.PartyModeCreateYourMixlistAdapter
-import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.models.PostCountModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.utils.AnalyticsEvent
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
 class PartyModeCreateYourMixlistCocktailsFragment : Fragment() {

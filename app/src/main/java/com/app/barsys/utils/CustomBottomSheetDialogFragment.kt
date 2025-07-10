@@ -8,11 +8,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
-import android.widget.Toast
-import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -21,7 +18,6 @@ import com.app.barsys.activities.PouringActivity
 import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.adapter.SelectedBottomLiquorAndMixerAdapter
 import com.app.barsys.application.BarsysApplication
-import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.models.LiquorAndMixerItemModel

@@ -7,11 +7,12 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import com.app.barsys.R
-import com.app.barsys.baseclass.BaseActivity
 
-class OpenWarningDialog(private val context: Context, text: String, btn_text: String): Dialog(context) {
+class OpenWarningDialog(private val context: Context, text: String, btn_text: String) :
+    Dialog(context) {
     private val mContext: Context = context
     private val dialog: Dialog = this
+
     init {
         dialog.setContentView(R.layout.dialog_warning_for_party_mode_ingredients)
         dialog.window?.setGravity(Gravity.CENTER)

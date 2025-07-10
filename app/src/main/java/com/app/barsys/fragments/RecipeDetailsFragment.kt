@@ -2,7 +2,6 @@ package com.app.barsys.fragments
 
 import android.os.Bundle
 import android.text.Html
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -17,10 +16,8 @@ import com.app.barsys.adapter.AdditionalGarnishAdapter
 import com.app.barsys.adapter.RecipeIngredientAdapter
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.CuratedIngredientsBaseModel
-import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
-import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.addNewLinesIfMissing
@@ -92,7 +89,8 @@ class RecipeDetailsFragment(mRecipeModel: RecipeModel) : Fragment() {
     }
 
     fun setData() {
-        glassInfoTv.text = AppDatabase.getDatabase(requireActivity())?.glassDao()?.getById(recipeModel.fkIngredientGlass) ?: "Wine/ Old Fashioned Glass"
+        glassInfoTv.text = AppDatabase.getDatabase(requireActivity())?.glassDao()
+            ?.getById(recipeModel.fkIngredientGlass) ?: "Wine/ Old Fashioned Glass"
         if (recipeModel.isCustom == 1) {
             val garnishModels: List<UserCuratedIngredientsGarnishModel> =
                 AppDatabase.getDatabase(requireActivity())!!.userCuratedIngredientsGarnishDao()
@@ -134,7 +132,7 @@ class RecipeDetailsFragment(mRecipeModel: RecipeModel) : Fragment() {
             curatedBaseModel.baseQuantValue = mixer.mixerQuantValue
             curatedBaseModel.id = mixer.id
             for (item in recipeModel.curatedIngredientsBaseModels) {
-                if(item.name == mixer.name) {
+                if (item.name == mixer.name) {
                     isAlreadyContains = true
                     break
                 }
@@ -180,24 +178,24 @@ class RecipeDetailsFragment(mRecipeModel: RecipeModel) : Fragment() {
         additionalIngredientsRecyclerView.layoutManager = LinearLayoutManager(requireActivity())
         additionalIngredientsRecyclerView.adapter = garnishAdditional
 
-       /* var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
-        for (item in recipeModel.curatedIngredientsGarnishModels) {
-            liquorAndMixerItemModel1!!.add(
-                LiquorAndMixerItemModel(
-                    "",
-                    0.0,
-                    item.fkIngredientGarnish
-                )
-            )
-        }
+        /* var liquorAndMixerItemModel1: ArrayList<LiquorAndMixerItemModel>? = ArrayList()
+         for (item in recipeModel.curatedIngredientsGarnishModels) {
+             liquorAndMixerItemModel1!!.add(
+                 LiquorAndMixerItemModel(
+                     "",
+                     0.0,
+                     item.fkIngredientGarnish
+                 )
+             )
+         }
 
-        if (liquorAndMixerItemModel1!!.isNotEmpty()) {
-            AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
-                additionalIngredientsRecyclerView, requireContext(), null,
-                null, liquorAndMixerItemModel1,
-                additionalIngredientsRecyclerView.layoutManager as LinearLayoutManager
-            )
-        }*/
+         if (liquorAndMixerItemModel1!!.isNotEmpty()) {
+             AnalyticsEvent().setIngredientCountFromVerticalRecyclerView(
+                 additionalIngredientsRecyclerView, requireContext(), null,
+                 null, liquorAndMixerItemModel1,
+                 additionalIngredientsRecyclerView.layoutManager as LinearLayoutManager
+             )
+         }*/
 
 
         headerOptionLayout.setOnClickListener {

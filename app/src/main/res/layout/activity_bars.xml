@@ -15,8 +15,8 @@
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:fillViewport="true"
         android:layout_above="@+id/btnSetupmyBar"
+        android:fillViewport="true"
         android:overScrollMode="never">
 
         <LinearLayout
@@ -202,10 +202,12 @@
             android:tint="@color/white"
             app:tint="@color/white" />
     </RelativeLayout>
+
     <TextView
         android:id="@+id/btnSetupmyBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
         android:layout_marginStart="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="@dimen/_10sdp"
@@ -219,11 +221,10 @@
         android:paddingBottom="12dp"
         android:text="@string/setup_my_bar"
         android:textColor="@color/black"
-        android:visibility="gone"
-        android:layout_alignParentBottom="true"
-        android:textSize="16sp" />
+        android:textSize="16sp"
+        android:visibility="gone" />
+
     <ImageView
-        android:visibility="gone"
         android:id="@+id/moreIv"
         android:layout_width="50dp"
         android:layout_height="50dp"
@@ -232,5 +233,6 @@
         android:layout_marginStart="20dp"
         android:layout_marginBottom="20dp"
         android:contentDescription="@string/app_name"
-        android:src="@drawable/more_white_bg" />
+        android:src="@drawable/more_white_bg"
+        android:visibility="gone" />
 </RelativeLayout>

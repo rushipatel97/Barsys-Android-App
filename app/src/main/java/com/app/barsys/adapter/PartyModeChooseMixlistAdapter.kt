@@ -41,7 +41,7 @@ class PartyModeChooseMixlistAdapter(
             }
         } else {
             val myMixlist = playList.filter { it.viewType == 2 }
-            if(myMixlist.isNotEmpty()) {
+            if (myMixlist.isNotEmpty()) {
                 setChooseMixlistBannerElementForViewType(holder, obj, myMixlist)
             } else {
                 holder.itemView.visibility = View.GONE
@@ -54,8 +54,10 @@ class PartyModeChooseMixlistAdapter(
         obj: MixlistTypeModel,
         playList: List<PlayListsTable>?
     ) {
-        holder.tvTitleOfMixlist.text = String.format("%s", obj.mixlistName ?: "Mixlist Name not available")
-        partyModeChooseMixlistElementAdapter = PartyModeChooseMixlistElementAdapter(context, playList!!)
+        holder.tvTitleOfMixlist.text =
+            String.format("%s", obj.mixlistName ?: "Mixlist Name not available")
+        partyModeChooseMixlistElementAdapter =
+            PartyModeChooseMixlistElementAdapter(context, playList!!)
         holder.rvChooserMixlist.adapter = partyModeChooseMixlistElementAdapter
         partyModeChooseMixlistElementAdapter.notifyItemRangeChanged(0, playList.size - 1)
         holder.ll_see_all.setOnClickListener {

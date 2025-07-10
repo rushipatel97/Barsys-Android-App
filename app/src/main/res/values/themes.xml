@@ -130,12 +130,13 @@
         <item name="android:windowIsFloating">false</item>
     </style>
 
-    <style name="MySliderTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar"/>
+    <style name="MySliderTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar" />
 
     <style name="CustomCheckboxBrand" parent="@style/Widget.AppCompat.CompoundButton.CheckBox">
         <item name="android:button">@drawable/checkbox_selector</item>
         <item name="android:background">@android:color/transparent</item>
     </style>
+
     <style name="RoundedImage" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">12dp</item>

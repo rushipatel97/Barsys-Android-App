@@ -18,16 +18,16 @@ import com.yesterselga.countrypicker.Theme
 
 class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
 
-   private lateinit var titleTv: TextView
-   private lateinit var subTitleTv: TextView
-   private lateinit var headerTv: TextView
-   private lateinit var codeTextView: TextView
-   private lateinit var nextTx: TextView
-   private lateinit var backBtn: ImageView
-   private lateinit var flagImageView: ImageView
-   private lateinit var phoneNumberLayout: RelativeLayout
-   private lateinit var phoneEditText: EditText
-   private lateinit var emailEditText: EditText
+    private lateinit var titleTv: TextView
+    private lateinit var subTitleTv: TextView
+    private lateinit var headerTv: TextView
+    private lateinit var codeTextView: TextView
+    private lateinit var nextTx: TextView
+    private lateinit var backBtn: ImageView
+    private lateinit var flagImageView: ImageView
+    private lateinit var phoneNumberLayout: RelativeLayout
+    private lateinit var phoneEditText: EditText
+    private lateinit var emailEditText: EditText
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -99,7 +99,10 @@ class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
                         Commons.showMessage(this, "Please enter proper Mobile Number")
                     }
                 } else {
-                    Commons.showMessage(this, resources.getString(R.string.str_please_enter_mobile_number))
+                    Commons.showMessage(
+                        this,
+                        resources.getString(R.string.str_please_enter_mobile_number)
+                    )
                 }
             }
         }

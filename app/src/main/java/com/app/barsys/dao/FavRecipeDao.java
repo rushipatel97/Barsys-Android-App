@@ -6,7 +6,6 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
-
 import com.app.barsys.database.UserFavoritesModel;
 
 import java.util.ArrayList;

@@ -49,7 +49,7 @@ class BlogPostAdapter(
         if (blogPost.readtime.isNullOrEmpty()) {
             holder.readTimeTv.text = "0 MIN READ"
         } else {
-            holder.readTimeTv.text = blogPost.readtime+" READ"
+            holder.readTimeTv.text = blogPost.readtime + " READ"
         }
 
         if (blogPost.likedByYou == 0) {

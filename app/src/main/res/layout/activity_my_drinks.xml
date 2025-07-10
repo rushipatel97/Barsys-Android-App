@@ -1,15 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/barsys_coaster_main_bg">
 
     <LinearLayout
-        android:gravity="center"
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="60dp">
+        android:layout_height="60dp"
+        android:gravity="center">
 
         <ImageView
             android:id="@+id/backImg"
@@ -40,6 +39,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout">
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/myDrinksRv"
             android:layout_width="match_parent"
@@ -66,13 +66,13 @@
         android:visibility="gone" />
 
     <ImageView
-        android:visibility="gone"
         android:id="@+id/moreIv"
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:layout_alignParentBottom="true"
         android:layout_marginStart="20dp"
         android:layout_marginBottom="30dp"
-        android:src="@drawable/more_white_bg" />
+        android:src="@drawable/more_white_bg"
+        android:visibility="gone" />
 
 </RelativeLayout>

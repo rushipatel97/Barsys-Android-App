@@ -57,7 +57,6 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.CenterCropPlayerView
@@ -97,6 +96,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
     var isItemAvailable = false
     var mixerallIds: MutableList<Int> = java.util.ArrayList()
     var parentChildMap = HashMap<Int, Int>()
+
     /*private lateinit var flutterEngine: FlutterEngine
     private lateinit var channel: MethodChannel*/
     private var myProgressDialog: MyProgressDialog? = null
@@ -196,7 +196,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
         getBarBySlug(this, mixologist?.slug!!, "getBarBySlug")
 
         if (mBindedService != null && mBindedService!!.btConnect) {
-            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER){
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 btnSetupmyBar.visibility = View.VISIBLE
             }
         }
@@ -211,11 +211,14 @@ class BarsActivity : BaseActivity(), ProgressListener,
             launcher.launch(intent)
         }
     }
-    private val launcher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) {
-            finish()
+
+    private val launcher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                finish()
+            }
         }
-    }
+
     private fun setViewPager(viewPager: ViewPager, buttons: List<TextView>) {
         val fragmentAdapter = ViewPagerAdapter(supportFragmentManager)
 
@@ -296,7 +299,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                 aboutBarsFragment.updateName(barsDetailsModel.location!!)
             }
             setVideoView(barsDetailsModel)
-        }else if (tag.equals("loginV1", ignoreCase = true)) {
+        } else if (tag.equals("loginV1", ignoreCase = true)) {
             if (LoginFlowDialogs.isFromLogin) {
                 parseLoginSignup(
                     jsonElement,

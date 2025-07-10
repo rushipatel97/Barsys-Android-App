@@ -144,7 +144,8 @@ class IngredientsActivity : BaseActivity(), ResponseInterface {
                             Toast.LENGTH_SHORT
                         ).show()
                         setResult(Activity.RESULT_OK)
-                        finish()                    }
+                        finish()
+                    }
 
                     val db = AppDatabase.getDatabase(this) ?: return
                     if (tag.equals(AddUserInventoryMixerGetApiCall, ignoreCase = true)) {

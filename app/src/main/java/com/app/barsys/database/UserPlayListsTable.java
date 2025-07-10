@@ -17,21 +17,27 @@ import java.util.ArrayList;
 @Entity(tableName = "user_playlists")
 public class UserPlayListsTable implements Parcelable {
 
+    public static final Creator<UserPlayListsTable> CREATOR = new Creator<UserPlayListsTable>() {
+        @Override
+        public UserPlayListsTable createFromParcel(Parcel source) {
+            return new UserPlayListsTable(source);
+        }
+
+        @Override
+        public UserPlayListsTable[] newArray(int size) {
+            return new UserPlayListsTable[size];
+        }
+    };
     @PrimaryKey(autoGenerate = true)
     public int id;
-
     @ColumnInfo(name = "name")
     public String playListName;
-
     @ColumnInfo(name = "playListId")
     public int playListId;
-
     @ColumnInfo(name = "playListImage")
     public String playListImage;
-
     @ColumnInfo(name = "description")
     public String description;
-
     @ColumnInfo(name = "fkUserId")
     public int fkUserId;
 
@@ -42,6 +48,18 @@ public class UserPlayListsTable implements Parcelable {
         this.playListImage = playListImage;
         this.description = description;
         this.fkUserId = fkUserId;
+    }
+
+    public UserPlayListsTable() {
+    }
+
+    protected UserPlayListsTable(Parcel in) {
+        this.id = in.readInt();
+        this.playListName = in.readString();
+        this.playListId = in.readInt();
+        this.playListImage = in.readString();
+        this.description = in.readString();
+        this.fkUserId = in.readInt();
     }
 
     public static ArrayList<UserPlayListsTable> getPlayListArray(JsonElement jsonElement) {
@@ -88,28 +106,4 @@ public class UserPlayListsTable implements Parcelable {
         dest.writeString(this.description);
         dest.writeInt(this.fkUserId);
     }
-
-    public UserPlayListsTable() {
-    }
-
-    protected UserPlayListsTable(Parcel in) {
-        this.id = in.readInt();
-        this.playListName = in.readString();
-        this.playListId = in.readInt();
-        this.playListImage = in.readString();
-        this.description = in.readString();
-        this.fkUserId = in.readInt();
-    }
-
-    public static final Creator<UserPlayListsTable> CREATOR = new Creator<UserPlayListsTable>() {
-        @Override
-        public UserPlayListsTable createFromParcel(Parcel source) {
-            return new UserPlayListsTable(source);
-        }
-
-        @Override
-        public UserPlayListsTable[] newArray(int size) {
-            return new UserPlayListsTable[size];
-        }
-    };
 }

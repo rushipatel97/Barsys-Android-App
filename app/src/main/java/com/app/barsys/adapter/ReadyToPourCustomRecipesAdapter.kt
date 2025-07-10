@@ -2,7 +2,6 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
-import android.text.Html
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -14,7 +13,6 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
-import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Config.Companion.setLikeDislike
 import com.app.barsys.utils.Constants.MoreOptionRequestCode
@@ -31,13 +29,14 @@ class ReadyToPourCustomRecipesAdapter(
     interface CraftCallBack {
         fun onCraftClick(recipeId: Int)
     }
+
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.exploreRecipeDetailsIv)
         val likeIv: ImageView = itemView.findViewById(R.id.heartTv)
         val readyToPourTitleTv: TextView = itemView.findViewById(R.id.titleTv)
         val infoTv: TextView = itemView.findViewById(R.id.subTitleTv)
         val arrowTv: TextView = itemView.findViewById(R.id.arrowTv)
-       // val countTv: TextView = itemView.findViewById(R.id.countTv)
+        // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ReadyToPourViewHolder {

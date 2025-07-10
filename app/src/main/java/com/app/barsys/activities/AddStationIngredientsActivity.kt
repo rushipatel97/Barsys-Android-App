@@ -18,8 +18,6 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.app.barsys.utils.AnalyticsEvent
-import com.app.barsys.utils.Constants
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 
@@ -438,7 +436,10 @@ class AddStationIngredientsActivity : BaseActivity() {
                 finish()
             } else {
                 val isFromChangeItem = data?.getBooleanExtra("isFromChangeItem", false)
-                Log.d("TAG", "onActivityResult: add_station_ingredients_activity -- 1 -- $isFromChangeItem")
+                Log.d(
+                    "TAG",
+                    "onActivityResult: add_station_ingredients_activity -- 1 -- $isFromChangeItem"
+                )
                 if (isFromChangeItem!!) {
                     val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
                     isSelectedPosition = isSelectedPositionTemp

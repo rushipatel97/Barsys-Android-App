@@ -18,39 +18,39 @@ import java.util.ArrayList;
 @Entity(tableName = "user_bases")
 public class UserBaseModel implements Parcelable {
 
+    public static final Creator<UserBaseModel> CREATOR = new Creator<UserBaseModel>() {
+        @Override
+        public UserBaseModel createFromParcel(Parcel source) {
+            return new UserBaseModel(source);
+        }
+
+        @Override
+        public UserBaseModel[] newArray(int size) {
+            return new UserBaseModel[size];
+        }
+    };
     @PrimaryKey(autoGenerate = true)
     public int pId;
-
     @ColumnInfo(name = "id")
     public int id;
-
     @ColumnInfo(name = "name")
     public String name;
-
     @ColumnInfo(name = "fkBrand")
     public int fkBrand;
-
     @ColumnInfo(name = "fkNewBrand")
     public int fkNewBrand;
-
     @ColumnInfo(name = "fkUserId")
     public int fkUserId;
-
     @ColumnInfo(name = "fkIngredientBase")
     public int fkIngredientBase;
-
     @ColumnInfo(name = "created")
     public String created;
-
     @ColumnInfo(name = "updated")
     public String updated;
-
     @ColumnInfo(name = "type")
     public String type;
-
     @Ignore
     public String barcode;
-
     @Ignore
     public String location;
 
@@ -68,6 +68,18 @@ public class UserBaseModel implements Parcelable {
         this.type = type;
         this.barcode = barcode;
         this.location = location;
+    }
+
+    protected UserBaseModel(Parcel in) {
+        this.id = in.readInt();
+        this.name = in.readString();
+        this.fkBrand = in.readInt();
+        this.fkNewBrand = in.readInt();
+        this.fkUserId = in.readInt();
+        this.fkIngredientBase = in.readInt();
+        this.created = in.readString();
+        this.updated = in.readString();
+        this.type = in.readString();
     }
 
     public static ArrayList<UserBaseModel> getAllUserBase(JsonElement jsonElement) {
@@ -133,28 +145,4 @@ public class UserBaseModel implements Parcelable {
         this.updated = source.readString();
         this.type = source.readString();
     }
-
-    protected UserBaseModel(Parcel in) {
-        this.id = in.readInt();
-        this.name = in.readString();
-        this.fkBrand = in.readInt();
-        this.fkNewBrand = in.readInt();
-        this.fkUserId = in.readInt();
-        this.fkIngredientBase = in.readInt();
-        this.created = in.readString();
-        this.updated = in.readString();
-        this.type = in.readString();
-    }
-
-    public static final Creator<UserBaseModel> CREATOR = new Creator<UserBaseModel>() {
-        @Override
-        public UserBaseModel createFromParcel(Parcel source) {
-            return new UserBaseModel(source);
-        }
-
-        @Override
-        public UserBaseModel[] newArray(int size) {
-            return new UserBaseModel[size];
-        }
-    };
 }

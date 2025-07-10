@@ -1,6 +1,5 @@
 package com.app.barsys.adapter
 
-import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.util.Log
@@ -9,15 +8,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.AddLiquorAndMixerActivity
-import com.app.barsys.activities.AddLiquorAndMixerActivity.Companion.isLiquorSelect
 import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.models.LiquorAndMixerItemModel
-import com.google.gson.Gson
 
 class AddStationIngredientsAdapter(
     private val itemList: List<LiquorAndMixerItemModel>?,

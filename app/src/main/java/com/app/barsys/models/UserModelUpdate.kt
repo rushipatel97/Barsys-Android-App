@@ -10,6 +10,7 @@ import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.google.gson.annotations.SerializedName
+
 /*class UserModelUpdate : Parcelable {
     var id = 0
     var username: String? = null
@@ -217,6 +218,7 @@ class UserModelUpdate : Parcelable {
 
 
     var isPreferenceQuestionDone = 1
+
     @SerializedName("isPreferenceQuestionAnswer")
     var isPreferenceQuestionAnswer: List<PreferenceQuestionAnswer>? = null
 
@@ -259,8 +261,10 @@ class UserModelUpdate : Parcelable {
         instagram_profile_url = getJsonString(jsonObject, "instagram_profile_url")
         termsAccepted = getJsonString(jsonObject, "termsAccepted")
         is_user_migration_dob_updated = getJsonString(jsonObject, "is_user_migration_dob_updated")
-        is_user_migration_user_name_updated = getJsonString(jsonObject, "is_user_migration_user_name_updated")
-        is_user_migration_preference_updated = getJsonString(jsonObject, "is_user_migration_preference_updated")
+        is_user_migration_user_name_updated =
+            getJsonString(jsonObject, "is_user_migration_user_name_updated")
+        is_user_migration_preference_updated =
+            getJsonString(jsonObject, "is_user_migration_preference_updated")
         countrating = getJsonDouble(jsonObject, "countrating")
         isPreferenceQuestionDone = getJsonInt(jsonObject, "isPreferenceQuestionDone")
 
@@ -271,11 +275,16 @@ class UserModelUpdate : Parcelable {
                 val questionJson = element.asJsonObject
                 val questionAnswer = PreferenceQuestionAnswer(
                     id = getJsonInt(questionJson, "id"),
-                    fk_preferences_questions_answer_options_id = getJsonString(questionJson, "fk_preferences_questions_answer_options_id"),
+                    fk_preferences_questions_answer_options_id = getJsonString(
+                        questionJson,
+                        "fk_preferences_questions_answer_options_id"
+                    ),
                     question = getJsonString(questionJson, "question"),
                     answerlist = parseAnswerList(questionJson.getAsJsonArray("answerlist"))
                 )
-                (isPreferenceQuestionAnswer as MutableList<PreferenceQuestionAnswer>).add(questionAnswer)
+                (isPreferenceQuestionAnswer as MutableList<PreferenceQuestionAnswer>).add(
+                    questionAnswer
+                )
             }
         }
     }
@@ -391,7 +400,8 @@ class UserModelUpdate : Parcelable {
 
     fun getUser(jsonElement: JsonElement): UserModelUpdate? {
         if (jsonElement is JsonObject) {
-            val jsonObject = jsonElement.getAsJsonObject().getAsJsonObject("user") // Extract "user" object
+            val jsonObject =
+                jsonElement.getAsJsonObject().getAsJsonObject("user") // Extract "user" object
             val userGarnish = UserModelUpdate()
             userGarnish.decodeJson(jsonObject)
             return userGarnish

@@ -49,6 +49,7 @@ class OptionAnswerModel : Parcelable {
         override fun newArray(size: Int): Array<OptionAnswerModel?> {
             return arrayOfNulls(size)
         }
+
         fun getOptionAnswerList(jsonElement: JsonElement): ArrayList<OptionAnswerModel> {
             val addressModels = ArrayList<OptionAnswerModel>()
             if (jsonElement is JsonArray) {

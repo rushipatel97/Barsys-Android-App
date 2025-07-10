@@ -1,8 +1,8 @@
 package com.app.barsys.utils
 
 import android.content.Context
-import com.app.barsys.utils.AppPreferences.Companion.PREFERENCE_NAME
 import androidx.core.content.edit
+import com.app.barsys.utils.AppPreferences.Companion.PREFERENCE_NAME
 
 class SessionHelper(context: Context) {
 

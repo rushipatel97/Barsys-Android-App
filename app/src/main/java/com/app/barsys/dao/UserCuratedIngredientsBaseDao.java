@@ -27,6 +27,7 @@ public interface UserCuratedIngredientsBaseDao {
 
     @Query("SELECT fkCustomRecipeDisp FROM user_ingredients_base WHERE fkIngredientBase IN (:ids)")
     List<Integer> getRecipesids(List<Integer> ids);
+
     @Query("SELECT fkIngredientBase FROM user_ingredients_base where fkCustomRecipeDisp = :id")
     List<Integer> getAllIds(int id);
 

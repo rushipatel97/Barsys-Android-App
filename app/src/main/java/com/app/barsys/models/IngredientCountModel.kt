@@ -26,7 +26,13 @@ data class IngredientCountModel(
     var count: Int = 0
 ) : Parcelable {
 
-    constructor(fkIngredientBase: Int, fkIngredientMixer: Int, fkIngredientGarnish: Int, fkUserId: Int, count: Int) : this(
+    constructor(
+        fkIngredientBase: Int,
+        fkIngredientMixer: Int,
+        fkIngredientGarnish: Int,
+        fkUserId: Int,
+        count: Int
+    ) : this(
         0, fkIngredientBase, fkIngredientMixer, fkIngredientGarnish, fkUserId, count
     )
 

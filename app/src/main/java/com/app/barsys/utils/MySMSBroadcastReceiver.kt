@@ -17,7 +17,8 @@ class MySMSBroadcastReceiver : BroadcastReceiver() {
 
             when (status?.statusCode) {
                 CommonStatusCodes.SUCCESS -> {
-                    val message: Intent? = extras.getParcelable<Intent>(SmsRetriever.EXTRA_CONSENT_INTENT)
+                    val message: Intent? =
+                        extras.getParcelable<Intent>(SmsRetriever.EXTRA_CONSENT_INTENT)
                     smsBroadCastReceiverListener?.onSuccess(message)
                 }
 

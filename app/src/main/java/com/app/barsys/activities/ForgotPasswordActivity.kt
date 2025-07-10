@@ -5,14 +5,12 @@ import android.os.Bundle
 import android.util.Patterns
 import android.view.View
 import android.widget.ImageView
-import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatButton
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.dpToPx
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Constants.enterValidEmailAddress
 import com.app.barsys.utils.EditTextBackEvent

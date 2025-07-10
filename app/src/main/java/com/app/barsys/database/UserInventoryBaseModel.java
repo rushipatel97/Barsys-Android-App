@@ -57,6 +57,7 @@ public class UserInventoryBaseModel {
     public UserInventoryBaseModel() {
 
     }
+
     public UserInventoryBaseModel(int fkIngredientBase) {
         this.fkIngredientBase = fkIngredientBase;
     }
@@ -79,13 +80,13 @@ public class UserInventoryBaseModel {
     public static ArrayList<UserInventoryBaseModel> getAllBaseInventory(JsonElement jsonElement) {
         ArrayList<UserInventoryBaseModel> glasses = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {
-                JsonArray jsonArray = jsonElement.getAsJsonArray();
-                if (jsonArray != null) {
-                    for (int i = 0; i < jsonArray.size(); i++) {
-                        UserInventoryBaseModel userInventoryBaseModel = new UserInventoryBaseModel();
-                        userInventoryBaseModel.decodeJson(jsonArray.get(i).getAsJsonObject());
-                        glasses.add(userInventoryBaseModel);
-                    }
+            JsonArray jsonArray = jsonElement.getAsJsonArray();
+            if (jsonArray != null) {
+                for (int i = 0; i < jsonArray.size(); i++) {
+                    UserInventoryBaseModel userInventoryBaseModel = new UserInventoryBaseModel();
+                    userInventoryBaseModel.decodeJson(jsonArray.get(i).getAsJsonObject());
+                    glasses.add(userInventoryBaseModel);
+                }
             }
         }
         return glasses;

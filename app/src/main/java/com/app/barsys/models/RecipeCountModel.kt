@@ -35,7 +35,7 @@ data class RecipeCountModel(
         this.fkRecipeDisp = fkRecipeDisp
         this.fkUserId = fkUserId
         this.count = count
-        this.fkCustomRecipeDisp=fkCustomRecipeDisp
+        this.fkCustomRecipeDisp = fkCustomRecipeDisp
     }
 
     private constructor(parcel: Parcel) : this(

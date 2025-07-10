@@ -132,6 +132,7 @@ class UserMixerModel : Parcelable {
         override fun newArray(size: Int): Array<UserMixerModel?> {
             return arrayOfNulls(size)
         }
+
         fun getAllUserMixer(jsonElement: JsonElement): ArrayList<UserMixerModel> {
             val glasses = ArrayList<UserMixerModel>()
             if (jsonElement is JsonArray) {

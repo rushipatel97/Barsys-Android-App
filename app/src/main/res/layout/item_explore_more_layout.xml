@@ -51,8 +51,8 @@
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="10dp"
                     android:layout_toLeftOf="@id/like_iv"
-                    android:lineSpacingExtra="1dp"
                     android:fontFamily="@font/sf_pro_display_regular"
+                    android:lineSpacingExtra="1dp"
                     android:text="Lorem"
                     android:textColor="@color/white"
                     android:textSize="14dp" />

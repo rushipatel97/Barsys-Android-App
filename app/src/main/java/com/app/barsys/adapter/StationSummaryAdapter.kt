@@ -26,7 +26,8 @@ class StationSummaryAdapter(
         fun bind(station: StationModel) {
             val stationName = AppDatabase.getDatabase(context)?.buParentIngredientDao()
                 ?.getName(station.ingredient)
-            binding.tvStationLabel.text = "Station ${stationNames[bindingAdapterPosition]}: $stationName"
+            binding.tvStationLabel.text =
+                "Station ${stationNames[bindingAdapterPosition]}: $stationName"
             val quantity = if (isML) {
                 station.quentity
             } else {

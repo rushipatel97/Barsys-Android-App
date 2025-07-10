@@ -4,8 +4,8 @@ import android.bluetooth.BluetoothDevice;
 
 public class BLEdevice {
 
-    short rssi;
     public String name;
+    short rssi;
     BluetoothDevice bluetoothDevice;
 
     BLEdevice(BluetoothDevice device, String name) {

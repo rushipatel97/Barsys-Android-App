@@ -23,6 +23,7 @@ class SelectedMixerInventoryAdapter(
     interface DeleteItem {
         fun getDeleteItemPosition(position: Int, playListId: Int)
     }
+
     inner class SelectedLiquorAndMixerViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
         val title: TextView = itemView.findViewById(R.id.titleTv)
@@ -52,7 +53,7 @@ class SelectedMixerInventoryAdapter(
 
     private fun deleteInventory(shoppingId: Int, pos: Int, baseId: Int) {
         if (mContext != null && !(mContext as? BaseActivity)?.isDestroyed!!) {
-            val builder = AlertDialog.Builder(mContext,R.style.CustomAlertDialogStyle)
+            val builder = AlertDialog.Builder(mContext, R.style.CustomAlertDialogStyle)
             builder.setMessage("Are you sure you want to delete?")
                 .setCancelable(false)
                 .setPositiveButton("Yes") { dialog, id ->

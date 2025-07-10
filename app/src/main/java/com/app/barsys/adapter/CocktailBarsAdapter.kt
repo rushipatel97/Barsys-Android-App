@@ -2,8 +2,6 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
-import android.text.Html
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,7 +11,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Commons

@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.app.Activity
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.os.Handler
 import android.widget.ImageView
@@ -10,12 +9,9 @@ import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.MedyoOptionAdapter
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.database.AppDatabase
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogPostModel
 import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.UserModel
@@ -110,7 +106,7 @@ class MedyoOptionListActivity : BaseActivity(), ResponseInterface {
     @Deprecated("Deprecated in Java")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if(Constants.MoreOptionRequestCode == requestCode && resultCode == Activity.RESULT_OK) {
+        if (Constants.MoreOptionRequestCode == requestCode && resultCode == Activity.RESULT_OK) {
             setResult(Activity.RESULT_OK, data)
             finish()
         }

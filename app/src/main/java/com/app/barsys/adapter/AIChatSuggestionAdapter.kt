@@ -1,6 +1,5 @@
 package com.app.barsys.adapter
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -15,7 +14,7 @@ class AIChatSuggestionAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SuggestionViewHolder {
         val inflater = LayoutInflater.from(parent.context)
         val binding = ItemSuggestionAiChatBinding.inflate(inflater, parent, false)
-        return SuggestionViewHolder(binding,onSuggestionClick)
+        return SuggestionViewHolder(binding, onSuggestionClick)
     }
 
     override fun onBindViewHolder(holder: SuggestionViewHolder, position: Int) {
@@ -27,13 +26,17 @@ class AIChatSuggestionAdapter(
         return suggestions.size
     }
 
-    class SuggestionViewHolder(private val binding: ItemSuggestionAiChatBinding, private val clickListener: (String) -> Unit) :
+    class SuggestionViewHolder(
+        private val binding: ItemSuggestionAiChatBinding,
+        private val clickListener: (String) -> Unit
+    ) :
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(message: String) {
             binding.tvSuggestion.text = message
             binding.root.setOnClickListener {
                 clickListener(message)
-            }}
+            }
+        }
     }
 }

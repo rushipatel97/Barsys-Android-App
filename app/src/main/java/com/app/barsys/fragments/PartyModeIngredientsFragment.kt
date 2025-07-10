@@ -120,7 +120,8 @@ class PartyModeIngredientsFragment(
                 for (rtm in userRecipeModel.userCuratedIngredientsGarnishModels) {
                     val curatedGarnishModel = CuratedIngredientsGarnishModel()
                     curatedGarnishModel.id = rtm.id
-                    val garnishName = AppDatabase.getDatabase(requireContext())?.garnishDao()?.getNameById(rtm.id)
+                    val garnishName =
+                        AppDatabase.getDatabase(requireContext())?.garnishDao()?.getNameById(rtm.id)
                     curatedGarnishModel.name = garnishName
                     curatedGarnishModel.fkIngredientGarnish = rtm.fkIngredientGarnish
                     curatedGarnishModel.fkRecipeDisp = rtm.fkCustomRecipeDisp

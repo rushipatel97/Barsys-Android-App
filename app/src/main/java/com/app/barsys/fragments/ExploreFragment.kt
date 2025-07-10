@@ -511,7 +511,8 @@ class ExploreFragment : Fragment() {
 
     fun setCocktailsStarterKit() {
         cocktailsStarterKit.clear()
-        val playLists = AppDatabase.getDatabase(requireActivity())?.playlistDao()?.allStarterKitLimit
+        val playLists =
+            AppDatabase.getDatabase(requireActivity())?.playlistDao()?.allStarterKitLimit
         if (!playLists.isNullOrEmpty()) {
             /*val filteredMixlistsFor360 = Config.get360FilteredMixlist(requireContext(), playLists)*/
             cocktailsStarterKit.addAll(playLists)
@@ -848,11 +849,11 @@ class ExploreFragment : Fragment() {
                 )?.userInventoryMixerDao()?.allCurated!!
 
             if (userInventoryBaseModels.isNotEmpty() || userInventoryMixerModels.isNotEmpty()) {
-                lblAddIngredients.visibility =View.GONE
+                lblAddIngredients.visibility = View.GONE
                 txtSetmybar.text = "Add Ingredients to My Bar"
 
             } else {
-                lblAddIngredients.visibility =View.VISIBLE
+                lblAddIngredients.visibility = View.VISIBLE
                 txtSetmybar.text = "Setup My Bar"
             }
             layout7.visibility = View.GONE
@@ -867,9 +868,10 @@ class ExploreFragment : Fragment() {
             val intent = Intent(requireActivity(), MyBarActivity::class.java)
             intent.putExtra(Constants.isFromControlCenter, true)
             requireActivity().startActivity(intent)
-       //     (activity as? HomeActivity)?.navigateToCraftParent()
+            //     (activity as? HomeActivity)?.navigateToCraftParent()
         }
     }
+
     fun logEvent(
         context: Context,
         eventName: String,

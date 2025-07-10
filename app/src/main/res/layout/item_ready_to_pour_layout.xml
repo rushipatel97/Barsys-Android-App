@@ -12,8 +12,8 @@
         <com.makeramen.roundedimageview.RoundedImageView
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:src="@color/bottom_sheet_bg"
             android:scaleType="fitXY"
+            android:src="@color/bottom_sheet_bg"
             app:riv_corner_radius="19dp" />
 
         <com.makeramen.roundedimageview.RoundedImageView

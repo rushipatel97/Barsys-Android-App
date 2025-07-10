@@ -15,7 +15,7 @@ object ApiClientAIChatBot {
     private val retrofit: Retrofit by lazy {
         val httpClient: OkHttpClient = OkHttpClient.Builder()
             .readTimeout(60, TimeUnit.SECONDS).connectTimeout(60, TimeUnit.SECONDS).build()
-      Retrofit.Builder()
+        Retrofit.Builder()
             .baseUrl(BASE_URL_CI)
             .client(httpClient)
             .addConverterFactory(GsonConverterFactory.create())

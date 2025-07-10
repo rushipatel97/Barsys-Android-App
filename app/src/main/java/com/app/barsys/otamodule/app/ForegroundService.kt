@@ -44,9 +44,9 @@ import com.app.barsys.application.BarsysApplication.Companion.message
 import com.app.barsys.application.BarsysApplication.Companion.showNotif
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.BLservice
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.otamodule.ble.LEManager
 import com.app.barsys.otamodule.ble.LeManagerCallbacks
+import com.app.barsys.services.BluetoothService
 import no.nordicsemi.android.ble.BleManager
 import no.nordicsemi.android.ble.BuildConfig
 import no.nordicsemi.android.ble.data.Data
@@ -103,17 +103,17 @@ class ForegroundService : Service(), DataListener {
 
         DataReceiver.bindListener(this)
 
-        if (isSendMessage){
+        if (isSendMessage) {
             val byteArray = message
             sendData(byteArray.toByteArray())
-        }else {
+        } else {
             if (BluetoothService.mBindedService!!.activity != null) {
                 ((BluetoothService.mBindedService!!.activity) as BaseActivity).startUplaod()
             }
         }
     }
 
-    fun sendData(data: ByteArray): Boolean{
+    fun sendData(data: ByteArray): Boolean {
         return if (bleManager != null) {
             (bleManager as LEManager).writeBytes(fastMode, data)
         } else {
@@ -121,9 +121,15 @@ class ForegroundService : Service(), DataListener {
         }
     }
 
-    private fun transmitData(data: ByteArray, progress: Int, context: Context): Boolean{
+    private fun transmitData(data: ByteArray, progress: Int, context: Context): Boolean {
         return if (bleManager != null) {
-            (bleManager as LEManager).transmitData(fastMode, data, progress, context, this@ForegroundService::onProgress)
+            (bleManager as LEManager).transmitData(
+                fastMode,
+                data,
+                progress,
+                context,
+                this@ForegroundService::onProgress
+            )
         } else {
             false
         }
@@ -143,7 +149,8 @@ class ForegroundService : Service(), DataListener {
         (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancelAll()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val notificationMgr = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+            val notificationMgr =
+                getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             notificationMgr.deleteNotificationChannel(NOTIFICATION_CHANNEL)
         }
 
@@ -151,7 +158,9 @@ class ForegroundService : Service(), DataListener {
     }
 
     private fun cancelNotification(notifyId: Int, context: Context) {
-        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(notifyId)
+        (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(
+            notifyId
+        )
     }
 
 
@@ -162,10 +171,10 @@ class ForegroundService : Service(), DataListener {
         } else {
             this.startID = startId
 
-            if (intent.hasExtra("origin")){
-                Log.d("-------","Service started on device boot")
+            if (intent.hasExtra("origin")) {
+                Log.d("-------", "Service started on device boot")
             } else {
-                val notification = notify(getString(R.string.scan), false,  SERVICE_ID)
+                val notification = notify(getString(R.string.scan), false, SERVICE_ID)
                 startForeground(SERVICE_ID, notification)
 
                 connected = false
@@ -180,7 +189,8 @@ class ForegroundService : Service(), DataListener {
 
     fun notify(text: String, priority: Boolean, id: Int): Notification {
         val intent = Intent(context, HomeActivity::class.java)
-        val pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+        val pendingIntent =
+            PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
         val notBuild = NotificationCompat.Builder(context, NOTIFICATION_CHANNEL)
         notBuild.setSmallIcon(R.drawable.logo_app)
         notBuild.color = ContextCompat.getColor(this, R.color.purple_500)
@@ -197,25 +207,34 @@ class ForegroundService : Service(), DataListener {
             notBuild.setShowWhen(false)
         }
         notBuild.setOnlyAlertOnce(true)
-        val notification= notBuild.build()
+        val notification = notBuild.build()
         notificationChannel(priority, context).notify(id, notification)
         return notification
     }
 
     @TargetApi(Build.VERSION_CODES.O)
     private fun notificationChannel(priority: Boolean, context: Context): NotificationManager {
-        val notificationMgr = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val notificationMgr =
+            context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 
             val notificationChannel: NotificationChannel
-            if (priority){
-                notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL, BuildConfig.APPLICATION_ID, NotificationManager.IMPORTANCE_HIGH)
+            if (priority) {
+                notificationChannel = NotificationChannel(
+                    NOTIFICATION_CHANNEL,
+                    BuildConfig.APPLICATION_ID,
+                    NotificationManager.IMPORTANCE_HIGH
+                )
                 notificationChannel.description = context.getString(R.string.channel_desc)
                 notificationChannel.lightColor = ContextCompat.getColor(context, R.color.purple_700)
                 notificationChannel.enableLights(true)
                 notificationChannel.enableVibration(true)
             } else {
-                notificationChannel = NotificationChannel(NOTIFICATION_CHANNEL, BuildConfig.APPLICATION_ID, NotificationManager.IMPORTANCE_MIN)
+                notificationChannel = NotificationChannel(
+                    NOTIFICATION_CHANNEL,
+                    BuildConfig.APPLICATION_ID,
+                    NotificationManager.IMPORTANCE_MIN
+                )
                 notificationChannel.description = context.getString(R.string.channel_desc)
                 notificationChannel.lightColor = ContextCompat.getColor(context, R.color.purple_700)
                 notificationChannel.enableLights(false)
@@ -243,7 +262,7 @@ class ForegroundService : Service(), DataListener {
             super.onDeviceReady(device)
             connected = true
 
-            if (isSendMessage){
+            if (isSendMessage) {
                 val byteArray = message
                 sendData(byteArray.toByteArray())
             }
@@ -313,7 +332,7 @@ class ForegroundService : Service(), DataListener {
             val next = ((data.getByte(1)!!.toPInt()) * 256) + (data.getByte(2)!!.toPInt())
             sendData(context, next)
         }
-        if (data.getByte(0) == (0xAA).toByte()){
+        if (data.getByte(0) == (0xAA).toByte()) {
             fastMode = data.getByte(1) == (0x01).toByte()
             // Toast.makeText(context, "Fastmode: $fastMode", Toast.LENGTH_SHORT).show()
             if (fastMode) {
@@ -329,17 +348,18 @@ class ForegroundService : Service(), DataListener {
                 cancelNotification(SERVICE_ID2, context)
             }, 2000)
         }
-        if (data.getByte(0) == (0x0F).toByte()){
-            val textArray = ByteArray(data.size()-1)
-            for (x in 1 until data.size()){
-                textArray[x-1] = data.getByte(x)!!
+        if (data.getByte(0) == (0x0F).toByte()) {
+            val textArray = ByteArray(data.size() - 1)
+            for (x in 1 until data.size()) {
+                textArray[x - 1] = data.getByte(x)!!
             }
             ProgressReceiver().getProgress(101, String(textArray))
         }
 
         //Complete update code
         if (data.getByte(0) == (0xFA).toByte()) {
-            val ver = String.format("v%01d.%02d", data.getByte(1)!!.toPInt(), data.getByte(2)!!.toPInt())
+            val ver =
+                String.format("v%01d.%02d", data.getByte(1)!!.toPInt(), data.getByte(2)!!.toPInt())
             //textView.text = "${FG.deviceName}\t$ver"
         }
 
@@ -351,11 +371,11 @@ class ForegroundService : Service(), DataListener {
             reponsebuilder.append(Integer.toHexString(value.toString().toInt())).append(", ")
         }
 
-       /* if (BluetoothService.mBindedService.activity is MakeDrinkActivity){
-            (BluetoothService.mBindedService.activity as MakeDrinkActivity).setReadData(message);
-        }else if(BluetoothService.mBindedService.activity is BaseActivity){
-            (BluetoothService.mBindedService.activity as BaseActivity).logMessage(message);
-        }*/
+        /* if (BluetoothService.mBindedService.activity is MakeDrinkActivity){
+             (BluetoothService.mBindedService.activity as MakeDrinkActivity).setReadData(message);
+         }else if(BluetoothService.mBindedService.activity is BaseActivity){
+             (BluetoothService.mBindedService.activity as BaseActivity).logMessage(message);
+         }*/
     }
 
     private fun convert(data: ByteArray): String {
@@ -366,10 +386,10 @@ class ForegroundService : Service(), DataListener {
         return sb.toString()
     }
 
-    fun uploadData(context: Context){
+    fun uploadData(context: Context) {
         var current = 0
         val thread = Thread {
-            while (current < parts){
+            while (current < parts) {
                 sendData(context, current)
                 current++
             }

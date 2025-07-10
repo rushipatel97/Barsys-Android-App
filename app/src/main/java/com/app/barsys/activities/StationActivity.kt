@@ -471,6 +471,7 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
         }
         dialog.show()
     }
+
     private fun openDeviceConnectedDialog() {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)

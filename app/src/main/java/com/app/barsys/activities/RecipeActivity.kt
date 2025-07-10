@@ -49,7 +49,6 @@ import com.app.barsys.database.UserPlayListsTable
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.interfaces.ResponseInterface
-import com.app.barsys.models.ActInfo
 import com.app.barsys.models.BarsysInstacartModelForRecipe
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel

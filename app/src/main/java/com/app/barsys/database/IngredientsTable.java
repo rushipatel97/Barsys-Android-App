@@ -18,53 +18,89 @@ import java.util.ArrayList;
 @Entity(tableName = "ingredients")
 public class IngredientsTable implements Parcelable {
 
+    public static final Creator<IngredientsTable> CREATOR = new Creator<IngredientsTable>() {
+        @Override
+        public IngredientsTable createFromParcel(Parcel source) {
+            return new IngredientsTable(source);
+        }
+
+        @Override
+        public IngredientsTable[] newArray(int size) {
+            return new IngredientsTable[size];
+        }
+    };
     @PrimaryKey
     public int id;
-
     @ColumnInfo(name = "name")
     public String name;
-
     @ColumnInfo(name = "baseSponsor")
     public String baseSponsor;
-
     @ColumnInfo(name = "baseSponsorImage")
     public String baseSponsorImage;
-
     @ColumnInfo(name = "addedByAdminId")
     public int addedByAdminId;
-
     @ColumnInfo(name = "lastModifiedByAdminId")
     public int lastModifiedByAdminId;
-
     @ColumnInfo(name = "created")
     public String created;
-
     @ColumnInfo(name = "updated")
     public String updated;
-
     @ColumnInfo(name = "ingredient_quantity")
     public int ingredient_quantity;
-
     @ColumnInfo(name = "upc_number")
     public String upc_number;
-
     @ColumnInfo(name = "brand")
     public int brand;
-
     @ColumnInfo(name = "parent_ingredient_id")
     public int parent_ingredient_id;
-
     @ColumnInfo(name = "is_zero_proof")
     public String zero_proof = "0";
-
     @Ignore
     public String quantity;
-
     @Ignore
     public int whichIngredient;
-
     @Ignore
     public int isCustom;
+
+    public IngredientsTable() {
+    }
+
+    public IngredientsTable(int id, String name, String baseSponsor, String baseSponsorImage, int addedByAdminId, int lastModifiedByAdminId, String created,
+                            String updated, String upc_number, int brand, int parent_ingredient_id, String quantity, int whichIngredient, int isCustom) {
+        this.id = id;
+        this.name = name;
+        this.baseSponsor = baseSponsor;
+        this.baseSponsorImage = baseSponsorImage;
+        this.addedByAdminId = addedByAdminId;
+        this.lastModifiedByAdminId = lastModifiedByAdminId;
+        this.created = created;
+        this.updated = updated;
+        this.upc_number = upc_number;
+        this.brand = brand;
+        this.parent_ingredient_id = parent_ingredient_id;
+        this.quantity = quantity;
+        this.whichIngredient = whichIngredient;
+        this.isCustom = isCustom;
+        this.zero_proof = zero_proof;
+    }
+
+    protected IngredientsTable(Parcel in) {
+        this.id = in.readInt();
+        this.name = in.readString();
+        this.baseSponsor = in.readString();
+        this.baseSponsorImage = in.readString();
+        this.addedByAdminId = in.readInt();
+        this.lastModifiedByAdminId = in.readInt();
+        this.created = in.readString();
+        this.updated = in.readString();
+        this.ingredient_quantity = in.readInt();
+        this.upc_number = in.readString();
+        this.brand = in.readInt();
+        this.parent_ingredient_id = in.readInt();
+        this.quantity = in.readString();
+        this.whichIngredient = in.readInt();
+        this.zero_proof = in.readString();
+    }
 
     public static ArrayList<IngredientsTable> getIngredients(JsonElement jsonElement) {
         ArrayList<IngredientsTable> ingredients = new ArrayList<>();
@@ -141,56 +177,4 @@ public class IngredientsTable implements Parcelable {
         this.isCustom = source.readInt();
         this.zero_proof = source.readString();
     }
-
-    public IngredientsTable() {
-    }
-
-    public IngredientsTable(int id, String name, String baseSponsor, String baseSponsorImage, int addedByAdminId, int lastModifiedByAdminId, String created,
-                            String updated, String upc_number, int brand, int parent_ingredient_id, String quantity, int whichIngredient, int isCustom) {
-        this.id = id;
-        this.name = name;
-        this.baseSponsor = baseSponsor;
-        this.baseSponsorImage = baseSponsorImage;
-        this.addedByAdminId = addedByAdminId;
-        this.lastModifiedByAdminId = lastModifiedByAdminId;
-        this.created = created;
-        this.updated = updated;
-        this.upc_number = upc_number;
-        this.brand = brand;
-        this.parent_ingredient_id = parent_ingredient_id;
-        this.quantity = quantity;
-        this.whichIngredient = whichIngredient;
-        this.isCustom = isCustom;
-        this.zero_proof = zero_proof;
-    }
-
-    protected IngredientsTable(Parcel in) {
-        this.id = in.readInt();
-        this.name = in.readString();
-        this.baseSponsor = in.readString();
-        this.baseSponsorImage = in.readString();
-        this.addedByAdminId = in.readInt();
-        this.lastModifiedByAdminId = in.readInt();
-        this.created = in.readString();
-        this.updated = in.readString();
-        this.ingredient_quantity = in.readInt();
-        this.upc_number = in.readString();
-        this.brand = in.readInt();
-        this.parent_ingredient_id = in.readInt();
-        this.quantity = in.readString();
-        this.whichIngredient = in.readInt();
-        this.zero_proof = in.readString();
-    }
-
-    public static final Creator<IngredientsTable> CREATOR = new Creator<IngredientsTable>() {
-        @Override
-        public IngredientsTable createFromParcel(Parcel source) {
-            return new IngredientsTable(source);
-        }
-
-        @Override
-        public IngredientsTable[] newArray(int size) {
-            return new IngredientsTable[size];
-        }
-    };
 }

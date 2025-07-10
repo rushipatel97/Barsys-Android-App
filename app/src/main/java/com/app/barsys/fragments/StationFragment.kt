@@ -296,7 +296,7 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                     for (i in (activity as StationActivity).ingredientsList.indices) {
                         addFakeStationDataForPartyMode(i)
                     }
-                    var currentTimeMillis : Long? = null
+                    var currentTimeMillis: Long? = null
                     btnStartHosting.setOnClickListener {
                         ivBack.isEnabled = false
                         if (currentTimeMillis != null) {
@@ -656,26 +656,31 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                 qtyOneStation.text = "+"
                 nameOneStation.text = ""
             }
+
             2 -> {
                 qtyTwoStationProgress.progress = 0
                 qtyTwoStation.text = "+"
                 nameTwoStation.text = ""
             }
+
             3 -> {
                 qtyThreeStationProgress.progress = 0
                 qtyThreeStation.text = "+"
                 nameThreeStation.text = ""
             }
+
             4 -> {
                 qtyFourStationProgress.progress = 0
                 qtyFourStation.text = "+"
                 nameFourStation.text = ""
             }
+
             5 -> {
                 qtyFiveStationProgress.progress = 0
                 qtyFiveStation.text = "+"
                 nameFiveStation.text = ""
             }
+
             6 -> {
                 qtySixStationProgress.progress = 0
                 qtySixStation.text = "+"

@@ -112,21 +112,30 @@ class DOBActivity : BaseActivity(), EditTextImeBackListener, ResponseInterface {
             val month = editText3Str + editText4Str
             val year = editText5Str + editText6Str + editText7Str + editText8Str
             if (month.toInt() > 12) {
-                Commons.showMessage(this, resources.getString(R.string.str_please_enter_valid_month))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_enter_valid_month)
+                )
                 return@setOnClickListener
             }
 
             val invalid: Boolean = checkForMonth(month, year, dayDate)
 
             if (invalid) {
-                Commons.showMessage(this, resources.getString(R.string.str_please_enter_a_valid_date))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_enter_a_valid_date)
+                )
                 return@setOnClickListener
             }
 
             val date =
                 "$editText1Str$editText2Str/$editText3Str$editText4Str/$editText5Str$editText6Str$editText7Str$editText8Str"
             if (getAge(date) > 120) {
-                Commons.showMessage(this, resources.getString(R.string.str_please_enter_a_valid_year))
+                Commons.showMessage(
+                    this,
+                    resources.getString(R.string.str_please_enter_a_valid_year)
+                )
                 return@setOnClickListener
             }
 

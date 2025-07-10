@@ -11,7 +11,7 @@ import com.app.barsys.R
 
 class MyProgressDialog private constructor(context: Context) : Dialog(context, R.style.NewDialog) {
     companion object {
-         var dialog: MyProgressDialog? = null
+        var dialog: MyProgressDialog? = null
         lateinit var progressBar: ProgressBar
 
         @JvmOverloads

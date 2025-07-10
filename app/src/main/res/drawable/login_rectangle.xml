@@ -3,9 +3,9 @@
     android:height="61dp"
     android:viewportWidth="60"
     android:viewportHeight="61">
-  <path
-      android:strokeWidth="1"
-      android:pathData="M10,0.5L50,0.5A9.5,9.5 0,0 1,59.5 10L59.5,51A9.5,9.5 0,0 1,50 60.5L10,60.5A9.5,9.5 0,0 1,0.5 51L0.5,10A9.5,9.5 0,0 1,10 0.5z"
-      android:fillColor="#00000000"
-      android:strokeColor="#ffffff"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M10,0.5L50,0.5A9.5,9.5 0,0 1,59.5 10L59.5,51A9.5,9.5 0,0 1,50 60.5L10,60.5A9.5,9.5 0,0 1,0.5 51L0.5,10A9.5,9.5 0,0 1,10 0.5z"
+        android:strokeWidth="1"
+        android:strokeColor="#ffffff" />
 </vector>

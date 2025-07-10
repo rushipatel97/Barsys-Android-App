@@ -38,7 +38,7 @@ class ReadyToPourAdapter(
         val readyToPourTitleTv: TextView = itemView.findViewById(R.id.titleTv)
         val infoTv: TextView = itemView.findViewById(R.id.subTitleTv)
         val arrowTv: TextView = itemView.findViewById(R.id.arrowTv)
-       // val countTv: TextView = itemView.findViewById(R.id.countTv)
+        // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ReadyToPourViewHolder {
@@ -58,16 +58,16 @@ class ReadyToPourAdapter(
         holder.arrowTv.text = "Craft"
         holder.infoTv.text = Html.fromHtml(readyToPour.description)
 
-         val count =
-             (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)
+        val count =
+            (readyToPour.curatedIngredientsGarnishModels.size + readyToPour.curatedIngredientsBaseModels.size + readyToPour.curatedMixersBaseModels.size)
 
-       // val count = holder.infoTv.text.split(",").size
+        // val count = holder.infoTv.text.split(",").size
         //holder.countTv.text = "(" + count + ")"
-        Log.e("TAG", "onBindViewHolder like: "+readyToPour.likedByYou)
+        Log.e("TAG", "onBindViewHolder like: " + readyToPour.likedByYou)
         setLikeDislike(readyToPour.likedByYou, holder.likeIv)
 
         holder.likeIv.setOnClickListener {
-            Log.e("TAG", "onBindViewHolder like: "+readyToPour.likedByYou)
+            Log.e("TAG", "onBindViewHolder like: " + readyToPour.likedByYou)
             val likeUnlikeModel: LikeUnlikeModel
             if (readyToPour.likedByYou == 1) {
                 readyToPour.likedByYou = 0

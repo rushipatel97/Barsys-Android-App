@@ -14,12 +14,10 @@ import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
-import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import com.app.barsys.BuildConfig
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
-import com.app.barsys.activities.BlogDetailsActivity
 import com.app.barsys.activities.CrowdFavoritesListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoRecipeActivity
@@ -27,7 +25,6 @@ import com.app.barsys.activities.MixDetailsActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.activities.RecipeActivity
-import com.app.barsys.activities.SaveDrinkActivity
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.baseclass.BaseActivity.Companion.activity

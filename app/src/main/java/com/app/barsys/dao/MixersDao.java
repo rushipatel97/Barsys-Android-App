@@ -7,8 +7,6 @@ import androidx.room.OnConflictStrategy;
 import androidx.room.Query;
 import androidx.room.Update;
 
-
-import com.app.barsys.database.IngredientsTable;
 import com.app.barsys.database.MixersTable;
 
 import java.util.ArrayList;

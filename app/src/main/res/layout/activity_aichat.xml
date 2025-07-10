@@ -37,9 +37,9 @@
 
     <TextView
         android:id="@+id/lblTitle"
-        android:layout_below="@+id/lyHeader"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_below="@+id/lyHeader"
         android:layout_marginTop="@dimen/_60sdp"
         android:fontFamily="@font/sf_pro_display_medium"
         android:paddingStart="@dimen/_14sdp"
@@ -51,10 +51,10 @@
     <!-- RecyclerView -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvChat"
-        android:layout_below="@+id/lyHeader"
-        android:layout_above="@+id/aiChateditView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_above="@+id/aiChateditView"
+        android:layout_below="@+id/lyHeader"
         android:layout_marginStart="@dimen/_14sdp"
         android:layout_marginEnd="@dimen/_14sdp"
         tools:itemCount="1"
@@ -113,15 +113,15 @@
             android:id="@+id/ivAlbums"
             android:layout_width="@dimen/_36sdp"
             android:layout_height="@dimen/_36sdp"
-            android:layout_marginEnd="@dimen/_6sdp"
             android:layout_marginStart="@dimen/_12sdp"
+            android:layout_marginEnd="@dimen/_6sdp"
             android:src="@drawable/iv_albums" />
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_toEndOf="@id/ivAlbums"
             android:layout_marginEnd="@dimen/_12sdp"
+            android:layout_toEndOf="@id/ivAlbums"
             android:background="@drawable/ai_chat_edit_bg">
 
             <EditText

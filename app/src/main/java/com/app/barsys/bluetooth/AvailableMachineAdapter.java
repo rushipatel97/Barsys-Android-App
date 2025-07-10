@@ -23,16 +23,6 @@ public class AvailableMachineAdapter extends RecyclerView.Adapter<AvailableMachi
     private final AvailableMachinesDialog availableMachinesDialog;
     public Dialog dialog = null;
 
-    static class MyViewHolder extends RecyclerView.ViewHolder {
-
-        private final TextView textView;
-
-        MyViewHolder(View view) {
-            super(view);
-            textView = view.findViewById(R.id.textView);
-        }
-    }
-
     public AvailableMachineAdapter(ArrayList<BLEdevice> list, BLservice bLservice,
                                    Activity activity, AvailableMachinesDialog availableMachinesDialog) {
         this.list = list;
@@ -84,5 +74,15 @@ public class AvailableMachineAdapter extends RecyclerView.Adapter<AvailableMachi
             return 0;
         }
         return list.size();
+    }
+
+    static class MyViewHolder extends RecyclerView.ViewHolder {
+
+        private final TextView textView;
+
+        MyViewHolder(View view) {
+            super(view);
+            textView = view.findViewById(R.id.textView);
+        }
     }
 }

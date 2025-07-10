@@ -31,7 +31,7 @@ import android.content.Context
 import com.app.barsys.otamodule.app.DataReceiver
 import no.nordicsemi.android.ble.BleManager
 import no.nordicsemi.android.ble.BleManagerCallbacks
-import java.util.*
+import java.util.UUID
 
 /**
  * Implements BLEManager
@@ -44,11 +44,11 @@ class LEManager(context: Context) : BleManager<LeManagerCallbacks>(context) {
 
     companion object {
         const val MTU = 512
-        val OTA_SERVICE_UUID2:      UUID = UUID.fromString("fb1e4001-54ae-4a28-9f74-dfccb248601d")
+        val OTA_SERVICE_UUID2: UUID = UUID.fromString("fb1e4001-54ae-4a28-9f74-dfccb248601d")
         val OTA_TX_CHARACTERISTIC2: UUID = UUID.fromString("fb1e4002-54ae-4a28-9f74-dfccb248601d")
         val OTA_RX_CHARACTERISTIC2: UUID = UUID.fromString("fb1e4003-54ae-4a28-9f74-dfccb248601d")
 
-        val OTA_SERVICE_UUID:      UUID = UUID.fromString("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
+        val OTA_SERVICE_UUID: UUID = UUID.fromString("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
         val OTA_TX_CHARACTERISTIC: UUID = UUID.fromString("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")
         val OTA_RX_CHARACTERISTIC: UUID = UUID.fromString("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")
     }
@@ -68,8 +68,14 @@ class LEManager(context: Context) : BleManager<LeManagerCallbacks>(context) {
      */
 
 
-    fun transmitData(fastMode: Boolean, bytes: ByteArray, progress: Int, context: Context, listener: (Int, Context) -> Unit): Boolean{
-        return if (isConnected && isReady && otaTxCharacteristic != null){
+    fun transmitData(
+        fastMode: Boolean,
+        bytes: ByteArray,
+        progress: Int,
+        context: Context,
+        listener: (Int, Context) -> Unit
+    ): Boolean {
+        return if (isConnected && isReady && otaTxCharacteristic != null) {
             requestMtu(MTU).enqueue()
             val send = writeCharacteristic(otaTxCharacteristic, bytes)
                 .with { device, data ->
@@ -82,7 +88,7 @@ class LEManager(context: Context) : BleManager<LeManagerCallbacks>(context) {
                     //Timber.d("Data sent")
                     listener(progress, context)
                 }
-            if (fastMode){
+            if (fastMode) {
                 send.split().enqueue()
             } else {
                 send.enqueue()
@@ -97,7 +103,7 @@ class LEManager(context: Context) : BleManager<LeManagerCallbacks>(context) {
         return if (isConnected && isReady && otaTxCharacteristic != null) {
             requestMtu(MTU).enqueue()
             val send = writeCharacteristic(otaTxCharacteristic, bytes)
-            if (fastMode){
+            if (fastMode) {
                 send.split().enqueue()
             } else {
                 send.enqueue()
@@ -154,7 +160,7 @@ class LEManager(context: Context) : BleManager<LeManagerCallbacks>(context) {
                 if (otaRxCharacteristic == null) {
                     otaRxCharacteristic = gattService.getCharacteristic(OTA_RX_CHARACTERISTIC)
                 }
-            }else{
+            } else {
                 gattService = gatt.getService(OTA_SERVICE_UUID2)
                 if (gattService != null) {
                     if (otaTxCharacteristic == null) {

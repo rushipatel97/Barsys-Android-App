@@ -20,7 +20,7 @@ class BarsBrandsMixologistsModel(
     val imageUrl: String,
     val location: String,
     val recipeCount: Int
-): Parcelable {
+) : Parcelable {
     constructor(parcel: Parcel) : this(
         parcel.readInt(),
         parcel.readString()!!,

@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.app.Activity
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import com.app.barsys.R
 import com.app.barsys.baseclass.BaseActivity

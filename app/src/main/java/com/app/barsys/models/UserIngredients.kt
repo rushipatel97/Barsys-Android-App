@@ -102,6 +102,7 @@ class UserIngredients : Parcelable {
         override fun newArray(size: Int): Array<UserIngredients?> {
             return arrayOfNulls(size)
         }
+
         fun getUserIngredients(jsonElement: JsonElement): ArrayList<UserIngredients> {
             val userIngredients = ArrayList<UserIngredients>()
             if (jsonElement is JsonArray) {

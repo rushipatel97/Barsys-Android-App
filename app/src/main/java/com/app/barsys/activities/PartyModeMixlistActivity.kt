@@ -118,11 +118,13 @@ class PartyModeMixlistActivity : BaseActivity() {
                             ?.getAllRecipes(item.playListId)
                     if (userPlaylistRecipe != null) {
                         for (u in userPlaylistRecipe) {
-                            val userRecipe = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(u)
+                            val userRecipe =
+                                AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(u)
                             if (userRecipe != null) {
                                 userRecipeModels.add(userRecipe)
                             } else {
-                                val recipe = AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(u)
+                                val recipe =
+                                    AppDatabase.getDatabase(this)?.recipeDao()?.getFromId(u)
                                 if (recipe != null) {
                                     val userRecipeModel = UserRecipeModel()
                                     userRecipeModel.id = recipe.id

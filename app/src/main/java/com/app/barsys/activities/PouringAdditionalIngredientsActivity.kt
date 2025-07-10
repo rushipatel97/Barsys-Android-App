@@ -65,7 +65,8 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
         nextTv = findViewById(R.id.next_tv)
         val cocktailsName: TextView = findViewById(R.id.cocktails_name_tv)
         val recyclerView: RecyclerView = findViewById(R.id.recyclerView)
-        val statEventIngredients: ArrayList<StatEventIngredients>? = intent.getParcelableArrayListExtra("statEventIngredients")
+        val statEventIngredients: ArrayList<StatEventIngredients>? =
+            intent.getParcelableArrayListExtra("statEventIngredients")
 
         cocktailsName.text = recipeModel!!.name
 
@@ -79,7 +80,7 @@ class PouringAdditionalIngredientsActivity : BaseActivity() {
         nextTv.setOnClickListener {
             val intent = Intent(this, PouringDrinkCompletedActivity::class.java)
             intent.putExtra("recipeId", recipeModel!!.id)
-            intent.putExtra("statEventIngredients",statEventIngredients)
+            intent.putExtra("statEventIngredients", statEventIngredients)
             if (recipeModel!!.id == 0) {
                 intent.putExtra("liquorItemList", liquorItemList)
                 intent.putExtra("mixerItemList", mixerItemList)

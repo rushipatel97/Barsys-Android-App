@@ -2,7 +2,6 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,21 +10,14 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
-import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoRecipeActivity
 import com.app.barsys.activities.MixDetailsActivity
-import com.app.barsys.activities.MixListDetailsActivity
 import com.app.barsys.activities.RecipeActivity
 import com.app.barsys.activities.ShowMixlistActivity
-import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.baseclass.BaseActivity.Companion.activity
-import com.app.barsys.database.AppDatabase
-import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Commons
-import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.LoginFlowDialogs
@@ -129,7 +121,7 @@ class MixListDetailsAdapter(
                         intent,
                         Constants.MoreOptionRequestCode
                     )
-                }else{
+                } else {
                     (mContext as ShowMixlistActivity).startActivityForResult(
                         intent,
                         Constants.MoreOptionRequestCode

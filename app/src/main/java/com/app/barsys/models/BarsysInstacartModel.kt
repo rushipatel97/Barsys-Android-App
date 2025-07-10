@@ -4,7 +4,7 @@ data class BarsysInstacartModelForMixlist(
     val servings: Int?,
     val partner_linkback_url: String?,
     val mixlist_id: Int?,
-    val custom:Boolean?
+    val custom: Boolean?
 )
 
 data class BarsysInstacartModelForRecipe(

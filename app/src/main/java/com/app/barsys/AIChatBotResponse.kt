@@ -3,12 +3,12 @@ package com.app.barsys
 import java.io.Serializable
 
 data class AIChatBotResponse(
-    val userMessage: String="",
+    val userMessage: String = "",
     val imageUrl: String = "",
     val isUserMessage: Boolean = false,
     val actions: ArrayList<CocktailAction> = arrayListOf(),
-    val conversation_id: String="",
-    val reply: String="",
+    val conversation_id: String = "",
+    val reply: String = "",
 ) : Serializable
 
 data class CocktailAction(

@@ -4,7 +4,6 @@ import android.os.Parcel
 import android.os.Parcelable
 import androidx.room.ColumnInfo
 import androidx.room.Entity
-import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
@@ -53,6 +52,7 @@ class BarsModel : Parcelable {
         recipes = parseRecipes(jsonObject.getAsJsonArray("recipes"))
         recipeCount = Config.getJsonInt(jsonObject, "recipe_count")
     }
+
     private fun parseRecipes(jsonArray: JsonArray): List<RecipeIDNameModel> {
         return jsonArray.map {
             val recipeObj = it.asJsonObject
@@ -62,6 +62,7 @@ class BarsModel : Parcelable {
             )
         }
     }
+
     override fun describeContents(): Int {
         return 0
     }
@@ -110,6 +111,7 @@ class BarsModel : Parcelable {
         }
     }
 }
+
 class RecipeTypeConverter {
     @TypeConverter
     fun fromRecipeList(recipes: List<RecipeIDNameModel>): String {

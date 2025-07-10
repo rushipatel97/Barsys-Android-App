@@ -31,7 +31,8 @@ class ProgressReceiver {
             mListener = listener
         }
     }
-    fun getProgress(progress: Int, text: String){
+
+    fun getProgress(progress: Int, text: String) {
         mListener.onProgress(progress, text)
     }
 }

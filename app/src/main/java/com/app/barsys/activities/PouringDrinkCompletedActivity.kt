@@ -2,7 +2,6 @@ package com.app.barsys.activities
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -240,7 +239,10 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     homeScreenBroadCast.putExtra("fromRecipeDetails", true)
                     if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                         homeScreenBroadCast.putExtra("isFromParentChildCheck", true)
-                        homeScreenBroadCast.putExtra("parentChildMapJson", Gson().toJson(parentChildMap))
+                        homeScreenBroadCast.putExtra(
+                            "parentChildMapJson",
+                            Gson().toJson(parentChildMap)
+                        )
                     }
                     homeScreenBroadCast.putExtra("isCustom", recipeModel?.isCustom == 1)
                     sendBroadcast(homeScreenBroadCast)

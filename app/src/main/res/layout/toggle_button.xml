@@ -13,7 +13,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@drawable/rounded_rectangle_radius_color"/>
+        android:background="@drawable/rounded_rectangle_radius_color" />
 
     <ImageView
         android:id="@+id/cross"
@@ -37,17 +37,17 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:padding="3dp"
             android:contentDescription="@string/app_name"
+            android:padding="3dp"
             android:src="@drawable/search_icon" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginStart="16dp"
+            android:fontFamily="@font/sf_pro_display_medium"
             android:gravity="center"
             android:text="Search"
-            android:fontFamily="@font/sf_pro_display_medium"
             android:textColor="@color/white"
             android:textSize="16dp" />
     </LinearLayout>
@@ -63,17 +63,17 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:padding="3dp"
             android:contentDescription="@string/app_name"
+            android:padding="3dp"
             android:src="@drawable/my_bar_img" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginStart="16dp"
+            android:fontFamily="@font/sf_pro_display_medium"
             android:gravity="center"
             android:text="My Bar"
-            android:fontFamily="@font/sf_pro_display_medium"
             android:textColor="@color/white"
             android:textSize="16dp" />
     </LinearLayout>
@@ -89,19 +89,19 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:tint="@color/white"
-            android:padding="3dp"
             android:contentDescription="@string/app_name"
+            android:padding="3dp"
             android:src="@drawable/barsys_icon_explore"
+            android:tint="@color/white"
             app:tint="@color/white" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginStart="16dp"
+            android:fontFamily="@font/sf_pro_display_medium"
             android:gravity="center"
             android:text="Explore"
-            android:fontFamily="@font/sf_pro_display_medium"
             android:textColor="@color/white"
             android:textSize="16dp" />
     </LinearLayout>
@@ -117,17 +117,17 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:padding="4dp"
             android:contentDescription="@string/app_name"
+            android:padding="4dp"
             android:src="@drawable/create_img" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginStart="16dp"
+            android:fontFamily="@font/sf_pro_display_medium"
             android:gravity="center"
             android:text="Create"
-            android:fontFamily="@font/sf_pro_display_medium"
             android:textColor="@color/white"
             android:textSize="16dp" />
     </LinearLayout>
@@ -141,17 +141,17 @@
         <ImageView
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:padding="3dp"
             android:contentDescription="@string/app_name"
+            android:padding="3dp"
             android:src="@drawable/home" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="30dp"
             android:layout_marginStart="16dp"
+            android:fontFamily="@font/sf_pro_display_medium"
             android:gravity="center"
             android:text="Home"
-            android:fontFamily="@font/sf_pro_display_medium"
             android:textColor="@color/white"
             android:textSize="16dp" />
     </LinearLayout>

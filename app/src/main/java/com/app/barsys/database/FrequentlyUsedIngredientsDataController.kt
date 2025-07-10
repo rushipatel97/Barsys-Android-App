@@ -1,7 +1,5 @@
 package com.app.barsys.database
 
-import com.app.barsys.dao.IngredientsDao
-
 import android.content.Context
 import androidx.room.Room
 import kotlinx.coroutines.Dispatchers

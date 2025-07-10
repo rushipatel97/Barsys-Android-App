@@ -192,14 +192,16 @@ class PartyModeAddRecipes : BaseActivity(), PartyModeAddRecipesAdapter.Ingredien
         var ingredientsMisMatch = false
         outerLoop@ for (station in stationItemList!!) {
             for (base in recipeModel.curatedIngredientsBaseModels) {
-                val parent_ingredient_id = AppDatabase.getDatabase(this)?.ingredientsDao()?.getParentIngredientId(base.id)
+                val parent_ingredient_id =
+                    AppDatabase.getDatabase(this)?.ingredientsDao()?.getParentIngredientId(base.id)
                 if (parent_ingredient_id != station.ingredient) {
                     ingredientsMisMatch = true
                     break@outerLoop
                 }
             }
             for (mixer in recipeModel.curatedMixersBaseModels) {
-                val parent_ingredient_id = AppDatabase.getDatabase(this)?.mixersDao()?.getParentIngredientId(mixer.id)
+                val parent_ingredient_id =
+                    AppDatabase.getDatabase(this)?.mixersDao()?.getParentIngredientId(mixer.id)
                 if (parent_ingredient_id != station.ingredient) {
                     ingredientsMisMatch = true
                     break@outerLoop

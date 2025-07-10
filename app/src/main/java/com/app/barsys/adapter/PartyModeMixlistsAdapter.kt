@@ -10,7 +10,6 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.PartyModeMixlistDetailsActivity
-import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
@@ -55,7 +54,10 @@ class PartyModeMixlistsAdapter(
                 /*val curatedMixlist = AppDatabase.getDatabase(context)?.playlistDao()?.getName(obj.playListId)*/
                 val intent = Intent(context, PartyModeMixlistDetailsActivity::class.java)
                 intent.putExtra(Constants.playListId, obj.playListId)
-                intent.putExtra(Constants.isFromMyMixList, obj.viewType == 2) /*curatedMixlist.isNullOrEmpty()*/
+                intent.putExtra(
+                    Constants.isFromMyMixList,
+                    obj.viewType == 2
+                ) /*curatedMixlist.isNullOrEmpty()*/
                 context.startActivity(intent)
             }
         } else {

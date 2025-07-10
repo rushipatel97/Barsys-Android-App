@@ -1,6 +1,5 @@
 package com.app.barsys.models
 
-import android.annotation.SuppressLint
 import android.os.Parcel
 import android.os.Parcelable
 import androidx.room.ColumnInfo

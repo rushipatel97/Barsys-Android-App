@@ -37,7 +37,8 @@ class MyMixListAdapter(
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
         val mixListSubTitleTv: TextView = itemView.findViewById(R.id.mixListSubTitleTv)
         val mixListMainLayout: RelativeLayout = itemView.findViewById(R.id.mixListMainLayout)
-//        val moreOptionIv: ImageView = itemView.findViewById(R.id.moreOptionIv)
+
+        //        val moreOptionIv: ImageView = itemView.findViewById(R.id.moreOptionIv)
         val rightArrowIv: ImageView = itemView.findViewById(R.id.rightArrowIv)
     }
 
@@ -50,7 +51,9 @@ class MyMixListAdapter(
 
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
-        Glide.with(mContext).load(allMixList.playListImage).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.mixListIV)
+        Glide.with(mContext).load(allMixList.playListImage)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.playListName
         holder.rightArrowIv.visibility = View.VISIBLE
 

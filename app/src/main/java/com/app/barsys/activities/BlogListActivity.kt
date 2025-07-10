@@ -2,12 +2,10 @@ package com.app.barsys.activities
 
 import android.app.Activity
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
-import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
@@ -17,7 +15,6 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BlogsModel
 import com.app.barsys.models.MedyoDataModel
-import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants

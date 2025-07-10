@@ -204,12 +204,11 @@
                         android:layout_toEndOf="@id/addicon"
                         android:fontFamily="@font/sf_pro_display_semibold"
                         android:letterSpacing="0.01"
-                            android:text="Base Spirits"
+                        android:text="Base Spirits"
                         android:textColor="@color/white"
                         android:textSize="16dp" />
 
                     <TextView
-                        android:visibility="gone"
                         android:id="@+id/itemTotalQtyTextTv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -219,7 +218,8 @@
                         android:fontFamily="@font/sf_pro_display_regular"
                         android:text="0.75 ml"
                         android:textColor="@color/text_color_dark_grey"
-                        android:textSize="14dp" />
+                        android:textSize="14dp"
+                        android:visibility="gone" />
 
                     <TextView
                         android:id="@+id/itemCountTv"

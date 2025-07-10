@@ -163,23 +163,23 @@
                 android:id="@+id/timerTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
                 android:layout_below="@id/continueTv"
+                android:layout_alignParentEnd="true"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="30dp"
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:lineSpacingExtra="6sp"
-                android:visibility="gone"
                 android:text="00:30 sec"
                 android:textColor="@color/text_color_dark_grey2"
                 android:textSize="12sp"
-                android:translationY="-2.8sp" />
+                android:translationY="-2.8sp"
+                android:visibility="gone" />
 
             <RelativeLayout
+                android:id="@+id/resendLayout"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/continueTv"
-                android:id="@+id/resendLayout"
                 android:layout_alignParentEnd="true"
                 android:layout_marginTop="18dp"
                 android:layout_marginEnd="20dp">

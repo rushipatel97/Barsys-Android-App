@@ -1,4 +1,5 @@
 package com.app.barsys.otamodule.data
+
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.view.LayoutInflater
@@ -10,8 +11,11 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 
-class BtListAdapter(private val devices: ArrayList<BtDevice>, private val mac: String, private val listener: (BtDevice) -> Unit)
-    : RecyclerView.Adapter<BtListAdapter.DeviceHolder>() {
+class BtListAdapter(
+    private val devices: ArrayList<BtDevice>,
+    private val mac: String,
+    private val listener: (BtDevice) -> Unit
+) : RecyclerView.Adapter<BtListAdapter.DeviceHolder>() {
 
     private val data = mutableListOf<BtDevice>()
     private var address = ""
@@ -33,7 +37,7 @@ class BtListAdapter(private val devices: ArrayList<BtDevice>, private val mac: S
         holder.bind(data[position], address, listener)
     }
 
-    fun update(new: ArrayList<BtDevice>, mac: String){
+    fun update(new: ArrayList<BtDevice>, mac: String) {
         val diffCallback = DeviceDiffCallback(this.data, new)
         val diffResult = DiffUtil.calculateDiff(diffCallback)
         this.address = mac
@@ -42,15 +46,15 @@ class BtListAdapter(private val devices: ArrayList<BtDevice>, private val mac: S
         diffResult.dispatchUpdatesTo(this)
     }
 
-    class DeviceHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
+    class DeviceHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val mName: TextView = itemView.findViewById(R.id.btName)
         private val mAddress: TextView = itemView.findViewById(R.id.btAddress)
         private val mIcon: ImageView = itemView.findViewById(R.id.btIcon)
 
-        fun bind(device: BtDevice, mac: String, listener: (BtDevice) -> Unit){
+        fun bind(device: BtDevice, mac: String, listener: (BtDevice) -> Unit) {
             mName.text = device.name
             mAddress.text = device.address
-            if (mac == device.address){
+            if (mac == device.address) {
                 mIcon.imageTintList = ColorStateList.valueOf(Color.BLUE)
             } else {
                 mIcon.imageTintList = ColorStateList.valueOf(Color.GRAY)

@@ -68,8 +68,6 @@ class WhatToPairModel : Parcelable {
     }
 
 
-
-
     companion object CREATOR : Parcelable.Creator<WhatToPairModel> {
         override fun createFromParcel(parcel: Parcel): WhatToPairModel {
             return WhatToPairModel(parcel)
@@ -78,6 +76,7 @@ class WhatToPairModel : Parcelable {
         override fun newArray(size: Int): Array<WhatToPairModel?> {
             return arrayOfNulls(size)
         }
+
         fun getWhatToPair(jsonElement: JsonElement): ArrayList<WhatToPairModel> {
             val addressModels = ArrayList<WhatToPairModel>()
             if (jsonElement is JsonArray) {

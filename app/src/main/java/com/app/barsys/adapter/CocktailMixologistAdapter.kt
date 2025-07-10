@@ -3,7 +3,6 @@ package com.app.barsys.adapter
 import android.content.Context
 import android.content.Intent
 import android.text.Html
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +15,6 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.LikeUnlikeModel
 import com.app.barsys.models.UserRecipeModel
 import com.app.barsys.utils.Commons
-import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.setLikeDislike
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostUserFavoritesApiCall
@@ -41,7 +39,7 @@ class CocktailMixologistAdapter(
         val readyToPourTitleTv: TextView = itemView.findViewById(R.id.crowdFavTitleTv)
         val infoTv: TextView = itemView.findViewById(R.id.ingredientsTv)
         val tryNowTv: TextView = itemView.findViewById(R.id.tryNowTv)
-       // val countTv: TextView = itemView.findViewById(R.id.countTv)
+        // val countTv: TextView = itemView.findViewById(R.id.countTv)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ReadyToPourViewHolder {
@@ -54,7 +52,9 @@ class CocktailMixologistAdapter(
     override fun onBindViewHolder(holder: ReadyToPourViewHolder, position: Int) {
         val cocktailsMixologist = cocktailMixologistList[position]
 
-        Glide.with(mContext).load(cocktailsMixologist.image).placeholder(mContext.resources.getDrawable(R.drawable.thumbnail)).into(holder.readyToPourIv)
+        Glide.with(mContext).load(cocktailsMixologist.image)
+            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .into(holder.readyToPourIv)
 
         holder.readyToPourTitleTv.text = cocktailsMixologist.name
         /*holder.countTv.text = "(" +
@@ -62,7 +62,7 @@ class CocktailMixologistAdapter(
 
         holder.infoTv.text = Html.fromHtml(cocktailsMixologist.recipesIngredients)
         setLikeDislike(cocktailsMixologist.likedByYou, holder.likeIv)
-        holder.likeIv.visibility=View.GONE
+        holder.likeIv.visibility = View.GONE
         holder.likeIv.setOnClickListener {
             if (!Commons.isSuccessLogin(mContext)) {
                 Commons.showLoginAskingDialog(mContext)

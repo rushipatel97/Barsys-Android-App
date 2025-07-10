@@ -8,10 +8,10 @@
         android:id="@+id/titleTextView"
         android:layout_width="wrap_content"
         android:layout_height="50dp"
-        android:fontFamily="@font/sf_pro_display_semibold"
-        android:text="Terms"
         android:layout_toEndOf="@+id/leftIcon"
+        android:fontFamily="@font/sf_pro_display_semibold"
         android:gravity="center"
+        android:text="Terms"
         android:textColor="@color/white"
         android:textSize="15dp" />
 
@@ -20,14 +20,14 @@
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:layout_alignParentStart="true"
+        android:contentDescription="@string/app_name"
         android:padding="5dp"
-        android:src="@drawable/left_arrow"
-        android:contentDescription="@string/app_name" />
+        android:src="@drawable/left_arrow" />
 
     <WebView
-        android:layout_below="@+id/titleTextView"
         android:id="@+id/webView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:layout_below="@+id/titleTextView" />
 
 </RelativeLayout>

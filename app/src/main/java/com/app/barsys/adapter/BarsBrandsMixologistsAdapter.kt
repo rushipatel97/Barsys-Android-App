@@ -11,9 +11,7 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.BarsActivity
-import com.app.barsys.activities.BarsAndMixologistsListActivity
 import com.app.barsys.activities.BarsBrandsMixologistActivity
-import com.app.barsys.activities.BarsListActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MixologistActivity
 import com.app.barsys.baseclass.BaseActivity
