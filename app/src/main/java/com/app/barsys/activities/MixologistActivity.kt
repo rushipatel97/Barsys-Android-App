@@ -186,7 +186,7 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
             }
         }
 
-        Glide.with(this).load(mixologist?.userCoverImage)
+        Glide.with(this).load(mixologist?.userDisplayImage)
             .placeholder(resources.getDrawable(R.drawable.thumbnail)).into(imageViewPager)
         titleTv.text = mixologist?.username
 

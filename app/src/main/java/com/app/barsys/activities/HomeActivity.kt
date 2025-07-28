@@ -358,7 +358,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
                 setTab(3)
-                getFirebaseResult()
+             //   getFirebaseResult()
                 setDeepLinks()
             }
         } else {
@@ -369,7 +369,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 } else {
                     setViewPager()
                     setTab(3)
-                    getFirebaseResult()
+                //    getFirebaseResult()
                     setDeepLinks()
                     setNamedUserAttributes()
                 }
@@ -491,7 +491,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         )
         getVersion(this, Constants.FirstVersionApiCall)
         setTab(3)
-        getFirebaseResult()
+       // getFirebaseResult()
     }
 
     override fun onDisconnection() {
@@ -2761,7 +2761,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-    private fun getFirebaseResult() {
+  /*  private fun getFirebaseResult() {
         FirebaseDynamicLinks.getInstance().getDynamicLink(intent)
             .addOnSuccessListener(this) { pendingDynamicLinkData ->
                 var deepLink: Uri?
@@ -2884,12 +2884,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                 val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()
                                     ?.getAll(id!!.toInt())
                                 var isFromMixlist = false
-                                /*for (playList in userPlaylists!!) {
+                                *//*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {
                                         isFromMixlist = true
                                         break
                                     }
-                                }*/
+                                }*//*
                                 val intent = Intent(this, MixDetailsActivity::class.java)
                                 intent.putExtra("playListId", id!!.toInt())
                                 intent.putExtra("isFromMyMixList", isFromMixlist)
@@ -2904,7 +2904,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }.addOnFailureListener(this) { e ->
                 // Handle failure
             }
-    }
+    }*/
 
     override fun onBackPressed() {
         if (viewPager.currentItem != 2) {

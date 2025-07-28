@@ -74,7 +74,11 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
             .placeholder(requireContext().resources.getDrawable(R.drawable.thumbnail))
             .into(personImg)
         personNameTv.text = mixologist?.username
-        descriptionTv.text = mixologist?.aboutMe
+        val plainText = mixologist?.aboutMe?.let { stripHtmlTags(it) }
+        descriptionTv.text = plainText
         return view
+    }
+    fun stripHtmlTags(html: String): String {
+        return html.replace(Regex("<[^>]+>"), "").trim()
     }
 }

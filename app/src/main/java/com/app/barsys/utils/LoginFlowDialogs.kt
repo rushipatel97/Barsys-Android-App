@@ -42,6 +42,7 @@ import com.app.barsys.models.OptionAnswerModel
 import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons.Companion.createTextWatcher
+import com.app.barsys.utils.Commons.Companion.getTimeStampFromString
 import com.google.android.flexbox.FlexboxLayout
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.yesterselga.countrypicker.CountryPicker
@@ -591,7 +592,8 @@ class LoginFlowDialogs {
                 val dateFormat = SimpleDateFormat("ddMMyyyy", Locale.getDefault())
                 val date1: Date = dateFormat.parse(finalStr) ?: Date()
                 val timeInMillis: Long = date1.time
-                val userUpdateModel = UserModelUpdate(phoneString, timeInMillis, "1")
+                val timestamp = getTimeStampFromString(finalStr)
+                val userUpdateModel = UserModelUpdate(phoneString, timestamp, "1")
                 context.updateUser(context, userUpdateModel, "updateUser")
                 dobDialog.dismiss()
 

@@ -9,6 +9,8 @@ import android.view.Window
 import android.widget.TextView
 import android.widget.Toast
 import com.app.barsys.R
+import java.text.SimpleDateFormat
+import java.util.Locale
 import java.util.regex.Pattern
 
 class Commons {
@@ -63,7 +65,7 @@ class Commons {
         // Function to check if the input is a valid mobile number
         fun isMobileNumber(input: String): Boolean {
             // Assuming a valid mobile number has 10 digits
-            return input.matches("\\d{9,10}".toRegex())
+            return input.matches("\\d{9,15}".toRegex())
         }
 
         var pickerValue = arrayOf(
@@ -74,7 +76,12 @@ class Commons {
             "Drop(s)",
             "Dash(s)",
             "Splash(es)",
-            "Barspoon(s)"
+            "Barspoon(s)",
+            "Scoop(s)",
+            "Inch(es)",
+            "OZ",
+            "ML",
+            "Cup(s)"
         )
 
 
@@ -189,5 +196,15 @@ class Commons {
             }
         }
 
+        fun getTimeStampFromString(date: String): Long {
+            val dateFormat = SimpleDateFormat("ddMMyyyy", Locale.getDefault())
+            return try {
+                val parsedDate = dateFormat.parse(date)
+                parsedDate?.time?.div(1000) ?: 0L  // Convert milliseconds to seconds
+            } catch (e: Exception) {
+                0L
+            }
+        }
     }
+
 }

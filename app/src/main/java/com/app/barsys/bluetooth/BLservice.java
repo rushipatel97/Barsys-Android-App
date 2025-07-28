@@ -203,7 +203,7 @@ public class BLservice implements DataListener {
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
                         }
                         callForegroundMethod();
-                        if (activity instanceof HomeActivity) {
+                        /*if (activity instanceof HomeActivity) {
                             ((HomeActivity) activity).updateBluetoothIcon();
                             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                                 ((HomeActivity) activity).checkMachineExistence(activity, Config.Companion.getPrefString(Constants.deviceName360), Constants.FreeMixOrderCall);
@@ -213,7 +213,7 @@ public class BLservice implements DataListener {
                             if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                                 ((RecipeActivity) activity).checkMachineExistence(activity, Config.Companion.getPrefString(Constants.deviceName360), Constants.FreeMixOrderCall);
                             }
-                        }
+                        }*/
                     });
                     String machineNumber = gatt.getDevice().getAddress();
                     String machineName = gatt.getDevice().getName();
