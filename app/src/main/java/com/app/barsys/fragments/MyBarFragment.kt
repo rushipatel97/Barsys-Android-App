@@ -327,7 +327,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         }
 
         if(userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0){
-            (parentFragment as? CraftParentCoasterFragment)?.updateFragment()
+            (parentFragment as? CraftParentCoasterFragment)?.getMatchedMixListsFromInventory()
 
         }
     }

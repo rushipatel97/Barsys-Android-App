@@ -7,10 +7,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.MixDetailsActivity
-import com.app.barsys.activities.ShowMixlistActivity
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.PlayListsTable
 import com.app.barsys.utils.Constants
@@ -25,6 +25,12 @@ class AllMixListAdapter(
     RecyclerView.Adapter<AllMixListAdapter.AllMixListViewHolder>() {
     var checkScreen = ""
 
+    var onItemClickListener: OnItemClickListener? = null
+
+    interface OnItemClickListener {
+        fun onItemClick(item: PlayListsTable)
+    }
+
     inner class AllMixListViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val mixListIV: RoundedImageView = itemView.findViewById(R.id.mixListIV)
         val mixListTitleTv: TextView = itemView.findViewById(R.id.mixListTitleTv)
@@ -36,41 +42,22 @@ class AllMixListAdapter(
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_mixlist_layout, parent, false)
         return AllMixListViewHolder(view)
-
-//        if (mContext is AllMixListActivity) {
-//            val view = LayoutInflater.from(parent.context)
-//                .inflate(R.layout.item_mixlist_gridview_layout, parent, false)
-//            return AllMixListViewHolder(view)
-//        } else {
-//            val view = LayoutInflater.from(parent.context)
-//                .inflate(R.layout.item_mixlist_layout, parent, false)
-//            return AllMixListViewHolder(view)
-//        }
     }
 
     override fun onBindViewHolder(holder: AllMixListViewHolder, position: Int) {
         val allMixList = allMixListList[position]
 
         Glide.with(mContext).load(allMixList.playListImage)
-            .placeholder(mContext.resources.getDrawable(R.drawable.thumbnail))
+            .placeholder(ResourcesCompat.getDrawable(mContext.resources, R.drawable.thumbnail,null))
             .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
         holder.mixListSubTitleTv.text = allMixList.description
-//        if (!(mContext is AllMixListActivity)) {
-//            holder.mixListSubTitleTv.text = allMixList.description
-//        }
 
         holder.mixListMainLayout.setOnClickListener {
             if (checkScreen == "MultiMixList") {
-                val intent = Intent(mContext, ShowMixlistActivity::class.java)
-                intent.putExtra("playListId", allMixList.playListId)
-                intent.putExtra("isFromMyMixList", false)
-                (mContext as BaseActivity).startActivityForResult(
-                    intent,
-                    Constants.MoreOptionRequestCode
-                )
+                val item = allMixListList[position]
+                onItemClickListener?.onItemClick(item)
             } else {
-                //            val intent = Intent(mContext, MixListDetailsActivity::class.java)
                 val intent = Intent(mContext, MixDetailsActivity::class.java)
                 intent.putExtra("playListId", allMixList.playListId)
                 intent.putExtra("isFromMyMixList", false)

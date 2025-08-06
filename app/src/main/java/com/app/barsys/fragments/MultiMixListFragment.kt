@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,21 +9,26 @@ import androidx.fragment.app.Fragment
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.adapter.AllMixListAdapter
 import com.app.barsys.adapter.BarsBrandsAdapter
+import com.app.barsys.adapter.MixListDetailsAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.databinding.FragmentMultiMixlistBinding
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.RecipeIDNameModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.utils.Config
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.BARLIST
+import com.app.barsys.utils.Constants.BARNAME
+import com.app.barsys.utils.Constants.MULTIPLE_MIX_LIST_ID
 
 
-class MultiMixListFragment : Fragment() {
-    var totalMixlistCount: Int = 0
+class MultiMixListFragment : Fragment(),MixListDetailsAdapter.CraftCallBack {
     private lateinit var binding: FragmentMultiMixlistBinding
-
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -33,77 +39,78 @@ class MultiMixListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        getMatchedMixListsFromInventory1()
-    }
+        val isBarsys360Connected = mBindedService?.btConnect == true &&
+                whichDeviceSelect == Constants.IS_BARSYS_360
+        if (MULTIPLE_MIX_LIST_ID!=0) {
+            val mixListRecipes =
+                AppDatabase.getDatabase(requireActivity())!!.playListRecipeDao()?.getAll(MULTIPLE_MIX_LIST_ID)
+                    ?: emptyList()
+            val matchedRecipes = mixListRecipes.mapNotNull { link ->
+                AppDatabase.getDatabase(requireActivity())!!.recipeDao()?.getFromId(link.fkRecipeDisp)
+            }
 
-    private fun getRecipes() {
-        val db = AppDatabase.getDatabase(requireActivity())!!
-
-        val baseIds =
-            db.userInventoryBaseDao().allCurated.map { it.fkIngredientBase }.toMutableList()
-        val mixerIds =
-            db.userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }.toMutableList()
-
-        val baseChildIds = Constants.getChildChain(requireContext(), baseIds).map { it.id }
-        val mixerChildIds = Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
-
-        baseIds.addAll(baseChildIds)
-        mixerIds.addAll(mixerChildIds)
-
-        val uniqueBaseIds = baseIds.toSet().toList()
-        val uniqueMixerIds = mixerIds.toSet().toList()
-
-        val chunkSize = 100
-        val recipeIds = uniqueBaseIds.chunked(chunkSize).flatMap { chunk ->
-            db.curatedIngredientsBaseDao()?.getRecipesids(chunk) ?: emptyList()
-        }.toMutableSet()
-
-        recipeIds.addAll(db.curatedIngredientsMixerDao()!!.getRecipesids(uniqueMixerIds))
-
-        val validRecipeIds = recipeIds.filter { recipeId ->
-            val baseIngredients = db.curatedIngredientsBaseDao()?.getAllids(recipeId)
-            val mixerIngredients = db.curatedIngredientsMixerDao()!!.getAllids(recipeId)
-
-            baseIngredients!!.all { it in uniqueBaseIds } &&
-                    mixerIngredients.all { it in uniqueMixerIds }
-        }
-
-        val recipeModels = db.recipeDao()!!.getAllById(validRecipeIds)
-        val mixListArray = db.playlistDao()!!.all
-        mixListArray.forEach {
-            val recipeIds = AppDatabase.getDatabase(requireActivity())?.playListRecipeDao()
-                ?.getAll(it.playListId)
-            if (recipeIds != null) {
-                for (rIds in recipeIds) {
-                    AppDatabase.getDatabase(requireActivity())?.recipeDao()
-                        ?.getFromId(rIds.fkRecipeDisp)?.let {
-                            println("mixListArray-> ${it.name}")
-
-                        }
+            binding.titleTv.text = AppDatabase.getDatabase(requireActivity())?.playlistDao()?.getName(MULTIPLE_MIX_LIST_ID)
+            println("Matched MixList: ${matchedRecipes.map { it.name }}")
+            val readyAdapter = MixListDetailsAdapter(
+                matchedRecipes,
+                requireActivity(),
+                this
+            )
+            binding.mixListRv.adapter = readyAdapter
+            MULTIPLE_MIX_LIST_ID = 0
+        }else if (BARLIST.size != 0){
+            binding.titleTv.text = BARNAME
+            val tempRecipeList = ArrayList<RecipeModel>()
+            for (recipe in BARLIST!!) {
+                val recipeTemp =
+                    AppDatabase.getDatabase(requireActivity())?.recipeDao()?.getFromId(recipe.id!!)
+                if (recipeTemp != null) {
+                    tempRecipeList.add(recipeTemp)
                 }
             }
+            val readyAdapter = MixListDetailsAdapter(
+                tempRecipeList,
+                requireActivity(),
+                this
+            )
+            binding.mixListRv.adapter = readyAdapter
+            BARLIST = ArrayList<RecipeIDNameModel>()
+        }else{
+            loadMatchedMixLists(isBarsys360Connected)
         }
-
-        val mixListDetailsList: List<RecipeModel> =
-            Config.getRecipes(requireActivity(), recipeModels)
-
-        println("Mixlist-> ${recipeModels.size}")
     }
 
-    private fun getMatchedMixlistsFromInventory() {
-        val db = AppDatabase.getDatabase(requireActivity())!!
+    @SuppressLint("SetTextI18n")
+    private fun loadMatchedMixLists(isBarsys360: Boolean) {
+        val db = AppDatabase.getDatabase(requireActivity()) ?: return
+        val mixListDetailsList = mutableListOf<RecipeModel>()
+        val multipleMixlist = mutableListOf<PlayListsTable>()
+        val starterKitMixlists = mutableMapOf<String, List<RecipeModel>>()
+        val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
+        val starterKitPlayListCategoryModels = mutableListOf<PlayListsTable>()
+        val normalPlayListCategoryModels = mutableListOf<PlayListsTable>()
 
-        // Step 1: Get curated inventory (base + mixer)
-        val baseIds =
-            db.userInventoryBaseDao().allCurated.map { it.fkIngredientBase }.toMutableList()
-        val mixerIds =
-            db.userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }.toMutableList()
+        // Step 1: Fetch inventory
+        val baseIds = mutableListOf<Int>()
+        val mixerIds = mutableListOf<Int>()
 
-        // Step 2: Include children
-        val baseChildIds = Constants.getChildChain(requireContext(), baseIds).map { it.id }
-        val mixerChildIds = Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
-        baseIds.addAll(baseChildIds)
-        mixerIds.addAll(mixerChildIds)
+        if (isBarsys360) {
+            val stationModelList = db.stationDao().all
+            for (item in stationModelList) {
+                if (item.type == "1") {
+                    mixerIds.add(UserInventoryMixerModel(item.ingredient).fkIngredientMixer)
+                } else {
+                    baseIds.add(UserInventoryBaseModel(item.ingredient).fkIngredientBase)
+                }
+            }
+        } else {
+            baseIds += db.userInventoryBaseDao().allCurated.map { it.fkIngredientBase }
+            mixerIds += db.userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }
+        }
+
+        // Step 2: Add child ingredients
+        baseIds += Constants.getChildChain(requireContext(), baseIds).map { it.id }
+        mixerIds += Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
 
         val uniqueBaseIds = baseIds.toSet().toList()
         val uniqueMixerIds = mixerIds.toSet().toList()
@@ -114,11 +121,9 @@ class MultiMixListFragment : Fragment() {
             db.curatedIngredientsBaseDao()?.getRecipesids(chunk) ?: emptyList()
         }.toMutableSet()
 
-        recipeIds.addAll(
-            db.curatedIngredientsMixerDao()?.getRecipesids(uniqueMixerIds) ?: emptyList()
-        )
+        recipeIds += db.curatedIngredientsMixerDao()?.getRecipesids(uniqueMixerIds) ?: emptySet()
 
-        // Step 4: Filter only valid recipes (all ingredients present)
+        // Step 4: Filter valid recipes
         val validRecipeIds = recipeIds.filter { recipeId ->
             val baseIngredients = db.curatedIngredientsBaseDao()?.getAllids(recipeId)
             val mixerIngredients = db.curatedIngredientsMixerDao()?.getAllids(recipeId)
@@ -131,15 +136,8 @@ class MultiMixListFragment : Fragment() {
 
         println("Total Matched Recipes from Inventory: ${recipeModels.size}")
 
-        val starterKitMixlists = mutableMapOf<String, List<RecipeModel>>()
-        val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
-
-        val starterKitPlayListCategoryModels = mutableListOf<PlayListsTable>()
-        val normalPlayListCategoryModels = mutableListOf<PlayListsTable>()
-
-        // Step 5: Go through all mixlists and check if all recipes are in valid list
+        // Step 5: Match playlists (MixLists)
         val mixListArray = db.playlistDao()?.all ?: emptyList()
-
         mixListArray.forEach { playlist ->
             val mixListRecipes = db.playListRecipeDao()?.getAll(playlist.playListId) ?: emptyList()
 
@@ -156,187 +154,30 @@ class MultiMixListFragment : Fragment() {
 
                 if (playlist.starterKit == 1) {
                     starterKitMixlists[playlist.name!!] = matchedRecipes
-                    starterKitPlayListCategoryModels.addAll(listOf(playlist))
+                    starterKitPlayListCategoryModels += playlist
                 } else {
                     normalMixlists[playlist.name!!] = matchedRecipes
-                    normalPlayListCategoryModels.addAll(listOf(playlist))
+                    normalPlayListCategoryModels += playlist
                 }
             }
         }
-        // Final Output
-        starterKitMixlists.forEach { (name, recipes) ->
-            println("StarterKit: $name -> ${recipes.map { it.name }}")
-        }
-        normalMixlists.forEach { (name, recipes) ->
-            println("Normal Mixlist: $name -> ${recipes.map { it.name }}")
-        }
-        totalMixlistCount = starterKitMixlists.size + normalMixlists.size
 
-        val mixListDetailsList = mutableListOf<RecipeModel>()
-        val multipleMixlist = mutableListOf<PlayListsTable>()
+        starterKitMixlists.values.forEach { mixListDetailsList += it }
+        normalMixlists.values.forEach { mixListDetailsList += it }
+        multipleMixlist += starterKitPlayListCategoryModels
+        multipleMixlist += normalPlayListCategoryModels
 
-        starterKitMixlists.values.forEach { mixListDetailsList.addAll(it) }
-        normalMixlists.values.forEach { mixListDetailsList.addAll(it) }
+        val totalMixlistCount = starterKitMixlists.size + normalMixlists.size
 
-        multipleMixlist.addAll(starterKitPlayListCategoryModels)
-        multipleMixlist.addAll(normalPlayListCategoryModels)
+        val mixListName: String
 
         if (totalMixlistCount == 1) {
-            // Single view: extract the only mixlist (starter or normal)
-            val entry = starterKitMixlists.entries.firstOrNull() ?: normalMixlists.entries.first()
-            val mixlistName = entry.key
-            val recipes = entry.value
-
-            binding.titleTv.text = mixlistName
-
-            val readyAdapter = ReadyToPourAdapter(
-                mixListDetailsList,
-                requireActivity(),
-                requireActivity() as HomeActivity
-            )
-            binding.mixListRv.adapter = readyAdapter
-
-        } else {
-            binding.titleTv.text = "Mixlists"
-            val readyAdapter = AllMixListAdapter(multipleMixlist, requireContext()).also {
-                it.checkScreen = "MultiMixList"
-            }
-            binding.mixListRv.adapter = readyAdapter
-
-        }
-
-    }
-
-    private fun getMatchedMixListsFromInventory1() {
-        var matchedBarsBrandRecipes: List<RecipeIDNameModel> = listOf()
-        val matchedBarsModel = mutableListOf<BarsModel>()
-        //MixList and Starter kit
-        val starterKitMixlists = mutableMapOf<String, List<RecipeModel>>()
-        val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
-
-        val starterKitPlayListCategoryModels = mutableListOf<PlayListsTable>()
-        val normalPlayListCategoryModels = mutableListOf<PlayListsTable>()
-
-        val mixListDetailsList = mutableListOf<RecipeModel>()
-        val multipleMixlist = mutableListOf<PlayListsTable>()
-
-
-        // Step 1: Get curated inventory (base + mixer)
-        val baseIds = AppDatabase.getDatabase(requireActivity())!!
-            .userInventoryBaseDao().allCurated.map { it.fkIngredientBase }.toMutableList()
-        val mixerIds = AppDatabase.getDatabase(requireActivity())!!
-            .userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }.toMutableList()
-
-        // Step 2: Include children
-        val baseChildIds = Constants.getChildChain(requireContext(), baseIds).map { it.id }
-        val mixerChildIds = Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
-
-        baseIds.addAll(baseChildIds)
-        mixerIds.addAll(mixerChildIds)
-
-        val uniqueBaseIds = baseIds.toSet().toList()
-        val uniqueMixerIds = mixerIds.toSet().toList()
-
-        // Step 3: Get candidate recipe IDs
-        val chunkSize = 100
-        val recipeIds = uniqueBaseIds.chunked(chunkSize).flatMap { chunk ->
-            AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsBaseDao()
-                ?.getRecipesids(chunk) ?: emptyList()
-        }.toMutableSet()
-
-        recipeIds.addAll(
-            AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsMixerDao()
-                ?.getRecipesids(uniqueMixerIds) ?: emptyList()
-        )
-
-        // Step 4: Filter only valid recipes (all ingredients present)
-        val validRecipeIds = recipeIds.filter { recipeId ->
-            val baseIngredients =
-                AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsBaseDao()
-                    ?.getAllids(recipeId)
-            val mixerIngredients =
-                AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsMixerDao()
-                    ?.getAllids(recipeId)
-            baseIngredients?.all { it in uniqueBaseIds } == true && mixerIngredients?.all { it in uniqueMixerIds } == true
-        }
-
-        val recipeModels =
-            AppDatabase.getDatabase(requireActivity())!!.recipeDao()?.getAllById(validRecipeIds)
-                ?: emptyList()
-        val recipeModelIds = recipeModels.map { it.id }.toSet()
-
-        println("Total Matched Recipes from Inventory: ${recipeModels.size}")
-
-        val barsBrandModel: List<BarsModel> =
-            AppDatabase.getDatabase(requireActivity())!!.barsDao()!!.all
-
-        println("getBarsBrands-> ${barsBrandModel.size}")
-
-        barsBrandModel.forEach { bar ->
-            if (bar.recipes.isNotEmpty()) {
-                matchedBarsBrandRecipes = bar.recipes.filter { recipeId ->
-                    recipeModelIds.contains(recipeId.id)
-                }
-
-                if (matchedBarsBrandRecipes.isNotEmpty()) {
-                    matchedBarsModel.add(bar)
-                    println("Matched Mixologist: ${matchedBarsModel.size} ${matchedBarsBrandRecipes.size} ${bar.name} -> ${matchedBarsBrandRecipes.map { it.name }}")
-                }
-            }
-        }
-
-        val mixListArray =
-            AppDatabase.getDatabase(requireActivity())!!.playlistDao()?.all ?: emptyList()
-        mixListArray.forEach { playlist ->
-            val mixListRecipes = AppDatabase.getDatabase(requireActivity())!!.playListRecipeDao()
-                ?.getAll(playlist.playListId) ?: emptyList()
-
-            val allMatch = mixListRecipes.all { link ->
-                recipeModelIds.contains(link.fkRecipeDisp)
-            }
-
-            if (allMatch && mixListRecipes.isNotEmpty()) {
-                val matchedRecipes = mixListRecipes.mapNotNull { link ->
-                    AppDatabase.getDatabase(requireActivity())!!.recipeDao()
-                        ?.getFromId(link.fkRecipeDisp)
-                }
-
-                println("Matched MixList: ${playlist.name} -> ${matchedRecipes.map { it.name }}")
-
-                if (playlist.starterKit == 1) {
-                    starterKitMixlists[playlist.name!!] = matchedRecipes
-                    starterKitPlayListCategoryModels.addAll(listOf(playlist))
-                } else {
-                    normalMixlists[playlist.name!!] = matchedRecipes
-                    normalPlayListCategoryModels.addAll(listOf(playlist))
-                }
-            }
-        }
-
-        val totalMixlistCount =
-            starterKitMixlists.size + normalMixlists.size + matchedBarsModel.size
-
-        starterKitMixlists.values.forEach { mixListDetailsList.addAll(it) }
-        normalMixlists.values.forEach { mixListDetailsList.addAll(it) }
-
-        multipleMixlist.addAll(starterKitPlayListCategoryModels)
-        multipleMixlist.addAll(normalPlayListCategoryModels)
-        var mixListName: String = ""
-        if (totalMixlistCount == 1) {
-            if (starterKitMixlists.size != 0 || normalMixlists.size != 0) {
-                val entry =
-                    starterKitMixlists.entries.firstOrNull() ?: normalMixlists.entries.firstOrNull()
-                mixListName = entry?.key ?: ""
-                val recipes = entry?.value ?: ""
-            }
-
+            val entry =
+                starterKitMixlists.entries.firstOrNull() ?: normalMixlists.entries.firstOrNull()
+            mixListName = entry?.key ?: ""
 
             binding.titleTv.text = mixListName.ifEmpty {
-                ({
-                    matchedBarsModel.forEach {
-                        mixListName = it.name.toString()
-                    }
-                }).toString()
+                mixListDetailsList.firstOrNull()?.name ?: "Mixlist"
             }
 
             if (starterKitMixlists.isNotEmpty() || normalMixlists.isNotEmpty()) {
@@ -347,25 +188,38 @@ class MultiMixListFragment : Fragment() {
                 )
                 binding.mixListRv.adapter = readyAdapter
             }
-            if (matchedBarsModel.size != 0) {
-                val barsBrandsReadyAdapter = BarsBrandsAdapter(matchedBarsModel, requireContext())
-                binding.barsBrandsRv.adapter = barsBrandsReadyAdapter
-            }
-
         } else {
             binding.titleTv.text = "Mixlists"
 
-            if (multipleMixlist.size != 0) {
+            if (multipleMixlist.isNotEmpty()) {
                 val readyAdapter = AllMixListAdapter(multipleMixlist, requireContext()).also {
                     it.checkScreen = "MultiMixList"
                 }
                 binding.mixListRv.adapter = readyAdapter
             }
-            if (matchedBarsModel.size != 0) {
-                val barsBrandsReadyAdapter = BarsBrandsAdapter(matchedBarsModel, requireContext())
-                binding.barsBrandsRv.adapter = barsBrandsReadyAdapter
+        }
+
+        // Only in non-Barsys360 flow: match mixologists
+        if (!isBarsys360) {
+            val barsBrandModel = db.barsDao()?.all ?: emptyList()
+            val matchedBarsModel = mutableListOf<BarsModel>()
+
+            barsBrandModel.forEach { bar ->
+                val matchedRecipes = bar.recipes.filter { recipeModelIds.contains(it.id) }
+                if (matchedRecipes.isNotEmpty()) {
+                    matchedBarsModel += bar
+                    println("Matched Mixologist: ${bar.name} -> ${matchedRecipes.map { it.name }}")
+                }
+            }
+
+            if (matchedBarsModel.isNotEmpty()) {
+                val barsBrandsAdapter = BarsBrandsAdapter(matchedBarsModel, requireContext()).also {
+                    it.checkScreen = "MultiMixList"
+                }
+                binding.barsBrandsRv.adapter = barsBrandsAdapter
             }
         }
     }
+    override fun onCraftClick(recipeId: Int) {}
 
 }

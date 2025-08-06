@@ -116,6 +116,7 @@ import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.CheckBarsys360Connection
 import com.app.barsys.utils.Constants.CheckCoasterConnection
 import com.app.barsys.utils.Constants.DeleteUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.GarnishApiCall
@@ -181,7 +182,6 @@ import com.app.barsys.utils.SessionHelper
 import com.appsflyer.AppsFlyerLib
 import com.bumptech.glide.Glide
 import com.devhoony.lottieproegressdialog.LottieProgressDialog
-import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
@@ -2425,6 +2425,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             exploreFragment.exploreVideoCoaster = exploreVideoModels
             setLogic(deviceConnected)
 
+        } else if (tag.equals(CheckBarsys360Connection, true)) {
+            println("CheckBarsys360Connection $jsonElement")
+            deviceConnected = jsonElement.toString()
+            setBarsys360Logic(deviceConnected)
         }
     }
 
@@ -2670,6 +2674,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     Act.connected360.value,
                     getPrefString(deviceName360)
                 )
+                checkBarsys360DeviceConnected(getPrefString(deviceName360).toString())
                 exploreFragment.onlyStarterKitAndProductsVisible()
             } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 checkDeviceConnected(bleManager?.bluetoothDevice?.name.toString())
@@ -4006,11 +4011,33 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         setTab(3)
     }
 
-    fun checkDeviceConnected(deviceName: String) {
+    private fun checkDeviceConnected(deviceName: String) {
         println("checkCoasterConnection $deviceName")
-        getcheckCoasterConnection(this, deviceName, CheckCoasterConnection)
+        getCheckCoasterConnection(this, deviceName, CheckCoasterConnection)
     }
 
+    private fun checkBarsys360DeviceConnected(deviceName: String) {
+        println("checkBarsys360Connection $deviceName")
+        getCheckBarsys360Connection(this, deviceName, CheckBarsys360Connection)
+    }
+
+    private fun setBarsys360Logic(deviceConnected: String) {
+        val db = AppDatabase.getDatabase(this)!!
+        val stationModelList = db.stationDao().all
+        Handler(Looper.getMainLooper()).postDelayed({
+            val isDeviceConnected = deviceConnected.toBooleanStrictOrNull() ?: false
+            val stayOnExplore = !isDeviceConnected && (stationModelList.size == 0)
+
+            if (stayOnExplore) {
+                Log.d("Redirect", "Stay on Explore screen")
+                exploreFragment.onResume()
+            } else {
+                Log.d("Redirect", "Navigate to next screen")
+                navigateToCraftParent()
+            }
+
+        }, 10)
+    }
     private fun setLogic(deviceConnected: String) {
         val db = AppDatabase.getDatabase(this)!!
 

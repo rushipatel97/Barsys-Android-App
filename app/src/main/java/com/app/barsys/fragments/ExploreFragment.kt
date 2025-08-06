@@ -33,6 +33,7 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MedyoOptionListActivity
 import com.app.barsys.activities.MyBarActivity
 import com.app.barsys.activities.MyFavoritesActivity
+import com.app.barsys.activities.StationActivity
 import com.app.barsys.adapter.BarsAdapter
 import com.app.barsys.adapter.BlogPostAdapter
 import com.app.barsys.adapter.CrowdFavoriteAdapter
@@ -859,15 +860,31 @@ class ExploreFragment : Fragment() {
             layout7.visibility = View.GONE
             setupMyBarBtn.visibility = View.VISIBLE
             layoutExplorCocktails.visibility = View.VISIBLE
+        } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+            val stationModelList =
+                AppDatabase.getDatabase(requireContext())!!.stationDao().all
+            if (stationModelList.isEmpty()) {
+                lblAddIngredients.visibility = View.VISIBLE
+                txtSetmybar.text = "Setup Stations"
+            } else {
+                lblAddIngredients.visibility = View.VISIBLE
+                txtSetmybar.text = "Add Ingredients to Stations"
+            }
+            setupMyBarBtn.visibility = View.VISIBLE
         } else {
             setupMyBarBtn.visibility = View.GONE
             layoutExplorCocktails.visibility = View.GONE
             layout7.visibility = View.VISIBLE
         }
         setupMyBarBtn.setOnClickListener {
-            val intent = Intent(requireActivity(), MyBarActivity::class.java)
-            intent.putExtra(Constants.isFromControlCenter, true)
-            requireActivity().startActivity(intent)
+            if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+                val intent = Intent(requireActivity(), StationActivity::class.java)
+                requireActivity().startActivity(intent)
+            } else {
+                val intent = Intent(requireActivity(), MyBarActivity::class.java)
+                intent.putExtra(Constants.isFromControlCenter, true)
+                requireActivity().startActivity(intent)
+            }
             //     (activity as? HomeActivity)?.navigateToCraftParent()
         }
     }

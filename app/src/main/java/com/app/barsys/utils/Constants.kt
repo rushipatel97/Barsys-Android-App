@@ -24,6 +24,7 @@ import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.models.RecipeIDNameModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.models.StationModel
 import com.google.gson.JsonElement
@@ -194,6 +195,7 @@ object Constants {
     const val GetExploreVideos = "getExploreVideos"
     const val GetExploreCoasterVideos = "getExploreCoasterVideos"
     const val CheckCoasterConnection = "checkCoasterConnection"
+    const val CheckBarsys360Connection = "checkBarsys360Connection"
     const val GetCocktailOfTheMonth = "getCocktailOfTheMonth"
     const val ViewListForRecipe = "viewListForRecipe"
     const val IngredientViewList = "ingredientViewList"
@@ -304,6 +306,10 @@ object Constants {
     const val IS_BARSYS_360 = 1
     const val IS_BARSYS_2_0 = 2
     const val RESULT_CLOSE_ALL = 0
+    var MULTIPLE_MIX_ID = 0
+    var MULTIPLE_MIX_LIST_ID = 0
+    var BARLIST = ArrayList<RecipeIDNameModel>()
+    var BARNAME = ""
     var BarsysWebAPP = "BarsysWebAPP"
 
     /*Alert Messages*/

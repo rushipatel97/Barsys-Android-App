@@ -13,7 +13,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.database.Cursor
-import android.graphics.Color
 import android.location.LocationManager
 import android.net.ConnectivityManager
 import android.net.Uri
@@ -21,6 +20,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.Process
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
 import android.provider.DocumentsContract
@@ -202,7 +202,6 @@ import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.NetworkObserver
 import com.google.android.gms.auth.api.phone.SmsRetriever
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount
-import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.dynamiclinks.DynamicLink
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks
 import com.google.gson.Gson
@@ -231,11 +230,6 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.Executors
-import android.net.Network
-import android.net.NetworkCapabilities
-import android.net.NetworkRequest
-import android.os.Process
-import androidx.lifecycle.LiveData
 import kotlin.system.exitProcess
 
 open class BaseActivity : AppCompatActivity() {
@@ -1046,11 +1040,25 @@ open class BaseActivity : AppCompatActivity() {
         callService(call, tag!!, context)
     }
 
-    fun getcheckCoasterConnection(context: Context, deviceName : String?,tag: String?) {
+    fun getCheckCoasterConnection(context: Context, deviceName: String?, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
         val call: Call<JsonElement> =
-            apiService.allGetServiceCall("checkCoasterConnection?deviceId=$deviceName", accessToken)
+            apiService.allGetServiceCall(
+                "checkCoasterConnection?deviceId=$deviceName&devicetype=android",
+                accessToken
+            )
+        callService(call, tag!!, context)
+    }
+
+    fun getCheckBarsys360Connection(context: Context, deviceName: String?, tag: String?) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)
+        val call: Call<JsonElement> =
+            apiService.allGetServiceCall(
+                "checkCoasterConnection?type=barsys360&devicetype=android&deviceId=$deviceName",
+                accessToken
+            )
         callService(call, tag!!, context)
     }
 
