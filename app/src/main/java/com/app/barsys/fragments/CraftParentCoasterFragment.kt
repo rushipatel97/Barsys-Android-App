@@ -19,9 +19,10 @@ import com.app.barsys.activities.ShowMultipleMixListActivity
 import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.database.UserInventoryBaseModel
+import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.databinding.FragmentCraftParentCoasterBinding
 import com.app.barsys.models.BarsModel
-import com.app.barsys.models.RecipeIDNameModel
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Commons
@@ -179,7 +180,7 @@ class CraftParentCoasterFragment : Fragment() {
         if (isBarsys360) {
             if (totalStationCount != 0) {
                 if (isMixList) {
-                    if (totalMixlistCount != 1) {
+                    if (totalMixlistCount > 1) {
                         val intent = Intent(activity, ShowMultipleMixListActivity::class.java)
                         requireActivity().startActivity(intent)
 
@@ -199,7 +200,7 @@ class CraftParentCoasterFragment : Fragment() {
             binding.viewLine.visibility = View.VISIBLE
             if (totalMixlistCount != 0) {
                 if (isMixList) {
-                    if (totalMixlistCount != 1) {
+                    if (totalMixlistCount > 1) {
 
                         val intent = Intent(activity, ShowMultipleMixListActivity::class.java)
                         requireActivity().startActivity(intent)
@@ -318,8 +319,7 @@ class CraftParentCoasterFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        getMatchedMixListsFromInventory()
-        setBarsys360Logic()
+        loadMatchedMixLists()
         setBluetoothIcon()
         Handler(Looper.getMainLooper()).postDelayed({
             val isStation = binding.myBarOrStationTv.text.toString() == getString(R.string.station)
@@ -394,12 +394,25 @@ class CraftParentCoasterFragment : Fragment() {
 
         if (mBindedService != null && mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                setBarsys360Logic()
+                val db = AppDatabase.getDatabase(requireActivity())
+                val stationModelList = db?.stationDao()?.all ?: emptyList()
+                if (stationModelList.isNotEmpty() && totalMixlistCount != 0) {
+                    totalStationCount = stationModelList.size
+                    binding.readyToPourTv.text = resources.getString(R.string.station)
+                    binding.myBarOrStationTv.text = resources.getString(R.string.mixlist)
+                } else {
+                    binding.readyToPourTv.text = resources.getString(R.string.station)
+                    binding.myBarOrStationTv.text = resources.getString(R.string.explore)
+                }
+                updateViewPagerFragment(CraftFragment(), 0)
             } else {
-                showMyBarFragment()
+                updateViewPagerFragment(MyBarFragment(), 1)
+                binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
             }
         } else {
-            showMyBarFragment()
+            updateViewPagerFragment(MyBarFragment(), 1)
+            binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
+            binding.readyToPourTv.text = "Ready to Pour"
         }
     }
 
@@ -433,29 +446,38 @@ class CraftParentCoasterFragment : Fragment() {
         binding.readyToPourTv.text = firstTab
         binding.myBarOrStationTv.text = secondTab
     }
-
-    fun getMatchedMixListsFromInventory() {
-        var matchedBarsBrandRecipes: List<RecipeIDNameModel>
-        val matchedBarsModel = mutableListOf<BarsModel>()
-        //MixList and Starter kit
+    fun loadMatchedMixLists() {
+        val db = AppDatabase.getDatabase(requireActivity()) ?: return
+        val mixListDetailsList = mutableListOf<RecipeModel>()
+        val multipleMixlist = mutableListOf<PlayListsTable>()
         val starterKitMixlists = mutableMapOf<String, List<RecipeModel>>()
         val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
-
         val starterKitPlayListCategoryModels = mutableListOf<PlayListsTable>()
         val normalPlayListCategoryModels = mutableListOf<PlayListsTable>()
 
-        // Step 1: Get curated inventory (base + mixer)
-        val baseIds = AppDatabase.getDatabase(requireActivity())!!
-            .userInventoryBaseDao().allCurated.map { it.fkIngredientBase }.toMutableList()
-        val mixerIds = AppDatabase.getDatabase(requireActivity())!!
-            .userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }.toMutableList()
+        // Step 1: Fetch inventory
+        val baseIds = mutableListOf<Int>()
+        val mixerIds = mutableListOf<Int>()
+        if (mBindedService != null && mBindedService!!.btConnect) {
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                baseIds += db.userInventoryBaseDao().allCurated.map { it.fkIngredientBase }
+                mixerIds += db.userInventoryMixerDao().allCurated.map { it.fkIngredientMixer }
+            } else {
+                val stationModelList = db.stationDao().all
+                for (item in stationModelList) {
+                    if (item.type == "1") {
+                        mixerIds.add(UserInventoryMixerModel(item.ingredient).fkIngredientMixer)
+                    } else {
+                        baseIds.add(UserInventoryBaseModel(item.ingredient).fkIngredientBase)
+                    }
+                }
+            }
+        }
 
-        // Step 2: Include children
-        val baseChildIds = Constants.getChildChain(requireContext(), baseIds).map { it.id }
-        val mixerChildIds = Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
 
-        baseIds.addAll(baseChildIds)
-        mixerIds.addAll(mixerChildIds)
+        // Step 2: Add child ingredients
+        baseIds += Constants.getChildChain(requireContext(), baseIds).map { it.id }
+        mixerIds += Constants.getChildChainMixer(requireContext(), mixerIds).map { it.id }
 
         val uniqueBaseIds = baseIds.toSet().toList()
         val uniqueMixerIds = mixerIds.toSet().toList()
@@ -463,56 +485,27 @@ class CraftParentCoasterFragment : Fragment() {
         // Step 3: Get candidate recipe IDs
         val chunkSize = 100
         val recipeIds = uniqueBaseIds.chunked(chunkSize).flatMap { chunk ->
-            AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsBaseDao()
-                ?.getRecipesids(chunk) ?: emptyList()
+            db.curatedIngredientsBaseDao()?.getRecipesids(chunk) ?: emptyList()
         }.toMutableSet()
 
-        recipeIds.addAll(
-            AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsMixerDao()
-                ?.getRecipesids(uniqueMixerIds) ?: emptyList()
-        )
+        recipeIds += db.curatedIngredientsMixerDao()?.getRecipesids(uniqueMixerIds) ?: emptySet()
 
-        // Step 4: Filter only valid recipes (all ingredients present)
+        // Step 4: Filter valid recipes
         val validRecipeIds = recipeIds.filter { recipeId ->
-            val baseIngredients =
-                AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsBaseDao()
-                    ?.getAllids(recipeId)
-            val mixerIngredients =
-                AppDatabase.getDatabase(requireActivity())!!.curatedIngredientsMixerDao()
-                    ?.getAllids(recipeId)
+            val baseIngredients = db.curatedIngredientsBaseDao()?.getAllids(recipeId)
+            val mixerIngredients = db.curatedIngredientsMixerDao()?.getAllids(recipeId)
             baseIngredients?.all { it in uniqueBaseIds } == true && mixerIngredients?.all { it in uniqueMixerIds } == true
         }
 
-        val recipeModels =
-            AppDatabase.getDatabase(requireActivity())!!.recipeDao()?.getAllById(validRecipeIds)
-                ?: emptyList()
+        val recipeModels = db.recipeDao()?.getAllById(validRecipeIds) ?: emptyList()
         val recipeModelIds = recipeModels.map { it.id }.toSet()
 
         println("Total Matched Recipes from Inventory: ${recipeModels.size}")
 
-        val barsBrandModel: List<BarsModel> =
-            AppDatabase.getDatabase(requireActivity())!!.barsDao()!!.all
-
-        println("getBarsBrands-> ${barsBrandModel.size}")
-
-        barsBrandModel.forEach { bar ->
-            if (bar.recipes.isNotEmpty()) {
-                matchedBarsBrandRecipes = bar.recipes.filter { recipeId ->
-                    recipeModelIds.contains(recipeId.id)
-                }
-
-                if (matchedBarsBrandRecipes.isNotEmpty()) {
-                    matchedBarsModel.add(bar)
-                    println("Matched Mixologist: ${matchedBarsModel.size} ${matchedBarsBrandRecipes.size} ${bar.name} -> ${matchedBarsBrandRecipes.map { it.name }}")
-                }
-            }
-        }
-
-        val mixListArray =
-            AppDatabase.getDatabase(requireActivity())!!.playlistDao()?.all ?: emptyList()
+        // Step 5: Match playlists (MixLists)
+        val mixListArray = db.playlistDao()?.all ?: emptyList()
         mixListArray.forEach { playlist ->
-            val mixListRecipes = AppDatabase.getDatabase(requireActivity())!!.playListRecipeDao()
-                ?.getAll(playlist.playListId) ?: emptyList()
+            val mixListRecipes = db.playListRecipeDao()?.getAll(playlist.playListId) ?: emptyList()
 
             val allMatch = mixListRecipes.all { link ->
                 recipeModelIds.contains(link.fkRecipeDisp)
@@ -520,25 +513,47 @@ class CraftParentCoasterFragment : Fragment() {
 
             if (allMatch && mixListRecipes.isNotEmpty()) {
                 val matchedRecipes = mixListRecipes.mapNotNull { link ->
-                    AppDatabase.getDatabase(requireActivity())!!.recipeDao()
-                        ?.getFromId(link.fkRecipeDisp)
+                    db.recipeDao()?.getFromId(link.fkRecipeDisp)
                 }
 
                 println("Matched MixList: ${playlist.name} -> ${matchedRecipes.map { it.name }}")
 
                 if (playlist.starterKit == 1) {
                     starterKitMixlists[playlist.name!!] = matchedRecipes
-                    starterKitPlayListCategoryModels.addAll(listOf(playlist))
+                    starterKitPlayListCategoryModels += playlist
                 } else {
                     normalMixlists[playlist.name!!] = matchedRecipes
-                    normalPlayListCategoryModels.addAll(listOf(playlist))
+                    normalPlayListCategoryModels += playlist
                 }
             }
         }
 
-        totalMixlistCount = starterKitMixlists.size + normalMixlists.size + matchedBarsModel.size
+
+        val barsBrandModel = db.barsDao()?.all ?: emptyList()
+        val matchedBarsModel = mutableListOf<BarsModel>()
+
+        println("getBarsBrands-> ${barsBrandModel.size}")
+
+        barsBrandModel.forEach { bar ->
+            val matchedRecipes = bar.recipes.filter { recipeModelIds.contains(it.id) }
+            if (matchedRecipes.isNotEmpty()) {
+                matchedBarsModel += bar
+                println("Matched Mixologist: ${bar.name} -> ${matchedRecipes.map { it.name }}")
+            }
+        }
+
+        starterKitMixlists.values.forEach { mixListDetailsList += it }
+        normalMixlists.values.forEach { mixListDetailsList += it }
+
+        multipleMixlist += starterKitPlayListCategoryModels
+        multipleMixlist += normalPlayListCategoryModels
+
+
         if (mBindedService != null && mBindedService!!.btConnect) {
             if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                totalMixlistCount = 0
+                totalMixlistCount =
+                    starterKitMixlists.size + normalMixlists.size + matchedBarsModel.size
                 if (totalMixlistCount == 0) {
                     if (binding.readyToPourTv.text == "Ready to Pour") {
                         updateTabNames("My Bar", "Explore")
@@ -546,35 +561,17 @@ class CraftParentCoasterFragment : Fragment() {
                         updateTabNames("Ready to Pour", "Explore")
                     }
                 }
-            }
-        }
-    }
-
-    private fun showMyBarFragment() {
-        updateViewPagerFragment(MyBarFragment(), 1)
-        binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
-    }
-
-    private fun setBarsys360Logic() {
-        if (mBindedService?.btConnect != true || whichDeviceSelect != Constants.IS_BARSYS_360) return
-
-        val db = AppDatabase.getDatabase(requireActivity())
-        val stationModelList = db?.stationDao()?.all ?: emptyList()
-
-        Handler(Looper.getMainLooper()).postDelayed({
-            if (mBindedService != null && mBindedService!!.btConnect) {
-                if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    if (stationModelList.isEmpty()) {
-                        binding.readyToPourTv.text = resources.getString(R.string.station)
-                        binding.myBarOrStationTv.text = resources.getString(R.string.explore)
-                    } else {
-                        totalStationCount = stationModelList.size
-                        binding.readyToPourTv.text = resources.getString(R.string.station)
-                        binding.myBarOrStationTv.text = resources.getString(R.string.mixlist)
-                    }
+            } else {
+                val db = AppDatabase.getDatabase(requireActivity())
+                val stationModelList = db?.stationDao()?.all ?: emptyList()
+                totalMixlistCount = 0
+                totalMixlistCount = starterKitMixlists.size + normalMixlists.size
+                if (stationModelList.isNotEmpty() && totalMixlistCount != 0) {
+                    totalStationCount = stationModelList.size
+                    binding.readyToPourTv.text = resources.getString(R.string.station)
+                    binding.myBarOrStationTv.text = resources.getString(R.string.mixlist)
                 }
             }
-            updateViewPagerFragment(CraftFragment(), 0)
-        }, 10)
+        }
     }
 }

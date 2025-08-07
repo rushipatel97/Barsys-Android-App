@@ -389,10 +389,16 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                             }
                         }
 
-                        Handler(Looper.getMainLooper()).postDelayed({
+                        /*Handler(Looper.getMainLooper()).postDelayed({
                             Config.startNewActivity(
                                 requireContext(),
                                 PartyModeReadyToPour::class.java,
+                                null
+                            )*/
+                            Handler(Looper.getMainLooper()).postDelayed({
+                            Config.startNewActivity(
+                                requireContext(),
+                                HomeActivity::class.java,
                                 null
                             )
                             (activity as StationActivity).finish()
