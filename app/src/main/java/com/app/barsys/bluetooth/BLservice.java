@@ -56,7 +56,6 @@ import com.app.barsys.otamodule.app.DataListener;
 import com.app.barsys.otamodule.app.DataReceiver;
 import com.app.barsys.otamodule.ble.LEManager;
 import com.app.barsys.otamodule.ble.LeManagerCallbacks;
-import com.app.barsys.utils.Config;
 import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
 
@@ -201,6 +200,13 @@ public class BLservice implements DataListener {
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_barsys360) + "</b></font>"), Toast.LENGTH_SHORT).show();
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
+                            if (!(activity instanceof HomeActivity)) {
+                                Intent intent = new Intent(activity, HomeActivity.class);
+                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                activity.startActivity(intent);
+                            } else {
+                                ((HomeActivity) activity).refreshCraft();
+                        }
                         }
                         callForegroundMethod();
                         /*if (activity instanceof HomeActivity) {

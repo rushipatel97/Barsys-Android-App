@@ -736,66 +736,68 @@ class ExploreFragment : Fragment() {
     }
 
     fun setVideoViewPager() {
-        exploreVideoModels.clear()
-        if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
-            val exploreVideoModel = ExploreVideoModel()
-            exploreVideoModel.url =
-                "https://storage.googleapis.com/barsys-images-production/videos/Copy%20of%20Barsys%20360%20Instruction%20Video%20Vertical.mp4"
-            exploreVideoModels.add(exploreVideoModel)
-            indicatorRelativeLayout.visibility = View.GONE
-        } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-            // If you want to convert ExploreVideoCoaster to ExploreVideoModel:
-            val exploreVideoCoaster: ArrayList<ExploreVideoCoaster> = exploreVideoCoaster
-            for (coaster in exploreVideoCoaster) {
-                println("ExploreDebug${coaster.link}")
-                val exploreVideoModel = ExploreVideoModel()
-                exploreVideoModel.name = coaster.title
-                exploreVideoModel.url = coaster.link
-                exploreVideoModels.add(exploreVideoModel)
-                indicatorRelativeLayout.visibility = View.VISIBLE
-            }
-            println("GetExploreCoasterVideos ${exploreVideoModels.size}")
-        } else {
-            exploreVideoModels = AppDatabase.getDatabase(requireActivity())!!
-                .exploreVideosDao()!!.getAll as ArrayList<ExploreVideoModel>
-            indicatorRelativeLayout.visibility = View.VISIBLE
-        }
-        setupIndicator()
-        if (videoCarouselAdapter != null) {
-            pauseVideo()
-            videoCarouselAdapter = null
-        }
-        videoCarouselAdapter = VideoCarouselAdapter(
-            exploreVideoModels, requireContext(), isSoundOn
-        )
+      runCatching {
+          exploreVideoModels.clear()
+          if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
+              val exploreVideoModel = ExploreVideoModel()
+              exploreVideoModel.url =
+                  "https://storage.googleapis.com/barsys-images-production/videos/Copy%20of%20Barsys%20360%20Instruction%20Video%20Vertical.mp4"
+              exploreVideoModels.add(exploreVideoModel)
+              indicatorRelativeLayout.visibility = View.GONE
+          } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+              // If you want to convert ExploreVideoCoaster to ExploreVideoModel:
+              val exploreVideoCoaster: ArrayList<ExploreVideoCoaster> = exploreVideoCoaster
+              for (coaster in exploreVideoCoaster) {
+                  println("ExploreDebug${coaster.link}")
+                  val exploreVideoModel = ExploreVideoModel()
+                  exploreVideoModel.name = coaster.title
+                  exploreVideoModel.url = coaster.link
+                  exploreVideoModels.add(exploreVideoModel)
+                  indicatorRelativeLayout.visibility = View.VISIBLE
+              }
+              println("GetExploreCoasterVideos ${exploreVideoModels.size}")
+          } else {
+              exploreVideoModels = AppDatabase.getDatabase(requireActivity())!!
+                  .exploreVideosDao()!!.getAll as ArrayList<ExploreVideoModel>
+              indicatorRelativeLayout.visibility = View.VISIBLE
+          }
+          setupIndicator()
+          if (videoCarouselAdapter != null) {
+              pauseVideo()
+              videoCarouselAdapter = null
+          }
+          videoCarouselAdapter = VideoCarouselAdapter(
+              exploreVideoModels, requireContext(), isSoundOn
+          )
 
-        videoViewPager.adapter = videoCarouselAdapter
-        val viewPagerRect = Rect()
-        videoViewPager.getGlobalVisibleRect(viewPagerRect)
+          videoViewPager.adapter = videoCarouselAdapter
+          val viewPagerRect = Rect()
+          videoViewPager.getGlobalVisibleRect(viewPagerRect)
 
-        val parentRect = Rect()
-        val parentLayout = videoViewPager.parent as ViewGroup
-        parentLayout.getGlobalVisibleRect(parentRect)
-        val child: View = videoViewPager.getChildAt(0)
-        (child as? RecyclerView)?.overScrollMode = View.OVER_SCROLL_NEVER
+          val parentRect = Rect()
+          val parentLayout = videoViewPager.parent as ViewGroup
+          parentLayout.getGlobalVisibleRect(parentRect)
+          val child: View = videoViewPager.getChildAt(0)
+          (child as? RecyclerView)?.overScrollMode = View.OVER_SCROLL_NEVER
 
-        videoViewPager.setPageTransformer(CustomPageTransformer())
-        if (exploreVideoModels.isNotEmpty()) {
-            titleTextView.text = exploreVideoModels[0].name
-        }
+          videoViewPager.setPageTransformer(CustomPageTransformer())
+          if (exploreVideoModels.isNotEmpty()) {
+              titleTextView.text = exploreVideoModels[0].name
+          }
 
-        videoViewPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) {
-                super.onPageSelected(position)
-                val previousPosition: Int = lastPosition
-                lastPosition = position
-                videoCarouselAdapter!!.playVideo(position)
-                videoCarouselAdapter!!.stopVideo(
-                    previousPosition
-                )
-                titleTextView.text = exploreVideoModels[position].name
-            }
-        })
+          videoViewPager.registerOnPageChangeCallback(object : OnPageChangeCallback() {
+              override fun onPageSelected(position: Int) {
+                  super.onPageSelected(position)
+                  val previousPosition: Int = lastPosition
+                  lastPosition = position
+                  videoCarouselAdapter!!.playVideo(position)
+                  videoCarouselAdapter!!.stopVideo(
+                      previousPosition
+                  )
+                  titleTextView.text = exploreVideoModels[position].name
+              }
+          })
+      }
 
         soundImg.setOnClickListener {
             if (isSoundOn) {

@@ -127,7 +127,7 @@ class CraftParentCoasterFragment : Fragment() {
         }
 
         if (isBarsys360) {
-            if (totalStationCount != 0) {
+            if (totalStationCount != 0 &&  totalMixlistCount!=0) {
                 if (isReadyToPour) {
                     updateViewPagerFragment(CraftFragment(), 0)
                     updateTabNames("Station", "MixList")
@@ -178,7 +178,7 @@ class CraftParentCoasterFragment : Fragment() {
         }
 
         if (isBarsys360) {
-            if (totalStationCount != 0) {
+            if (totalStationCount != 0 && totalMixlistCount!=0) {
                 if (isMixList) {
                     if (totalMixlistCount > 1) {
                         val intent = Intent(activity, ShowMultipleMixListActivity::class.java)
@@ -396,14 +396,8 @@ class CraftParentCoasterFragment : Fragment() {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 val db = AppDatabase.getDatabase(requireActivity())
                 val stationModelList = db?.stationDao()?.all ?: emptyList()
-                if (stationModelList.isNotEmpty() && totalMixlistCount != 0) {
-                    totalStationCount = stationModelList.size
-                    binding.readyToPourTv.text = resources.getString(R.string.station)
-                    binding.myBarOrStationTv.text = resources.getString(R.string.mixlist)
-                } else {
-                    binding.readyToPourTv.text = resources.getString(R.string.station)
-                    binding.myBarOrStationTv.text = resources.getString(R.string.explore)
-                }
+                totalStationCount = stationModelList.size
+
                 updateViewPagerFragment(CraftFragment(), 0)
             } else {
                 updateViewPagerFragment(MyBarFragment(), 1)
@@ -566,10 +560,22 @@ class CraftParentCoasterFragment : Fragment() {
                 val stationModelList = db?.stationDao()?.all ?: emptyList()
                 totalMixlistCount = 0
                 totalMixlistCount = starterKitMixlists.size + normalMixlists.size
-                if (stationModelList.isNotEmpty() && totalMixlistCount != 0) {
+                if (stationModelList.isNotEmpty() && totalMixlistCount!=0) {
                     totalStationCount = stationModelList.size
                     binding.readyToPourTv.text = resources.getString(R.string.station)
                     binding.myBarOrStationTv.text = resources.getString(R.string.mixlist)
+                    updateViewPagerFragment(CraftFragment(), 0)
+                }else{
+                    if (binding.readyToPourTv.text == "Ready to Pour") {
+                        binding.readyToPourTv.text = resources.getString(R.string.station)
+                        binding.myBarOrStationTv.text = resources.getString(R.string.explore)
+                        updateViewPagerFragment(CraftFragment(), 0)
+                    } /*else {
+                        binding.readyToPourTv.text = "Ready to Pour"
+                        binding.myBarOrStationTv.text = resources.getString(R.string.explore)
+                        updateViewPagerFragment(StationFragment(), 0)
+                    }*/
+
                 }
             }
         }

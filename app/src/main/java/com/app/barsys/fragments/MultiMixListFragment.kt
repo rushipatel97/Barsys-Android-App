@@ -43,7 +43,7 @@ class MultiMixListFragment : Fragment() {
                 AppDatabase.getDatabase(requireActivity())!!.recipeDao()?.getFromId(link.fkRecipeDisp)
             }
 
-            binding.titleTv.text = AppDatabase.getDatabase(requireActivity())?.playlistDao()?.getName(MULTIPLE_MIX_LIST_ID)
+            binding.titleTv.text = AppDatabase.getDatabase(requireActivity())?.playlistDao()?.getName(MULTIPLE_MIX_LIST_ID) ?: "Mixlist"
             println("Matched MixList: ${matchedRecipes.map { it.name }}")
             val readyAdapter = ReadyToPourAdapter(
                 matchedRecipes,
@@ -53,7 +53,7 @@ class MultiMixListFragment : Fragment() {
             binding.mixListRv.adapter = readyAdapter
             MULTIPLE_MIX_LIST_ID = 0
         }else if (BARLIST.size != 0){
-            binding.titleTv.text = BARNAME
+            binding.titleTv.text = BARNAME ?: "Mixlist"
             val tempRecipeList = ArrayList<RecipeModel>()
             for (recipe in BARLIST) {
                 val recipeTemp =
