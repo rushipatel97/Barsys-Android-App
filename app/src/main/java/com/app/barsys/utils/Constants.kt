@@ -150,6 +150,10 @@ object Constants {
     const val isFromPartyModeMixlistDetails = "isFromPartyModeMixlistDetails"
     const val isSerializableExtra = "isSerializableExtra"
     const val isFromStationCleanUp = "isFromStationCleanUp"
+    var isScreenRedirection = "isScreenRedirection"
+    var isCraftScreenRedirection = "isCraftScreenRedirection"
+    var isMultipleMixlist = "isMultipleMixlist"
+    var isIngredients = "isIngredients"
 
     /*Version Keys*/
     const val ingredientBase = "Ingredient Base Version"

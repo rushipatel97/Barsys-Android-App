@@ -1,6 +1,5 @@
 package com.app.barsys.activities
 
-import android.app.Activity
 import android.os.Bundle
 import android.widget.Toast
 import androidx.lifecycle.lifecycleScope
@@ -17,6 +16,8 @@ import com.app.barsys.utils.Constants.AddUserInventoryBaseGetApiCall
 import com.app.barsys.utils.Constants.AddUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.IngredientMixerApiCall
 import com.app.barsys.utils.Constants.IngredientsApiCall
+import com.app.barsys.utils.Constants.isIngredients
+import com.app.barsys.utils.Constants.isScreenRedirection
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.JsonElement
@@ -143,7 +144,9 @@ class IngredientsActivity : BaseActivity(), ResponseInterface {
                             "All ingredients added successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        setResult(Activity.RESULT_OK)
+                        isIngredients ="ingredients"
+                        isScreenRedirection = "1"
+                        setResult(RESULT_OK)
                         finish()
                     }
 

@@ -30,6 +30,7 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.app.barsys.utils.Config.Companion.onDone
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.isCraftScreenRedirection
 import com.app.barsys.utils.IntegerInputFilter
 import com.app.barsys.utils.IntegerInputFilterTwoValues
 import com.app.barsys.utils.MoreOptionCustomDialog
@@ -83,6 +84,7 @@ class SelectQuantityActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_select_quantity)
+        isCraftScreenRedirection = "StationFragment"
 
         registerScreenName(javaClass.simpleName)
 

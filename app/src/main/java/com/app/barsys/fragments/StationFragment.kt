@@ -18,7 +18,6 @@ import com.app.barsys.R
 import com.app.barsys.activities.AddStationIngredientsActivity
 import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.MyFavoritesActivity
-import com.app.barsys.activities.PartyModeReadyToPour
 import com.app.barsys.activities.SelectQuantityActivity
 import com.app.barsys.activities.StationActivity
 import com.app.barsys.application.BarsysApplication
@@ -33,6 +32,7 @@ import com.app.barsys.utils.Config.Companion.getPrefLong
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
+import com.app.barsys.utils.Constants.isScreenRedirection
 import com.app.barsys.utils.OpenWarningDialog
 import com.app.barsys.utils.OverPouringWarningFor360StationsDialog
 import com.example.circularprogressbar.CircularProgressBar
@@ -396,7 +396,8 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                                 null
                             )*/
                             Handler(Looper.getMainLooper()).postDelayed({
-                            Config.startNewActivity(
+                                isScreenRedirection = "1"
+                                Config.startNewActivity(
                                 requireContext(),
                                 HomeActivity::class.java,
                                 null

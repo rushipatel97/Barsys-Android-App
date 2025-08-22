@@ -231,7 +231,9 @@ class CraftFragment : Fragment() {
                                 filteredRecipeModels,
                                 requireActivity(),
                                 requireActivity() as HomeActivity
-                            )
+                            ).also {
+                                it.craftScreenRedirection = "CraftFragment"
+                            }
                         readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
                         readyToPourRv.setAdapter(stationReadyAdapter)
 
@@ -259,7 +261,9 @@ class CraftFragment : Fragment() {
                                 filteredUserRecipesModels,
                                 requireActivity(),
                                 requireActivity() as HomeActivity
-                            )
+                            ).also {
+                                it.craftScreenRedirection = "CraftFragment"
+                            }
                         readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
                         readyToPourCustomRv.setAdapter(stationReadyAdapter)
 
@@ -293,7 +297,9 @@ class CraftFragment : Fragment() {
                     recipeModels,
                     requireActivity(),
                     requireActivity() as HomeActivity
-                )
+                ).also {
+                    it.craftScreenRedirection = "CraftFragment"
+                }
                 readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
                 readyToPourRv.setAdapter(stationReadyAdapter)
 
@@ -319,7 +325,9 @@ class CraftFragment : Fragment() {
                             userRecipeTempModel,
                             requireActivity(),
                             requireActivity() as HomeActivity
-                        )
+                        ).also {
+                            it.craftScreenRedirection = "CraftFragment"
+                        }
                     readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
                     readyToPourCustomRv.setAdapter(stationReadyAdapter)
 
@@ -991,7 +999,9 @@ class CraftFragment : Fragment() {
                         userRecipeTempModel,
                         requireActivity(),
                         requireActivity() as HomeActivity
-                    )
+                    ).also {
+                        it.craftScreenRedirection = "CraftFragment"
+                    }
                 readyToPourCustomRv.setLayoutManager(LinearLayoutManager(activity))
                 readyToPourCustomRv.setAdapter(stationReadyAdapter)
 
@@ -1018,7 +1028,9 @@ class CraftFragment : Fragment() {
                 recipeModels,
                 requireActivity(),
                 requireActivity() as HomeActivity
-            )
+            ).also {
+                it.craftScreenRedirection = "CraftFragment"
+            }
             readyToPourRv.setLayoutManager(LinearLayoutManager(activity))
             readyToPourRv.setAdapter(stationReadyAdapter)
 

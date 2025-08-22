@@ -1,5 +1,6 @@
 package com.app.barsys.fragments
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -30,6 +31,9 @@ import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.BARLIST
 import com.app.barsys.utils.Constants.MULTIPLE_MIX_LIST_ID
+import com.app.barsys.utils.Constants.isCraftScreenRedirection
+import com.app.barsys.utils.Constants.isIngredients
+import com.app.barsys.utils.Constants.isMultipleMixlist
 import com.app.barsys.utils.MoreOptionForCraftDialog
 import com.urbanairship.UAirship
 
@@ -37,7 +41,6 @@ class CraftParentCoasterFragment : Fragment() {
     lateinit var fragmentAdapter: ViewPagerAdapter
     private lateinit var binding: FragmentCraftParentCoasterBinding
     private var totalMixlistCount: Int = 0
-    private var totalStationCount: Int = 0
 
     companion object {
         var isCraftScreenVisible = false
@@ -106,7 +109,7 @@ class CraftParentCoasterFragment : Fragment() {
                 val isBarsys360 = whichDeviceSelect == Constants.IS_BARSYS_360
                 val isReadyToPour = binding.readyToPourTv.text == "Ready to Pour"
                 val isMixList = binding.myBarOrStationTv.text == "MixList"
-
+                isCraftScreenRedirection = ""
                 when (index) {
                     0 -> handleFirstButtonClick(isConnected, isBarsys360, isReadyToPour)
                     else -> handleSecondButtonClick(isConnected, isBarsys360, isMixList)
@@ -127,7 +130,7 @@ class CraftParentCoasterFragment : Fragment() {
         }
 
         if (isBarsys360) {
-            if (totalStationCount != 0 &&  totalMixlistCount!=0) {
+            if (totalMixlistCount != 0) {
                 if (isReadyToPour) {
                     updateViewPagerFragment(CraftFragment(), 0)
                     updateTabNames("Station", "MixList")
@@ -178,7 +181,7 @@ class CraftParentCoasterFragment : Fragment() {
         }
 
         if (isBarsys360) {
-            if (totalStationCount != 0 && totalMixlistCount!=0) {
+            if (totalMixlistCount != 0) {
                 if (isMixList) {
                     if (totalMixlistCount > 1) {
                         val intent = Intent(activity, ShowMultipleMixListActivity::class.java)
@@ -220,6 +223,22 @@ class CraftParentCoasterFragment : Fragment() {
         }
     }
 
+    fun setBluetoothIcon() {
+        if (mBindedService != null && mBindedService!!.btConnect && whichDeviceSelect != -1) {
+            binding.bluetoothImg.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(), R.drawable.bluetooth_enable
+                )
+            )
+        } else {
+            binding.bluetoothImg.setImageDrawable(
+                ContextCompat.getDrawable(
+                    requireContext(), R.drawable.bluetooth_disable
+                )
+            )
+        }
+    }
+
     private fun setViewPager(viewPager: ViewPager) {
         fragmentAdapter = ViewPagerAdapter(childFragmentManager)
         fragmentAdapter.addFragment(CraftFragment())
@@ -243,35 +262,6 @@ class CraftParentCoasterFragment : Fragment() {
             override fun onPageScrollStateChanged(state: Int) {
             }
         })
-    }
-
-    fun setBluetoothIcon() {
-        if (mBindedService != null && mBindedService!!.btConnect && whichDeviceSelect != -1) {
-            binding.bluetoothImg.setImageDrawable(
-                ContextCompat.getDrawable(
-                    requireContext(), R.drawable.bluetooth_enable
-                )
-            )
-        } else {
-            binding.bluetoothImg.setImageDrawable(
-                ContextCompat.getDrawable(
-                    requireContext(), R.drawable.bluetooth_disable
-                )
-            )
-        }
-    }
-
-    fun updateStationScreenData() {
-        val currentFragment = fragmentAdapter.getItem(1)
-        if (currentFragment is StationFragment) {
-            currentFragment.updateStationData()
-        }
-
-        isCraftScreenVisible = true
-        val currentFragment2 = fragmentAdapter.getItem(0)
-        if (currentFragment2 is CraftFragment) {
-            currentFragment2.updateAdapter()
-        }
     }
 
     private fun updateViewPagerFragment(newFragment: Fragment, position: Int) {
@@ -317,78 +307,7 @@ class CraftParentCoasterFragment : Fragment() {
 
     }
 
-    override fun onResume() {
-        super.onResume()
-        loadMatchedMixLists()
-        setBluetoothIcon()
-        Handler(Looper.getMainLooper()).postDelayed({
-            val isStation = binding.myBarOrStationTv.text.toString() == getString(R.string.station)
-            val isMyBar = binding.myBarOrStationTv.text.toString() == getString(R.string.my_bar)
-
-            if (mBindedService?.btConnect == true) {
-                when (whichDeviceSelect) {
-                    Constants.IS_BARSYS_360 -> {
-                        if (isMyBar) {
-                            if (totalStationCount != 0) {
-                                if (MULTIPLE_MIX_LIST_ID!=0 || BARLIST.size !=0){
-                                    updateViewPagerFragment(MultiMixListFragment(), 1)
-                                    updateTabNames("Ready to Pour", "Station")
-                                }else {
-                                    println("connected Coaster")
-                                    updateTabNames("Station", "MixList")
-                                    updateViewPagerFragment(CraftFragment(), 0)
-                                }
-                            } else {
-                                updateTabNames("Station", "Explore")
-                                updateViewPagerFragment(CraftFragment(), 0)
-                            }
-                        }
-                    }
-
-                    Constants.IS_BARSYS_COSTER -> {
-                        if (totalMixlistCount != 0) {
-                            if (MULTIPLE_MIX_LIST_ID!=0 || BARLIST.size !=0){
-
-                                updateViewPagerFragment(MultiMixListFragment(), 1)
-                                updateTabNames("Ready to Pour", "My Bar")
-                            } else {
-                            println("connected Coaster")
-                                updateViewPagerFragment(CraftFragment(), 0)
-                                updateTabNames("My Bar", "MixList")
-                            }
-                        } else {
-                            updateViewPagerFragment(CraftFragment(), 0)
-                            updateTabNames("My Bar", "Explore")
-                        }
-                    }
-
-                    else -> {
-                        if (isStation) updateFragments()
-                    }
-                }
-            } else {
-                val delayedUpdate = {
-                    updateFragments()
-                }
-
-                if (isStation) {
-                    Handler(Looper.getMainLooper()).postDelayed(delayedUpdate, 500)
-                } else {
-                    val currentFragment = fragmentAdapter.getItem(0)
-                    if (currentFragment is StationFragment) {
-                        Handler(Looper.getMainLooper()).postDelayed(delayedUpdate, 500)
-                    }
-                }
-            }
-        }, 100)
-
-    }
-
-    override fun onDestroy() {
-        super.onDestroy()
-        Config.hideKeyboard(requireActivity())
-    }
-
+    @SuppressLint("SetTextI18n")
     fun updateFragments() {
         isCraftScreenVisible = true
 
@@ -396,7 +315,7 @@ class CraftParentCoasterFragment : Fragment() {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 val db = AppDatabase.getDatabase(requireActivity())
                 val stationModelList = db?.stationDao()?.all ?: emptyList()
-                totalStationCount = stationModelList.size
+                stationModelList.size
 
                 updateViewPagerFragment(CraftFragment(), 0)
             } else {
@@ -407,6 +326,19 @@ class CraftParentCoasterFragment : Fragment() {
             updateViewPagerFragment(MyBarFragment(), 1)
             binding.myBarOrStationTv.text = resources.getString(R.string.my_bar)
             binding.readyToPourTv.text = "Ready to Pour"
+        }
+    }
+
+    fun updateStationScreenData() {
+        val currentFragment = fragmentAdapter.getItem(1)
+        if (currentFragment is StationFragment) {
+            currentFragment.updateStationData()
+        }
+
+        isCraftScreenVisible = true
+        val currentFragment2 = fragmentAdapter.getItem(0)
+        if (currentFragment2 is CraftFragment) {
+            currentFragment2.updateAdapter()
         }
     }
 
@@ -440,6 +372,8 @@ class CraftParentCoasterFragment : Fragment() {
         binding.readyToPourTv.text = firstTab
         binding.myBarOrStationTv.text = secondTab
     }
+
+    @SuppressLint("SetTextI18n")
     fun loadMatchedMixLists() {
         val db = AppDatabase.getDatabase(requireActivity()) ?: return
         val mixListDetailsList = mutableListOf<RecipeModel>()
@@ -548,10 +482,20 @@ class CraftParentCoasterFragment : Fragment() {
                 totalMixlistCount = 0
                 totalMixlistCount =
                     starterKitMixlists.size + normalMixlists.size + matchedBarsModel.size
+                if (isIngredients == "ingredients") {
+                    isIngredients = ""
+                    isMultipleMixlist = if (totalMixlistCount > 1) {
+                        "1"
+                    } else {
+                        "0"
+                    }
+                }
                 if (totalMixlistCount == 0) {
                     if (binding.readyToPourTv.text == "Ready to Pour") {
+                        updateViewPagerFragment(CraftFragment(), 0)
                         updateTabNames("My Bar", "Explore")
                     } else {
+                        updateViewPagerFragment(MyBarFragment(), 1)
                         updateTabNames("Ready to Pour", "Explore")
                     }
                 }
@@ -561,23 +505,213 @@ class CraftParentCoasterFragment : Fragment() {
                 totalMixlistCount = 0
                 totalMixlistCount = starterKitMixlists.size + normalMixlists.size
                 if (stationModelList.isNotEmpty() && totalMixlistCount!=0) {
-                    totalStationCount = stationModelList.size
+                    stationModelList.size
+                    binding.readyToPourTv.text = "Ready to Pour"
+                    binding.myBarOrStationTv.text = resources.getString(R.string.station)
+                    updateViewPagerFragment(MultiMixListFragment(), 1)
+                    return
+                }
+                if (binding.readyToPourTv.text == "Ready to Pour") {
                     binding.readyToPourTv.text = resources.getString(R.string.station)
-                    binding.myBarOrStationTv.text = resources.getString(R.string.mixlist)
+                    binding.myBarOrStationTv.text = resources.getString(R.string.explore)
                     updateViewPagerFragment(CraftFragment(), 0)
-                }else{
-                    if (binding.readyToPourTv.text == "Ready to Pour") {
-                        binding.readyToPourTv.text = resources.getString(R.string.station)
-                        binding.myBarOrStationTv.text = resources.getString(R.string.explore)
-                        updateViewPagerFragment(CraftFragment(), 0)
-                    } /*else {
-                        binding.readyToPourTv.text = "Ready to Pour"
-                        binding.myBarOrStationTv.text = resources.getString(R.string.explore)
-                        updateViewPagerFragment(StationFragment(), 0)
-                    }*/
-
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadMatchedMixLists()
+        Handler(Looper.getMainLooper()).postDelayed({
+            val isStation = binding.myBarOrStationTv.text.toString() == getString(R.string.station)
+            val isMyBar = binding.myBarOrStationTv.text.toString() == getString(R.string.my_bar)
+
+            if (mBindedService?.btConnect == true) {
+                when (whichDeviceSelect) {
+                    Constants.IS_BARSYS_360 -> {
+                        if (totalMixlistCount != 0) {
+                            if (MULTIPLE_MIX_LIST_ID != 0 || BARLIST.isNotEmpty()) {
+                                updateViewPagerFragment(MultiMixListFragment(), 1)
+                                updateTabNames("Ready to Pour", "Station")
+                            } else {
+                                when (isCraftScreenRedirection) {
+                                    "CraftFragment" -> {
+                                        updateViewPagerFragment(CraftFragment(), 0)
+                                        updateTabNames("Station", "MixList")
+                                    }
+
+                                    "StationFragment" -> {
+                                        updateViewPagerFragment(StationFragment(), 1)
+                                        updateTabNames("Ready to Pour", "MixList")
+                                    }
+
+                                    "MultiMixListFragment" -> {
+                                        updateViewPagerFragment(MultiMixListFragment(), 1)
+                                        updateTabNames("Ready to Pour","Station")
+                                    }
+
+                                    else -> {
+                                        if (totalMixlistCount > 1) {
+                                            if (isMultipleMixlist == "1") {
+                                                isMultipleMixlist = ""
+                                                val intent = Intent(
+                                                    activity,
+                                                    ShowMultipleMixListActivity::class.java
+                                                )
+                                                requireActivity().startActivity(intent)
+                                                updateViewPagerFragment(CraftFragment(), 0)
+                                                updateTabNames(
+                                                    "Station","MixList"
+                                                )
+                                                return@postDelayed
+                                            }else {
+                                                updateViewPagerFragment(CraftFragment(), 0)
+                                                updateTabNames(
+                                                    "Station", "MixList"
+                                                )
+                                                return@postDelayed
+                                            }
+                                        } else {
+                                            updateViewPagerFragment(MultiMixListFragment(), 1)
+                                            updateTabNames(
+                                                "Ready to Pour",
+                                                "Station"
+                                            )
+                                            return@postDelayed
+                                        }
+
+                                        updateViewPagerFragment(CraftFragment(), 0)
+                                        updateTabNames(
+                                            "Station","MixList"
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            when (isCraftScreenRedirection) {
+                                "CraftFragment" -> {
+                                    updateViewPagerFragment(CraftFragment(), 0)
+                                    updateTabNames("Station", "Explore")
+                                }
+
+                                "StationFragment" -> {
+                                    updateViewPagerFragment(StationFragment(), 1)
+                                    updateTabNames("Ready to Pour", "Explore")
+                                }
+
+                                else -> {
+                                    updateTabNames("Station", "Explore")
+                                    updateViewPagerFragment(CraftFragment(), 0)
+                                }
+                            }
+                        }
+                    }
+
+                    Constants.IS_BARSYS_COSTER -> {
+                        if (totalMixlistCount != 0) {
+                            if (MULTIPLE_MIX_LIST_ID != 0 || BARLIST.isNotEmpty()) {
+                                updateViewPagerFragment(MultiMixListFragment(), 1)
+                                updateTabNames("Ready to Pour", getString(R.string.my_bar))
+                            } else {
+                                when (isCraftScreenRedirection) {
+                                    "CraftFragment" -> {
+                                        updateViewPagerFragment(CraftFragment(), 0)
+                                        updateTabNames(getString(R.string.my_bar), "MixList")
+                                    }
+
+                                    "MyBarFragment" -> {
+                                        updateViewPagerFragment(MyBarFragment(), 1)
+                                        updateTabNames("Ready to Pour", "MixList")
+                                    }
+
+                                    "MultiMixListFragment" -> {
+                                        updateViewPagerFragment(MultiMixListFragment(), 1)
+                                        updateTabNames("Ready to Pour", getString(R.string.my_bar))
+                                    }
+
+                                    else -> {
+                                        if (totalMixlistCount > 1) {
+                                            if (isMultipleMixlist == "1") {
+                                                isMultipleMixlist = ""
+                                                val intent = Intent(
+                                                    activity,
+                                                    ShowMultipleMixListActivity::class.java
+                                                )
+                                                requireActivity().startActivity(intent)
+                                                updateViewPagerFragment(CraftFragment(), 0)
+                                                updateTabNames(
+                                                    getString(R.string.my_bar), "MixList"
+                                                )
+                                                return@postDelayed
+                                            }else {
+                                                updateViewPagerFragment(CraftFragment(), 0)
+                                                updateTabNames(
+                                                    getString(R.string.my_bar), "MixList"
+                                                )
+                                                return@postDelayed
+                                            }
+                                        } else {
+                                            updateViewPagerFragment(MultiMixListFragment(), 1)
+                                            updateTabNames(
+                                                "Ready to Pour",
+                                                getString(R.string.my_bar)
+                                            )
+                                            return@postDelayed
+                                        }
+
+                                        updateViewPagerFragment(CraftFragment(), 0)
+                                        updateTabNames(
+                                            getString(R.string.my_bar), "MixList"
+                                        )
+                                    }
+                                }
+                            }
+                        } else {
+                            when (isCraftScreenRedirection) {
+                                "CraftFragment" -> {
+                                    updateViewPagerFragment(CraftFragment(), 0)
+                                    updateTabNames("My Bar", "Explore")
+                                }
+
+                                "MyBarFragment" -> {
+                                    updateViewPagerFragment(MyBarFragment(), 1)
+                                    updateTabNames("Ready to Pour", "Explore")
+                                }
+
+                                else -> {
+                                    updateViewPagerFragment(CraftFragment(), 0)
+                                    updateTabNames("My Bar", "Explore")
+                                }
+                            }
+                        }
+                    }
+
+                    else -> {
+                        if (isStation) updateFragments()
+                }
+            }
+            } else {
+                val delayedUpdate = {
+                    updateFragments()
+                }
+
+                if (isStation) {
+                    Handler(Looper.getMainLooper()).postDelayed(delayedUpdate, 500)
+                } else {
+                    val currentFragment = fragmentAdapter.getItem(0)
+                    if (currentFragment is StationFragment) {
+                        Handler(Looper.getMainLooper()).postDelayed(delayedUpdate, 500)
+                    }
+                }
+            }
+        }, 100)
+        setBluetoothIcon()
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        Config.hideKeyboard(requireActivity())
     }
 }

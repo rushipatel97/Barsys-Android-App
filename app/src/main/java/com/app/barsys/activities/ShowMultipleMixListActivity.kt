@@ -15,6 +15,8 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.BARLIST
 import com.app.barsys.utils.Constants.BARNAME
 import com.app.barsys.utils.Constants.MULTIPLE_MIX_LIST_ID
+import com.app.barsys.utils.Constants.isCraftScreenRedirection
+import com.app.barsys.utils.Constants.isMultipleMixlist
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -26,7 +28,8 @@ class ShowMultipleMixListActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityShowMultipleMixListBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
+        isMultipleMixlist = "0"
+        isCraftScreenRedirection ="MyBarFragment"
         binding.backImg.setOnClickListener {
             finish()
         }
@@ -142,6 +145,7 @@ class ShowMultipleMixListActivity : BaseActivity() {
             }
             readyAdapter.onItemClickListener = object : AllMixListAdapter.OnItemClickListener {
                 override fun onItemClick(item: PlayListsTable) {
+                    MULTIPLE_MIX_LIST_ID= 0
                     MULTIPLE_MIX_LIST_ID = item.playListId
                     lifecycleScope.launch {
                         delay(100) // milliseconds

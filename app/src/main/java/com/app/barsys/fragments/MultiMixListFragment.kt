@@ -49,9 +49,10 @@ class MultiMixListFragment : Fragment() {
                 matchedRecipes,
                 requireActivity(),
                 requireActivity() as HomeActivity
-            )
+            ).also {
+                it.craftScreenRedirection = "MultiMixListFragment"
+            }
             binding.mixListRv.adapter = readyAdapter
-            MULTIPLE_MIX_LIST_ID = 0
         }else if (BARLIST.size != 0){
             binding.titleTv.text = BARNAME ?: "Mixlist"
             val tempRecipeList = ArrayList<RecipeModel>()
@@ -66,7 +67,9 @@ class MultiMixListFragment : Fragment() {
                 tempRecipeList,
                 requireActivity(),
                 requireActivity() as HomeActivity
-            )
+            ).also {
+                it.craftScreenRedirection = "MultiMixListFragment"
+            }
             binding.mixListRv.adapter = readyAdapter
             BARLIST = ArrayList()
         }else{
@@ -187,7 +190,9 @@ class MultiMixListFragment : Fragment() {
                 mixListDetailsList,
                 requireActivity(),
                 requireActivity() as HomeActivity
-            )
+            ).also {
+                it.craftScreenRedirection = "MultiMixListFragment"
+            }
             binding.mixListRv.adapter = readyAdapter
         }
 
@@ -208,7 +213,9 @@ class MultiMixListFragment : Fragment() {
                 tempRecipeList,
                 requireActivity(),
                 requireActivity() as HomeActivity
-            )
+            ).also {
+                it.craftScreenRedirection = "MultiMixListFragment"
+            }
             binding.barsBrandsRv.adapter = readyAdapter
 
         }

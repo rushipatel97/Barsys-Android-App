@@ -161,6 +161,9 @@ import com.app.barsys.utils.Constants.ingredientBrand
 import com.app.barsys.utils.Constants.ingredientBrandVersion
 import com.app.barsys.utils.Constants.ingredientMixerVersion
 import com.app.barsys.utils.Constants.ingredientsMixer
+import com.app.barsys.utils.Constants.isCraftScreenRedirection
+import com.app.barsys.utils.Constants.isIngredients
+import com.app.barsys.utils.Constants.isScreenRedirection
 import com.app.barsys.utils.Constants.mixlistVersion
 import com.app.barsys.utils.Constants.mixologist
 import com.app.barsys.utils.Constants.mixologistVersion
@@ -1350,6 +1353,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 loginApiCallv1(this, userPN, "loginV1")
             }
         }
+    println("isScreenRedirection $isScreenRedirection")
+        if (isScreenRedirection == "1"){
+            isScreenRedirection = "0"
+            navigateToCraftParent()
+        }
     }
 
     fun clickOnBluetooth() {
@@ -1751,6 +1759,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         when (whichTab) {
             1 -> {
+                isCraftScreenRedirection = ""
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
                 if (currentFragment is CraftParentCoasterFragment) {
@@ -1769,6 +1778,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             2 -> {
+                isCraftScreenRedirection = ""
                 viewPager.setCurrentItem(1, false)
                 imageView2.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -1779,6 +1789,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             3 -> {
+                isCraftScreenRedirection = ""
                 viewPager.setCurrentItem(2, false)
                 imageView3.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -1791,6 +1802,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             4 -> {
+                isCraftScreenRedirection = ""
                 viewPager.setCurrentItem(3, false)
                 /*val fragment = viewPagerFragmentAdapter.getCurrentFragment(2) as ExploreFragment
                 fragment.setBluetoothIcon()*/
@@ -1806,6 +1818,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             5 -> {
 //                viewPager.setCurrentItem(4, false)
+                isCraftScreenRedirection = ""
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -2423,11 +2436,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val exploreVideoModels: ArrayList<ExploreVideoCoaster> =
                 ExploreVideoCoaster.getAllExploreVideos(jsonElement!!)
             exploreFragment.exploreVideoCoaster = exploreVideoModels
+            isIngredients=""
             setLogic(deviceConnected)
 
         } else if (tag.equals(CheckBarsys360Connection, true)) {
             println("CheckBarsys360Connection $jsonElement")
             deviceConnected = jsonElement.toString()
+            isIngredients=""
             setBarsys360Logic(deviceConnected)
         }
     }
@@ -3985,6 +4000,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
 
     fun navigateToCraftParent() {
+        isCraftScreenRedirection = ""
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
         if (currentFragment is CraftParentCoasterFragment) {
@@ -4008,6 +4024,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun navigateToExplore() {
+        isCraftScreenRedirection = ""
         setTab(3)
     }
 

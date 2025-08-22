@@ -74,8 +74,10 @@ import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.BarsysInstacartCall
+import com.app.barsys.utils.Constants.MULTIPLE_MIX_LIST_ID
 import com.app.barsys.utils.Constants.PostShareApiCall
 import com.app.barsys.utils.Constants.ZipCodeCall
+import com.app.barsys.utils.Constants.isCraftScreenRedirection
 import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
 import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.userId
@@ -151,7 +153,13 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         activity = this
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
-
+        if (intent.hasExtra("isScreen")){
+            isCraftScreenRedirection = intent.getStringExtra("isScreen")!!
+            if (isCraftScreenRedirection=="CraftFragment"){
+                MULTIPLE_MIX_LIST_ID= 0
+            }
+            Log.d("IntentCheck==>", "isScreen key made che: $isCraftScreenRedirection")
+        }
         fromPartyModeMixlists =
             intent.getBooleanExtra(Constants.isFromPartyModeMixlistDetails, false)
         recipeId = intent.getIntExtra("recipeId", 0)

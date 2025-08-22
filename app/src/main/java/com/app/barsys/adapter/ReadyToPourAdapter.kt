@@ -31,7 +31,7 @@ class ReadyToPourAdapter(
     interface CraftCallBack {
         fun onCraftClick(recipeId: Int)
     }
-
+    var craftScreenRedirection = ""
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.exploreRecipeDetailsIv)
         val likeIv: ImageView = itemView.findViewById(R.id.heartTv)
@@ -88,6 +88,7 @@ class ReadyToPourAdapter(
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, RecipeActivity::class.java)
             intent.putExtra("recipeId", readyToPour.id)
+            intent.putExtra("isScreen", craftScreenRedirection)
             (mContext as HomeActivity).startActivityForResult(intent, MoreOptionRequestCode)
         }
         holder.arrowTv.setOnClickListener {

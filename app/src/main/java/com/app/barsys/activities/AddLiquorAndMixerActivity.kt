@@ -32,6 +32,7 @@ import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.getFinalLiquors
 import com.app.barsys.utils.Constants.getFinalMixers
+import com.app.barsys.utils.Constants.isCraftScreenRedirection
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
 import com.google.gson.JsonElement
@@ -726,6 +727,7 @@ class AddLiquorAndMixerActivity : BaseActivity(), AddLiquorMixerInventoryAdapter
                         .insert(userInventoryBaseModel)
                 }
             }
+            isCraftScreenRedirection = "MyBarFragment"
             val intent = Intent()
             setResult(RESULT_OK, intent)
             finish()
