@@ -376,5 +376,6 @@
     <string name="proceed_to_fill_stations">Proceed to Fill Stations</string>
     <string name="setup_my_bar">Setup My Bar</string>
     <string name="str_proceed">Proceed</string>
+    <string name="str_rearrange_ingredients">Rearrange Ingredients</string>
     <string name="something_went_wrong">Something went wrong. Please check your internet connection and try again.</string>
 </resources>

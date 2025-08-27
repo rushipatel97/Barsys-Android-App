@@ -32,6 +32,27 @@ class StationSummaryActivity : BaseActivity() {
         getIntentInfo()
         actionsPerformed()
         /*setAdapter()*/
+        binding.btnRearrange.setOnClickListener {
+            if (intent.extras != null) {
+                if (intent?.extras!!.containsKey(Constants.bundleParams)) {
+                    val argbundle = intent?.extras!!.getBundle(Constants.bundleParams)
+                    if (argbundle != null) {
+                        if (argbundle.containsKey(Constants.isSerializableExtra)) {
+                            val serializableData =
+                                argbundle.getParcelableArrayList<CuratedIngredientsBaseModel>(Constants.isSerializableExtra)
+
+                            val bundle = Bundle()
+                            bundle.putParcelableArrayList(Constants.isSerializableExtra, serializableData)
+                            bundle.putBoolean(Constants.isFromPartyModeMixlistDetails, true)
+
+                            val intent = Intent(this, StationSummaryRearrangeIngredientsActivity::class.java)
+                            intent.putExtra(Constants.bundleParams, bundle)
+                            startActivity(intent)
+                            finish()
+                        }
+                    }}}
+
+        }
     }
 
     private fun getIntentInfo() {
