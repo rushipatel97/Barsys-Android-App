@@ -4,7 +4,8 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import androidx.core.content.ContextCompat
-import com.app.barsys.adapter.StationSummaryAdapter
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.app.barsys.adapter.RearrangeIngredientsAdapter
 import com.app.barsys.adapter.StationSummaryRearrangeAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
@@ -26,11 +27,32 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
         StationSummaryRearrangeAdapter(
             commonIngredientsList,
             this@StationSummaryRearrangeIngredientsActivity
-        ) { selectedItem, position ->
-            // Show dialog when clicked
-           // showDialog(selectedItem)
+        ) { stationModel, stationName1, position, onSwap ->
+
+            showSwapDialog(stationModel.toMutableList(), stationName1, position)
+            { oldId, newId, oldPos, newPos ->
+
+                println("Swapped IDs: oldId=$oldId, newId=$newId")
+
+                // ✅ Update with Int IDs
+              //  commonIngredientsList[oldPos].ingredient = newId
+              //  commonIngredientsList[newPos].ingredient = oldId
+                // ✅ Swap ingredient IDs
+                val oldIngredient = commonIngredientsList[oldPos].ingredient
+                val oldQty = commonIngredientsList[oldPos].quentity
+
+                commonIngredientsList[oldPos].ingredient = commonIngredientsList[newPos].ingredient
+                commonIngredientsList[oldPos].quentity = commonIngredientsList[newPos].quentity
+
+                commonIngredientsList[newPos].ingredient = oldIngredient
+                commonIngredientsList[newPos].quentity = oldQty
+                // Trigger adapter’s callback
+                onSwap(oldId, newId, oldPos, newPos)
+            }
         }
     }
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityStationSummaryRearrangeIngredientsBinding.inflate(layoutInflater)
@@ -143,23 +165,113 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
         )
         finish()
     }
-
-    private fun showCustomDialog(item: String) {
-        // Inflate binding instead of using findViewById
+    private fun showSwapDialog(
+        stationModel: MutableList<StationModel>,
+        stationName1: String,     // clicked value (Vodka name)
+        clickedPosition: Int,
+        onSwapped: (oldId: Int, newId: Int, oldPos: Int, newPos: Int) -> Unit
+    ) {
         val binding = CustomDialogRearrangeBinding.inflate(layoutInflater)
+        val stationNameList = ArrayList<StationModel>()
 
         val dialog = AlertDialog.Builder(this)
             .setView(binding.root)
+            .setCancelable(true)
             .create()
 
-      /*  // Access views directly via binding
-        binding.dialogText.text = "You clicked: $item"
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
 
-        binding.okButton.setOnClickListener {
-            dialog.dismiss()
+        // Build list except clicked one
+        for (i in stationModel) {
+            val stationName =
+                AppDatabase.getDatabase(this)?.buParentIngredientDao()?.getName(i.ingredient)
+            if (stationName != stationName1) {
+                stationNameList.add(i)
+            }
         }
-*/
+
+        binding.rvStationSummary.layoutManager = LinearLayoutManager(this)
+        binding.rvStationSummary.adapter =
+            RearrangeIngredientsAdapter(stationNameList, this) { selectedItem, _ ->
+
+                val selectedPosition =
+                    stationModel.indexOfFirst { it.ingredient == selectedItem.ingredient }
+
+                if (selectedPosition != -1) {
+                    // Swap IDs in temp list
+                    val temp = stationModel[clickedPosition]
+                    stationModel[clickedPosition] = stationModel[selectedPosition]
+                    stationModel[selectedPosition] = temp
+
+                    // Get swapped IDs
+                    val newClickedId = stationModel[clickedPosition].ingredient
+                    val newSelectedId = stationModel[selectedPosition].ingredient
+                    val newClickedQty = stationModel[clickedPosition].quentity
+                    val newSelectedQty = stationModel[selectedPosition].quentity
+                    // 🔔 Return IDs + positions
+                    onSwapped(newSelectedId, newClickedId, clickedPosition, selectedPosition)
+                }
+
+                dialog.dismiss()
+            }
+
         dialog.show()
     }
 
+    private fun showSwapDialog1(
+        stationModel: MutableList<StationModel>,
+        stationName1: String,     // clicked value (Vodka)
+        clickedPosition: Int,
+        onSwapped: (oldValue: String, newValue: String, oldPos: Int, newPos: Int) -> Unit
+    ) {
+        val binding = CustomDialogRearrangeBinding.inflate(layoutInflater)
+        val stationNameList = ArrayList<StationModel>()
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(binding.root)
+            .setCancelable(true)
+            .create()
+
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        // Build list except the clicked one
+        for (i in stationModel) {
+            val stationName =
+                AppDatabase.getDatabase(this)?.buParentIngredientDao()?.getName(i.ingredient)
+            if (!stationName.equals(stationName1)) {
+                stationNameList.add(i)
+            }
+        }
+
+        binding.rvStationSummary.layoutManager = LinearLayoutManager(this)
+        binding.rvStationSummary.adapter =
+            RearrangeIngredientsAdapter(stationNameList, this) { selectedItem, _ ->
+
+                val selectedPosition =
+                    stationModel.indexOfFirst { it.ingredient == selectedItem.ingredient }
+
+                if (selectedPosition != -1) {
+                    // Swap in temporary list
+                    val temp = stationModel[clickedPosition]
+                    stationModel[clickedPosition] = stationModel[selectedPosition]
+                    stationModel[selectedPosition] = temp
+
+                    // Get values after swap
+                    val newClickedValue = AppDatabase.getDatabase(this)
+                        ?.buParentIngredientDao()
+                        ?.getName(stationModel[clickedPosition].ingredient) ?: ""
+                    val newSelectedValue = AppDatabase.getDatabase(this)
+                        ?.buParentIngredientDao()
+                        ?.getName(stationModel[selectedPosition].ingredient) ?: ""
+
+                    // 🔔 return both rows info
+                    onSwapped(newSelectedValue, newClickedValue, clickedPosition, selectedPosition)
+                }
+
+                dialog.dismiss()
+            }
+
+        dialog.show()
+    }
+    
 }

@@ -1,11 +1,11 @@
 package com.app.barsys.adapter
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.databinding.StationItemBinding
 import com.app.barsys.databinding.StationItemRearrangeBinding
 import com.app.barsys.models.StationModel
 import com.app.barsys.utils.Config
@@ -15,16 +15,21 @@ import com.app.barsys.utils.Config.Companion.toTwoDecimalPlaces
 import com.app.barsys.utils.Constants
 
 class StationSummaryRearrangeAdapter(
-    private val stations: List<StationModel>,
+     val stations: MutableList<StationModel>,
     private val context: Context,
-    private val onItemClick: (List<StationModel>, Int) -> Unit
-) : RecyclerView.Adapter<StationSummaryRearrangeAdapter.StationViewHolder>() {
+     private val onItemClick: (
+         List<StationModel>,
+         String,
+         Int,
+         (oldValue: Int, newValue: Int, oldPos: Int, newPos: Int) -> Unit
+     ) -> Unit) : RecyclerView.Adapter<StationSummaryRearrangeAdapter.StationViewHolder>() {
     private val isML = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
     private val stationNames = arrayOf("A", "B", "C", "D", "E", "F")
 
     inner class StationViewHolder(private val binding: StationItemRearrangeBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
+        @SuppressLint("SetTextI18n")
         fun bind(station: StationModel) {
             val stationName = AppDatabase.getDatabase(context)?.buParentIngredientDao()
                 ?.getName(station.ingredient)
@@ -44,11 +49,6 @@ class StationSummaryRearrangeAdapter(
                 }
 
             binding.btnIncrement.setOnClickListener {
-                /*if (station.drinkML < station.drinkMLCount) {
-                    station.drinkML += 10
-                    notifyItemChanged(bindingAdapterPosition)
-                }*/
-
                 station.quentity = quantity.adjustByTen(
                     if (isML) "ml" else "oz",
                     true,
@@ -62,10 +62,7 @@ class StationSummaryRearrangeAdapter(
             }
 
             binding.btnDecrement.setOnClickListener {
-                /*if (station.drinkML > 0) {
-                    station.drinkML -= 10
-                    notifyItemChanged(bindingAdapterPosition)
-                }*/
+
                 station.quentity = quantity.adjustByTen(
                     if (isML) "ml" else "oz",
                     false,
@@ -77,8 +74,17 @@ class StationSummaryRearrangeAdapter(
                 }
                 notifyItemChanged(bindingAdapterPosition)
             }
+
+
             binding.lblStation.setOnClickListener {
-                onItemClick(stations,bindingAdapterPosition)
+                onItemClick(
+                    stations,
+                    binding.tvStationValue.text.toString(),              // show name
+                    bindingAdapterPosition
+                ) { _, _, oldPos, newPos ->
+                    notifyItemChanged(oldPos)
+                    notifyItemChanged(newPos)
+                }
             }
         }
     }
@@ -94,4 +100,6 @@ class StationSummaryRearrangeAdapter(
     }
 
     override fun getItemCount(): Int = stations.size
+
+
 }
