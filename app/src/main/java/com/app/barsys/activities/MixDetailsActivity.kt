@@ -1395,10 +1395,17 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     )
                 }"
             )
-            if (Config.getValidStarterKit(this, playListId)) {
+            println("mixerItemListforsetmybar $liquorMixerItemList")
+          /*if (Config.getValidStarterKit(this, playListId)) {
                 btnSetupStations.visibility = View.VISIBLE
             } else {
                 btnSetupStations.visibility = View.GONE
+            }*/
+            val uniqueList = liquorMixerItemList.distinct()
+            if (uniqueList.size <= 6) {
+                btnSetupStations.visibility = View.VISIBLE
+            } else {
+                btnSetupStations.visibility  = View.GONE
             }
             llServings.visibility = View.GONE
         } else {
