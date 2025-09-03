@@ -244,12 +244,12 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
                 // showUserMigrationOption()
                 if (isInternetAvailable(this@WelcomeActivity)) {
-                val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
-                intent.putExtra("contentType", contentType)
-                intent.putExtra("contentId", contentId)
-                startActivity(intent)
-                finish()
-            }
+                    val intent = Intent(this@WelcomeActivity, HomeActivity::class.java)
+                    intent.putExtra("contentType", contentType)
+                    intent.putExtra("contentId", contentId)
+                    startActivity(intent)
+                    finish()
+                }
             }
         }
     }
@@ -769,34 +769,37 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
         }
     }
 
-    override fun showNetworkRestored()  {
-           val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
-           Log.e("deviceToken", "onCreate: " + getPrefString(authToken))
+    override fun showNetworkRestored() {
+        val codeVerified = Config.getPrefBoolean(Constants.codeVerified)
+        Log.e("deviceToken", "onCreate: " + getPrefString(authToken))
         progressBar.progress = 0
         if (getPrefString(authToken) != "" && codeVerified) {
-               if (checkAllDataUpdated()) {
-                   downloadingTv.text = "Gathering cocktail information… Please wait"
-                   infoLayout.visibility = View.VISIBLE
-                   startTimer()
-                   getVersion(this, Constants.GetVersion)
-               } else {
-                   handler.postDelayed(runnable, delayMillis)
-               }
-           } else {
-               handler.postDelayed(runnable, delayMillis)
-           }
+            if (checkAllDataUpdated()) {
+                downloadingTv.text = "Gathering cocktail information… Please wait"
+                infoLayout.visibility = View.VISIBLE
+                startTimer()
+                getVersion(this, Constants.GetVersion)
+            } else {
+                handler.postDelayed(runnable, delayMillis)
+            }
+        } else {
+            handler.postDelayed(runnable, delayMillis)
+        }
 
-       }
+    }
 
-       override fun showNetworkLost() {
-           showNetworkCustomDialog(getString(R.string.no_internet_offline_message))
-       }
+    override fun showNetworkLost() {
+        showNetworkCustomDialog(getString(R.string.no_internet_offline_message))
+    }
+
     private fun showNetworkCustomDialog(
-        message: String) {
+        message: String
+    ) {
         val dialog = Dialog(this)
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        val inset = InsetDrawable(ResourcesCompat.getDrawable(resources, R.drawable.dialogbg, null), 60)
+        val inset =
+            InsetDrawable(ResourcesCompat.getDrawable(resources, R.drawable.dialogbg, null), 60)
         dialog.window!!.setBackgroundDrawable(inset)
         dialog.window?.setGravity(Gravity.CENTER)
         dialog.setCanceledOnTouchOutside(false)
@@ -822,11 +825,13 @@ class WelcomeActivity : BaseActivity(), ResponseInterface {
 
         dialog.show()
     }
+
     private fun showErrorCustomDialog() {
         val dialog = Dialog(this)
         dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE)
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
-        val inset = InsetDrawable(ResourcesCompat.getDrawable(resources, R.drawable.dialogbg, null), 60)
+        val inset =
+            InsetDrawable(ResourcesCompat.getDrawable(resources, R.drawable.dialogbg, null), 60)
         dialog.window!!.setBackgroundDrawable(inset)
         dialog.window?.setGravity(Gravity.CENTER)
         dialog.setCanceledOnTouchOutside(false)

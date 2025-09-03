@@ -7,12 +7,9 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.databinding.ItemRearrangeIngredientsBinding
-import com.app.barsys.databinding.StationItemRearrangeBinding
 import com.app.barsys.models.StationModel
 import com.app.barsys.utils.Config
-import com.app.barsys.utils.Config.Companion.adjustByTen
 import com.app.barsys.utils.Config.Companion.mlToOz
-import com.app.barsys.utils.Config.Companion.toTwoDecimalPlaces
 import com.app.barsys.utils.Constants
 
 class RearrangeIngredientsAdapter(
@@ -42,7 +39,8 @@ class RearrangeIngredientsAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StationViewHolder {
-        val binding = ItemRearrangeIngredientsBinding.inflate(LayoutInflater.from(context), parent, false)
+        val binding =
+            ItemRearrangeIngredientsBinding.inflate(LayoutInflater.from(context), parent, false)
         return StationViewHolder(binding)
     }
 

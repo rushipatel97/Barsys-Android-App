@@ -29,6 +29,7 @@ class ReadyToPourCustomRecipesAdapter(
     interface CraftCallBack {
         fun onCraftClick(recipeId: Int)
     }
+
     var craftScreenRedirection = ""
 
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {

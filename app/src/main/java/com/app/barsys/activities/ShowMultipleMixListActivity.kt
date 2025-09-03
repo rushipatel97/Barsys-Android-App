@@ -29,7 +29,7 @@ class ShowMultipleMixListActivity : BaseActivity() {
         binding = ActivityShowMultipleMixListBinding.inflate(layoutInflater)
         setContentView(binding.root)
         isMultipleMixlist = "0"
-        isCraftScreenRedirection ="MyBarFragment"
+        isCraftScreenRedirection = "MyBarFragment"
         binding.backImg.setOnClickListener {
             finish()
         }
@@ -145,7 +145,7 @@ class ShowMultipleMixListActivity : BaseActivity() {
             }
             readyAdapter.onItemClickListener = object : AllMixListAdapter.OnItemClickListener {
                 override fun onItemClick(item: PlayListsTable) {
-                    MULTIPLE_MIX_LIST_ID= 0
+                    MULTIPLE_MIX_LIST_ID = 0
                     MULTIPLE_MIX_LIST_ID = item.playListId
                     lifecycleScope.launch {
                         delay(100) // milliseconds
@@ -159,16 +159,20 @@ class ShowMultipleMixListActivity : BaseActivity() {
             val barsBrandsReadyAdapter = BarsBrandsAdapter(matchedBarsModel, this).also {
                 it.checkScreen = "MultiMixList"
             }
-            barsBrandsReadyAdapter.onItemClickListener = object : BarsBrandsAdapter.OnItemClickListener {
-                override fun onItemClick(playListId: String,recipeList : ArrayList<RecipeIDNameModel>) {
-                    BARLIST = recipeList
-                    BARNAME = playListId
-                    lifecycleScope.launch {
-                        delay(100) // milliseconds
-                        finish()
+            barsBrandsReadyAdapter.onItemClickListener =
+                object : BarsBrandsAdapter.OnItemClickListener {
+                    override fun onItemClick(
+                        playListId: String,
+                        recipeList: ArrayList<RecipeIDNameModel>
+                    ) {
+                        BARLIST = recipeList
+                        BARNAME = playListId
+                        lifecycleScope.launch {
+                            delay(100) // milliseconds
+                            finish()
+                        }
                     }
                 }
-            }
             binding.barsBrandsRv.adapter = barsBrandsReadyAdapter
         }
     }

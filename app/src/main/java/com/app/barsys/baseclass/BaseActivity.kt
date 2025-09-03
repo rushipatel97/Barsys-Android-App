@@ -283,7 +283,11 @@ open class BaseActivity : AppCompatActivity() {
         Thread.setDefaultUncaughtExceptionHandler { thread, throwable ->
             Log.e("GlobalCrashHandler", "Uncaught exception in thread ${thread.name}", throwable)
             runOnUiThread {
-                Toast.makeText(this, "Unexpected error occurred. Restarting app...", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this,
+                    "Unexpected error occurred. Restarting app...",
+                    Toast.LENGTH_LONG
+                ).show()
             }
             // Optional: restart or finish
             Process.killProcess(Process.myPid())
@@ -308,6 +312,7 @@ open class BaseActivity : AppCompatActivity() {
     protected open fun showNetworkRestored() {
         println("Back-online")
     }
+
     private fun checkPermission(): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             ActivityCompat.checkSelfPermission(
@@ -1032,6 +1037,7 @@ open class BaseActivity : AppCompatActivity() {
         val call: Call<JsonElement> = apiService.allGetServiceCall("web/getvideoslink", accessToken)
         callService(call, tag!!, context)
     }
+
     fun getExploreCoasterVideos(context: Context, tag: String?) {
         val accessToken: String = getPrefString(authToken)!!
         val apiService: BarsysInterfaces = ApiClient.client!!.create(BarsysInterfaces::class.java)

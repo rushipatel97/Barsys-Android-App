@@ -74,29 +74,31 @@
         android:layout_height="@dimen/_34sdp"
         android:layout_above="@+id/btn_proceed"
         android:layout_gravity="center_vertical|center_horizontal"
-        android:gravity="center"
         android:layout_marginStart="@dimen/_60sdp"
         android:layout_marginTop="@dimen/_16sdp"
         android:layout_marginEnd="@dimen/_60sdp"
         android:layout_marginBottom="@dimen/_8sdp"
-        android:background="@drawable/capsule_shape_round_corner">
+        android:background="@drawable/capsule_shape_round_corner"
+        android:gravity="center">
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
             android:layout_centerInParent="true"
-            android:includeFontPadding="false"
+            android:layout_centerVertical="true"
             android:fontFamily="@font/sf_pro_display_medium"
             android:gravity="center"
+            android:includeFontPadding="false"
             android:text="@string/str_rearrange_ingredients"
             android:textColor="@color/white"
             android:textSize="@dimen/_14ssp" />
+
         <ImageView
             android:layout_width="@dimen/_18sdp"
             android:layout_height="@dimen/_18sdp"
-            android:src="@drawable/rearrange_icon"
             android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"/>
+            android:layout_centerVertical="true"
+            android:src="@drawable/rearrange_icon" />
     </RelativeLayout>
 
     <TextView

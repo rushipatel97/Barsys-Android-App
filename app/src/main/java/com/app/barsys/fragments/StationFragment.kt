@@ -395,9 +395,9 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                                 PartyModeReadyToPour::class.java,
                                 null
                             )*/
-                            Handler(Looper.getMainLooper()).postDelayed({
-                                isScreenRedirection = "1"
-                                Config.startNewActivity(
+                        Handler(Looper.getMainLooper()).postDelayed({
+                            isScreenRedirection = "1"
+                            Config.startNewActivity(
                                 requireContext(),
                                 HomeActivity::class.java,
                                 null

@@ -361,7 +361,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setTab(3)
                 }*/
                 setTab(3)
-             //   getFirebaseResult()
+                //   getFirebaseResult()
                 setDeepLinks()
             }
         } else {
@@ -372,7 +372,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 } else {
                     setViewPager()
                     setTab(3)
-                //    getFirebaseResult()
+                    //    getFirebaseResult()
                     setDeepLinks()
                     setNamedUserAttributes()
                 }
@@ -494,7 +494,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         )
         getVersion(this, Constants.FirstVersionApiCall)
         setTab(3)
-       // getFirebaseResult()
+        // getFirebaseResult()
     }
 
     override fun onDisconnection() {
@@ -839,6 +839,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         party_mode_layout.setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.END)
+
+            if (!Commons.isSuccessLogin(this)) {
+                Commons.showLoginAskingDialog(this)
+                return@setOnClickListener
+            } else {
+                if (!LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
+                    return@setOnClickListener
+                }
+            }
             if (mBindedService != null && mBindedService?.btConnect!!) {
                 if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                     partyModeDialog.showDialog()
@@ -1058,7 +1067,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 helpRightArrow!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                helpRightArrow.rotation = 90f
+                helpRightArrow.rotation = 180f
                 helpTv.setTextColor(resources.getColor(R.color.like_color))
                 helpDetailsLayout.visibility = View.VISIBLE
             } else {
@@ -1078,7 +1087,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 settingsRightArrow!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                settingsRightArrow.rotation = 90f
+                settingsRightArrow.rotation = 180f
                 settingsTv.setTextColor(resources.getColor(R.color.like_color))
                 settingsDetailsLayout.visibility = View.VISIBLE
             } else {
@@ -1098,7 +1107,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 privacyRightArrow!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                privacyRightArrow.rotation = 90f
+                privacyRightArrow.rotation = 180f
                 privacyTv.setTextColor(resources.getColor(R.color.like_color))
                 privacyDetailsLayout.visibility = View.VISIBLE
             } else {
@@ -1118,7 +1127,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
                 rightArrowAbout!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.like_color))
-                rightArrowAbout.rotation = 90f
+                rightArrowAbout.rotation = 180f
                 aboutBarsysTv.setTextColor(resources.getColor(R.color.like_color))
                 aboutBarsysDetailsLayout.visibility = View.VISIBLE
             } else {
@@ -1353,8 +1362,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 loginApiCallv1(this, userPN, "loginV1")
             }
         }
-    println("isScreenRedirection $isScreenRedirection")
-        if (isScreenRedirection == "1"){
+        println("isScreenRedirection $isScreenRedirection")
+        if (isScreenRedirection == "1") {
             isScreenRedirection = "0"
             navigateToCraftParent()
         }
@@ -2436,13 +2445,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val exploreVideoModels: ArrayList<ExploreVideoCoaster> =
                 ExploreVideoCoaster.getAllExploreVideos(jsonElement!!)
             exploreFragment.exploreVideoCoaster = exploreVideoModels
-            isIngredients=""
+            isIngredients = ""
             setLogic(deviceConnected)
 
         } else if (tag.equals(CheckBarsys360Connection, true)) {
             println("CheckBarsys360Connection $jsonElement")
             deviceConnected = jsonElement.toString()
-            isIngredients=""
+            isIngredients = ""
             setBarsys360Logic(deviceConnected)
         }
     }
@@ -2781,130 +2790,130 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
     }
 
-  /*  private fun getFirebaseResult() {
-        FirebaseDynamicLinks.getInstance().getDynamicLink(intent)
-            .addOnSuccessListener(this) { pendingDynamicLinkData ->
-                var deepLink: Uri?
-                if (pendingDynamicLinkData != null) {
-                    deepLink = pendingDynamicLinkData.link
+    /*  private fun getFirebaseResult() {
+          FirebaseDynamicLinks.getInstance().getDynamicLink(intent)
+              .addOnSuccessListener(this) { pendingDynamicLinkData ->
+                  var deepLink: Uri?
+                  if (pendingDynamicLinkData != null) {
+                      deepLink = pendingDynamicLinkData.link
 
-                    if (deepLink == null) {
-                        return@addOnSuccessListener
-                    }
+                      if (deepLink == null) {
+                          return@addOnSuccessListener
+                      }
 
-                    if (deepLink.toString().contains("recipeId=")) {
-                        val uri = Uri.parse(deepLink.toString())
-                        val recipeId = uri.getQueryParameter("recipeId")
-                        val recipeType = uri.getQueryParameter("recipeType")
-                        val mixologistId = uri.getQueryParameter("mixologistId")
+                      if (deepLink.toString().contains("recipeId=")) {
+                          val uri = Uri.parse(deepLink.toString())
+                          val recipeId = uri.getQueryParameter("recipeId")
+                          val recipeType = uri.getQueryParameter("recipeType")
+                          val mixologistId = uri.getQueryParameter("mixologistId")
 
 
-                        if (recipeId?.toInt() != 0) {
-                            val intent = Intent(this, RecipeActivity::class.java)
-                            intent.putExtra("recipeId", recipeId?.toInt())
-                            if (recipeType?.toInt() != 0) {
-                                intent.putExtra("isCustom", true)
-                            }
-                            startActivityForResult(intent, MoreOptionRequestCode)
-                        }
-                    } else if (deepLink.toString().contains("mixlist=")) {
-                        val mixlist = deepLink.toString().split("mixlist=", limit = 2)[1]
+                          if (recipeId?.toInt() != 0) {
+                              val intent = Intent(this, RecipeActivity::class.java)
+                              intent.putExtra("recipeId", recipeId?.toInt())
+                              if (recipeType?.toInt() != 0) {
+                                  intent.putExtra("isCustom", true)
+                              }
+                              startActivityForResult(intent, MoreOptionRequestCode)
+                          }
+                      } else if (deepLink.toString().contains("mixlist=")) {
+                          val mixlist = deepLink.toString().split("mixlist=", limit = 2)[1]
 
-                        val intent = Intent(this, MixListDetailsActivity::class.java)
-                        intent.putExtra("playListId", mixlist.toInt())
-                        intent.putExtra("isFromMyMixList", false)
-                        startActivityForResult(intent, MoreOptionRequestCode)
-                    } else if (deepLink.toString().contains("blogId=")) {
-                        val blogId = deepLink.toString().split("blogId=", limit = 2)[1]
+                          val intent = Intent(this, MixListDetailsActivity::class.java)
+                          intent.putExtra("playListId", mixlist.toInt())
+                          intent.putExtra("isFromMyMixList", false)
+                          startActivityForResult(intent, MoreOptionRequestCode)
+                      } else if (deepLink.toString().contains("blogId=")) {
+                          val blogId = deepLink.toString().split("blogId=", limit = 2)[1]
 
-                        val intent = Intent(this, BlogDetailsActivity::class.java)
-                        intent.putExtra("blogPostId", blogId.toInt())
-                        startActivityForResult(intent, MoreOptionRequestCode)
-                    } else if (deepLink.toString().contains("recipe?recipeId=")) {
-                        val arr = deepLink.toString().split("recipeId=", limit = 2)
-                        val s = arr[1]
+                          val intent = Intent(this, BlogDetailsActivity::class.java)
+                          intent.putExtra("blogPostId", blogId.toInt())
+                          startActivityForResult(intent, MoreOptionRequestCode)
+                      } else if (deepLink.toString().contains("recipe?recipeId=")) {
+                          val arr = deepLink.toString().split("recipeId=", limit = 2)
+                          val s = arr[1]
 
-                        val aarr = s.split("&recipeType=", limit = 2)
-                        val recipeId = aarr[0]
-                        val recip = aarr[1]
+                          val aarr = s.split("&recipeType=", limit = 2)
+                          val recipeId = aarr[0]
+                          val recip = aarr[1]
 
-                        val rr = recip.split("&mixologistId=", limit = 2)
-                        val recipeType = rr[0]
-                        val mid = rr[1]
+                          val rr = recip.split("&mixologistId=", limit = 2)
+                          val recipeType = rr[0]
+                          val mid = rr[1]
 
-                        if (recipeType.equals("0", ignoreCase = true)) {
-                            val recipeModel = RecipeModel()
-                            recipeModel.id = recipeId.toInt()
+                          if (recipeType.equals("0", ignoreCase = true)) {
+                              val recipeModel = RecipeModel()
+                              recipeModel.id = recipeId.toInt()
 
-                            val intent = Intent(this, RecipeActivity::class.java)
-                            intent.putExtra("recipeId", recipeModel.id)
-                            startActivityForResult(intent, MoreOptionRequestCode)
-                        } else {
-                            val recipeModel = UserRecipeModel()
-                            recipeModel.id = recipeId.toInt()
+                              val intent = Intent(this, RecipeActivity::class.java)
+                              intent.putExtra("recipeId", recipeModel.id)
+                              startActivityForResult(intent, MoreOptionRequestCode)
+                          } else {
+                              val recipeModel = UserRecipeModel()
+                              recipeModel.id = recipeId.toInt()
 
-                            if (!mid.equals("0", ignoreCase = true)) {
-                                recipeModel.byMixologist = 1
-                                recipeModel.fkUserId = mid.toInt()
+                              if (!mid.equals("0", ignoreCase = true)) {
+                                  recipeModel.byMixologist = 1
+                                  recipeModel.fkUserId = mid.toInt()
 
-                                val intent =
-                                    Intent(this, RecipeActivity::class.java)
-                                intent.putExtra("recipeId", recipeModel.id)
-                                intent.putExtra("isCustom", true)
-                                intent.putExtra("isMixoLogist", true)
-                                intent.putExtra("isFromHome", true)
-                                startActivityForResult(intent, MoreOptionRequestCode)
-                            } else {
-                                val intent =
-                                    Intent(this, RecipeActivity::class.java)
-                                intent.putExtra("recipeModel", recipeModel.id)
-                                intent.putExtra("isCustom", true)
-                                startActivityForResult(intent, MoreOptionRequestCode)
-                            }
-                        }
-                    } else if (deepLink.toString().contains("type=")) {
-                        val uri = Uri.parse(deepLink.toString())
-                        val id = uri.getQueryParameter("id")
-                        val type = uri.getQueryParameter("type")
+                                  val intent =
+                                      Intent(this, RecipeActivity::class.java)
+                                  intent.putExtra("recipeId", recipeModel.id)
+                                  intent.putExtra("isCustom", true)
+                                  intent.putExtra("isMixoLogist", true)
+                                  intent.putExtra("isFromHome", true)
+                                  startActivityForResult(intent, MoreOptionRequestCode)
+                              } else {
+                                  val intent =
+                                      Intent(this, RecipeActivity::class.java)
+                                  intent.putExtra("recipeModel", recipeModel.id)
+                                  intent.putExtra("isCustom", true)
+                                  startActivityForResult(intent, MoreOptionRequestCode)
+                              }
+                          }
+                      } else if (deepLink.toString().contains("type=")) {
+                          val uri = Uri.parse(deepLink.toString())
+                          val id = uri.getQueryParameter("id")
+                          val type = uri.getQueryParameter("type")
 
-                        if (type.equals("recipe")) {
-                            if (id?.toInt() != 0) {
-                                val intent = Intent(this, RecipeActivity::class.java)
-                                intent.putExtra("recipeId", id?.toInt())
-                                startActivityForResult(intent, MoreOptionRequestCode)
-                            }
-                        } else if (type.equals("mixologist")) {
-                            if (id?.toInt() != 0) {
-                                val mixologistModels: MixologistModel =
-                                    AppDatabase.getDatabase(this)!!
-                                        .mixologistsDao()!!.getFromId(id!!.toInt())
+                          if (type.equals("recipe")) {
+                              if (id?.toInt() != 0) {
+                                  val intent = Intent(this, RecipeActivity::class.java)
+                                  intent.putExtra("recipeId", id?.toInt())
+                                  startActivityForResult(intent, MoreOptionRequestCode)
+                              }
+                          } else if (type.equals("mixologist")) {
+                              if (id?.toInt() != 0) {
+                                  val mixologistModels: MixologistModel =
+                                      AppDatabase.getDatabase(this)!!
+                                          .mixologistsDao()!!.getFromId(id!!.toInt())
 
-                                val intent = Intent(this, MixologistActivity::class.java)
-                                intent.putExtra("mixologist", mixologistModels)
-                                startActivityForResult(
-                                    intent,
-                                    MoreOptionRequestCode
-                                )
-                            }
-                        } else if (type.equals("bars")) {
-                            if (id?.toInt() != 0) {
-                                val barsModels: BarsModel =
-                                    AppDatabase.getDatabase(this)!!
-                                        .barsDao()!!.getFromId(id!!.toInt())
+                                  val intent = Intent(this, MixologistActivity::class.java)
+                                  intent.putExtra("mixologist", mixologistModels)
+                                  startActivityForResult(
+                                      intent,
+                                      MoreOptionRequestCode
+                                  )
+                              }
+                          } else if (type.equals("bars")) {
+                              if (id?.toInt() != 0) {
+                                  val barsModels: BarsModel =
+                                      AppDatabase.getDatabase(this)!!
+                                          .barsDao()!!.getFromId(id!!.toInt())
 
-                                val intent = Intent(this, BarsActivity::class.java)
-                                intent.putExtra("bars", barsModels)
-                                startActivityForResult(
-                                    intent,
-                                    MoreOptionRequestCode
-                                )
-                            }
-                        } else if (type?.equals("mixlist")!!) {
-                            if (id?.toInt() != 0) {
-                                val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()
-                                    ?.getAll(id!!.toInt())
-                                var isFromMixlist = false
-                                *//*for (playList in userPlaylists!!) {
+                                  val intent = Intent(this, BarsActivity::class.java)
+                                  intent.putExtra("bars", barsModels)
+                                  startActivityForResult(
+                                      intent,
+                                      MoreOptionRequestCode
+                                  )
+                              }
+                          } else if (type?.equals("mixlist")!!) {
+                              if (id?.toInt() != 0) {
+                                  val userPlaylists = AppDatabase.getDatabase(this)?.userPlaylistDao()
+                                      ?.getAll(id!!.toInt())
+                                  var isFromMixlist = false
+                                  *//*for (playList in userPlaylists!!) {
                                     if (playList.id == id?.toInt()) {
                                         isFromMixlist = true
                                         break
@@ -4152,6 +4161,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         }, 10)
     }
+
     private fun setLogic(deviceConnected: String) {
         val db = AppDatabase.getDatabase(this)!!
 

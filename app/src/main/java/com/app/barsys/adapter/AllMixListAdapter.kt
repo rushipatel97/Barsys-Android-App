@@ -48,7 +48,13 @@ class AllMixListAdapter(
         val allMixList = allMixListList[position]
 
         Glide.with(mContext).load(allMixList.playListImage)
-            .placeholder(ResourcesCompat.getDrawable(mContext.resources, R.drawable.thumbnail,null))
+            .placeholder(
+                ResourcesCompat.getDrawable(
+                    mContext.resources,
+                    R.drawable.thumbnail,
+                    null
+                )
+            )
             .into(holder.mixListIV)
         holder.mixListTitleTv.text = allMixList.name
         holder.mixListSubTitleTv.text = allMixList.description

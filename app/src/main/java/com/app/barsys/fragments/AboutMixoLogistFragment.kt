@@ -78,6 +78,7 @@ class AboutMixoLogistFragment(private var mixologist: MixologistModel?) : Fragme
         descriptionTv.text = plainText
         return view
     }
+
     fun stripHtmlTags(html: String): String {
         return html.replace(Regex("<[^>]+>"), "").trim()
     }

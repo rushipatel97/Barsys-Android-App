@@ -80,10 +80,11 @@
                     android:layout_height="16dp"
                     android:layout_centerInParent="true"
                     android:src="@drawable/user_create"
-                    android:tint="@color/black" />
+                    app:tint="@color/black" />
 
                 <androidx.cardview.widget.CardView
                     android:id="@+id/selectImageCardView"
+                    android:visibility="gone"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:layout_alignParentEnd="true"
@@ -185,7 +186,7 @@
                     android:layout_marginStart="3dp"
                     android:fontFamily="@font/sf_pro_display_semibold"
                     android:letterSpacing="0.02"
-                    android:text="Name"
+                    android:text="Full Name"
                     android:textColor="@color/white"
                     android:textSize="16sp" />
 
@@ -212,6 +213,8 @@
                         android:textSize="16sp" />
 
                     <ImageView
+                        android:id="@+id/imgEdit"
+                        android:visibility="gone"
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         android:layout_alignParentEnd="true"
@@ -221,12 +224,64 @@
 
 
             </RelativeLayout>
+            <RelativeLayout
+                android:id="@+id/emailLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/lastNameLayout"
+                android:layout_marginTop="10dp">
+
+                <TextView
+                    android:id="@+id/emailTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:fontFamily="@font/sf_pro_display_semibold"
+                    android:letterSpacing="0.02"
+                    android:text="Email"
+                    android:textColor="@color/white"
+                    android:textSize="16sp" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_below="@+id/emailTv">
+
+                    <com.app.barsys.utils.EditTextBackEvent
+                        android:id="@+id/emailET"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:alpha="0.95"
+                        android:backgroundTint="@color/white"
+                        android:fontFamily="@font/sf_pro_display_regular"
+                        android:hint="Enter your email"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="no"
+                        android:inputType="textEmailAddress"
+                        android:letterSpacing="0.01"
+                        android:paddingBottom="15dp"
+                        android:textColor="@color/white4"
+                        android:textColorHint="@color/white4"
+                        android:textSize="16sp" />
+
+                    <ImageView
+                        android:id="@+id/imgEditEmail"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="10dp"
+                        android:src="@drawable/edit"
+                        android:visibility="gone" />
+                </RelativeLayout>
+
+
+            </RelativeLayout>
 
             <RelativeLayout
                 android:id="@+id/phoneNumberLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/lastNameLayout"
+                android:layout_below="@id/emailLayout"
                 android:layout_marginTop="20dp">
 
                 <TextView
@@ -266,56 +321,6 @@
 
             </RelativeLayout>
 
-            <RelativeLayout
-                android:id="@+id/emailLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/phoneNumberLayout"
-                android:layout_marginTop="10dp">
-
-                <TextView
-                    android:id="@+id/emailTv"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="3dp"
-                    android:fontFamily="@font/sf_pro_display_semibold"
-                    android:letterSpacing="0.02"
-                    android:text="Email"
-                    android:textColor="@color/white"
-                    android:textSize="16sp" />
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="45dp"
-                    android:layout_below="@+id/emailTv">
-
-                    <com.app.barsys.utils.EditTextBackEvent
-                        android:id="@+id/emailET"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:alpha="0.95"
-                        android:backgroundTint="@color/white"
-                        android:fontFamily="@font/sf_pro_display_regular"
-                        android:hint="Enter your email"
-                        android:imeOptions="actionNext"
-                        android:importantForAutofill="no"
-                        android:inputType="textEmailAddress"
-                        android:letterSpacing="0.01"
-                        android:paddingBottom="15dp"
-                        android:textColor="@color/white4"
-                        android:textColorHint="@color/white4"
-                        android:textSize="16sp" />
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_marginEnd="10dp"
-                        android:src="@drawable/edit" />
-                </RelativeLayout>
-
-
-            </RelativeLayout>
 
         </RelativeLayout>
     </ScrollView>
@@ -332,7 +337,7 @@
         android:fontFamily="@font/sf_pro_display_regular"
         android:gravity="center"
         android:letterSpacing="0.17"
-        android:text="Save"
+        android:text="Edit"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

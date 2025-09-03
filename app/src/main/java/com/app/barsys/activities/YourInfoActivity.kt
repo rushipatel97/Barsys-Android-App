@@ -50,6 +50,8 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
     private var imageUrl: Uri? = null
     private var cameraImageUri: Uri? = null
     var profileImageString = "none"
+    lateinit var imgEditEmail: ImageView
+    lateinit var imgEdit: ImageView
     private var isSelectCamera = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,20 +83,30 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         phoneNumberET.isEnabled = false
 
         saveTv.setOnClickListener {
-            if (nameET.text.toString().isEmpty()) {
-                showToast(resources.getString(R.string.str_enter_name))
-                return@setOnClickListener
-            }
-            if (emailET.text.toString().isEmpty()) {
-                showToast(resources.getString(R.string.str_enter_email_address))
-                return@setOnClickListener
-            }
-            if (imageUrl != null) {
-                val part: MultipartBody.Part = getMultipartFromUri(this, imageUrl!!)!!
-                uploadMedia(this, Constants.UploadImage, part)
+            if (saveTv.text.equals("Edit")) {
+                saveTv.text = "Save"
+                selectImageCardView.visibility = View.VISIBLE
+                imgEditEmail.visibility = View.VISIBLE
+                imgEdit.visibility = View.VISIBLE
+                nameET.isEnabled = true
+                emailET.isEnabled = true
             } else {
-                uploadUserData()
+                if (nameET.text.toString().isEmpty()) {
+                    showToast(resources.getString(R.string.str_enter_name))
+                    return@setOnClickListener
+                }
+                if (emailET.text.toString().isEmpty()) {
+                    showToast(resources.getString(R.string.str_enter_email_address))
+                    return@setOnClickListener
+                }
+                if (imageUrl != null) {
+                    val part: MultipartBody.Part = getMultipartFromUri(this, imageUrl!!)!!
+                    uploadMedia(this, Constants.UploadImage, part)
+                } else {
+                    uploadUserData()
+                }
             }
+
         }
     }
 
@@ -133,7 +145,10 @@ class YourInfoActivity : BaseActivity(), ResponseInterface {
         emailET = findViewById(R.id.emailET)
         saveTv = findViewById(R.id.saveTv)
         deleteTv = findViewById(R.id.deleteTv)
-
+        imgEditEmail = findViewById(R.id.imgEditEmail)
+        imgEdit = findViewById(R.id.imgEdit)
+        nameET.isEnabled = false
+        emailET.isEnabled = false
         selectImageCardView.setOnClickListener {
             val customDialog = ImagePickerCustomDialog(this, selectImageCardView)
             customDialog.setCameraClickListener {

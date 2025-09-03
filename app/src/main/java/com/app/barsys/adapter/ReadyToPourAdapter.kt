@@ -31,7 +31,9 @@ class ReadyToPourAdapter(
     interface CraftCallBack {
         fun onCraftClick(recipeId: Int)
     }
+
     var craftScreenRedirection = ""
+
     inner class ReadyToPourViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val readyToPourIv: RoundedImageView = itemView.findViewById(R.id.exploreRecipeDetailsIv)
         val likeIv: ImageView = itemView.findViewById(R.id.heartTv)

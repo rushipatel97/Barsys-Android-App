@@ -504,7 +504,7 @@ class CraftParentCoasterFragment : Fragment() {
                 val stationModelList = db?.stationDao()?.all ?: emptyList()
                 totalMixlistCount = 0
                 totalMixlistCount = starterKitMixlists.size + normalMixlists.size
-                if (stationModelList.isNotEmpty() && totalMixlistCount!=0) {
+                if (stationModelList.isNotEmpty() && totalMixlistCount != 0) {
                     stationModelList.size
                     binding.readyToPourTv.text = "Ready to Pour"
                     binding.myBarOrStationTv.text = resources.getString(R.string.station)
@@ -548,7 +548,7 @@ class CraftParentCoasterFragment : Fragment() {
 
                                     "MultiMixListFragment" -> {
                                         updateViewPagerFragment(MultiMixListFragment(), 1)
-                                        updateTabNames("Ready to Pour","Station")
+                                        updateTabNames("Ready to Pour", "Station")
                                     }
 
                                     else -> {
@@ -562,10 +562,10 @@ class CraftParentCoasterFragment : Fragment() {
                                                 requireActivity().startActivity(intent)
                                                 updateViewPagerFragment(CraftFragment(), 0)
                                                 updateTabNames(
-                                                    "Station","MixList"
+                                                    "Station", "MixList"
                                                 )
                                                 return@postDelayed
-                                            }else {
+                                            } else {
                                                 updateViewPagerFragment(CraftFragment(), 0)
                                                 updateTabNames(
                                                     "Station", "MixList"
@@ -583,7 +583,7 @@ class CraftParentCoasterFragment : Fragment() {
 
                                         updateViewPagerFragment(CraftFragment(), 0)
                                         updateTabNames(
-                                            "Station","MixList"
+                                            "Station", "MixList"
                                         )
                                     }
                                 }
@@ -644,7 +644,7 @@ class CraftParentCoasterFragment : Fragment() {
                                                     getString(R.string.my_bar), "MixList"
                                                 )
                                                 return@postDelayed
-                                            }else {
+                                            } else {
                                                 updateViewPagerFragment(CraftFragment(), 0)
                                                 updateTabNames(
                                                     getString(R.string.my_bar), "MixList"
@@ -689,8 +689,8 @@ class CraftParentCoasterFragment : Fragment() {
 
                     else -> {
                         if (isStation) updateFragments()
+                    }
                 }
-            }
             } else {
                 val delayedUpdate = {
                     updateFragments()

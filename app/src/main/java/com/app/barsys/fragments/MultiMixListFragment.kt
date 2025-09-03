@@ -35,15 +35,18 @@ class MultiMixListFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        if (MULTIPLE_MIX_LIST_ID!=0) {
+        if (MULTIPLE_MIX_LIST_ID != 0) {
             val mixListRecipes =
-                AppDatabase.getDatabase(requireActivity())!!.playListRecipeDao()?.getAll(MULTIPLE_MIX_LIST_ID)
+                AppDatabase.getDatabase(requireActivity())!!.playListRecipeDao()
+                    ?.getAll(MULTIPLE_MIX_LIST_ID)
                     ?: emptyList()
             val matchedRecipes = mixListRecipes.mapNotNull { link ->
-                AppDatabase.getDatabase(requireActivity())!!.recipeDao()?.getFromId(link.fkRecipeDisp)
+                AppDatabase.getDatabase(requireActivity())!!.recipeDao()
+                    ?.getFromId(link.fkRecipeDisp)
             }
 
-            binding.titleTv.text = AppDatabase.getDatabase(requireActivity())?.playlistDao()?.getName(MULTIPLE_MIX_LIST_ID) ?: "Mixlist"
+            binding.titleTv.text = AppDatabase.getDatabase(requireActivity())?.playlistDao()
+                ?.getName(MULTIPLE_MIX_LIST_ID) ?: "Mixlist"
             println("Matched MixList: ${matchedRecipes.map { it.name }}")
             val readyAdapter = ReadyToPourAdapter(
                 matchedRecipes,
@@ -53,7 +56,7 @@ class MultiMixListFragment : Fragment() {
                 it.craftScreenRedirection = "MultiMixListFragment"
             }
             binding.mixListRv.adapter = readyAdapter
-        }else if (BARLIST.size != 0){
+        } else if (BARLIST.size != 0) {
             binding.titleTv.text = BARNAME ?: "Mixlist"
             val tempRecipeList = ArrayList<RecipeModel>()
             for (recipe in BARLIST) {
@@ -72,7 +75,7 @@ class MultiMixListFragment : Fragment() {
             }
             binding.mixListRv.adapter = readyAdapter
             BARLIST = ArrayList()
-        }else{
+        } else {
             loadMatchedMixLists()
         }
     }

@@ -22,13 +22,11 @@ import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorInventoryAdapter
 import com.app.barsys.adapter.SelectedMixerInventoryAdapter
 import com.app.barsys.application.BarsysApplication
-import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.services.BluetoothService
-import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
@@ -328,7 +326,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
             myMixerSelectRv.visibility = View.GONE
         }
 
-        if(userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0){
+        if (userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0) {
             (parentFragment as? CraftParentCoasterFragment)?.loadMatchedMixLists()
 
         }

@@ -34,7 +34,7 @@
             android:fontFamily="@font/sf_pro_display_semibold"
             android:letterSpacing="0.01"
             android:lineSpacingExtra="0sp"
-            android:text="My Favorites"
+            android:text="Favorites"
             android:textColor="@color/white"
             android:textSize="20sp" />
     </RelativeLayout>

@@ -15,14 +15,15 @@ import com.app.barsys.utils.Config.Companion.toTwoDecimalPlaces
 import com.app.barsys.utils.Constants
 
 class StationSummaryRearrangeAdapter(
-     val stations: MutableList<StationModel>,
+    val stations: MutableList<StationModel>,
     private val context: Context,
-     private val onItemClick: (
-         List<StationModel>,
-         String,
-         Int,
-         (oldValue: Int, newValue: Int, oldPos: Int, newPos: Int) -> Unit
-     ) -> Unit) : RecyclerView.Adapter<StationSummaryRearrangeAdapter.StationViewHolder>() {
+    private val onItemClick: (
+        List<StationModel>,
+        String,
+        Int,
+        (oldValue: Int, newValue: Int, oldPos: Int, newPos: Int) -> Unit
+    ) -> Unit
+) : RecyclerView.Adapter<StationSummaryRearrangeAdapter.StationViewHolder>() {
     private val isML = Config.getPrefBooleanDefTrue(Constants.isMlSelect)
     private val stationNames = arrayOf("A", "B", "C", "D", "E", "F")
 
@@ -90,7 +91,8 @@ class StationSummaryRearrangeAdapter(
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StationViewHolder {
-        val binding = StationItemRearrangeBinding.inflate(LayoutInflater.from(context), parent, false)
+        val binding =
+            StationItemRearrangeBinding.inflate(LayoutInflater.from(context), parent, false)
         return StationViewHolder(binding)
     }
 

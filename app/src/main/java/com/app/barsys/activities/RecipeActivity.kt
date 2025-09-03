@@ -153,10 +153,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         activity = this
         ProgressReceiver.bindListener(this)
         ConnectionReceiver.bindListener(this)
-        if (intent.hasExtra("isScreen")){
+        if (intent.hasExtra("isScreen")) {
             isCraftScreenRedirection = intent.getStringExtra("isScreen")!!
-            if (isCraftScreenRedirection=="CraftFragment"){
-                MULTIPLE_MIX_LIST_ID= 0
+            if (isCraftScreenRedirection == "CraftFragment") {
+                MULTIPLE_MIX_LIST_ID = 0
             }
             Log.d("IntentCheck==>", "isScreen key made che: $isCraftScreenRedirection")
         }
@@ -402,7 +402,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
         }
 
         if (!Commons.isSuccessLogin(this) || !LoginFlowDialogs.checkAllDataUpdatedForNavigation(this)) {
-            likeImg.visibility = View.GONE
+            likeImg.visibility = View.VISIBLE
         } else {
             val userPN = getPrefString(phoneNumber)
             val userCC = userPN!!.substring(0, userPN.length - 10)

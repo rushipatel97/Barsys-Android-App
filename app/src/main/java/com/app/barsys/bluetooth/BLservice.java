@@ -146,6 +146,165 @@ public class BLservice implements DataListener {
             connected = false;
         }
     };
+    private String deviceName;
+    private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            final String action = intent.getAction();
+
+            if (action != null && action.equals(BluetoothDevice.ACTION_FOUND)) {
+                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
+
+                if (activity == null) {
+                    return;
+                }
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                        return;
+                    }
+                }
+
+                if (device != null && device.getName() != null) {
+                    deviceName = device.getName();
+
+                    String bt_target_name1 = "BARSYS_CATEST";
+                    String bt_target_name = "barsys_c";
+                    String bt_target_name2 = "barsys_c";
+                    if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        bt_target_name = "barsys_360";
+                        bt_target_name2 = "basys_360";
+                    }
+                    if (deviceName != null) {
+                        //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
+                        if (deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())) {
+                            if (!hashMap.containsKey(deviceName)) {
+                                BLEdevice blEdevice = new BLEdevice(device, device.getName());
+                                if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
+                                    Short s = (Short) intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI);
+                                    if (s != null) {
+                                        blEdevice.rssi = s;
+                                    }
+                                }
+                                hashMap.put(device.getName(), blEdevice);
+                                Log.e("checkBluetoothFunction", "deviceFound: ");
+
+                                if (hashMap.size() > 0) {
+                                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
+                                        if (activity instanceof HomeActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((HomeActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof RecipeActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((RecipeActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MixDetailsActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((MixDetailsActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof BarsActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((BarsActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof CrowdFavoritesListActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((CrowdFavoritesListActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MixologistActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((MixologistActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MyFavoritesActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                ((MyFavoritesActivity) activity).openDialog2(hashMap);
+                                            }
+                                        } else if (activity instanceof MedyoRecipeActivity) {
+                                            if (!isSearchDialogCancel) {
+                                                ((MedyoRecipeActivity) activity).openDialog2(hashMap);
+                                            }
+                                        }
+                                    }
+                                }
+
+                                // Get the UUIDs associated with the device
+                                ParcelUuid[] uuids = device.getUuids();
+                                if (uuids != null) {
+                                    for (ParcelUuid uuid : uuids) {
+                                        Log.d("BluetoothActivity", "UUID: " + uuid.toString());
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                }
+            }
+            if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_STARTED)) {
+                hashMap.clear();
+                isSearchWorking = true;
+            }
+            if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)) {
+                isSearchWorking = false;
+                //bluetoothadapter.cancelDiscovery();
+                if (hashMap.size() > 0) {
+
+                    dismissProgressDialog();
+
+                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
+                        if (hashMap.size() > 0) {
+                           /* if (activity instanceof HomeActivity) {
+                                if (!isSearchDialogCancel) {
+                                    ((HomeActivity) activity).openDialog2(hashMap);
+                                }
+                            }*/
+                        } else {
+                            activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
+
+                            activity.runOnUiThread(() -> {
+                                /*if (!isSearchDialogCancel) {
+                                    if (activity instanceof HomeActivity) {
+                                        ((HomeActivity) activity).dismissSearchDialog();
+                                    } else if (activity instanceof RecipeActivity) {
+                                        ((RecipeActivity) activity).dismissSearchDialog();
+                                    }
+                                    dismissProgressDialog();
+                                    Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();
+                                }*/
+
+                            });
+                        }
+                    }
+                } else {
+                    activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
+
+                    activity.runOnUiThread(() -> {
+                        if (!isSearchDialogCancel) {
+                          /*  if (activity instanceof HomeActivity) {
+                                ((HomeActivity) activity).dismissSearchDialog();
+                            } else if (activity instanceof RecipeActivity) {
+                                ((RecipeActivity) activity).dismissSearchDialog();
+                            }
+                            dismissProgressDialog();
+                            Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();*/
+                        }
+                    });
+                }
+            }
+        }
+    };
+    private BluetoothGatt connectedGatt;
+    private BluetoothGatt gatt1;
+    private BluetoothGattCharacteristic writeCharacteristic;
+    private BluetoothAdapter bluetoothadapter;
+    private BluetoothGattCharacteristic readCharacteristic;
     private final BluetoothGattCallback mGattCallback = new BluetoothGattCallback() {
         @Override
         public void onConnectionStateChange(final BluetoothGatt gatt, final int status, final int newState) {
@@ -206,7 +365,7 @@ public class BLservice implements DataListener {
                                 activity.startActivity(intent);
                             } else {
                                 ((HomeActivity) activity).refreshCraft();
-                        }
+                            }
                         }
                         callForegroundMethod();
                         /*if (activity instanceof HomeActivity) {
@@ -429,165 +588,6 @@ public class BLservice implements DataListener {
         @Override
         public void onMtuChanged(BluetoothGatt gatt, int mtu, int status) {
             super.onMtuChanged(gatt, mtu, status);
-        }
-    };
-    private String deviceName;
-    private BluetoothGatt connectedGatt;
-    private BluetoothGatt gatt1;
-    private BluetoothGattCharacteristic writeCharacteristic;
-    private BluetoothAdapter bluetoothadapter;
-    private BluetoothGattCharacteristic readCharacteristic;
-    private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            final String action = intent.getAction();
-
-            if (action != null && action.equals(BluetoothDevice.ACTION_FOUND)) {
-                BluetoothDevice device = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE);
-
-                if (activity == null) {
-                    return;
-                }
-
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                        return;
-                    }
-                }
-
-                if (device != null && device.getName() != null) {
-                    deviceName = device.getName();
-
-                    String bt_target_name1 = "BARSYS_CATEST";
-                    String bt_target_name = "barsys_c";
-                    String bt_target_name2 = "barsys_c";
-                    if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                        bt_target_name = "barsys_360";
-                        bt_target_name2 = "basys_360";
-                    }
-                    if (deviceName != null) {
-                        //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())) {
-                            if (!hashMap.containsKey(deviceName)) {
-                                BLEdevice blEdevice = new BLEdevice(device, device.getName());
-                                if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
-                                    Short s = (Short) intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI);
-                                    if (s != null) {
-                                        blEdevice.rssi = s;
-                                    }
-                                }
-                                hashMap.put(device.getName(), blEdevice);
-                                Log.e("checkBluetoothFunction", "deviceFound: ");
-
-                                if (hashMap.size() > 0) {
-                                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
-                                        if (activity instanceof HomeActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((HomeActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof RecipeActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((RecipeActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof MixDetailsActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((MixDetailsActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof BarsActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((BarsActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof CrowdFavoritesListActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((CrowdFavoritesListActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof MixologistActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((MixologistActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof MyFavoritesActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
-                                                ((MyFavoritesActivity) activity).openDialog2(hashMap);
-                                            }
-                                        } else if (activity instanceof MedyoRecipeActivity) {
-                                            if (!isSearchDialogCancel) {
-                                                ((MedyoRecipeActivity) activity).openDialog2(hashMap);
-                                            }
-                                        }
-                                    }
-                                }
-
-                                // Get the UUIDs associated with the device
-                                ParcelUuid[] uuids = device.getUuids();
-                                if (uuids != null) {
-                                    for (ParcelUuid uuid : uuids) {
-                                        Log.d("BluetoothActivity", "UUID: " + uuid.toString());
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                }
-            }
-            if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_STARTED)) {
-                hashMap.clear();
-                isSearchWorking = true;
-            }
-            if (action != null && action.equals(BluetoothAdapter.ACTION_DISCOVERY_FINISHED)) {
-                isSearchWorking = false;
-                //bluetoothadapter.cancelDiscovery();
-                if (hashMap.size() > 0) {
-
-                    dismissProgressDialog();
-
-                    if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
-                        if (hashMap.size() > 0) {
-                           /* if (activity instanceof HomeActivity) {
-                                if (!isSearchDialogCancel) {
-                                    ((HomeActivity) activity).openDialog2(hashMap);
-                                }
-                            }*/
-                        } else {
-                            activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
-
-                            activity.runOnUiThread(() -> {
-                                /*if (!isSearchDialogCancel) {
-                                    if (activity instanceof HomeActivity) {
-                                        ((HomeActivity) activity).dismissSearchDialog();
-                                    } else if (activity instanceof RecipeActivity) {
-                                        ((RecipeActivity) activity).dismissSearchDialog();
-                                    }
-                                    dismissProgressDialog();
-                                    Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();
-                                }*/
-
-                            });
-                        }
-                    }
-                } else {
-                    activity.sendBroadcast(new Intent().setAction(ACTION_DEVICE_NOT_FOUND));
-
-                    activity.runOnUiThread(() -> {
-                        if (!isSearchDialogCancel) {
-                          /*  if (activity instanceof HomeActivity) {
-                                ((HomeActivity) activity).dismissSearchDialog();
-                            } else if (activity instanceof RecipeActivity) {
-                                ((RecipeActivity) activity).dismissSearchDialog();
-                            }
-                            dismissProgressDialog();
-                            Toast.makeText(activity, activity.getResources().getString(R.string.str_no_device_found), Toast.LENGTH_SHORT).show();*/
-                        }
-                    });
-                }
-            }
         }
     };
     private boolean isReceiverRegistered = false;

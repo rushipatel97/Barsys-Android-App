@@ -144,7 +144,7 @@ class IngredientsActivity : BaseActivity(), ResponseInterface {
                             "All ingredients added successfully",
                             Toast.LENGTH_SHORT
                         ).show()
-                        isIngredients ="ingredients"
+                        isIngredients = "ingredients"
                         isScreenRedirection = "1"
                         setResult(RESULT_OK)
                         finish()

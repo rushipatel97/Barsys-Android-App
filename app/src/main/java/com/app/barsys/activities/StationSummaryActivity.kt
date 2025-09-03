@@ -39,18 +39,26 @@ class StationSummaryActivity : BaseActivity() {
                     if (argbundle != null) {
                         if (argbundle.containsKey(Constants.isSerializableExtra)) {
                             val serializableData =
-                                argbundle.getParcelableArrayList<CuratedIngredientsBaseModel>(Constants.isSerializableExtra)
+                                argbundle.getParcelableArrayList<CuratedIngredientsBaseModel>(
+                                    Constants.isSerializableExtra
+                                )
 
                             val bundle = Bundle()
-                            bundle.putParcelableArrayList(Constants.isSerializableExtra, serializableData)
+                            bundle.putParcelableArrayList(
+                                Constants.isSerializableExtra,
+                                serializableData
+                            )
                             bundle.putBoolean(Constants.isFromPartyModeMixlistDetails, true)
 
-                            val intent = Intent(this, StationSummaryRearrangeIngredientsActivity::class.java)
+                            val intent =
+                                Intent(this, StationSummaryRearrangeIngredientsActivity::class.java)
                             intent.putExtra(Constants.bundleParams, bundle)
                             startActivity(intent)
                             finish()
                         }
-                    }}}
+                    }
+                }
+            }
 
         }
     }

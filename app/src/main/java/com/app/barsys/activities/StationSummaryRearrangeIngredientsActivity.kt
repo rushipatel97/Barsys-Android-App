@@ -16,7 +16,7 @@ import com.app.barsys.models.StationModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
-class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
+class StationSummaryRearrangeIngredientsActivity : BaseActivity() {
 
     private lateinit var binding: ActivityStationSummaryRearrangeIngredientsBinding
     private val ingredientList by lazy { ArrayList<CuratedIngredientsBaseModel>() }
@@ -35,8 +35,8 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
                 println("Swapped IDs: oldId=$oldId, newId=$newId")
 
                 // ✅ Update with Int IDs
-              //  commonIngredientsList[oldPos].ingredient = newId
-              //  commonIngredientsList[newPos].ingredient = oldId
+                //  commonIngredientsList[oldPos].ingredient = newId
+                //  commonIngredientsList[newPos].ingredient = oldId
                 // ✅ Swap ingredient IDs
                 val oldIngredient = commonIngredientsList[oldPos].ingredient
                 val oldQty = commonIngredientsList[oldPos].quentity
@@ -60,6 +60,7 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
         getIntentInfo()
         actionsPerformed()
     }
+
     private fun getIntentInfo() {
         if (intent.extras != null) {
             if (intent?.extras!!.containsKey(Constants.bundleParams)) {
@@ -130,7 +131,10 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
     private fun actionsPerformed() {
         binding.btnProceed.setOnClickListener {
             ingredientList.forEach { ingredient ->
-                val parent = Config.getParentIngredient(this@StationSummaryRearrangeIngredientsActivity, ingredient)
+                val parent = Config.getParentIngredient(
+                    this@StationSummaryRearrangeIngredientsActivity,
+                    ingredient
+                )
                 parent?.let { parentIngredient ->
                     val matchingStation =
                         commonIngredientsList.find { it.ingredient == parentIngredient.id }
@@ -165,6 +169,7 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
         )
         finish()
     }
+
     private fun showSwapDialog(
         stationModel: MutableList<StationModel>,
         stationName1: String,     // clicked value (Vodka name)
@@ -273,5 +278,5 @@ class StationSummaryRearrangeIngredientsActivity : BaseActivity(){
 
         dialog.show()
     }
-    
+
 }

@@ -16,8 +16,13 @@ class NetworkObserver(private val context: Context) : LiveData<Boolean>() {
     override fun onActive() {
         super.onActive()
         networkCallback = object : ConnectivityManager.NetworkCallback() {
-            override fun onAvailable(network: Network) { postValue(true) }
-            override fun onLost(network: Network)    { postValue(false) }
+            override fun onAvailable(network: Network) {
+                postValue(true)
+            }
+
+            override fun onLost(network: Network) {
+                postValue(false)
+            }
         }
 
         val request = NetworkRequest.Builder()

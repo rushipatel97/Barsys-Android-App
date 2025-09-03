@@ -8,7 +8,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.ShowMixlistActivity
 import com.app.barsys.baseclass.BaseActivity
-import com.app.barsys.database.PlayListsTable
 import com.app.barsys.databinding.ItemMixlistLayoutBinding
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.RecipeIDNameModel
@@ -24,8 +23,9 @@ class BarsBrandsAdapter(
     var onItemClickListener: OnItemClickListener? = null
 
     interface OnItemClickListener {
-        fun onItemClick(playListId: String,recipeList : ArrayList<RecipeIDNameModel>)
+        fun onItemClick(playListId: String, recipeList: ArrayList<RecipeIDNameModel>)
     }
+
     inner class BarsViewHolder(val binding: ItemMixlistLayoutBinding) :
         RecyclerView.ViewHolder(binding.root)
 
@@ -47,7 +47,10 @@ class BarsBrandsAdapter(
             root.setOnClickListener {
                 if (checkScreen == "MultiMixList") {
                     val item = barsList[position]
-                    onItemClickListener?.onItemClick(crowdFavorite.name.toString(),ArrayList(crowdFavorite.recipes))
+                    onItemClickListener?.onItemClick(
+                        crowdFavorite.name.toString(),
+                        ArrayList(crowdFavorite.recipes)
+                    )
                 } else {
                     val intent = Intent(mContext, ShowMixlistActivity::class.java)
                     intent.putExtra("barBrands", crowdFavorite.name)
