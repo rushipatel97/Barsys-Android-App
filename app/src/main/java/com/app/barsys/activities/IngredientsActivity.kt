@@ -16,6 +16,7 @@ import com.app.barsys.utils.Constants.AddUserInventoryBaseGetApiCall
 import com.app.barsys.utils.Constants.AddUserInventoryMixerGetApiCall
 import com.app.barsys.utils.Constants.IngredientMixerApiCall
 import com.app.barsys.utils.Constants.IngredientsApiCall
+import com.app.barsys.utils.Constants.isDeviceConnectRedirection
 import com.app.barsys.utils.Constants.isIngredients
 import com.app.barsys.utils.Constants.isScreenRedirection
 import com.app.barsys.utils.Constants.userId
@@ -145,6 +146,7 @@ class IngredientsActivity : BaseActivity(), ResponseInterface {
                             Toast.LENGTH_SHORT
                         ).show()
                         isIngredients = "ingredients"
+                        isDeviceConnectRedirection = "0"
                         isScreenRedirection = "1"
                         setResult(RESULT_OK)
                         finish()

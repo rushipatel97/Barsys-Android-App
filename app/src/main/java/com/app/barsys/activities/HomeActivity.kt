@@ -162,6 +162,7 @@ import com.app.barsys.utils.Constants.ingredientBrandVersion
 import com.app.barsys.utils.Constants.ingredientMixerVersion
 import com.app.barsys.utils.Constants.ingredientsMixer
 import com.app.barsys.utils.Constants.isCraftScreenRedirection
+import com.app.barsys.utils.Constants.isDeviceConnectRedirection
 import com.app.barsys.utils.Constants.isIngredients
 import com.app.barsys.utils.Constants.isScreenRedirection
 import com.app.barsys.utils.Constants.mixlistVersion
@@ -1768,6 +1769,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         when (whichTab) {
             1 -> {
+                isDeviceConnectRedirection = "1"
                 isCraftScreenRedirection = ""
                 val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
@@ -1788,6 +1790,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             2 -> {
                 isCraftScreenRedirection = ""
+                isDeviceConnectRedirection = "1"
                 viewPager.setCurrentItem(1, false)
                 imageView2.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -1799,6 +1802,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             3 -> {
                 isCraftScreenRedirection = ""
+                isDeviceConnectRedirection = "1"
                 viewPager.setCurrentItem(2, false)
                 imageView3.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -1812,6 +1816,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             4 -> {
                 isCraftScreenRedirection = ""
+                isDeviceConnectRedirection = "1"
                 viewPager.setCurrentItem(3, false)
                 /*val fragment = viewPagerFragmentAdapter.getCurrentFragment(2) as ExploreFragment
                 fragment.setBluetoothIcon()*/
@@ -1828,6 +1833,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             5 -> {
 //                viewPager.setCurrentItem(4, false)
                 isCraftScreenRedirection = ""
+                isDeviceConnectRedirection = "1"
                 imageView5.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
                 tabTextView5.setTextColor(resources.getColor(R.color.text_color_dark_orange))
@@ -3011,8 +3017,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
 //            val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
-            val stationFragment =
-                if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
+            val stationFragment = if (craftParentFragment.isAdded) {
+                craftParentFragment.fragmentAdapter.getItem(1) as? StationFragment
+            } else {
+                null
+            }
+           // val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
             if (stationFragment == null) {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
@@ -4245,6 +4255,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 exploreFragment.onResume()
             } else {
                 Log.d("Redirect", "Navigate to next screen")
+                isDeviceConnectRedirection = "1"
                 navigateToCraftParent()
             }
 

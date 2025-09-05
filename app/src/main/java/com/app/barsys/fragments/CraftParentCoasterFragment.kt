@@ -32,6 +32,7 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.BARLIST
 import com.app.barsys.utils.Constants.MULTIPLE_MIX_LIST_ID
 import com.app.barsys.utils.Constants.isCraftScreenRedirection
+import com.app.barsys.utils.Constants.isDeviceConnectRedirection
 import com.app.barsys.utils.Constants.isIngredients
 import com.app.barsys.utils.Constants.isMultipleMixlist
 import com.app.barsys.utils.MoreOptionForCraftDialog
@@ -652,12 +653,22 @@ class CraftParentCoasterFragment : Fragment() {
                                                 return@postDelayed
                                             }
                                         } else {
-                                            updateViewPagerFragment(MultiMixListFragment(), 1)
-                                            updateTabNames(
-                                                "Ready to Pour",
-                                                getString(R.string.my_bar)
-                                            )
-                                            return@postDelayed
+                                            if (isDeviceConnectRedirection == "1"){
+                                                isDeviceConnectRedirection = "0"
+                                                updateViewPagerFragment(CraftFragment(), 0)
+                                                updateTabNames(
+                                                    getString(R.string.my_bar), "MixList"
+                                                )
+                                                return@postDelayed
+                                            }else{
+                                                updateViewPagerFragment(MultiMixListFragment(), 1)
+                                                updateTabNames(
+                                                    "Ready to Pour",
+                                                    getString(R.string.my_bar)
+                                                )
+                                                return@postDelayed
+                                            }
+
                                         }
 
                                         updateViewPagerFragment(CraftFragment(), 0)

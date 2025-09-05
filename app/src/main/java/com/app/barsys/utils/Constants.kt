@@ -152,6 +152,7 @@ object Constants {
     const val isFromStationCleanUp = "isFromStationCleanUp"
     var isScreenRedirection = "isScreenRedirection"
     var isCraftScreenRedirection = "isCraftScreenRedirection"
+    var isDeviceConnectRedirection = "isDeviceConnectRedirection"
     var isMultipleMixlist = "isMultipleMixlist"
     var isIngredients = "isIngredients"
 
