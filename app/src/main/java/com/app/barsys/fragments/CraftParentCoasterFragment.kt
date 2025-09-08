@@ -574,12 +574,22 @@ class CraftParentCoasterFragment : Fragment() {
                                                 return@postDelayed
                                             }
                                         } else {
-                                            updateViewPagerFragment(MultiMixListFragment(), 1)
-                                            updateTabNames(
-                                                "Ready to Pour",
-                                                "Station"
-                                            )
-                                            return@postDelayed
+
+                                            if (isDeviceConnectRedirection == "1"){
+                                                isDeviceConnectRedirection = "0"
+                                                updateViewPagerFragment(CraftFragment(), 0)
+                                                updateTabNames(
+                                                    "Station", "MixList"
+                                                )
+                                                return@postDelayed
+                                            }else{
+                                                updateViewPagerFragment(MultiMixListFragment(), 1)
+                                                updateTabNames(
+                                                    "Ready to Pour",
+                                                    "Station"
+                                                )
+                                                return@postDelayed
+                                            }
                                         }
 
                                         updateViewPagerFragment(CraftFragment(), 0)

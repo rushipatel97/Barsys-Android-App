@@ -752,7 +752,7 @@ class ExploreFragment : Fragment() {
             if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {
                 val exploreVideoModel = ExploreVideoModel()
                 exploreVideoModel.url =
-                    "https://storage.googleapis.com/barsys-images-production/videos/Copy%20of%20Barsys%20360%20Instruction%20Video%20Vertical.mp4"
+                    "https://media.barsys.com/videos/Copy%20of%20Barsys%20360%20Instruction%20Video%20Vertical.mp4"
                 exploreVideoModels.add(exploreVideoModel)
                 indicatorRelativeLayout.visibility = View.GONE
             } else if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
@@ -801,10 +801,11 @@ class ExploreFragment : Fragment() {
                     super.onPageSelected(position)
                     val previousPosition: Int = lastPosition
                     lastPosition = position
-                    videoCarouselAdapter!!.playVideo(position)
                     videoCarouselAdapter!!.stopVideo(
                         previousPosition
                     )
+                    videoCarouselAdapter!!.playVideo(position)
+
                     titleTextView.text = exploreVideoModels[position].name
                 }
             })

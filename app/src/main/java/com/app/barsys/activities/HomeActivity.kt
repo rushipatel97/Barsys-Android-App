@@ -1365,6 +1365,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         println("isScreenRedirection $isScreenRedirection")
         if (isScreenRedirection == "1") {
+            isDeviceConnectRedirection = "0"
             isScreenRedirection = "0"
             navigateToCraftParent()
         }
@@ -4166,6 +4167,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 exploreFragment.onResume()
             } else {
                 Log.d("Redirect", "Navigate to next screen")
+                isDeviceConnectRedirection = "1"
                 navigateToCraftParent()
             }
 

@@ -32,6 +32,7 @@ import com.app.barsys.utils.Config.Companion.getPrefLong
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.PostStations
 import com.app.barsys.utils.Constants.PutStations
+import com.app.barsys.utils.Constants.isDeviceConnectRedirection
 import com.app.barsys.utils.Constants.isScreenRedirection
 import com.app.barsys.utils.OpenWarningDialog
 import com.app.barsys.utils.OverPouringWarningFor360StationsDialog
@@ -396,6 +397,7 @@ class StationFragment : Fragment(), OverPouringWarningFor360StationsDialog.OpenS
                                 null
                             )*/
                         Handler(Looper.getMainLooper()).postDelayed({
+                            isDeviceConnectRedirection = "0"
                             isScreenRedirection = "1"
                             Config.startNewActivity(
                                 requireContext(),
