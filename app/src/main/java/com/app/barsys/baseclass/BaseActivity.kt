@@ -110,6 +110,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.showMessage
+import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getJsonArray
 import com.app.barsys.utils.Config.Companion.getJsonInt
 import com.app.barsys.utils.Config.Companion.getJsonLong
@@ -3135,20 +3136,45 @@ open class BaseActivity : AppCompatActivity() {
                 intent.putExtra("position", 2)
                 startActivity(intent)
             } else if (screenName.contains("coaster_2", true)) {
+                val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+                val url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/coaster-20"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/coaster-20"
+                    Log.d("PhoneCheck", "Other country code")
+                }
                 val intent = Intent(this, TermsConditionsScreen::class.java)
-                val url = "https://barsys.com/product/coaster-20"
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Coaster 2.0")
                 startActivity(intent)
             } else if (screenName.contains("barsys_360", true)) {
+                val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+                val url =   if (phoneNumber.startsWith("+91")) {
+                  "https://barsys.com/in/product/barsys-360"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/barsys-360"
+                    Log.d("PhoneCheck", "Other country code")
+                }
+
                 val intent = Intent(this, TermsConditionsScreen::class.java)
-                val url = "https://barsys.com/product/barsys-360"
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Barsys 360")
                 startActivity(intent)
             } else if (screenName.contains("barsys_2", true)) {
+                val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+                val url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/barsys-20"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/barsys-20"
+                    Log.d("PhoneCheck", "Other country code")
+                }
                 val intent = Intent(this, TermsConditionsScreen::class.java)
-                val url = "https://barsys.com/product/barsys-20"
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Barsys 2.0 +")
                 startActivity(intent)
@@ -3239,20 +3265,46 @@ open class BaseActivity : AppCompatActivity() {
             startActivity(intent)
         } else if (screenName.contains("product", true)) {
             if (idForModule.contains("coaster_2", true)) {
+                val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+                val url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/coaster-20"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/coaster-20"
+                    Log.d("PhoneCheck", "Other country code")
+                }
+
                 val intent = Intent(this, TermsConditionsScreen::class.java)
-                val url = "https://barsys.com/product/coaster-20"
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Coaster 2.0")
                 startActivity(intent)
             } else if (idForModule.contains("barsys_360", true)) {
+                val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+                val url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/barsys-360"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/barsys-360"
+                    Log.d("PhoneCheck", "Other country code")
+                }
+
                 val intent = Intent(this, TermsConditionsScreen::class.java)
-                val url = "https://barsys.com/product/barsys-360"
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Barsys 360")
                 startActivity(intent)
             } else if (idForModule.contains("barsys_2", true)) {
+                val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+                val url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/barsys-20"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/barsys-20"
+                    Log.d("PhoneCheck", "Other country code")
+                }
                 val intent = Intent(this, TermsConditionsScreen::class.java)
-                val url = "https://barsys.com/product/barsys-20"
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Barsys 2.0 +")
                 startActivity(intent)

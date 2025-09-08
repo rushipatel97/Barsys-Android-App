@@ -2,6 +2,7 @@ package com.app.barsys.adapter
 
 import android.content.Context
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,6 +12,8 @@ import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.models.BlogPostModel
+import com.app.barsys.utils.Config
+import com.app.barsys.utils.Constants
 import com.bumptech.glide.Glide
 
 class ProductsAdapter(
@@ -40,11 +43,33 @@ class ProductsAdapter(
 
         holder.itemView.setOnClickListener {
             val intent = Intent(mContext, TermsConditionsScreen::class.java)
-            var url = "https://barsys.com/product/barsys-20"
+            val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+            var url =   if (phoneNumber.startsWith("+91")) {
+                "https://barsys.com/in/product/barsys-20"
+
+                Log.d("PhoneCheck", "Starts with +91")
+            } else {
+                "https://barsys.com/us/product/barsys-20"
+                Log.d("PhoneCheck", "Other country code")
+            }
             if (position == 0) {
-                url = "https://barsys.com/product/coaster-20"
+                 url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/coaster-20"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/coaster-20"
+                    Log.d("PhoneCheck", "Other country code")
+                }
             } else if (position == 1) {
-                url = "https://barsys.com/product/barsys-360"
+                 url =   if (phoneNumber.startsWith("+91")) {
+                    "https://barsys.com/in/product/barsys-360"
+
+                    Log.d("PhoneCheck", "Starts with +91")
+                } else {
+                    "https://barsys.com/us/product/barsys-360"
+                    Log.d("PhoneCheck", "Other country code")
+                }
             }
             intent.putExtra("url", url)
             intent.putExtra("terms", bars.title)
