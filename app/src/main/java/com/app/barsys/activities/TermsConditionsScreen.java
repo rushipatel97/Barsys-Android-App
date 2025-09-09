@@ -12,6 +12,8 @@ import android.widget.TextView;
 
 import com.app.barsys.R;
 import com.app.barsys.baseclass.BaseActivity;
+import com.app.barsys.utils.Config;
+import com.app.barsys.utils.Constants;
 
 public class TermsConditionsScreen extends BaseActivity {
 
@@ -30,9 +32,14 @@ public class TermsConditionsScreen extends BaseActivity {
 
         leftIcon.setOnClickListener(view -> finish());
 
-        String url = getIntent().getStringExtra("url");
         String terms = getIntent().getStringExtra("terms");
-
+        String phoneNumber = Config.Companion.getPrefString(Constants.phoneNumber);
+        String url = "";
+        if (phoneNumber != null && phoneNumber.startsWith("+91")) {
+            url = "https://barsys.com/products?cn=in";
+        }else {
+            getIntent().getStringExtra("url");
+        }
         titleTextView.setText(terms);
 
         if (url == null || url.equalsIgnoreCase("")) {
