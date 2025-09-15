@@ -366,6 +366,28 @@ public class BLservice implements DataListener {
                             } else {
                                 ((HomeActivity) activity).refreshCraft();
                             }
+                        } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                            String machineName = gatt.getDevice().getName();
+                            if (machineName.toUpperCase().contains("barsys360".toUpperCase())) {
+                                if (activity instanceof HomeActivity) {
+                                    ((HomeActivity) activity).saveDeviceName360(machineName.trim());
+                                    ((HomeActivity) activity).updateViewPagerForStation();
+                                    ((HomeActivity) activity).updateViewPagerForControlCenter();
+                                    ((HomeActivity) activity).onboarding360();
+                                } else if (activity instanceof RecipeActivity) {
+                                    ((RecipeActivity) activity).saveDeviceName360(machineName.trim());
+                                }
+                            }
+                            //Constants.INSTANCE.openFlutterCode("only_360",activity);
+                            Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_barsys360) + "</b></font>"), Toast.LENGTH_SHORT).show();
+//                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
+                            if (!(activity instanceof HomeActivity)) {
+                                Intent intent = new Intent(activity, HomeActivity.class);
+                                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                                activity.startActivity(intent);
+                            } else {
+                                ((HomeActivity) activity).refreshCraft();
+                            }
                         }
                         callForegroundMethod();
                         /*if (activity instanceof HomeActivity) {

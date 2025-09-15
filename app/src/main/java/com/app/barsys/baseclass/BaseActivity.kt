@@ -777,50 +777,8 @@ open class BaseActivity : AppCompatActivity() {
 
 
     open fun likeUnlike(context: Context?, likeUnlikeModel: LikeUnlikeModel, tag: String?) {
-        if (likeUnlikeModel.isLike == 0) {
-            if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
-                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
-                    .deleteCustom(likeUnlikeModel.fkCustomRecipeDisp)
-            } else {
-                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
-                    .delete(likeUnlikeModel.fkCuratedRecipeDisp)
-            }
-        } else {
-            val userFavoritesModel = UserFavoritesModel()
-            userFavoritesModel.fkUserId = getPrefInt(userId)
-            userFavoritesModel.fkCuratedRecipeDisp = likeUnlikeModel.fkCuratedRecipeDisp
-            userFavoritesModel.fkCustomRecipeDisp = likeUnlikeModel.fkCustomRecipeDisp
-            userFavoritesModel.isLike = likeUnlikeModel.isLike
-            userFavoritesModel.ismixologist = 0
-            var u1: UserFavoritesModel? = null
-            u1 = if (userFavoritesModel.fkCuratedRecipeDisp == 0) {
-                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
-                    .getByIdCustom(userFavoritesModel.fkCustomRecipeDisp)
-            } else {
-                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
-                    .getById(userFavoritesModel.fkCuratedRecipeDisp)
-            }
-            if (u1 != null) {
-                return
-            }
-            AppDatabase.getDatabase(context)!!.favRecipeDao().insert(userFavoritesModel)
-        }
-        if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
-            AppDatabase.getDatabase(context)!!.userRecipeDao()
-                .update(likeUnlikeModel.fkCustomRecipeDisp, likeUnlikeModel.isLike)
-        } else {
-            AppDatabase.getDatabase(context)!!.recipeDao()!!
-                .update(likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.isLike)
-        }
-        val accessToken = getPrefString(authToken)
-        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
-        val call = apiService.serviceCall(
-            "user/recipe/like", likeUnlikeModel, accessToken!!
-        )
-        callService(call, tag!!, context)
-        statsEventApiCall(
-            likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.fkCustomRecipeDisp, 1
-        )
+        linkunlikCall(context, likeUnlikeModel, tag)
+
     }
 
     open fun statsEventApiCall(fkRecipeId: Int, fkCustomRecipeId: Int, whichEvent: Int) {
@@ -3603,4 +3561,79 @@ open class BaseActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    private fun linkunlikCall(context: Context?, likeUnlikeModel: LikeUnlikeModel, tag: String?){
+        val phoneNumber = getPrefString(phoneNumber)
+        if (phoneNumber.isNullOrEmpty()) {
+            return
+        }
+
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
+
+        call.enqueue(object : Callback<JsonElement> {
+            override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
+                Log.e("UserCheck==> ", "${response.body()}")
+                if (response.isSuccessful) {
+                    try {
+                        if (likeUnlikeModel.isLike == 0) {
+                            if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
+                                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
+                                    .deleteCustom(likeUnlikeModel.fkCustomRecipeDisp)
+                            } else {
+                                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
+                                    .delete(likeUnlikeModel.fkCuratedRecipeDisp)
+                            }
+                        } else {
+                            val userFavoritesModel = UserFavoritesModel()
+                            userFavoritesModel.fkUserId = getPrefInt(userId)
+                            userFavoritesModel.fkCuratedRecipeDisp = likeUnlikeModel.fkCuratedRecipeDisp
+                            userFavoritesModel.fkCustomRecipeDisp = likeUnlikeModel.fkCustomRecipeDisp
+                            userFavoritesModel.isLike = likeUnlikeModel.isLike
+                            userFavoritesModel.ismixologist = 0
+                            var u1: UserFavoritesModel? = null
+                            u1 = if (userFavoritesModel.fkCuratedRecipeDisp == 0) {
+                                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
+                                    .getByIdCustom(userFavoritesModel.fkCustomRecipeDisp)
+                            } else {
+                                AppDatabase.getDatabase(context!!)!!.favRecipeDao()
+                                    .getById(userFavoritesModel.fkCuratedRecipeDisp)
+                            }
+                            if (u1 != null) {
+                                return
+                            }
+                            AppDatabase.getDatabase(context)!!.favRecipeDao().insert(userFavoritesModel)
+                        }
+                        if (likeUnlikeModel.fkCuratedRecipeDisp == 0) {
+                            AppDatabase.getDatabase(context)!!.userRecipeDao()
+                                .update(likeUnlikeModel.fkCustomRecipeDisp, likeUnlikeModel.isLike)
+                        } else {
+                            AppDatabase.getDatabase(context)!!.recipeDao()!!
+                                .update(likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.isLike)
+                        }
+                        val accessToken = getPrefString(authToken)
+                        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+                        val call = apiService.serviceCall(
+                            "user/recipe/like", likeUnlikeModel, accessToken!!
+                        )
+                        callService(call, tag!!, context)
+                        statsEventApiCall(
+                            likeUnlikeModel.fkCuratedRecipeDisp, likeUnlikeModel.fkCustomRecipeDisp, 1
+                        )
+                        val json = response.body()?.asJsonObject
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else{
+                    showAccountDeletedDialogAndLogout()
+                }
+            }
+
+            override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                Log.e("UserCheck", "Failed: ${t.message}")
+            }
+        })
+
+
+    }
 }
