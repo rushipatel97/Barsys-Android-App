@@ -168,16 +168,17 @@ public class BLservice implements DataListener {
                 if (device != null && device.getName() != null) {
                     deviceName = device.getName();
 
-                    String bt_target_name1 = "BARSYS_CATEST";
+                    String bt_target_name1 = "barsys_c";
                     String bt_target_name = "barsys_c";
                     String bt_target_name2 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                         bt_target_name = "barsys_360";
+                        bt_target_name1 = "barsys360";
                         bt_target_name2 = "basys_360";
                     }
                     if (deviceName != null) {
                         //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())) {
+                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())) {
                             if (!hashMap.containsKey(deviceName)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
                                 if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
@@ -346,7 +347,7 @@ public class BLservice implements DataListener {
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             String machineName = gatt.getDevice().getName();
-                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) ||machineName.toUpperCase().contains("barsys360".toUpperCase())) {
+                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) || machineName.toUpperCase().contains("barsys360".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceName360(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForStation();

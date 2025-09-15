@@ -3108,7 +3108,7 @@ open class BaseActivity : AppCompatActivity() {
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Coaster 2.0")
                 startActivity(intent)
-            } else if (screenName.contains("barsys_360", true)) {
+            } else if (screenName.contains("barsys_360", true)||screenName.contains("barsys360", true)) {
                 val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
                 val url =   if (phoneNumber.startsWith("+91")) {
                   "https://barsys.com/in/product/barsys-360"
@@ -3238,7 +3238,7 @@ open class BaseActivity : AppCompatActivity() {
                 intent.putExtra("url", url)
                 intent.putExtra("terms", "Coaster 2.0")
                 startActivity(intent)
-            } else if (idForModule.contains("barsys_360", true)) {
+            } else if (idForModule.contains("barsys_360", true)|| idForModule.contains("barsys360", true)) {
                 val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
                 val url =   if (phoneNumber.startsWith("+91")) {
                     "https://barsys.com/in/product/barsys-360"
