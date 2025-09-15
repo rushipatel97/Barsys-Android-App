@@ -7,8 +7,8 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Commons.Companion.isEmail
 import com.app.barsys.utils.Commons.Companion.isMobileNumber
@@ -16,7 +16,7 @@ import com.app.barsys.utils.Config.Companion.hideKeyboard
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
 
-class EnterPhoneNumAndEmailActivity : AppCompatActivity() {
+class EnterPhoneNumAndEmailActivity : BaseActivity() {
 
     private lateinit var titleTv: TextView
     private lateinit var subTitleTv: TextView

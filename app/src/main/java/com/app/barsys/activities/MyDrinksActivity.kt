@@ -1,9 +1,13 @@
 package com.app.barsys.activities
 
 import android.app.Activity
+import android.app.Dialog
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.view.Window
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -12,18 +16,25 @@ import com.app.barsys.R
 import com.app.barsys.adapter.MyDrinkDetailsAdapter
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.UserCuratedIngredientsBaseModel
 import com.app.barsys.models.UserCuratedIngredientsGarnishModel
 import com.app.barsys.models.UserCuratedMixersBaseModel
 import com.app.barsys.models.UserRecipeModel
+import com.app.barsys.rest.ApiClient
 import com.app.barsys.utils.AnalyticsEvent
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.UserRecipeGetApiCall2
+import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.JsonElement
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapter.DeleteCount {
 
@@ -181,16 +192,63 @@ class MyDrinksActivity : BaseActivity(), ResponseInterface, MyDrinkDetailsAdapte
     }
 
     override fun onDeleteCount(position: Int) {
-        if (filterRecipeModels.isNotEmpty()) {
-            AppDatabase.getDatabase(this)?.userRecipeDao()
-                ?.delete(filterRecipeModels.get(position).id)
-            Constants.isCustomRecipeAdded = true
-            filterRecipeModels.removeAt(position)
-            if (filterRecipeModels.isEmpty()) {
-                noDataFoundTv.visibility = View.VISIBLE
-                myDrinksRv.visibility = View.GONE
+        checkUserAccountStatus(position)
+    }
+    fun checkUserAccountStatus(position: Int) {
+        val phoneNumber = getPrefString(phoneNumber)
+        if (phoneNumber.isNullOrEmpty()) {
+            return
+        }
+
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
+
+        call.enqueue(object : Callback<JsonElement> {
+            override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
+                Log.e("UserCheck==> ", "${response.body()}")
+                if (response.isSuccessful) {
+                    try {
+                        val json = response.body()?.asJsonObject
+                        if (filterRecipeModels.isNotEmpty()) {
+                            AppDatabase.getDatabase(this@MyDrinksActivity)?.userRecipeDao()
+                                ?.delete(filterRecipeModels[position].id)
+                            Constants.isCustomRecipeAdded = true
+                            filterRecipeModels.removeAt(position)
+                            if (filterRecipeModels.isEmpty()) {
+                                noDataFoundTv.visibility = View.VISIBLE
+                                myDrinksRv.visibility = View.GONE
+                            }
+
+                        }
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else{
+                    showAccountDeletedDialog()
+                }
             }
 
+            override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                Log.e("UserCheck", "Failed: ${t.message}")
+            }
+        })
+    }
+     fun showAccountDeletedDialog() {
+        if (isFinishing || isDestroyed) return
+
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_account_deleted)
+
+        val messageText = dialog.findViewById<TextView>(R.id.messageText)
+        val logoutBT = dialog.findViewById<TextView>(R.id.logoutBT)
+        messageText.text = "Account not found"
+        logoutBT.setOnClickListener {
+            dialog.dismiss()
+            logout()
         }
+        dialog.show()
     }
 }

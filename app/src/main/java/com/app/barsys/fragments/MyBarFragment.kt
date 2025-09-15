@@ -1,11 +1,14 @@
 package com.app.barsys.fragments
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RelativeLayout
@@ -22,13 +25,27 @@ import com.app.barsys.activities.MyFavoritesActivity
 import com.app.barsys.adapter.SelectedLiquorInventoryAdapter
 import com.app.barsys.adapter.SelectedMixerInventoryAdapter
 import com.app.barsys.application.BarsysApplication
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.models.LiquorAndMixerItemModel
+import com.app.barsys.rest.ApiClient
 import com.app.barsys.services.BluetoothService
+import com.app.barsys.utils.AppPreferences
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Config.Companion.setPrefBoolean
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.introScreens
+import com.app.barsys.utils.Constants.phoneNumber
+import com.app.barsys.utils.LoginFlowDialogs
+import com.google.gson.JsonElement
+import com.urbanairship.UAirship
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     SelectedMixerInventoryAdapter.DeleteItem {
@@ -110,17 +127,13 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
         }
 
         addLiquorLayout.setOnClickListener {
-            val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
-            intent.putExtra("isLiquorSelect", true)
-            intent.putExtra("isFromMyBar", true)
-            startActivityForResult(intent, 1111)
+            checkUserAccountStatus(true)
+
         }
 
         myMixerLayout.setOnClickListener {
-            val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
-            intent.putExtra("isLiquorSelect", false)
-            intent.putExtra("isFromMyBar", true)
-            startActivityForResult(intent, 1111)
+            checkUserAccountStatus(false)
+
         }
 
         likeImg.setOnClickListener {
@@ -179,6 +192,7 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
 
     override fun onResume() {
         super.onResume()
+        (requireActivity() as? BaseActivity)?.checkUserStatus(requireContext())
         setBluetoothIcon()
         setAdapters()
     }
@@ -344,6 +358,64 @@ class MyBarFragment : Fragment(), SelectedLiquorInventoryAdapter.DeleteItem,
     fun updateAdapter() {
         setAdapters()
     }
+    fun checkUserAccountStatus(bool: Boolean) {
+        val phoneNumber = getPrefString(phoneNumber)
+        if (phoneNumber.isNullOrEmpty()) {
+            return
+        }
 
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
 
+        call.enqueue(object : Callback<JsonElement> {
+            override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
+                Log.e("UserCheck==> ", "${response.body()}")
+                if (response.isSuccessful) {
+                    try {
+                        val json = response.body()?.asJsonObject
+                        val intent = Intent(context, AddLiquorAndMixerActivity::class.java)
+                        intent.putExtra("isLiquorSelect",bool )
+                        intent.putExtra("isFromMyBar", true)
+                        startActivityForResult(intent, 1111)
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else{
+                    showAccountDeletedDialog()
+                }
+            }
+
+            override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                Log.e("UserCheck", "Failed: ${t.message}")
+            }
+        })
+    }
+    fun showAccountDeletedDialog() {
+
+        val dialog = Dialog(requireActivity(), R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_account_deleted)
+
+        val messageText = dialog.findViewById<TextView>(R.id.messageText)
+        val logoutBT = dialog.findViewById<TextView>(R.id.logoutBT)
+        messageText.text = "Account not found"
+        logoutBT.setOnClickListener {
+            dialog.dismiss()
+           runCatching{
+                AppPreferences.instance.editor!!.clear().apply()
+                setPrefBoolean(introScreens, true)
+                AppDatabase.getDatabase(requireActivity())!!.clearAllTables()
+                UAirship.shared().contact.reset()
+                LoginFlowDialogs.confirmCodeDialog = null
+                val intent = Intent(requireActivity(), HomeActivity::class.java)
+                // intent.putExtra("isFromLogin", true)
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                startActivity(intent)
+                requireActivity().finishAffinity()
+            }
+        }
+        dialog.show()
+    }
 }

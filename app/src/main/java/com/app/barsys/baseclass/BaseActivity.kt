@@ -29,6 +29,7 @@ import android.provider.Settings
 import android.text.Html
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.Window
 import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
@@ -3533,6 +3534,73 @@ open class BaseActivity : AppCompatActivity() {
         UAirship.shared().channel.editTagGroups()
             .removeTag("has360Machine", tag)
             .apply()
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val checkInterval = 60_000L // 1 minute
+
+    private val checkRunnable = object : Runnable {
+        override fun run() {
+            checkUserStatus(this@BaseActivity)
+            handler.postDelayed(this, checkInterval)
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        handler.post(checkRunnable) // start periodic check
+    }
+
+    override fun onPause() {
+        super.onPause()
+        handler.removeCallbacks(checkRunnable) // stop when activity not visible
+    }
+    // 🔹 User Status Check API Call
+    open fun checkUserStatus(context: Context) {
+        val phoneNumber = getPrefString(phoneNumber)
+        if (phoneNumber.isNullOrEmpty()) {
+            return
+        }
+
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
+
+        call.enqueue(object : Callback<JsonElement> {
+            override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
+                Log.e("UserCheck==> ", "${response.body()}")
+                if (response.isSuccessful) {
+                    try {
+                        val json = response.body()?.asJsonObject
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else{
+                    showAccountDeletedDialogAndLogout()
+                }
+            }
+
+            override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                Log.e("UserCheck", "Failed: ${t.message}")
+            }
+        })
+    }
+    fun showAccountDeletedDialogAndLogout() {
+        if (isFinishing || isDestroyed) return
+
+        val dialog = Dialog(this@BaseActivity, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_account_deleted)
+
+        val messageText = dialog.findViewById<TextView>(R.id.messageText)
+        val logoutBT = dialog.findViewById<TextView>(R.id.logoutBT)
+        messageText.text = "Account not found"
+        logoutBT.setOnClickListener {
+            dialog.dismiss()
+            logout()
+        }
+        dialog.show()
     }
 
 }

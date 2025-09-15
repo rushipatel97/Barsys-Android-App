@@ -5,13 +5,13 @@ import android.os.Bundle
 import android.widget.ImageView
 import android.widget.RelativeLayout
 import android.widget.TextView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 
-class InfoActivity : AppCompatActivity() {
+class InfoActivity : BaseActivity() {
 
     private lateinit var mainLayout: RelativeLayout
     private lateinit var continueTv: TextView

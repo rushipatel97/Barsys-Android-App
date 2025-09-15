@@ -1,10 +1,13 @@
 package com.app.barsys.activities
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
+import android.util.Log
 import android.view.View
+import android.view.Window
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -19,18 +22,25 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.fragments.BarsysMixlistFragment
 import com.app.barsys.fragments.MyMixListFragment
+import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.PreferenceQuestionsModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
+import com.app.barsys.rest.ApiClient
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.DeleteItem {
 
@@ -183,11 +193,7 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
 
     override fun getDeleteItemPosition(position: Int, playListId: Int) {
         this.playListId = playListId
-        deletePlaylist(
-            this,
-            playListId,
-            Constants.DeleteUserPlaylist
-        )
+        checkUserAccountStatus(playListId)
     }
 
     override fun success(jsonElement: JsonElement?, tag: String?) {
@@ -342,5 +348,56 @@ class AllMixListActivity : BaseActivity(), ResponseInterface, MyMixListAdapter.D
             setResult(RESULT_OK, data)
             finish()
         }
+    }
+    fun checkUserAccountStatus(position: Int) {
+        val phoneNumber = getPrefString(phoneNumber)
+        if (phoneNumber.isNullOrEmpty()) {
+            return
+        }
+
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        val call: Call<JsonElement> =
+            apiService.serviceCall("user/loginv1?phone_number=$phoneNumber")
+
+        call.enqueue(object : Callback<JsonElement> {
+            override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
+                Log.e("UserCheck==> ", "${response.body()}")
+                if (response.isSuccessful) {
+                    try {
+                        val json = response.body()?.asJsonObject
+                        deletePlaylist(
+                            this@AllMixListActivity,
+                            playListId,
+                            Constants.DeleteUserPlaylist
+                        )
+                    } catch (e: Exception) {
+                        e.printStackTrace()
+                    }
+                }else{
+                    showAccountDeletedDialog()
+                }
+            }
+
+            override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                Log.e("UserCheck", "Failed: ${t.message}")
+            }
+        })
+    }
+    fun showAccountDeletedDialog() {
+        if (isFinishing || isDestroyed) return
+
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        dialog.setContentView(R.layout.dialog_account_deleted)
+
+        val messageText = dialog.findViewById<TextView>(R.id.messageText)
+        val logoutBT = dialog.findViewById<TextView>(R.id.logoutBT)
+        messageText.text = "Account not found"
+        logoutBT.setOnClickListener {
+            dialog.dismiss()
+            logout()
+        }
+        dialog.show()
     }
 }

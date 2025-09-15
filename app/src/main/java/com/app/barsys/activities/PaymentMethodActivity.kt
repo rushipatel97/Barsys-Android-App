@@ -2,14 +2,14 @@ package com.app.barsys.activities
 
 import android.os.Bundle
 import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.PaymentMethodAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogPostModel
 
-class PaymentMethodActivity : AppCompatActivity() {
+class PaymentMethodActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var paymentMethodRv: RecyclerView

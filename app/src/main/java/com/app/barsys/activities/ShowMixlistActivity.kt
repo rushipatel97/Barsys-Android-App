@@ -1,14 +1,14 @@
 package com.app.barsys.activities
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.adapter.MixListDetailsAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.databinding.ActivityShowMixlistBinding
 import com.app.barsys.models.RecipeIDNameModel
 import com.app.barsys.models.RecipeModel
 
-class ShowMixlistActivity : AppCompatActivity(), MixListDetailsAdapter.CraftCallBack {
+class ShowMixlistActivity : BaseActivity(), MixListDetailsAdapter.CraftCallBack {
     private lateinit var binding: ActivityShowMixlistBinding
     private var playListId = 0
 

@@ -2,10 +2,10 @@ package com.app.barsys.activities
 
 import android.os.Bundle
 import android.widget.ImageView
-import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 
-class AddAddressActivity : AppCompatActivity() {
+class AddAddressActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
 

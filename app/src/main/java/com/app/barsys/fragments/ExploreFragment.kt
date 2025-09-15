@@ -387,6 +387,27 @@ class ExploreFragment : Fragment() {
                 "3"
             )
         )
+        productsList.add(
+            BlogPostModel(
+                R.drawable.wireless_mixer,
+                "Wireliss Mixer",
+                "Lorem, Ipsum, Vueka, Lorem",
+                false,
+                "3"
+            )
+        )
+        val phoneNumber = Config.getPrefString(Constants.phoneNumber) ?: ""
+     if (phoneNumber.startsWith("+91")) {
+         productsList.add(
+             BlogPostModel(
+                 R.drawable.coaster_combo,
+                 "Coaster 2.0 + Mixer Combo",
+                 "Lorem, Ipsum, Vueka, Lorem",
+                 false,
+                 "3"
+             )
+         )
+     }
 
         val layoutManager = LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
         val readyAdapter = ProductsAdapter(productsList, requireContext())

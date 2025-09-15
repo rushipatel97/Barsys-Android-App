@@ -7,9 +7,10 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.SavedAddressAdapter
+import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.models.BlogPostModel
 
-class SavedAddressActivity : AppCompatActivity() {
+class SavedAddressActivity : BaseActivity() {
 
     lateinit var back_img: ImageView
     lateinit var addressRv: RecyclerView

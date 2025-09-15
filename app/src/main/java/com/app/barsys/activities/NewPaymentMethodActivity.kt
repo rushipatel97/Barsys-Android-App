@@ -9,8 +9,9 @@ import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import com.app.barsys.R
+import com.app.barsys.baseclass.BaseActivity
 
-class NewPaymentMethodActivity : AppCompatActivity() {
+class NewPaymentMethodActivity : BaseActivity() {
 
     private lateinit var backImg: ImageView
     private lateinit var cardDetailsLayout: RelativeLayout
