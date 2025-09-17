@@ -3143,6 +3143,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             }
         }
+        else if(requestCode == 1 && resultCode == Activity.RESULT_OK){
+            openDialog()
+        }
         Log.e("requestCode", ": " + requestCode)
     }
 
