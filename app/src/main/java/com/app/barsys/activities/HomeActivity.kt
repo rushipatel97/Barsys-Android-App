@@ -47,6 +47,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
+import com.app.barsys.adapter.MyMixListAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
@@ -114,6 +115,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
+import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.CheckBarsys360Connection
@@ -172,6 +174,7 @@ import com.app.barsys.utils.Constants.parentIngredient
 import com.app.barsys.utils.Constants.parentIngredientVersion
 import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.playlist
+import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.Constants.videos
 import com.app.barsys.utils.Constants.videosVersion
 import com.app.barsys.utils.FreeMixerDialog
@@ -4023,6 +4026,20 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown"
 
     fun navigateToCraftParent() {
+        tabTextView2.setTextColor(resources.getColor(R.color.white))
+        tabTextView3.setTextColor(resources.getColor(R.color.white))
+        tabTextView4.setTextColor(resources.getColor(R.color.white))
+        tabTextView5.setTextColor(resources.getColor(R.color.white))
+
+        imageView2.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView3.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView4.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+        imageView5.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
+
+        imageView1.imageTintList =
+            ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
+        tabTextView1.setTextColor(resources.getColor(R.color.text_color_dark_orange))
+
         isCraftScreenRedirection = ""
         val currentFragment = viewPagerFragmentAdapter.getCurrentFragment(0)
 
@@ -4036,14 +4053,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 resources, R.drawable.home_img, null
             )
         )
-        imageView1.imageTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.text_color_dark_orange))
-        tabTextView1.setTextColor(resources.getColor(R.color.text_color_dark_orange))
 
-
-        imageView3.imageTintList =
-            ColorStateList.valueOf(resources.getColor(R.color.white))
-        tabTextView3.setTextColor(resources.getColor(R.color.white))
     }
 
     fun navigateToExplore() {
@@ -4068,7 +4078,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
         val starterKitPlayListCategoryModels = mutableListOf<PlayListsTable>()
         val normalPlayListCategoryModels = mutableListOf<PlayListsTable>()
-
+        val userPlayListsTables = db.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        println("userPlayListsTables $userPlayListsTables")
         // Step 1: Fetch inventory
         val baseIds = mutableListOf<Int>()
         val mixerIds = mutableListOf<Int>()
@@ -4159,7 +4170,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         starterKitMixlists.values.forEach { mixListDetailsList += it }
         normalMixlists.values.forEach { mixListDetailsList += it }
 
-        val totalMixlistCount = starterKitMixlists.size + normalMixlists.size
+        val totalMixlistCount = starterKitMixlists.size + normalMixlists.size + userPlayListsTables.size
 
         Handler(Looper.getMainLooper()).postDelayed({
             val isDeviceConnected = deviceConnected.toBooleanStrictOrNull() ?: false
@@ -4182,7 +4193,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         val userInventoryBaseModels = db.userInventoryBaseDao().allCurated ?: mutableListOf()
         val userInventoryMixerModels = db.userInventoryMixerDao().allCurated ?: mutableListOf()
-
+        val userPlayListsTables = db.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        println("userPlayListsTables $userPlayListsTables")
         Handler(Looper.getMainLooper()).postDelayed({
             val baseIds = ArrayList(userInventoryBaseModels)
             val mixerIds = ArrayList(userInventoryMixerModels)
@@ -4250,10 +4262,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             println("Check Drink  ${userInventoryMixerModels.size}  ${userInventoryBaseModels.size} ${recipeModels.size}")
 
             val isDeviceConnected = deviceConnected.toBooleanStrictOrNull() ?: false
-            val stayOnExplore = !isDeviceConnected && (
+            val stayOnExplore = !isDeviceConnected && (userPlayListsTables.size > 0  ||
                     (userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0 && recipeModels.size == 0) ||
-                            ((userInventoryMixerModels.size > 0 || userInventoryBaseModels.size > 0) && recipeModels.size == 0)
-                    )
+                            ((userInventoryMixerModels.size > 0 || userInventoryBaseModels.size > 0) && recipeModels.size == 0))
 
             if (stayOnExplore) {
                 Log.d("Redirect", "Stay on Explore screen")
