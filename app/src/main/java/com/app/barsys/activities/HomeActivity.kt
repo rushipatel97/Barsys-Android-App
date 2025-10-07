@@ -47,7 +47,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.app.barsys.R
 import com.app.barsys.adapter.CrowdFavoriteAdapter
-import com.app.barsys.adapter.MyMixListAdapter
 import com.app.barsys.adapter.ReadyToPourAdapter
 import com.app.barsys.adapter.RecipeAdapter
 import com.app.barsys.application.BarsysApplication.Companion.bleManager
@@ -76,6 +75,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.databinding.DialogWrongDeviceBinding
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftParentCoasterFragment
@@ -392,8 +392,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     setViewPager()
                     setTab(3)
                     Commons.showLoginAskingDialog(
-                        this,
-                        object : Commons.Companion.LoginAskingDialogClickListener {
+                        this, object : Commons.Companion.LoginAskingDialogClickListener {
                             override fun onNextClicked() {
 
                             }
@@ -401,8 +400,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             override fun onSkipClicked() {
                                 callingCommonApis()
                             }
-                        }
-                    )
+                        })
                 }
             }
             if (getPrefString(authToken) != "") {
@@ -411,8 +409,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
         val channelId = UAirship.shared().channel.id
         Log.e("channelId", "onCreate: " + channelId)
-        Log.d("TAG", "checkMachineExistence: ${getPrefString(authToken)}")
-        /*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
+        Log.d("TAG", "checkMachineExistence: ${getPrefString(authToken)}")/*val message = "222,209,1,101.10,2,102.80,0.00,0.00,0.00,0.00,0.00,0.00,5,5.00,0.00,0.00,d"
         try {
             val parsedData = Constants.parseMessage(message)
             parsedData.forEach { (stationName, quantity) ->
@@ -451,8 +448,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         getCommonBlogs(this@HomeActivity, GetBlogs)
         getCommonIngredientsApicall(this@HomeActivity, IngredientsApiCall)
         getCommonIngredientMixerApicall(
-            this@HomeActivity,
-            IngredientMixerApiCall
+            this@HomeActivity, IngredientMixerApiCall
         )
         commonIceApicall(this@HomeActivity, IceApiCall)
         commonGlassApicall(this@HomeActivity, GlassApiCall)
@@ -493,8 +489,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         getUserPlaylistMapping(this, GetUserPlaylistMapping)
         getUserFavourite(this, GetUserFavoritesApiCall)
         getUserCustomRecipeApicall(
-            this,
-            Constants.UserRecipeGetApiCall2
+            this, Constants.UserRecipeGetApiCall2
         )
         getVersion(this, Constants.FirstVersionApiCall)
         setTab(3)
@@ -505,8 +500,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (!isNetworkConnected(this)) {
             println("Barsys :::: I am here on disconnection::")
             showConnectDialog(this, 1)
-        } else {
-            /*finishAffinity()
+        } else {/*finishAffinity()
             val intent = Intent(this, HomeActivity::class.java)
             intent.putExtra("fromLoginFlow", true)
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
@@ -641,8 +635,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (AppDatabase.getDatabase(this)?.recipeDao()?.getAllLimit(10)?.size == 0) {
                 if (!Commons.isSuccessLogin(this)) {
                     Commons.showLoginAskingDialog(
-                        this,
-                        object : Commons.Companion.LoginAskingDialogClickListener {
+                        this, object : Commons.Companion.LoginAskingDialogClickListener {
                             override fun onNextClicked() {
 
                             }
@@ -698,8 +691,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         tabTextView2.text = "Create"
         tabTextView3.text = "Explore"
 //        tabTextView4.text = "MyBar"
-        tabTextView4.text = "Search"
-        /*tabTextView5.text = "Control Center"*/
+        tabTextView4.text = "Search"/*tabTextView5.text = "Control Center"*/
         tabTextView5.text = "Devices"
     }
 
@@ -764,8 +756,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         ai_chatbot_layout = findViewById(R.id.ai_chatbot_layout)
         val privacy_policy_Tv = findViewById<TextView>(R.id.privacy_policy_Tv)
         val contactUsTv = findViewById<TextView>(R.id.contactUsTv)
-        val FAQTv = findViewById<TextView>(R.id.FAQTv)
-        /*val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)*/
+        val FAQTv =
+            findViewById<TextView>(R.id.FAQTv)/*val barsysGuidTv = findViewById<TextView>(R.id.barsysGuidTv)*/
         val terms_service_tv = findViewById<TextView>(R.id.terms_service_tv)
         val about_us_Tv = findViewById<TextView>(R.id.about_us_Tv)
 
@@ -870,8 +862,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         privacy_policy_Tv.setOnClickListener {
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/privacy-policy")
             intent.putExtra("terms", "Privacy Policy")
@@ -880,8 +871,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         terms_service_tv.setOnClickListener {
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/terms-of-service")
             intent.putExtra("terms", "Terms of Service")
@@ -890,8 +880,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         about_us_Tv.setOnClickListener {
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/our-story")
             intent.putExtra("terms", "About Us")
@@ -900,8 +889,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         FAQTv.setOnClickListener { v: View? ->
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/faqs")
             intent.putExtra("terms", "FAQs")
@@ -923,13 +911,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         contactUsTv.setOnClickListener(View.OnClickListener { v: View? ->
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/contact-us")
             intent.putExtra("terms", "Contact Us")
-            startActivity(intent)
-            /* val emailIntent = Intent(
+            startActivity(intent)/* val emailIntent = Intent(
                  Intent.ACTION_SENDTO,
                  Uri.parse("mailto:" + "support@thebarsys.com")
              )
@@ -950,8 +936,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         systemResetTv.setOnClickListener {
             if (mBindedService != null && mBindedService!!.btConnect) {
                 val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
-                builder.setMessage("Are you sure you want to reset system?")
-                    .setCancelable(false)
+                builder.setMessage("Are you sure you want to reset system?").setCancelable(false)
                     .setPositiveButton("Yes") { dialog: DialogInterface, _: Int ->
                         dialog.cancel()
 
@@ -1046,8 +1031,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 //deviceIcon.visibility = View.GONE
                 systemResetTv.visibility = View.GONE
                 stationFlushTv.visibility = View.GONE
-                stationCleanTv.visibility = View.GONE
-                /* bluetoothIv.imageTintList =
+                stationCleanTv.visibility = View.GONE/* bluetoothIv.imageTintList =
                      ColorStateList.valueOf(resources.getColor(R.color.white))*/
                 // deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
                 /*rightArrowDevice.imageTintList =
@@ -1076,8 +1060,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 helpDetailsLayout.visibility = View.VISIBLE
             } else {
                 helpDetailsLayout.visibility = View.GONE
-                helpImg!!.imageTintList =
-                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                helpImg!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
                 helpRightArrow!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.white))
                 helpRightArrow.rotation = 0f
@@ -1116,8 +1099,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 privacyDetailsLayout.visibility = View.VISIBLE
             } else {
                 privacyDetailsLayout.visibility = View.GONE
-                infoImg!!.imageTintList =
-                    ColorStateList.valueOf(resources.getColor(R.color.white))
+                infoImg!!.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
                 privacyRightArrow!!.imageTintList =
                     ColorStateList.valueOf(resources.getColor(R.color.white))
                 privacyRightArrow.rotation = 0f
@@ -1161,8 +1143,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         mixlistLayout.setOnClickListener {
-            drawerLayout.closeDrawer(GravityCompat.END)
-            /*if (!Commons.isSuccessLogin(this)) {
+            drawerLayout.closeDrawer(GravityCompat.END)/*if (!Commons.isSuccessLogin(this)) {
                  Commons.showLoginAskingDialog(this)
                  return@setOnClickListener
              } else {
@@ -1206,8 +1187,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
 
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
@@ -1219,8 +1199,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         }
 
         barsysCoasterLayout.setOnClickListener {
-            dialog.dismiss()
-            /*val isCoasterOnBoardOpen1 = getPrefBoolean(Constants.isCoasterOnBoardOpen)
+            dialog.dismiss()/*val isCoasterOnBoardOpen1 = getPrefBoolean(Constants.isCoasterOnBoardOpen)
              if (!isCoasterOnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_coaster")
@@ -1241,8 +1220,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             //openDialog2(HashMap())
         }
         barsys360Layout.setOnClickListener {
-            dialog.dismiss()
-            /*val is360OnBoardOpen1 = getPrefBoolean(Constants.is360OnBoardOpen)
+            dialog.dismiss()/*val is360OnBoardOpen1 = getPrefBoolean(Constants.is360OnBoardOpen)
             if (!is360OnBoardOpen1) {
                 flutterEngine = FlutterEngine(this)
                 flutterEngine.navigationChannel.setInitialRoute("device_onboarding_only_360")
@@ -1353,8 +1331,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 ResourcesCompat.getDrawable(
                     resources, R.drawable.bluetooth_disable, null
                 )
-            )
-            /*if (whichDeviceSelect != -1) {
+            )/*if (whichDeviceSelect != -1) {
                 whichDeviceSelect = -1
                 updateViewPagerForMyBar()
             }*/
@@ -1470,15 +1447,46 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             deviceTitle.text = "Barsys360"
         }
 
+        if (!deviceTitle.text.toString().contains("BARSYS_CST2BN")){
+            changeDeviceNameDialog()
+        }
+
+        if (!deviceTitle.text.toString().contains("BARSYS_360BWN")){
+            changeDeviceNameDialog()
+        }
+
         deviceName.text = Interchange.name
 
         dialog.show()
     }
+    fun changeDeviceNameDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(true)
+        val binding = DialogWrongDeviceBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
 
+
+        val blurView = dialog.findViewById<BlurView>(R.id.blurView)
+        val radius = 20f
+
+        val decorView = window.decorView
+        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
+        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+        blurView.clipToOutline = true
+        blurView.setBlurRadius(20f)
+
+        binding.closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+
+
+        dialog.show()
+    }
     override fun onRequestPermissionsResult(
-        requestCode: Int,
-        permissions: Array<String>,
-        grantResults: IntArray
+        requestCode: Int, permissions: Array<String>, grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == Constants.NOTIFICATION_PERMISSION_REQUEST_CODE) {
@@ -1494,15 +1502,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private fun showDialogForPermission() {
         val builder = AlertDialog.Builder(this, R.style.CustomAlertDialogStyle)
         builder.setMessage(resources.getString(R.string.str_the_notification_permission_needs_to_be_enabled_to_access_the_features_of_the_notification_please_enable_it))
-            .setCancelable(false)
-            .setPositiveButton("Ok") { dialog: DialogInterface, _: Int ->
+            .setCancelable(false).setPositiveButton("Ok") { dialog: DialogInterface, _: Int ->
                 dialog.cancel()
                 val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
                 val uri = Uri.fromParts("package", packageName, null)
-                intent.setData(uri)
+                intent.data = uri
                 startActivity(intent)
-            }
-            .setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
+            }.setNegativeButton("Not Now") { dialog: DialogInterface, _: Int -> dialog.cancel() }
         val alert = builder.create()
         alert.show()
     }
@@ -1569,8 +1575,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val decorView = window.decorView
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
 
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
@@ -1660,10 +1665,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             Log.e("bluetoothCheck", "onTick: ")
                             val bluetoothAdapter = BluetoothAdapter.getDefaultAdapter()
                             mBindedService!!.scanLeDeviceNew(
-                                true,
-                                bluetoothAdapter,
-                                activity,
-                                100
+                                true, bluetoothAdapter, activity, 100
                             )
                         }
                     }
@@ -1821,8 +1823,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             4 -> {
                 isCraftScreenRedirection = ""
                 isDeviceConnectRedirection = "1"
-                viewPager.setCurrentItem(3, false)
-                /*val fragment = viewPagerFragmentAdapter.getCurrentFragment(2) as ExploreFragment
+                viewPager.setCurrentItem(3, false)/*val fragment = viewPagerFragmentAdapter.getCurrentFragment(2) as ExploreFragment
                 fragment.setBluetoothIcon()*/
                 imageView4.setImageDrawable(
                     ResourcesCompat.getDrawable(
@@ -1983,11 +1984,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.buParentIngredientDao().deleteAll()
             AppDatabase.getDatabase(this)!!.buParentIngredientDao()
                 .insertAll(buParentsIngredientList)
-            val allBuIngredientsList = AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
+            AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
             incrementApiCall()
         } else if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
             val jsonObject = jsonElement?.asJsonObject
-            val message = Config.getJsonString(jsonObject, "msg")
+            Config.getJsonString(jsonObject, "msg")
             FreeMixerDialog(this).showdialog()
         } else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
             println("GetExplore $jsonElement")
@@ -2011,8 +2012,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.recipeDao()!!.insertAll(recipeModels)
 
             AppDatabase.getDatabase(this)!!.curatedIngredientsBaseDao()!!.deleteAll()
-            val ingre: ArrayList<CuratedIngredientsBaseModel> =
-                ArrayList()
+            val ingre: ArrayList<CuratedIngredientsBaseModel> = ArrayList()
             for (i in recipeModels.indices) {
                 ingre.addAll(recipeModels[i].curatedIngredientsBaseModels)
             }
@@ -2067,8 +2067,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
         } else if (tag.equals(getBarsData, ignoreCase = true)) {
-            val barsList: ArrayList<BarsModel> =
-                BarsModel.getBarsList(jsonElement!!)
+            val barsList: ArrayList<BarsModel> = BarsModel.getBarsList(jsonElement!!)
             AppDatabase.getDatabase(this)!!.barsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.barsDao()!!.insertAll(barsList)
 
@@ -2188,10 +2187,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 garni.addAll(recipeModels[i].userCuratedIngredientsGarnishModels)
             }
             AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.insertAll(garni)
-            val userId: Int = Config.getPrefInt(Constants.userId)
+            val userId: Int = getPrefInt(userId)
             val recipeModelss: List<UserRecipeModel> = Config.getUserRecipes(
-                this,
-                AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
+                this, AppDatabase.getDatabase(this)?.userRecipeDao()?.getAll(userId)!!
             )
             AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
             incrementApiCall()
@@ -2240,18 +2238,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             upDateCreateScreenForStation()
         }*/ else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
-            AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
-            /*showToast(resources.getString(R.string.str_station_add_successfully))*/
+            AppDatabase.getDatabase(this)?.stationDao()!!
+                .insert(stationModel!!)/*showToast(resources.getString(R.string.str_station_add_successfully))*/
             callGetStationsApi()
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.update(
-                stationModel!!.station_name!!, stationModel.ingredient,
-                stationModel.quentity, stationModel.type!!
+                stationModel!!.station_name!!,
+                stationModel.ingredient,
+                stationModel.quentity,
+                stationModel.type!!
             )
-            if (!overQtyStationUpdated) {
-                /*showToast(resources.getString(R.string.str_station_update_successfully))*/
+            if (!overQtyStationUpdated) {/*showToast(resources.getString(R.string.str_station_update_successfully))*/
             }
             callGetStationsApi()
 
@@ -2281,8 +2280,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 partyModeConnectionAlert.hideDialog()
                 partyModeDialog.showDialog()
             }
-        } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
-            /*showToast(resources.getString(R.string.str_station_delete_successfully))*/
+        } else if (tag.equals(
+                Constants.DeleteStations,
+                ignoreCase = true
+            )
+        ) {/*showToast(resources.getString(R.string.str_station_delete_successfully))*/
             callGetStationsApi()
             upDateCreateScreenForStation()
         } else if (tag.equals(Constants.FirstVersionApiCall, ignoreCase = true)) {
@@ -2322,9 +2324,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 }
                 parseLoginSignup(
-                    jsonElement,
-                    LoginFlowDialogs.isFromLogin,
-                    LoginFlowDialogs.phoneString
+                    jsonElement, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             } else {
                 LoginFlowDialogs.signUpDialog(this)
@@ -2338,17 +2338,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } else if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 LoginFlowDialogs.confirmCodeDialog(
-                    this,
-                    LoginFlowDialogs.isFromLogin,
-                    LoginFlowDialogs.phoneString
+                    this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             }
         } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
             if (jsonElement is JsonObject) {
                 LoginFlowDialogs.confirmCodeDialog(
-                    this,
-                    LoginFlowDialogs.isFromLogin,
-                    LoginFlowDialogs.phoneString
+                    this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             }
         } else if (tag.equals("signupOtp", ignoreCase = true)) {
@@ -2360,14 +2356,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     if (LoginFlowDialogs.checkAllDataUpdated(this)) {
                         val intent = Intent(this, HomeActivity::class.java)
                         intent.putExtra("fromLoginFlow", true)
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                         startActivity(intent)
                         finishAffinity()
                     }
                 } else {
                     val userModel = UserModel("", "", "", 0, 0)
                     userModel.phone_number = LoginFlowDialogs.phoneString
-                    val jsonString = Gson().toJson(userModel)
+                    Gson().toJson(userModel)
                     signUpCallv1(this, userModel, "signupApiCall")
                 }
             } else {
@@ -2392,7 +2388,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             } else {
                 val intent = Intent(this, HomeActivity::class.java)
                 intent.putExtra("fromLoginFlow", true)
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)
                 finishAffinity()
             }
@@ -2405,9 +2401,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 // showToast("No Data Found")
                 Handler().postDelayed(kotlinx.coroutines.Runnable {
                     getPreferenceQuestions(
-                        this,
-                        "1",
-                        Constants.GetLastPreferenceQuestion
+                        this, "1", Constants.GetLastPreferenceQuestion
                     )
                 }, 50)
             }
@@ -2416,9 +2410,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Handler().postDelayed(kotlinx.coroutines.Runnable {
                 if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
                     getPreferenceQuestions(
-                        this,
-                        "1",
-                        Constants.GetLastPreferenceQuestion
+                        this, "1", Constants.GetLastPreferenceQuestion
                     )
                 }
             }, 50)
@@ -2440,7 +2432,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                     val intent = Intent(this, HomeActivity::class.java)
                     intent.putExtra("fromLoginFlow", true)
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                     startActivity(intent)
                     finishAffinity()
                 }
@@ -2469,16 +2461,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private fun callGetStationsApi() {
         Handler(Looper.getMainLooper()).postDelayed({
             (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
+                this, Constants.GetStations
             )
         }, 1000)
     }
 
     override fun error(error: String?, tag: String?) {
         if (tag.equals("loginV1", ignoreCase = true)) {
-            if (LoginFlowDialogs.isFromLogin) {
-                /*LoginFlowDialogs.loginDialog(this)*/
+            if (LoginFlowDialogs.isFromLogin) {/*LoginFlowDialogs.loginDialog(this)*/
                 Commons.showMessage(this, error)
             } else {
                 verifyphonenumberv1(this, LoginFlowDialogs.phoneString, "verifyPhone")
@@ -2572,8 +2562,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     checkForDeepLink(deepLinkStr)
                 }
             }
-            if (progressLayout.visibility == View.VISIBLE) {
-                /* dismissCustomProgress(fileProgressDialog, this@HomeActivity)
+            if (progressLayout.visibility == View.VISIBLE) {/* dismissCustomProgress(fileProgressDialog, this@HomeActivity)
                  Handler(Looper.getMainLooper()).postDelayed({
                      fileProgressDialog = null
                  }, 100)*/
@@ -2585,8 +2574,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
 
                 /*val intent = Intent(this, BarsysGuideActivity::class.java)
-                startActivity(intent)*/
-                /*val isOnBoardingOpen = getPrefBoolean("isOnBoardingOpen")
+                startActivity(intent)*//*val isOnBoardingOpen = getPrefBoolean("isOnBoardingOpen")
                 if (!isOnBoardingOpen) {
                     setPrefBoolean("isOnBoardingOpen", true)
                     val intent = FlutterActivity
@@ -2648,8 +2636,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 ColorStateList.valueOf(resources.getColor(R.color.like_color))
             //  rightArrowDevice.rotation = 90f
             deviceTv.setTextColor(resources.getColor(R.color.like_color))
-            deviceIcon.visibility = View.VISIBLE
-            /*deviceInfoTv.visibility = View.VISIBLE
+            deviceIcon.visibility = View.VISIBLE/*deviceInfoTv.visibility = View.VISIBLE
              deviceIcon.visibility = View.VISIBLE
              systemResetTv.visibility = View.VISIBLE*/
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
@@ -2666,8 +2653,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             stationCleanTv.visibility = View.GONE
             myBarLayout.visibility = View.GONE
             deviceIcon.setImageDrawable(resources.getDrawable(R.drawable.device_connected_img))
-            bluetoothIv.imageTintList =
-                ColorStateList.valueOf(resources.getColor(R.color.white))
+            bluetoothIv.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
             deviceIcon.imageTintList = ColorStateList.valueOf(resources.getColor(R.color.white))
             rightArrowDevice.imageTintList =
                 ColorStateList.valueOf(resources.getColor(R.color.white))
@@ -2698,56 +2684,43 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onConnectionChanged(state: Boolean) {
         if (state) {
             (activity as BaseActivity).getStationsWithDeviceName(
-                this,
-                Constants.GetStations
+                this, Constants.GetStations
             )
             updateBluetoothIcon()
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 Config.callAddActivity(
-                    this@HomeActivity,
-                    Act.connected360.value,
-                    getPrefString(deviceName360)
+                    this@HomeActivity, Act.connected360.value, getPrefString(deviceName360)
                 )
                 checkBarsys360DeviceConnected(getPrefString(deviceName360).toString())
                 exploreFragment.onlyStarterKitAndProductsVisible()
             } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 checkDeviceConnected(bleManager?.bluetoothDevice?.name.toString())
                 Config.callAddActivity(
-                    this@HomeActivity,
-                    Act.connectedCoaster.value,
-                    getPrefString(deviceNameCoaster)
+                    this@HomeActivity, Act.connectedCoaster.value, getPrefString(deviceNameCoaster)
                 )
             }
         } else {
             if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 Config.callAddActivity(
-                    this@HomeActivity,
-                    Act.disconnect360.value,
-                    getPrefString(deviceName360)
+                    this@HomeActivity, Act.disconnect360.value, getPrefString(deviceName360)
                 )
                 Toast.makeText(
-                    activity,
-                    Html.fromHtml(
+                    activity, Html.fromHtml(
                         "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
                             R.string.str_disconnected_from_barsys360
                         ) + "</b></font>"
-                    ),
-                    Toast.LENGTH_SHORT
+                    ), Toast.LENGTH_SHORT
                 ).show()
             } else if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 Config.callAddActivity(
-                    this@HomeActivity,
-                    Act.disconnectCoaster.value,
-                    getPrefString(deviceNameCoaster)
+                    this@HomeActivity, Act.disconnectCoaster.value, getPrefString(deviceNameCoaster)
                 )
                 Toast.makeText(
-                    activity,
-                    Html.fromHtml(
+                    activity, Html.fromHtml(
                         "<font color='#FF8F7B'><b>" + activity!!.resources.getString(
                             R.string.str_disconnected_from_coaster
                         ) + "</b></font>"
-                    ),
-                    Toast.LENGTH_SHORT
+                    ), Toast.LENGTH_SHORT
                 ).show()
             }
             if (!isDestroyed) {
@@ -2969,7 +2942,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         Log.d("TAG", "onActivityResult: bars list activity -- $resultCode, $requestCode")
-        if (requestCode == MoreOptionRequestCode && resultCode == Activity.RESULT_OK) {
+        if (requestCode == MoreOptionRequestCode && resultCode == RESULT_OK) {
             Handler().postDelayed(Runnable {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 Log.d("TAG", "onActivityResult: tab selected $isTabSelected")
@@ -2983,14 +2956,12 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                 val selectedItem = viewPager.currentItem
 
-                val fragment: SearchFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 3) as SearchFragment
+                val fragment: SearchFragment =
+                    viewPager.adapter!!.instantiateItem(viewPager, 3) as SearchFragment
                 fragment.updateSearchList()
 
-                val fragment2: ExploreFragment = viewPager
-                    .adapter!!
-                    .instantiateItem(viewPager, 2) as ExploreFragment
+                val fragment2: ExploreFragment =
+                    viewPager.adapter!!.instantiateItem(viewPager, 2) as ExploreFragment
                 fragment2.updateCrowdFavorites()
 
                 val recipeId: Int? = data?.getIntExtra("id", 0)
@@ -3009,8 +2980,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         } catch (e: Exception) {
                             Log.e("TAG", "onActivityResult: " + e.message)
                         }
-                    }
-                    /*val fragment3: CraftFragment = viewPager
+                    }/*val fragment3: CraftFragment = viewPager
                         .adapter!!
                         .instantiateItem(viewPager, 0) as CraftFragment
                     fragment3.updateList(recipeId!!,isLikeByYou!!)*/
@@ -3019,14 +2989,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 Log.e("selectedItem", ": " + selectedItem)
             }, 100)
 
-        } else if (requestCode == 111 && resultCode == Activity.RESULT_OK) {
+        } else if (requestCode == 111 && resultCode == RESULT_OK) {
 //            val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.childFragmentManager.findFragmentById(R.id.fragment_container) as StationFragment else null
             val stationFragment = if (craftParentFragment.isAdded) {
                 craftParentFragment.fragmentAdapter.getItem(1) as? StationFragment
             } else {
                 null
             }
-           // val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
+            // val stationFragment = if (craftParentFragment.isAdded) craftParentFragment.fragmentAdapter.getItem(1) as StationFragment else null
             if (stationFragment == null) {
                 val isTabSelected: Int? = data?.getIntExtra("tab", 0)
                 if (isTabSelected != null && isTabSelected != 0) {
@@ -3060,14 +3030,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 } else if (isFromChangeItem) {
                     val isSelectedPositionTemp = data.getIntExtra("isSelectedPosition", 0)
-                    val intent =
-                        Intent(this, AddStationIngredientsActivity::class.java)
+                    val intent = Intent(this, AddStationIngredientsActivity::class.java)
                     intent.putExtra("isSelectedPosition", isSelectedPositionTemp)
                     startActivityForResult(intent, 111)
 
                     stationFragment.stationIngredientsList.clear()
-                    stationFragment.stationIngredientsList = AppDatabase.getDatabase(this)
-                        ?.stationDao()!!.all as ArrayList<StationModel>
+                    stationFragment.stationIngredientsList =
+                        AppDatabase.getDatabase(this)?.stationDao()!!.all as ArrayList<StationModel>
 
                     Handler(Looper.getMainLooper()).postDelayed(Runnable {
                         stationFragment.isFromUpdateOrInsert = true
@@ -3082,36 +3051,31 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         val stationModel = StationModel()
                         stationModel.station_name = isSelectedPositionTemp.toString()
 
-                        val deviceName360 = getPrefString(Constants.deviceName360)
+                        val deviceName360 = getPrefString(deviceName360)
                         if (!deviceName360.isNullOrEmpty()) {
                             stationModel.device_name = deviceName360
                         }
 
-                        val stationModel1 =
-                            AppDatabase.getDatabase(this)!!.stationDao()
-                                .getAll(stationModel.station_name!!)
+                        val stationModel1 = AppDatabase.getDatabase(this)!!.stationDao()
+                            .getAll(stationModel.station_name!!)
 
                         //stationModel.fkUserId = getPrefInt(userId)
                         stationModel.ingredient = item.id
                         stationModel.quentity = item.qty
-                        val getCategoryId =
-                            AppDatabase.getDatabase(this)!!.buParentIngredientDao()
-                                .getCategoryId(item.id)
+                        val getCategoryId = AppDatabase.getDatabase(this)!!.buParentIngredientDao()
+                            .getCategoryId(item.id)
                         if (getCategoryId == 2) {
                             stationModel.type = "1"
                         } else {
                             stationModel.type = "0"
                         }
 
-                        val isLiquorExist =
-                            Constants.isStationInList(
-                                stationFragment.stationIngredientsList,
-                                stationModel
-                            )
+                        val isLiquorExist = Constants.isStationInList(
+                            stationFragment.stationIngredientsList, stationModel
+                        )
                         if (isLiquorExist) {
                             Commons.showMessage(
-                                this,
-                                resources.getString(R.string.str_item_already_in_list)
+                                this, resources.getString(R.string.str_item_already_in_list)
                             )
                             return
                         }
@@ -3124,15 +3088,11 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         if (stationModel1 != null) {
                             stationModel.id = stationModel1.id
                             (activity as BaseActivity).updateStations(
-                                this,
-                                stationModel,
-                                Constants.PutStations
+                                this, stationModel, Constants.PutStations
                             )
                         } else {
                             (activity as BaseActivity).addStations(
-                                this,
-                                stationModel,
-                                Constants.PostStations
+                                this, stationModel, Constants.PostStations
                             )
                         }
                     } else {
@@ -3145,8 +3105,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 }
             }
-        }
-        else if(requestCode == 1 && resultCode == Activity.RESULT_OK){
+        } else if (requestCode == 1 && resultCode == RESULT_OK) {
             openDialog()
         }
         Log.e("requestCode", ": " + requestCode)
@@ -3164,16 +3123,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
 
     private fun checkFromRecipeDetails(data: Intent) {
-        val fromRecipeDetails: Boolean =
-            data.getBooleanExtra("fromRecipeDetails", false)
-        val isFromSavedRecipe: Boolean =
-            data.getBooleanExtra("isFromSavedRecipe", false)
+        val fromRecipeDetails: Boolean = data.getBooleanExtra("fromRecipeDetails", false)
+        val isFromSavedRecipe: Boolean = data.getBooleanExtra("isFromSavedRecipe", false)
         if (fromRecipeDetails) {
             val isFromParentChildCheck: Boolean =
                 data.getBooleanExtra("isFromParentChildCheck", false)
-            val fragment: CreateFragment = viewPager
-                .adapter!!
-                .instantiateItem(viewPager, 1) as CreateFragment
+            val fragment: CreateFragment =
+                viewPager.adapter!!.instantiateItem(viewPager, 1) as CreateFragment
             if (isFromParentChildCheck) {
                 val parentChildMapJson = data.getStringExtra("parentChildMapJson")
                 val recipeId: Int = data.getIntExtra("recipeId", 0)
@@ -3181,35 +3137,30 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 fragment.customizeRecipe360Data(parentChildMapJson, recipeId, isCustom)
             } else {
                 val recipeId: Int = data.getIntExtra("recipeId", 0)
-                val isCustom: Boolean =
-                    data.getBooleanExtra("isCustom", false)
+                val isCustom: Boolean = data.getBooleanExtra("isCustom", false)
                 fragment.addRecipeData(recipeId, isCustom)
             }
         } else if (isFromSavedRecipe == true) {
-            val fragment: CreateFragment = viewPager
-                .adapter!!
-                .instantiateItem(viewPager, 1) as CreateFragment
+            val fragment: CreateFragment =
+                viewPager.adapter!!.instantiateItem(viewPager, 1) as CreateFragment
             fragment.clearAllData()
         }
     }
 
-    fun upDateCreateScreenForStation() {
-        /*val fragment: CreateFragment = viewPager
+    fun upDateCreateScreenForStation() {/*val fragment: CreateFragment = viewPager
             .adapter!!
             .instantiateItem(viewPager, 1) as CreateFragment*/
         createFragment.setStationData()
     }
 
-    fun upDateCreateScreenForStationFromStation() {
-        /*val fragment: CreateFragment = viewPager
+    fun upDateCreateScreenForStationFromStation() {/*val fragment: CreateFragment = viewPager
             .adapter!!
             .instantiateItem(viewPager, 1) as CreateFragment*/
         createFragment.setStationData(recipeModel = null)
     }
 
     fun upDateStationScreen() {
-        try {
-            /*fragment2 = viewPager
+        try {/*fragment2 = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 0) as CraftParentFragment
             fragment2.updateStationScreenData()*/
@@ -3229,8 +3180,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun updateBluetoothIcon() {
-        try {
-            /*val fragment: ExploreFragment = viewPager
+        try {/*val fragment: ExploreFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 2) as ExploreFragment*/
             exploreFragment.setBluetoothIcon()
@@ -3238,8 +3188,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
 
-        try {
-            /*val fragment: CraftParentFragment = viewPager
+        try {/*val fragment: CraftParentFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 0) as CraftParentFragment*/
             craftParentFragment.setBluetoothIcon()
@@ -3247,8 +3196,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
 
-        try {
-            /*val fragment: CreateFragment = viewPager
+        try {/*val fragment: CreateFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 1) as CreateFragment*/
             createFragment.setBluetoothIcon()
@@ -3256,8 +3204,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Log.e("getError", ": " + e.message)
         }
 
-        try {
-            /*val fragment: ControlCenterFragment = viewPager
+        try {/*val fragment: ControlCenterFragment = viewPager
                 .adapter!!
                 .instantiateItem(viewPager, 4) as ControlCenterFragment*/
             controlCenterFragment.bluetoothIconService()
@@ -3299,9 +3246,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         if (stationsList!!.isNotEmpty()) {
             var perishableIngredient = false
             for (stationItem in stationsList) {
-                val perishable =
-                    AppDatabase.getDatabase(this)?.buParentIngredientDao()
-                        ?.getPerishableById(stationItem.ingredient)
+                val perishable = AppDatabase.getDatabase(this)?.buParentIngredientDao()
+                    ?.getPerishableById(stationItem.ingredient)
                 stationItem.perishable = perishable
                 if (stationItem.perishable!!) {
                     val timeStamp = stationItem.updated
@@ -3341,8 +3287,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 if (checkPerishableIngredientsInStationsDialog()) {
                     //not-to-do
                 } else {
-                    val stationModelList =
-                        AppDatabase.getDatabase(this)!!.stationDao().all
+                    val stationModelList = AppDatabase.getDatabase(this)!!.stationDao().all
                     var isIngredientsQtyAvailable = false
                     var isMixerQtyAvailable = false
                     var isCheckParentChild = false
@@ -3437,8 +3382,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         if (filteredIngredients.isNotEmpty()) {
                             for (liquor in filteredIngredients) {
                                 allIds.add(liquor.fkIngredientBase)
-                            }
-                            /* for (liquor in filteredIngredients) {
+                            }/* for (liquor in filteredIngredients) {
                                  isItemAvailable = Constants.isStationInIngredientsList(
                                      stationModelList as ArrayList<StationModel>,
                                      liquor
@@ -3458,8 +3402,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
                             for (mixer in recipeModel.curatedMixersBaseModels) {
                                 isItemAvailable = Constants.isStationInMixerList(
-                                    stationModelList as ArrayList<StationModel>,
-                                    mixer
+                                    stationModelList as ArrayList<StationModel>, mixer
                                 )
                                 if (!isItemAvailable) {
                                     break
@@ -3519,18 +3462,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                             val parentChildMapJson = gson.toJson(parentChildMap)
                                             Log.d("TAG", "onLogicCompleted: hello - 1")
                                             val intent = Intent(
-                                                applicationContext,
-                                                PouringActivity::class.java
+                                                applicationContext, PouringActivity::class.java
                                             )
                                             intent.putExtra("recipeId", recipeModel.id)
                                             intent.putExtra("isFromParentChildCheck", true)
                                             intent.putExtra(
-                                                "parentChildMapJson",
-                                                parentChildMapJson
+                                                "parentChildMapJson", parentChildMapJson
                                             )
                                             startActivityForResult(
-                                                intent,
-                                                MoreOptionRequestCode
+                                                intent, MoreOptionRequestCode
                                             )
                                         } else {
                                             Log.d("TAG", "onLogicCompleted: hello - 1 - err")
@@ -3613,16 +3553,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     private fun setNamedUserAttributes() {
         val airshipNamedUserId = UAirship.shared().contact.namedUserId
         if (airshipNamedUserId.isNullOrEmpty()) {
-            val userId: Int = Config.getPrefInt(Constants.userId)
+            val userId: Int = getPrefInt(userId)
             if (userId != 0) {
                 var userName = getPrefString(Constants.userName)
-                var phoneNumber = getPrefString(Constants.phoneNumber)
+                var phoneNumber = getPrefString(phoneNumber)
                 var userEmail = getPrefString(Constants.userEmail)
                 UAirship.shared().contact.identify(userId.toString())
-                UAirship.shared().contact.editAttributes()
-                    .setAttribute("username", userName!!)
-                    .setAttribute("mobile_phone", phoneNumber!!)
-                    .setAttribute("email", userEmail!!)
+                UAirship.shared().contact.editAttributes().setAttribute("username", userName!!)
+                    .setAttribute("mobile_phone", phoneNumber!!).setAttribute("email", userEmail!!)
                     .apply()
             }
             Log.e("checkNamedUser", "userId: " + userId)
@@ -3631,8 +3569,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun setCustomRecipeData(recipeId: Int) {
-        val userRecipeModel =
-            AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
+        val userRecipeModel = AppDatabase.getDatabase(this)?.userRecipeDao()?.getById(recipeId)!!
 
         recipeModel = RecipeModel()
         recipeModel.name = userRecipeModel.name
@@ -3681,8 +3618,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val garnishes: ArrayList<CuratedIngredientsGarnishModel> = ArrayList()
 
         val userCuratedIngredientsGarnishModels =
-            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()
-                ?.getAllById(recipeId)
+            AppDatabase.getDatabase(this)?.userCuratedIngredientsGarnishDao()?.getAllById(recipeId)
 
         for (mixer in userCuratedIngredientsGarnishModels!!) {
             if (mixer.requiredExtra == 1) {
@@ -3728,8 +3664,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             val intent = Intent(
-                this,
-                TermsConditionsScreen::class.java
+                this, TermsConditionsScreen::class.java
             )
             intent.putExtra("url", "https://barsys.com/collections")
             intent.putExtra("terms", "Products")
@@ -3741,8 +3676,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         // ViewGroup you want to start blur from. Choose root as close to BlurView in hierarchy as possible.
         val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
 
-        blurView.setupWith(rootView, RenderScriptBlur(this))
-            .setBlurRadius(radius)
+        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
 
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
@@ -3757,9 +3691,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         stationModelList: List<StationModel>
     ) {
         Handler(Looper.getMainLooper()).postDelayed({
-            val parentChain: List<IngredientsTable> =
-                Constants.getParentChain(this, allIds)
-            /* val childChain: List<IngredientsTable> =
+            val parentChain: List<IngredientsTable> = Constants.getParentChain(this, allIds)/* val childChain: List<IngredientsTable> =
                  Constants.getChildChain(this, allIds)*/
             if (parentChain.isNotEmpty()) {
                 for (id in allIds) {
@@ -3773,16 +3705,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                                     parentChildMap[id] = stationItem.ingredient
                                     break@outer
                                 }
-                            }
-                            /*ingredient =
+                            }/*ingredient =
                                 AppDatabase.getDatabase(this)?.ingredientsDao()
                                     ?.getIngredientById(ingredient.parent_ingredient_id)*/
                         }
                     }
                     //   }
                 }
-            }
-            /*if (childChain.isNotEmpty()) {
+            }/*if (childChain.isNotEmpty()) {
                 for (id in allIds) {
                     val children =
                         AppDatabase.getDatabase(this)?.ingredientsDao()
@@ -3866,8 +3796,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         mixerallIdsTemp.addAll(mixerallIds)
                     }
                     isItemAvailable = Constants.isStationInParentIngredientsList2(
-                        mixerallIdsTemp,
-                        stationModelList as ArrayList<StationModel>
+                        mixerallIdsTemp, stationModelList as ArrayList<StationModel>
                     )
                 }
 
@@ -3878,11 +3807,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     private fun getParentChildMixListData(
-        mixerallIds: MutableList<Int>,
-        stationModelList: List<StationModel>
+        mixerallIds: MutableList<Int>, stationModelList: List<StationModel>
     ): MutableList<Int> {
-        val parentChainMixer: List<MixersTable> =
-            Constants.getParentMixerChain(this, mixerallIds)
+        val parentChainMixer: List<MixersTable> = Constants.getParentMixerChain(this, mixerallIds)
         var mixerallIdsToAdd: MutableList<Int> = java.util.ArrayList()
 
         if (parentChainMixer.isNotEmpty()) {
@@ -3936,9 +3863,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 stationModel.station_name = stationModellist.get(i).station_name
                 stationModel.type = stationModellist.get(i).type
                 (activity as BaseActivity).updateStations(
-                    activity,
-                    stationModel,
-                    Constants.PutStations
+                    activity, stationModel, Constants.PutStations
                 )
             }
         }
@@ -3993,31 +3918,29 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
     }
 
     fun onboardingCoaster() {
-        val builder =
-            CustomEvent.newBuilder("onboarding_screen_for_coaster")
+        val builder = CustomEvent.newBuilder("onboarding_screen_for_coaster")
         val customEvent = builder.build()
         customEvent.track()
     }
 
     fun preferencesCustomEvent(answerOptionList: ArrayList<String>) {
-        val builder =
-            CustomEvent.newBuilder("preferences")
+        val builder = CustomEvent.newBuilder("preferences")
         builder.addProperty("name", JsonValue.wrapOpt(answerOptionList))
         val customEvent = builder.build()
         customEvent.track()
     }
 
     private fun appsFlyer() {
-        if (Config.getPrefInt(Constants.userId).toString() == "0") {
+        if (getPrefInt(userId).toString() == "0") {
             val androidId = getDeviceUuid(this)  // Set custom user ID
             AppsFlyerLib.getInstance().setCustomerUserId(androidId.toString())
             AppsFlyerLib.getInstance().setCustomerIdAndLogSession(androidId.toString(), this)
         } else {
             // Set custom user ID
             AppsFlyerLib.getInstance()
-                .setCustomerUserId(Config.getPrefInt(Constants.userId).toString())
+                .setCustomerUserId(getPrefInt(userId).toString())
             AppsFlyerLib.getInstance()
-                .setCustomerIdAndLogSession(Config.getPrefInt(Constants.userId).toString(), this)
+                .setCustomerIdAndLogSession(getPrefInt(userId).toString(), this)
         }
 
     }
@@ -4078,7 +4001,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val normalMixlists = mutableMapOf<String, List<RecipeModel>>()
         val starterKitPlayListCategoryModels = mutableListOf<PlayListsTable>()
         val normalPlayListCategoryModels = mutableListOf<PlayListsTable>()
-        val userPlayListsTables = db.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        val userPlayListsTables =
+            db.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
         println("userPlayListsTables $userPlayListsTables")
         // Step 1: Fetch inventory
         val baseIds = mutableListOf<Int>()
@@ -4170,7 +4094,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         starterKitMixlists.values.forEach { mixListDetailsList += it }
         normalMixlists.values.forEach { mixListDetailsList += it }
 
-        val totalMixlistCount = starterKitMixlists.size + normalMixlists.size + userPlayListsTables.size
+        val totalMixlistCount =
+            starterKitMixlists.size + normalMixlists.size + userPlayListsTables.size
 
         Handler(Looper.getMainLooper()).postDelayed({
             val isDeviceConnected = deviceConnected.toBooleanStrictOrNull() ?: false
@@ -4193,7 +4118,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         val userInventoryBaseModels = db.userInventoryBaseDao().allCurated ?: mutableListOf()
         val userInventoryMixerModels = db.userInventoryMixerDao().allCurated ?: mutableListOf()
-        val userPlayListsTables = db.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
+        val userPlayListsTables =
+            db.userPlaylistDao()?.getAllRecipe(getPrefInt(userId)) as ArrayList<UserPlayListsTable>
         println("userPlayListsTables $userPlayListsTables")
         Handler(Looper.getMainLooper()).postDelayed({
             val baseIds = ArrayList(userInventoryBaseModels)
@@ -4203,7 +4129,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val mixerIngredientIds = mutableListOf<Int>()
 
             baseIds.forEach { base ->
-                val name = db.ingredientsDao()?.getName(base.fkIngredientBase) ?: ""
+                db.ingredientsDao()?.getName(base.fkIngredientBase) ?: ""
                 baseIngredientIds.add(base.fkIngredientBase)
             }
 
@@ -4262,9 +4188,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             println("Check Drink  ${userInventoryMixerModels.size}  ${userInventoryBaseModels.size} ${recipeModels.size}")
 
             val isDeviceConnected = deviceConnected.toBooleanStrictOrNull() ?: false
-            val stayOnExplore = !isDeviceConnected && (userPlayListsTables.size > 0  ||
-                    (userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0 && recipeModels.size == 0) ||
-                            ((userInventoryMixerModels.size > 0 || userInventoryBaseModels.size > 0) && recipeModels.size == 0))
+            val stayOnExplore =
+                !isDeviceConnected && (userPlayListsTables.size > 0 || (userInventoryMixerModels.size == 0 && userInventoryBaseModels.size == 0 && recipeModels.size == 0) || ((userInventoryMixerModels.size > 0 || userInventoryBaseModels.size > 0) && recipeModels.size == 0))
 
             if (stayOnExplore) {
                 Log.d("Redirect", "Stay on Explore screen")

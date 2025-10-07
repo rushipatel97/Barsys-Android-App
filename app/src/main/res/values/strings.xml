@@ -378,4 +378,9 @@
     <string name="str_proceed">Proceed</string>
     <string name="str_rearrange_ingredients">Rearrange Ingredients</string>
     <string name="something_went_wrong">Something went wrong. Please check your internet connection and try again.</string>
+    <string name="change">Change</string>
+    <string name="device_name">Current Device Name</string>
+    <string name="confirm_device_name">Confirm device name</string>
+    <string name="_360_machine">360 Machine</string>
+    <string name="coaster">Coaster</string>
 </resources>
