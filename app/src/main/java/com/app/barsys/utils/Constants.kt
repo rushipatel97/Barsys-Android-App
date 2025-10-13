@@ -14,6 +14,7 @@ import android.os.Build
 import android.provider.Settings
 import android.view.View
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
@@ -1188,5 +1189,14 @@ object Constants {
         val caps = cm.getNetworkCapabilities(net) ?: return false
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
                 && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun getCurrentTimestamp(): String {
+        val formatter = java.time.format.DateTimeFormatter.ISO_INSTANT
+        return java.time.Instant.now().toString()
+    }
+    fun getDeviceId(context: Context): String {
+        return Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
     }
 }

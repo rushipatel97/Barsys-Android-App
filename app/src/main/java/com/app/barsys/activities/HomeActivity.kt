@@ -1447,14 +1447,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             deviceTitle.text = "Barsys360"
         }
 
-        if (!deviceTitle.text.toString().contains("BARSYS_CST2BN")){
+       /* if (!deviceTitle.text.toString().contains("BARSYS_CST2BN")){
             changeDeviceNameDialog()
         }
 
         if (!deviceTitle.text.toString().contains("BARSYS_360BWN")){
             changeDeviceNameDialog()
         }
-
+*/
         deviceName.text = Interchange.name
 
         dialog.show()

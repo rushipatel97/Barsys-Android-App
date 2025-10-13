@@ -4,6 +4,7 @@ import com.app.barsys.AIChatBotResponse
 import com.app.barsys.ChatVisionRequest
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.eventmapping.AnalyticsRequest
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.BarsysInstacartModelForMixlist
 import com.app.barsys.models.BarsysInstacartModelForRecipe
@@ -19,6 +20,7 @@ import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.models.ViewListModel
 import com.google.gson.JsonElement
 import okhttp3.MultipartBody
+import okhttp3.ResponseBody
 import retrofit2.Call
 import retrofit2.http.Body
 import retrofit2.http.DELETE
@@ -32,6 +34,7 @@ import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Part
 import retrofit2.http.Url
+import retrofit2.Response
 
 interface BarsysInterfaces {
 
@@ -254,4 +257,10 @@ interface BarsysInterfaces {
         @Body request: ChatVisionRequest
     ): Call<AIChatBotResponse>
 
+    @Headers("Content-Type: application/json")
+    @POST("analytics")
+    fun sendAnalyticsEvent(
+        @Header("Authorization") token: String,
+        @Body body: AnalyticsRequest
+    ): Call<JsonElement>
 }
