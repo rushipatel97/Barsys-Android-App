@@ -36,6 +36,7 @@ import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.AboutMixoLogistFragment
 import com.app.barsys.fragments.CocktailsMixoLogistFragment
 import com.app.barsys.interfaces.ResponseInterface
@@ -57,6 +58,7 @@ import com.app.barsys.services.BluetoothService
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.EventMappingHelper
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
@@ -1291,4 +1293,9 @@ class MixologistActivity : BaseActivity(), ResponseInterface, ProgressListener,
     override fun onProgress(progress: Int, text: String) {
 
     }
+    private fun eventTrackingRecipe(recipeModel: RecipeModel) {
+        UserNewEventService.recipeAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
+
+    }
+
 }

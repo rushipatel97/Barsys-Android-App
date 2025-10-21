@@ -29,6 +29,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.FrequentlyUsedIngredientsModel
 import com.app.barsys.database.FrequentlyUsedIngredientsRepository
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
@@ -45,6 +46,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.EventMappingHelper
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -364,6 +366,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 runOnUiThread { showPlaceGlassWithInfo() }
             }
 
+            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
             Log.e("checkGlass", "waiting glass: " + message)
         } else if (message.equals("217,401", ignoreCase = true) || message.equals(
                 "219,401",
@@ -388,6 +391,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
             }
             Log.e("checkGlass", "placed: " + message)
+            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
         } else if (message.equals("218,$pos,405", ignoreCase = true)) {
             // First ingredient can be poured
             runOnUiThread {
@@ -776,6 +780,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         qtyTv.visibility = View.GONE
         infoTv.visibility = View.GONE
         progressLayout.visibility = View.GONE
+        UserNewEventService.craftGlassPlacedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
+
     }
 
     private fun showPlaceGlassWithInfo() {

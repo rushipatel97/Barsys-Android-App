@@ -35,6 +35,7 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CountryDetailsModel
 import com.app.barsys.models.CountryTimeZone
@@ -86,6 +87,7 @@ class LoginFlowDialogs {
             val phoneEditText = loginDialog!!.findViewById<EditTextBackEvent>(R.id.phoneEditText)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
+            UserNewEventService.loginDirectlyAnalyticsEvent(context = context)
 
 
             backBtn?.setOnClickListener {
@@ -180,6 +182,7 @@ class LoginFlowDialogs {
             val privacyPolicyCb = dialog.findViewById<CheckBox>(R.id.privacyPolicyCb)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
+            UserNewEventService.loginSuccessfulAnalyticsEvent(context = context)
 
             val termsOfUseTextView = dialog.findViewById<TextView>(R.id.termsOfUseTextView)
             val privacyPolicyTv = dialog.findViewById<TextView>(R.id.privacyPolicyTv)
@@ -187,6 +190,8 @@ class LoginFlowDialogs {
             privacyPolicyTv.text = Html.fromHtml("<u>Privacy Policy</u>")
 
             termsOfUseTextView.setOnClickListener {
+                UserNewEventService.termsOfServiceAnalyticsEvent(context = context)
+
                 val intent = Intent(
                     context,
                     TermsConditionsScreen::class.java
@@ -197,6 +202,8 @@ class LoginFlowDialogs {
             }
 
             privacyPolicyTv.setOnClickListener {
+                UserNewEventService.privacyPolicyAnalyticsEvent(context = context)
+
                 val intent = Intent(
                     context,
                     TermsConditionsScreen::class.java

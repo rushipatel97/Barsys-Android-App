@@ -45,7 +45,9 @@ import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.AboutRecipeFragment
 import com.app.barsys.fragments.RecipeDetailsFragment
 import com.app.barsys.interfaces.ResponseInterface
@@ -82,6 +84,7 @@ import com.app.barsys.utils.Constants.isStationInParentIngredientsList2
 import com.app.barsys.utils.Constants.phoneNumber
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.EditTextBackEvent
+import com.app.barsys.utils.EventMappingHelper
 import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
@@ -547,6 +550,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 }
             }
 
+           // eventTrackingCraft()
             createRecipe()
         }
 
@@ -1056,6 +1060,10 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.disconnectble(this)
                 setBluetoothIcon()
+                UserNewEventService.deviceDisconnectedAnalyticsEvent(
+                    context = this,
+                    legacyId = "Nil"
+                )
                 /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360 ||
                     BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER
                 ) {
@@ -2178,6 +2186,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
             // Call the airshipMixList with the segregated lists
             airshipRecipe(mixerItemList, liquorItemList)
+            eventTrackingRecipe(recipeModel)
         }
     }
 
@@ -2197,5 +2206,22 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
             val customEvent = builder.build()
             customEvent.track()
         }
+    }
+    private fun eventTrackingRecipe(recipeModel: RecipeModel) {
+        UserNewEventService.recipeAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
+
+    }
+    private fun eventTrackingMixlist(recipeModel: RecipeModel) {
+        val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
+            AppDatabase.getDatabase(
+                this
+            )?.userInventoryMixerDao()?.allCurated!!
+
+      //  UserNewEventService.mixlistAnalyticsEvent(context = this, recipe = recipeModel, userInventoryMixerModels,legacyId = "Nil")
+
+    }
+    private fun eventTrackingCraft(recipeModel: RecipeModel) {
+        UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
+
     }
 }

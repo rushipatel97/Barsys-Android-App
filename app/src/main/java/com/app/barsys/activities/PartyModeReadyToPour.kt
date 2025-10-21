@@ -34,6 +34,7 @@ import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -49,6 +50,7 @@ import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EditTextBackEvent
+import com.app.barsys.utils.EventMappingHelper
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog
 import com.app.barsys.utils.PerishableIngredientsAvailableDialog
@@ -1264,7 +1266,10 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
                     }
                 }
                 BluetoothService.mBindedService!!.disconnectble(this)
-            }
+                 UserNewEventService.deviceDisconnectedAnalyticsEvent(
+                    context = this,
+                    legacyId = "Nil"
+                )}
         }
 
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {

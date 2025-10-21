@@ -51,12 +51,14 @@ import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
+import com.app.barsys.eventmapping.UserNewEventService;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
 import com.app.barsys.otamodule.app.DataListener;
 import com.app.barsys.otamodule.app.DataReceiver;
 import com.app.barsys.otamodule.ble.LEManager;
 import com.app.barsys.otamodule.ble.LeManagerCallbacks;
 import com.app.barsys.utils.Constants;
+import com.app.barsys.utils.EventMappingHelper;
 import com.app.barsys.utils.MyProgressDialog;
 
 import java.nio.charset.StandardCharsets;
@@ -381,6 +383,13 @@ public class BLservice implements DataListener {
                             }
                         }*/
                     });
+                    try {
+                            UserNewEventService.INSTANCE.deviceConnectedAnalyticsEvent(
+                                activity,"Nil"
+                        );
+                    }catch (Exception e) {
+                        e.printStackTrace();
+                    }
                     String machineNumber = gatt.getDevice().getAddress();
                     String machineName = gatt.getDevice().getName();
                     Interchange.setConnectedDevice(gatt.getDevice());
@@ -414,6 +423,9 @@ public class BLservice implements DataListener {
                             if (bleManager != null) {
                                 bleManager.disconnect().enqueue();
                             }
+                            UserNewEventService.INSTANCE.deviceConnectionLostAnalyticsEvent(
+                                    activity,"Nil"
+                            );
                         } catch (Exception e) {
                             e.printStackTrace();
                         }

@@ -4,62 +4,73 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
-import android.provider.Settings
 import android.util.Log
+import androidx.core.content.edit
 import com.app.barsys.BuildConfig
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
 import com.app.barsys.eventmapping.AnalyticsRequest
 import com.app.barsys.eventmapping.DeviceEvent
 import com.app.barsys.eventmapping.PropertiesEvent
 import com.app.barsys.eventmapping.SessionEvent
 import com.app.barsys.eventmapping.SourceEvent
-import com.app.barsys.eventmapping.UserEvent
+import com.app.barsys.eventmapping.UsersEvent
+import com.app.barsys.models.EventsResponseModel
 import com.app.barsys.rest.ApiClientEventMapping
-import com.google.gson.JsonElement
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.uniqueId
+import com.app.barsys.utils.Constants.userSessionId
+import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import retrofit2.Call
+import retrofit2.Callback
 import retrofit2.Response
 import java.text.SimpleDateFormat
 import java.util.*
-import androidx.core.content.edit
-import com.app.barsys.utils.Config.Companion.getPrefString
-import com.app.barsys.utils.Constants.authToken
-import retrofit2.Call
-import retrofit2.Callback
 
 object EventMappingHelper {
     fun sendAnalyticsEvent(
         context: Context,
         eventName: String,
-        properties: PropertiesEvent,
-        debug: Boolean = false,
-        parentEventId: String? = null
-    ) {
+        properties: PropertiesEvent = PropertiesEvent(),
+        debug: Boolean = true,
+        parentEventId: String? = null,
+        legacyEventId: String? = null) {
         CoroutineScope(Dispatchers.IO).launch {
             val request = AnalyticsRequest(
-                schemaVersion = "barsys.event-v1",
-                event = eventName,
-                timestamp = getCurrentIsoTimestamp(),
-                source = getSourceEvent(),
-                user = getUserEvent(context),
-                session = getSessionEvent(context),
-                device = getDeviceEvent(context),
-                properties = properties,
                 debug = debug,
-                parentEventId = parentEventId
+                device = getDeviceEvent(),
+                event = eventName,
+                parentEventId = parentEventId,
+                legacyEventId = legacyEventId,
+                properties = properties,
+                recipe_source = "Barsys",
+                schemaVersion = "barsys.event-v1",
+                session = getSessionEvent(context),
+                timestamp = getCurrentIsoTimestamp(),
+                user = getUserEvent(context),
             )
-            val accessToken = getPrefString(authToken)
+            val accessToken=  if (!getPrefString(authToken).equals("")){
+                getPrefString(authToken)
+            }else{
+                "secret"  // for before log login events
+            }
+            Log.e("TAG", "sendAnalyticsEvent: "+ accessToken )
+            Log.e("TAG", "sendAnalyticsEvent: "+ Gson().toJson(request) )
+            ApiClientEventMapping.api.sendAnalyticsEvent("Bearer $accessToken",request)
+                .enqueue(object : Callback<EventsResponseModel> {
+                    override fun onResponse(call: Call<EventsResponseModel>, response: Response<EventsResponseModel>) {
+                        Log.d("API", " Success: "+ Gson().toJson(response.body()))
+                    }
 
-             ApiClientEventMapping.api.sendAnalyticsEvent(accessToken!!,request)
-                    .enqueue(object : Callback<JsonElement> {
-                        override fun onResponse(call: Call<JsonElement>, response: Response<JsonElement>) {
-                            Log.d("API", "Response: ${response.body()}")
-                        }
-
-                        override fun onFailure(call: Call<JsonElement>, t: Throwable) {
-                            Log.e("API", "Error: ${t.message}")
-                        }
-                    })
+                    override fun onFailure(call: Call<EventsResponseModel>, t: Throwable) {
+                        Log.e("API", "Error: ${t.message}")
+                    }
+                })
 
         }
     }
@@ -78,10 +89,10 @@ object EventMappingHelper {
         )
     }
 
-    private fun getUserEvent(context: Context): UserEvent {
+    private fun getUserEvent(context: Context): UsersEvent {
         val prefs = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
 
-        val userId = prefs.getString("user_id", "unknown_user") ?: "unknown_user"
+        val userID = Config.getPrefInt(Constants.userId).toString() ?: ""
         val accountId = prefs.getString("account_id", "unknown_account") ?: "unknown_account"
         val anonymousId = prefs.getString("anonymous_id", null) ?: run {
             val newId = "a-${UUID.randomUUID()}"
@@ -89,34 +100,60 @@ object EventMappingHelper {
             newId
         }
 
-        return UserEvent(
-            userId = userId,
+        return UsersEvent(
+            userId = userID,
             anonymousId = anonymousId,
-            accountId = accountId,
             locale = Locale.getDefault().toLanguageTag(),
-            timezone = TimeZone.getDefault().id
+            timezone = TimeZone.getDefault().id,
+            timezoneOffset = getTimezoneOffset()
         )
     }
 
 
-    private fun getDeviceEvent(context: Context): DeviceEvent {
-        val deviceId = Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
+    fun getTimezoneOffset(): String {
+        val tz = TimeZone.getDefault()
+        val offsetInMillis = tz.rawOffset
+        val hours = offsetInMillis / 3600000
+        val minutes = Math.abs((offsetInMillis / 60000) % 60)
+        return String.format("%+03d:%02d", hours, minutes)
+    }
+
+
+    private fun getDeviceEvent(): DeviceEvent {
+        var deviceId = ""
+        var deviceType = ""
+        if (mBindedService != null && mBindedService!!.btConnect) {
+             deviceId = mBindedService?.id.toString()
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                deviceType = "Barsys Coaster"
+
+            } else if (whichDeviceSelect == Constants.IS_BARSYS_360){
+                deviceType = "Barsys 360"
+
+            }
+        }
+
         return DeviceEvent(
             deviceId = deviceId,
-            deviceType = "${Build.MANUFACTURER}_${Build.MODEL}",
-            os = "android",
-            osVersion = Build.VERSION.RELEASE ?: "unknown"
+            deviceType = deviceType
         )
     }
     private fun getSessionEvent(context: Context): SessionEvent {
-        val sessionId = "s-${UUID.randomUUID()}"
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        dateFormat.timeZone = TimeZone.getTimeZone("UTC")
+        val dateTimeUTCFormat =  dateFormat.format(Date())
+        val uniqueId = getPrefInt(userSessionId)
+        val sessionId = "Barsysai_${uniqueId}_$dateTimeUTCFormat"
         val userAgent = "Barsys/${BuildConfig.VERSION_NAME} (Android; ${Build.VERSION.RELEASE})"
-
         return SessionEvent(
             sessionId = sessionId,
             ip = getPublicIp(),
             userAgent = userAgent,
-            network = getNetworkType(context)
+            network = getNetworkType(context),
+            mobileType = Build.BRAND,
+            mobileModel = Build.MODEL,
+            mobileOs = "Android",
+            mobileOsVersion = Build.VERSION.RELEASE
         )
     }
     private fun getPublicIp(): String {
@@ -147,6 +184,21 @@ object EventMappingHelper {
             else -> "unknown"
         }
     }
+
+    fun getUnit(number: String): String = when (number) {
+        "0" -> "Piece(s)"
+        "1" -> "Pinch(s)"
+        "2" -> "Teaspoons(s)"
+        "3" -> "Strip(s)"
+        "4" -> "Drop(s)"
+        "5" -> "Dash(s)"
+        "6" -> "Splash(es)"
+        "7" -> "Barspoon(s)"
+        "8" -> "Scoop(s)"
+        "9" -> "Inch(es)"
+        "10" -> "OZ"
+        "11" -> "ML"
+        "12" -> "Cup(s)"
+        else -> ""
+    }
 }
-
-

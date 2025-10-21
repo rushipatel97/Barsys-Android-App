@@ -8,6 +8,7 @@ import com.app.barsys.eventmapping.AnalyticsRequest
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.BarsysInstacartModelForMixlist
 import com.app.barsys.models.BarsysInstacartModelForRecipe
+import com.app.barsys.models.EventsResponseModel
 import com.app.barsys.models.IngredientViewListModel
 import com.app.barsys.models.PostCountListModel
 import com.app.barsys.models.PostCountModel
@@ -262,5 +263,5 @@ interface BarsysInterfaces {
     fun sendAnalyticsEvent(
         @Header("Authorization") token: String,
         @Body body: AnalyticsRequest
-    ): Call<JsonElement>
+    ): Call<EventsResponseModel>
 }
