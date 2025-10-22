@@ -10,7 +10,7 @@ data class AnalyticsRequest(
     @SerializedName("parent_event_id") val parentEventId: String? = null,
     @SerializedName("legacy_event_id") val legacyEventId: String? = null,
     @SerializedName("properties") val properties: PropertiesEvent? = null,
-    @SerializedName("recipe_source") val recipe_source: String,
+    @SerializedName("recipe_source") val recipe_source: String? = null,
     @SerializedName("schema_version") val schemaVersion: String,
     @SerializedName("session") val session: SessionEvent,
     @SerializedName("timestamp") val timestamp: String,

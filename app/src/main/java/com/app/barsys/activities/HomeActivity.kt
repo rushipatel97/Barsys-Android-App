@@ -179,7 +179,6 @@ import com.app.barsys.utils.Constants.playlist
 import com.app.barsys.utils.Constants.userId
 import com.app.barsys.utils.Constants.videos
 import com.app.barsys.utils.Constants.videosVersion
-import com.app.barsys.utils.EventMappingHelper
 import com.app.barsys.utils.FreeMixerDialog
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MyProgressDialog

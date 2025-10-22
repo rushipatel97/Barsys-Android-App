@@ -4,7 +4,6 @@ package com.app.barsys.eventmapping
 import android.content.Context
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.models.RecipeModel
-import com.app.barsys.models.UserMixerModel
 import com.app.barsys.models.UserModel
 import com.app.barsys.utils.EventMappingHelper.getUnit
 import com.app.barsys.utils.EventMappingHelper.sendAnalyticsEvent
@@ -43,8 +42,8 @@ enum class AppEvent(val value: String) {
 object UserNewEventService {
 
     fun loginSuccessfulAnalyticsEvent(context: Context, phoneNumber: String? = null) {
-        val properties = phoneNumber?.let { PropertiesEvent(phoneNumber = it) }
-        sendAnalyticsEvent(context, AppEvent.signup_begin.toString(), properties!!)
+        val properties = phoneNumber?.let { PropertiesEvent(phoneNumber = it) } ?: PropertiesEvent(phoneNumber = null)
+        sendAnalyticsEvent(context, AppEvent.signup_begin.toString(), properties)
     }
 
     fun loginDirectlyAnalyticsEvent(context: Context) {

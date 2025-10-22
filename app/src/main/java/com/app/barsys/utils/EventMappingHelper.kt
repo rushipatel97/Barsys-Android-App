@@ -20,7 +20,6 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants.authToken
-import com.app.barsys.utils.Constants.uniqueId
 import com.app.barsys.utils.Constants.userSessionId
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
@@ -30,7 +29,10 @@ import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import java.util.UUID
 
 object EventMappingHelper {
     fun sendAnalyticsEvent(
@@ -39,39 +41,42 @@ object EventMappingHelper {
         properties: PropertiesEvent = PropertiesEvent(),
         debug: Boolean = true,
         parentEventId: String? = null,
-        legacyEventId: String? = null) {
+        legacyEventId: String? = null
+    ) {
         CoroutineScope(Dispatchers.IO).launch {
             val request = AnalyticsRequest(
                 debug = debug,
                 device = getDeviceEvent(),
                 event = eventName,
-                parentEventId = parentEventId,
                 legacyEventId = legacyEventId,
+                parentEventId = parentEventId,
                 properties = properties,
-                recipe_source = "Barsys",
+                recipe_source = null, //previously "Barsys"
                 schemaVersion = "barsys.event-v1",
                 session = getSessionEvent(context),
                 timestamp = getCurrentIsoTimestamp(),
                 user = getUserEvent(context),
             )
-            val accessToken=  if (!getPrefString(authToken).equals("")){
+            val accessToken = if (!getPrefString(authToken).equals("")) {
                 getPrefString(authToken)
-            }else{
+            } else {
                 "secret"  // for before log login events
             }
-            Log.e("TAG", "sendAnalyticsEvent: "+ accessToken )
-            Log.e("TAG", "sendAnalyticsEvent: "+ Gson().toJson(request) )
-            ApiClientEventMapping.api.sendAnalyticsEvent("Bearer $accessToken",request)
+            Log.e("TAG", "sendAnalyticsEvent: $accessToken")
+            Log.e("TAG", "sendAnalyticsEvent: " + Gson().toJson(request))
+            ApiClientEventMapping.api.sendAnalyticsEvent("Bearer $accessToken", request)
                 .enqueue(object : Callback<EventsResponseModel> {
-                    override fun onResponse(call: Call<EventsResponseModel>, response: Response<EventsResponseModel>) {
-                        Log.d("API", " Success: "+ Gson().toJson(response.body()))
+                    override fun onResponse(
+                        call: Call<EventsResponseModel>,
+                        response: Response<EventsResponseModel>
+                    ) {
+                        Log.d("API", " Success Events: " + Gson().toJson(response.body()))
                     }
 
                     override fun onFailure(call: Call<EventsResponseModel>, t: Throwable) {
                         Log.e("API", "Error: ${t.message}")
                     }
                 })
-
         }
     }
 
@@ -92,7 +97,9 @@ object EventMappingHelper {
     private fun getUserEvent(context: Context): UsersEvent {
         val prefs = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
 
-        val userID = Config.getPrefInt(Constants.userId).toString() ?: ""
+        val userID = Config.getPrefInt(Constants.userId).toString().let {
+            if (it == "0") "" else it
+        }
         val accountId = prefs.getString("account_id", "unknown_account") ?: "unknown_account"
         val anonymousId = prefs.getString("anonymous_id", null) ?: run {
             val newId = "a-${UUID.randomUUID()}"
@@ -123,11 +130,11 @@ object EventMappingHelper {
         var deviceId = ""
         var deviceType = ""
         if (mBindedService != null && mBindedService!!.btConnect) {
-             deviceId = mBindedService?.id.toString()
+            deviceId = mBindedService?.id.toString()
             if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                 deviceType = "Barsys Coaster"
 
-            } else if (whichDeviceSelect == Constants.IS_BARSYS_360){
+            } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                 deviceType = "Barsys 360"
 
             }
@@ -138,10 +145,11 @@ object EventMappingHelper {
             deviceType = deviceType
         )
     }
+
     private fun getSessionEvent(context: Context): SessionEvent {
         val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
         dateFormat.timeZone = TimeZone.getTimeZone("UTC")
-        val dateTimeUTCFormat =  dateFormat.format(Date())
+        val dateTimeUTCFormat = dateFormat.format(Date())
         val uniqueId = getPrefInt(userSessionId)
         val sessionId = "Barsysai_${uniqueId}_$dateTimeUTCFormat"
         val userAgent = "Barsys/${BuildConfig.VERSION_NAME} (Android; ${Build.VERSION.RELEASE})"
@@ -156,6 +164,7 @@ object EventMappingHelper {
             mobileOsVersion = Build.VERSION.RELEASE
         )
     }
+
     private fun getPublicIp(): String {
         return try {
             val client = okhttp3.OkHttpClient()
@@ -173,6 +182,7 @@ object EventMappingHelper {
             "0.0.0.0"
         }
     }
+
     private fun getNetworkType(context: Context): String {
         val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val network = cm.activeNetwork ?: return "unknown"
