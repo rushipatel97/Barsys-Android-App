@@ -2335,10 +2335,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             val properties = PropertiesEvent(
                 phoneNumber = LoginFlowDialogs.phoneString
             )
-            if (LoginFlowDialogs.isFromLogin) {
-                UserNewEventService.getLoginOTPAnalyticsEvent(context = this, properties!!.toString())
-            }else{
-            UserNewEventService.signupGetOTPAnalyticsEvent(context = this, properties!!.toString())}
 
             if (LoginFlowDialogs.isFromLogin) {
                 val userModelUpdate = UserModelUpdate().getUser(jsonElement!!)
@@ -2377,6 +2373,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     Toast.LENGTH_LONG
                 ).show()
             }
+            if (LoginFlowDialogs.isFromLogin) {
+                UserNewEventService.getLoginOTPAnalyticsEvent(context = this, properties!!.toString())
+            }else{
+                UserNewEventService.signupGetOTPAnalyticsEvent(context = this, properties!!.toString())}
 
         }
         else if (tag.equals("verifyPhone", ignoreCase = true)) {
