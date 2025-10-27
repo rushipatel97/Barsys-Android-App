@@ -18,7 +18,10 @@ import android.os.CountDownTimer
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.text.Editable
 import android.text.Html
+import android.text.InputFilter
+import android.text.TextWatcher
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
@@ -75,6 +78,7 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.databinding.DialogDeviceNameConfirmBinding
 import com.app.barsys.databinding.DialogWrongDeviceBinding
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.fragments.ControlCenterFragment
@@ -84,6 +88,7 @@ import com.app.barsys.fragments.CreateFragment
 import com.app.barsys.fragments.ExploreFragment
 import com.app.barsys.fragments.SearchFragment
 import com.app.barsys.fragments.StationFragment
+import com.app.barsys.interfaces.BarsysInterfaces
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.BarsModel
 import com.app.barsys.models.BlogsModel
@@ -111,6 +116,7 @@ import com.app.barsys.otamodule.app.ConnectionListener
 import com.app.barsys.otamodule.app.ConnectionReceiver
 import com.app.barsys.otamodule.app.ProgressListener
 import com.app.barsys.otamodule.app.ProgressReceiver
+import com.app.barsys.rest.ApiClient
 import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.Commons
@@ -192,12 +198,16 @@ import com.devhoony.lottieproegressdialog.LottieProgressDialog
 import com.google.gson.Gson
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
+import com.google.gson.JsonParser
 import com.makeramen.roundedimageview.RoundedImageView
 import com.urbanairship.UAirship
 import com.urbanairship.analytics.CustomEvent
 import com.urbanairship.json.JsonValue
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
@@ -1446,28 +1456,19 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             deviceImg.setImageDrawable(resources.getDrawable(R.drawable.barsys_360_device_img))
             deviceTitle.text = "Barsys360"
         }
-
-        if (!deviceTitle.text.toString().contains("BARSYS_CST2BN")){
-            changeDeviceNameDialog()
-        }
-
-        if (!deviceTitle.text.toString().contains("BARSYS_360BWN")){
-            changeDeviceNameDialog()
-        }
-
         deviceName.text = Interchange.name
 
         dialog.show()
     }
-    fun changeDeviceNameDialog() {
+    fun changeDeviceNameDialog(connectDeviceName: String) {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(true)
+        dialog.setCancelable(false)
         val binding = DialogWrongDeviceBinding.inflate(layoutInflater)
         dialog.setContentView(binding.root)
 
 
-        val blurView = dialog.findViewById<BlurView>(R.id.blurView)
+      /*  val blurView = dialog.findViewById<BlurView>(R.id.blurView)
         val radius = 20f
 
         val decorView = window.decorView
@@ -1475,14 +1476,75 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
-        blurView.setBlurRadius(20f)
+        blurView.setBlurRadius(20f)*/
+        if (connectDeviceName.contains("BARSYS_360BN".toUpperCase())){
+            binding.hitName.text ="BARSYS_360BN"
 
+        }else if (connectDeviceName.contains("BARSYS_360WN".toUpperCase())){
+            binding.hitName.text ="BARSYS_360WN"
+
+        }else if (connectDeviceName.contains("BARSYS_CST2BN".toUpperCase())){
+            binding.hitName.text ="BARSYS_CST2BN"
+
+        }else if (connectDeviceName.contains("BARSYS_CST2SN".toUpperCase())){
+            binding.hitName.text ="BARSYS_CST2SN"
+
+        }else{
+            binding.hitName.text ="BARSYS_"
+
+        }
+        binding.lblCurrentDeviceName.text=connectDeviceName
         binding.closeImageView.setOnClickListener {
             dialog.dismiss()
         }
+        binding.deviceNameEt.filters = arrayOf(
+            InputFilter.AllCaps(),       // Force uppercase
+            InputFilter.LengthFilter(15) // Max 15 characters
+        )
 
+        var customDeviceName = ""
+        binding.deviceNameEt.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                // Enable button only if text changed from defaultName
+                binding.btnSave.isEnabled = s.toString() != customDeviceName
 
+                val filtered = s.toString().replace(Regex("[^A-Z]"), "")
+                if (s.toString() != filtered) {
+                    binding.deviceNameEt.setText(filtered)
+                    binding.deviceNameEt.setSelection(filtered.length)
+                    return
+                }
+
+                // Enforce min 3 and max 15 characters
+                when {
+                    filtered.length < 3 -> {
+                        binding.btnSave.isEnabled = false
+                        binding.btnSave.alpha = 0.5f
+                        binding.lblValidation.visibility = View.VISIBLE
+                        binding.lblValidation.text = "Minimum 3 characters required"
+                    }
+                    else -> {
+                        binding.btnSave.isEnabled = true
+                        binding.btnSave.alpha = 1.0f
+                        binding.lblValidation.visibility = View.GONE
+                    }
+                }
+            }
+
+            override fun afterTextChanged(s: Editable?) {}
+        })
+        binding.btnSave.setOnClickListener {
+           val defaultName = binding.hitName.text.toString().trim()
+            val userSetName = binding.deviceNameEt.text.toString().trim()
+             customDeviceName = "$defaultName$userSetName"
+            if (binding.btnSave.text.equals("Verify")) {
+                verifyDevice(customDeviceName,binding.lblValidation,binding.btnSave)
+            }else {
+                saveDevice(customDeviceName, connectDeviceName,dialog)
+            }
+        }
         dialog.show()
     }
     override fun onRequestPermissionsResult(
@@ -4219,4 +4281,88 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppsFlyerLib.getInstance().logEvent(event, null)
         }
     }*/
+    private fun verifyDevice(customDeviceName: String, lblValidation: TextView,btnSave: TextView) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        apiService.deviceVerifyServiceCall("device/name/verify",customDeviceName, accessToken)
+            .enqueue(object : Callback<JsonElement> {
+            override fun onResponse(
+                call: Call<JsonElement>, response: Response<JsonElement>
+            ) {
+                val responseString = response.body()?.toString()
+                val jsonElement = JsonParser.parseString(responseString)
+                Log.e("jsonElement", "onResponse: $jsonElement")
+                if (jsonElement.asBoolean == false) {
+                    lblValidation.visibility = View.VISIBLE
+                    lblValidation.text = "Verified. Tap ‘Save’ to save changes."
+                    lblValidation.setTextColor(resources.getColor(R.color.green))
+                    btnSave.text = "Save"
+                }else{
+                    lblValidation.visibility = View.VISIBLE
+                    lblValidation.text = "($customDeviceName) is already taken."
+                    lblValidation.setTextColor(resources.getColor(R.color.dark_red))
+                    btnSave.text = "Verify"
+                }
+            }
+                override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                    Log.e("verifyDevice", "${t.message}")
+                }
+            })
+    }
+    private fun saveDevice(customDeviceName: String, oldDeviceName: String, dialog: Dialog) {
+        val accessToken: String = getPrefString(authToken)!!
+        val userID = getPrefInt(userId)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        apiService.deviceSaveServiceCall("device/name/save",
+            userID.toString(),oldDeviceName, customDeviceName,accessToken)
+            .enqueue(object : Callback<JsonElement> {
+            override fun onResponse(
+                call: Call<JsonElement>, response: Response<JsonElement>
+            ) {
+              runCatching {
+                  val responseString = response.body()?.toString()
+                  val jsonElement = JsonParser.parseString(responseString)
+                  val jsonArray = JsonParser.parseString(responseString).asJsonArray
+                  var newDeviceName = ""
+                  for (item in jsonArray) {
+                      val obj = item.asJsonObject
+                      newDeviceName = obj.get("new_device_name").asString
+                      Log.d("NewDeviceName", newDeviceName)
+                  }
+                  Log.e("jsonElement", "onResponse: $jsonElement")
+                  confirmDeviceNameDialog(newDeviceName,dialog)
+              }
+            }
+                override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                    Log.e("saveDevice", "${t.message}")
+                }
+            })
+    }
+    fun confirmDeviceNameDialog(newDeviceName: String, dialog1: Dialog) {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        val binding = DialogDeviceNameConfirmBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
+
+        binding.lblFinalName.text=newDeviceName
+        binding.closeImageView.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        binding.btnEdit.setOnClickListener {
+            dialog.dismiss()
+        }
+        binding.btnSave.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.isCancellDrink = true
+                mBindedService!!.sendMessage("241${binding.lblFinalName.text}")
+                mBindedService!!.disconnectble(this)
+            }
+
+            dialog1.dismiss()
+            dialog.dismiss()
+        }
+        dialog.show()
+    }
 }

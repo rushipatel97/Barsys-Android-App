@@ -31,6 +31,7 @@ import retrofit2.http.Multipart
 import retrofit2.http.POST
 import retrofit2.http.PUT
 import retrofit2.http.Part
+import retrofit2.http.Query
 import retrofit2.http.Url
 
 interface BarsysInterfaces {
@@ -254,4 +255,19 @@ interface BarsysInterfaces {
         @Body request: ChatVisionRequest
     ): Call<AIChatBotResponse>
 
+    @POST
+    fun deviceVerifyServiceCall(
+        @Url url: String,
+        @Query("device_name") deviceName: String,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
+
+    @POST
+    fun deviceSaveServiceCall(
+        @Url url: String,
+        @Query("user_id") userID: String,
+        @Query("old_device_name") oldDeviceName: String,
+        @Query("new_device_name") newDeviceName: String,
+        @Header("Accesstoken") header: String
+    ): Call<JsonElement>
 }
