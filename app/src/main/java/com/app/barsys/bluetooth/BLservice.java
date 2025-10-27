@@ -166,7 +166,8 @@ public class BLservice implements DataListener {
                         return;
                     }
                 }
-
+            //check device name
+                System.out.println("NewDevice"+device.getName());
                 if (device != null && device.getName() != null) {
                     deviceName = device.getName();
 
@@ -180,7 +181,7 @@ public class BLservice implements DataListener {
                     }
                     if (deviceName != null) {
                         //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())) {
+                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase())) {
                             if (!hashMap.containsKey(deviceName)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
                                 if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
@@ -328,13 +329,18 @@ public class BLservice implements DataListener {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             String machineName = gatt.getDevice().getName();
-                            if (machineName.toUpperCase().contains("barsys_C".toUpperCase())) {
+                            if (machineName.toUpperCase().contains("barsys_C".toUpperCase()) || machineName.toUpperCase().contains("barsys_CST2SN".toUpperCase())|| machineName.toUpperCase().contains("barsys_CST2BN".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceNameCoaster(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForControlCenter();
                                     ((HomeActivity) activity).onboardingCoaster();
                                 } else if (activity instanceof RecipeActivity) {
                                     ((RecipeActivity) activity).saveDeviceNameCoaster(machineName.trim());
+                                }
+                                if (activity instanceof HomeActivity){
+                                    if (!machineName.contains("BARSYS_CST2BN".toUpperCase()) || !machineName.contains("BARSYS_CST2SN".toUpperCase())) {
+                                        ((HomeActivity) activity).changeDeviceNameDialog(machineName);
+                                    }
                                 }
                                 Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
                                 if (!(activity instanceof HomeActivity)) {
@@ -349,7 +355,7 @@ public class BLservice implements DataListener {
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             String machineName = gatt.getDevice().getName();
-                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) || machineName.toUpperCase().contains("barsys360".toUpperCase())) {
+                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) || machineName.toUpperCase().contains("barsys360".toUpperCase())|| machineName.toUpperCase().contains("Barsys_360BN".toUpperCase())|| machineName.toUpperCase().contains("BARSYS_360WN".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceName360(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForStation();
@@ -357,6 +363,11 @@ public class BLservice implements DataListener {
                                     ((HomeActivity) activity).onboarding360();
                                 } else if (activity instanceof RecipeActivity) {
                                     ((RecipeActivity) activity).saveDeviceName360(machineName.trim());
+                                }
+                            }
+                            if (activity instanceof HomeActivity){
+                                if (!machineName.contains("BARSYS_360BN".toUpperCase()) || !machineName.contains("BARSYS_360WN".toUpperCase())) {
+                                    ((HomeActivity) activity).changeDeviceNameDialog(machineName);
                                 }
                             }
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);

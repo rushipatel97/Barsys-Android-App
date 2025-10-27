@@ -6,17 +6,17 @@
 
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="285dp"
         app:cardCornerRadius="25dp">
 
-        <eightbitlab.com.blurview.BlurView
+   <!--     <eightbitlab.com.blurview.BlurView
             android:id="@+id/blurView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="match_parent" />-->
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="285dp"
             android:background="@color/device_box_bg">
 
             <RelativeLayout
@@ -69,6 +69,7 @@
                     android:textColor="@color/white"
                     android:textSize="@dimen/_11ssp" />
                 <TextView
+                    android:id="@+id/lblFinalName"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/sf_pro_display_regular"
@@ -76,7 +77,6 @@
                     android:layout_marginTop="@dimen/_5sdp"
                     android:layout_marginEnd="@dimen/_12sdp"
                     android:letterSpacing="0.02"
-                    android:text="BARSYS_CST2B01220"
                     android:textColor="@color/white_transparent2"
                     android:textSize="@dimen/_13ssp" />
 
