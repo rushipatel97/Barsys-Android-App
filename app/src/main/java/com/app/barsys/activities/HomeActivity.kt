@@ -78,7 +78,9 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.databinding.DialogChangeDeviceNameBinding
 import com.app.barsys.databinding.DialogDeviceNameConfirmBinding
+import com.app.barsys.databinding.DialogNamechangesSuccessfulBinding
 import com.app.barsys.databinding.DialogWrongDeviceBinding
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.eventmapping.PropertiesEvent
@@ -1452,8 +1454,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
                 mBindedService!!.disconnectble(this)
                 UserNewEventService.deviceDisconnectedAnalyticsEvent(
-                    context = this,
-                    legacyId = "Nil"
+                    context = this
                 )
             }
         }
@@ -1483,30 +1484,21 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
         blurView.clipToOutline = true
         blurView.setBlurRadius(20f)*/
-        if (connectDeviceName.contains("BARSYS_360BN".toUpperCase())){
-            binding.hitName.text ="BARSYS_360BN"
-
-        }else if (connectDeviceName.contains("BARSYS_360WN".toUpperCase())){
-            binding.hitName.text ="BARSYS_360WN"
-
-        }else if (connectDeviceName.contains("BARSYS_CST2BN".toUpperCase())){
-            binding.hitName.text ="BARSYS_CST2BN"
-
-        }else if (connectDeviceName.contains("BARSYS_CST2SN".toUpperCase())){
-            binding.hitName.text ="BARSYS_CST2SN"
-
-        }else{
-            binding.hitName.text ="BARSYS_"
-
+        val name = connectDeviceName.trim().uppercase()
+        binding.hitName.text = when {
+            name.contains("BARSYS_360B") -> "BARSYS_360BN"
+            name.contains("BARSYS_360W") -> "BARSYS_360WN"
+            name.contains("BARSYS_CST2B") -> "BARSYS_CST2BN"
+            name.contains("BARSYS_CST2S") -> "BARSYS_CST2SN"
+            else -> "BARSYS_"
         }
         binding.lblCurrentDeviceName.text=connectDeviceName
         binding.closeImageView.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.disconnectble(this)
+            }
             dialog.dismiss()
         }
-        binding.deviceNameEt.filters = arrayOf(
-            InputFilter.AllCaps(),       // Force uppercase
-            InputFilter.LengthFilter(15) // Max 15 characters
-        )
 
         var customDeviceName = ""
         binding.deviceNameEt.addTextChangedListener(object : TextWatcher {
@@ -1515,17 +1507,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 // Enable button only if text changed from defaultName
                 binding.btnSave.isEnabled = s.toString() != customDeviceName
+                binding.deviceNameEt.filters = arrayOf(InputFilter.AllCaps())
 
-                val filtered = s.toString().replace(Regex("[^A-Z]"), "")
-                if (s.toString() != filtered) {
-                    binding.deviceNameEt.setText(filtered)
-                    binding.deviceNameEt.setSelection(filtered.length)
-                    return
-                }
-
-                // Enforce min 3 and max 15 characters
                 when {
-                    filtered.length < 3 -> {
+                    s.toString().length < 3 -> {
                         binding.btnSave.isEnabled = false
                         binding.btnSave.alpha = 0.5f
                         binding.lblValidation.visibility = View.VISIBLE
@@ -2394,9 +2379,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
         }
         else if (tag.equals("loginV1", ignoreCase = true)) {
-            val properties = PropertiesEvent(
-                phoneNumber = LoginFlowDialogs.phoneString
-            )
+
 
             if (LoginFlowDialogs.isFromLogin) {
                 val userModelUpdate = UserModelUpdate().getUser(jsonElement!!)
@@ -2435,10 +2418,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     Toast.LENGTH_LONG
                 ).show()
             }
-            if (LoginFlowDialogs.isFromLogin) {
-                UserNewEventService.getLoginOTPAnalyticsEvent(context = this, properties!!.toString())
-            }else{
-                UserNewEventService.signupGetOTPAnalyticsEvent(context = this, properties!!.toString())}
+
 
         }
         else if (tag.equals("verifyPhone", ignoreCase = true)) {
@@ -2473,12 +2453,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 if (LoginFlowDialogs.isFromLogin) { UserNewEventService.loginSuccessfulAnalyticsEventWithPhone(context = this,
                     properties!!.toString()
                 )
-                }else{
-               /*     UserNewEventService.signupSuccessfulOTPAnalyticsEvent(context = this,
-                        properties!!.toString()
-                    )*/
                 }
-
                 if (LoginFlowDialogs.isFromLogin) {
                     if (LoginFlowDialogs.checkAllDataUpdated(this)) {
                         val intent = Intent(this, HomeActivity::class.java)
@@ -2565,6 +2540,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
             Config.setPrefBoolean(Constants.preferenceOne, true)
             Config.setPrefBoolean(Constants.preferenceTwo, true)
+            UserNewEventService.signupSuccessfulAnalyticsEvent(context = this)
             Handler().postDelayed(kotlinx.coroutines.Runnable {
                 if (LoginFlowDialogs.preferenceTwoDialog != null && !LoginFlowDialogs.preferenceTwoDialog!!.isShowing) {
                     showToast(resources.getString(R.string.str_preferences_are_registered))
@@ -3660,6 +3636,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         } else {
                             isMixerQtyAvailable = true
                         }
+                        UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
 
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -3681,6 +3658,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 }
             } else {
+                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
@@ -4437,10 +4415,27 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.isCancellDrink = true
                 mBindedService!!.sendMessage("241${binding.lblFinalName.text}")
-                mBindedService!!.disconnectble(this)
+
             }
 
             dialog1.dismiss()
+            dialog.dismiss()
+            successfullDeviceNameDialog()
+        }
+        dialog.show()
+    }
+    fun successfullDeviceNameDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        val binding = DialogNamechangesSuccessfulBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
+
+
+        binding.btnSave.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.disconnectble(this)
+            }
             dialog.dismiss()
         }
         dialog.show()

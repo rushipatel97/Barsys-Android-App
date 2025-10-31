@@ -13,6 +13,7 @@ data class AnalyticsRequest(
     @SerializedName("recipe_source") val recipe_source: String? = null,
     @SerializedName("schema_version") val schemaVersion: String,
     @SerializedName("session") val session: SessionEvent,
+    @SerializedName("source") val source: SourceEvent,
     @SerializedName("timestamp") val timestamp: String,
     @SerializedName("user") val user: UsersEvent,
 

@@ -33,6 +33,7 @@ import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
 import com.app.barsys.database.PlayListsTable
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.CuratedIngredientsBaseModel
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.CuratedMixersBaseModel
@@ -708,6 +709,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                         } else {
                             isMixerQtyAvailable = true
                         }
+                        UserNewEventService.craftBeginAnalyticsEvent(context = requireActivity(), recipe = recipeModel, legacyId = "Nil")
 
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -730,6 +732,7 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                     }
                 }
             } else {
+                UserNewEventService.craftBeginAnalyticsEvent(context = requireActivity(), recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(requireContext(), PouringActivity::class.java)
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)

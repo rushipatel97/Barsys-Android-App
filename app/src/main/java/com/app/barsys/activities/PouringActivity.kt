@@ -323,6 +323,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     ).show()
                 }
             }
+          UserNewEventService.craftCancelledAnalyticsEvent(result, drinksListArr)
             cancelledWithOutCompletionCustomEvent()
         } else if (s.equals("Bluetooth", ignoreCase = true)) {
             mBindedService!!.sendMessage(message)
@@ -360,13 +361,13 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         if (message.contains("217,405") || message.equals("219,405", ignoreCase = true)) {
             //waiting for glass
             isWaitingForGlass = true
+            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
             if (message.contains("217,405")) {
                 runOnUiThread { showPlaceGlass() }
             } else {
                 runOnUiThread { showPlaceGlassWithInfo() }
             }
 
-            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
             Log.e("checkGlass", "waiting glass: " + message)
         } else if (message.equals("217,401", ignoreCase = true) || message.equals(
                 "219,401",
@@ -470,6 +471,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         break
                     }
                 }
+               UserNewEventService.craftCompletedAnalyticsEvent(context = this,)
 
                 if (isAdditionalIngredient) {
                     val intent = Intent(this, PouringCompleteActivity::class.java)
@@ -531,6 +533,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
                 isCancelled = true
             }
+            UserNewEventService.craftCancelledAnalyticsEvent(result, drinksListArr)
             cancelledWithOutCompletionCustomEvent()
             Log.e("checkGlass", "no msg: " + message)
         } else if (message.equals("221,401", ignoreCase = true)) {

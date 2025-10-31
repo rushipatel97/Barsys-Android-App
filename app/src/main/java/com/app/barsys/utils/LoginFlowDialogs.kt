@@ -35,6 +35,7 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.eventmapping.PropertiesEvent
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CountryDetailsModel
@@ -128,6 +129,10 @@ class LoginFlowDialogs {
 
                         this.isFromLogin = true
                         this.phoneString = phoneString
+                        val properties = PropertiesEvent(
+                            phoneNumber = phoneString
+                        )
+                        UserNewEventService.getLoginOTPAnalyticsEvent(context = context, properties!!.toString())
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
 
                         Config.setPrefString("dialCode", codeTextView.text.toString().trim())
@@ -182,7 +187,7 @@ class LoginFlowDialogs {
             val privacyPolicyCb = dialog.findViewById<CheckBox>(R.id.privacyPolicyCb)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
-            UserNewEventService.loginSuccessfulAnalyticsEvent(context = context)
+            UserNewEventService.signupBeginAnalyticsEvent(context = context)
 
             val termsOfUseTextView = dialog.findViewById<TextView>(R.id.termsOfUseTextView)
             val privacyPolicyTv = dialog.findViewById<TextView>(R.id.privacyPolicyTv)
@@ -245,6 +250,11 @@ class LoginFlowDialogs {
 
                         phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                         phoneString = phoneString.replace("+", "%2B")
+                        val properties = PropertiesEvent(
+                            phoneNumber = phoneString
+                        )
+
+                        UserNewEventService.signupGetOTPAnalyticsEvent(context = context, properties!!.toString())
 
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
                         this.isFromLogin = false
