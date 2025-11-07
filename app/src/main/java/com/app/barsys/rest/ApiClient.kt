@@ -16,10 +16,10 @@ object ApiClient {
 //    private const val Base_Url_parent_child_logic = "https://api-ng-lsp40py.uc.gateway.dev/api/" with TOKEN --> val token = "54c5b51b07b0790e2dc90702658b1e4d"
 
     //production
-    private const val BASE_URL = "https://api-ng.barsys.com/api/"
+   // private const val BASE_URL = "https://api-ng.barsys.com/api/"
 
     //development
-//    private const val BASE_URL = "https://ci.api-ng.barsys.com/api/"
+    private const val BASE_URL = "https://ci.api-ng.barsys.com/api/"
 
     private const val BASE_URL_MEDYO = "https://barsys-01-lsp40py.uc.gateway.dev/api/"
     private const val BASE_URL_ZIP_CODE = "https://ziptasticapi.com/"

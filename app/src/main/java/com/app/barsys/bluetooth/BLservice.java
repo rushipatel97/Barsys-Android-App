@@ -147,6 +147,7 @@ public class BLservice implements DataListener {
         }
     };
     private String deviceName;
+    private String machineName;
     private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -326,8 +327,8 @@ public class BLservice implements DataListener {
                     activity.runOnUiThread(() -> {
                         dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                            String machineName = gatt.getDevice().getName();
-                            if (machineName.toUpperCase().contains("barsys_C".toUpperCase()) || machineName.toUpperCase().contains("barsys_CST2SN".toUpperCase())|| machineName.toUpperCase().contains("barsys_CST2BN".toUpperCase())) {
+                            machineName = gatt.getDevice().getName();
+                        if (machineName.toUpperCase().contains("barsys_C".toUpperCase()) || machineName.toUpperCase().contains("barsys_CST2SN".toUpperCase())|| machineName.toUpperCase().contains("barsys_CST2BN".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceNameCoaster(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForControlCenter();
@@ -336,7 +337,8 @@ public class BLservice implements DataListener {
                                     ((RecipeActivity) activity).saveDeviceNameCoaster(machineName.trim());
                                 }
                                 if (activity instanceof HomeActivity){
-                                    if (!machineName.contains("BARSYS_CST2BN".toUpperCase()) || !machineName.contains("BARSYS_CST2SN".toUpperCase())) {
+                                    if (!(machineName.toUpperCase().contains("BARSYS_CST2BN") ||
+                                            machineName.toUpperCase().contains("BARSYS_CST2SN"))) {
                                         ((HomeActivity) activity).changeDeviceNameDialog(machineName);
                                     }
                                 }
@@ -364,7 +366,8 @@ public class BLservice implements DataListener {
                                 }
                             }
                             if (activity instanceof HomeActivity){
-                                if (!machineName.contains("BARSYS_360BN".toUpperCase()) || !machineName.contains("BARSYS_360WN".toUpperCase())) {
+                                if (!(machineName.toUpperCase().contains("BARSYS_360BN") ||
+                                        machineName.toUpperCase().contains("BARSYS_360WN"))) {
                                     ((HomeActivity) activity).changeDeviceNameDialog(machineName);
                                 }
                             }
@@ -392,6 +395,7 @@ public class BLservice implements DataListener {
                             }
                         }*/
                     });
+
                     String machineNumber = gatt.getDevice().getAddress();
                     String machineName = gatt.getDevice().getName();
                     Interchange.setConnectedDevice(gatt.getDevice());
@@ -906,5 +910,8 @@ public class BLservice implements DataListener {
     // Getter method for name
     public String getName() {
         return deviceName;
+    }
+    public String getMachineName() {
+        return machineName;
     }
 }

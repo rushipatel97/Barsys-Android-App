@@ -78,7 +78,9 @@ import com.app.barsys.database.UserInventoryBaseModel
 import com.app.barsys.database.UserInventoryMixerModel
 import com.app.barsys.database.UserPlayListRecipes
 import com.app.barsys.database.UserPlayListsTable
+import com.app.barsys.databinding.DialogChangeDeviceNameBinding
 import com.app.barsys.databinding.DialogDeviceNameConfirmBinding
+import com.app.barsys.databinding.DialogNamechangesSuccessfulBinding
 import com.app.barsys.databinding.DialogWrongDeviceBinding
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.fragments.ControlCenterFragment
@@ -1468,39 +1470,42 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.setContentView(binding.root)
 
 
-      /*  val blurView = dialog.findViewById<BlurView>(R.id.blurView)
-        val radius = 20f
+        /*  val blurView = dialog.findViewById<BlurView>(R.id.blurView)
+          val radius = 20f
 
-        val decorView = window.decorView
-        val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
-        blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
-        blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
-        blurView.clipToOutline = true
-        blurView.setBlurRadius(20f)*/
-        if (connectDeviceName.contains("BARSYS_360BN".toUpperCase())){
-            binding.hitName.text ="BARSYS_360BN"
-
-        }else if (connectDeviceName.contains("BARSYS_360WN".toUpperCase())){
-            binding.hitName.text ="BARSYS_360WN"
-
-        }else if (connectDeviceName.contains("BARSYS_CST2BN".toUpperCase())){
-            binding.hitName.text ="BARSYS_CST2BN"
-
-        }else if (connectDeviceName.contains("BARSYS_CST2SN".toUpperCase())){
-            binding.hitName.text ="BARSYS_CST2SN"
-
-        }else{
-            binding.hitName.text ="BARSYS_"
-
+          val decorView = window.decorView
+          val rootView = decorView.findViewById<ViewGroup>(android.R.id.content)
+          blurView.setupWith(rootView, RenderScriptBlur(this)).setBlurRadius(radius)
+          blurView.outlineProvider = ViewOutlineProvider.BACKGROUND
+          blurView.clipToOutline = true
+          blurView.setBlurRadius(20f)*/
+        val name = connectDeviceName.trim().uppercase()
+        binding.hitName.text = when {
+            name.contains("BARSYS_360B") -> "BARSYS_360BN"
+            name.contains("BARSYS360B") -> "BARSYS_360BN"
+            name.contains("BASYS_360B") -> "BARSYS_360BN"
+            name.contains("BASYS360B") -> "BARSYS_360BN"
+            name.contains("BARSYS_360W") -> "BARSYS_360WN"
+            name.contains("BARSYS360W") -> "BARSYS_360WN"
+            name.contains("BASYS_360W") -> "BARSYS_360WN"
+            name.contains("BASYS360W") -> "BARSYS_360WN"
+            name.contains("BARSYS_CST2B") -> "BARSYS_CST2BN"
+            name.contains("BARSYSCST2B") -> "BARSYS_CST2BN"
+            name.contains("BASYS_CST2B") -> "BARSYS_CST2BN"
+            name.contains("BASYSCST2B") -> "BARSYS_CST2BN"
+            name.contains("BARSYS_CST2S") -> "BARSYS_CST2SN"
+            name.contains("BARSYSCST2S") -> "BARSYS_CST2SN"
+            name.contains("BASYSCST2S") -> "BARSYS_CST2SN"
+            name.contains("BASYS_CST2S") -> "BARSYS_CST2SN"
+            else -> "BARSYS_"
         }
         binding.lblCurrentDeviceName.text=connectDeviceName
         binding.closeImageView.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.disconnectble(this)
+            }
             dialog.dismiss()
         }
-        binding.deviceNameEt.filters = arrayOf(
-            InputFilter.AllCaps(),       // Force uppercase
-            InputFilter.LengthFilter(15) // Max 15 characters
-        )
 
         var customDeviceName = ""
         binding.deviceNameEt.addTextChangedListener(object : TextWatcher {
@@ -1509,17 +1514,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 // Enable button only if text changed from defaultName
                 binding.btnSave.isEnabled = s.toString() != customDeviceName
-
-                val filtered = s.toString().replace(Regex("[^A-Z]"), "")
-                if (s.toString() != filtered) {
-                    binding.deviceNameEt.setText(filtered)
-                    binding.deviceNameEt.setSelection(filtered.length)
-                    return
-                }
-
-                // Enforce min 3 and max 15 characters
+                binding.deviceNameEt.filters = arrayOf(InputFilter.AllCaps())
                 when {
-                    filtered.length < 3 -> {
+                    s.toString().length < 3 -> {
                         binding.btnSave.isEnabled = false
                         binding.btnSave.alpha = 0.5f
                         binding.lblValidation.visibility = View.VISIBLE
@@ -1533,16 +1530,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             }
 
-            override fun afterTextChanged(s: Editable?) {}
+            override fun afterTextChanged(s: Editable?) {
+                binding.btnSave.text = "Verify"
+            }
         })
         binding.btnSave.setOnClickListener {
-           val defaultName = binding.hitName.text.toString().trim()
+            val defaultName = binding.hitName.text.toString().trim()
             val userSetName = binding.deviceNameEt.text.toString().trim()
-             customDeviceName = "$defaultName$userSetName"
+            customDeviceName = "$defaultName$userSetName"
             if (binding.btnSave.text.equals("Verify")) {
-                verifyDevice(customDeviceName,binding.lblValidation,binding.btnSave)
-            }else {
-                saveDevice(customDeviceName, connectDeviceName,dialog)
+                verifyDevice(customDeviceName, binding.lblValidation, binding.btnSave)
+            } else {
+                saveDevice(customDeviceName, connectDeviceName, dialog)
             }
         }
         dialog.show()
@@ -2048,24 +2047,28 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 .insertAll(buParentsIngredientList)
             AppDatabase.getDatabase(this)?.buParentIngredientDao()?.all
             incrementApiCall()
-        } else if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.FreeMixOrderCall, ignoreCase = true)) {
             val jsonObject = jsonElement?.asJsonObject
             Config.getJsonString(jsonObject, "msg")
             FreeMixerDialog(this).showdialog()
-        } else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
+        }
+        else if (tag.equals(GetExploreVideos, ignoreCase = true)) {
             println("GetExplore $jsonElement")
             val exploreVideoModels: ArrayList<ExploreVideoModel> =
                 ExploreVideoModel.getAllExploreVideos(jsonElement!!)
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.exploreVideosDao()!!.insertAll(exploreVideoModels)
             incrementApiCall()
-        } else if (tag.equals(GetBlogs, ignoreCase = true)) {
+        }
+        else if (tag.equals(GetBlogs, ignoreCase = true)) {
             val blogsModels: ArrayList<BlogsModel> = BlogsModel.getBlogs(jsonElement!!)
             AppDatabase.getDatabase(this)!!.blogsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.blogsDao()!!.insertAll(blogsModels)
 
             incrementApiCall()
-        } else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(RecipeApiCall, ignoreCase = true)) {
             val recipeModels: ArrayList<RecipeModel> = RecipeModel().getAllRecipe(jsonElement!!)
             if (!recipeModels.isNullOrEmpty()) {
                 Constants.normalizeRecipeModels(recipeModels)
@@ -2101,7 +2104,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             AppDatabase.getDatabase(this)!!.recipeDao()!!.update(recipeModelss)
 
             incrementApiCall()
-        } else if (tag.equals(PlayListApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(PlayListApiCall, ignoreCase = true)) {
             val playLists: ArrayList<PlayListsTable> = PlayListsTable.getPlayLists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.playlistDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.playlistDao()!!.insertAll(playLists)
@@ -2121,97 +2125,115 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             }
 
             incrementApiCall()
-        } else if (tag.equals(UserMixlogists, ignoreCase = true)) {
+        }
+        else if (tag.equals(UserMixlogists, ignoreCase = true)) {
             val mixologistModels: ArrayList<MixologistModel> =
                 MixologistModel.getMixologists(jsonElement!!)
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.mixologistsDao()!!.insertAll(mixologistModels)
 
             incrementApiCall()
-        } else if (tag.equals(getBarsData, ignoreCase = true)) {
+        }
+        else if (tag.equals(getBarsData, ignoreCase = true)) {
             val barsList: ArrayList<BarsModel> = BarsModel.getBarsList(jsonElement!!)
             AppDatabase.getDatabase(this)!!.barsDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.barsDao()!!.insertAll(barsList)
 
             incrementApiCall()
-        } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
             val ingredients: ArrayList<IngredientsBrand> = getIngredientsBrand(jsonElement!!)
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
 
             incrementApiCall()
-        } else if (tag.equals(IngredientMixerApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(IngredientMixerApiCall, ignoreCase = true)) {
             val mixers: java.util.ArrayList<MixersTable> = MixersTable.getMixers(jsonElement)
             AppDatabase.getDatabase(this)?.mixersDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.mixersDao()?.insertAll(mixers)
             incrementApiCall()
-        } else if (tag.equals(IngredientsApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(IngredientsApiCall, ignoreCase = true)) {
             val ingredients: java.util.ArrayList<IngredientsTable> =
                 IngredientsTable.getIngredients(jsonElement)
             AppDatabase.getDatabase(this)?.ingredientsDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.ingredientsDao()?.insertAll(ingredients)
             incrementApiCall()
-        } else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(IngredientsBrandCall, ignoreCase = true)) {
             val ingredients = getIngredientsBrand(jsonElement!!)
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.ingredientsBrandDao()!!.insertAll(ingredients)
             incrementApiCall()
-        } else if (tag.equals(SearchMappingApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(SearchMappingApiCall, ignoreCase = true)) {
             val searchMapping: java.util.ArrayList<SearchMappingModel> =
                 getSearchMapping(jsonElement)
             AppDatabase.getDatabase(this)!!.searchMappingDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.searchMappingDao()!!.insertAll(searchMapping)
             incrementApiCall()
-        } else if (tag.equals(GarnishApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(GarnishApiCall, ignoreCase = true)) {
             val ingredients: java.util.ArrayList<GarnishTable> = getAllGarnish(jsonElement)
             AppDatabase.getDatabase(this)!!.garnishDao()!!.deleteAll()
             AppDatabase.getDatabase(this)!!.garnishDao()!!.insertAll(ingredients)
             incrementApiCall()
-        } else if (tag.equals(GlassApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(GlassApiCall, ignoreCase = true)) {
             val ingredients: java.util.ArrayList<GlassModel> = GlassModel.getAllGlass(jsonElement)
             AppDatabase.getDatabase(this)?.glassDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.glassDao()?.insertAll(ingredients)
             incrementApiCall()
-        } else if (tag.equals(IceApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(IceApiCall, ignoreCase = true)) {
             val iceModels: java.util.ArrayList<IceModel> = IceModel.getAllIce(jsonElement)
             AppDatabase.getDatabase(this)?.iceDao()?.deleteAll()
             AppDatabase.getDatabase(this)?.iceDao()?.insertAll(iceModels)
             incrementApiCall()
-        } else if (tag.equals(UserInventoryBaseGetApiCallL, ignoreCase = true)) {
+        }
+        else if (tag.equals(UserInventoryBaseGetApiCallL, ignoreCase = true)) {
             val userFavoritesModels: java.util.ArrayList<UserInventoryBaseModel> =
                 UserInventoryBaseModel.getAllBaseInventory(jsonElement)
             AppDatabase.getDatabase(this)!!.userInventoryBaseDao().deleteAll()
             AppDatabase.getDatabase(this)!!.userInventoryBaseDao().insertAll(userFavoritesModels)
             incrementApiCall()
-        } else if (tag.equals(UserInventoryMixerGetApiCallL, ignoreCase = true)) {
+        }
+        else if (tag.equals(UserInventoryMixerGetApiCallL, ignoreCase = true)) {
             val userFavoritesModels: java.util.ArrayList<UserInventoryMixerModel> =
                 UserInventoryMixerModel.getAllMixerInventory(jsonElement)
             AppDatabase.getDatabase(this)!!.userInventoryMixerDao().deleteAll()
             AppDatabase.getDatabase(this)!!.userInventoryMixerDao().insertAll(userFavoritesModels)
             incrementApiCall()
-        } else if (tag.equals(GetUserPlaylistMapping, ignoreCase = true)) {
+        }
+        else if (tag.equals(GetUserPlaylistMapping, ignoreCase = true)) {
             val userPlayListRecipess: java.util.ArrayList<UserPlayListRecipes> =
                 UserPlayListRecipes.getAllRecipes(jsonElement)
             AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao().deleteAll()
             AppDatabase.getDatabase(this)!!.userPlaylistRecipeDao().insertAll(userPlayListRecipess)
             incrementApiCall()
-        } else if (tag.equals(GetUserFavoritesApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(GetUserFavoritesApiCall, ignoreCase = true)) {
             val userFavoritesModels: java.util.ArrayList<UserFavoritesModel> =
                 UserFavoritesModel.getUserFavorite(jsonElement)
             AppDatabase.getDatabase(this)!!.favRecipeDao().deleteAll()
             AppDatabase.getDatabase(this)!!.favRecipeDao().insertAll(userFavoritesModels)
             incrementApiCall()
-        } else if (tag.equals(GetUserPlaylist, ignoreCase = true)) {
+        }
+        else if (tag.equals(GetUserPlaylist, ignoreCase = true)) {
             val userPlayListsTables: List<UserPlayListsTable> =
                 UserPlayListsTable.getPlayListArray(jsonElement)
             AppDatabase.getDatabase(this)!!.userPlaylistDao().deleteAll()
             AppDatabase.getDatabase(this)!!.userPlaylistDao().insertAll(userPlayListsTables)
             incrementApiCall()
-        } else if (tag.equals(DeleteUserInventoryMixerGetApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(DeleteUserInventoryMixerGetApiCall, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_mixer_ingredient_removed))
-        } else if (tag.equals(Constants.DeleteUserInventoryBaseGetApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.DeleteUserInventoryBaseGetApiCall, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_liquor_ingredient_removed))
-        } else if (tag.equals(Constants.UserRecipeGetApiCall2, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.UserRecipeGetApiCall2, ignoreCase = true)) {
             var recipeModels: java.util.ArrayList<UserRecipeModel> =
                 UserRecipeModel().getAllUserRecipe(jsonElement!!)
             AppDatabase.getDatabase(this)?.userRecipeDao()?.deleteAll()
@@ -2255,7 +2277,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             )
             AppDatabase.getDatabase(this)?.userRecipeDao()?.update(recipeModelss)
             incrementApiCall()
-        } /*else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
+        }
+        /*else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.insert(stationModel!!)
             showToast(resources.getString(R.string.str_station_add_successfully))
@@ -2298,13 +2321,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         } else if (tag.equals(Constants.DeleteStations, ignoreCase = true)) {
             showToast(resources.getString(R.string.str_station_delete_successfully))
             upDateCreateScreenForStation()
-        }*/ else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
+        }*/
+        else if (tag.equals(Constants.PostStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!
                 .insert(stationModel!!)/*showToast(resources.getString(R.string.str_station_add_successfully))*/
             callGetStationsApi()
             upDateCreateScreenForStation()
-        } else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.PutStations, ignoreCase = true)) {
             val stationModel = StationModel().getStation(jsonElement!!)
             AppDatabase.getDatabase(this)?.stationDao()!!.update(
                 stationModel!!.station_name!!,
@@ -2320,7 +2345,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             Handler().postDelayed(Runnable {
                 overQtyStationUpdated = false
             }, 2000)
-        } else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.GetStations, ignoreCase = true)) {
             val stationModel = StationModel().getAllStations(jsonElement!!)
             if (stationModel.isNotEmpty()) {
                 if (validatestatedata(stationModel, this)) {
@@ -2342,14 +2368,15 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 partyModeConnectionAlert.hideDialog()
                 partyModeDialog.showDialog()
             }
-        } else if (tag.equals(
+        }
+        else if (tag.equals(
                 Constants.DeleteStations,
                 ignoreCase = true
-            )
-        ) {/*showToast(resources.getString(R.string.str_station_delete_successfully))*/
+            )) {/*showToast(resources.getString(R.string.str_station_delete_successfully))*/
             callGetStationsApi()
             upDateCreateScreenForStation()
-        } else if (tag.equals(Constants.FirstVersionApiCall, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.FirstVersionApiCall, ignoreCase = true)) {
             val versionList = VersionModel().getVersionList(jsonElement!!)
 
             if (!versionList.isNullOrEmpty()) {
@@ -2358,7 +2385,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
 
             incrementApiCall()
 
-        } else if (tag.equals("loginV1", ignoreCase = true)) {
+        }
+        else if (tag.equals("loginV1", ignoreCase = true)) {
+
+
             if (LoginFlowDialogs.isFromLogin) {
                 val userModelUpdate = UserModelUpdate().getUser(jsonElement!!)
                 if (userModelUpdate != null) {
@@ -2397,19 +2427,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 ).show()
             }
 
-        } else if (tag.equals("verifyPhone", ignoreCase = true)) {
+
+        }
+        else if (tag.equals("verifyPhone", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 LoginFlowDialogs.confirmCodeDialog(
                     this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             }
-        } else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
+        }
+        else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
             if (jsonElement is JsonObject) {
                 LoginFlowDialogs.confirmCodeDialog(
                     this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
             }
-        } else if (tag.equals("signupOtp", ignoreCase = true)) {
+        }
+        else if (tag.equals("signupOtp", ignoreCase = true)) {
             if (jsonElement!!.asBoolean) {
                 Config.setPrefBoolean(Constants.codeVerified, true)
                 LoginFlowDialogs.cancelCountDownTimer()
@@ -2431,15 +2465,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             } else {
                 showToast(resources.getString(R.string.str_please_enter_valid_otp))
             }
-        } else if (tag.equals("signupApiCall", ignoreCase = true)) {
+        }
+        else if (tag.equals("signupApiCall", ignoreCase = true)) {
             parseLoginSignup(jsonElement, false, "")
             showToast(resources.getString(R.string.str_mobile_number_is_registered))
-        } else if (tag.equals("updateUser", ignoreCase = true)) {
+        }
+        else if (tag.equals("updateUser", ignoreCase = true)) {
             val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
             Config.setPrefLong(Constants.userDob, userModelUpdate!!.dateOfBirth)
             showToast(resources.getString(R.string.str_dob_is_registered))
             LoginFlowDialogs.enterNameDialog(this)
-        } else if (tag.equals("updateUserForName", ignoreCase = true)) {
+        }
+        else if (tag.equals("updateUserForName", ignoreCase = true)) {
             val userModelUpdate = UserModelUpdate.getUser(jsonElement!!)
             Config.setPrefString(Constants.userName, userModelUpdate!!.username)
             showToast(resources.getString(R.string.str_user_name_is_registered))
@@ -2454,7 +2491,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 startActivity(intent)
                 finishAffinity()
             }
-        } else if (tag.equals(Constants.GetPreferenceQuestion, ignoreCase = true)) {
+        }
+        else if (tag.equals(Constants.GetPreferenceQuestion, ignoreCase = true)) {
             val preferenceQuestionList =
                 PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
             if (preferenceQuestionList.isNotEmpty()) {
@@ -2467,7 +2505,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     )
                 }, 50)
             }
-        } else if (tag.equals(Constants.AddPreferenceQuestion, true)) {
+        }
+        else if (tag.equals(Constants.AddPreferenceQuestion, true)) {
             Config.setPrefBoolean(Constants.preferenceOne, true)
             Handler().postDelayed(kotlinx.coroutines.Runnable {
                 if (LoginFlowDialogs.preferenceDialog != null && !LoginFlowDialogs.preferenceDialog!!.isShowing) {
@@ -2477,7 +2516,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             }, 50)
 
-        } else if (tag.equals(Constants.GetLastPreferenceQuestion, true)) {
+        }
+        else if (tag.equals(Constants.GetLastPreferenceQuestion, true)) {
             val preferenceQuestionList =
                 PreferenceQuestionsModel.getPreferenceQuestionList(jsonElement!!)
             if (preferenceQuestionList.isNotEmpty()) {
@@ -2485,7 +2525,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             } else {
                 showToast("No Data Found")
             }
-        } else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
+        }
+        else if (tag.equals(Constants.AddLastPreferenceQuestion, true)) {
             Config.setPrefBoolean(Constants.preferenceOne, true)
             Config.setPrefBoolean(Constants.preferenceTwo, true)
             Handler().postDelayed(kotlinx.coroutines.Runnable {
@@ -2499,12 +2540,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     finishAffinity()
                 }
             }, 50)
-        } else if (tag.equals(CheckCoasterConnection, true)) {
+        }
+        else if (tag.equals(CheckCoasterConnection, true)) {
             println("CheckCoasterConnection $jsonElement")
             deviceConnected = jsonElement.toString()
             getExploreCoasterVideos(this, GetExploreCoasterVideos)
 
-        } else if (tag.equals(GetExploreCoasterVideos, true)) {
+        }
+        else if (tag.equals(GetExploreCoasterVideos, true)) {
             println("GetExploreCoasterVideos $jsonElement")
             val exploreVideoModels: ArrayList<ExploreVideoCoaster> =
                 ExploreVideoCoaster.getAllExploreVideos(jsonElement!!)
@@ -2512,7 +2555,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             isIngredients = ""
             setLogic(deviceConnected)
 
-        } else if (tag.equals(CheckBarsys360Connection, true)) {
+        }
+        else if (tag.equals(CheckBarsys360Connection, true)) {
             println("CheckBarsys360Connection $jsonElement")
             deviceConnected = jsonElement.toString()
             isIngredients = ""
@@ -4286,24 +4330,24 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
         apiService.deviceVerifyServiceCall("device/name/verify",customDeviceName, accessToken)
             .enqueue(object : Callback<JsonElement> {
-            override fun onResponse(
-                call: Call<JsonElement>, response: Response<JsonElement>
-            ) {
-                val responseString = response.body()?.toString()
-                val jsonElement = JsonParser.parseString(responseString)
-                Log.e("jsonElement", "onResponse: $jsonElement")
-                if (jsonElement.asBoolean == false) {
-                    lblValidation.visibility = View.VISIBLE
-                    lblValidation.text = "Verified. Tap ‘Save’ to save changes."
-                    lblValidation.setTextColor(resources.getColor(R.color.green))
-                    btnSave.text = "Save"
-                }else{
-                    lblValidation.visibility = View.VISIBLE
-                    lblValidation.text = "($customDeviceName) is already taken."
-                    lblValidation.setTextColor(resources.getColor(R.color.dark_red))
-                    btnSave.text = "Verify"
+                override fun onResponse(
+                    call: Call<JsonElement>, response: Response<JsonElement>
+                ) {
+                    val responseString = response.body()?.toString()
+                    val jsonElement = JsonParser.parseString(responseString)
+                    Log.e("jsonElement", "onResponse: $jsonElement")
+                    if (jsonElement.asBoolean == false) {
+                        lblValidation.visibility = View.VISIBLE
+                        lblValidation.text = "Verified. Tap ‘Save’ to save changes."
+                        lblValidation.setTextColor(resources.getColor(R.color.green))
+                        btnSave.text = "Save"
+                    }else{
+                        lblValidation.visibility = View.VISIBLE
+                        lblValidation.text = "($customDeviceName) is already taken."
+                        lblValidation.setTextColor(resources.getColor(R.color.dark_red))
+                        btnSave.text = "Verify"
+                    }
                 }
-            }
                 override fun onFailure(call: Call<JsonElement>, t: Throwable) {
                     Log.e("verifyDevice", "${t.message}")
                 }
@@ -4316,23 +4360,23 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         apiService.deviceSaveServiceCall("device/name/save",
             userID.toString(),oldDeviceName, customDeviceName,accessToken)
             .enqueue(object : Callback<JsonElement> {
-            override fun onResponse(
-                call: Call<JsonElement>, response: Response<JsonElement>
-            ) {
-              runCatching {
-                  val responseString = response.body()?.toString()
-                  val jsonElement = JsonParser.parseString(responseString)
-                  val jsonArray = JsonParser.parseString(responseString).asJsonArray
-                  var newDeviceName = ""
-                  for (item in jsonArray) {
-                      val obj = item.asJsonObject
-                      newDeviceName = obj.get("new_device_name").asString
-                      Log.d("NewDeviceName", newDeviceName)
-                  }
-                  Log.e("jsonElement", "onResponse: $jsonElement")
-                  confirmDeviceNameDialog(newDeviceName,dialog)
-              }
-            }
+                override fun onResponse(
+                    call: Call<JsonElement>, response: Response<JsonElement>
+                ) {
+                    runCatching {
+                        val responseString = response.body()?.toString()
+                        val jsonElement = JsonParser.parseString(responseString)
+                        val jsonArray = JsonParser.parseString(responseString).asJsonArray
+                        var newDeviceName = ""
+                        for (item in jsonArray) {
+                            val obj = item.asJsonObject
+                            newDeviceName = obj.get("new_device_name").asString
+                            Log.d("NewDeviceName", newDeviceName)
+                        }
+                        Log.e("jsonElement", "onResponse: $jsonElement")
+                        confirmDeviceNameDialog(newDeviceName,dialog)
+                    }
+                }
                 override fun onFailure(call: Call<JsonElement>, t: Throwable) {
                     Log.e("saveDevice", "${t.message}")
                 }
@@ -4357,10 +4401,27 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (mBindedService != null && mBindedService!!.btConnect) {
                 mBindedService!!.isCancellDrink = true
                 mBindedService!!.sendMessage("241${binding.lblFinalName.text}")
-                mBindedService!!.disconnectble(this)
+
             }
 
             dialog1.dismiss()
+            dialog.dismiss()
+            successfullDeviceNameDialog()
+        }
+        dialog.show()
+    }
+    fun successfullDeviceNameDialog() {
+        val dialog = Dialog(this, R.style.CustomDialogStyle)
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.setCancelable(false)
+        val binding = DialogNamechangesSuccessfulBinding.inflate(layoutInflater)
+        dialog.setContentView(binding.root)
+
+
+        binding.btnSave.setOnClickListener {
+            if (mBindedService != null && mBindedService!!.btConnect) {
+                mBindedService!!.disconnectble(this)
+            }
             dialog.dismiss()
         }
         dialog.show()
