@@ -29,6 +29,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.FrequentlyUsedIngredientsModel
 import com.app.barsys.database.FrequentlyUsedIngredientsRepository
+import com.app.barsys.eventmapping.DrinksListModel
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -97,6 +98,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var deviceName = ""
     private lateinit var repository: FrequentlyUsedIngredientsRepository
     private var isFromMixologist: Boolean = false
+    private var drinksListArr = mutableListOf<DrinksListModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -323,7 +325,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     ).show()
                 }
             }
-          UserNewEventService.craftCancelledAnalyticsEvent(result, drinksListArr)
+          //UserNewEventService.craftCancelledAnalyticsEvent(recipeModel, drinksListArr)
             cancelledWithOutCompletionCustomEvent()
         } else if (s.equals("Bluetooth", ignoreCase = true)) {
             mBindedService!!.sendMessage(message)
@@ -471,7 +473,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         break
                     }
                 }
-               UserNewEventService.craftCompletedAnalyticsEvent(context = this,)
+              // UserNewEventService.craftCompletedAnalyticsEvent(context = this,recipeModel, drinksPouredArray = drinksListArr)
 
                 if (isAdditionalIngredient) {
                     val intent = Intent(this, PouringCompleteActivity::class.java)
@@ -533,7 +535,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
                 isCancelled = true
             }
-            UserNewEventService.craftCancelledAnalyticsEvent(result, drinksListArr)
+           // UserNewEventService.craftCancelledAnalyticsEvent(recipeModel, drinksListArr)
             cancelledWithOutCompletionCustomEvent()
             Log.e("checkGlass", "no msg: " + message)
         } else if (message.equals("221,401", ignoreCase = true)) {

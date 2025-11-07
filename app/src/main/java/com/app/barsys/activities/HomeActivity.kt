@@ -1487,9 +1487,21 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         val name = connectDeviceName.trim().uppercase()
         binding.hitName.text = when {
             name.contains("BARSYS_360B") -> "BARSYS_360BN"
+            name.contains("BARSYS360B") -> "BARSYS_360BN"
+            name.contains("BASYS_360B") -> "BARSYS_360BN"
+            name.contains("BASYS360B") -> "BARSYS_360BN"
             name.contains("BARSYS_360W") -> "BARSYS_360WN"
+            name.contains("BARSYS360W") -> "BARSYS_360WN"
+            name.contains("BASYS_360W") -> "BARSYS_360WN"
+            name.contains("BASYS360W") -> "BARSYS_360WN"
             name.contains("BARSYS_CST2B") -> "BARSYS_CST2BN"
+            name.contains("BARSYSCST2B") -> "BARSYS_CST2BN"
+            name.contains("BASYS_CST2B") -> "BARSYS_CST2BN"
+            name.contains("BASYSCST2B") -> "BARSYS_CST2BN"
             name.contains("BARSYS_CST2S") -> "BARSYS_CST2SN"
+            name.contains("BARSYSCST2S") -> "BARSYS_CST2SN"
+            name.contains("BASYSCST2S") -> "BARSYS_CST2SN"
+            name.contains("BASYS_CST2S") -> "BARSYS_CST2SN"
             else -> "BARSYS_"
         }
         binding.lblCurrentDeviceName.text=connectDeviceName
@@ -1508,7 +1520,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 // Enable button only if text changed from defaultName
                 binding.btnSave.isEnabled = s.toString() != customDeviceName
                 binding.deviceNameEt.filters = arrayOf(InputFilter.AllCaps())
-
                 when {
                     s.toString().length < 3 -> {
                         binding.btnSave.isEnabled = false
@@ -1524,16 +1535,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             }
 
-            override fun afterTextChanged(s: Editable?) {}
+            override fun afterTextChanged(s: Editable?) {
+                binding.btnSave.text = "Verify"
+            }
         })
         binding.btnSave.setOnClickListener {
-           val defaultName = binding.hitName.text.toString().trim()
+            val defaultName = binding.hitName.text.toString().trim()
             val userSetName = binding.deviceNameEt.text.toString().trim()
-             customDeviceName = "$defaultName$userSetName"
+            customDeviceName = "$defaultName$userSetName"
             if (binding.btnSave.text.equals("Verify")) {
-                verifyDevice(customDeviceName,binding.lblValidation,binding.btnSave)
-            }else {
-                saveDevice(customDeviceName, connectDeviceName,dialog)
+                verifyDevice(customDeviceName, binding.lblValidation, binding.btnSave)
+            } else {
+                saveDevice(customDeviceName, connectDeviceName, dialog)
             }
         }
         dialog.show()
