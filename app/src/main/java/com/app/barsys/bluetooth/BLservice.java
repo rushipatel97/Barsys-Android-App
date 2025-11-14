@@ -173,14 +173,16 @@ public class BLservice implements DataListener {
                     String bt_target_name1 = "barsys_c";
                     String bt_target_name = "barsys_c";
                     String bt_target_name2 = "barsys_c";
+                    String bt_target_name3 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                         bt_target_name = "barsys_360";
                         bt_target_name1 = "barsys360";
                         bt_target_name2 = "basys_360";
+                        bt_target_name3 = "Barsys_CSTB1000TestShailendra";
                     }
                     if (deviceName != null) {
                         //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase())) {
+                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase())|| deviceName.toUpperCase().contains(bt_target_name3.toUpperCase())) {
                             if (!hashMap.containsKey(deviceName)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
                                 if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {

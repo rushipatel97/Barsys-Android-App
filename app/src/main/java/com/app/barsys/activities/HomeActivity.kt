@@ -1515,21 +1515,18 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 // Enable button only if text changed from defaultName
                 binding.btnSave.isEnabled = s.toString() != customDeviceName
                 binding.deviceNameEt.filters = arrayOf(InputFilter.AllCaps())
-                when {
-                    s.toString().length < 3 -> {
-                        binding.btnSave.isEnabled = false
-                        binding.btnSave.alpha = 0.5f
-                        binding.lblValidation.visibility = View.VISIBLE
-                        binding.lblValidation.text = "Minimum 3 characters required"
-                    }
-                    else -> {
+              if (s.toString().length >= 4){
                         binding.btnSave.isEnabled = true
                         binding.btnSave.alpha = 1.0f
                         binding.lblValidation.visibility = View.GONE
+                    } else{
+                        binding.btnSave.isEnabled = false
+                        binding.btnSave.alpha = 0.5f
+                        binding.lblValidation.visibility = View.VISIBLE
+                        binding.lblValidation.text = "Minimum 4 characters required"
                     }
                 }
-            }
-
+            
             override fun afterTextChanged(s: Editable?) {
                 binding.btnSave.text = "Verify"
             }
@@ -1537,11 +1534,13 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         binding.btnSave.setOnClickListener {
             val defaultName = binding.hitName.text.toString().trim()
             val userSetName = binding.deviceNameEt.text.toString().trim()
-            customDeviceName = "$defaultName$userSetName"
-            if (binding.btnSave.text.equals("Verify")) {
-                verifyDevice(customDeviceName, binding.lblValidation, binding.btnSave)
-            } else {
-                saveDevice(customDeviceName, connectDeviceName, dialog)
+            if (!userSetName.isEmpty()){
+                customDeviceName = "$defaultName$userSetName"
+                if (binding.btnSave.text.equals("Verify")) {
+                    verifyDevice(customDeviceName, binding.lblValidation, binding.btnSave)
+                } else {
+                    confirmDeviceNameDialog(customDeviceName, connectDeviceName,dialog)
+                }
             }
         }
         dialog.show()
@@ -4353,6 +4352,30 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             })
     }
+    private fun reVerifyDevice(customDeviceName: String, connectDeviceName : String,lblValidation: TextView,dialog: Dialog) {
+        val accessToken: String = getPrefString(authToken)!!
+        val apiService: BarsysInterfaces = ApiClient.client?.create(BarsysInterfaces::class.java)!!
+        apiService.deviceVerifyServiceCall("device/name/verify",customDeviceName, accessToken)
+            .enqueue(object : Callback<JsonElement> {
+                override fun onResponse(
+                    call: Call<JsonElement>, response: Response<JsonElement>
+                ) {
+                    val responseString = response.body()?.toString()
+                    val jsonElement = JsonParser.parseString(responseString)
+                    Log.e("jsonElement", "onResponse: $jsonElement")
+                    if (jsonElement.asBoolean == false) {
+                        saveDevice(customDeviceName, connectDeviceName, dialog)
+                    }else{
+                        lblValidation.visibility = View.VISIBLE
+                        lblValidation.text = "($customDeviceName) is already taken."
+                        lblValidation.setTextColor(resources.getColor(R.color.dark_red))
+                    }
+                }
+                override fun onFailure(call: Call<JsonElement>, t: Throwable) {
+                    Log.e("verifyDevice", "${t.message}")
+                }
+            })
+    }
     private fun saveDevice(customDeviceName: String, oldDeviceName: String, dialog: Dialog) {
         val accessToken: String = getPrefString(authToken)!!
         val userID = getPrefInt(userId)!!
@@ -4373,8 +4396,14 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             newDeviceName = obj.get("new_device_name").asString
                             Log.d("NewDeviceName", newDeviceName)
                         }
+                        if (mBindedService != null && mBindedService!!.btConnect) {
+                            mBindedService!!.isCancellDrink = true
+                            mBindedService!!.sendMessage("241${newDeviceName}")
+                        }
+
+                        dialog.dismiss()
+                        successfullDeviceNameDialog()
                         Log.e("jsonElement", "onResponse: $jsonElement")
-                        confirmDeviceNameDialog(newDeviceName,dialog)
                     }
                 }
                 override fun onFailure(call: Call<JsonElement>, t: Throwable) {
@@ -4382,7 +4411,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             })
     }
-    fun confirmDeviceNameDialog(newDeviceName: String, dialog1: Dialog) {
+    fun confirmDeviceNameDialog(newDeviceName: String,connectDeviceName : String, dialog1: Dialog) {
         val dialog = Dialog(this, R.style.CustomDialogStyle)
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
         dialog.setCancelable(false)
@@ -4398,15 +4427,8 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             dialog.dismiss()
         }
         binding.btnSave.setOnClickListener {
-            if (mBindedService != null && mBindedService!!.btConnect) {
-                mBindedService!!.isCancellDrink = true
-                mBindedService!!.sendMessage("241${binding.lblFinalName.text}")
-
-            }
-
             dialog1.dismiss()
-            dialog.dismiss()
-            successfullDeviceNameDialog()
+            reVerifyDevice(newDeviceName,connectDeviceName, binding.lblValidation, dialog)
         }
         dialog.show()
     }
