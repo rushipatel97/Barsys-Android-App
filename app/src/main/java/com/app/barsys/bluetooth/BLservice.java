@@ -404,11 +404,6 @@ public class BLservice implements DataListener {
                     Interchange.setMachineNumberConnected(machineNumber);
                     Interchange.setMachineName(machineName);
                     gatt.discoverServices();
-                    try {
-                        UserNewEventService.INSTANCE.deviceConnectedAnalyticsEvent(activity);
-                    }catch (Exception e) {
-                        e.printStackTrace();
-                    }
                     break;
                 case BluetoothProfile.STATE_DISCONNECTED:
                     btConnect = false;

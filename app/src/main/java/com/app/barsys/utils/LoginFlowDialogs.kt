@@ -35,7 +35,6 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
-import com.app.barsys.eventmapping.PropertiesEvent
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CountryDetailsModel
@@ -129,10 +128,8 @@ class LoginFlowDialogs {
 
                         this.isFromLogin = true
                         this.phoneString = phoneString
-                        val properties = PropertiesEvent(
-                            phoneNumber = phoneString
-                        )
-                        UserNewEventService.getLoginOTPAnalyticsEvent(context = context, properties!!.toString())
+
+                        UserNewEventService.getLoginOTPAnalyticsEvent(context = context, phoneString)
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
 
                         Config.setPrefString("dialCode", codeTextView.text.toString().trim())
@@ -250,11 +247,7 @@ class LoginFlowDialogs {
 
                         phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                         phoneString = phoneString.replace("+", "%2B")
-                        val properties = PropertiesEvent(
-                            phoneNumber = phoneString
-                        )
 
-                        UserNewEventService.signupGetOTPAnalyticsEvent(context = context, properties!!.toString())
 
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
                         this.isFromLogin = false
@@ -396,7 +389,11 @@ class LoginFlowDialogs {
                 }
             }
             resendCodeTv.setOnClickListener {
-
+                if (isFromLogin) {
+                    UserNewEventService.resendOTPAnalyticsEvent(context = context, LoginFlowDialogs.phoneString)
+                }else{
+                    UserNewEventService.signupResendOTPAnalyticsEvent(context = context, LoginFlowDialogs.phoneString)
+                }
                 (context as BaseActivity).verifyphonenumberv1(context, phoneNumber, "verifyPhone")
 
                 timerTv.visibility = View.VISIBLE
@@ -659,6 +656,7 @@ class LoginFlowDialogs {
                         userUpdateModel,
                         "updateUserForName"
                     )
+                    UserNewEventService.signupGetOTPAnalyticsEvent(context = context,fullName)
                 } else {
                     Commons.showMessage(
                         context,

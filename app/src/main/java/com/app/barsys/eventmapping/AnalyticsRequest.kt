@@ -9,7 +9,7 @@ data class AnalyticsRequest(
     @SerializedName("event") val event: String,
     @SerializedName("parent_event_id") val parentEventId: String? = null,
     @SerializedName("legacy_event_id") val legacyEventId: String? = null,
-    @SerializedName("properties") val properties: PropertiesEvent? = null,
+    @SerializedName("properties") val properties:Map<String, Any?>,
     @SerializedName("recipe_source") val recipe_source: String? = null,
     @SerializedName("schema_version") val schemaVersion: String,
     @SerializedName("session") val session: SessionEvent,
@@ -41,7 +41,6 @@ data class SessionEvent(
     @SerializedName("session_id") val sessionId: String,
     @SerializedName("ip") val ip: String,
     @SerializedName("network") val network: String,
-    @SerializedName("user_agent") val userAgent: String,
     @SerializedName("mobile_type") val mobileType: String,
     @SerializedName("mobile_model") val mobileModel: String,
     @SerializedName("mobile_os") val mobileOs: String,
@@ -54,16 +53,12 @@ data class DeviceEvent(
     @SerializedName("device_id") val deviceId: String,
     @SerializedName("device_type") val deviceType: String
 )
-
-// MARK: - Properties
 data class PropertiesEvent(
-    // User Info
-    @SerializedName("full_name") val fullName: String? = null,
-    @SerializedName("email") val email: String? = null,
-    @SerializedName("date_of_birth") val dateOfBirth: String? = null,
-    @SerializedName("phone_number") val phoneNumber: String? = null,
+    @SerializedName("full_name") var fullName: String? = null,
+    @SerializedName("email") var email: String? = null,
+    @SerializedName("date_of_birth") var dateOfBirth: String? = null,
+    @SerializedName("phone_number") var phoneNumber: String? = null,
 
-    // Recipe Info
     @SerializedName("recipe_id") var recipeId: String? = null,
     @SerializedName("recipe_name") var recipeName: String? = null,
     @SerializedName("recipe_img") var recipeImg: String? = null,
@@ -72,8 +67,8 @@ data class PropertiesEvent(
     @SerializedName("mixlist_name") var mixlistName: String? = null,
     @SerializedName("mixlist_img") var mixlistImg: String? = null,
     @SerializedName("recipe") var recipe: List<PropertiesEvent>? = null,
-    @SerializedName("volume_ml") val volumeMl: Int?=null,
-    // Crafting Info
+    @SerializedName("volume_ml") val volumeMl: Int? = null,
+
     @SerializedName("poured_ingredients") var pouredIngredients: List<PouredIngredientEvent>? = null,
     @SerializedName("Unpoured_ingredients") var unpouredIngredients: List<UnpouredIngredientEvent>? = null
 )
@@ -99,23 +94,23 @@ data class UnpouredIngredientEvent(
 // MARK: - Ingredient
 data class IngredientsEvent(
     @SerializedName("ingredient_name") val ingredientName: String,
-    @SerializedName("primary_ingredient_type") val primaryIngredientType: String? = null,
-    @SerializedName("secondary_ingredient_type") val secondaryIngredientType: String? = null,
-    @SerializedName("perishable") val perishable: Boolean? = null,
+    @SerializedName("primary_ingredient_type") val primaryIngredientType: String? = "",
+    @SerializedName("secondary_ingredient_type") val secondaryIngredientType: String? = "",
+    @SerializedName("perishable") val perishable: Boolean? = false,
     @SerializedName("poured_ingredients") val poured_ingredients: Boolean,
-    @SerializedName("quantity") val quantity: String? = null,
-    @SerializedName("unit_of_measurement") val unitOfMeasurement: String? = null
+    @SerializedName("quantity") val quantity: String? = "",
+    @SerializedName("unit_of_measurement") val unitOfMeasurement: String? = ""
 )
 
 // MARK: - Analytics Event Response
 data class AnalyticsEventResponse(
     @SerializedName("event_id") val eventID: String,
-    @SerializedName("created_at") val createdAt: String? = null,
-    @SerializedName("event") val event: String? = null,
-    @SerializedName("message") val message: String? = null,
-    @SerializedName("properties_parsed") val propertiesParsed: Boolean? = null,
-    @SerializedName("schema_version") val schemaVersion: String? = null,
-    @SerializedName("status") val status: String? = null
+    @SerializedName("created_at") val createdAt: String? = "",
+    @SerializedName("event") val event: String? = "",
+    @SerializedName("message") val message: String? = "",
+    @SerializedName("properties_parsed") val propertiesParsed: Boolean? = false,
+    @SerializedName("schema_version") val schemaVersion: String? = "",
+    @SerializedName("status") val status: String? = ""
 )
 
 data class DrinksListModel(

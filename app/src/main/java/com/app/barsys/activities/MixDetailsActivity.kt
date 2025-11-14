@@ -376,7 +376,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     }
                 }
                 UserNewEventService.mixlistAnalyticsEvent(context = this,recipeModels,
-                    barsysMixListId = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.getAll(playListId).toString(),
+                    barsysMixListId = playListId.toString(),
                     barsysMixListName = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getName(playListId) ?: "",
                     barsysMixListImg =AppDatabase.getDatabase(this)?.userPlaylistDao()?.getPlayListImage(playListId) ?: ""
                 )
@@ -398,7 +398,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                 }
 
                 UserNewEventService.mixlistAnalyticsEvent(context = this,  recipeModels,
-                    barsysMixListId = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId).toString(),
+                    barsysMixListId = playListId.toString(),
                     barsysMixListName = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId) ?: "",
                     barsysMixListImg =AppDatabase.getDatabase(this)?.playlistDao()?.getPlayListImage(playListId) ?: ""
                 )

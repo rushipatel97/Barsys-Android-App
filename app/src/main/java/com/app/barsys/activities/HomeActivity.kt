@@ -83,7 +83,6 @@ import com.app.barsys.databinding.DialogDeviceNameConfirmBinding
 import com.app.barsys.databinding.DialogNamechangesSuccessfulBinding
 import com.app.barsys.databinding.DialogWrongDeviceBinding
 import com.app.barsys.dialogs.ErrorDialog
-import com.app.barsys.eventmapping.PropertiesEvent
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftParentCoasterFragment
@@ -2439,14 +2438,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 LoginFlowDialogs.confirmCodeDialog(
                     this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
-                val properties = PropertiesEvent(
-                    phoneNumber = LoginFlowDialogs.phoneString
-                )
-                if (LoginFlowDialogs.isFromLogin) {
-                    UserNewEventService.resendOTPAnalyticsEvent(context = this, properties!!.toString())
-                }else{
-                    UserNewEventService.signupResendOTPAnalyticsEvent(context = this, properties!!.toString())
-                }
             }
         }
         else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
@@ -2460,11 +2451,9 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
             if (jsonElement!!.asBoolean) {
                 Config.setPrefBoolean(Constants.codeVerified, true)
                 LoginFlowDialogs.cancelCountDownTimer()
-                val properties = PropertiesEvent(
-                    phoneNumber = LoginFlowDialogs.phoneString
-                )
+
                 if (LoginFlowDialogs.isFromLogin) { UserNewEventService.loginSuccessfulAnalyticsEventWithPhone(context = this,
-                    properties!!.toString()
+                    LoginFlowDialogs.phoneString
                 )
                 }
                 if (LoginFlowDialogs.isFromLogin) {

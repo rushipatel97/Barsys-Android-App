@@ -41,7 +41,6 @@ import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
-import com.app.barsys.eventmapping.PropertiesEvent
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.AboutBarsFragment
 import com.app.barsys.fragments.CocktailBarsFragment

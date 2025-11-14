@@ -2,11 +2,13 @@ package com.app.barsys.eventmapping
 
 
 import android.content.Context
+import android.util.Log
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
 import com.app.barsys.utils.EventMappingHelper.getUnit
 import com.app.barsys.utils.EventMappingHelper.sendAnalyticsEvent
+import com.google.gson.Gson
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -16,20 +18,26 @@ enum class AppEvent(val value: String) {
 
     //Signup Key
     signup_begin("signup_begin"),
-    view_signup_privacy_policy("view_signup_privacy_policy"), view_signup_terms_of_service("view_signup_terms_of_service"),
+    view_signup_privacy_policy("view_signup_privacy_policy"),
+    view_signup_terms_of_service("view_signup_terms_of_service"),
     signup_get_otp("signup_get_otp"),
     signup_resend_otp("signup_resend_otp"),
     signup_fail("signup_fail"),
     signup_successful("signup_successful"),
 
     //Login Key
-    login_redirect("login_redirect"), login_get_otp("login_get_otp"), login_resend_OTP("login_resend_OTP"), login_fail(
+    login_redirect("login_redirect"),
+    login_get_otp("login_get_otp"),
+    login_resend_OTP("login_resend_OTP"),
+    login_fail(
         "login_fail"
     ),
     login_successful("login_successful"),
 
     //BLE Key
-    bluetooth_connected("bluetooth_connected"), bluetooth_disconnected("bluetooth_disconnected"), bluetooth_connection_lost(
+    bluetooth_connected("bluetooth_connected"),
+    bluetooth_disconnected("bluetooth_disconnected"),
+    bluetooth_connection_lost(
         "bluetooth_connection_lost"
     ),
 
@@ -49,32 +57,44 @@ enum class AppEvent(val value: String) {
 
 object UserNewEventService {
     fun signupBeginAnalyticsEvent(context: Context, phoneNumber: String? = null) {
+        val properties = PropertiesEvent()
         // val properties = phoneNumber?.let { PropertiesEvent(phoneNumber = it) } ?: PropertiesEvent(phoneNumber = null)
-        sendAnalyticsEvent(context, AppEvent.signup_begin.toString())
+        sendAnalyticsEvent(context, AppEvent.signup_begin.toString(),properties)
     }
 
     fun privacyPolicyAnalyticsEvent(context: Context) {
+        val properties = PropertiesEvent()
         val event = AppEvent.view_signup_privacy_policy
-        sendAnalyticsEvent(context, event.toString())
+        sendAnalyticsEvent(context, event.toString(),properties)
     }
 
     fun termsOfServiceAnalyticsEvent(context: Context) {
+        val properties = PropertiesEvent()
         val event = AppEvent.view_signup_terms_of_service
-        sendAnalyticsEvent(context, event.toString())
+        sendAnalyticsEvent(context, event.toString(),properties)
     }
 
-    fun signupGetOTPAnalyticsEvent(context: Context, phoneNumber: String) {
-        val properties = PropertiesEvent(phoneNumber = phoneNumber)
+    fun signupGetOTPAnalyticsEvent(context: Context,userName: String) {
+        val dateOfBirth = Config.getPrefLong(Constants.userDob)
+        val phoneNumber = Config.getPrefString(Constants.phoneNumber)
+        val date = Date(dateOfBirth * 1000)
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).apply {
+            timeZone = TimeZone.getTimeZone("UTC")
+        }
+        val formattedDate = sdf.format(date)
+        val properties = PropertiesEvent(fullName = userName, dateOfBirth = formattedDate, phoneNumber = phoneNumber)
         sendAnalyticsEvent(context, AppEvent.signup_get_otp.toString(), properties)
     }
 
     fun signupResendOTPAnalyticsEvent(context: Context, phoneNumber: String) {
+        val properties = PropertiesEvent()
         //   val properties = PropertiesEvent(phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.signup_resend_otp.toString())
+        sendAnalyticsEvent(context, AppEvent.signup_resend_otp.toString(),properties)
     }
 
     fun signupFailAnalyticsEvent(context: Context) {
-        sendAnalyticsEvent(context, AppEvent.signup_fail.toString())
+        val properties = PropertiesEvent()
+        sendAnalyticsEvent(context, AppEvent.signup_fail.toString(),properties)
     }
 
     fun signupSuccessfulAnalyticsEvent(context: Context) {
@@ -94,10 +114,11 @@ object UserNewEventService {
         sendAnalyticsEvent(context, AppEvent.signup_successful.toString(), properties)
     }
     fun loginDirectlyAnalyticsEvent(context: Context) {
-        sendAnalyticsEvent(context, AppEvent.login_redirect.toString())
+        val properties = PropertiesEvent()
+        sendAnalyticsEvent(context, AppEvent.login_redirect.toString(),properties)
     }
     fun getLoginOTPAnalyticsEvent(context: Context, phoneNumber: String?) {
-        val properties = phoneNumber?.let { PropertiesEvent(phoneNumber = it) }
+        val properties = PropertiesEvent(phoneNumber = phoneNumber)
         sendAnalyticsEvent(context, AppEvent.login_get_otp.toString(), properties!!)
     }
     fun resendOTPAnalyticsEvent(context: Context, phoneNumber: String) {
@@ -113,21 +134,24 @@ object UserNewEventService {
         sendAnalyticsEvent(context, AppEvent.login_successful.toString(), properties)
     }
     fun deviceConnectedAnalyticsEvent(context: Context) {
+        val properties = PropertiesEvent()
         sendAnalyticsEvent(
             context,
-            AppEvent.bluetooth_connected.toString(),
+            AppEvent.bluetooth_connected.toString(),properties
         )
     }
 
     fun deviceDisconnectedAnalyticsEvent(context: Context) {
+        val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.bluetooth_disconnected.toString()
+            context, AppEvent.bluetooth_disconnected.toString(),properties
         )
     }
 
     fun deviceConnectionLostAnalyticsEvent(context: Context) {
+        val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.bluetooth_connection_lost.toString()
+            context, AppEvent.bluetooth_connection_lost.toString(),properties
         )
     }
 
@@ -203,7 +227,7 @@ object UserNewEventService {
         barsysMixListImg: String?
     ) {
         val properties = PropertiesEvent().apply {
-
+            Log.e("VIewList-->", barsysMixListId.toString())
             mixlistId = barsysMixListId ?: ""
             mixlistName = barsysMixListName ?: ""
             mixlistImg = barsysMixListImg ?: ""
@@ -286,8 +310,9 @@ object UserNewEventService {
         userLegacyEventID: String,
         userNewEventID: String
     ) {
+        val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.craft_glass_placed.toString(),
+            context, AppEvent.craft_glass_placed.toString(),properties,
             legacyEventId = userLegacyEventID,
             parentEventId = userNewEventID
         )
@@ -298,8 +323,9 @@ object UserNewEventService {
         userLegacyEventID: String,
         userNewEventID: String
     ) {
+        val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.craft_glass_lifted.toString(),
+            context, AppEvent.craft_glass_lifted.toString(),properties,
             legacyEventId = userLegacyEventID,
             parentEventId = userNewEventID
         )
@@ -310,15 +336,17 @@ object UserNewEventService {
         userLegacyEventID: String,
         userNewEventID: String
     ) {
+        val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.craft_make_again.toString(),
+            context, AppEvent.craft_make_again.toString(),properties,
             legacyEventId = userLegacyEventID,
             parentEventId = userNewEventID
         )
     }
 
     fun craftCustomiseAnalyticsEvent(context: Context) {
-        sendAnalyticsEvent(context, AppEvent.craft_customise.toString())
+        val properties = PropertiesEvent()
+        sendAnalyticsEvent(context, AppEvent.craft_customise.toString(),properties)
     }
 
   /* fun craftCompletedAnalyticsEvent(

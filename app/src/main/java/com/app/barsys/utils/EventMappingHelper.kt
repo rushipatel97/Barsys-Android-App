@@ -5,6 +5,7 @@ import android.content.res.Configuration
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.os.Build
+import android.provider.Settings
 import android.util.Log
 import androidx.core.content.edit
 import com.app.barsys.BuildConfig
@@ -41,19 +42,38 @@ object EventMappingHelper {
     fun sendAnalyticsEvent(
         context: Context,
         eventName: String,
-        properties: PropertiesEvent = PropertiesEvent(),
+        propertiesEvent: PropertiesEvent,
         debug: Boolean = BuildConfig.DEBUG,
         parentEventId: String? = null,
         legacyEventId: String? = null
     ) {
         CoroutineScope(Dispatchers.IO).launch {
+            val propertiesMap = mutableMapOf<String, Any?>()
+            propertiesMap["full_name"] = propertiesEvent.fullName
+            propertiesMap["email"] = propertiesEvent.email
+            propertiesMap["date_of_birth"] = propertiesEvent.dateOfBirth
+            propertiesEvent.phoneNumber?.let {  propertiesMap["phone_number"] = it.replace("%2B","+")}
+            propertiesMap["recipe_id"] = propertiesEvent.recipeId
+            propertiesMap["recipe_name"] = propertiesEvent.recipeName
+            propertiesMap["recipe_img"] = propertiesEvent.recipeImg
+            propertiesMap["ingredients"] = propertiesEvent.ingredients
+            propertiesMap["mixlist_id"] = propertiesEvent.mixlistId
+            propertiesMap["mixlist_name"] = propertiesEvent.mixlistName
+            propertiesMap["mixlist_img"] = propertiesEvent.mixlistImg
+            propertiesMap["recipe"] = propertiesEvent.recipe
+            propertiesMap["volume_ml"] = propertiesEvent.volumeMl
+            propertiesMap["poured_ingredients"] = propertiesEvent.pouredIngredients
+            propertiesMap["unpoured_ingredients"] = propertiesEvent.unpouredIngredients
+
+            val filteredMap = propertiesMap.filterValues { it != null }
+
             val request = AnalyticsRequest(
                 debug = debug,
                 device = getDeviceEvent(),
                 event = eventName,
                 legacyEventId = legacyEventId,
                 parentEventId = parentEventId,
-                properties = properties,
+                properties = filteredMap,
                 recipe_source = null, //previously "Barsys"
                 schemaVersion = "barsys.event-v1",
                 session = getSessionEvent(context),
@@ -132,6 +152,11 @@ object EventMappingHelper {
             prefs.edit { putString("anonymous_id", newId) }
             newId
         }
+        val finalID = if (anonymousId.isNullOrEmpty()){
+            getDeviceId(context = context)
+        } else {
+            anonymousId
+        }
         val localeTag = Locale.getDefault().toLanguageTag()
         val locale = if (Locale.getDefault().country.equals("IN", ignoreCase = true)) {
             "en-IN"
@@ -140,7 +165,7 @@ object EventMappingHelper {
         }
         return UsersEvent(
             userId = userID,
-            anonymousId = anonymousId,
+            anonymousId = finalID,
             locale = locale,
             timezone = TimeZone.getDefault().id,
             timezoneOffset = getTimezoneOffset()
@@ -152,12 +177,10 @@ object EventMappingHelper {
         val dateTimeUTCFormat = dateFormat.format(Date())
         val uniqueId = getPrefInt(userSessionId)
         val sessionId = getSessionId() //"Barsys_${uniqueId}_$dateTimeUTCFormat"
-        val userAgent =
-            "null" //"Barsys/${BuildConfig.VERSION_NAME} (Android; ${Build.VERSION.RELEASE})"
+        val userAgent = "null" //"Barsys/${BuildConfig.VERSION_NAME} (Android; ${Build.VERSION.RELEASE})"
         return SessionEvent(
             sessionId = sessionId,
             ip = getPublicIp(),
-            userAgent = userAgent,
             network = getNetworkType(context),
             mobileType = if (isTablet(context)) "Tablet" else "Phone",//Build.BRAND,
             mobileModel = Build.MODEL,
@@ -196,7 +219,7 @@ object EventMappingHelper {
         val capabilities = cm.getNetworkCapabilities(network) ?: return "unknown"
 
         return when {
-            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "WiFi"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
             capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobile Data"
             else -> "Unknown"
         }
@@ -238,5 +261,8 @@ object EventMappingHelper {
         sessionId = "Barsys_${uniqueId}_$dateTimeUTCFormat"
 
         return sessionId!!
+    }
+    fun getDeviceId(context: Context): String {
+        return Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
     }
 }
