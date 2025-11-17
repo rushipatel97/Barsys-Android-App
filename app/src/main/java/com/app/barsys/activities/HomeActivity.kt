@@ -4364,6 +4364,10 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     val jsonElement = JsonParser.parseString(responseString)
                     Log.e("jsonElement", "onResponse: $jsonElement")
                     if (jsonElement.asBoolean == false) {
+                        if (mBindedService != null && mBindedService!!.btConnect) {
+                            mBindedService!!.isCancellDrink = true
+                            mBindedService!!.sendMessage("241${customDeviceName}")
+                        }
                         saveDevice(customDeviceName, connectDeviceName, dialog)
                     }else{
                         lblValidation.visibility = View.VISIBLE
@@ -4395,10 +4399,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                             val obj = item.asJsonObject
                             newDeviceName = obj.get("new_device_name").asString
                             Log.d("NewDeviceName", newDeviceName)
-                        }
-                        if (mBindedService != null && mBindedService!!.btConnect) {
-                            mBindedService!!.isCancellDrink = true
-                            mBindedService!!.sendMessage("241${newDeviceName}")
                         }
 
                         dialog.dismiss()
