@@ -1817,7 +1817,7 @@ open class BaseActivity : AppCompatActivity() {
 
                         val responseString = response.body()?.toString()
                         val jsonElement = JsonParser.parseString(responseString)
-                        Log.e("jsonElement", "onResponse: $jsonElement  $tag")
+                        Log.e("jsonElement", "onResponse:== $jsonElement  $tag")
                         /*if (tag == PostUserFavoritesApiCall || tag == StatUserEventLike) {
                             return
                         }*/
@@ -1901,6 +1901,11 @@ open class BaseActivity : AppCompatActivity() {
 
                         val responseInterface = context as? ResponseInterface
                         responseInterface?.success(response.body(), tag)
+                        if (tag == "verifyPhone") {
+                            if (!jsonElement.asBoolean) {
+                                Toast.makeText(this@BaseActivity, "Invalid Mobile No. or Mobile No. not exist.", Toast.LENGTH_LONG).show()
+                            }
+                        }
                         Log.e("TAG", "onResponse: here is my response   $tag")
                     } else {
                         val responseBody = response.errorBody()

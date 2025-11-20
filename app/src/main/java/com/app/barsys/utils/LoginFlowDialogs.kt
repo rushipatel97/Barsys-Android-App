@@ -35,16 +35,19 @@ import com.app.barsys.activities.HomeActivity
 import com.app.barsys.activities.TermsConditionsScreen
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.AddPreferenceQuestionsModel
 import com.app.barsys.models.CountryDetailsModel
 import com.app.barsys.models.CountryTimeZone
 import com.app.barsys.models.OptionAnswerModel
 import com.app.barsys.models.PreferenceQuestionsModel
+import com.app.barsys.models.UserModel
 import com.app.barsys.models.UserModelUpdate
 import com.app.barsys.utils.Commons.Companion.createTextWatcher
 import com.app.barsys.utils.Commons.Companion.getTimeStampFromString
 import com.google.android.flexbox.FlexboxLayout
 import com.google.android.gms.auth.api.phone.SmsRetriever
+import com.google.gson.Gson
 import com.yesterselga.countrypicker.CountryPicker
 import com.yesterselga.countrypicker.Theme
 import java.text.ParseException
@@ -86,6 +89,7 @@ class LoginFlowDialogs {
             val phoneEditText = loginDialog!!.findViewById<EditTextBackEvent>(R.id.phoneEditText)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
+            UserNewEventService.loginDirectlyAnalyticsEvent(context = context)
 
 
             backBtn?.setOnClickListener {
@@ -180,6 +184,7 @@ class LoginFlowDialogs {
             val privacyPolicyCb = dialog.findViewById<CheckBox>(R.id.privacyPolicyCb)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
+            UserNewEventService.loginSuccessfulAnalyticsEvent(context = context)
 
             val termsOfUseTextView = dialog.findViewById<TextView>(R.id.termsOfUseTextView)
             val privacyPolicyTv = dialog.findViewById<TextView>(R.id.privacyPolicyTv)
@@ -187,6 +192,8 @@ class LoginFlowDialogs {
             privacyPolicyTv.text = Html.fromHtml("<u>Privacy Policy</u>")
 
             termsOfUseTextView.setOnClickListener {
+                UserNewEventService.termsOfServiceAnalyticsEvent(context = context)
+
                 val intent = Intent(
                     context,
                     TermsConditionsScreen::class.java
@@ -197,6 +204,8 @@ class LoginFlowDialogs {
             }
 
             privacyPolicyTv.setOnClickListener {
+                UserNewEventService.privacyPolicyAnalyticsEvent(context = context)
+
                 val intent = Intent(
                     context,
                     TermsConditionsScreen::class.java
@@ -238,12 +247,9 @@ class LoginFlowDialogs {
 
                         phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                         phoneString = phoneString.replace("+", "%2B")
-
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
                         this.isFromLogin = false
                         this.phoneString = phoneString
-
-
                         Config.setPrefString("dialCode", codeTextView.text.toString().trim())
                     } else {
                         Commons.showMessage(

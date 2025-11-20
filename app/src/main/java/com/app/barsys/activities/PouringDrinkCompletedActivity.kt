@@ -9,6 +9,7 @@ import com.app.barsys.R
 import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.models.CuratedIngredientsGarnishModel
 import com.app.barsys.models.LiquorAndMixerItemModel
 import com.app.barsys.models.RecipeModel
@@ -187,6 +188,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     }
                 }
 
+                UserNewEventService.craftMakeAgainAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel!!.id)
                 intent.putExtra("isFromMakeAgain", true)
@@ -207,6 +209,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                 }
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
                 finish()
+
             } else {
                 showToast(resources.getString(R.string.str_device_not_connected))
             }

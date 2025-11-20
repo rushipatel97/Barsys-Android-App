@@ -14,6 +14,7 @@ import android.os.Build
 import android.provider.Settings
 import android.view.View
 import android.widget.TextView
+import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.app.barsys.R
@@ -43,6 +44,7 @@ object Constants {
     var positionTab = 0
     var isCustomRecipeAdded = false
     const val deviceType = 0
+    const val connectedDevice = "connectedDevice"
 
     //public final static String clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com";
     //const val clientId = "47447659942-2gtdjukf50i8lbtkk0npv0c70qe80ev3.apps.googleusercontent.com"
@@ -155,6 +157,9 @@ object Constants {
     var isDeviceConnectRedirection = "isDeviceConnectRedirection"
     var isMultipleMixlist = "isMultipleMixlist"
     var isIngredients = "isIngredients"
+    var barsys_C = "BARSYS_C"
+    var barsys_360 = "BARSYS_360"
+    var basys_360 = "BASYS_360"
 
     /*Version Keys*/
     const val ingredientBase = "Ingredient Base Version"
@@ -1188,5 +1193,14 @@ object Constants {
         val caps = cm.getNetworkCapabilities(net) ?: return false
         return caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
                 && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    fun getCurrentTimestamp(): String {
+        val formatter = java.time.format.DateTimeFormatter.ISO_INSTANT
+        return java.time.Instant.now().toString()
+    }
+    fun getDeviceId(context: Context): String {
+        return Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID)
     }
 }

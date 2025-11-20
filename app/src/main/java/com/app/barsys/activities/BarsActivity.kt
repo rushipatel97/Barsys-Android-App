@@ -41,6 +41,8 @@ import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.app.barsys.eventmapping.PropertiesEvent
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.AboutBarsFragment
 import com.app.barsys.fragments.CocktailBarsFragment
 import com.app.barsys.interfaces.ResponseInterface
@@ -63,6 +65,7 @@ import com.app.barsys.utils.CenterCropPlayerView
 import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.EventMappingHelper
 import com.app.barsys.utils.LoginFlowDialogs
 import com.app.barsys.utils.MoreOptionCustomDialog
 import com.app.barsys.utils.MyProgressDialog
@@ -1383,6 +1386,9 @@ class BarsActivity : BaseActivity(), ProgressListener,
             liquorMixerItemList = ingredientNamesList
 
         }
+    }
+    private fun eventTrackingRecipe(recipeModel: RecipeModel) {
+        UserNewEventService.recipeAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
     }
 
 }

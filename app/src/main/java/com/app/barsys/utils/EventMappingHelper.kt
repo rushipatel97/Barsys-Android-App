@@ -1,0 +1,204 @@
+package com.app.barsys.utils
+
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.os.Build
+import android.util.Log
+import androidx.core.content.edit
+import com.app.barsys.BuildConfig
+import com.app.barsys.application.BarsysApplication.Companion.whichDeviceSelect
+import com.app.barsys.eventmapping.AnalyticsRequest
+import com.app.barsys.eventmapping.DeviceEvent
+import com.app.barsys.eventmapping.PropertiesEvent
+import com.app.barsys.eventmapping.SessionEvent
+import com.app.barsys.eventmapping.SourceEvent
+import com.app.barsys.eventmapping.UsersEvent
+import com.app.barsys.models.EventsResponseModel
+import com.app.barsys.rest.ApiClientEventMapping
+import com.app.barsys.services.BluetoothService.Companion.mBindedService
+import com.app.barsys.utils.Config.Companion.getPrefInt
+import com.app.barsys.utils.Config.Companion.getPrefString
+import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.uniqueId
+import com.app.barsys.utils.Constants.userSessionId
+import com.google.gson.Gson
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
+import java.text.SimpleDateFormat
+import java.util.*
+
+object EventMappingHelper {
+    fun sendAnalyticsEvent(
+        context: Context,
+        eventName: String,
+        properties: PropertiesEvent = PropertiesEvent(),
+        debug: Boolean = true,
+        parentEventId: String? = null,
+        legacyEventId: String? = null) {
+        CoroutineScope(Dispatchers.IO).launch {
+            val request = AnalyticsRequest(
+                debug = debug,
+                device = getDeviceEvent(),
+                event = eventName,
+                parentEventId = parentEventId,
+                legacyEventId = legacyEventId,
+                properties = properties,
+                recipe_source = "Barsys",
+                schemaVersion = "barsys.event-v1",
+                session = getSessionEvent(context),
+                timestamp = getCurrentIsoTimestamp(),
+                user = getUserEvent(context),
+            )
+            val accessToken=  if (!getPrefString(authToken).equals("")){
+                getPrefString(authToken)
+            }else{
+                "secret"  // for before log login events
+            }
+            Log.e("TAG", "sendAnalyticsEvent: "+ accessToken )
+            Log.e("TAG", "sendAnalyticsEvent: "+ Gson().toJson(request) )
+            ApiClientEventMapping.api.sendAnalyticsEvent("Bearer $accessToken",request)
+                .enqueue(object : Callback<EventsResponseModel> {
+                    override fun onResponse(call: Call<EventsResponseModel>, response: Response<EventsResponseModel>) {
+                        Log.d("API", " Success: "+ Gson().toJson(response.body()))
+                    }
+
+                    override fun onFailure(call: Call<EventsResponseModel>, t: Throwable) {
+                        Log.e("API", "Error: ${t.message}")
+                    }
+                })
+
+        }
+    }
+
+    private fun getCurrentIsoTimestamp(): String {
+        val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
+        sdf.timeZone = TimeZone.getTimeZone("UTC")
+        return sdf.format(Date())
+    }
+
+    private fun getSourceEvent(): SourceEvent {
+        return SourceEvent(
+            product = "android_app",
+            version = BuildConfig.VERSION_NAME,
+            environment = if (BuildConfig.DEBUG) "staging" else "production"
+        )
+    }
+
+    private fun getUserEvent(context: Context): UsersEvent {
+        val prefs = context.getSharedPreferences("user_prefs", Context.MODE_PRIVATE)
+
+        val userID = Config.getPrefInt(Constants.userId).toString() ?: ""
+        val accountId = prefs.getString("account_id", "unknown_account") ?: "unknown_account"
+        val anonymousId = prefs.getString("anonymous_id", null) ?: run {
+            val newId = "a-${UUID.randomUUID()}"
+            prefs.edit { putString("anonymous_id", newId) }
+            newId
+        }
+
+        return UsersEvent(
+            userId = userID,
+            anonymousId = anonymousId,
+            locale = Locale.getDefault().toLanguageTag(),
+            timezone = TimeZone.getDefault().id,
+            timezoneOffset = getTimezoneOffset()
+        )
+    }
+
+
+    fun getTimezoneOffset(): String {
+        val tz = TimeZone.getDefault()
+        val offsetInMillis = tz.rawOffset
+        val hours = offsetInMillis / 3600000
+        val minutes = Math.abs((offsetInMillis / 60000) % 60)
+        return String.format("%+03d:%02d", hours, minutes)
+    }
+
+
+    private fun getDeviceEvent(): DeviceEvent {
+        var deviceId = ""
+        var deviceType = ""
+        if (mBindedService != null && mBindedService!!.btConnect) {
+             deviceId = mBindedService?.id.toString()
+            if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
+                deviceType = "Barsys Coaster"
+
+            } else if (whichDeviceSelect == Constants.IS_BARSYS_360){
+                deviceType = "Barsys 360"
+
+            }
+        }
+
+        return DeviceEvent(
+            deviceId = deviceId,
+            deviceType = deviceType
+        )
+    }
+    private fun getSessionEvent(context: Context): SessionEvent {
+        val dateFormat = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.getDefault())
+        dateFormat.timeZone = TimeZone.getTimeZone("UTC")
+        val dateTimeUTCFormat =  dateFormat.format(Date())
+        val uniqueId = getPrefInt(userSessionId)
+        val sessionId = "Barsysai_${uniqueId}_$dateTimeUTCFormat"
+        val userAgent = "Barsys/${BuildConfig.VERSION_NAME} (Android; ${Build.VERSION.RELEASE})"
+        return SessionEvent(
+            sessionId = sessionId,
+            ip = getPublicIp(),
+            userAgent = userAgent,
+            network = getNetworkType(context),
+            mobileType = Build.BRAND,
+            mobileModel = Build.MODEL,
+            mobileOs = "Android",
+            mobileOsVersion = Build.VERSION.RELEASE
+        )
+    }
+    private fun getPublicIp(): String {
+        return try {
+            val client = okhttp3.OkHttpClient()
+            val request = okhttp3.Request.Builder()
+                .url("https://api.ipify.org?format=json")
+                .build()
+
+            val response = client.newCall(request).execute()
+            val json = response.body?.string()
+            val ip = org.json.JSONObject(json ?: "{}").optString("ip", "0.0.0.0")
+            response.close()
+            ip
+        } catch (e: Exception) {
+            e.printStackTrace()
+            "0.0.0.0"
+        }
+    }
+    private fun getNetworkType(context: Context): String {
+        val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = cm.activeNetwork ?: return "unknown"
+        val capabilities = cm.getNetworkCapabilities(network) ?: return "unknown"
+
+        return when {
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "wifi"
+            capabilities.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "mobile"
+            else -> "unknown"
+        }
+    }
+
+    fun getUnit(number: String): String = when (number) {
+        "0" -> "Piece(s)"
+        "1" -> "Pinch(s)"
+        "2" -> "Teaspoons(s)"
+        "3" -> "Strip(s)"
+        "4" -> "Drop(s)"
+        "5" -> "Dash(s)"
+        "6" -> "Splash(es)"
+        "7" -> "Barspoon(s)"
+        "8" -> "Scoop(s)"
+        "9" -> "Inch(es)"
+        "10" -> "OZ"
+        "11" -> "ML"
+        "12" -> "Cup(s)"
+        else -> ""
+    }
+}

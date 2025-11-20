@@ -56,10 +56,12 @@ import com.app.barsys.otamodule.app.DataListener;
 import com.app.barsys.otamodule.app.DataReceiver;
 import com.app.barsys.otamodule.ble.LEManager;
 import com.app.barsys.otamodule.ble.LeManagerCallbacks;
+import com.app.barsys.utils.Config;
 import com.app.barsys.utils.Constants;
 import com.app.barsys.utils.MyProgressDialog;
 
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
@@ -91,6 +93,7 @@ public class BLservice implements DataListener {
     public MyProgressDialog myProgressDialog;
     boolean connected = false;
     boolean fastMode = false;
+    private DeviceScanCallback deviceScanCallback;
     LeManagerCallbacks bleManagerCallback = new LeManagerCallbacks() {
 
         @RequiresApi(api = Build.VERSION_CODES.P)
@@ -148,6 +151,7 @@ public class BLservice implements DataListener {
     };
     private String deviceName;
     private String machineName;
+
     private final BroadcastReceiver mBroadcastReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -165,16 +169,23 @@ public class BLservice implements DataListener {
                         return;
                     }
                 }
-            //check device name
-                System.out.println("NewDevice"+device.getName());
+
+
+                //check device name
+                System.out.println("NewDevice2=" + device);
+                System.out.println("NewDevice1=" + device.getName());
+                System.out.println("NewDevice3=" + whichDeviceSelect);
+
                 if (device != null && device.getName() != null) {
                     deviceName = device.getName();
-
+                    Log.e("TAG", "onReceive: deviceName " + deviceName);
+                    String bt_target_name0 = "barsys_";
                     String bt_target_name1 = "barsys_c";
                     String bt_target_name = "barsys_c";
                     String bt_target_name2 = "barsys_c";
                     String bt_target_name3 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
+                        bt_target_name0 = "barsys_360";
                         bt_target_name = "barsys_360";
                         bt_target_name1 = "barsys360";
                         bt_target_name2 = "basys_360";
@@ -182,7 +193,16 @@ public class BLservice implements DataListener {
                     }
                     if (deviceName != null) {
                         //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase())|| deviceName.toUpperCase().contains(bt_target_name3.toUpperCase())) {
+                        //                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase())
+//                                ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase())
+//                                || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())
+//                                || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase()))
+
+                        //Removed the stattic name check from the condition
+//                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase())
+//                                ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase())
+//                                || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase())) {
+                        if ((deviceName.toUpperCase().contains(bt_target_name0.toUpperCase()) && !deviceName.toUpperCase().contains("360")) || deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name3.toUpperCase())) {
                             if (!hashMap.containsKey(deviceName)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
                                 if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
@@ -193,42 +213,47 @@ public class BLservice implements DataListener {
                                 }
                                 hashMap.put(device.getName(), blEdevice);
                                 Log.e("checkBluetoothFunction", "deviceFound: ");
+                                Log.e("checkBluetoothFunction", "deviceFound: " + hashMap.size());
+                                Log.e("checkBluetoothFunction", "deviceFound: " + (activity.isDestroyed())); // false
+                                Log.e("checkBluetoothFunction", "deviceFound: " + (activity.getFragmentManager() != null)); // true
 
                                 if (hashMap.size() > 0) {
+                                    Log.e("TAG", "onReceive:1= " + (!activity.isDestroyed() && activity.getFragmentManager() != null));
                                     if (!activity.isDestroyed() && activity.getFragmentManager() != null) {
+                                        Log.e("checkBluetoothFunction", "deviceFound: in==");
                                         if (activity instanceof HomeActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded1: ");
                                                 ((HomeActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof RecipeActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded2: ");
                                                 ((RecipeActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof MixDetailsActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded3: ");
                                                 ((MixDetailsActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof BarsActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded4: ");
                                                 ((BarsActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof CrowdFavoritesListActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded5: ");
                                                 ((CrowdFavoritesListActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof MixologistActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded6: ");
                                                 ((MixologistActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof MyFavoritesActivity) {
                                             if (!isSearchDialogCancel) {
-                                                Log.e("checkBluetoothFunction", "deviceAdded: ");
+                                                Log.e("checkBluetoothFunction", "deviceAdded7: ");
                                                 ((MyFavoritesActivity) activity).openDialog2(hashMap);
                                             }
                                         } else if (activity instanceof MedyoRecipeActivity) {
@@ -316,7 +341,6 @@ public class BLservice implements DataListener {
             if (activity == null) {
                 return;
             }
-
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 if (ActivityCompat.checkSelfPermission(activity, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
                     return;
@@ -327,10 +351,17 @@ public class BLservice implements DataListener {
                     Log.d("TAG", "State Connected : " + whichDeviceSelect);
                     btConnect = true;
                     activity.runOnUiThread(() -> {
-                        dismissProgressDialog();
+            //            dismissProgressDialog();
                         if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
                             machineName = gatt.getDevice().getName();
-                        if (machineName.toUpperCase().contains("barsys_C".toUpperCase()) || machineName.toUpperCase().contains("barsys_CST2SN".toUpperCase())|| machineName.toUpperCase().contains("barsys_CST2BN".toUpperCase())) {
+                            Log.e("TAG", "onConnectionStateChange: " + machineName);
+                            Log.e("TAG", "onConnectionStateChange: " + (machineName.toUpperCase().contains("barsys_".toUpperCase()) && !machineName.toUpperCase().contains("360")));
+
+                            if ((machineName.toUpperCase().contains("barsys_".toUpperCase())
+                                    && !machineName.toUpperCase().contains("360"))
+                                    || machineName.toUpperCase().contains("barsys_C".toUpperCase())
+                                    || machineName.toUpperCase().contains("barsys_CST2SN".toUpperCase())
+                                    || machineName.toUpperCase().contains("barsys_CST2BN".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceNameCoaster(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForControlCenter();
@@ -338,10 +369,49 @@ public class BLservice implements DataListener {
                                 } else if (activity instanceof RecipeActivity) {
                                     ((RecipeActivity) activity).saveDeviceNameCoaster(machineName.trim());
                                 }
+                                String coaster_barsys_ = "BARSYS_";
+                                String coaster_barsys_c = "BARSYS_C";
+                                String coaster_series_st2 = "ST2";
+                                String coaster_series_ch2b = "CH2B";
+                                String coaster_series_ch2s = "CH2S";
+                                String coaster_barsys_contains_BN = "CST2BN";
+                                String coaster_barsys_contains_SN = "CST2SN";
+                                String coaster_barsys_contains_CH2BN = "CH2BN";
+                                String coaster_barsys_contains_CH2SN = "CH2SN";
+                                String coaster_barsys_test = "BARSYS_CSTB1000TESTSHAILENDRA";
+                                Log.e("TAG", "onConnectionStateChange:== " + machineName);
                                 if (activity instanceof HomeActivity){
-                                    if (!(machineName.toUpperCase().contains("BARSYS_CST2BN") ||
-                                            machineName.toUpperCase().contains("BARSYS_CST2SN"))) {
-                                        ((HomeActivity) activity).changeDeviceNameDialog(machineName);
+                                    if (machineName.toUpperCase().contains(coaster_barsys_.toUpperCase()))
+                                    {
+                                        Log.e("TAG", "onConnectionStateChange1:== "+machineName );
+
+//                                                      || machineName.toUpperCase().contains(coaster_series_ch2s)
+//                                        ||machineName.toUpperCase().contains(coaster_barsys_test)
+//                                        ||machineName.toUpperCase().contains(coaster_series_ch2b)
+//                                        || machineName.toUpperCase().contains(coaster_series_st2)
+
+                                        if ((machineName.toUpperCase().contains(coaster_barsys_.toUpperCase()) && !machineName.toUpperCase().contains("360"))
+                                                && !(machineName.toUpperCase().contains(coaster_barsys_contains_BN)
+                                                       || machineName.toUpperCase().contains(coaster_barsys_contains_SN)
+                                                       || machineName.toUpperCase().contains(coaster_barsys_contains_CH2BN)
+                                                       || machineName.toUpperCase().contains(coaster_barsys_contains_CH2SN))) {
+                                            if (machineName.toUpperCase().contains(coaster_series_ch2s)
+                                                    || machineName.toUpperCase().contains(coaster_barsys_test)
+                                                    || machineName.toUpperCase().contains(coaster_series_ch2b)
+                                                    || machineName.toUpperCase().contains(coaster_series_st2)) {
+                                                Log.e("TAG", "onConnectionStateChange=machineName: "+machineName );
+                                                ((HomeActivity) activity).changeDeviceNameDialog(machineName,"");
+                                            }else {
+                                                ((HomeActivity) activity).verifyOldDeviceNameAPI(machineName, (isSuccess, deviceName) -> {
+                                                    if (isSuccess) {
+                                                        ((HomeActivity) activity).changeDeviceNameDialog(machineName, deviceName);
+                                                    } else {
+                                                        Toast.makeText(activity,"A valid coaster device was not detected", Toast.LENGTH_SHORT).show();
+                                                    }
+                                                    return null;
+                                                });
+                                            }
+                                        }
                                     }
                                 }
                                 Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
@@ -357,7 +427,10 @@ public class BLservice implements DataListener {
                             //Constants.INSTANCE.openFlutterCode("only_coaster",activity);
                         } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                             String machineName = gatt.getDevice().getName();
-                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase()) || machineName.toUpperCase().contains("barsys360".toUpperCase())|| machineName.toUpperCase().contains("Barsys_360BN".toUpperCase())|| machineName.toUpperCase().contains("BARSYS_360WN".toUpperCase())) {
+                            if (machineName.toUpperCase().contains("barsys_360".toUpperCase())
+                                    || machineName.toUpperCase().contains("barsys360".toUpperCase())
+                                    || machineName.toUpperCase().contains("Barsys_360BN".toUpperCase())
+                                    || machineName.toUpperCase().contains("BARSYS_360WN".toUpperCase())) {
                                 if (activity instanceof HomeActivity) {
                                     ((HomeActivity) activity).saveDeviceName360(machineName.trim());
                                     ((HomeActivity) activity).updateViewPagerForStation();
@@ -367,10 +440,9 @@ public class BLservice implements DataListener {
                                     ((RecipeActivity) activity).saveDeviceName360(machineName.trim());
                                 }
                             }
-                            if (activity instanceof HomeActivity){
-                                if (!(machineName.toUpperCase().contains("BARSYS_360BN") ||
-                                        machineName.toUpperCase().contains("BARSYS_360WN"))) {
-                                    ((HomeActivity) activity).changeDeviceNameDialog(machineName);
+                            if (activity instanceof HomeActivity) {
+                                if (!(machineName.toUpperCase().contains("BARSYS_360BN") || machineName.toUpperCase().contains("BARSYS_360WN"))) {
+                                    ((HomeActivity) activity).changeDeviceNameDialog(machineName, "");
                                 }
                             }
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
@@ -708,11 +780,14 @@ public class BLservice implements DataListener {
                 return;
             }
         }
+        try {
+            connectedGatt = device.connectGatt(activity, false, mGattCallback);
+            SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(activity);
+            pref.edit().putString("pref_remote_mac_address", deviceFinal.getAddress()).apply();
+        } catch (Exception e) {
+            Log.e("TAG", "connectToDevice: " + e.getMessage());
+        }
 
-        connectedGatt = device.connectGatt(activity, false, mGattCallback);
-
-        SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(activity);
-        pref.edit().putString("pref_remote_mac_address", deviceFinal.getAddress()).apply();
 
         //bluetoothadapter.getRemoteDevice(deviceFinal.getAddress()).createBond();
 
@@ -721,7 +796,6 @@ public class BLservice implements DataListener {
         } else if (!activity.isDestroyed() && activity instanceof StationCleanAndFlushActivity) {
             ((StationCleanAndFlushActivity) activity).sendCommand("Bluetooth");
         }
-
         Intent intent = new Intent();
         intent.setAction("barsys.coaster.connected");
         activity.sendBroadcast(intent);
@@ -882,8 +956,11 @@ public class BLservice implements DataListener {
     private void callForegroundMethod() {
         bleManager = new LEManager(activity);
         bleManager.setGattCallbacks(bleManagerCallback);
+        String connectedDevice = Config.Companion.getPrefStringDefValueNull(Constants.connectedDevice);
+        if (connectedDevice != null) {
+            deviceFinal = bluetoothadapter.getRemoteDevice(connectedDevice);
+        }
         bleManager.connect(BLservice.deviceFinal).enqueue();
-
         DataReceiver.Companion.bindListener(this);
 
         if (isSendMessage) {
@@ -913,7 +990,16 @@ public class BLservice implements DataListener {
     public String getName() {
         return deviceName;
     }
+
     public String getMachineName() {
         return machineName;
+    }
+
+    public interface DeviceScanCallback {
+        void onDeviceFound(HashMap<String, BLEdevice> devices);
+    }
+
+    public void setDeviceScanCallback(DeviceScanCallback callback) {
+        this.deviceScanCallback = callback;
     }
 }

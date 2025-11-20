@@ -23,6 +23,7 @@ import com.app.barsys.application.BarsysApplication
 import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.bluetooth.Interchange
 import com.app.barsys.database.AppDatabase
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.StationFragment
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -36,6 +37,7 @@ import com.app.barsys.utils.Commons
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Config.Companion.checkPerishableIngredientsInStationsDialog
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.EventMappingHelper
 import com.google.gson.JsonElement
 import eightbitlab.com.blurview.BlurView
 import eightbitlab.com.blurview.RenderScriptBlur
@@ -504,6 +506,10 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
                     }
                 }
                 BluetoothService.mBindedService!!.disconnectble(this)
+                UserNewEventService.deviceDisconnectedAnalyticsEvent(
+                    context = this,
+                    legacyId = "Nil"
+                )
             }
         }
         if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360) {

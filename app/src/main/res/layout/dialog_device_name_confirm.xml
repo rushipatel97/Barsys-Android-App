@@ -10,10 +10,10 @@
         android:layout_height="285dp"
         app:cardCornerRadius="25dp">
 
-   <!--     <eightbitlab.com.blurview.BlurView
-            android:id="@+id/blurView"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent" />-->
+        <!--     <eightbitlab.com.blurview.BlurView
+                 android:id="@+id/blurView"
+                 android:layout_width="match_parent"
+                 android:layout_height="match_parent" />-->
 
         <RelativeLayout
             android:layout_width="match_parent"

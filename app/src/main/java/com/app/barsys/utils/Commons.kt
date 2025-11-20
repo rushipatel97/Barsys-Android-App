@@ -65,7 +65,7 @@ class Commons {
         // Function to check if the input is a valid mobile number
         fun isMobileNumber(input: String): Boolean {
             // Assuming a valid mobile number has 10 digits
-            return input.matches("\\d{9,15}".toRegex())
+            return input.matches("\\d{5,15}".toRegex())
         }
 
         var pickerValue = arrayOf(

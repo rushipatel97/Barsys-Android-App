@@ -34,12 +34,13 @@ public class TermsConditionsScreen extends BaseActivity {
 
         String terms = getIntent().getStringExtra("terms");
         String phoneNumber = Config.Companion.getPrefString(Constants.phoneNumber);
-        String url = "";
+        String url = getIntent().getStringExtra("url");
+        /*String url = "";
         if (phoneNumber != null && phoneNumber.startsWith("+91")) {
             url = "https://barsys.com/products?cn=in";
         }else {
             getIntent().getStringExtra("url");
-        }
+        }*/
         titleTextView.setText(terms);
 
         if (url == null || url.equalsIgnoreCase("")) {

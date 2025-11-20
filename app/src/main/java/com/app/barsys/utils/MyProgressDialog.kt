@@ -9,38 +9,49 @@ import android.view.ViewGroup
 import android.widget.ProgressBar
 import com.app.barsys.R
 
-class MyProgressDialog private constructor(context: Context) : Dialog(context, R.style.NewDialog) {
+class MyProgressDialog private constructor(activity: Activity) :
+    Dialog(activity, R.style.NewDialog) {
+
     companion object {
-        var dialog: MyProgressDialog? = null
+        private var dialog: MyProgressDialog? = null
         lateinit var progressBar: ProgressBar
 
         @JvmOverloads
         fun show(
             context: Context,
-            title: CharSequence?,
-            message: CharSequence?,
+            title: CharSequence? = null,
+            message: CharSequence? = null,
             indeterminate: Boolean = false,
             cancelable: Boolean = false,
             cancelListener: DialogInterface.OnCancelListener? = null
-        ): MyProgressDialog {
-            if (dialog == null || !dialog!!.isShowing) {
-                dialog = MyProgressDialog(context)
-                dialog!!.setTitle(title)
-                dialog!!.setCancelable(cancelable)
-                dialog!!.setOnCancelListener(cancelListener)
-                val view = View.inflate(context, R.layout.dialog_progressbar, null)
+        ): MyProgressDialog? {
+            val activity = context as? Activity ?: return null
+            if (activity.isFinishing || activity.isDestroyed) return null
+            dialog?.dismiss()
+
+            dialog = MyProgressDialog(activity).apply {
+                setTitle(title)
+                setCancelable(cancelable)
+                setOnCancelListener(cancelListener)
+                val view = View.inflate(activity, R.layout.dialog_progressbar, null)
                 progressBar = view.findViewById(R.id.progressBar)
-                dialog!!.addContentView(
+                addContentView(
                     view, ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.WRAP_CONTENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
+                        ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT
                     )
                 )
-                if (!(context as Activity).isDestroyed && dialog!!.window != null) {
-                    dialog!!.show()
+                show()
+            }
+            return dialog
+        }
+
+        fun dismiss() {
+            dialog?.let {
+                if (it.isShowing) {
+                    it.dismiss()
                 }
             }
-            return dialog!!
+            dialog = null
         }
     }
 }

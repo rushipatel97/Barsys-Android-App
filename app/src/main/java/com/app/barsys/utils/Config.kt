@@ -243,6 +243,14 @@ class Config {
             return AppPreferences.instance.pref!!.getBoolean(key, true)
         }
 
+        fun getPrefStringDefValueNull(key: String): String? {
+            return AppPreferences.instance.pref!!.getString(key, null)
+        }
+
+        fun remove(key: String?) {
+            AppPreferences.instance.editor?.remove(key)
+        }
+
         fun getEditText(quantity: String?): String {
             var quantity = quantity ?: return "0"
             if (quantity.trim { it <= ' ' }.equals("", ignoreCase = true)) {
@@ -1741,6 +1749,14 @@ class Config {
             }
         }
     }
+}
+
+fun String.isBarsys360() : Boolean {
+    return this.contains(Constants.barsys_360) || this.contains(Constants.basys_360)
+}
+
+fun String.isBarsysCoaster() : Boolean {
+    return this.contains(Constants.barsys_C)
 }
 
 enum class Act(val value: Int) {
