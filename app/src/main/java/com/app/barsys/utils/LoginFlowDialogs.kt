@@ -130,6 +130,8 @@ class LoginFlowDialogs {
 
                         this.isFromLogin = true
                         this.phoneString = phoneString
+
+                        UserNewEventService.getLoginOTPAnalyticsEvent(context = context, phoneString)
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
 
                         Config.setPrefString("dialCode", codeTextView.text.toString().trim())
@@ -184,7 +186,7 @@ class LoginFlowDialogs {
             val privacyPolicyCb = dialog.findViewById<CheckBox>(R.id.privacyPolicyCb)
 
             setCountryBaseOnTimeZone(context, flagImageView, codeTextView)
-            UserNewEventService.loginSuccessfulAnalyticsEvent(context = context)
+            UserNewEventService.signupBeginAnalyticsEvent(context = context)
 
             val termsOfUseTextView = dialog.findViewById<TextView>(R.id.termsOfUseTextView)
             val privacyPolicyTv = dialog.findViewById<TextView>(R.id.privacyPolicyTv)
@@ -247,6 +249,8 @@ class LoginFlowDialogs {
 
                         phoneString = codeTextView.text.toString().trim { it <= ' ' } + phoneString
                         phoneString = phoneString.replace("+", "%2B")
+
+
                         (context as BaseActivity).loginApiCallv1(context, phoneString, "loginV1")
                         this.isFromLogin = false
                         this.phoneString = phoneString
@@ -385,7 +389,11 @@ class LoginFlowDialogs {
                 }
             }
             resendCodeTv.setOnClickListener {
-
+                if (isFromLogin) {
+                    UserNewEventService.resendOTPAnalyticsEvent(context = context, LoginFlowDialogs.phoneString)
+                }else{
+                    UserNewEventService.signupResendOTPAnalyticsEvent(context = context, LoginFlowDialogs.phoneString)
+                }
                 (context as BaseActivity).verifyphonenumberv1(context, phoneNumber, "verifyPhone")
 
                 timerTv.visibility = View.VISIBLE
@@ -648,6 +656,7 @@ class LoginFlowDialogs {
                         userUpdateModel,
                         "updateUserForName"
                     )
+                    UserNewEventService.signupGetOTPAnalyticsEvent(context = context,fullName)
                 } else {
                     Commons.showMessage(
                         context,

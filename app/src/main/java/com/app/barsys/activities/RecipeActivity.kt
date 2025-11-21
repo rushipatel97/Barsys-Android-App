@@ -805,10 +805,12 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
 
                         }
                     }
+                    eventTrackingCraft(recipeModel)
                 } else {
                     showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                 }
             } else {
+                eventTrackingCraft(recipeModel)
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("from_mixologist", isFromMixologist)
@@ -1061,8 +1063,7 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
                 mBindedService!!.disconnectble(this)
                 setBluetoothIcon()
                 UserNewEventService.deviceDisconnectedAnalyticsEvent(
-                    context = this,
-                    legacyId = "Nil"
+                    context = this
                 )
                 /*if (BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_360 ||
                     BarsysApplication.whichDeviceSelect == Constants.IS_BARSYS_COSTER
@@ -2209,15 +2210,6 @@ class RecipeActivity : BaseActivity(), ProgressListener, ConnectionListener, Res
     }
     private fun eventTrackingRecipe(recipeModel: RecipeModel) {
         UserNewEventService.recipeAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
-
-    }
-    private fun eventTrackingMixlist(recipeModel: RecipeModel) {
-        val userInventoryMixerModels: MutableList<UserInventoryMixerModel> =
-            AppDatabase.getDatabase(
-                this
-            )?.userInventoryMixerDao()?.allCurated!!
-
-      //  UserNewEventService.mixlistAnalyticsEvent(context = this, recipe = recipeModel, userInventoryMixerModels,legacyId = "Nil")
 
     }
     private fun eventTrackingCraft(recipeModel: RecipeModel) {

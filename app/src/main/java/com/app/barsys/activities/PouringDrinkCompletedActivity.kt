@@ -254,7 +254,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     sendBroadcast(craftChipBroadCast)
                 }
             }
-
+            UserNewEventService.craftCustomiseAnalyticsEvent(context = this)
             finish()
         }
 

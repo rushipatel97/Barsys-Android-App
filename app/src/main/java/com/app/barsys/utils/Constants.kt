@@ -44,6 +44,9 @@ object Constants {
     var positionTab = 0
     var isCustomRecipeAdded = false
     const val deviceType = 0
+    var deviceTypeConect = "nil"
+    var deviceNameConect = "nil"
+    var deviceDisconnectByUser = 0
     const val connectedDevice = "connectedDevice"
 
     //public final static String clientId = "47447659942-gabodn7b5fhlsqtibu5lvhb2dgu3mvv5.apps.googleusercontent.com";

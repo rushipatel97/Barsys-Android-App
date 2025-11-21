@@ -507,8 +507,7 @@ class StationActivity : BaseActivity(), ResponseInterface, ConnectionListener {
                 }
                 BluetoothService.mBindedService!!.disconnectble(this)
                 UserNewEventService.deviceDisconnectedAnalyticsEvent(
-                    context = this,
-                    legacyId = "Nil"
+                    context = this
                 )
             }
         }

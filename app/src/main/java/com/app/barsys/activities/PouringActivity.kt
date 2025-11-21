@@ -29,6 +29,7 @@ import com.app.barsys.baseclass.BaseActivity
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.FrequentlyUsedIngredientsModel
 import com.app.barsys.database.FrequentlyUsedIngredientsRepository
+import com.app.barsys.eventmapping.DrinksListModel
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.interfaces.ResponseInterface
 import com.app.barsys.models.CuratedIngredientsBaseModel
@@ -97,6 +98,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
     private var deviceName = ""
     private lateinit var repository: FrequentlyUsedIngredientsRepository
     private var isFromMixologist: Boolean = false
+    private var drinksListArr = mutableListOf<DrinksListModel>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -323,6 +325,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                     ).show()
                 }
             }
+          UserNewEventService.craftCancelledAnalyticsEvent(this,recipeModel, drinksListArr)
             cancelledWithOutCompletionCustomEvent()
         } else if (s.equals("Bluetooth", ignoreCase = true)) {
             mBindedService!!.sendMessage(message)
@@ -344,6 +347,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             progressAnimator.start()
             Handler(Looper.getMainLooper()).post {
                 ingredientNameTextView.text = runningIngredient
+                println("Name==>1 $runningIngredient")
                 if (isMlSelect) {
                     val mlqty = round(quantity.toDouble()).toInt()
                     qtyTv.text = "$mlqty ML"
@@ -360,13 +364,13 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         if (message.contains("217,405") || message.equals("219,405", ignoreCase = true)) {
             //waiting for glass
             isWaitingForGlass = true
+            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
             if (message.contains("217,405")) {
                 runOnUiThread { showPlaceGlass() }
             } else {
                 runOnUiThread { showPlaceGlassWithInfo() }
             }
 
-            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
             Log.e("checkGlass", "waiting glass: " + message)
         } else if (message.equals("217,401", ignoreCase = true) || message.equals(
                 "219,401",
@@ -380,6 +384,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 runOnUiThread {
                     if (names.size > pos) {
                         ingredientNameTextView.text = names[pos]
+                        println("Name==>2 ${ingredientNameTextView.text.toString()}")
                         if (isMlSelect) {
                             val mlqty = round(quantity[pos].toDouble()).toInt()
                             qtyTv.text = mlqty.toString() + " ML"
@@ -397,6 +402,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             runOnUiThread {
                 if (names.size > pos) {
                     ingredientNameTextView.text = names[pos]
+                    println("Name==>3 ${ingredientNameTextView.text.toString()}")
                     if (isMlSelect) {
                         val mlqty = round(quantity[pos].toDouble()).toInt()
                         qtyTv.text = mlqty.toString() + " ML"
@@ -414,8 +420,30 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
             if (totalCount > pos) {
                 sendIds.add(ids[pos])
                 if (pos + 1 > names.size) {
+                    drinksListArr.add(
+                        DrinksListModel(
+                            id = pos,          // or any id you want
+                            index = pos,
+                            name = names[pos + 1],
+                            quantity =  quantity[pos + 1].toDouble(),
+                            pouredQuantity =  quantity[pos + 1].toDouble(),
+                            type = "ingredient",     // set correct type
+                            isCompleted = true
+                        )
+                    )
                     startAnimationFirst1(progressBars[pos], names[pos + 1], quantity[pos + 1], pos)
                 } else {
+                    drinksListArr.add(
+                        DrinksListModel(
+                            id = pos,          // or any id you want
+                            index = pos,
+                            name = names[pos],
+                            quantity =  quantity[pos].toDouble(),
+                            pouredQuantity =  quantity[pos].toDouble(),
+                            type = "ingredient",     // set correct type
+                            isCompleted = true
+                        )
+                    )
                     startAnimationFirst1(progressBars[pos], names[pos], quantity[pos], pos)
                 }
                 pos += 1
@@ -470,6 +498,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                         break
                     }
                 }
+               UserNewEventService.craftCompletedAnalyticsEvent(context = this,recipeModel, drinksPouredArray = drinksListArr)
 
                 if (isAdditionalIngredient) {
                     val intent = Intent(this, PouringCompleteActivity::class.java)
@@ -531,6 +560,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
                 isCancelled = true
             }
+            UserNewEventService.craftCancelledAnalyticsEvent(this,recipeModel, drinksListArr)
             cancelledWithOutCompletionCustomEvent()
             Log.e("checkGlass", "no msg: " + message)
         } else if (message.equals("221,401", ignoreCase = true)) {

@@ -281,7 +281,6 @@ interface BarsysInterfaces {
         @Query("new_device_name") newDeviceName: String,
         @Header("Accesstoken") header: String
     ): Call<JsonElement>
-
     @Headers("Content-Type: application/json")
     @POST("analytics")
     fun sendAnalyticsEvent(

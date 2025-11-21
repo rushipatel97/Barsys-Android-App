@@ -51,6 +51,7 @@ import com.app.barsys.activities.PouringActivity;
 import com.app.barsys.activities.RecipeActivity;
 import com.app.barsys.activities.StationCleanAndFlushActivity;
 import com.app.barsys.application.BarsysApplication;
+import com.app.barsys.eventmapping.UserNewEventService;
 import com.app.barsys.otamodule.app.ConnectionReceiver;
 import com.app.barsys.otamodule.app.DataListener;
 import com.app.barsys.otamodule.app.DataReceiver;
@@ -58,6 +59,7 @@ import com.app.barsys.otamodule.ble.LEManager;
 import com.app.barsys.otamodule.ble.LeManagerCallbacks;
 import com.app.barsys.utils.Config;
 import com.app.barsys.utils.Constants;
+import com.app.barsys.utils.EventMappingHelper;
 import com.app.barsys.utils.MyProgressDialog;
 
 import java.nio.charset.StandardCharsets;
@@ -415,7 +417,9 @@ public class BLservice implements DataListener {
                                     }
                                 }
                                 Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
-                                if (!(activity instanceof HomeActivity)) {
+                               UserNewEventService.INSTANCE.deviceConnectedAnalyticsEvent(activity,machineName,"Barsys Coaster");
+
+                            if (!(activity instanceof HomeActivity)) {
                                     Intent intent = new Intent(activity, HomeActivity.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                     activity.startActivity(intent);
@@ -447,6 +451,7 @@ public class BLservice implements DataListener {
                             }
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_barsys360) + "</b></font>"), Toast.LENGTH_SHORT).show();
+                            UserNewEventService.INSTANCE.deviceConnectedAnalyticsEvent(activity,machineName,"Barsys 360");
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
                             if (!(activity instanceof HomeActivity)) {
                                 Intent intent = new Intent(activity, HomeActivity.class);
@@ -502,6 +507,11 @@ public class BLservice implements DataListener {
                         try {
                             if (bleManager != null) {
                                 bleManager.disconnect().enqueue();
+                            }
+                            if (Constants.INSTANCE.getDeviceDisconnectByUser() != 1) {
+                                UserNewEventService.INSTANCE.deviceConnectionLostAnalyticsEvent(
+                                        activity
+                                );
                             }
                         } catch (Exception e) {
                             e.printStackTrace();

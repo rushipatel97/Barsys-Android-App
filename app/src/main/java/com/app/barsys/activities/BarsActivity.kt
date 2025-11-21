@@ -41,7 +41,6 @@ import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
-import com.app.barsys.eventmapping.PropertiesEvent
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.AboutBarsFragment
 import com.app.barsys.fragments.CocktailBarsFragment
@@ -742,6 +741,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                     } else {
                         isMixerQtyAvailable = true
                     }
+                    UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
 
                     if (!isCheckParentChild) {
                         Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -768,6 +768,7 @@ class BarsActivity : BaseActivity(), ProgressListener,
                     showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                 }
             } else {
+                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)

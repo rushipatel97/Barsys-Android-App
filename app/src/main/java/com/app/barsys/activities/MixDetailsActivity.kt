@@ -39,6 +39,7 @@ import com.app.barsys.bluetooth.BLEdevice
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.database.IngredientsTable
 import com.app.barsys.database.MixersTable
+import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.CocktailsFragment
 import com.app.barsys.fragments.IngredientsFragment
 import com.app.barsys.interfaces.ResponseInterface
@@ -349,6 +350,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
 
         if (isFromMyMixList!!) {
             shareImageView.visibility = View.GONE
+
             val recipeIds = AppDatabase.getDatabase(this)?.userPlaylistRecipeDao()?.getAllIds(
                 playListId, Config.getPrefInt(
                     Constants.userId
@@ -373,8 +375,16 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         }
                     }
                 }
+                UserNewEventService.mixlistAnalyticsEvent(context = this,recipeModels,
+                    barsysMixListId = playListId.toString(),
+                    barsysMixListName = AppDatabase.getDatabase(this)?.userPlaylistDao()?.getName(playListId) ?: "",
+                    barsysMixListImg =AppDatabase.getDatabase(this)?.userPlaylistDao()?.getPlayListImage(playListId) ?: ""
+                )
             }
         } else {
+
+
+
             val recipeIds = AppDatabase.getDatabase(this)?.playListRecipeDao()?.getAll(playListId)
             tvTitle.text = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId)
             playListImg = AppDatabase.getDatabase(this)?.playlistDao()?.getPlayListImage(playListId)
@@ -386,6 +396,12 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         recipeModels.add(it)
                     }
                 }
+
+                UserNewEventService.mixlistAnalyticsEvent(context = this,  recipeModels,
+                    barsysMixListId = playListId.toString(),
+                    barsysMixListName = AppDatabase.getDatabase(this)?.playlistDao()?.getName(playListId) ?: "",
+                    barsysMixListImg =AppDatabase.getDatabase(this)?.playlistDao()?.getPlayListImage(playListId) ?: ""
+                )
             }
         }
         storeIngredients()
@@ -1072,6 +1088,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                         } else {
                             isMixerQtyAvailable = true
                         }
+                        UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
 
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -1094,6 +1111,7 @@ class MixDetailsActivity : BaseActivity(), View.OnClickListener, ProgressListene
                     }
                 }
             } else {
+                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)
