@@ -22,6 +22,8 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Config.Companion.getPrefInt
 import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants.authToken
+import com.app.barsys.utils.Constants.deviceNameConect
+import com.app.barsys.utils.Constants.deviceTypeConect
 import com.app.barsys.utils.Constants.userSessionId
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
@@ -69,12 +71,12 @@ object EventMappingHelper {
 
             val request = AnalyticsRequest(
                 debug = debug,
-                device = getDeviceEvent(),
+                    device = getDeviceEvent(),
                 event = eventName,
                 legacyEventId = legacyEventId,
                 parentEventId = parentEventId,
                 properties = filteredMap,
-                recipe_source = null, //previously "Barsys"
+                recipe_source = "Barsys", //previously "Barsys"
                 schemaVersion = "barsys.event-v1",
                 session = getSessionEvent(context),
                 source = getSourceEvent(),
@@ -116,15 +118,9 @@ object EventMappingHelper {
         var deviceId = "nil"
         var deviceType = "nil"
         runCatching {
-            if (mBindedService != null && mBindedService!!.btConnect) {
-                deviceId = mBindedService!!.machineName.toString()
-                if (whichDeviceSelect == Constants.IS_BARSYS_COSTER) {
-                    deviceType = "Barsys Coaster"
-
-                } else if (whichDeviceSelect == Constants.IS_BARSYS_360) {
-                    deviceType = "Barsys 360"
-
-                }
+            if (deviceTypeConect != null && deviceNameConect != null) {
+                deviceId =deviceNameConect
+                deviceType = deviceTypeConect
             }
         }
 

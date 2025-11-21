@@ -175,14 +175,16 @@ public class BLservice implements DataListener {
                     String bt_target_name1 = "barsys_c";
                     String bt_target_name = "barsys_c";
                     String bt_target_name2 = "barsys_c";
+                    String bt_target_name3 = "barsys_c";
                     if (whichDeviceSelect == Constants.IS_BARSYS_360) {
                         bt_target_name = "barsys_360";
                         bt_target_name1 = "barsys360";
                         bt_target_name2 = "basys_360";
+                        bt_target_name3 = "Barsys_CSTB1000TestShailendra";
                     }
                     if (deviceName != null) {
                         //Toast.makeText(activity, "name " + name, Toast.LENGTH_SHORT).show();
-                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase())) {
+                        if (deviceName.toUpperCase().contains(bt_target_name1.toUpperCase()) ||deviceName.toUpperCase().contains(bt_target_name.toUpperCase()) || deviceName.toUpperCase().contains(bt_target_name2.toUpperCase()) || deviceName.toUpperCase().contains("Barsys_360BN".toUpperCase())|| deviceName.toUpperCase().contains(bt_target_name3.toUpperCase())) {
                             if (!hashMap.containsKey(deviceName)) {
                                 BLEdevice blEdevice = new BLEdevice(device, device.getName());
                                 if (intent.getSerializableExtra(BluetoothDevice.EXTRA_RSSI) != null) {
@@ -345,7 +347,9 @@ public class BLservice implements DataListener {
                                     }
                                 }
                                 Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_coaster) + "</b></font>"), Toast.LENGTH_SHORT).show();
-                                if (!(activity instanceof HomeActivity)) {
+                               UserNewEventService.INSTANCE.deviceConnectedAnalyticsEvent(activity,machineName,"Barsys Coaster");
+
+                            if (!(activity instanceof HomeActivity)) {
                                     Intent intent = new Intent(activity, HomeActivity.class);
                                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                                     activity.startActivity(intent);
@@ -375,6 +379,7 @@ public class BLservice implements DataListener {
                             }
                             //Constants.INSTANCE.openFlutterCode("only_360",activity);
                             Toast.makeText(activity, Html.fromHtml("<font color='#FF8F7B'><b>" + activity.getResources().getString(R.string.str_connected_to_barsys360) + "</b></font>"), Toast.LENGTH_SHORT).show();
+                            UserNewEventService.INSTANCE.deviceConnectedAnalyticsEvent(activity,machineName,"Barsys 360");
 //                            Toast.makeText(activity, activity.getResources().getString(R.string.str_connected_to_barsys360), Toast.LENGTH_SHORT).show();
                             if (!(activity instanceof HomeActivity)) {
                                 Intent intent = new Intent(activity, HomeActivity.class);
@@ -431,9 +436,11 @@ public class BLservice implements DataListener {
                             if (bleManager != null) {
                                 bleManager.disconnect().enqueue();
                             }
-                            UserNewEventService.INSTANCE.deviceConnectionLostAnalyticsEvent(
-                                    activity
-                            );
+                            if (Constants.INSTANCE.getDeviceDisconnectByUser() != 1) {
+                                UserNewEventService.INSTANCE.deviceConnectionLostAnalyticsEvent(
+                                        activity
+                                );
+                            }
                         } catch (Exception e) {
                             e.printStackTrace();
                         }

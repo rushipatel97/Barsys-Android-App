@@ -3,9 +3,13 @@ package com.app.barsys.eventmapping
 
 import android.content.Context
 import android.util.Log
+import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
+import com.app.barsys.utils.Constants.deviceDisconnectByUser
+import com.app.barsys.utils.Constants.deviceNameConect
+import com.app.barsys.utils.Constants.deviceTypeConect
 import com.app.barsys.utils.EventMappingHelper.getUnit
 import com.app.barsys.utils.EventMappingHelper.sendAnalyticsEvent
 import com.google.gson.Gson
@@ -133,7 +137,11 @@ object UserNewEventService {
         val properties = PropertiesEvent(phoneNumber = phoneNumber)
         sendAnalyticsEvent(context, AppEvent.login_successful.toString(), properties)
     }
-    fun deviceConnectedAnalyticsEvent(context: Context) {
+    fun deviceConnectedAnalyticsEvent(context: Context, machineName: String,
+                                     deviceType: String) {
+        deviceTypeConect =deviceType ?: "nil"
+        deviceNameConect = machineName ?: "nil"
+
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
             context,
@@ -142,6 +150,7 @@ object UserNewEventService {
     }
 
     fun deviceDisconnectedAnalyticsEvent(context: Context) {
+        deviceDisconnectByUser = 1
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
             context, AppEvent.bluetooth_disconnected.toString(),properties
@@ -167,6 +176,63 @@ object UserNewEventService {
             recipeName = recipe?.name ?: ""
             recipeImg = recipe?.image ?: ""
             ingredients = mutableListOf<IngredientsEvent>().apply {
+
+                val addedNames = mutableSetOf<String>()
+
+                recipe?.curatedIngredientsBaseModels?.forEach {
+                    val name = it.name ?: ""
+                    if (addedNames.add(name)) {
+                        add(
+                            IngredientsEvent(
+                                ingredientName = name,
+                                primaryIngredientType = "base",
+                                secondaryIngredientType = name,
+                                perishable = false,
+                                poured_ingredients = false,
+                                quantity = it.baseQuantValue?.toString() ?: "0.0",
+                                unitOfMeasurement = "ml" // FIXED
+                            )
+                        )
+                    }
+                }
+
+                recipe?.curatedMixersBaseModels?.forEach {
+                    val name = it.name ?: ""
+                    if (addedNames.add(name)) {
+                        add(
+                            IngredientsEvent(
+                                ingredientName = name,
+                                primaryIngredientType = "mixer",
+                                secondaryIngredientType = name,
+                                perishable = true,
+                                poured_ingredients = false,
+                                quantity = it.mixerQuantValue?.toString() ?: "0.0",
+                                unitOfMeasurement = "ml" // FIXED
+                            )
+                        )
+                    }
+                }
+
+                recipe?.curatedIngredientsGarnishModels?.forEach { garnish ->
+                    val name = garnish.name ?: ""
+                    if (addedNames.add(name)) {
+                        val garnishMetric = getUnit((garnish.garnishQuantMetric ?: "").toString())
+                        add(
+                            IngredientsEvent(
+                                ingredientName = name,
+                                primaryIngredientType = if (garnish.requiredExtra == 1) "additional_garnish" else "garnish",
+                                secondaryIngredientType = name,
+                                perishable = false,
+                                poured_ingredients = false,
+                                quantity = garnish.garnishQuantValue?.toString() ?: "0.0",
+                                unitOfMeasurement =garnishMetric.lowercase() // FIXED
+                            )
+                        )
+                    }
+                }
+            }
+
+          /*  ingredients = mutableListOf<IngredientsEvent>().apply {
                 recipe?.curatedIngredientsBaseModels?.forEach {
                     add(
                         IngredientsEvent(
@@ -175,7 +241,7 @@ object UserNewEventService {
                             perishable = false,
                             poured_ingredients = false,
                             quantity = it.baseQuantValue.toString() ?: "0.0",
-                            unitOfMeasurement = "ML"
+                            unitOfMeasurement = "ml"
                         )
                     )
                 }
@@ -189,7 +255,7 @@ object UserNewEventService {
                             perishable = true,
                             poured_ingredients = false,
                             quantity = it.mixerQuantValue.toString() ?: "0.0",
-                            unitOfMeasurement = "ML"
+                            unitOfMeasurement = "ml"
                         )
                     )
                 }
@@ -209,7 +275,7 @@ object UserNewEventService {
                         )
                     )
                 }
-            }
+            }*/
         }
         sendAnalyticsEvent(
             context,
@@ -227,42 +293,75 @@ object UserNewEventService {
         barsysMixListImg: String?
     ) {
         val properties = PropertiesEvent().apply {
-            Log.e("VIewList-->", barsysMixListId.toString())
+            println("VIewList-->${recipes!![0].curatedIngredientsBaseModels}")
             mixlistId = barsysMixListId ?: ""
             mixlistName = barsysMixListName ?: ""
             mixlistImg = barsysMixListImg ?: ""
+
             recipe = mutableListOf<PropertiesEvent>().apply {
                 recipes?.forEach { recipe ->
                     val recipeProperties = PropertiesEvent().apply {
                         recipeId = recipe.id?.toString() ?: "0"
                         recipeName = recipe.name ?: ""
+                        Log.e("ING_BASE", recipe.curatedIngredientsBaseModels.toString())
+                        Log.e("ING_MIXERS", recipe.curatedMixersBaseModels.toString())
+                        Log.e("ING_GARNISH", recipe.curatedIngredientsGarnishModels.toString())
                         ingredients = mutableListOf<IngredientsEvent>().apply {
-                            recipe.curatedIngredientsBaseModels?.forEach { base ->
-                                add(
-                                    IngredientsEvent(
-                                        ingredientName = base.name ?: "",
-                                        primaryIngredientType = "base",
-                                        secondaryIngredientType = "base",
-                                        perishable = false,
-                                        poured_ingredients = false,
-                                        quantity = base.baseQuantValue.toString() ?: "0.0",
-                                        unitOfMeasurement = "ML"
+
+                            val addedNames = mutableSetOf<String>()
+
+                            recipe?.curatedIngredientsBaseModels?.forEach {
+                                val name = it.name ?: ""
+                                if (addedNames.add(name)) {
+                                    add(
+                                        IngredientsEvent(
+                                            ingredientName = name,
+                                            primaryIngredientType = "base",
+                                            secondaryIngredientType = name,
+                                            perishable = false,
+                                            poured_ingredients = false,
+                                            quantity = it.baseQuantValue?.toString() ?: "0.0",
+                                            unitOfMeasurement = "ml" // FIXED
+                                        )
                                     )
-                                )
+                                }
                             }
-                            recipe.curatedMixersBaseModels?.forEach { mixer ->
-                                add(
-                                    IngredientsEvent(
-                                        ingredientName = mixer.name ?: "",
-                                        primaryIngredientType = "mixer",
-                                        secondaryIngredientType = "mixer",
-                                        perishable = true,
-                                        poured_ingredients = false,
-                                        quantity = mixer.mixerQuantValue.toString() ?: "0.0",
-                                        unitOfMeasurement = "ML"
+
+                            recipe?.curatedMixersBaseModels?.forEach {
+                                val name = it.name ?: ""
+                                if (addedNames.add(name)) {
+                                    add(
+                                        IngredientsEvent(
+                                            ingredientName = name,
+                                            primaryIngredientType = "mixer",
+                                            secondaryIngredientType = name,
+                                            perishable = true,
+                                            poured_ingredients = false,
+                                            quantity = it.mixerQuantValue?.toString() ?: "0.0",
+                                            unitOfMeasurement = "ml" // FIXED
+                                        )
                                     )
-                                )
+                                }
                             }
+
+                            recipe?.curatedIngredientsGarnishModels?.forEach { garnish ->
+                                val name = garnish.name ?: ""
+                                if (addedNames.add(name)) {
+                                    val garnishMetric = getUnit((garnish.garnishQuantMetric ?: "").toString())
+                                    add(
+                                        IngredientsEvent(
+                                            ingredientName = name,
+                                            primaryIngredientType = if (garnish.requiredExtra == 1) "additional_garnish" else "garnish",
+                                            secondaryIngredientType = name,
+                                            perishable = false,
+                                            poured_ingredients = false,
+                                            quantity = garnish.garnishQuantValue?.toString() ?: "0.0",
+                                            unitOfMeasurement =garnishMetric.lowercase() // FIXED
+                                        )
+                                    )
+                                }
+                            }
+
                         }
                     }
                     add(recipeProperties)
@@ -291,7 +390,7 @@ object UserNewEventService {
                             perishable = false,
                             poured_ingredients = false,
                             quantity = base.baseQuantValue.toString() ?: "0.0",
-                            unitOfMeasurement = "ML"
+                            unitOfMeasurement = "ml"
                         )
                     )
                 }
@@ -349,7 +448,7 @@ object UserNewEventService {
         sendAnalyticsEvent(context, AppEvent.craft_customise.toString(),properties)
     }
 
-  /* fun craftCompletedAnalyticsEvent(
+ fun craftCompletedAnalyticsEvent(
         context: Context,  recipe: RecipeModel? = null,
         drinksPouredArray: List<DrinksListModel> = emptyList()
     ) {
@@ -366,8 +465,8 @@ object UserNewEventService {
             }
             if (findIndex != -1) {
                 val poured = drinksPouredArray[findIndex]
-                val parentName = HomeViewModel.shared.getParentIngredientName(
-                    base.fkIngredientBase ?: 0, "base"
+                val parentName = AppDatabase.getDatabase(context)?.buParentIngredientDao()?.getName(
+                    base.fkIngredientBase ?: 0
                 )
                 val dataRequest = IngredientsEvent(
                     ingredientName = base.name ?: "",
@@ -388,8 +487,8 @@ object UserNewEventService {
             }
             if (findIndex != -1) {
                 val poured = drinksPouredArray[findIndex]
-                val parentName = HomeViewModel.shared.getParentIngredientName(
-                    mixer.fkIngredientMixer ?: 0, "mixer"
+                val parentName =AppDatabase.getDatabase(context)?.buParentIngredientDao()?.getName(
+                    mixer.fkIngredientMixer ?: 0
                 )
                 val dataRequest = IngredientsEvent(
                     ingredientName = mixer.name ?: "",
@@ -413,73 +512,72 @@ object UserNewEventService {
             parentEventId = ""
         )
 
-    }*/
-  /*  fun craftCancelledAnalyticsEvent(
-        context: Context,
-        recipe: RecipeModel? = null,
-        drinksPouredArray: List<PouredIngredientEvent> = emptyList()
-    ) {
-        val properties = PropertiesEvent()
-        val ingredients = mutableListOf<IngredientsEvent>()
+    }
+     fun craftCancelledAnalyticsEvent(
+         context: Context,
+         recipe: RecipeModel? = null,
+         drinksPouredArray: List<DrinksListModel> = emptyList()
+     ) {
+         val properties = PropertiesEvent()
+         val ingredients = mutableListOf<IngredientsEvent>()
 
-        properties.recipeId = recipe?.id?.toString() ?: "0"
-        properties.recipeName = recipe?.name ?: ""
-        properties.recipeImg = recipe?.image ?: ""
+         properties.recipeId = recipe?.id?.toString() ?: "0"
+         properties.recipeName = recipe?.name ?: ""
+         properties.recipeImg = recipe?.image ?: ""
 
-        recipe?.curatedIngredientsBaseModels?.forEach { base ->
-            val findIndex = drinksPouredArray.indexOfFirst {
-                it.name.equals(base.name, ignoreCase = true)
-            }
-            if (findIndex != -1) {
-                val poured = drinksPouredArray[findIndex]
-                val parentName = HomeViewModel.shared.getParentIngredientName(
-                    base.fkIngredientBase ?: 0, "base"
-                )
+         recipe?.curatedIngredientsBaseModels?.forEach { base ->
+             val findIndex = drinksPouredArray.indexOfFirst {
+                 it.name.equals(base.name, ignoreCase = true)
+             }
+             if (findIndex != -1) {
+                 val poured = drinksPouredArray[findIndex]
+                 val parentName = AppDatabase.getDatabase(context)?.buParentIngredientDao()?.getName(
+                     base.fkIngredientBase ?: 0
+                 )
 
-                val dataRequest = IngredientsEvent(
-                    ingredientName = base.name ?: "",
-                    primaryIngredientType = "base",
-                    secondaryIngredientType = parentName,
-                    perishable = false,
-                    quantity = poured.pouredQuantity,
-                    unitOfMeasurement = "ml",
-                    pouredIngredients = poured.isCompleted
-                )
-                ingredients.add(dataRequest)
-            }
-        }
+                 val dataRequest = IngredientsEvent(
+                     ingredientName = base.name ?: "",
+                     primaryIngredientType = "base",
+                     secondaryIngredientType = parentName,
+                     perishable = false,
+                     quantity = poured.pouredQuantity.toString(),
+                     unitOfMeasurement = "ml",
+                     poured_ingredients = poured.isCompleted
+                 )
+                 ingredients.add(dataRequest)
+             }
+         }
 
-        recipe?.curatedMixersBaseModels?.forEach { mixer ->
-            val findIndex = drinksPouredArray.indexOfFirst {
-                it.name.equals(mixer.name, ignoreCase = true)
-            }
-            if (findIndex != -1) {
-                val poured = drinksPouredArray[findIndex]
-                val parentName = HomeViewModel.shared.getParentIngredientName(
-                    mixer.fkIngredientMixer ?: 0, "mixer"
-                )
+         recipe?.curatedMixersBaseModels?.forEach { mixer ->
+             val findIndex = drinksPouredArray.indexOfFirst {
+                 it.name.equals(mixer.name, ignoreCase = true)
+             }
+             if (findIndex != -1) {
+                 val poured = drinksPouredArray[findIndex]
+                 val parentName = AppDatabase.getDatabase(context)?.buParentIngredientDao()?.getName(
+                     mixer.fkIngredientMixer ?: 0)
 
-                val dataRequest = IngredientsEvent(
-                    ingredientName = mixer.name ?: "",
-                    primaryIngredientType = "mixer",
-                    secondaryIngredientType = parentName,
-                    perishable = true,
-                    quantity = poured.pouredQuantity,
-                    unitOfMeasurement = "ml",
-                    pouredIngredients = poured.isCompleted
-                )
-                ingredients.add(dataRequest)
-            }
-        }
+                 val dataRequest = IngredientsEvent(
+                     ingredientName = mixer.name ?: "",
+                     primaryIngredientType = "mixer",
+                     secondaryIngredientType = parentName,
+                     perishable = true,
+                     quantity = poured.pouredQuantity.toString(),
+                     unitOfMeasurement = "ml",
+                     poured_ingredients = poured.isCompleted
+                 )
+                 ingredients.add(dataRequest)
+             }
+         }
 
-        properties.ingredients = ingredients
+         properties.ingredients = ingredients
 
-        sendAnalyticsEvent(
-            context, AppEvent.craft_cancelled.toString(),
-            properties,
-            legacyEventId = userLegacyEventID,
-            parentEventId = userNewEventID
-        )
+         sendAnalyticsEvent(
+             context, AppEvent.craft_cancelled.toString(),
+             properties,
+             legacyEventId = "",
+             parentEventId = ""
+         )
 
-    }*/
+     }
 }

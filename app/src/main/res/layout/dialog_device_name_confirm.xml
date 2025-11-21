@@ -2,8 +2,8 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="285dp">
-
+    android:layout_height="285dp"
+    xmlns:tools="http://schemas.android.com/tools">
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="285dp"
@@ -79,7 +79,20 @@
                     android:letterSpacing="0.02"
                     android:textColor="@color/white_transparent2"
                     android:textSize="@dimen/_13ssp" />
-
+                <TextView
+                    android:id="@+id/lblValidation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/sf_pro_display_bold"
+                    android:layout_marginTop="@dimen/_4sdp"
+                    android:letterSpacing="0.02"
+                    android:text="Name already taken. Please try a different name."
+                    android:layout_marginStart="@dimen/_12sdp"
+                    android:layout_marginEnd="@dimen/_12sdp"
+                    tools:visibility="visible"
+                    android:visibility="gone"
+                    android:textColor="@color/dark_red"
+                    android:textSize="@dimen/_11ssp" />
                 <Button
                     android:id="@+id/btnEdit"
                     android:layout_width="@dimen/_155sdp"
