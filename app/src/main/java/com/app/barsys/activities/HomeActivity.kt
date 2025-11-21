@@ -85,7 +85,6 @@ import com.app.barsys.databinding.DialogWrongDeviceBinding
 import com.app.barsys.dialogs.ErrorDialog
 import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.eventmapping.PropertiesEvent
-import com.app.barsys.eventmapping.UserNewEventService
 import com.app.barsys.fragments.ControlCenterFragment
 import com.app.barsys.fragments.CraftParentCoasterFragment
 import com.app.barsys.fragments.CraftParentCoasterFragment.Companion.isCraftScreenVisible
@@ -218,6 +217,7 @@ import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
+import kotlin.String
 
 
 class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListener,
@@ -4522,27 +4522,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
         dialog.setContentView(binding.root)
 
         binding.btnSave.setOnClickListener {
-            dialog1.dismiss()
-            reVerifyDevice(newDeviceName,connectDeviceName, binding.lblValidation, dialog)
-        }
-        dialog.show()
-    }
-    fun successfullDeviceNameDialog() {
-        val dialog = Dialog(this, R.style.CustomDialogStyle)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
-        dialog.setCancelable(false)
-        val binding = DialogNamechangesSuccessfulBinding.inflate(layoutInflater)
-        dialog.setContentView(binding.root)
-
-
-        binding.btnSave.setOnClickListener {
-            if (mBindedService != null && mBindedService!!.btConnect) {
-                mBindedService!!.isCancellDrink = true
-                mBindedService!!.sendMessage("241${binding.lblFinalName.text}")
-                mBindedService!!.disconnectble(this)
-            }
-
-            dialog1.dismiss()
             dialog.dismiss()
         }
         dialog.show()
