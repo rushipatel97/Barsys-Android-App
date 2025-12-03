@@ -24,11 +24,13 @@ import com.app.barsys.utils.Config.Companion.getPrefString
 import com.app.barsys.utils.Constants.authToken
 import com.app.barsys.utils.Constants.deviceNameConect
 import com.app.barsys.utils.Constants.deviceTypeConect
+import com.app.barsys.utils.Constants.parentEvent
 import com.app.barsys.utils.Constants.userSessionId
 import com.google.gson.Gson
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import org.json.JSONObject
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -44,6 +46,7 @@ object EventMappingHelper {
     fun sendAnalyticsEvent(
         context: Context,
         eventName: String,
+        recipeSource: String,
         propertiesEvent: PropertiesEvent,
         debug: Boolean = BuildConfig.DEBUG,
         parentEventId: String? = null,
@@ -76,7 +79,7 @@ object EventMappingHelper {
                 legacyEventId = legacyEventId,
                 parentEventId = parentEventId,
                 properties = filteredMap,
-                recipe_source = "Barsys", //previously "Barsys"
+                recipe_source = recipeSource, //previously "Barsys"
                 schemaVersion = "barsys.event-v1",
                 session = getSessionEvent(context),
                 source = getSourceEvent(),
@@ -96,6 +99,11 @@ object EventMappingHelper {
                         call: Call<EventsResponseModel>,
                         response: Response<EventsResponseModel>
                     ) {
+                        val json = Gson().toJson(response.body())
+                        val jsonObj = JSONObject(json)
+                        val eventId = jsonObj.getString("event_id")
+                        parentEvent = eventId
+                        Log.d("EVENT_ID", eventId)
                         Log.d(
                             "sendAnalyticsEvent",
                             " sendAnalyticsEvent Success Events: " + Gson().toJson(response.body())

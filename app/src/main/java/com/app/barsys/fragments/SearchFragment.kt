@@ -709,7 +709,6 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                         } else {
                             isMixerQtyAvailable = true
                         }
-                        UserNewEventService.craftBeginAnalyticsEvent(context = requireActivity(), recipe = recipeModel, legacyId = "Nil")
 
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -732,7 +731,6 @@ class SearchFragment : Fragment(), RecipeAdapter.CraftCallBack {
                     }
                 }
             } else {
-                UserNewEventService.craftBeginAnalyticsEvent(context = requireActivity(), recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(requireContext(), PouringActivity::class.java)
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)

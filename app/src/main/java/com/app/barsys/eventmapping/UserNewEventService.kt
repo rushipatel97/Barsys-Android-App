@@ -3,6 +3,7 @@ package com.app.barsys.eventmapping
 
 import android.content.Context
 import android.util.Log
+import com.app.barsys.application.BarsysApplication
 import com.app.barsys.database.AppDatabase
 import com.app.barsys.models.RecipeModel
 import com.app.barsys.utils.Config
@@ -10,6 +11,8 @@ import com.app.barsys.utils.Constants
 import com.app.barsys.utils.Constants.deviceDisconnectByUser
 import com.app.barsys.utils.Constants.deviceNameConect
 import com.app.barsys.utils.Constants.deviceTypeConect
+import com.app.barsys.utils.Constants.parentEvent
+import com.app.barsys.utils.Constants.userLegacyEventID
 import com.app.barsys.utils.EventMappingHelper.getUnit
 import com.app.barsys.utils.EventMappingHelper.sendAnalyticsEvent
 import com.google.gson.Gson
@@ -63,42 +66,42 @@ object UserNewEventService {
     fun signupBeginAnalyticsEvent(context: Context, phoneNumber: String? = null) {
         val properties = PropertiesEvent()
         // val properties = phoneNumber?.let { PropertiesEvent(phoneNumber = it) } ?: PropertiesEvent(phoneNumber = null)
-        sendAnalyticsEvent(context, AppEvent.signup_begin.toString(),properties)
+        sendAnalyticsEvent(context, AppEvent.signup_begin.toString(),"null",properties)
     }
 
     fun privacyPolicyAnalyticsEvent(context: Context) {
         val properties = PropertiesEvent()
         val event = AppEvent.view_signup_privacy_policy
-        sendAnalyticsEvent(context, event.toString(),properties)
+        sendAnalyticsEvent(context, event.toString(),"null",properties)
     }
 
     fun termsOfServiceAnalyticsEvent(context: Context) {
         val properties = PropertiesEvent()
         val event = AppEvent.view_signup_terms_of_service
-        sendAnalyticsEvent(context, event.toString(),properties)
+        sendAnalyticsEvent(context, event.toString(),"null",properties)
     }
 
     fun signupGetOTPAnalyticsEvent(context: Context,userName: String) {
         val dateOfBirth = Config.getPrefLong(Constants.userDob)
         val phoneNumber = Config.getPrefString(Constants.phoneNumber)
         val date = Date(dateOfBirth * 1000)
-        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).apply {
+        val sdf = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).apply {
             timeZone = TimeZone.getTimeZone("UTC")
         }
         val formattedDate = sdf.format(date)
         val properties = PropertiesEvent(fullName = userName, dateOfBirth = formattedDate, phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.signup_get_otp.toString(), properties)
+        sendAnalyticsEvent(context, AppEvent.signup_get_otp.toString(),"null", properties)
     }
 
     fun signupResendOTPAnalyticsEvent(context: Context, phoneNumber: String) {
         val properties = PropertiesEvent()
         //   val properties = PropertiesEvent(phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.signup_resend_otp.toString(),properties)
+        sendAnalyticsEvent(context, AppEvent.signup_resend_otp.toString(),"null",properties)
     }
 
     fun signupFailAnalyticsEvent(context: Context) {
         val properties = PropertiesEvent()
-        sendAnalyticsEvent(context, AppEvent.signup_fail.toString(),properties)
+        sendAnalyticsEvent(context, AppEvent.signup_fail.toString(),"null",properties)
     }
 
     fun signupSuccessfulAnalyticsEvent(context: Context) {
@@ -106,7 +109,7 @@ object UserNewEventService {
         val dateOfBirth = Config.getPrefLong(Constants.userDob)
         val phoneNumber = Config.getPrefString(Constants.phoneNumber)
         val date = Date(dateOfBirth * 1000)
-        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).apply {
+        val sdf = SimpleDateFormat("MM/dd/yyyy", Locale.getDefault()).apply {
             timeZone = TimeZone.getTimeZone("UTC")
         }
         val formattedDate = sdf.format(date)
@@ -115,27 +118,27 @@ object UserNewEventService {
             dateOfBirth = formattedDate ?: "",
             phoneNumber = phoneNumber ?: ""
         )
-        sendAnalyticsEvent(context, AppEvent.signup_successful.toString(), properties)
+        sendAnalyticsEvent(context, AppEvent.signup_successful.toString(), "null",properties)
     }
     fun loginDirectlyAnalyticsEvent(context: Context) {
         val properties = PropertiesEvent()
-        sendAnalyticsEvent(context, AppEvent.login_redirect.toString(),properties)
+        sendAnalyticsEvent(context, AppEvent.login_redirect.toString(),"null",properties)
     }
     fun getLoginOTPAnalyticsEvent(context: Context, phoneNumber: String?) {
         val properties = PropertiesEvent(phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.login_get_otp.toString(), properties!!)
+        sendAnalyticsEvent(context, AppEvent.login_get_otp.toString(), "null",properties!!)
     }
     fun resendOTPAnalyticsEvent(context: Context, phoneNumber: String) {
         val properties = PropertiesEvent(phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.login_resend_OTP.toString(), properties)
+        sendAnalyticsEvent(context, AppEvent.login_resend_OTP.toString(), "null",properties)
     }
     fun loginFailAnalyticsEvent(context: Context, phoneNumber: String? = null) {
         val properties = PropertiesEvent(phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.login_fail.toString(), properties)
+        sendAnalyticsEvent(context, AppEvent.login_fail.toString(), "null",properties)
     }
     fun loginSuccessfulAnalyticsEventWithPhone(context: Context, phoneNumber: String) {
         val properties = PropertiesEvent(phoneNumber = phoneNumber)
-        sendAnalyticsEvent(context, AppEvent.login_successful.toString(), properties)
+        sendAnalyticsEvent(context, AppEvent.login_successful.toString(), "null",properties)
     }
     fun deviceConnectedAnalyticsEvent(context: Context, machineName: String,
                                      deviceType: String) {
@@ -145,7 +148,7 @@ object UserNewEventService {
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
             context,
-            AppEvent.bluetooth_connected.toString(),properties
+            AppEvent.bluetooth_connected.toString(),"null",properties
         )
     }
 
@@ -153,14 +156,15 @@ object UserNewEventService {
         deviceDisconnectByUser = 1
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.bluetooth_disconnected.toString(),properties
+            context, AppEvent.bluetooth_disconnected.toString(),"null",properties
         )
     }
 
     fun deviceConnectionLostAnalyticsEvent(context: Context) {
+        deviceDisconnectByUser = 0
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.bluetooth_connection_lost.toString(),properties
+            context, AppEvent.bluetooth_connection_lost.toString(),"null",properties
         )
     }
 
@@ -177,11 +181,11 @@ object UserNewEventService {
             recipeImg = recipe?.image ?: ""
             ingredients = mutableListOf<IngredientsEvent>().apply {
 
-                val addedNames = mutableSetOf<String>()
+            //    val addedNames = mutableSetOf<String>()
 
                 recipe?.curatedIngredientsBaseModels?.forEach {
                     val name = it.name ?: ""
-                    if (addedNames.add(name)) {
+                //    if (addedNames.add(name)) {
                         add(
                             IngredientsEvent(
                                 ingredientName = name,
@@ -193,12 +197,12 @@ object UserNewEventService {
                                 unitOfMeasurement = "ml" // FIXED
                             )
                         )
-                    }
+                    //}
                 }
 
                 recipe?.curatedMixersBaseModels?.forEach {
                     val name = it.name ?: ""
-                    if (addedNames.add(name)) {
+                  //  if (addedNames.add(name)) {
                         add(
                             IngredientsEvent(
                                 ingredientName = name,
@@ -210,12 +214,12 @@ object UserNewEventService {
                                 unitOfMeasurement = "ml" // FIXED
                             )
                         )
-                    }
+                  //  }
                 }
 
                 recipe?.curatedIngredientsGarnishModels?.forEach { garnish ->
                     val name = garnish.name ?: ""
-                    if (addedNames.add(name)) {
+                //    if (addedNames.add(name)) {
                         val garnishMetric = getUnit((garnish.garnishQuantMetric ?: "").toString())
                         add(
                             IngredientsEvent(
@@ -228,59 +232,15 @@ object UserNewEventService {
                                 unitOfMeasurement =garnishMetric.lowercase() // FIXED
                             )
                         )
-                    }
+                //    }
                 }
             }
 
-          /*  ingredients = mutableListOf<IngredientsEvent>().apply {
-                recipe?.curatedIngredientsBaseModels?.forEach {
-                    add(
-                        IngredientsEvent(
-                            ingredientName = it.name ?: "",
-                            primaryIngredientType = "base", secondaryIngredientType = it.name ?: "",
-                            perishable = false,
-                            poured_ingredients = false,
-                            quantity = it.baseQuantValue.toString() ?: "0.0",
-                            unitOfMeasurement = "ml"
-                        )
-                    )
-                }
-                recipe?.curatedMixersBaseModels?.forEach {
-                    add(
-                        IngredientsEvent(
-
-                            ingredientName = it.name ?: "",
-                            primaryIngredientType = "mixer",
-                            secondaryIngredientType = it.name ?: "",
-                            perishable = true,
-                            poured_ingredients = false,
-                            quantity = it.mixerQuantValue.toString() ?: "0.0",
-                            unitOfMeasurement = "ml"
-                        )
-                    )
-                }
-                recipe?.curatedIngredientsGarnishModels?.forEach { garnish ->
-                    val garnishMetric = getUnit((garnish.garnishQuantMetric ?: "").toString())
-                    val ingredientType =
-                        if (garnish.requiredExtra == 1) "additional_garnish" else "garnish"
-                    add(
-                        IngredientsEvent(
-                            ingredientName = garnish.name ?: "",
-                            primaryIngredientType = ingredientType,
-                            secondaryIngredientType = ingredientType,
-                            perishable = false,
-                            poured_ingredients = false,
-                            quantity = garnish.garnishQuantValue.toString() ?: "0.0",
-                            unitOfMeasurement = garnishMetric
-                        )
-                    )
-                }
-            }*/
         }
         sendAnalyticsEvent(
             context,
             AppEvent.view_recipe.toString(),
-            properties,
+            "Barsys",properties,
             legacyEventId = legacyId
         )
     }
@@ -368,7 +328,7 @@ object UserNewEventService {
                 }
             }
         }
-        sendAnalyticsEvent(context, AppEvent.view_mixlist.toString(), properties)
+        sendAnalyticsEvent(context, AppEvent.view_mixlist.toString(), "Barsys",properties)
     }
 
     fun craftBeginAnalyticsEvent(
@@ -378,7 +338,6 @@ object UserNewEventService {
     ) {
         val properties = PropertiesEvent().apply {
             recipeId = recipe?.id?.toString() ?: "0"
-
             recipeName = recipe?.name ?: ""
             ingredients = mutableListOf<IngredientsEvent>().apply {
                 recipe?.curatedIngredientsBaseModels?.forEach { base ->
@@ -399,53 +358,49 @@ object UserNewEventService {
         sendAnalyticsEvent(
             context,
             AppEvent.craft_begin.toString(),
-            properties,
+            "Barsys", properties,
             legacyEventId = legacyId
         )
     }
 
     fun craftGlassPlacedAnalyticsEvent(
         context: Context,
-        userLegacyEventID: String,
-        userNewEventID: String
     ) {
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.craft_glass_placed.toString(),properties,
+            context, AppEvent.craft_glass_placed.toString(),"Barsys",properties,
             legacyEventId = userLegacyEventID,
-            parentEventId = userNewEventID
+            parentEventId = parentEvent
+
         )
     }
 
     fun craftGlassLiftedAnalyticsEvent(
         context: Context,
-        userLegacyEventID: String,
-        userNewEventID: String
     ) {
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.craft_glass_lifted.toString(),properties,
+            context, AppEvent.craft_glass_lifted.toString(),"Barsys",properties,
             legacyEventId = userLegacyEventID,
-            parentEventId = userNewEventID
+            parentEventId = parentEvent
+
         )
     }
 
     fun craftMakeAgainAnalyticsEvent(
         context: Context,
-        userLegacyEventID: String,
-        userNewEventID: String
     ) {
         val properties = PropertiesEvent()
         sendAnalyticsEvent(
-            context, AppEvent.craft_make_again.toString(),properties,
+            context, AppEvent.craft_make_again.toString(),"Barsys",properties,
             legacyEventId = userLegacyEventID,
-            parentEventId = userNewEventID
+            parentEventId = parentEvent
         )
     }
 
     fun craftCustomiseAnalyticsEvent(context: Context) {
         val properties = PropertiesEvent()
-        sendAnalyticsEvent(context, AppEvent.craft_customise.toString(),properties)
+        sendAnalyticsEvent(context, AppEvent.craft_customise.toString(),"Barsys",properties)
     }
 
  fun craftCompletedAnalyticsEvent(
@@ -507,9 +462,9 @@ object UserNewEventService {
 
         sendAnalyticsEvent(
             context, AppEvent.craft_completed.toString(),
-            properties,
+            "Barsys",  properties,
             legacyEventId = "",
-            parentEventId = ""
+            parentEventId = parentEvent
         )
 
     }
@@ -574,9 +529,9 @@ object UserNewEventService {
 
          sendAnalyticsEvent(
              context, AppEvent.craft_cancelled.toString(),
-             properties,
+             "Barsys",properties,
              legacyEventId = "",
-             parentEventId = ""
+             parentEventId = parentEvent
          )
 
      }

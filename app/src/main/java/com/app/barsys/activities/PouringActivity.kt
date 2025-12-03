@@ -47,7 +47,7 @@ import com.app.barsys.services.BluetoothService.Companion.mBindedService
 import com.app.barsys.utils.Act
 import com.app.barsys.utils.Config
 import com.app.barsys.utils.Constants
-import com.app.barsys.utils.EventMappingHelper
+import com.app.barsys.utils.Constants.userLegacyEventID
 import com.google.common.reflect.TypeToken
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -364,7 +364,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         if (message.contains("217,405") || message.equals("219,405", ignoreCase = true)) {
             //waiting for glass
             isWaitingForGlass = true
-            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
+            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this)
             if (message.contains("217,405")) {
                 runOnUiThread { showPlaceGlass() }
             } else {
@@ -396,7 +396,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
                 }
             }
             Log.e("checkGlass", "placed: " + message)
-            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
+            UserNewEventService.craftGlassLiftedAnalyticsEvent(context = this)
         } else if (message.equals("218,$pos,405", ignoreCase = true)) {
             // First ingredient can be poured
             runOnUiThread {
@@ -810,7 +810,7 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         qtyTv.visibility = View.GONE
         infoTv.visibility = View.GONE
         progressLayout.visibility = View.GONE
-        UserNewEventService.craftGlassPlacedAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
+        UserNewEventService.craftGlassPlacedAnalyticsEvent(context = this)
 
     }
 
@@ -926,6 +926,8 @@ class PouringActivity : BaseActivity(), ResponseInterface, ProgressListener, Con
         if (tag.equals(Constants.StatUserEventMake, true)) {
             if (jsonElement is JsonObject) {
                 BarsysApplication.makeId = Config.getJsonInt(jsonElement, "id")
+                userLegacyEventID = BarsysApplication.makeId.toString()
+                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = BarsysApplication.makeId.toString())
                 val statEvent = StatEvent.getStatEventModel(jsonElement)
                 statEventIngredients.clear()
                 if (statEvent != null && !statEvent.stat_user_event_make_ingredient.isNullOrEmpty()) {

@@ -188,7 +188,7 @@ class PouringDrinkCompletedActivity : BaseActivity(), ConnectionListener {
                     }
                 }
 
-                UserNewEventService.craftMakeAgainAnalyticsEvent(context = this, userLegacyEventID = "Nil", userNewEventID = "Nil")
+                UserNewEventService.craftMakeAgainAnalyticsEvent(context = this)
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeModel!!.id)
                 intent.putExtra("isFromMakeAgain", true)

@@ -388,7 +388,6 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
                     } else {
                         isMixerQtyAvailable = true
                     }
-                    UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
 
                     if (!isCheckParentChild) {
                         Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -410,7 +409,6 @@ class MedyoRecipeActivity : BaseActivity(), ResponseInterface, MixListDetailsAda
                     showToast(resources.getString(R.string.str_please_add_ingredients_into_station))
                 }
             } else {
-                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)

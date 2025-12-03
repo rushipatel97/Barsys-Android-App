@@ -789,7 +789,6 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
                             isMixerQtyAvailable = true
                         }
 
-                        UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
                             if (isItemAvailable && isMixerQtyAvailable && isIngredientsQtyAvailable) {
@@ -810,7 +809,6 @@ class PartyModeReadyToPour : BaseActivity(), ConnectionListener, ProgressListene
                     }
                 }
             } else {
-                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 intent.putExtra("recipeId", recipeId)
                 startActivityForResult(intent, Constants.MoreOptionRequestCode)

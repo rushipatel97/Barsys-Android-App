@@ -2493,14 +2493,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 LoginFlowDialogs.confirmCodeDialog(
                     this, LoginFlowDialogs.isFromLogin, LoginFlowDialogs.phoneString
                 )
-                val properties = PropertiesEvent(
-                    phoneNumber = LoginFlowDialogs.phoneString
-                )
-                if (LoginFlowDialogs.isFromLogin) {
-                    UserNewEventService.resendOTPAnalyticsEvent(context = this, properties!!.toString())
-                }else{
-                    UserNewEventService.signupResendOTPAnalyticsEvent(context = this, properties!!.toString())
-                }
             }
         }
         else if (tag.equals("verifyPhoneAcc", ignoreCase = true)) {
@@ -2535,7 +2527,7 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                 }
             } else {
                 if (LoginFlowDialogs.isFromLogin) {
-                    UserNewEventService.loginFailAnalyticsEvent(context = this)
+                    UserNewEventService.loginFailAnalyticsEvent(context = this,LoginFlowDialogs.phoneString)
                 }else{
                     UserNewEventService.signupFailAnalyticsEvent(context = this)
                 }
@@ -3701,7 +3693,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                         } else {
                             isMixerQtyAvailable = true
                         }
-                        UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
 
                         if (!isCheckParentChild) {
                             Log.d("TAG", "onLogicCompleted: hello - 2")
@@ -3723,7 +3714,6 @@ class HomeActivity : BaseActivity(), ResponseInterface, DrawerLayout.DrawerListe
                     }
                 }
             } else {
-                UserNewEventService.craftBeginAnalyticsEvent(context = this, recipe = recipeModel, legacyId = "Nil")
                 val intent = Intent(this, PouringActivity::class.java)
                 //  intent.putExtra("recipeId", recipeModel.id)
                 intent.putExtra("recipeId", recipeId)
